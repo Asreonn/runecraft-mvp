@@ -11,7 +11,7 @@
  "principles": [
   "V4 (2026-11-22): 3 distinct crafting modes — Mode A MECHANIC_FUSION (G2-G5, host element/payload), Mode B NATIVE_ATTACK (G1, full donor native attack at actual item grade + G1 subtree only), Mode C ROOT_REPLACEMENT (same-family prepared A replaces B's root, never A+B).",
   "No gameplay caps: every meteor, volcano, fragment, wave and field is real. Power per contact falls with trigger pressure R = N/N0.",
-  "Distinct geometries, valid_hit_uid deduplication, ally-only support anchors, and zero rune-pair code."
+  "Distinct geometries, valid_hit_uid deduplication, per-impact branch target groups, ally-only support anchors, and zero rune-pair code."
  ],
  "reference": {
   "attack_period_s": 1.5,
@@ -477,6 +477,18 @@
     "ManaSiphon"
    ],
    "chain_verb": "alan olayı"
+  },
+  "decompression_splash": {
+   "tr": "basınç sıçraması",
+   "coef": 0.6,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ForceMove",
+    "SpawnFragments",
+    "ManaSiphon"
+   ],
+   "chain_verb": "sıçrama"
   }
  },
  "family_tr": {
@@ -517,7 +529,9 @@
   "Intercept": "önleme",
   "CadenceRamp": "hızlanan tempo",
   "PathGather": "yolda yakınsama",
-  "PathStream": "yol tüneli"
+  "PathStream": "yol tüneli",
+  "HeadReader": "su basıncı",
+  "Decompression": "basınç boşalması"
  },
  "element_tr": {
   "fire": "ateş",
@@ -533,9 +547,15 @@
   "arcane": "mana",
   "wind": "rüzgâr"
  },
+ "push_resistance": {
+  "distance_multiplier": 0.6,
+  "decay_seconds": 1.5
+ },
  "economy": {
+  "merchant_premium": 1.25,
+  "mana_per_stone": 12,
   "currencies": {
-   "mana": "Savaşta +2,5/sn; öldürme +8; dalga temizleme 65+7×dalga. Hazırlık geliri geri sayımla sınırlı, erken çağrı kalanını öder. Keşif uçuşu karo başına 2 mana harcar.",
+   "mana": "Bekleyerek mana kazanılmaz (pasif gelir kapalı). Öldürme +6; dalga temizleme 50+5×dalga ve eski yenilenme eşdeğeri +2×50 mana. Keşif uçuşu karo başına 2 mana harcar.",
    "mana_stone": "Düşman öldürünce kazanılır (normal/hızlı 1, iri 3, boss 10). Kule gövdeleri, pasifler, paketler ve tüccar katılımı için harcanır."
   },
   "rune_buy_g1_mana": {
@@ -572,16 +592,30 @@
    "superseded": "4 + 2*(n-1) (until 2026-10-31)"
   },
   "mana_regen_per_s": 2.0,
+  "passive_mana": false,
+  "passive_mana_note": "Gameplay V2 D6 (2026-12-01): no mana from waiting; regen_per_s stays only for old tools that set passive_mana true.",
   "mana_per_kill": 6,
   "stones_per_kill": {
    "normal": 1,
    "fast": 1,
    "brute": 3,
    "boss": 10,
-   "support": 1
+   "support": 2,
+   "mage": 2,
+   "splitter": 2,
+   "mudling": 0,
+   "mudlet": 0,
+   "necromancer": 3,
+   "rattle": 0,
+   "portal": 2,
+   "clockwright": 3,
+   "piper": 2,
+   "armadillo": 2,
+   "oiler": 1
   },
   "start": {
-   "mana": 80,
+   "mana": 120,
+   "mana_note": "Gameplay V2 D6/D17 (2026-12-01): 80 + the 40 mana the first 20 s countdown used to pay (passive mana is off).",
    "mana_stone": 20,
    "castle_hp": 20
   },
@@ -595,6 +629,7 @@
    "rune_price_max_mult": 2.5,
    "rune_price_decay_keep": 0.5,
    "tower_cost_base": 8,
+   "tower_body_price_mult": 0.85,
    "tower_cost_growth": 1.5,
    "tower_sell_refund": 0.5,
    "note": "Rune base x min(growth^recent_buys,2); cleared waves retain floor(buys*0.5). Tower base x min(growth^owned,5); selling refunds 50% of min(paid,rebuild). 2026-11-05 (user: stones piled up unused, 443 by wave 10 in the blind run): base 4->8, growth 1.15->1.2, cap x3->x5; start stones = two towers (8+10). Before: base 4, growth 1.15, cap x3, start 6.",
@@ -603,7 +638,9 @@
   },
   "wave_clear_mana": {
    "base": 50,
-   "per_wave": 5
+   "per_wave": 5,
+   "regen_equivalent_s": 50,
+   "regen_note": "Gameplay V2 D6 provisional: with passive_mana off, each cleared wave also pays mana_regen_per_s x regen_equivalent_s (the regen a prep + fight used to earn). Re-tuned from the baseline measurement (docs/gameplay_v2/SIMULATION_RESULTS.md)."
   }
  },
  "craft_ui": {
@@ -653,7 +690,11 @@
   },
   "wet": {
    "tr": "ıslaklık",
-   "kind": "mark"
+   "kind": "mark",
+   "head": {
+    "step_s": 0.5,
+    "cap": 5
+   }
   },
   "shred": {
    "tr": "zırh aşınması",
@@ -1698,7 +1739,7 @@
    "kind": "projectile",
    "element": "poison",
    "buy": "default",
-   "identity_tr": "Zehir tiki → yığılma → iyileşme baskısı → bulaşma → dirençli toksin.",
+   "identity_tr": "Zehir tiki (zehirli düşman az iyileşir) → yığılma → aşındırma → bulaşma → dirençli toksin.",
    "balance": {
     "role": "dot",
     "damage_stats": [
@@ -1710,32 +1751,38 @@
      "dps": 2.6,
      "dur": 4.0,
      "max_stacks": 2,
-     "accel": 1.0
+     "accel": 1.0,
+     "heal_supp": 0.2
     },
     "2": {
      "dps": 3.6,
      "dur": 4.5,
      "max_stacks": 3,
-     "accel": 0.92
+     "accel": 0.92,
+     "heal_supp": 0.25
     },
     "3": {
      "dps": 7.0,
      "dur": 5.0,
      "max_stacks": 4,
-     "heal_supp": 0.3
+     "heal_supp": 0.3,
+     "acid_shred": 0.02
     },
     "4": {
      "dps": 14.0,
      "dur": 5.5,
      "max_stacks": 5,
-     "contagion": 2
+     "contagion": 2,
+     "heal_supp": 0.35,
+     "acid_shred": 0.025
     },
     "5": {
      "dps": 28.0,
      "dur": 6.0,
      "max_stacks": 8,
      "heal_supp": 0.4,
-     "persist": 0.35
+     "persist": 0.35,
+     "acid_shred": 0.03
     }
    },
    "ops": {
@@ -1752,7 +1799,8 @@
      "contagion_n": "$contagion",
      "contagion_range": 1.5,
      "contagion_frac": 0.5,
-     "persist": "$persist"
+     "persist": "$persist",
+     "acid_shred": "$acid_shred"
     }
    },
    "abilities": [
@@ -1798,7 +1846,8 @@
         "dps": "$dps",
         "dur": "$dur",
         "max_stacks": "$max_stacks",
-        "armor_bypass": 0.5
+        "armor_bypass": 0.5,
+        "heal_supp": "$heal_supp"
        }
       }
      },
@@ -1846,20 +1895,20 @@
      "trigger_key": "slot_trigger_poison_cap"
     },
     {
-     "id": "heal_suppression",
+     "id": "corrosion",
      "grade": 3,
      "ops": [
       "poison"
      ],
-     "slot": "heal",
-     "carrier": "heal",
-     "tr": "İyileşme Baskısı",
-     "desc_tr": "İyileşme Baskısı",
+     "slot": "corrode",
+     "carrier": "status_apply",
+     "tr": "Aşındırma",
+     "desc_tr": "Aşındırma",
      "source": "v4",
      "vnext": {
-      "verb": "healing_reduction",
-      "trigger": "heal",
-      "operation": "healing_reduction",
+      "verb": "armor_reduction",
+      "trigger": "status_apply",
+      "operation": "armor_reduction",
       "anchor": "host_status",
       "inherit": [
        "element",
@@ -1872,7 +1921,7 @@
      },
      "v4": {
       "craft_mode": "mechanic_fusion",
-      "operator": "HealDebuff",
+      "operator": "StatusArmorCorrode",
       "requires": [
        "target"
       ]
@@ -1880,7 +1929,7 @@
      "graft": {
       "mode": "transform",
       "patch": {
-       "heal_supp": "$heal_supp"
+       "acid_shred": "$acid_shred"
       }
      }
     },
@@ -1972,9 +2021,9 @@
    "kind": "projectile",
    "element": "water",
    "buy": "default",
-   "identity_tr": "Su darbesi → ıslatma → geri itiş → geri akış → gelgit.",
+   "identity_tr": "Su darbesi → ıslatma → su basıncı → basınç boşalması → basınç dalgası.",
    "balance": {
-    "role": "control",
+    "role": "debuff",
     "damage_stats": [
      "hit"
     ]
@@ -1990,18 +2039,20 @@
     "3": {
      "hit": 28.0,
      "wet_dur": 3.5,
-     "push": 0.35
+     "head_dmg": 0.05
     },
     "4": {
      "hit": 58.0,
      "wet_dur": 4.0,
-     "push": 0.45,
-     "backflow": 0.35
+     "head_dmg": 0.06,
+     "decomp_r": 0.7,
+     "decomp_spread_head": 0
     },
     "5": {
      "hit": 120.0,
-     "push": 0.55,
-     "tide_r": 0.8
+     "head_dmg": 0.07,
+     "decomp_r": 1.2,
+     "decomp_spread_head": 1
     }
    },
    "ops": {
@@ -2016,19 +2067,16 @@
      "dur": "$wet_dur",
      "control_resist_down": 0.2
     },
-    "push": {
-     "family": "ForceMove",
-     "dist": "$push"
+    "head": {
+     "family": "HeadReader",
+     "head_rate": "$head_dmg"
     },
-    "replay": {
-     "family": "Replay",
-     "delay": 0.8,
-     "frac": "$backflow"
-    },
-    "wave": {
-     "family": "AreaImpact",
-     "r": "$tide_r",
-     "frac": 0.4
+    "decompression": {
+     "family": "Decompression",
+     "head_bonus": 0.35,
+     "splash_frac": 0.35,
+     "r": "$decomp_r",
+     "spread_head": "$decomp_spread_head"
     }
    },
    "abilities": [
@@ -2122,20 +2170,20 @@
      }
     },
     {
-     "id": "push",
+     "id": "hydrostatic_head",
      "grade": 3,
      "ops": [
-      "push"
+      "head"
      ],
-     "slot": "push",
-     "carrier": "forced_move",
-     "tr": "Geri İtiş",
-     "desc_tr": "Geri İtiş",
+     "slot": "event",
+     "carrier": "impact_hit",
+     "tr": "Su Basıncı",
+     "desc_tr": "Su Basıncı",
      "source": "v4",
      "vnext": {
-      "verb": "force_move",
-      "trigger": "forced_move",
-      "operation": "force_move",
+      "verb": "hit",
+      "trigger": "impact_hit",
+      "operation": "hit",
       "anchor": "event_target",
       "inherit": [
        "element",
@@ -2148,7 +2196,7 @@
      },
      "v4": {
       "craft_mode": "mechanic_fusion",
-      "operator": "ForceMove",
+      "operator": "HeadReader",
       "requires": [
        "target"
       ]
@@ -2156,71 +2204,28 @@
      "graft": {
       "mode": "add",
       "ops": {
-       "push": {
-        "family": "ForceMove",
-        "dist": "$push"
+       "head": {
+        "family": "HeadReader",
+        "head_rate": "$head_dmg"
        }
-      }
+      },
+      "inline_grafts": true
      }
     },
     {
-     "id": "backflow",
+     "id": "decompression",
      "grade": 4,
      "ops": [
-      "replay"
+      "decompression"
      ],
-     "slot": "replay",
-     "carrier": "impact_hit",
-     "tr": "Geri Akış",
-     "desc_tr": "Geri Akış",
-     "source": "v4",
-     "vnext": {
-      "verb": "delay_replay",
-      "trigger": "impact_hit",
-      "operation": "delay_replay",
-      "anchor": "event_target",
-      "inherit": [
-       "element",
-       "target",
-       "position",
-       "owner",
-       "lineage"
-      ],
-      "native_trigger": ""
-     },
-     "v4": {
-      "craft_mode": "mechanic_fusion",
-      "operator": "DelayedExactReplay",
-      "requires": [
-       "target",
-       "repeatable"
-      ]
-     },
-     "graft": {
-      "mode": "add",
-      "ops": {
-       "replay": {
-        "family": "Replay",
-        "delay": 0.8,
-        "frac": "$backflow"
-       }
-      }
-     }
-    },
-    {
-     "id": "wave",
-     "grade": 5,
-     "ops": [
-      "wave"
-     ],
-     "slot": "area",
-     "carrier": "impact_area",
-     "tr": "Gelgit",
-     "desc_tr": "Gelgit",
+     "slot": "decompression",
+     "carrier": "decompression_splash",
+     "tr": "Basınç Boşalması",
+     "desc_tr": "Basınç Boşalması",
      "source": "v4",
      "vnext": {
       "verb": "area_pulse",
-      "trigger": "impact_area",
+      "trigger": "impact_hit",
       "operation": "area_pulse",
       "anchor": "event_target",
       "inherit": [
@@ -2234,23 +2239,65 @@
      },
      "v4": {
       "craft_mode": "mechanic_fusion",
-      "operator": "TravelingFanWave",
+      "operator": "Decompression",
       "requires": [
-       "world_position",
-       "direction"
+       "target"
       ]
      },
      "graft": {
       "mode": "add",
       "ops": {
-       "wave": {
-        "family": "TravelingWave",
-        "shape": "fan",
-        "length": 1.8,
-        "fan_deg": 75.0,
-        "speed": 3.0,
-        "front_width": 0.35,
-        "frac": 0.55
+       "decompression": {
+        "family": "Decompression",
+        "head_bonus": 0.35,
+        "splash_frac": 0.35,
+        "r": 0.7,
+        "spread_head": 0
+       }
+      }
+     }
+    },
+    {
+     "id": "pressure_wave",
+     "grade": 5,
+     "ops": [
+      "decompression"
+     ],
+     "slot": "pressure_wave",
+     "carrier": "decompression_splash",
+     "tr": "Basınç Dalgası",
+     "desc_tr": "Basınç Dalgası",
+     "source": "v4",
+     "vnext": {
+      "verb": "area_pulse",
+      "trigger": "impact_hit",
+      "operation": "area_pulse",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "Decompression",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "decompression": {
+        "family": "Decompression",
+        "head_bonus": 0.35,
+        "splash_frac": 0.35,
+        "r": 1.2,
+        "spread_head": 1
        }
       }
      }
@@ -3194,7 +3241,8 @@
      "family": "SpawnFragments",
      "n": "$frags",
      "frac": 0.4,
-     "radial": true
+     "radial": true,
+     "impact_group": true
     },
     "ring": {
      "family": "ExpandingRing",
@@ -3202,13 +3250,15 @@
      "r": 1.0,
      "speed": 3.0,
      "front_width": 0.35,
-     "frac": "$ring"
+     "frac": "$ring",
+     "impact_group": true
     },
     "shower": {
      "family": "MultiImpact",
      "n": "$minis",
      "frac": 0.4,
-     "spread": 0.6
+     "spread": 0.6,
+     "impact_group": true
     }
    },
    "abilities": [
@@ -3351,7 +3401,8 @@
         "family": "SpawnFragments",
         "n": 3,
         "frac": 1.4,
-        "radial": true
+        "radial": true,
+        "impact_group": true
        }
       }
      }
@@ -3397,7 +3448,8 @@
         "r": 1.25,
         "speed": 3.0,
         "front_width": 0.35,
-        "frac": 0.7
+        "frac": 0.7,
+        "impact_group": true
        }
       }
      }
@@ -3444,7 +3496,8 @@
         "r": 0.45,
         "delay": 0.25,
         "stagger_s": 0.15,
-        "frac": 0.55
+        "frac": 0.55,
+        "impact_group": true
        }
       }
      }
@@ -3527,6 +3580,8 @@
      "kind": "lava_pool",
      "r": 0.35,
      "dur": "$pool_dur",
+     "field_charge_cap": 3,
+     "merge_owner_cell": true,
      "native": [
       {
        "family": "Damage",
@@ -3698,13 +3753,13 @@
       "pool"
      ],
      "slot": "field",
-     "carrier": "field",
+     "carrier": "field_enter",
      "tr": "Lav Birikintisi",
      "desc_tr": "Lav Birikintisi",
      "source": "v4",
      "vnext": {
       "verb": "leave_field",
-      "trigger": "field",
+      "trigger": "field_enter",
       "operation": "leave_field",
       "anchor": "event_target",
       "inherit": [
@@ -3731,6 +3786,8 @@
         "kind": "lava_pool",
         "r": 0.45,
         "dur": "$pool_dur",
+        "field_charge_cap": 3,
+        "merge_owner_cell": true,
         "native": [
          {
           "family": "Damage",
@@ -4048,13 +4105,13 @@
       "summon"
      ],
      "slot": "intercept",
-     "carrier": "field",
+     "carrier": "defense",
      "tr": "Önleme",
      "desc_tr": "Önleme",
      "source": "v4",
      "vnext": {
       "verb": "intercept",
-      "trigger": "field",
+      "trigger": "defense",
       "operation": "intercept",
       "anchor": "event_target",
       "inherit": [
@@ -4159,29 +4216,39 @@
     "1": {
      "life": 10,
      "bite": 4.2,
-     "beetles": 2
+     "beetles": 2,
+     "initial_beetles": 2,
+     "bite_s": 1.0
     },
     "2": {
      "life": 11,
      "bite": 8.2,
-     "brood": 1
+     "brood": 1,
+     "initial_beetles": 2,
+     "bite_s": 1.0
     },
     "3": {
      "life": 12,
      "bite": 11.6,
      "beetles": 3,
+     "initial_beetles": 2,
+     "bite_s": 1.0,
      "focus": 1
     },
     "4": {
      "life": 14,
      "bite": 16.5,
      "beetles": 4,
+     "initial_beetles": 2,
+     "bite_s": 1.0,
      "relay": 1
     },
     "5": {
      "life": 16,
      "bite": 25.0,
      "beetles": 5,
+     "initial_beetles": 2,
+     "bite_s": 0.5,
      "mother": 0.85,
      "mother_speed": 0.15
     }
@@ -4192,7 +4259,8 @@
      "life": "$life",
      "beetles": "$beetles",
      "spawn_s": 1.5,
-     "bite_s": 1.0,
+     "initial_beetles": "$initial_beetles",
+     "bite_s": "$bite_s",
      "speed": 2.5,
      "brood": "$brood",
      "focus": "$focus",
@@ -4247,7 +4315,8 @@
         "life": "$life",
         "beetles": "$beetles",
         "spawn_s": 1.5,
-        "bite_s": 1.0,
+        "initial_beetles": "$initial_beetles",
+        "bite_s": "$bite_s",
         "speed": 2.5,
         "attack": [
          {
@@ -5162,6 +5231,16 @@
   "attack_families": []
  },
  "waves": {
+  "mix_release": {
+   "enabled": true,
+   "at": 0.6,
+   "meet": [
+    0.2,
+    0.95
+   ],
+   "fast_ratio": 1.15,
+   "note": "Quality pass 2026-11-27 (contract §6): fast units (speed >= fast_ratio x normal) are spread evenly through the army order and each is held back so it meets its own place in the normal army at a meeting point of its path — v2 (final polish 2026-11-27): meeting points spread over `meet` [lo, hi] (stratified, seeded shuffle; `at` = the single-point v1 fallback); counts, kinds, HP, rewards unchanged (scripts/game.gd spread_fast / mix_release_plan). Absent or enabled=false = the old burst release."
+  },
   "note": "AP/AN9: kind totals use the pattern and scale.enemy_count; one camp owns five whole waves, contiguous kind ranks, no pack pauses. packs only supplies maximum release cadence.",
   "packs": [
    [
@@ -5288,6 +5367,9 @@
     }
    ]
   },
+  "manual_start": true,
+  "combat_lock": true,
+  "loop_note": "Gameplay V2 D1-D3 (2026-12-01): unlimited preparation, waves start only on the player's command, combat is read-only (game.can_act).",
   "per_type_scaling": true,
   "use_camp_templates": true,
   "enemy_system_v2": true,
@@ -5646,14 +5728,15 @@
  "graft_pick_mode": "picked",
  "summon_defense": {
   "contact_radius_tiles": 0.5,
-  "note": "D6: normal-enemy HP ratio W/M over W1/M1 scales both summon HP and contact DPS. Strongest incoming reduction wins; frozen/stunned enemies cannot attack; navigation unchanged."
+  "note": "D6: normal-enemy HP ratio W/M over W1/M1 scales both summon HP and contact DPS. Strongest incoming reduction wins; frozen/stunned enemies cannot attack; navigation unchanged. Golem defense grafts react once per attacker per contact cycle.",
+  "contact_window_s": 1.0
  },
  "enemies": {
   "normal": {
    "contact_dps": 1.0,
-   "hp": 1.15,
+   "hp": 1.0,
    "speed": 1.0,
-   "armor": 0.12,
+   "armor": 0.1,
    "scaling": {
     "hp": {
      "camp": 0.12,
@@ -5663,7 +5746,7 @@
     },
     "speed": {
      "camp": 0,
-     "cap": 2.5
+     "cap": 2.2
     },
     "armor": {
      "camp": 0.01,
@@ -5677,9 +5760,9 @@
   },
   "fast": {
    "contact_dps": 0.7,
-   "hp": 0.85,
-   "speed": 2.1,
-   "armor": 0.05,
+   "hp": 0.55,
+   "speed": 1.45,
+   "armor": 0.0,
    "control_resist": 0.1,
    "scaling": {
     "hp": {
@@ -5689,8 +5772,8 @@
      "cap": 1000000
     },
     "speed": {
-     "camp": 0.2,
-     "cap": 3.5
+     "camp": 0.03,
+     "cap": 2.2
     },
     "armor": {
      "camp": 0,
@@ -5705,8 +5788,8 @@
   "brute": {
    "contact_dps": 1.8,
    "hp": 2.6,
-   "speed": 0.8,
-   "armor": 0.4,
+   "speed": 0.84,
+   "armor": 0.25,
    "control_resist": 0.15,
    "scaling": {
     "hp": {
@@ -5717,7 +5800,7 @@
     },
     "speed": {
      "camp": 0,
-     "cap": 2.5
+     "cap": 2.2
     },
     "armor": {
      "camp": 0.05,
@@ -5732,7 +5815,7 @@
   "boss": {
    "contact_dps": 4.0,
    "hp": 12.0,
-   "speed": 0.6,
+   "speed": 0.72,
    "armor": 0.25,
    "control_resist": 0.3,
    "scaling": {
@@ -5744,7 +5827,7 @@
     },
     "speed": {
      "camp": 0,
-     "cap": 2.5
+     "cap": 2.2
     },
     "armor": {
      "camp": 0.02,
@@ -5758,21 +5841,18 @@
   },
   "support": {
    "contact_dps": 0.5,
-   "hp": 1.5,
-   "speed": 0.95,
-   "armor": 0.15,
-   "stones": 1,
+   "hp": 1.1,
+   "speed": 0.9,
+   "armor": 0.05,
+   "stones": 2,
    "scale": 1.0,
    "glb": "units/enemy_support.glb",
    "support": {
-    "period": 4.0,
-    "radius": 2.5,
-    "heal_fraction": 0.025,
-    "heal_flat": 0.0,
-    "status_shorten": 0.2,
-    "buff_duration": 2.5,
-    "armor_up": 0.1,
-    "control_resist_up": 0.12
+    "type": "blessed",
+    "radius": 2.0,
+    "linger": 0.5,
+    "hp_regen": 0.02,
+    "armor_up": 0.08
    },
    "scaling": {
     "hp": {
@@ -5783,7 +5863,7 @@
     },
     "speed": {
      "camp": 0,
-     "cap": 2.5
+     "cap": 2.2
     },
     "armor": {
      "camp": 0.01,
@@ -5792,16 +5872,6 @@
     "control_resist": {
      "camp": 0.02,
      "cap": 0.75
-    },
-    "support": {
-     "period": {
-      "camp": -0.025,
-      "min": 3.5
-     },
-     "heal_fraction": {
-      "camp": 0.04,
-      "cap": 0.04
-     }
     }
    }
   },
@@ -5816,7 +5886,7 @@
     },
     "speed": {
      "camp": 0,
-     "cap": 2.5
+     "cap": 2.2
     },
     "armor": {
      "camp": 0.01,
@@ -5825,22 +5895,19 @@
     "control_resist": {
      "camp": 0.02,
      "cap": 0.75
-    },
-    "aura": {
-     "haste": {
-      "camp": 0.02,
-      "cap": 0.15
-     }
     }
    },
-   "hp": 1.0,
+   "hp": 1.1,
    "speed": 0.95,
    "armor": 0.05,
    "control_resist": 0.1,
-   "aura": {
-    "type": "haste",
-    "radius": 3,
-    "haste": 0.1
+   "stones": 2,
+   "support": {
+    "type": "marching",
+    "radius": 2.0,
+    "linger": 0.5,
+    "speed_up": 0.15,
+    "control_resist_up": 0.1
    }
   },
   "shielded": {
@@ -5854,7 +5921,7 @@
     },
     "speed": {
      "camp": 0,
-     "cap": 2.5
+     "cap": 2.2
     },
     "armor": {
      "camp": 0.02,
@@ -5872,10 +5939,336 @@
     }
    },
    "hp": 1.2,
-   "speed": 0.85,
+   "speed": 0.88,
    "armor": 0.15,
    "control_resist": 0.1,
-   "shield": 2.4
+   "shield": 1.2
+  },
+  "splitter": {
+   "glb": "units/enemy_splitter.glb",
+   "hp": 1.6,
+   "speed": 0.9,
+   "armor": 0.05,
+   "stones": 2,
+   "scale": 1.0,
+   "on_death_children": {
+    "kind": "mudling",
+    "count": 2,
+    "generation": 1,
+    "hp_mult": 0.45,
+    "speed_mult": 1.15
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.09,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.5
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.6
+    }
+   }
+  },
+  "mudling": {
+   "glb": "units/enemy_mudling.glb",
+   "hp": 0.45,
+   "speed": 1.15,
+   "armor": 0.05,
+   "stones": 0,
+   "scale": 1.0,
+   "on_death_children": {
+    "kind": "mudlet",
+    "count": 2,
+    "generation": 2,
+    "hp_mult": 0.2,
+    "speed_mult": 1.3
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.0,
+     "wave": 0.0,
+     "map": 1.0,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.0,
+     "cap": 0.5
+    },
+    "control_resist": {
+     "camp": 0.0,
+     "cap": 0.6
+    }
+   }
+  },
+  "mudlet": {
+   "glb": "units/enemy_mudlet.glb",
+   "hp": 0.2,
+   "speed": 1.3,
+   "armor": 0.05,
+   "stones": 0,
+   "scale": 1.0,
+   "scaling": {
+    "hp": {
+     "camp": 0.0,
+     "wave": 0.0,
+     "map": 1.0,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.0,
+     "cap": 0.5
+    },
+    "control_resist": {
+     "camp": 0.0,
+     "cap": 0.6
+    }
+   }
+  },
+  "necromancer": {
+   "glb": "units/enemy_necromancer.glb",
+   "hp": 1.4,
+   "speed": 0.8,
+   "armor": 0.1,
+   "stones": 3,
+   "scale": 1.0,
+   "summon": {
+    "kind": "rattle",
+    "count": 2,
+    "every": 6.0,
+    "pause": 1.0,
+    "ahead": 0.3
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.08,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.6
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.7
+    }
+   }
+  },
+  "rattle": {
+   "glb": "units/enemy_rattle.glb",
+   "hp": 0.25,
+   "speed": 1.3,
+   "armor": 0.0,
+   "stones": 0,
+   "scale": 1.0,
+   "scaling": {
+    "hp": {
+     "camp": 0.0,
+     "wave": 0.0,
+     "map": 1.0,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.0,
+     "cap": 0.3
+    },
+    "control_resist": {
+     "camp": 0.0,
+     "cap": 0.6
+    }
+   }
+  },
+  "portal": {
+   "glb": "units/enemy_portal.glb",
+   "hp": 1.2,
+   "speed": 0.95,
+   "armor": 0.05,
+   "stones": 2,
+   "scale": 1.0,
+   "on_death_portal": {
+    "ahead": 4.0,
+    "duration": 5.0
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.08,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.5
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.6
+    }
+   }
+  },
+  "clockwright": {
+   "glb": "units/enemy_clockwright.glb",
+   "hp": 1.5,
+   "speed": 0.8,
+   "armor": 0.15,
+   "stones": 3,
+   "scale": 1.0,
+   "tower_pulse": {
+    "type": "stop",
+    "radius": 2.0,
+    "every": 7.0,
+    "duration": 1.2
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.08,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    }
+   }
+  },
+  "piper": {
+   "glb": "units/enemy_piper.glb",
+   "hp": 1.3,
+   "speed": 0.9,
+   "armor": 0.1,
+   "stones": 2,
+   "scale": 1.0,
+   "tower_aura": {
+    "type": "slow_attack",
+    "radius": 2.0,
+    "value": 0.25
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.07,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.6
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.7
+    }
+   }
+  },
+  "armadillo": {
+   "glb": "units/enemy_armadillo.glb",
+   "hp": 1.8,
+   "speed": 0.85,
+   "armor": 0.3,
+   "stones": 2,
+   "scale": 1.0,
+   "on_first_hit": {
+    "haste": 0.8,
+    "duration": 3.0
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.09,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.03,
+     "cap": 0.75
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.7
+    }
+   }
+  },
+  "oiler": {
+   "glb": "units/enemy_oiler.glb",
+   "hp": 0.9,
+   "speed": 1.15,
+   "armor": 0.05,
+   "stones": 1,
+   "scale": 1.0,
+   "on_death_zone": {
+    "type": "haste",
+    "radius": 1.5,
+    "duration": 4.0,
+    "value": 0.35
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.05,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.01,
+     "cap": 0.5
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.6
+    }
+   }
   }
  },
  "vnext": {
@@ -5963,6 +6356,7 @@
    "extra_max_stacks": "add",
    "accel": "min",
    "heal_supp": "max",
+   "acid_shred": "max",
    "contagion_n": "max",
    "contagion_range": "max",
    "contagion_frac": "max",
@@ -6003,5 +6397,19 @@
   ],
   "save_version": 13,
   "field_first_tick_deferred": true
+ },
+ "ability_migrations": {
+  "water": {
+   "push": "hydrostatic_head",
+   "backflow": "decompression",
+   "wave": "pressure_wave"
+  },
+  "poison": {
+   "heal_suppression": "corrosion"
+  }
+ },
+ "summon_decay": {
+  "stretch": 1.6,
+  "hive_hp": 100.0
  }
 }

@@ -1,4 +1,5 @@
 extends RefCounted
+const LegacyWater := preload("res://tests/fixtures/legacy_water.gd")
 const PreBA18 := preload("res://tests/fixtures/pre_ba18.gd")
 const Probe := preload("res://tools/enemy_lane_probe.gd")
 const Enemy := preload("res://scripts/enemy.gd")
@@ -107,7 +108,7 @@ func _combat_and_bars(g, t) -> void:
 	var target = g.enemies.back()
 	target.hp = 1000000.0; target.armor = 0.0
 	var op: Dictionary = {}
-	for effect in g.rl.compile_recipe("water3{push:[blood3]}").ops:
+	for effect in LegacyWater.compiler(g).compile_recipe("water3{push:[blood3]}").ops:
 		if effect.family == "ForceMove": op = effect
 	var old_s: float = target.s
 	g.combat.run_event([op], target, target.tile_pos(), g.combat.ctx_new(808))

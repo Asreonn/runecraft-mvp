@@ -57,12 +57,16 @@ func run(_g, t) -> void:
 	var bad: Dictionary = await resumed.turn([{"type": "buy_rune", "rune": "unknown"}, {"type": "buy_rune", "rune": "stone"}])
 	t.check(not bad.results[0].ok and bad.results[0].reason != "" and bad.results[1].not_applied, "refused and unapplied actions are both explicit")
 	t.check(resumed.game.mana == wallet, "refused action cannot spend money")
+	resumed.game.mana = 0.0                  # V2 start wallet (120) could still afford it here; the check is about the reason
 	var first_denial: Dictionary = resumed.apply({"type": "buy_rune", "rune": "fire"})
 	var second_denial: Dictionary = resumed.apply({"type": "buy_rune", "rune": "fire"})
-	t.check(not first_denial.ok and first_denial == second_denial and first_denial.reason == preload("res://ui/i18n.gd").t("msg_need_mana", {"n": resumed.game.rune_cost("fire")}), "repeated rejection keeps exact native reason")
+	t.check(not first_denial.ok and first_denial == second_denial and first_denial.reason == (preload("res://ui/i18n.gd").t("msg_need_mana", {"n": resumed.game.rune_cost("fire")}) if resumed.game.can_act("buy_rune") else preload("res://ui/i18n.gd").t("msg_combat_locked")), "repeated rejection keeps exact native reason (Gameplay V2: the combat lock is the native reason mid-wave)", str(first_denial) + " " + resumed.game.wave_state + " " + str(resumed.game.mana))
 	t.check(resumed.apply({"type": "speed", "value": 3.0}).ok and resumed.game.speed == 3.0, "JSON float speed value is accepted")
+	resumed.game.unlocks = preload("res://scripts/unlocks.gd").starting()
 	var slow: Dictionary = resumed.apply({"type": "speed", "value": 5})
-	t.check(not slow.ok and slow.reason == preload("res://ui/i18n.gd").t("speed_invalid"), "invalid speed names its own reason")
+	t.check(not slow.ok and slow.reason == preload("res://ui/i18n.gd").t("speed_invalid"), "locked 5x names its own reason")
+	resumed.game.unlocks.features["speed5"] = true
+	t.check(resumed.apply({"type": "speed", "value": 5}).ok and resumed.game.speed == 5.0, "Grace unlock enables native 5x")
 	resumed.apply({"type": "speed", "value": 1})
 	for malformed in [{"type": "socket", "tower": -1, "inventory": 999}, {"type": "graft", "ability": "burn", "inventory": 0}, {"type": "buy_tower", "class": []}, {"type": "wait", "seconds": -1}, {"type": "buy_rune", "rune": "fire", "grant": 100}]:
 		t.check(not resumed.apply(malformed).ok, "malformed request rejected " + str(malformed))
@@ -83,6 +87,14 @@ func run(_g, t) -> void:
 			if placed.ok: break
 	var built = pg.towers[pg.towers.size() - 1] if not pg.towers.is_empty() else null
 	# VN3-2b: socket_passive is gone with the passive system; the malformed-request guard covers it.
+	var quoted: int = pg.body_price("hunter", 2)
+	pg.stones = quoted
+	var grade_two: Dictionary = sp.apply({"type": "buy_tower", "body": "hunter", "grade": 2.0})
+	var observed_bodies: Array = sp.observation().armory.filter(func(row): return row.item != null)
+	t.check(grade_two.ok and pg.stones == 0 and observed_bodies.size() == 1
+		and observed_bodies[0].item.get("body") == "hunter" and observed_bodies[0].item.get("grade") == 2,
+		"paid v2 body purchase exposes the actual grade without legacy fields")
+	t.check(not sp.apply({"type": "buy_tower", "body": "hunter", "grade": 6}).ok, "out-of-range body grade is refused")
 	t.check(not sp.apply({"type": "socket_passive", "tower": 0, "slot": 0, "armory": 0}).ok, "removed socket_passive action is refused as unknown")
 	if not (bought.ok and placed.ok and built != null):
 		t.check(false, "body purchase and build fixture must succeed", "%s %s" % [bought, placed])
@@ -94,7 +106,7 @@ func run(_g, t) -> void:
 	var carried_stones: int = travel.game.stones
 	travel.game.wave_state = "travel"
 	travel.game._next_map.call_deferred()
-	await t.create_timer(1.1).timeout
+	await t.create_timer(1.1, true, false, true).timeout
 	t.check(travel.game.wave_state == "travel" and int(travel.game.campaign.run.map_index) == 1, "idle map victory never starts background generation")
 	await travel.turn([])
 	t.check(travel.game.wave_state == "build" and int(travel.game.campaign.run.map_index) == 2, "next player turn completes deferred map transition")

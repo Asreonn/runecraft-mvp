@@ -29,7 +29,7 @@ const R_TIER := {"small": 15.0, "notable": 21.0, "keystone": 28.0}
 const SEC_COL := {"dot": Color("#E0773A"), "area": Color("#D9A441"), "control": Color("#6FC3E8"), "crit": Color("#F06A5A"),
 	"towers": Color("#C9C3D0"), "chain": Color("#8FA8FF"), "graft": Color("#9ED46A"), "mana": Color("#7FE3F0"),
 	"merchant": Color("#F2C14E"), "artifacts": Color("#C69CFF"), "runes": Color("#E0773A"), "towers_g": Color("#C9C3D0"),
-	"features": Color("#7FE3F0"), "merchants": Color("#F2C14E")}
+	"features": Color("#7FE3F0"), "merchants": Color("#F2C14E"), "towers_support": Color("#6FD3B0")}
 
 var account
 var web_canvas: Control
@@ -57,6 +57,7 @@ var _hrp_lbl: Label
 var _lock_lbl: Label
 var _reset_btn: Button
 var _end_btn: Button
+var _fit_btn: Button
 var _card: PanelContainer
 var _card_body: VBoxContainer
 var _tip: PanelContainer
@@ -113,12 +114,9 @@ func _build_ui() -> void:
 	_top = HBoxContainer.new()
 	_top.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_top.offset_left = 16
-	_top.offset_right = -16
+	_top.offset_right = -10
 	_top.add_theme_constant_override("separation", 14)
 	bar.add_child(_top)
-	var back := RU.icon_button("icon-prev", Vector2(40, 40), func(): back_requested.emit(), T.t("back"))
-	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_top.add_child(back)
 	# Grace side: level, XP, points, completion
 	_lv_lbl = S.label("", 20, RU.GOLD, "head")
 	_lv_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -154,9 +152,13 @@ func _build_ui() -> void:
 		_after_action(r))
 	_reset_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_top.add_child(_reset_btn)
-	var fit := HW.btn(RU.upper_tr(T.t("st3_fit")), "btn", Vector2(96, 36), "", fit_view)
-	fit.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_top.add_child(fit)
+	_fit_btn = HW.btn(RU.upper_tr(T.t("st3_fit")), "btn", Vector2(96, 36), "", fit_view)
+	_fit_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_top.add_child(_fit_btn)
+	var close_btn := preload("res://ui/hudv3_parts.gd").close_button(func(): back_requested.emit(), T.t("close"))
+	close_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_top.add_child(close_btn)
+	resized.connect(_layout_top)
 
 	_card = PanelContainer.new()
 	_card.name = "NodeCard"
@@ -218,8 +220,38 @@ func refresh() -> void:
 	_end_btn.visible = lock != ""
 	_reset_btn.disabled = lock != "" or ids.size() <= 1
 	_reset_btn.tooltip_text = TT.reason(lock) if lock != "" else ""
+	_layout_top()
 	_update_card()
 	web_canvas.queue_redraw()
+
+
+func _layout_top() -> void:
+	if _top == null or not is_instance_valid(_top):
+		return
+	var w: float = size.x if size.x > 0.0 else (get_viewport_rect().size.x if is_inside_tree() else 1920.0)
+	var compact: bool = w < 1280.0
+	_top.add_theme_constant_override("separation", 8 if compact else 14)
+	_top.offset_left = 10.0 if compact else 16.0
+	_top.offset_right = -10.0 if compact else -16.0
+	if _lv_lbl != null:
+		_lv_lbl.add_theme_font_size_override("font_size", 16 if compact else 20)
+	if _xp_bar != null:
+		_xp_bar.custom_minimum_size = Vector2(120 if compact else 220, 12)
+	if _gp_lbl != null:
+		_gp_lbl.add_theme_font_size_override("font_size", 13 if compact else 15)
+	if _done_lbl != null:
+		_done_lbl.add_theme_font_size_override("font_size", 11 if compact else 13)
+	if _hrp_lbl != null:
+		_hrp_lbl.add_theme_font_size_override("font_size", 13 if compact else 15)
+	if _reset_btn != null:
+		_reset_btn.custom_minimum_size = Vector2(124 if compact else 170, 36)
+		_reset_btn.add_theme_font_size_override("font_size", 12 if compact else 14)
+	if _end_btn != null:
+		_end_btn.custom_minimum_size = Vector2(118 if compact else 150, 36)
+		_end_btn.add_theme_font_size_override("font_size", 12 if compact else 14)
+	if _fit_btn != null:
+		_fit_btn.custom_minimum_size = Vector2(74 if compact else 96, 36)
+		_fit_btn.add_theme_font_size_override("font_size", 12 if compact else 14)
 
 
 func fit_view() -> void:
@@ -229,19 +261,25 @@ func fit_view() -> void:
 		var p: Vector2 = Vector2(_pos[k].x * XS, _pos[k].y)
 		if first: r = Rect2(p, Vector2.ZERO); first = false
 		else: r = r.expand(p)
-	r = r.grow(70.0)
+	# V5: the regions' discs and their title plates belong to the picture too
+	for tree in ["spec", "grace"]:
+		for rg in STree.data(tree).get("wheels", []):
+			var cw := Vector2(float(rg.center[0]) * XS, float(rg.center[1]))
+			var rr: float = float(rg.orbit) + 60.0
+			r = r.expand(cw + Vector2(rr, rr)).expand(cw - Vector2(rr, rr))
+	r = r.grow(40.0)
 	var sz := web_canvas.size
 	if sz.x < 10.0:
 		sz = get_viewport_rect().size - Vector2(0, TOP_H)
 	# screen room for the branch titles outside the outermost stones (they never get clamped into the fans)
-	zoom = clampf(minf((sz.x - 120.0) / r.size.x, (sz.y - 110.0) / r.size.y), 0.2, 2.5)
+	zoom = clampf(minf((sz.x - 120.0) / r.size.x, (sz.y - 110.0) / r.size.y), 0.12, 2.5)
 	pan = sz * 0.5 - r.get_center() * zoom
 	web_canvas.queue_redraw()
 
 
 func set_zoom(z: float, pivot: Vector2) -> void:
 	var w := (pivot - pan) / zoom
-	zoom = clampf(z, 0.2, 2.8)
+	zoom = clampf(z, 0.12, 2.8)
 	pan = pivot - w * zoom
 	web_canvas.queue_redraw()
 
@@ -252,9 +290,22 @@ func focus_half(which: String) -> void:
 	var sz := web_canvas.size
 	if sz.x < 10.0:
 		sz = get_viewport_rect().size - Vector2(0, TOP_H)
-	zoom = 0.62
-	var cx := (sz.x - CARD_W * 0.5) * 0.5
-	pan = Vector2(cx, sz.y - 70.0) if which == "spec" else Vector2(cx, 70.0)
+	var regions: Array = STree.data(which).get("wheels", [])
+	if regions.is_empty():
+		zoom = 0.62
+		var cx := (sz.x - CARD_W * 0.5) * 0.5
+		pan = Vector2(cx, sz.y - 70.0) if which == "spec" else Vector2(cx, 70.0)
+		web_canvas.queue_redraw()
+		return
+	# V5: frame that half's regions (with their plates) so its whole constellation is readable
+	var r := Rect2(Vector2.ZERO, Vector2.ZERO)
+	for rg in regions:
+		var cw := Vector2(float(rg.center[0]) * XS, float(rg.center[1]))
+		var rr: float = float(rg.orbit) + 120.0
+		r = r.expand(cw + Vector2(rr, rr)).expand(cw - Vector2(rr, rr))
+	var room := sz - Vector2(CARD_W + 60.0, 60.0)
+	zoom = clampf(minf(room.x / r.size.x, room.y / r.size.y), 0.12, 2.5)
+	pan = Vector2((sz.x - CARD_W) * 0.5, sz.y * 0.5) - r.get_center() * zoom
 	web_canvas.queue_redraw()
 
 
@@ -270,7 +321,11 @@ func _radius(key: String) -> float:
 		r = 34.0 if bool(n.get("start_open", false)) else float(R_TIER.get(str(n.tier), 15.0))
 	else:
 		r = 34.0 if str(n.id) == "G00" else (17.0 if bool(n.start_open) else 19.0)
-	return maxf(5.0, r * minf(zoom, 1.6))
+	# V4 (user 3 Dec): stones stay readable at the fitted zoom — a floor per tier, never below it
+	var floor_r: float = 8.0
+	if sp[0] == "spec":
+		floor_r = {"keystone": 12.0, "notable": 9.5}.get(str(n.get("tier", "")), 7.5)
+	return maxf(floor_r, r * minf(zoom, 1.6))
 
 
 func _hit(sp: Vector2) -> String:
@@ -343,7 +398,11 @@ func _on_input(ev: InputEvent) -> void:
 			KEY_F: fit_view()
 			KEY_ENTER, KEY_KP_ENTER: if _sel != "": act(_sel)
 			KEY_DELETE, KEY_BACKSPACE: if _sel.begins_with("s:"): refund(_sel)
-			KEY_ESCAPE: _select("")
+			KEY_ESCAPE:
+				if _sel != "":
+					_select("")
+				else:
+					back_requested.emit()
 		web_canvas.queue_redraw()
 		web_canvas.accept_event()
 
@@ -387,11 +446,12 @@ func _after_action(r: Dictionary) -> void:
 ## Abandon the saved run (its kills are credited once) so the build can be changed. The save file is set aside as a
 ## backup (never deleted).
 func _end_run() -> void:
-	var path := "user://runecraft_save.json"
+	var slots := preload("res://scripts/meta/slots.gd")
+	var path := slots.at("user://runecraft_save.json")
 	if FileAccess.file_exists(path):
 		var d = JSON.parse_string(FileAccess.get_file_as_string(path))
 		Prog.settle_saved_blob(account, d, "abandoned")
-		DirAccess.rename_absolute(ProjectSettings.globalize_path(path), ProjectSettings.globalize_path("user://runecraft_save.abandoned-%d.json" % Time.get_unix_time_from_system()))
+		DirAccess.rename_absolute(ProjectSettings.globalize_path(path), ProjectSettings.globalize_path(slots.at("user://runecraft_save.abandoned-%d.json" % Time.get_unix_time_from_system())))
 	if Prog.active_run(account) != "":
 		account.data.active_run = {}
 		account.save()
@@ -426,6 +486,9 @@ func _lines_for(k: String, full: bool) -> Array:
 	out.append([sub, 12, RU.TEXT_DIM, "bold"])
 	for l in TT.lines(tree, id):
 		out.append(["• " + l, 14, RU.INK, "medium"])
+	var ex := TT.explain(id)
+	if ex != "":
+		out.append([ex, 13, RU.TEXT_DIM, "medium"])          # what the unlocked thing does (6 Dec)
 	for l in TT.requirement_lines(tree, id):
 		out.append([l, 12, RU.GOLD_DIM if tree == "grace" else RU.TEXT_DIM, "medium"])
 	var st: String = _state.get(k, "")
@@ -482,7 +545,11 @@ func _preview(before: Array, after: Array) -> Array:
 		var b: float = m1.value(st, base, f)
 		if is_equal_approx(a, b):
 			continue
-		var fmt := func(v: float) -> String: return ("×%.2f" % v) if base == 1.0 else ("%+.2f" % v if absf(v - roundf(v)) > 0.001 else "%+d" % roundi(v))
+		var fmt := func(v: float) -> String:
+			if base == 1.0: return "×" + RU.fmt_dec(v, 2)
+			if absf(v - roundf(v)) <= 0.001: return "%+d" % roundi(v)
+			var raw := RU.fmt_dec(v, 2)
+			return ("+" + raw) if v > 0.0 else raw
 		out.append([T.t("st3_pv_stat", {"stat": T.t("st3_s_" + st) + TT.filter_text(f), "a": fmt.call(a), "b": fmt.call(b)}), 12, RU.RUNE, "medium"])
 	return out
 
@@ -571,14 +638,32 @@ func _draw_canvas(ci: Control) -> void:
 	ci.draw_string(hf, Vector2(18, c0.y - 10), RU.upper_tr(T.t("st3_tree_spec")) + "  ↑", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(RU.RUNE, 0.85))
 	ci.draw_string(hf, Vector2(18, c0.y + 24), RU.upper_tr(T.t("st3_tree_grace")) + "  ↓", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(RU.GOLD, 0.85))
 	# edges
+	# V4 (user 3 Dec: "readable, nothing crossing the map"): only the tree's own branches are always drawn. Long
+	# alternative routes (Grace any-of extras, Specialization bridges) and exclusive pairs show for the hovered /
+	# selected stone, or when both ends are already lit (a route the player is really using).
+	var focus := [_hover, _sel]
+	var lit := func(k): return _state.get(k, "") in ["active", "owned"]
+	_regions(ci)
+	_trunks(ci)
 	for tree in ["spec", "grace"]:
+		var root_id := str(STree.data(tree).get("root", ""))
 		for n in STree.nodes(tree):
 			var pre: Array = n.prerequisites
 			for i in pre.size():
-				# Grace prerequisites are any-of: the first is the drawn branch, the others thin dashed alternatives
-				_edge(ci, _key(tree, str(n.id)), _key(tree, str(pre[i])), tree == "grace" and i > 0)
+				var ka := _key(tree, str(n.id))
+				var kb := _key(tree, str(pre[i]))
+				var alt: bool = i > 0
+				if str(pre[i]) == root_id and n.ui.has("route"):
+					_highway(ci, tree, n, ka)
+					continue
+				if alt and not (ka in focus or kb in focus or (lit.call(ka) and lit.call(kb))):
+					continue
+				_edge(ci, ka, kb, alt)
 	for e in STree.data("spec").get("bridges", []):
-		_edge(ci, _key("spec", str(e[0])), _key("spec", str(e[1])), true)
+		var ka := _key("spec", str(e[0]))
+		var kb := _key("spec", str(e[1]))
+		if ka in focus or kb in focus or (lit.call(ka) and lit.call(kb)):
+			_edge(ci, ka, kb, true)
 	# exclusive pairs: red dashed hint between keystones of a group
 	var groups := {}
 	for n in STree.nodes("spec"):
@@ -586,6 +671,11 @@ func _draw_canvas(ci: Control) -> void:
 		if g != "": groups[g] = groups.get(g, []) + [str(n.id)]
 	for g in groups:
 		var ids: Array = groups[g]
+		var shown := false
+		for id in ids:
+			shown = shown or _key("spec", id) in focus
+		if not shown:
+			continue
 		for i in range(1, ids.size()):
 			var a := _to_screen(_pos[_key("spec", ids[0])])
 			var b := _to_screen(_pos[_key("spec", ids[i])])
@@ -600,8 +690,9 @@ func _draw_canvas(ci: Control) -> void:
 	for k in _pos:
 		var r0 := _radius(k)
 		taken.append(Rect2(_to_screen(_pos[k]) - Vector2(r0, r0), Vector2(r0, r0) * 2.0))
-	_titles(ci, "spec", STree.data("spec").branches, "st3_sector_", taken)
-	_titles(ci, "grace", STree.data("grace").branches, "st3_branch_", taken)
+	if STree.data("spec").get("regions", []).is_empty():
+		_titles(ci, "spec", _cats("spec"), "st3_sector_", taken)
+		_titles(ci, "grace", _cats("grace"), "st3_branch_", taken)
 	var font: Font = S.font("medium")
 	var order: Array = []
 	for k in _pos:
@@ -609,11 +700,10 @@ func _draw_canvas(ci: Control) -> void:
 			continue
 		var sp := _split(k)
 		var tier := str(STree.node(sp[0], sp[1]).get("tier", ""))
-		var show: bool = k == _hover or k == _sel or zoom >= 1.05
+		# V6 (PoE-style): the map carries no names; hover / selection name a stone, a close zoom names the big ones
+		var show: bool = k == _hover or k == _sel or zoom >= 1.3
 		if sp[0] == "spec":
-			show = show or (tier == "keystone" and zoom >= 0.3) or (tier == "notable" and zoom >= 0.5)
-		else:
-			show = show or zoom >= 0.55
+			show = show or (tier == "keystone" and zoom >= 0.7) or (tier == "notable" and zoom >= 0.95)
 		if show:
 			var pri: int = 0 if (k == _hover or k == _sel) else int({"keystone": 1, "notable": 2}.get(tier, 3))
 			order.append([pri, k])
@@ -625,17 +715,123 @@ func _draw_canvas(ci: Control) -> void:
 		var fs := 12 if zoom < 1.1 else 14
 		var w := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 		var y := c.y + _radius(k) + 14.0
-		var lr := Rect2(Vector2(c.x - w * 0.5 - 2.0, y - fs), Vector2(w + 4.0, fs + 4.0))
+		var lr := Rect2(Vector2(c.x - w * 0.5 - 7.0, y - fs - 2.0), Vector2(w + 14.0, fs + 8.0))
 		if int(row[0]) > 0 and _hits_any(lr, taken):
 			continue
-		taken.append(lr)
-		ci.draw_string_outline(font, Vector2(c.x - w * 0.5, y), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, RU.GROOVE)
+		taken.append(lr.grow(3.0))
+		# V4: every name sits on an opaque stone pill, so no edge ever runs under the text
+		var pill := Rect2(Vector2(c.x - w * 0.5 - 7.0, y - fs - 2.0), Vector2(w + 14.0, fs + 8.0))
+		RU.draw_oct_poly(ci, pill, 4.0, Color("#191B26", 0.94), Color("#3A3F55"), 1.0)
 		ci.draw_string(font, Vector2(c.x - w * 0.5, y), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, RU.INK if _state.get(k, "") in ["active", "owned", "available"] else RU.TEXT_MUTED)
 	if _notice != "":
 		var w2 := font.get_string_size(_notice, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 		var box := Rect2(Vector2((ci.size.x - w2) * 0.5 - 14, ci.size.y - 54), Vector2(w2 + 28, 36))
 		RU.draw_oct_poly(ci, box, 8.0, Color("#3A1E24"), RU.BAD, 1.5)
 		ci.draw_string(font, box.position + Vector2(14, 24), _notice, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, RU.INK)
+
+
+## V5 (user 3 Dec): every category is a region — a tinted disc with a carved rim and a stone title plate on its outer
+## edge; from afar the trees read as a constellation of named regions, up close as ordered wheels.
+func _regions(ci: CanvasItem) -> void:
+	# V6 (PoE-style): each wheel shows a faint orbit ring behind its stones; no region discs, no plates
+	for tree in ["spec", "grace"]:
+		for wh in STree.data(tree).get("wheels", []):
+			var c := _to_screen(Vector2(float(wh.center[0]), float(wh.center[1])))
+			var r: float = float(wh.orbit) * zoom
+			var key := str(wh.branch)
+			var col: Color = SEC_COL.get(key if not (tree == "grace" and key == "towers") else "towers_g", RU.INK)
+			ci.draw_circle(c, r + 14.0 * zoom, Color(0.05, 0.055, 0.08, 0.35))
+			ci.draw_arc(c, r, 0.0, TAU, 64, RU.GROOVE, 5.0 * maxf(zoom, 0.4), true)
+			ci.draw_arc(c, r, 0.0, TAU, 64, Color(col, 0.22), 1.6, true)
+
+
+## The root's paths: a shared trunk to the group gate, then the region gate, then the entry stone — neighbouring
+## regions share the trunk, so the tree visibly branches instead of fanning out as a star.
+func _highway(ci: CanvasItem, tree: String, n: Dictionary, k: String) -> void:
+	# V7 tree: the trunk, boughs and limbs are shared branches (_trunks); a root entry's own line only runs from its
+	# limb tip to the stone, continuing the limb's curve.
+	var r: Array = n.ui.route
+	var pts: Array = [Vector2(float(r[1][0]), float(r[1][1])), Vector2(float(r[2][0]), float(r[2][1])), _pos[k]]
+	var st: String = _state.get(k, "")
+	var on: bool = st in ["active", "owned"]
+	var col := RU.GOLD if on else (Color(RU.RUNE, 0.75) if st == "available" else Color("#41465E"))
+	var w := _branch_w(n) + (0.8 if on else 0.0)
+	var full := _smooth(pts, 10)
+	var curve := full.slice(10)
+	ci.draw_polyline(curve, RU.GROOVE, w + 2.5, true)
+	ci.draw_polyline(curve, col, w, true)
+
+
+## Catmull-Rom through world points -> screen polyline.
+func _smooth(world: Array, steps := 10) -> PackedVector2Array:
+	var p: Array = []
+	for w in world:
+		p.append(_to_screen(w))
+	var out := PackedVector2Array()
+	for i in range(p.size() - 1):
+		var p0: Vector2 = p[maxi(i - 1, 0)]
+		var p1: Vector2 = p[i]
+		var p2: Vector2 = p[i + 1]
+		var p3: Vector2 = p[mini(i + 2, p.size() - 1)]
+		for s in steps:
+			var t := float(s) / float(steps)
+			var t2 := t * t
+			var t3 := t2 * t
+			out.append(0.5 * ((2.0 * p1) + (-p0 + p2) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t2 + (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * t3))
+	out.append(p[-1])
+	return out
+
+
+## Edge width tapers with the size of the subtree it carries (trunk thick, twigs thin).
+func _branch_w(n: Dictionary) -> float:
+	var leaves := float(n.get("ui", {}).get("leaves", 1))
+	return clampf(1.8 + 0.55 * sqrt(leaves), 2.0, 4.6) * clampf(zoom * 1.6, 0.7, 1.25)
+
+
+## V7 tree: the shared trunk, three boughs and the category limbs of each tree, tapered (trunk thick, limbs thin).
+## A branch is gold when a stone it carries is taken, rune-blue when one is buyable, else matte stone; decoration only
+## (not clickable, never a prerequisite — the card names the real prerequisite).
+func _trunks(ci: CanvasItem) -> void:
+	var zf := clampf(zoom * 1.4, 0.6, 1.3)
+	for tree in ["spec", "grace"]:
+		var segs := {}          # key -> {pts, w, rank}
+		var trunk_top := Vector2.ZERO
+		var trunk_rank := 0
+		for n in STree.nodes(tree):
+			var r: Array = n.get("ui", {}).get("route", [])
+			if r.size() < 3:
+				continue
+			var st: String = _state.get(_key(tree, str(n.id)), "")
+			var rank := 2 if st in ["active", "owned"] else (1 if st == "available" else 0)
+			trunk_top = Vector2(float(r[0][0]), float(r[0][1]))
+			var tp := trunk_top
+			var bb := Vector2(float(r[1][0]), float(r[1][1]))
+			var lb := Vector2(float(r[2][0]), float(r[2][1]))
+			trunk_rank = maxi(trunk_rank, rank)
+			for row in [[str(r[1]), [Vector2.ZERO, tp, bb], 8.5], [str(r[1]) + str(r[2]), [tp, bb, lb], 5.5]]:
+				var key: String = row[0]
+				if not segs.has(key):
+					segs[key] = {"pts": row[1], "w": row[2], "rank": 0}
+				segs[key].rank = maxi(int(segs[key].rank), rank)
+		if trunk_top == Vector2.ZERO:
+			continue
+		var cols := [Color("#3A3F55"), Color(RU.RUNE, 0.8), RU.GOLD]
+		for pass_i in 2:
+			for key in segs:
+				var sg: Dictionary = segs[key]
+				var full := _smooth(sg.pts, 12)
+				var curve := full.slice(12)
+				var w: float = float(sg.w) * zf
+				if pass_i == 0:
+					ci.draw_polyline(curve, RU.GROOVE, w + 3.0, true)
+				else:
+					ci.draw_polyline(curve, cols[int(sg.rank)], w, true)
+			var a := _to_screen(Vector2.ZERO)
+			var b := _to_screen(trunk_top)
+			if pass_i == 0:
+				ci.draw_line(a, b, RU.GROOVE, 13.0 * zf + 3.0, true)
+			else:
+				ci.draw_line(a, b, cols[trunk_rank], 13.0 * zf, true)
 
 
 func _edge(ci: CanvasItem, ka: String, kb: String, bridge := false) -> void:
@@ -656,9 +852,44 @@ func _edge(ci: CanvasItem, ka: String, kb: String, bridge := false) -> void:
 		w = 2.4
 	if bridge:
 		ci.draw_dashed_line(a, b, col, w, 7.0)
-	else:
-		ci.draw_line(a, b, RU.GROOVE, w + 2.5, true)
-		ci.draw_line(a, b, col, w, true)
+		return
+	var na: Dictionary = STree.node(_split(ka)[0], _split(ka)[1]).get("ui", {})
+	var nb: Dictionary = STree.node(_split(kb)[0], _split(kb)[1]).get("ui", {})
+	if na.get("wheel", "") != "" and na.get("wheel") == nb.get("wheel") and int(na.get("orbit", 0)) == 1 and int(nb.get("orbit", 0)) == 1:
+		# V6: stones on the same wheel orbit are joined along the orbit (the Path of Exile arc)
+		var wk := _key(_split(ka)[0], str(na.wheel))
+		if _pos.has(wk):
+			var c := _to_screen(_pos[wk])
+			var r := c.distance_to(a)
+			var t0 := (a - c).angle()
+			var t1 := (b - c).angle()
+			var dt := wrapf(t1 - t0, -PI, PI)
+			ci.draw_arc(c, r, t0, t0 + dt, 24, RU.GROOVE, w + 2.5, true)
+			ci.draw_arc(c, r, t0, t0 + dt, 24, col, w, true)
+			return
+	# V7 tree: a branch leaves its parent outward (away from the root) and bends into the child
+	var child: Dictionary = STree.node(_split(ka)[0], _split(ka)[1])
+	w = maxf(w, _branch_w(child) * (1.15 if col == RU.GOLD else 1.0))
+	var pa: Vector2 = _pos[kb]
+	var pc: Vector2 = _pos[ka]
+	var L := pa.distance_to(pc)
+	var c1 := _to_screen(pa + pa.normalized() * L * 0.35) if pa.length() > 1.0 else a
+	var c2 := _to_screen(pc - pc.normalized() * L * 0.35)
+	var curve := PackedVector2Array()
+	for i in 13:
+		var t := float(i) / 12.0
+		var u := 1.0 - t
+		curve.append(u * u * u * b + 3.0 * u * u * t * c1 + 3.0 * u * t * t * c2 + t * t * t * a)
+	ci.draw_polyline(curve, RU.GROOVE, w + 2.5, true)
+	ci.draw_polyline(curve, col, w, true)
+
+
+## Display categories: the V7 boughs (Grace towers split into Towers + Supporters), else the data branches.
+func _cats(tree: String) -> Array:
+	var out: Array = []
+	for b in STree.data(tree).get("boughs", []):
+		out += b
+	return out if not out.is_empty() else STree.data(tree).branches
 
 
 static func _hits_any(r: Rect2, rects: Array) -> bool:
@@ -676,7 +907,7 @@ func _titles(ci: CanvasItem, tree: String, branches: Array, prefix: String, take
 		var sum := Vector2.ZERO
 		var far_k := ""
 		for n in STree.nodes(tree):
-			if str(n.branch) != str(br): continue
+			if str(n.get("ui", {}).get("cat", n.branch)) != str(br): continue
 			var p: Vector2 = _pos[_key(tree, str(n.id))]
 			sum += p
 			if p.length() > best:
@@ -700,6 +931,8 @@ func _titles(ci: CanvasItem, tree: String, branches: Array, prefix: String, take
 		# a title belongs to the visible end of its fan: when that end is off-canvas (zoomed in) the title is not drawn,
 		# and a title never sits on another title or a stone
 		var cs: Vector2 = (ci as Control).size if ci is Control else Vector2(1920, 1080)
+		if cs.x <= 16.0 or cs.y <= 16.0:
+			continue
 		var trc2 := Rect2(pos - Vector2(w * 0.5 + 2.0, fs), Vector2(w + 4.0, fs + 6.0))
 		if not Rect2(Vector2(4, 4), cs - Vector2(8, 8)).encloses(trc2) or _hits_any(trc2, taken):
 			continue
@@ -726,7 +959,7 @@ func _stone(ci: CanvasItem, k: String) -> void:
 	var ch := r * 0.56
 	var keystone: bool = sp[0] == "spec" and str(n.get("tier", "")) == "keystone"
 	if keystone:
-		var ob := box.grow(6.0)
+		var ob := box.grow(6.0 * clampf(zoom * 2.0, 0.5, 1.0))
 		RU.draw_oct_poly(ci, ob.grow(1.5), ob.size.x * 0.29, RU.GROOVE)
 		RU.draw_oct_poly(ci, ob, ob.size.x * 0.29, Color("#C9A35A") if lit else Color("#5A6074"))
 	var collar := Color("#C9C3D0") if lit or st == "available" else (Color("#5E4048") if st == "blocked" else Color("#35394E"))
@@ -749,6 +982,15 @@ func _stone(ci: CanvasItem, k: String) -> void:
 		var pr := Rect2(c + Vector2(r * 0.62, r * 0.62) - Vector2(q, q) * 0.5, Vector2(q, q))
 		RU.draw_oct_poly(ci, pr.grow(1.3), q * 0.3, RU.GROOVE)
 		RU.draw_oct_poly(ci, pr, q * 0.3, Color("#B83C30"))
+	if str(n.get("excludes", "")) != "":
+		# V4: exclusive choice badge (top-left) instead of a dashed line across the map; hover shows the partner
+		var q2 := maxf(9.0, r * 0.62)
+		var br := Rect2(c + Vector2(-r * 0.66, -r * 0.66) - Vector2(q2, q2) * 0.5, Vector2(q2, q2))
+		RU.draw_oct_poly(ci, br.grow(1.3), q2 * 0.3, RU.GROOVE)
+		RU.draw_oct_poly(ci, br, q2 * 0.3, Color("#7A2A26"), Color("#E07A6E"), 1.0)
+		var xs := q2 * 0.22
+		ci.draw_line(br.get_center() - Vector2(xs, xs), br.get_center() + Vector2(xs, xs), Color("#F4D9D4"), 1.6, true)
+		ci.draw_line(br.get_center() + Vector2(-xs, xs), br.get_center() + Vector2(xs, -xs), Color("#F4D9D4"), 1.6, true)
 	if k == _sel:
 		RU.draw_oct_poly(ci, box.grow(5.0), ch + 2.0, Color(0, 0, 0, 0), Color.WHITE, 2.4)
 	elif k == _hover:

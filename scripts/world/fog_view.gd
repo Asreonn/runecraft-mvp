@@ -14,6 +14,7 @@ const TOP := 1.35                      # flat fog top (world y), above plateau g
 const REVEAL_SECONDS := 0.7            # must match the shader uniform
 const ORDER_SECONDS := 0.25            # stagger: nearest cells break up first
 const REBUILDS_PER_FRAME := 4
+const FOG_BUDGET_US := 3000
 const KIND_SLAB := 0.0
 const KIND_BUBBLE := 1.0
 const KIND_REVEAL := 2.0
@@ -21,8 +22,8 @@ const KIND_EDGE := 3.0                 # 3 + (1 - motion): the border heaves ful
 const RINGS := [1.0, 0.45, 0.18]       # motion of the border tile and the two transition rings behind it
 
 var instance_count := 0
+var _top := TOP
 var _vis: RefCounted
-var _level_of: Callable
 var _time := 0.0
 var _mesh: BoxMesh
 var _material: ShaderMaterial
@@ -42,6 +43,10 @@ const FIELD_CELLS := 4.0
 var _field := PackedByteArray()
 var _field_img: Image
 var _field_tex: ImageTexture
+var _cull_cam_pos := Vector3(INF, INF, INF)
+var _cull_cam_basis := Basis.IDENTITY
+var _cull_cam_size := -1.0
+var _cull_dirty := true
 
 
 func setup(vis: RefCounted, level_of: Callable) -> void:
@@ -49,10 +54,22 @@ func setup(vis: RefCounted, level_of: Callable) -> void:
 		remove_child(child)
 		child.queue_free()
 	_vis = vis
-	_level_of = level_of
+	_top = TOP
+	if level_of.is_valid():
+		var rr: Rect2i = _vis.rect
+		for y in range(rr.position.y, rr.end.y):
+			for x in range(rr.position.x, rr.end.x):
+				if int(level_of.call(Vector2i(x, y))) >= 2:
+					_top = 2.16
+					break
+			if _top > TOP:
+				break
 	_time = 0.0
 	instance_count = 0
 	_static_count = 0
+	_cull_dirty = true
+	_cull_cam_pos = Vector3(INF, INF, INF)
+	_cull_cam_size = -1.0
 	for d in [_chunks, _built, _queued, _covering]:
 		d.clear()
 	_pending.clear()
@@ -83,7 +100,7 @@ func reveal(cells: Array[Vector2i]) -> void:
 		_covering[c] = start + REVEAL_SECONDS + 0.12
 		for i in 4:
 			var o := Vector2(0.5 if i % 2 else -0.5, 0.5 if i >= 2 else -0.5)
-			var h := TOP + 0.1
+			var h := _top + 0.1
 			var p := Vector3(c.x * 2.0 + o.x, h * 0.5 - 0.1, -c.y * 2.0 - o.y)
 			_push(data, p, Vector3(1.0, h, 1.0), _hash(c, 200 + i), 0.0, start + 1.0 + _hash(c, 210 + i) * 0.12, KIND_REVEAL)
 	if not data.is_empty():
@@ -162,10 +179,15 @@ func process_fog(real_dt: float) -> void:
 	if _vis.has_dirty_chunks("fog"):
 		for k: Vector2i in _vis.take_dirty_chunks("fog"):
 			_queue_around(k)
-	for _i in mini(REBUILDS_PER_FRAME, _pending.size()):
+	# 4 Dec playtest telemetry: 4 chunk rebuilds in one frame cost 17–21 ms. A time budget instead of a count:
+	# at least one chunk per frame, more while under FOG_BUDGET_US (the reveal dissolve hides the few frames).
+	var t0 := Time.get_ticks_usec()
+	var done := 0
+	while not _pending.is_empty() and done < REBUILDS_PER_FRAME and (done == 0 or Time.get_ticks_usec() - t0 < FOG_BUDGET_US):
 		var k: Vector2i = _pending.pop_front()
 		_queued.erase(k)
 		_rebuild(k)
+		done += 1
 	var before := _reveals.size()
 	for i in range(_reveals.size() - 1, -1, -1):
 		if _time >= float(_reveals[i].end):
@@ -187,6 +209,58 @@ func _expire_covering() -> void:
 ## True while fog (static, or still breaking up) is drawn over cell c.
 func covers(c: Vector2i) -> bool:
 	return _built.has(c) or _covering.has(c)
+
+
+## Hide off-camera fog chunks strictly outside the orthographic camera XZ footprint + margin.
+func update_culling(cam: Camera3D) -> void:
+	if _chunks.is_empty() or _vis == null:
+		return
+	if cam == null or not cam.is_inside_tree() or cam.get_viewport() == null:
+		if _cull_dirty:
+			for b: MultiMeshInstance3D in _chunks.values(): b.visible = true
+			_cull_dirty = false
+		return
+	var vp_sz := cam.get_viewport().get_visible_rect().size
+	if vp_sz.x < 16.0 or vp_sz.y < 16.0:
+		if _cull_dirty:
+			for b: MultiMeshInstance3D in _chunks.values(): b.visible = true
+			_cull_dirty = false
+		return
+	var pos := cam.global_position
+	var bas := cam.global_basis
+	var sz := cam.size
+	if not _cull_dirty and pos.distance_squared_to(_cull_cam_pos) < 0.0625 and absf(sz - _cull_cam_size) < 0.08 \
+			and bas.z.dot(_cull_cam_basis.z) > 0.9999 and bas.x.dot(_cull_cam_basis.x) > 0.9999:
+		return
+	_cull_cam_pos = pos
+	_cull_cam_basis = bas
+	_cull_cam_size = sz
+	_cull_dirty = false
+	var min_x := INF
+	var max_x := -INF
+	var min_z := INF
+	var max_z := -INF
+	for pt: Vector2 in [Vector2(0.0, 0.0), Vector2(vp_sz.x, 0.0), Vector2(0.0, vp_sz.y), Vector2(vp_sz.x, vp_sz.y)]:
+		var ro := cam.project_ray_origin(pt)
+		var rd := cam.project_ray_normal(pt)
+		if absf(rd.y) < 1e-4:
+			for b: MultiMeshInstance3D in _chunks.values(): b.visible = true
+			return
+		for plane_y: float in [0.0, _top + 1.5]:
+			var hit: Vector3 = ro + rd * ((plane_y - ro.y) / rd.y)
+			min_x = minf(min_x, hit.x); max_x = maxf(max_x, hit.x)
+			min_z = minf(min_z, hit.z); max_z = maxf(max_z, hit.z)
+	min_x -= 8.0; max_x += 8.0; min_z -= 8.0; max_z += 8.0
+	for k: Vector2i in _chunks:
+		var r: Rect2i = _vis.chunk_rect(k)
+		var cx0 := float(r.position.x) * 2.0 - 1.0
+		var cx1 := float(r.end.x - 1) * 2.0 + 1.0
+		var cz0 := -float(r.end.y - 1) * 2.0 - 1.0
+		var cz1 := -float(r.position.y) * 2.0 + 1.0
+		var batch: MultiMeshInstance3D = _chunks[k]
+		var vis_now := (cx1 >= min_x and cx0 <= max_x and cz1 >= min_z and cz0 <= max_z)
+		if batch.visible != vis_now:
+			batch.visible = vis_now
 
 
 # ------------------------------------------------------------------ build
@@ -242,6 +316,8 @@ func _edge(c: Vector2i) -> bool:
 ## 1 = border tile (touches explored ground), 2 / 3 = the transition rings behind it, 0 = flat slab.
 ## Chebyshev distance to the nearest explored cell, up to RINGS.size().
 func _ring(c: Vector2i) -> int:
+	if _ring_area.has_point(c):
+		return _ring_buf[(c.y - _ring_area.position.y) * _ring_area.size.x + (c.x - _ring_area.position.x)]
 	for r in range(1, RINGS.size() + 1):
 		for dy in range(-r, r + 1):
 			for dx in range(-r, r + 1):
@@ -250,10 +326,57 @@ func _ring(c: Vector2i) -> int:
 	return 0
 
 
-func _rebuild(k: Vector2i) -> void:
+## 4 Dec perf (a chunk rebuild cost 5–8 ms, mostly _ring's 48 neighbour lookups per cell, twice per cell): one
+## Chebyshev distance field per rebuild — explored flags read once over the chunk + a RINGS-wide margin, then
+## RINGS.size() 3×3 dilations in packed arrays. _ring() reads it inside the area; identical results.
+var _ring_area := Rect2i()
+var _ring_buf := PackedByteArray()
+
+func _build_ring_field(area: Rect2i) -> void:
+	var m := RINGS.size()
+	var big := area.grow(m)
+	var w := big.size.x
+	var h := big.size.y
+	var dist := PackedByteArray()
+	dist.resize(w * h)
+	dist.fill(255)
+	for y in h:
+		for x in w:
+			if _vis.is_explored(Vector2i(big.position.x + x, big.position.y + y)):
+				dist[y * w + x] = 0
+	for r in range(1, m + 1):
+		var next := dist.duplicate()
+		for y in h:
+			for x in w:
+				if next[y * w + x] != 255:
+					continue
+				var hit := false
+				for dy in range(-1, 2):
+					var yy := y + dy
+					if yy < 0 or yy >= h: continue
+					for dx in range(-1, 2):
+						var xx := x + dx
+						if xx < 0 or xx >= w: continue
+						if dist[yy * w + xx] == r - 1:
+							hit = true
+							break
+					if hit: break
+				if hit:
+					next[y * w + x] = r
+		dist = next
+	_ring_buf.resize(area.size.x * area.size.y)
+	for y in area.size.y:
+		for x in area.size.x:
+			var d := dist[(y + m) * w + (x + m)]
+			_ring_buf[y * area.size.x + x] = 0 if d == 0 or d == 255 else d
+	_ring_area = area
+
+
+func _rebuild_inner(k: Vector2i) -> void:
 	var batch: MultiMeshInstance3D = _chunks[k]
 	_static_count -= batch.multimesh.instance_count
 	var area: Rect2i = _vis.chunk_rect(k)
+	_build_ring_field(area)
 	var data := PackedFloat32Array()
 	# 1. the flat slab: one box per run of fogged cells in a row
 	for y in range(area.position.y, area.end.y):
@@ -270,7 +393,7 @@ func _rebuild(k: Vector2i) -> void:
 				# Motion fades step by step into the flat slab instead of stopping at one line.
 				_built[c] = true
 				var kind: float = KIND_EDGE + (1.0 - RINGS[ring - 1])
-				var h := TOP + 0.1
+				var h := _top + 0.1
 				var ph := float(c.x + c.y) * 0.11
 				if ring == 3:
 					_push(data, Vector3(c.x * 2.0, h * 0.5 - 0.1, -c.y * 2.0), Vector3(2.0, h, 2.0),
@@ -287,7 +410,7 @@ func _rebuild(k: Vector2i) -> void:
 				x1 += 1
 			for xx in range(x, x1 + 1):
 				_built[Vector2i(xx, y)] = true
-			var h := TOP + 0.1
+			var h := _top + 0.1
 			_push(data, Vector3((x + x1) * 1.0, h * 0.5 - 0.1, -y * 2.0), Vector3((x1 - x + 1) * 2.0, h, 2.0), 0.0, 0.0, 0.0, KIND_SLAB)
 			x = x1 + 1
 	# 2. the living border: bubbling cubes on the slab edge facing explored ground, and a few just outside it
@@ -308,7 +431,7 @@ func _rebuild(k: Vector2i) -> void:
 					var inward := 0.15 + _hash(c, salt + 2) * 0.6
 					var outside := i == 1
 					var off := Vector2(d) * (1.0 + s * 0.4 if outside else 1.0 - inward) + Vector2(d.y, d.x) * along
-					var py := (TOP * (0.25 + _hash(c, salt + 3) * 0.5) if outside else TOP) + s * 0.3
+					var py := (_top * (0.25 + _hash(c, salt + 3) * 0.5) if outside else _top) + s * 0.3
 					var p := Vector3(c.x * 2.0 + off.x, py, -c.y * 2.0 - off.y)
 					_push(data, p, Vector3.ONE * s, _hash(c, salt + 4), _hash(c, salt + 5), 0.0, KIND_BUBBLE)
 	batch.multimesh.instance_count = int(data.size() / STRIDE)
@@ -316,6 +439,11 @@ func _rebuild(k: Vector2i) -> void:
 		batch.multimesh.buffer = data
 	_static_count += batch.multimesh.instance_count
 
+
+
+func _rebuild(k: Vector2i) -> void:
+	_rebuild_inner(k)
+	_ring_area = Rect2i()                    # the field is only valid inside one rebuild
 
 func _push(data: PackedFloat32Array, p: Vector3, e: Vector3, phase: float, period: float, reveal: float, kind: float) -> void:
 	data.append_array(PackedFloat32Array([

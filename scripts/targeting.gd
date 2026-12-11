@@ -8,6 +8,7 @@ extends RefCounted
 ##   strongest most current HP
 ##   weakest   least current HP
 
+const RoadRoute := preload("res://scripts/world/road_route.gd")
 const POLICIES := ["first", "last", "strongest", "weakest"]
 ## Specialization UP01 (poison modes): offered to a tower whose rune applies poison.
 ##   near_threshold  most poison stacks still below the cap (closest to the threshold); ties: road order
@@ -41,7 +42,9 @@ static func choose(es: Array, policy: String):
 		"last":
 			var best = es[0]
 			for e in es:
-				if e.s < best.s or (e.s == best.s and e.eid < best.eid): best = e
+				var at := RoadRoute.progress(e)
+				var best_at := RoadRoute.progress(best)
+				if at < best_at or (at == best_at and e.eid < best.eid): best = e
 			return best
 		"strongest":
 			var best = es[0]

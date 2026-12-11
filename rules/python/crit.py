@@ -27,6 +27,11 @@ def values(world, body_id=""):
     if "crit_chance_set" in world.crit_mods:
         chance = float(world.crit_mods["crit_chance_set"])
     mult = b["mult"] + float(world.crit_mods.get("crit_mult_flat", 0.0))
+    mods = getattr(world, "mods", None)
+    if mods is not None:
+        ctx = {"body": body_id, "mechanic": str(BODIES.get(body_id or "", {}).get("mechanic", ""))}
+        chance = mods.value("crit_chance", chance, ctx)
+        mult = mods.value("crit_mult", mult, ctx)
     return {"chance": min(1.0, max(0.0, chance)), "mult": max(1.0, mult)}
 
 
@@ -45,7 +50,8 @@ def roll(world, tower_id, serial, body_id=""):
 
 def eligible(world, op, ctx):
     native = int(getattr(op, "depth", 0)) == 0 and not getattr(ctx, "mini_attack", False)
-    return native or bool(world.crit_mods.get("graft_crit", False))
+    mods = getattr(world, "mods", None)
+    return native or bool(world.crit_mods.get("graft_crit", False)) or (mods is not None and mods.has_flag("graft_crit"))
 
 
 def hit_mult(world, op, ctx):
@@ -63,7 +69,18 @@ def stack_mult(world, op, ctx):
     m = hit_mult(world, op, ctx)
     if m <= 1.0:
         return 1.0
-    return 1.0 + (m - 1.0) * float(RULES.get("dot_mult_share", 1.0)) + float(world.crit_mods.get("crit_dot", 0.0))
+    mods = getattr(world, "mods", None)
+    extra = float(world.crit_mods.get("crit_dot", 0.0)) + (mods.flat("crit_dot") if mods is not None else 0.0)
+    return 1.0 + (m - 1.0) * float(RULES.get("dot_mult_share", 1.0)) + extra
+
+
+def status_dur_mult(world, op, ctx, status):
+    sb = RULES["status_bonus"]
+    if status not in sb["statuses"] or hit_mult(world, op, ctx) <= 1.0:
+        return 1.0
+    mods = getattr(world, "mods", None)
+    inc = mods.value("crit_status", 1.0) if mods is not None else 1.0
+    return 1.0 + float(sb["dur_inc"]) * inc
 
 
 def stack_mults(v):

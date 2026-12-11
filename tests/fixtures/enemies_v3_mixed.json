@@ -1,0 +1,5 @@
+{
+  "world": "classic", "seed": 3, "duration": 24, "warmup": 0, "speed": 3,
+  "enemies": {"interval": 0.45, "kinds": ["splitter", "necromancer", "portal", "clockwright", "piper", "armadillo", "oiler", "support", "mage", "normal"], "hp": 24, "speed_mult": 0.5, "pack": 1, "start_s": 1.0},
+  "towers": [{"recipe": "stone3", "at": 4.0}, {"recipe": "blood2", "at": 6.0}]
+}

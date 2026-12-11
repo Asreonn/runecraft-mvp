@@ -16,7 +16,8 @@ func run(g, t) -> void:
 	g._spawn("normal",6.5,1)
 	var ally=g.enemies.back()
 	ally.hp=ally.max_hp*0.5
-	t.check(source.support.period==1 and source.stones==1,"spawn copies support behavior and normal stone default")
+	# ENEMIES_V3 §8 (4 Dec): a kind's built-in default supplies stones the data leaves out (Agnes: 2)
+	t.check(source.support.period==1 and source.stones==int(preload("res://scripts/enemy.gd").DEFAULT_TYPES.support.get("stones", 1)),"spawn copies support behavior and the kind's stone default")
 	g.paused=false; g.countdown=1000
 	source.support_next_at=g.now
 	var before: float=ally.hp

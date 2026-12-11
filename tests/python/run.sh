@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname -- "${BASH_SOURCE[0]}")/../.."
-mkdir -p tests/artifacts
+mkdir -p tests/artifacts/python-userdata/{data,config,cache}
+export XDG_DATA_HOME="$PWD/tests/artifacts/python-userdata/data"
+export XDG_CONFIG_HOME="$PWD/tests/artifacts/python-userdata/config"
+export XDG_CACHE_HOME="$PWD/tests/artifacts/python-userdata/cache"
+export TMPDIR="$PWD/tests/artifacts"
 export PYTHONDONTWRITEBYTECODE=1
-python3 tests/python/test_penpot_pipeline.py 2>&1 | tee tests/artifacts/python-penpot-pipeline.log
+python3 tests/python/test_balance_calc.py 2>&1 | tee tests/artifacts/python-balance-calc.log
+python3 -m unittest discover -s tools/asset_factory_2d/tests -t tools 2>&1 | tee tests/artifacts/python-factory2d.log
 python3 tests/python/test_phase2_runner.py 2>&1 | tee tests/artifacts/python-phase2-runner.log
 python3 tests/python/test_phase2_interactions.py 2>&1 | tee tests/artifacts/python-phase2-interactions.log
 python3 tests/python/test_phase2_counter_deliveries.py 2>&1 | tee tests/artifacts/python-phase2-counter-deliveries.log
@@ -14,6 +19,7 @@ python3 tests/python/test_phase2_v2_scaling.py 2>&1 | tee tests/artifacts/python
 python3 tests/python/test_host_grade_scale.py 2>&1 | tee tests/artifacts/python-host-grade-scale.log
 python3 tests/python/test_phase2_shield_events.py 2>&1 | tee tests/artifacts/python-phase2-shield-events.log
 python3 tests/python/test_enemy_v2.py 2>&1 | tee tests/artifacts/python-enemy-v2.log
+python3 tests/python/test_enemies_v3.py 2>&1 | tee tests/artifacts/python-enemies-v3.log
 python3 tests/python/test_phase2_counters.py 2>&1 | tee tests/artifacts/python-phase2-counters.log
 python3 tests/python/test_phase2_control.py 2>&1 | tee tests/artifacts/python-phase2-control.log
 python3 tests/python/test_phase2_policy.py 2>&1 | tee tests/artifacts/python-phase2-policy.log
@@ -36,16 +42,17 @@ python3 tests/python/test_crafting_v4.py 2>&1 | tee tests/artifacts/python-craft
 python3 tests/python/test_crafting_v4_130_matrix.py 2>&1 | tee tests/artifacts/python-crafting-v4-130-matrix.log
 python3 tests/python/test_crafting_v3.py 2>&1 | tee tests/artifacts/python-crafting-v3.log
 python3 tests/python/test_mechanics.py | tee tests/artifacts/python-mechanics.log
+python3 tests/python/test_summon_decay.py 2>&1 | tee tests/artifacts/python-summon-decay.log
 python3 tests/python/test_golem_defense.py 2>&1 | tee tests/artifacts/python-golem-defense.log
 python3 tests/python/test_meteor_graft.py 2>&1 | tee tests/artifacts/python-meteor-graft.log
 python3 tests/python/test_mechanics_v3.py 2>&1 | tee tests/artifacts/python-mechanics-v3.log
 python3 tests/python/test_vnext_sim.py 2>&1 | tee tests/artifacts/python-vnext-sim.log
+python3 tests/python/test_water_rework.py 2>&1 | tee tests/artifacts/python-water-rework.log
 python3 tests/python/test_vn3_odds.py 2>&1 | tee tests/artifacts/python-vn3-odds.log
 python3 tools/vn3/quality_parity_fixture.py --check 2>&1 | tee tests/artifacts/python-vn3-quality-fixture.log
 python3 tests/python/test_field_events.py 2>&1 | tee tests/artifacts/python-field-events.log
 python3 tests/python/test_monotone_v2.py | tee tests/artifacts/python-monotone.log
-# This is the only unguarded engine caller in the Python suite. Graft modes below
-# already takes this lock itself; wrapping the whole suite would deadlock it.
+# Compiler parity inherits this lock. Other engine-backed tests take the lock themselves.
 flock /home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock timeout 1200 nice -n 10 python3 tests/python/compiler_parity.py | tee tests/artifacts/python-parity.log
 
 python3 tests/python/test_graft_modes.py 2>&1 | tee tests/artifacts/python-graft-modes.log
@@ -60,9 +67,12 @@ python3 tests/python/test_meta_fire.py 2>&1 | tee tests/artifacts/python-meta-fi
 python3 tests/python/test_meta_poison.py 2>&1 | tee tests/artifacts/python-meta-poison.log
 python3 tests/python/test_meta_craft.py 2>&1 | tee tests/artifacts/python-meta-craft.log
 python3 tests/python/test_meta_artifacts.py 2>&1 | tee tests/artifacts/python-meta-artifacts.log
+python3 tests/python/test_v3_stats.py 2>&1 | tee tests/artifacts/python-v3-stats.log
+python3 tests/python/test_playtest_1209.py 2>&1 | tee tests/artifacts/python-playtest-1209.log
 python3 tests/python/test_vfx_capture.py 2>&1 | tee tests/artifacts/python-vfx-capture.log
 python3 tests/python/test_vfx_sheets.py 2>&1 | tee tests/artifacts/python-vfx-sheets.log
 python3 tests/python/test_vfx_clock_runtime.py 2>&1 | tee tests/artifacts/python-vfx-clock-runtime.log
 
 python3 tests/python/test_vfx_status_atlas.py 2>&1 | tee tests/artifacts/python-vfx-status-atlas.log
+python3 tests/python/test_vfx_kits.py 2>&1 | tee tests/artifacts/python-vfx-kits.log
 python3 tests/python/test_vfx_cli_selection.py 2>&1 | tee tests/artifacts/python-vfx-cli-selection.log

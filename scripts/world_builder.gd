@@ -8,17 +8,25 @@ extends RefCounted
 const GLB := preload("res://scripts/glb.gd")
 const VoxelSnap := preload("res://scripts/voxel_snap.gd")
 const GridCoords := preload("res://scripts/world/grid_coords.gd")
+const RunV3 := preload("res://scripts/run_v3.gd")
+const MaterialKeep := preload("res://scripts/material_keep.gd")
 const TILE := GridCoords.TILE
 const VOX := GridCoords.VOX
 const LEVEL_H := GridCoords.LEVEL_H
+static var _skirt_mats: Dictionary = {}
+static var _prop_rel_cache: Dictionary = {}
 
 var root: Node3D
+const RoadRoute := preload("res://scripts/world/road_route.gd")
 var curve := Curve3D.new()
+var camp_curves: Array[Curve3D] = []
+var road_curves: Array[Curve3D] = []
 var buildable: Dictionary = {}        # Vector2i -> true
 var small_props: Dictionary = {}      # Vector2i -> Array[Node3D] (removed when building)
 var path_set: Dictionary = {}
 var levels: Dictionary = {}           # Vector2i -> int (map + apron)
 var castle_node: Node3D
+var castle_modules: Array[Node3D] = []
 var castle_pos := Vector3.ZERO
 var bounds := Rect2()                 # XZ rectangle covered by tiles (map + apron)
 var _mm: Dictionary = {}              # "mesh_id" -> {mesh, xforms: Array[Transform3D]}
@@ -58,27 +66,20 @@ func build(m: Dictionary, parent: Node3D, v = null) -> void:
 	root = Node3D.new()
 	root.name = "World"
 	parent.add_child(root)
-	for t in m.tiles:
-		levels[t.cell] = int(t.get("level", 0))
-	for t in m.get("apron_tiles", []):
-		levels[t.cell] = int(t.get("level", 0))
+	prepare_grid(m, v)
 	if v != null:
 		_build_large(m, v)
 		return
+	var biome_id := _biome_id(m)
 	var tiles := Node3D.new(); tiles.name = "Tiles"; root.add_child(tiles)
 	for t in m.tiles:
-		var n := GLB.instance("tiles/%s.glb" % t.id)
+		var n := GLB.instance(_tile_rel(biome_id, str(t.id)))
 		n.position = cell_to_world(t.cell)
 		n.rotation_degrees.y = t.rot * 90.0
 		tiles.add_child(n)
-	for c in m.path:
-		path_set[c] = true
-	for c in m.buildable:
-		buildable[c] = true
-		buildable_all[c] = true
 	var props := Node3D.new(); props.name = "Props"; root.add_child(props)
 	for p in m.props:
-		var n := GLB.instance("props/%s.glb" % p.id)
+		var n := GLB.instance(_prop_rel(biome_id, str(p.id)))
 		n.transform = prop_xform(p)
 		props.add_child(n)
 		VoxelSnap.node(n)
@@ -88,26 +89,51 @@ func build(m: Dictionary, parent: Node3D, v = null) -> void:
 			small_props[p.cell].append(n)
 	# apron: batched
 	for t in m.get("apron_tiles", []):
-		_batch("tiles/%s.glb" % t.id, Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), cell_to_world(t.cell)))
+		_batch(_tile_rel(biome_id, str(t.id)), Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), cell_to_world(t.cell)))
 	for p in m.get("apron_props", []):
-		_batch("props/%s.glb" % p.id, prop_xform(p))
+		_batch(_prop_rel(biome_id, str(p.id)), prop_xform(p))
 	_flush_batches()
 	var ap: int = int(m.get("apron", 0))
 	var sz: Vector2i = m.size
 	bounds = Rect2(-ap * TILE - TILE * 0.5, -(sz.y + ap - 1) * TILE - TILE * 0.5, (sz.x + 2 * ap) * TILE, (sz.y + 2 * ap) * TILE)
-	_build_curve(m.path)
-	_build_castle(m.path)
-	_add_skirt()
+	_build_castle(m)
+	_add_skirt(biome_id)
+
+
+## Build the logical grid and curve without constructing presentation nodes.
+func prepare_grid(m: Dictionary, v = null) -> void:
+	vis = v
+	for t in m.tiles:
+		levels[t.cell] = int(t.get("level", 0))
+	for t in m.get("apron_tiles", []):
+		levels[t.cell] = int(t.get("level", 0))
+	if m.has("road_net"):
+		path_set = m.road_net.masks.duplicate()
+		for camp: Dictionary in m.road_net.camps:
+			camp_curves.append(RoadRoute.create(m.road_net.routes[camp.route], camp.road))
+		for road: Dictionary in m.road_net.roads:
+			var route: Array = road.principal.duplicate()
+			route.reverse()
+			road_curves.append(RoadRoute.create(route, road.id))
+		curve = road_curves[0]
+	else:
+		for c in m.path:
+			path_set[c] = true
+	for c in m.buildable:
+		buildable_all[c] = true
+		if v == null or v.is_explored(c):
+			buildable[c] = true
+	if m.has("road_net"):
+		return
+	if v == null:
+		_build_curve(m.path)
+	else:
+		for c in m.path:                    # large maps have no apron lead-in
+			curve.add_point(cell_to_world(c))
+		curve.bake_interval = 0.1
 
 
 func _build_large(m: Dictionary, v) -> void:
-	vis = v
-	for c in m.path:
-		path_set[c] = true
-	for c in m.buildable:
-		buildable_all[c] = true
-		if vis.is_explored(c):
-			buildable[c] = true
 	terrain = preload("res://scripts/world/terrain_view.gd").new()
 	terrain.name = "Terrain"
 	root.add_child(terrain)
@@ -115,12 +141,8 @@ func _build_large(m: Dictionary, v) -> void:
 	var ap: int = int(m.get("apron", 0))
 	var sz: Vector2i = m.size
 	bounds = Rect2(-ap * TILE - TILE * 0.5, -(sz.y + ap - 1) * TILE - TILE * 0.5, (sz.x + 2 * ap) * TILE, (sz.y + 2 * ap) * TILE)
-	curve.clear_points()
-	for c in m.path:                       # the route starts inside the map: no apron lead-in
-		curve.add_point(cell_to_world(c))
-	curve.bake_interval = 0.1
-	_build_castle(m.path)
-	_add_skirt()
+	_build_castle(m)
+	_add_skirt(_biome_id(m))
 
 
 ## `buildable` = generator-buildable ∩ explored (large world) ∖ occupied. These three are its only writers
@@ -198,34 +220,184 @@ func _build_curve(path: Array) -> void:
 	curve.bake_interval = 0.1
 
 
-func _build_castle(path: Array) -> void:
-	var last: Vector2i = path[path.size() - 1]
+func _build_castle(m: Dictionary) -> void:
+	var path: Array = m.path
+	var last: Vector2i = m.castle
 	var prev: Vector2i = path[path.size() - 2]
-	var d := cell_to_world(prev) - cell_to_world(last)
+	var d := cell_to_world(prev) - cell_to_world(path[-1])
 	d = d.normalized()
+	if m.has("v3"):
+		_build_castle5(m)
+		return
+	if m.has("road_net"):
+		_build_castle4(m)
+		return
 	# VN3 (user 2026-11-19): the castle in the new structure language (structures_v2.py castle2), floating rune crystal
 	castle_node = GLB.instance("props/v2/castle2.glb")
 	preload("res://scripts/structure_dressing.gd").attach_idle(castle_node, "v2/castle2")
 	# gate is on the model's -X side: turn it towards the incoming path, push the keep back a little
 	castle_node.rotation.y = atan2(d.z, -d.x)
-	castle_pos = cell_to_world(last) - d * 0.9
+	castle_pos = cell_to_world(last) if m.has("road_net") else cell_to_world(last) - d * 0.9
 	castle_node.position = castle_pos
-	castle_node.scale = Vector3.ONE * 1.05
+	castle_node.scale = Vector3.ONE * 1.18
 	root.add_child(castle_node)
 	VoxelSnap.node(castle_node)
 
 
-func _add_skirt() -> void:
+## Castle v5 (user 2026-12-08: compact single-gate keep for Run v3 strip maps): one gate facing the incoming road,
+## 4 blue-roofed corner towers, central keep with floating crystal, and a compact market plaza tile on the
+## camera-facing front flank of the radius-2 compound (read by scripts/merchants.gd).
+const CASTLE5_MARKET_DIST := 2
+
+static func castle5_gate_dir(m: Dictionary) -> Vector2i:
+	var c: Vector2i = m.castle
+	var path: Array = m.get("path", [])
+	if path.size() >= 2:
+		var step: Vector2i = Vector2i(path[path.size() - 2]) - c
+		if absi(step.x) + absi(step.y) == 1:
+			return step
+	return Vector2i(-1, 0)
+
+
+static func castle5_market_cell(m: Dictionary) -> Vector2i:
+	var c: Vector2i = m.castle
+	var g := castle5_gate_dir(m)
+	var side_a := Vector2i(-g.y, g.x)
+	var side_b := -side_a
+	var a := c + (g + side_a) * CASTLE5_MARKET_DIST
+	var b := c + (g + side_b) * CASTLE5_MARKET_DIST
+	# Prefer the camera-facing front quadrant (+x, -y in cell coords = world +X, +Z).
+	return a if (a.x - a.y) >= (b.x - b.y) else b
+
+
+func _build_castle5(m: Dictionary) -> void:
+	var c: Vector2i = m.castle
+	var g := castle5_gate_dir(m)
+	var d := Vector3(float(g.x), 0.0, float(-g.y)).normalized()
+	var bid := _biome_id(m)
+	var rel := "props/v2/castle5.glb"
+	if bid != RunV3.default_biome():
+		var b_rel := "props/v2/castle5_%s.glb" % bid
+		if FileAccess.file_exists("res://assets/" + b_rel):
+			rel = b_rel
+	castle_node = GLB.instance(rel)
+	castle_node.set_meta("model_rel", rel)
+	preload("res://scripts/structure_dressing.gd").attach_idle(castle_node, "v2/castle5")
+	# Gate is on model -X: exact quarter turn so -X faces the incoming strip road.
+	castle_node.rotation.y = atan2(d.z, -d.x)
+	castle_pos = cell_to_world(c)
+	castle_node.position = castle_pos
+	root.add_child(castle_node)
+	VoxelSnap.node(castle_node)
+	_castle_piece("castle5_plaza", cell_to_world(castle5_market_cell(m)), 0.0)
+	if terrain != null and terrain.has_method("clear_decor") and m.has("road_net"):
+		for cell in m.road_net.get("compound", []):
+			clear_decor(cell)
+
+
+## Castle v4 (user 2026-12-03: "redo the castle for the 4 roads; place the castle merchant accordingly"): a 4-fold
+## symmetric core with a gate on every road axis (production/units/pipeline/castle4.py), and four modules in the diagonal
+## quadrants between the roads, inside the unbuildable compound. The camera-facing quadrant (cell +x, -y) is the market
+## plaza the castle merchant's stall stands on (CASTLE_MARKET_OFFSET, read by scripts/merchants.gd).
+const CASTLE_MARKET_OFFSET := Vector2i(3, -3)
+## Castle town (user 2026-12-03: "draw an outer wall around the castle and small houses between it and the castle, so
+## it looks like a castle people live in"): town quarters in the four diagonal quadrants (world direction -> model),
+## an outer curtain wall at CASTLE_WALL_D world units with corner towers and a gate over each road.
+const CASTLE_QUARTERS := {Vector2(1, 1): "castle4_q_market", Vector2(-1, -1): "castle4_q_watch",
+	Vector2(-1, 1): "castle4_q_smithy", Vector2(1, -1): "castle4_q_store"}
+const CASTLE_QUARTER_D := 4.9          # quarter centre along each axis (its canvas spans 1.3 .. 8.5 u)
+const CASTLE_WALL_D := 8.8
+const CASTLE_WALL_SEG := 4.76          # wall segment centre along its side (segments span 1.4 .. 8.1 u)
+
+func _build_castle4(m: Dictionary) -> void:
+	var c: Vector2i = m.castle
+	castle_node = GLB.instance("props/v2/castle4.glb")
+	preload("res://scripts/structure_dressing.gd").attach_idle(castle_node, "v2/castle4")
+	castle_pos = cell_to_world(c)
+	castle_node.position = castle_pos
+	root.add_child(castle_node)
+	VoxelSnap.node(castle_node)
+	for dir: Vector2 in CASTLE_QUARTERS:
+		# the quarter canvas' origin corner (local -X, +Z) must face the castle: pick the quarter turn that does it
+		var want := -dir
+		var yaw := 0.0
+		for k in 4:
+			var th := k * PI * 0.5
+			var v := Vector2(-cos(th) + sin(th), sin(th) + cos(th))
+			if v.dot(want) > 1.9:
+				yaw = th
+				break
+		_castle_piece(str(CASTLE_QUARTERS[dir]), castle_pos + Vector3(dir.x, 0, dir.y) * CASTLE_QUARTER_D, yaw)
+	# outer wall: local -Z is a piece's outside
+	var sides := [[Vector3(0, 0, -1), 0.0], [Vector3(0, 0, 1), PI], [Vector3(1, 0, 0), -PI * 0.5], [Vector3(-1, 0, 0), PI * 0.5]]
+	for sd in sides:
+		var out: Vector3 = sd[0]
+		var along := Vector3(out.z, 0, -out.x)
+		_castle_piece("castle4_gate", castle_pos + out * CASTLE_WALL_D, sd[1])
+		for sgn in [-1.0, 1.0]:
+			_castle_piece("castle4_wall", castle_pos + out * CASTLE_WALL_D + along * CASTLE_WALL_SEG * sgn, sd[1])
+	for dx in [-1.0, 1.0]:
+		for dz in [-1.0, 1.0]:
+			_castle_piece("castle4_corner", castle_pos + Vector3(dx, 0, dz) * CASTLE_WALL_D, 0.0)
+	if terrain != null and terrain.has_method("clear_decor") and m.has("road_net"):
+		for cell in m.road_net.get("compound", []):
+			clear_decor(cell)
+
+
+func _castle_piece(model: String, at: Vector3, yaw: float) -> void:
+	var n := GLB.instance("props/v2/%s.glb" % model)
+	n.name = model
+	n.position = at
+	n.rotation.y = yaw
+	root.add_child(n)
+	castle_modules.append(n)
+	VoxelSnap.node(n)
+
+
+static func _biome_id(m: Dictionary) -> String:
+	var v3: Variant = m.get("v3")
+	if v3 is Dictionary and v3.has("biome"):
+		return RunV3.normalize_biome(str(v3.biome))
+	return RunV3.default_biome()
+
+
+static func _tile_rel(biome_id: String, tile_id: String) -> String:
+	var base := tile_id.trim_suffix("_b")
+	if biome_id == "meadow":
+		return "tiles/%s.glb" % base
+	var prefix := str(RunV3.biome_def(biome_id).get("tiles_prefix", "tiles/"))
+	return "%s%s.glb" % [prefix, base]
+
+
+static func _prop_rel(biome_id: String, prop_id: String) -> String:
+	if biome_id == "meadow" or prop_id.begins_with("v3_"):
+		return "props/%s.glb" % prop_id
+	var key := "%s|%s" % [biome_id, prop_id]
+	if _prop_rel_cache.has(key):
+		return str(_prop_rel_cache[key])
+	var prefix := str(RunV3.biome_def(biome_id).get("props_prefix", "props/"))
+	var cand := "%s%s.glb" % [prefix, prop_id]
+	var out := cand if FileAccess.file_exists("res://assets/" + cand) else ("props/%s.glb" % prop_id)
+	_prop_rel_cache[key] = out
+	return out
+
+
+func _add_skirt(biome_id: String = "meadow") -> void:
 	# Soil stays below the lowest terrain plane; the sun points down, so its shadow
-	# cannot reach an above-ground receiver.
+	# cannot reach an above-ground receiver. Reuse one kept StandardMaterial3D per biome.
 	var mi := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = Vector3(bounds.size.x, 1.4, bounds.size.y)
 	mi.mesh = bm
 	mi.name = "SoilSkirt"
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color("#8A5E36")
+	var m: StandardMaterial3D = _skirt_mats.get(biome_id)
+	if m == null:
+		m = StandardMaterial3D.new()
+		var hex := str(RunV3.biome_def(biome_id).get("shader", {}).get("skirt_color", "#8A5E36"))
+		m.albedo_color = Color(hex)
+		_skirt_mats[biome_id] = m
+		MaterialKeep.keep(m)
 	mi.material_override = m
 	mi.position = Vector3(bounds.get_center().x, -0.86, bounds.get_center().y)
 	root.add_child(mi)

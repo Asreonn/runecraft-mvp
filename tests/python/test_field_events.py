@@ -1,4 +1,4 @@
-"""Infrastructure-only field lifecycle regressions; no shipped rune is rewired."""
+"""Field lifecycle invariants and SUMMON-REWORK owner-fed single discharge."""
 import copy
 import sys
 import unittest
@@ -191,6 +191,66 @@ class FieldEvents(unittest.TestCase):
                 w.remove_field(f, reason)
             self.assertAlmostEqual(w.stats['damage'], expected)
 
+    def test_field_charge_cap_is_one_shot_across_members(self):
+        w = self.world(4)
+        for e in w.enemies:
+            e.x = 0
+        op = resolver.Op('charged', 'CreateGroundField',
+                         dict(r=.1, dur=10, kind='lava_pool', native=[],
+                              field_charge_cap=3, merge_owner_cell=True), 'volcano', 5, 0, [])
+        op.slots = {'field_enter':[self.damage()], 'field_exit':[self.damage()]}
+        op.slot_meta = {carrier:{'carrier':carrier} for carrier in op.slots}
+        w.make_field(0, op, sim.Ctx(0, {'left':10}))
+        f = w.fields[0]
+        damaged = [e for e in w.enemies if e.hp < e.max_hp]
+        self.assertEqual(f.field_charge, 0)
+        self.assertTrue(f.field_discharged)
+        self.assertEqual(w.stats['field.discharge'], 1)
+        self.assertEqual(len(damaged), 1)
+        self.assertEqual(w.field_event_counts['field_enter'], 4)
+
+    def test_owner_events_feed_once_and_field_children_cannot_feed(self):
+        w = self.world()
+        e = w.enemies[0]
+        e.armor = 0
+        f = self.field(w, field_charge_cap=3, merge_owner_cell=True)
+        payload = [self.damage()]
+        contact = sim.Ctx(valid_hit_uid='one.contact')
+        w.run_event(payload, e, e.x, contact)
+        w.run_event(payload, e, e.x, contact)
+        w.run_event(payload, e, e.x, sim.Ctx(tower=999))
+        self.assertEqual(f.field_charge, 1)
+        w.run_event(payload, e, e.x, w.child_ctx(sim.Ctx(field_id=f.instance_id), 1, 1))
+        self.assertEqual(f.field_charge, 1)
+        f.event_ops['field_enter'] = payload
+        w.run_event(payload, e, e.x, sim.Ctx())
+        w.run_event(payload, e, e.x, sim.Ctx())
+        self.assertEqual(f.field_charge, 3)
+        self.assertTrue(f.field_discharged)
+        self.assertEqual(w.stats['field.discharge'], 1)
+        after = w.stats['damage_capped']
+        w.run_event(payload, e, e.x, sim.Ctx())
+        self.assertAlmostEqual(w.stats['damage_capped'] - after, 1)
+
+    def test_owner_cell_merge_refreshes_without_resetting_charge(self):
+        w = self.world()
+        def field(uid, dur):
+            op = resolver.Op(uid, 'CreateGroundField',
+                             dict(r=.1, dur=dur, kind='lava_pool', native=[],
+                                  field_charge_cap=3, merge_owner_cell=True), 'volcano', 5, 0, [])
+            op.slots = {'field_enter':[]}
+            op.slot_meta = {'field_enter':{'carrier':'field_enter'}}
+            w.make_field(0, op, sim.Ctx(0, {'left':10}))
+        field('pool_a', 2)
+        f = w.fields[0]
+        f.field_charge = 2
+        f.left = 1
+        field('pool_b', 20)
+        self.assertEqual(len(w.fields), 1)
+        self.assertEqual(f.left, 20)
+        self.assertEqual(f.field_charge, 2)
+        self.assertEqual(len(f.event_entries['field_enter']), 2)
+
     def test_push_only_classifies_the_moved_actor(self):
         w = self.world(2)
         f = self.field(w)
@@ -215,8 +275,7 @@ class FieldEvents(unittest.TestCase):
         w = self.world()
         e = w.enemies[0]
         w.apply_status(e, burn, sim.Ctx(0, {'left':10}))
-        self.assertEqual(w.stats['damage'], 0)
-        w.move(e, float(burn.params["trail_r"]) + 0.05, False)
+        # 2026-11-24 (user): a burning enemy leaves the trail unconditionally — the first piece is born at ignition
         self.assertEqual(len(w.fields), 1)
         f = w.fields[0]
         self.assertEqual(f.kind, 'fire_trail')

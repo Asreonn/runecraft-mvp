@@ -182,17 +182,6 @@
       ],
       "status": "implemented"
     },
-    "heal_suppression": {
-      "source": "scripts/enemy_support.gd heal_suppression",
-      "trigger": "heal",
-      "hooks": [
-        "monitor support cast -> suppressed fizzle on poisoned allies"
-      ],
-      "layers": [
-        "events.support_suppressed"
-      ],
-      "status": "implemented"
-    },
     "contagion": {
       "source": "scripts/combat.gd kill poison contagion",
       "trigger": "death",
@@ -229,28 +218,6 @@
       "layers": [
         "water.status",
         "water.onset"
-      ],
-      "status": "implemented"
-    },
-    "push": {
-      "source": "scripts/combat.gd push",
-      "trigger": "forced_move",
-      "hooks": [
-        "push"
-      ],
-      "layers": [
-        "water.push (spray + wave decal)"
-      ],
-      "status": "implemented"
-    },
-    "wave": {
-      "source": "scripts/combat.gd propagate AreaImpact (water)",
-      "trigger": "impact_area",
-      "hooks": [
-        "area"
-      ],
-      "layers": [
-        "water.area (ripples, rising band, spray, wet splat)"
       ],
       "status": "implemented"
     },
@@ -663,19 +630,6 @@
       "status": "implemented",
       "note": "vNext 2026-11-09"
     },
-    "backflow": {
-      "source": "scripts/combat.gd propagate Replay (scheduled 0.8 s)",
-      "trigger": "impact_hit",
-      "hooks": [
-        "area 0.4 at replay",
-        "deal accents"
-      ],
-      "layers": [
-        "water.area"
-      ],
-      "status": "implemented",
-      "note": "vNext 2026-11-09"
-    },
     "fracture_line": {
       "source": "scripts/combat.gd propagate Line",
       "trigger": "retarget",
@@ -897,6 +851,53 @@
       ],
       "status": "implemented",
       "notes": "Base runtime hooks and existing assets wired; GPU readability, full Wind art and visual approval remain pending."
+    },
+    "hydrostatic_head": {
+      "source": "scripts/combat.gd direct-hit head reader (combat_statuses head ramp under wet)",
+      "trigger": "impact_hit",
+      "hooks": [
+        "monitor status wet"
+      ],
+      "layers": [
+        "water.status"
+      ],
+      "status": "implemented",
+      "note": "2026-12-02: head has no separate visual; the wet status monitor shows the target"
+    },
+    "decompression": {
+      "source": "scripts/combat.gd _decompress",
+      "trigger": "decompression_splash",
+      "hooks": [
+        "area r 0.7 at the target"
+      ],
+      "layers": [
+        "<hit element>.area"
+      ],
+      "status": "implemented",
+      "note": "2026-12-02 Water grafts"
+    },
+    "pressure_wave": {
+      "source": "scripts/combat.gd _decompress (spread_head)",
+      "trigger": "decompression_splash",
+      "hooks": [
+        "area r 1.2 at the target"
+      ],
+      "layers": [
+        "<hit element>.area"
+      ],
+      "status": "implemented",
+      "note": "2026-12-02 Water grafts"
+    },
+    "corrosion": {
+      "source": "scripts/combat_statuses.gd acid_shred (poison G3 Corrosion)",
+      "trigger": "hit",
+      "hooks": [
+        "combat status apply -> vfx.ability corrosion on the target while acid shred stacks"
+      ],
+      "layers": [
+        "poison.corrosion"
+      ],
+      "status": "implemented"
     }
   },
   "statuses": {
@@ -925,7 +926,18 @@
     "imprint": "monitor runtime element + imprint rings (harmless host carrier)",
     "guard": "NOT ACTIVE: summon health bar shows reduced damage",
     "held": "NOT ACTIVE: stun stars (held uses stun_until)",
-    "death_watch": "NOT ACTIVE: its death fragments use shard VFX"
+    "death_watch": "NOT ACTIVE: its death fragments use shard VFX",
+    "heal_suppression": {
+      "source": "scripts/enemy_support.gd heal_suppression (poison's built-in heal cut since 9 Dec 2026; its G3 ability slot is now corrosion)",
+      "trigger": "heal",
+      "hooks": [
+        "monitor support cast -> suppressed fizzle on poisoned allies"
+      ],
+      "layers": [
+        "events.support_suppressed"
+      ],
+      "status": "implemented"
+    }
   },
   "enemies": {
     "normal": {
@@ -968,23 +980,26 @@
     },
     "support": {
       "abilities": [
-        "heal pulse",
-        "status shorten",
-        "armor/control buff"
+        "blessed aura (2 tiles, regen + armor)"
       ],
       "hooks": [
-        "support_cast true-radius wave",
-        "support_heal / support_suppressed per ally",
-        "support_buff status motes"
+        "enemy_fx.enemy_aura blessed (gold ground ring, motes)",
+        "status badge blessed",
+        "spawn",
+        "death by cause",
+        "castle_hit"
       ]
     },
     "mage": {
       "abilities": [
-        "haste aura"
+        "marching aura (2 tiles, haste + control resist)"
       ],
       "hooks": [
-        "true-radius dashed aura ring",
-        "haste motes on hasted allies"
+        "enemy_fx.enemy_aura marching (drum-beat pulse ring)",
+        "status badge marching",
+        "spawn",
+        "death by cause",
+        "castle_hit"
       ]
     },
     "shielded": {
@@ -996,6 +1011,108 @@
         "shield hit accent",
         "shield break shatter + combat burst"
       ]
+    },
+    "splitter": {
+      "abilities": [],
+      "hooks": [
+        "split_burst 1.0 + 2 Mudlings",
+        "spawn",
+        "death by cause",
+        "castle_hit"
+      ],
+      "note": "ENEMIES_V3 cues via scripts/vfx/enemy_fx.gd, wired in scripts/enemy_v3_runtime.gd (4 Dec)"
+    },
+    "mudling": {
+      "abilities": [],
+      "hooks": [
+        "split_burst 0.6 + 2 Mudlets",
+        "spawn",
+        "death by cause",
+        "castle_hit"
+      ],
+      "note": "ENEMIES_V3 cues via scripts/vfx/enemy_fx.gd, wired in scripts/enemy_v3_runtime.gd (4 Dec)"
+    },
+    "mudlet": {
+      "abilities": [],
+      "hooks": [
+        "split_burst 0.35",
+        "spawn",
+        "death by cause",
+        "castle_hit"
+      ],
+      "note": "ENEMIES_V3 cues via scripts/vfx/enemy_fx.gd, wired in scripts/enemy_v3_runtime.gd (4 Dec)"
+    },
+    "necromancer": {
+      "abilities": [],
+      "hooks": [
+        "cast_pose (sigil + grave dust) during the summon pause",
+        "raise per Rattle",
+        "spawn",
+        "death by cause",
+        "castle_hit"
+      ],
+      "note": "ENEMIES_V3 cues via scripts/vfx/enemy_fx.gd, wired in scripts/enemy_v3_runtime.gd (4 Dec)"
+    },
+    "rattle": {
+      "abilities": [],
+      "hooks": [
+        "raise (dirt burst)",
+        "spawn",
+        "death by cause",
+        "castle_hit"
+      ],
+      "note": "ENEMIES_V3 cues via scripts/vfx/enemy_fx.gd, wired in scripts/enemy_v3_runtime.gd (4 Dec)"
+    },
+    "portal": {
+      "abilities": [],
+      "hooks": [
+        "portal_pair IN/OUT on death",
+        "portal_jump per relocated enemy",
+        "spawn",
+        "death by cause",
+        "castle_hit"
+      ],
+      "note": "ENEMIES_V3 cues via scripts/vfx/enemy_fx.gd, wired in scripts/enemy_v3_runtime.gd (4 Dec)"
+    },
+    "clockwright": {
+      "abilities": [],
+      "hooks": [
+        "tower_stop clock ring per stopped tower",
+        "spawn",
+        "death by cause",
+        "castle_hit"
+      ],
+      "note": "ENEMIES_V3 cues via scripts/vfx/enemy_fx.gd, wired in scripts/enemy_v3_runtime.gd (4 Dec)"
+    },
+    "piper": {
+      "abilities": [],
+      "hooks": [
+        "tower_slow note wisps on / off",
+        "spawn",
+        "death by cause",
+        "castle_hit"
+      ],
+      "note": "ENEMIES_V3 cues via scripts/vfx/enemy_fx.gd, wired in scripts/enemy_v3_runtime.gd (4 Dec)"
+    },
+    "armadillo": {
+      "abilities": [],
+      "hooks": [
+        "first_hit_curl dust ring",
+        "spawn",
+        "death by cause",
+        "castle_hit"
+      ],
+      "note": "ENEMIES_V3 cues via scripts/vfx/enemy_fx.gd, wired in scripts/enemy_v3_runtime.gd (4 Dec)"
+    },
+    "oiler": {
+      "abilities": [],
+      "hooks": [
+        "zone oil slick on death",
+        "spawn",
+        "death by cause",
+        "castle_hit"
+      ],
+      "note": "ENEMIES_V3 cues via scripts/vfx/enemy_fx.gd, wired in scripts/enemy_v3_runtime.gd (4 Dec)"
     }
   },
   "tower_classes": {

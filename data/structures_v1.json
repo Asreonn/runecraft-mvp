@@ -8,7 +8,8 @@
         2,
         2
       ],
-      "handler": "tribe"
+      "handler": "tribe",
+      "placement": {"anchor": "roadside", "dist_min": 7, "dist_max": 52, "per_map": 2}
     },
     "altar": {
       "weight": 1,
@@ -16,7 +17,8 @@
         2,
         2
       ],
-      "handler": "altar"
+      "handler": "altar",
+      "placement": {"anchor": "junction", "dist_min": 3, "dist_max": 52, "per_map": 1}
     },
     "caravan": {
       "weight": 1,
@@ -24,7 +26,8 @@
         2,
         1
       ],
-      "handler": "caravan"
+      "handler": "caravan",
+      "placement": {"anchor": "roadside", "dist_min": 6, "dist_max": 52, "per_map": 2}
     },
     "cave": {
       "weight": 1,
@@ -32,7 +35,8 @@
         2,
         2
       ],
-      "handler": "cave"
+      "handler": "cave",
+      "placement": {"anchor": "branch_end", "dist_min": 9, "dist_max": 52, "per_map": 1}
     },
     "runestone": {
       "weight": 1,
@@ -40,8 +44,35 @@
         1,
         1
       ],
-      "handler": "runestone"
+      "handler": "runestone",
+      "placement": {"anchor": "dead_end", "dist_min": 9, "dist_max": 52, "per_map": 1}
+    },
+    "watchtower": {
+      "weight": 1,
+      "roads_only": true,
+      "roads_min_revision": 2,
+      "footprint": [
+        1,
+        1
+      ],
+      "handler": "watchtower",
+      "placement": {"anchor": "roadside", "dist_min": 6, "dist_max": 48, "per_map": 1}
+    },
+    "forge": {
+      "weight": 1,
+      "roads_only": true,
+      "roads_min_revision": 2,
+      "footprint": [
+        2,
+        1
+      ],
+      "handler": "forge",
+      "placement": {"anchor": "roadside", "dist_min": 5, "dist_max": 48, "per_map": 1}
     }
+  },
+  "merchant": {
+    "footprint": [1, 1],
+    "placement": {"anchor": "roadside", "dist_min": 4, "dist_max": 45, "per_map": 3}
   },
   "seraph": {
     "chance": 0.12,
@@ -56,6 +87,19 @@
   },
   "tribe": {
     "stones_cost": 80
+  },
+  "tribe_v2": {
+    "supply_mana_cost": 25,
+    "supply_stones": 16,
+    "contract_stones_cost": 12,
+    "contract_grade": 2,
+    "guide_stones_cost": 10
+  },
+  "watchtower": {
+    "mana_cost": 30,
+    "reveal_count_min": 1,
+    "reveal_count_max": 2,
+    "reveal_radius": 2.0
   },
   "blessing": {
     "multiplier": 1.5,
@@ -129,6 +173,8 @@
       "rarity": "common"
     },
     "artifact_token": {},
+    "curse": {},
+    "cursed_cache": {},
     "empty": {}
   },
   "pools": {
@@ -210,6 +256,30 @@
       "axis": "castle",
       "multiplier": 0.8,
       "max_stacks": 1
+    },
+    "dry_spring": {
+      "axis": "mana_regen",
+      "multiplier": 0.8,
+      "roads_axis": "wave_clear_mana",
+      "roads_multiplier": 0.7,
+      "max_stacks": 1
+    },
+    "short_fuse": {
+      "axis": "countdown",
+      "multiplier": 0.75,
+      "roads_axis": "enemy_speed",
+      "roads_multiplier": 1.1,
+      "max_stacks": 1
+    },
+    "hungry_crown": {
+      "axis": "boss_reward",
+      "multiplier": 0.5,
+      "max_stacks": 1
+    },
+    "thin_stock": {
+      "axis": "merchant_stock",
+      "offset": -1,
+      "max_stacks": 1
     }
   },
   "boss_reveal": {
@@ -217,8 +287,10 @@
   },
   "altar": {
     "options": [
-      "blessing"
-    ]
+      "blessing",
+      "cleanse"
+    ],
+    "cleanse_stones": 30
   },
   "progression": {
     "tribe_stones_cost": {
@@ -335,7 +407,15 @@
       [
         {
           "kind": "empty",
-          "weight": 15
+          "weight": 6
+        },
+        {
+          "kind": "curse",
+          "weight": 6
+        },
+        {
+          "kind": "cursed_cache",
+          "weight": 3
         },
         {
           "kind": "mana",
@@ -365,7 +445,15 @@
       [
         {
           "kind": "empty",
-          "weight": 15
+          "weight": 4
+        },
+        {
+          "kind": "curse",
+          "weight": 8
+        },
+        {
+          "kind": "cursed_cache",
+          "weight": 3
         },
         {
           "kind": "mana",
@@ -395,7 +483,15 @@
       [
         {
           "kind": "empty",
-          "weight": 15
+          "weight": 2
+        },
+        {
+          "kind": "curse",
+          "weight": 10
+        },
+        {
+          "kind": "cursed_cache",
+          "weight": 3
         },
         {
           "kind": "mana",
@@ -425,7 +521,15 @@
       [
         {
           "kind": "empty",
-          "weight": 25
+          "weight": 10
+        },
+        {
+          "kind": "curse",
+          "weight": 12
+        },
+        {
+          "kind": "cursed_cache",
+          "weight": 3
         },
         {
           "kind": "mana",
@@ -455,7 +559,15 @@
       [
         {
           "kind": "empty",
-          "weight": 25
+          "weight": 8
+        },
+        {
+          "kind": "curse",
+          "weight": 14
+        },
+        {
+          "kind": "cursed_cache",
+          "weight": 3
         },
         {
           "kind": "mana",
@@ -485,7 +597,11 @@
       [
         {
           "kind": "empty",
-          "weight": 32
+          "weight": 18
+        },
+        {
+          "kind": "curse",
+          "weight": 14
         },
         {
           "kind": "mana",
@@ -512,14 +628,18 @@
           "weight": 15
         },
         {
-          "kind": "artifact_token",
+          "kind": "cursed_cache",
           "weight": 3
         }
       ],
       [
         {
           "kind": "empty",
-          "weight": 32
+          "weight": 18
+        },
+        {
+          "kind": "curse",
+          "weight": 14
         },
         {
           "kind": "mana",
@@ -546,14 +666,18 @@
           "weight": 15
         },
         {
-          "kind": "artifact_token",
+          "kind": "cursed_cache",
           "weight": 3
         }
       ],
       [
         {
           "kind": "empty",
-          "weight": 32
+          "weight": 18
+        },
+        {
+          "kind": "curse",
+          "weight": 14
         },
         {
           "kind": "mana",
@@ -580,7 +704,7 @@
           "weight": 15
         },
         {
-          "kind": "artifact_token",
+          "kind": "cursed_cache",
           "weight": 3
         }
       ]

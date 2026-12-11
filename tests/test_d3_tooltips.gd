@@ -4,6 +4,7 @@ const M := preload("res://ui/merchant_skin.gd")
 const A := preload("res://scripts/artifacts.gd")
 const Towers := preload("res://scripts/towers.gd")
 const Bodies := preload("res://scripts/bodies.gd")
+const SD := preload("res://scripts/support/support_data.gd")
 const HT := preload("res://ui/hud_towers.gd")
 const Decor := preload("res://ui/stone_decor.gd")
 const Plain := preload("res://tests/test_tips_v2.gd")
@@ -28,7 +29,11 @@ func run(g, t) -> void:
 		for id: String in Bodies.data().bodies:
 			var body_tip := M.body_tip({"tower": id, "grade": 3})
 			t.check(not body_tip.contains("{") and body_tip.contains(HT.body_name(id)) and body_tip.contains(T.t("rarity_" + Bodies.rarity(id))), locale + "/" + id + " resolves its body identity")
-			t.check(body_tip.contains(M.number(Bodies.rune_mult(id, 3))) and body_tip.contains(M.number(Bodies.aps(id, 3))), locale + "/" + id + " rune power and APS match runtime data")   # no basic attack (2026-11-19)
+			if Bodies.role(id) == "supporter":
+				var potency := float(Bodies.def(id).get("potency", 1.0)) * SD.grade_potency(3)
+				t.check(body_tip.contains(M.exact_number(potency)) and not body_tip.contains(T.t("v8_stat_aps")), locale + "/" + id + " support potency matches runtime data; no fake APS")
+			else:
+				t.check(body_tip.contains(M.number(Bodies.rune_mult(id, 3))) and body_tip.contains(M.number(Bodies.aps(id, 3))), locale + "/" + id + " rune power and APS match runtime data")   # no basic attack (2026-11-19)
 			tower.configure_body(id, 3)
 			t.check(g.hud.card_ui._tower_tip(tower) == body_tip, locale + "/" + id + " placed body inspector shares the card content")
 		for id: String in A.known_ids():

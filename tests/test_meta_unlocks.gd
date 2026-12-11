@@ -30,7 +30,9 @@ func run(g, t) -> void:
 func _snapshot(t) -> void:
 	var u = Unlocks.from_account(Account.memory())
 	t.check(u.rune_families.size() == 4 and u.bodies.size() == 4 and u.rune_grade_cap() == 3 and u.body_grade_cap() == 3, "a new account: 4 families, 4 bodies, G1–G3")
-	t.check(not u.artifacts_open() and u.artifact_slot_limit() == 0 and not u.relic_dealer_open(), "a new account: no artifacts, no slots, no relic dealer")
+	# quality pass 2026-11-27 (contract §2): 6 empty slots from the start; final polish 2026-11-27: First Holy Relic is
+	# open from the start too (common relics from the first boss), the relic dealer still needs its own node
+	t.check(u.artifacts_open() and u.artifact_slot_limit() == 6 and not u.relic_dealer_open(), "a new account: common relics open, 6 open slots, no relic dealer")
 	t.check("rare" in u.rarity_access and "epic" in u.rarity_access and not "legendary" in u.rarity_access, "rare/epic bodies open, legendary locked")
 	# every playable effect id parses and changes a fresh snapshot (or is a declared no-op)
 	for n in STree.nodes("grace"):
@@ -42,19 +44,20 @@ func _snapshot(t) -> void:
 	var a = _rich()
 	a.stat_add("families_used_in_combat", ["fire", "ice", "poison"])
 	a.stat_count("cross_family_crafts")
-	for id in ["GR_poison", "GR_G4", "GR_G5", "GR_D2", "GA_first", "GA_rare"]:
+	t.check(not STree.grace_purchase(a, "GA_first").ok, "First Holy Relic is open from the start (final polish 2026-11-27)")
+	for id in ["GR_poison", "GR_G4", "GR_G5", "GR_D2", "GA_rare"]:
 		t.check(STree.grace_purchase(a, id).ok, "buy " + id)
 	var b = Unlocks.from_account(a)
 	t.check(b.rune_open("poison") and b.rune_grade_cap() == 5 and b.graft_depth_limit() == 2, "owned Poison / G4+G5 / second graft layer reach the run")
 	t.check(b.body_grade_cap() == 3, "rune grades do not open body grades")
-	t.check(b.artifacts_open() and b.artifact_slot_limit() == 2 and b.artifact_rarity_open("common") and b.artifact_rarity_open("rare") and not b.artifact_rarity_open("epic"), "first relic + rare archive: two slots, common + rare relics")
+	t.check(b.artifacts_open() and b.artifact_slot_limit() == 6 and b.artifact_rarity_open("common") and b.artifact_rarity_open("rare") and not b.artifact_rarity_open("epic"), "first relic + rare archive: six slots, common + rare relics")
 	t.check(not b.relic_dealer_open(), "the relic dealer needs its own node")
 	t.check(STree.grace_purchase(a, "GM_gambler").ok and STree.grace_purchase(a, "GM_relic_dealer").ok and Unlocks.from_account(a).relic_dealer_open(), "the Relic Dealer node opens the relic dealer")
 	# snapshot round trip and old snapshots
 	var blob: Dictionary = JSON.parse_string(JSON.stringify(b.serialize()))
 	t.check(Unlocks.check_blob(blob) == "", "the F4 snapshot validates")
 	var c = Unlocks.restore(blob)
-	t.check(c.rune_grade_cap() == 5 and c.body_grade_cap() == 3 and c.artifact_slot_limit() == 2 and c.grace_nodes.has("GR_poison"), "the snapshot round-trips (caps, slots, owned nodes)")
+	t.check(c.rune_grade_cap() == 5 and c.body_grade_cap() == 3 and c.artifact_slot_limit() == 6 and c.grace_nodes.has("GR_poison"), "the snapshot round-trips (caps, slots, owned nodes)")
 	var pre_f4: Dictionary = blob.duplicate(true)
 	for k in ["max_rune_grade", "max_body_grade", "artifact_slots", "artifact_rarity", "grace_nodes"]: pre_f4.erase(k)
 	var old = Unlocks.restore(pre_f4)
@@ -100,9 +103,11 @@ func _caps(t) -> void:
 	g.inventory[4] = {"rune": "fire", "grade": 5, "grafts": {}}
 	t.check(g.inventory[4].grade == 5, "a G5 rune the run already owns stays G5")
 	# artifacts
-	t.check(g.artifacts.roll("caravan", 3).is_empty() and g.artifacts.roll("keeper", 1).is_empty(), "no slots → no relic offers")
-	var a = _rich()
-	STree.grace_purchase(a, "GA_first")
+	var was_open: bool = g.unlocks.artifacts
+	g.unlocks.artifacts = false               # the acquisition gate itself still works (pre-VN3 / closed snapshots)
+	t.check(g.artifacts.roll("caravan", 3).is_empty() and g.artifacts.roll("keeper", 1).is_empty(), "relics locked → no relic offers")
+	g.unlocks.artifacts = was_open
+	var a = _rich()              # First Holy Relic is open from the start: a clean account already rolls commons
 	g.unlocks = Unlocks.from_account(a)
 	var cat: Dictionary = preload("res://scripts/artifacts.gd").data().artifacts
 	var rolled: Array = []
@@ -110,7 +115,9 @@ func _caps(t) -> void:
 	t.check(not rolled.is_empty() and rolled.all(func(id): return str(cat[id].rarity) == "common"), "first relic: only common relics are offered")
 	var commons: Array = cat.keys().filter(func(id): return str(cat[id].rarity) == "common")
 	for id in g.artifacts.ids().duplicate(): g.artifacts._ids.erase(id)
-	t.check(g.artifacts.add(str(commons[0])) and g.artifacts.add(str(commons[1])) and not g.artifacts.add(str(commons[2])) and g.artifacts.is_full(), "two unlocked slots hold two relics")
+	var six := true
+	for i in 6: six = g.artifacts.add(str(commons[i])) and six
+	t.check(six and not g.artifacts.add(str(commons[6])) and g.artifacts.is_full() and g.artifacts.ids().size() == 6, "six base slots hold six relics, the seventh is refused")
 	t.check(not Offers.available_types(g.unlocks).has("relic_dealer"), "no relic dealer without its node")
 	t.fresh_all_unlocked = true
 
@@ -139,7 +146,7 @@ func _menu(t) -> void:
 	t.root.add_child(menu)
 	menu._show("grace")
 	var ids: Array = menu.grace_frontier()
-	t.check(ids.has("GR_poison") and ids.has("GA_first") and not ids.has("GR_wind"), "the Grace half lists what can be opened now")
+	t.check(ids.has("GR_poison") and ids.has("GA_rare") and not ids.has("GA_first") and not ids.has("GR_wind"), "the Grace half lists what can be opened now")
 	t.check(menu.effect_label("GR_poison") != "" and not menu.effect_label("GR_poison").contains("st3_") and not menu.effect_label("GA_slot3").contains("{"), "card lines come from localized game names")
 	t.check(STree.grace_purchase(a, "GR_poison").ok and menu.grace_frontier().has("GR_stone"), "buying a node opens its children")
 	menu.queue_free()

@@ -34,9 +34,6 @@ func _effect(item: Dictionary, family: String, status := "") -> Dictionary:
 			return op
 	return {}
 
-func _share(rl, value: float, lang: String) -> String:
-	return ("%s%%" if lang == "en" else "%%%s") % rl._pct(value)
-
 func run(g, t) -> void:
 	t.context = "craft-explain/golden"
 	var old_lang: String = g.rl.locale_id
@@ -77,20 +74,18 @@ func run(g, t) -> void:
 		t.check(not frag.is_empty(), "%s saved fragment node is inspectable" % lang)
 		if not frag.is_empty():
 			var fragment_op := _effect(frag, "SpawnFragments")
-			var native_fragment: Dictionary = g.rl.walk(g.rl.compile_recipe("meteor3").ops).filter(func(op): return op.family == "SpawnFragments")[0]
-			# vNext: the shown share is the fraction x the node's pressure multiplier (one normalization, compiled)
-			var actual_share := _share(g.rl, float(fragment_op.params.frac) * float(fragment_op.params.get("scale", 1.0)), lang)
-			var native_share := _share(g.rl, float(native_fragment.params.frac), lang)
+			var spread: String = g.rl._t("op_fragment_spread",
+				{"count": g.rl._f(fragment_op.params.n), "status": g.rl.status_name("charge")})
 			var donor_text := plain(RV.describe(g, frag))
-			t.check(donor_text.contains(actual_share) and (actual_share == native_share or not donor_text.contains(native_share)), "%s graft detail has only the actual fragment share" % lang)
+			t.check(donor_text.contains(spread), "%s graft detail describes fragments that carry Charge" % lang, donor_text)
 			var ab: Dictionary = frag.kids[0]
 			var ability_text := plain(RV.describe(g, ab))
-			t.check(ability_text.contains(actual_share) and (actual_share == native_share or not ability_text.contains(native_share)), "%s nested ability detail keeps actual fragment share" % lang)
+			t.check(ability_text.contains(spread), "%s nested ability detail describes the same Charge spread" % lang, ability_text)
 			var chill := _find(frag, "ice2:chill", g.rl)
 			var slow := _effect(chill, "ApplyStatus", "slow")
-			t.check(branch.contains(g.rl.op_text(slow)) and branch.contains(("No %s" if lang == "en" else "%s yok") % g.rl.ability_name("ice", "freeze")), "%s saved branch explicitly slows by actual amount/duration, does not freeze" % lang)
+			t.check(branch.contains(g.rl.op_text(slow)) and branch.contains(g.rl._t("story_locked", {"rune": g.rl.rune_name("ice"), "ability": g.rl.ability_name("ice", "freeze"), "grade": 3})), "%s saved branch explicitly slows by actual amount/duration, does not freeze" % lang)
 			# vNext: no carrier cooldown exists any more; the branch states its trigger pressure instead.
-			t.check(branch.contains("not included" if lang == "en" else "dahil değil") and branch.contains("6 s" if lang == "en" else "6 sn"), "%s chosen fragments exclude meteor and expose the trigger pressure" % lang)
+			t.check(branch.contains("excluded" if lang == "en" else "dahil değil") and branch.contains("how often it triggers" if lang == "en" else "Tetiklenme sıklığına"), "%s chosen fragments exclude meteor and expose the trigger pressure" % lang)
 		g.craft.base = saved
 		g.craft.pending = {}
 		g.hud.table.rebuild()
@@ -115,8 +110,13 @@ func run(g, t) -> void:
 		field_ability.carrier = original
 	for rid in g.rl.spec.runes:
 		t.check(runes.has(rid), "goldens cover rune " + rid)
+	var used_carriers: Dictionary = {}              # a carrier no ability uses any more (e.g. "heal" since 9 Dec 2026) needs no golden
+	for rid in g.rl.spec.runes:
+		for ab in g.rl.spec.runes[rid].abilities:
+			used_carriers[str(ab.carrier)] = true
 	for carrier in g.rl.spec.carriers:
-		t.check(carriers.has(carrier), "goldens and authored fixture cover carrier " + carrier)
+		if used_carriers.has(carrier) or carrier in ["field_enter", "field_exit"]:
+			t.check(carriers.has(carrier), "goldens and authored fixture cover carrier " + carrier)
 	for rid in g.rl.spec.runes:
 		for op in g.rl.spec.runes[rid].ops.values():
 			t.check(families.has(op.family), "goldens cover shipped family " + op.family)

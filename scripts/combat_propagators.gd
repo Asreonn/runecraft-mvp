@@ -7,6 +7,7 @@ const CombatRoutes := preload("res://scripts/combat_routes.gd")
 const CombatGeometry := preload("res://scripts/combat_geometry.gd")
 const CombatStatuses := preload("res://scripts/combat_statuses.gd")
 const SummonRuntime := preload("res://scripts/summon_runtime.gd")
+const V3Artifacts := preload("res://scripts/v3_artifacts.gd")
 
 ## Extension registry: family_name -> Callable(cb, p, carry, target, pos, ctx, deferred, visited, natives, subs, el, scale)
 static var custom_handlers: Dictionary = {}
@@ -30,12 +31,17 @@ static func propagate(cb, p: Dictionary, carry: Array, target, pos: Vector2, ctx
 		P = cb.support.patch_params(p, P, ctx, target)   # supporter extensions (+1 hop / fork / pierce, ×radius…)
 	if not every_due(cb, p, target, ctx):
 		return
+	cb.ability_sound(p, target, pos, ctx)
 	ctx = ctx.duplicate(false)
 	ctx["intent_via"] = str(p.get("uid", ""))
 	cb.count("prop.%s.run" % p.family)
 	cb._log("trigger", p, ctx, target)
 	var scale := float(P.get("scale", 1.0))
+	var relay_reentered: bool = str(p.family) == "Relay" and bool(ctx.get("lineage", {}).has(str(p.get("uid", ""))))
 	ctx = cb.with_lineage(ctx.duplicate(false), str(p.get("uid", "")))
+	if bool(P.get("impact_group", false)):
+		ctx["impact_group_uid"] = cb.next_hit_uid("impact_group", int(target.eid) if target != null else -1) + "|" + str(p.get("uid", ""))
+		ctx["impact_group_seen"] = {}
 	if str(ctx.get("source_effect", "")) != "" or p.family in ["ExpandingRing", "TravelingWave", "ScatteredImpacts", "PathGather", "PathStream"] or (p.family == "AreaImpact" and str(P.get("shape", "")) != ""):
 		var plin: Dictionary = ctx.get("propagation_lineage", {}).duplicate()
 		plin[str(p.get("uid", ""))] = true
@@ -50,11 +56,17 @@ static func propagate(cb, p: Dictionary, carry: Array, target, pos: Vector2, ctx
 	if p.family == "Pierce":
 		for state in retarget_states(cb, carry, ctx):
 			visited.merge(state.visited)
+	var tx: Array = cb.support.transform_ops(p, ctx, target) if cb.support != null and cb.support.active else []
+	var tx_slot: String = {"Pierce": "pierce", "MeteorFall": "impact", "PathGather": "gather",
+		"PathStream": "pass", "InvokeNativeAttack": "attack", "MultiImpact": "mini"}.get(p.family, "")
+	if not tx.is_empty() and tx_slot != "":
+		p = p.duplicate(false)
+		p.slots = p.slots.duplicate(false)
+		p.slots[tx_slot] = p.slots.get(tx_slot, []) + tx
 	var natives := build_natives(p)
 	var subs := slot_children(p)
-	var tx: Array = cb.support.transform_ops(p, ctx) if cb.support != null and cb.support.active else []
-	if not tx.is_empty() and not p.family in ["ChainTransfer", "Pierce"]:
-		subs = subs + tx                                  # supporter deep graft inside this event (chain / pierce: their slot)
+	if tx_slot == "" and p.family != "ChainTransfer":
+		subs += tx
 	var deferred: Array = []
 	var el := carry_element(carry, natives, ctx)
 	match p.family:
@@ -97,7 +109,10 @@ static func propagate(cb, p: Dictionary, carry: Array, target, pos: Vector2, ctx
 		"Volley":
 			_volley(cb, P, carry, pos, ctx, natives, subs, scale)
 		"Relay":
-			_relay(cb, P, carry, target, pos, ctx, natives, subs, el, scale)
+			if relay_reentered:
+				cb.count("relay.lineage_blocked")
+			else:
+				_relay(cb, P, carry, target, pos, ctx, natives, subs, el, scale)
 		"MeteorFall":
 			_meteor_fall(cb, p, natives, target, pos, ctx)
 		"Aura":
@@ -119,18 +134,29 @@ static func propagate(cb, p: Dictionary, carry: Array, target, pos: Vector2, ctx
 static func _chain_transfer(cb, p: Dictionary, P: Dictionary, carry: Array, target, ctx: Dictionary,
 		deferred: Array, visited: Dictionary, reaction: Dictionary, el: String, scale: float) -> void:
 	var cur = target
+	var first_target = target
+	var last_hop_target = null
 	var m: Dictionary = SpecCombat.chain_mods(cb, int(ctx.tower) if reaction.is_empty() else -1)
+	var bm = cb.game.get("mods") if cb.game != null else null
+	var fctx := {"element": el, "rune": str(p.get("rune", ""))}
 	var hops := int(P.hops)
 	if hops > 0 and int(m.hops_add) != 0:
 		hops = maxi(int(m.min_hops), hops + int(m.hops_add))
+	if reaction.is_empty() and hops > 0 and bm != null and bm.any("v3_chain_bounces_mult"):
+		hops = maxi(1, roundi(bm.value("v3_chain_bounces_mult", float(hops), fctx)))
 	var base := float(P.power)
 	if float(m.power_mult) != 1.0 or float(m.power_add) != 0.0:
 		base = clampf(base * float(m.power_mult) + float(m.power_add), 0.0, 1.0)
+	if reaction.is_empty() and bm != null and bm.any("v3_chain_hop_power"):
+		base = clampf(bm.value("v3_chain_hop_power", base, fctx), 0.05, 1.5)
+	if reaction.is_empty() and V3Artifacts.has(cb.game, "V3S_STORM_SEED"):
+		base = maxf(0.05, 1.0 - (1.0 - base) * 1.2)
+	var cp_mult: float = float(bm.value("v3_chain_pierce_power", 1.0, fctx)) if reaction.is_empty() and bm != null and bm.any("v3_chain_pierce_power") else 1.0
 	var cstate := {}
 	var left := hops
 	var k := 0
 	var refunds := 0
-	var tx: Array = cb.support.transform_ops(p, ctx) if reaction.is_empty() and cb.support != null and cb.support.active else []
+	var tx: Array = cb.support.transform_ops(p, ctx, target) if reaction.is_empty() and cb.support != null and cb.support.active else []
 	while left > 0:
 		k += 1
 		if cur == null:
@@ -154,13 +180,14 @@ static func _chain_transfer(cb, p: Dictionary, P: Dictionary, carry: Array, targ
 			cb.count("interaction." + str(P.interaction) + ".bounce")
 		cb.count("prop.ChainTransfer.hit")
 		visited[n.eid] = true
+		last_hop_target = n
 		# enemy-mode supporter Bounce: a hop leaving an eligible enemy keeps its right (2 in → 2 out); never a new hop
 		var free: Dictionary = cb.support.hop_free(cur, ctx) if reaction.is_empty() and cb.support != null and cb.support.active and refunds < int(cb.support.P.stack.refund_cap_per_chain) else {}
 		if free.is_empty():
 			left -= 1
 		else:
 			refunds += 1
-		var hop := pow(base, k) * (float(m.first) if k == 1 else 1.0) * (pow(1.0 - float(m.decay), k - 2) if k > 2 else 1.0)
+		var hop: float = pow(base, k) * (float(m.first) if k == 1 else 1.0) * (pow(1.0 - float(m.decay), k - 2) if k > 2 else 1.0) * cp_mult
 		var c: Dictionary = cb.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * scale * hop)
 		c = contact_ctx(cb, c, "chain", n.eid)
 		c["dir"] = (n.tile_pos() - cur.tile_pos()).normalized()
@@ -182,7 +209,40 @@ static func _chain_transfer(cb, p: Dictionary, P: Dictionary, carry: Array, targ
 				cb.count("chain.graft_seal")
 		else:
 			transfer(cb, deferred, carry, jump, n, c)
+		V3Artifacts.on_chain_hit(cb, n, p, c)
+		# ELECTRIC_N1 (v3_chain_first_fork): first hop forks to additional targets.
+		if k == 1 and reaction.is_empty() and bm != null and bm.has_entry("v3_chain_first_fork", fctx):
+			var fork_n := maxi(1, int(bm.entry_params("v3_chain_first_fork", fctx).get("targets", 2)))
+			for _fi in range(fork_n - 1):
+				var fn = _chain_pick(cb, cur, visited, rng, m, 1, int(ctx.tower), cstate)
+				if fn == null:
+					break
+				visited[fn.eid] = true
+				cb.count("prop.ChainTransfer.hit")
+				cb.count("v3.chain_first_fork")
+				var fc: Dictionary = cb.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * scale * hop)
+				fc = contact_ctx(cb, fc, "chain", fn.eid)
+				fc["dir"] = (fn.tile_pos() - cur.tile_pos()).normalized()
+				cb.game.vfx.link(cur.global_position, fn.global_position, el, "çatal ark")
+				transfer(cb, deferred, carry, jump, fn, fc)
+				V3Artifacts.on_chain_hit(cb, fn, p, fc)
 		cur = n
+	# V3_ECHO_ARC: the last bounce returns to the first target.
+	if reaction.is_empty() and V3Artifacts.has(cb.game, "V3_ECHO_ARC") and last_hop_target != null and first_target != null \
+			and is_instance_valid(first_target) and first_target.alive and not first_target.leaked and last_hop_target != first_target:
+		var ek := k + 1
+		var ehop: float = pow(base, ek) * (pow(1.0 - float(m.decay), ek - 2) if ek > 2 else 1.0) * cp_mult
+		var ec: Dictionary = cb.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * scale * ehop)
+		ec = contact_ctx(cb, ec, "chain", first_target.eid)
+		ec["dir"] = (first_target.tile_pos() - last_hop_target.tile_pos()).normalized()
+		cb.count("prop.ChainTransfer.hit")
+		cb.count("v3.echo_arc")
+		cb.game.vfx.link(last_hop_target.global_position, first_target.global_position, el, "yankı")
+		var ejump: Array = p.slots.get("jump", [])
+		if not tx.is_empty():
+			ejump = ejump + tx
+		transfer(cb, deferred, carry, ejump, first_target, ec)
+		V3Artifacts.on_chain_hit(cb, first_target, p, ec)
 
 
 static func _chain_pick(cb, cur, visited: Dictionary, rng: float, mods: Dictionary, hop: int, tower: int, state: Dictionary):
@@ -201,30 +261,12 @@ static func _chain_pick(cb, cur, visited: Dictionary, rng: float, mods: Dictiona
 	return peer
 
 
-static func _pierce(cb, p: Dictionary, P: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionary,
-		deferred: Array, visited: Dictionary, natives: Array, scale: float) -> void:
-	for k in range(1, int(P.n) + 1):
-		for state in retarget_states(cb, carry, ctx):
-			visited.merge(state.visited)
-		var n = cb.nearest(target.tile_pos() if target != null else pos, visited, 0.9)
-		if n == null:
-			cb.count("prop.Pierce.no_target")
-			break
-		visited[n.eid] = true
-		cb.count("prop.Pierce.hit")
-		var c: Dictionary = cb.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * scale * pow(float(P.power), k))
-		cb.game.vfx.link(target.global_position if target else Vector3(pos.x * 2, 0.6, pos.y * 2), n.global_position, "light", "ışın deler")
-		var pslot: Array = p.slots.get("pierce", [])
-		if cb.support != null and cb.support.active:
-			pslot = pslot + cb.support.transform_ops(p, ctx)
-		transfer(cb, deferred, carry, pslot, n, contact_ctx(cb, c, "pierce", n.eid), true, natives, ctx)
-
-
 static func _area_impact(cb, p: Dictionary, P: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionary,
 		deferred: Array, visited: Dictionary, natives: Array, subs: Array, el: String, scale: float) -> void:
 	var c: Dictionary = cb.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac) * scale)
 	if cb.intent_measure: cb.count("intent.impact_batches")
-	cb.game.vfx.area(Vector3(pos.x * 2.0, 0.05, pos.y * 2.0), float(P.r), el)
+	var area_ab := str(p.abilities[0]) if not p.get("abilities", []).is_empty() else ""
+	cb.game.vfx.area(Vector3(pos.x * 2.0, 0.05, pos.y * 2.0), float(P.r), el, int(p.get("grade", 1)), area_ab)
 	var area_carry: Array = carry if float(P.frac) > 0.0 or P.get("carry_status", false) else []
 	if P.get("statuses_only", false):
 		area_carry = status_copies(carry, float(P.get("status_dur_mult", 1.0)), str(P.get("fallback_status", "")), p, bool(ctx.get("host_carry", false)))
@@ -244,12 +286,14 @@ static func _area_impact(cb, p: Dictionary, P: Dictionary, carry: Array, target,
 				deliver_natives(cb, natives, n, ctx)
 
 
-static func _spawn_fragments(cb, _p: Dictionary, P: Dictionary, carry: Array, pos: Vector2, ctx: Dictionary,
+static func _spawn_fragments(cb, p: Dictionary, P: Dictionary, carry: Array, pos: Vector2, ctx: Dictionary,
 		deferred: Array, visited: Dictionary, natives: Array, subs: Array, el: String, scale: float) -> void:
 	var radial := bool(P.get("radial", false))
-	for i in int(P.n):
+	var bm = cb.game.get("mods") if cb.game != null else null
+	var count := int(P.n) + (int(bm.flat("v3_stone_fragments_add", {"rune": str(p.get("rune", ""))})) if bm != null and bm.any("v3_stone_fragments_add") else 0)
+	for i in count:
 		cb.count("fragment")
-		var n = fragment_target(cb, pos, visited, i, int(P.n), radial)
+		var n = fragment_target(cb, pos, visited, i, count, radial)
 		if n == null:
 			cb.count("prop.SpawnFragments.miss")
 			cb.game.vfx.shard(Vector3(pos.x * 2.0, 0.3, pos.y * 2.0), null, i, el)
@@ -277,9 +321,11 @@ static func _multi_impact(cb, p: Dictionary, P: Dictionary, carry: Array, pos: V
 		transfer(cb, deferred, carry, p.slots.get("mini", []), n, contact_ctx(cb, c, "mini_impact", n.eid))
 
 
-static func _fork(cb, _p: Dictionary, P: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionary,
+static func _fork(cb, p: Dictionary, P: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionary,
 		deferred: Array, visited: Dictionary, natives: Array, subs: Array, el: String, scale: float) -> void:
 	var from: Vector2 = target.tile_pos() if target != null else pos
+	var fork_ab := str(p.abilities[0]) if not p.get("abilities", []).is_empty() else ""
+	var fork_fx_played := false
 	for i in int(P.k):
 		cb.count("fork.branch")
 		var n = cb.nearest(from, visited, float(P.get("range", 1.5)), ["focus", "conductive"])
@@ -291,7 +337,10 @@ static func _fork(cb, _p: Dictionary, P: Dictionary, carry: Array, target, pos: 
 		c = contact_ctx(cb, c, "fork", n.eid)
 		c["dir"] = (n.tile_pos() - from).normalized()
 		cb.count("prop.Fork.hit")
-		cb.game.vfx.link(target.global_position if target != null else Vector3(from.x * 2, 0.6, from.y * 2), n.global_position, el, "çatal")
+		var origin_w: Vector3 = target.global_position if target != null else Vector3(from.x * 2, 0.6, from.y * 2)
+		if not fork_fx_played and not fork_ab.is_empty() and cb.game.vfx.has_method("ability_fx"):
+			fork_fx_played = cb.game.vfx.ability_fx(fork_ab, origin_w, el, int(p.get("grade", 1)))
+		cb.game.vfx.link(origin_w, n.global_position, el, "çatal")
 		var fork_carry: Array = carry if float(P.frac) > 0.0 or P.get("carry_status", false) else []
 		if float(P.frac) <= 0.0 and P.get("carry_status", false):
 			fork_carry = carry.filter(func(o): return o.family == "ApplyStatus")
@@ -305,7 +354,7 @@ static func _line_or_wave(cb, p: Dictionary, P: Dictionary, carry: Array, target
 	var to := from2 + dir * float(P.length)
 	cb.game.vfx.link(Vector3(from2.x * 2.0, 0.15, from2.y * 2.0), Vector3(to.x * 2.0, 0.15, to.y * 2.0), el, "çatlak")             # crack / wave follow the carried element too
 	if p.family == "Wave":
-		cb.game.vfx.area(Vector3(to.x * 2.0, 0.05, to.y * 2.0), float(P.width), el)
+		cb.game.vfx.area(Vector3(to.x * 2.0, 0.05, to.y * 2.0), float(P.width), el, int(p.get("grade", 1)))
 	var c: Dictionary = cb.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac) * scale)
 	for n in cb.alive():
 		if visited.has(n.eid):
@@ -333,7 +382,8 @@ static func _ring(cb, p: Dictionary, P: Dictionary, carry: Array, pos: Vector2, 
 	cb.schedule(ring_delay, func():
 		if cb._epoch(tw) != epoch: return
 		cb.count("ring.fire")
-		cb.game.vfx.area(Vector3(pos.x * 2.0, 0.05, pos.y * 2.0), float(P.r), el)
+		var area_ab := str(p.abilities[0]) if not p.get("abilities", []).is_empty() else ""
+		cb.game.vfx.area(Vector3(pos.x * 2.0, 0.05, pos.y * 2.0), float(P.r), el, int(p.get("grade", 1)), area_ab)
 		var later: Array = []
 		for n in cb.alive():
 			if (n.tile_pos() - pos).length() <= float(P.r):
@@ -414,6 +464,7 @@ static func _relay(cb, P: Dictionary, carry: Array, target, pos: Vector2, ctx: D
 	var rc: Dictionary = cb.child_ctx(ctx, int(ctx.gen) + 1, float(ctx.power))
 	if unit != null:
 		cb.count("relay.unit")
+		pos = SummonRuntime.unit_tile_pos(unit.get("unit", unit))
 		cb.minis.relay_attack(unit, target, ctx)
 	elif P.has("network_ttl"):
 		CombatStatuses.record_relay_target(cb, tw, target, float(P.network_ttl))
@@ -443,7 +494,25 @@ static func _meteor_fall(cb, p: Dictionary, _natives: Array, target, pos: Vector
 	var mc: Dictionary = cb.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.get("frac", 1.0)))
 	mc["element"] = cb.visual_element(p, ctx, "impact")
 	var fall_delay: float = float(P.delay) + SpecCombat.late_graft(cb, p, mc)
-	var base: Vector2 = SummonRuntime.meteor_lead_tile(cb.game, target, pos, fall_delay)
+	var aim_target = target
+	var bm_mt = cb.game.get("mods") if cb.game != null else null
+	if bm_mt != null and bm_mt.has_entry("v3_meteor_densest_target", {"rune": "meteor"}):
+		var best_e = null
+		var best_c := -1
+		var alive_list: Array = cb.alive()
+		for cand in alive_list:
+			if (cand.tile_pos() - pos).length() > 4.0: continue
+			var cnt := 0
+			for other in alive_list:
+				if (other.tile_pos() - cand.tile_pos()).length() <= 1.2:
+					cnt += 1
+			if cnt > best_c:
+				best_c = cnt
+				best_e = cand
+		if best_e != null:
+			aim_target = best_e
+			cb.count("v3.meteor_densest_target")
+	var base: Vector2 = SummonRuntime.meteor_lead_tile(cb.game, aim_target, pos, fall_delay)
 	for i in int(P.n):
 		var ang := TAU * float(i) / maxf(1.0, float(P.n)) + float(int(ctx.tower) % 7) * 0.37
 		var dist := float(P.get("spread", 0.0)) * (0.5 if int(P.n) <= 2 else 0.5 + 0.5 * float(i / 2))
@@ -471,6 +540,7 @@ static func _meteor_fall(cb, p: Dictionary, _natives: Array, target, pos: Vector
 			lc["hit_uid"] = muid
 			lc["valid_hit_uid"] = muid
 			cb.run_event(impact, victim, at, lc)
+			V3Artifacts.on_meteor_impact(cb, at, impact, lc, tw)
 		)
 
 
@@ -494,6 +564,9 @@ static func retarget_states(cb, carry: Array, ctx: Dictionary) -> Array:
 
 static func transfer(cb, deferred: Array, carry: Array, ops: Array, n, c: Dictionary, apply_carry := true,
 		natives: Array = [], native_parent: Dictionary = {}) -> Dictionary:
+	c = c.duplicate(false)
+	if not cb.admit_impact_contact(c, n):
+		return c
 	var pre: Array = cb.minis.gate(cb.phase_ops(ops, "pre_damage", true), c)
 	var post: Array = cb.phase_ops(ops, "pre_damage", false)
 	var merged: Array = []
@@ -517,6 +590,8 @@ static func transfer(cb, deferred: Array, carry: Array, ops: Array, n, c: Dictio
 	cc["replay_delivery"] = c.get("replay_delivery", []) + merged
 	if not natives.is_empty() and n.alive:
 		var nc: Dictionary = cb.child_ctx(native_parent, int(native_parent.gen) + 1, float(native_parent.power))
+		nc["impact_group_uid"] = ""
+		nc["impact_group_seen"] = {}
 		nc["hit_uid"] = c.get("hit_uid", "")
 		nc["valid_hit_uid"] = c.get("valid_hit_uid", "")
 		cb.apply_payload(natives, n, nc, at)

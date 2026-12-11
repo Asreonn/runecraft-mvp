@@ -13,7 +13,8 @@ static func merge(base: Variant, patch: Variant) -> Variant:
 static func load_json(path: String) -> Variant:
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	var overlay := OS.get_environment("RUNECRAFT_BALANCE_OVERRIDE")
-	if overlay.is_empty(): return data
+	if overlay.is_empty() or not "--script" in OS.get_cmdline_args() or DisplayServer.get_name() != "headless":
+		return data
 	var changes: Variant = JSON.parse_string(FileAccess.get_file_as_string(overlay))
 	assert(changes is Dictionary, "Balance override must be an object")
 	if changes.has("files"):

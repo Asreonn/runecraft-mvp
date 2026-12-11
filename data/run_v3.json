@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "doc": "Run v3 numbers (Claude, 2026-12-07). Design: docs/design/RUN_V3_MASTER_PLAN.md + docs/design/run_v3/BALANCE.md. The user tunes ONLY this file while play-testing (BALANCE.md section 9). Read through scripts/run_v3.gd.",
+  "run": {
+    "maps": [
+      {
+        "biome": 1,
+        "kind": "normal",
+        "camps": [
+          "outpost",
+          "camp"
+        ]
+      },
+      {
+        "biome": 1,
+        "kind": "boss",
+        "camps": [
+          "camp",
+          "fortress"
+        ]
+      },
+      {
+        "biome": 2,
+        "kind": "normal",
+        "camps": [
+          "camp",
+          "town"
+        ]
+      },
+      {
+        "biome": 2,
+        "kind": "boss",
+        "camps": [
+          "camp",
+          "fortress"
+        ]
+      },
+      {
+        "biome": 3,
+        "kind": "normal",
+        "camps": [
+          "town",
+          "town"
+        ]
+      },
+      {
+        "biome": 3,
+        "kind": "boss",
+        "camps": [
+          "camp",
+          "fortress"
+        ]
+      }
+    ],
+    "castle_hp": 20,
+    "max_start_tier": 10
+  },
+  "tier": {
+    "biome_base": [
+      1,
+      3,
+      6
+    ],
+    "boss_add": 1,
+    "hp_growth": 1.35,
+    "armor_add": 0.02,
+    "armor_cap": 0.5,
+    "count_growth": 1.1,
+    "money_growth": 0.15,
+    "faith_growth": 0.25
+  },
+  "wave": {
+    "hp_growth_in_map": 1.14,
+    "enemy_hp_scale": 0.8,
+    "schedule": {
+      "normal": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A*"
+        ],
+        [
+          "B*"
+        ]
+      ],
+      "boss": [
+        [
+          "A"
+        ],
+        [
+          "K"
+        ],
+        [
+          "A",
+          "K"
+        ],
+        [
+          "A*"
+        ],
+        [
+          "K"
+        ],
+        [
+          "K*"
+        ]
+      ]
+    },
+    "budgets": {
+      "normal": [
+        14,
+        16,
+        26,
+        20,
+        24
+      ],
+      "boss": [
+        18,
+        22,
+        30,
+        24,
+        28,
+        26
+      ]
+    },
+    "intro_budget_keep": 0.7,
+    "intro_wave": 2,
+    "known_after_kills": 10,
+    "max_new_per_map": 1,
+    "max_new_per_run": 2,
+    "opening_templates": {
+      "soft": {
+        "normal": 1,
+        "fast": 0.3
+      },
+      "swarm": {
+        "normal": 1,
+        "fast": 1
+      },
+      "fast": {
+        "fast": 2,
+        "normal": 1
+      },
+      "heavy": {
+        "normal": 2,
+        "brute": 1
+      },
+      "mixed": {
+        "normal": 2,
+        "fast": 1,
+        "brute": 0.5
+      }
+    },
+    "double_wave_bonus": 0.25,
+    "elite": {
+      "from_tier": 3,
+      "per_wave": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "hp": 3.0,
+      "scale": 1.1,
+      "stones_mult": 3,
+      "faith": 4
+    }
+  },
+  "bestiary": {
+    "order": [
+      "normal",
+      "fast",
+      "brute",
+      "shielded",
+      "mage",
+      "support",
+      "splitter",
+      "oiler",
+      "armadillo",
+      "piper",
+      "portal",
+      "necromancer",
+      "clockwright"
+    ],
+    "earliest_map": {
+      "normal": 1,
+      "fast": 1,
+      "brute": 1,
+      "shielded": 1,
+      "mage": 2,
+      "support": 3,
+      "splitter": 3,
+      "oiler": 3,
+      "armadillo": 4,
+      "piper": 5,
+      "portal": 5,
+      "necromancer": 5,
+      "clockwright": 6
+    },
+    "faith": {
+      "normal": 1,
+      "fast": 1,
+      "brute": 2,
+      "shielded": 2,
+      "mage": 2,
+      "support": 2,
+      "splitter": 2,
+      "mudling": 0.5,
+      "mudlet": 0.5,
+      "oiler": 2,
+      "armadillo": 2,
+      "piper": 3,
+      "portal": 3,
+      "necromancer": 3,
+      "rattle": 0.5,
+      "clockwright": 3,
+      "boss": 15
+    },
+    "hp_override": {
+      "fast": 0.6
+    }
+  },
+  "champions": {
+    "outpost": {
+      "kind": "light",
+      "hp": 6,
+      "escort": [],
+      "leak_base": 2,
+      "mana": 40,
+      "stones": 4,
+      "pack": "small"
+    },
+    "camp": {
+      "kind": "normal",
+      "hp": 9,
+      "escort": [],
+      "leak_base": 3,
+      "mana": 60,
+      "stones": 6,
+      "pack": "large"
+    },
+    "town": {
+      "kind": "escorted",
+      "hp": 10,
+      "escort": [
+        "brute",
+        "brute"
+      ],
+      "leak_base": 4,
+      "mana": 80,
+      "stones": 8,
+      "pack": "large"
+    },
+    "fortress": {
+      "kind": "warlord",
+      "hp": 16,
+      "escort": [
+        "elite",
+        "elite"
+      ],
+      "leak_base": 5,
+      "mana": 120,
+      "stones": 14,
+      "pack": "mega"
+    }
+  },
+  "economy": {
+    "start": {
+      "mana": 150,
+      "stones": 20
+    },
+    "kill_mana": 5,
+    "stones_per_kill_scale": 0.5,
+    "wave_clear": {
+      "base": 45,
+      "per_wave": 10
+    },
+    "salvage": 0.6,
+    "sell_refund": 0.6,
+    "map_bonus": {
+      "mana": 80,
+      "stones": 8
+    },
+    "tower": {
+      "base": 6,
+      "growth": 1.18,
+      "reset_each_map": true
+    }
+  },
+  "faith": {
+    "level_threshold": {
+      "a": 100,
+      "b": 10
+    },
+    "record_bonus": 0.2,
+    "node_cost": {
+      "small_ranks": [
+        25,
+        35,
+        45,
+        55,
+        65
+      ],
+      "notable": 150,
+      "keystone": 250,
+      "mechanic": 300
+    },
+    "max_new_mechanics_between_runs": 1
+  },
+  "curses": {
+    "maps": 2,
+    "pack_chance": 0.2
+  },
+  "seals": {
+    "count": 2,
+    "tier_add_weights": {
+      "0": 3,
+      "1": 2,
+      "2": 1
+    },
+    "tier_add_reward": {
+      "0": 0.0,
+      "1": 0.3,
+      "2": 0.7
+    },
+    "max_mods": 3,
+    "modifiers": {
+      "hp30": {
+        "reward": 0.25,
+        "hp_mult": 1.3
+      },
+      "fast_swarm": {
+        "reward": 0.15,
+        "opening": "fast",
+        "fast_weight_mult": 2.0
+      },
+      "shield_escort": {
+        "reward": 0.2,
+        "escort_kind": "shielded",
+        "escort_count": 2
+      },
+      "double_champion": {
+        "reward": 0.4,
+        "champion_count": 2
+      },
+      "two_entries": {
+        "reward": 0.3,
+        "boss_only": true
+      },
+      "castle15": {
+        "reward": 0.2,
+        "castle_hp": 15
+      },
+      "bazaar_closed": {
+        "reward": 0.2,
+        "flag": "bazaar_closed"
+      },
+      "night": {
+        "reward": 0.2,
+        "range_add": -0.5
+      },
+      "no_terrain": {
+        "reward": 0.15
+      }
+    }
+  }
+}

@@ -53,7 +53,8 @@ func _run() -> void:
 	tv._select("s:SC9")
 	for f in 4: await process_frame
 	await _shot(out + "/trees_spec_conflict_%s.png" % lang)
-	tv.set_zoom(1.0, tv._to_screen(tv._pos["s:SC4"]))
+	tv.set_zoom(0.85, tv._to_screen(tv._pos["s:SC4"]))
+	tv.pan += tv.web_canvas.size * 0.5 - tv._to_screen(tv._pos["s:SC4"])     # V5: centre the crit region
 	tv._select("s:SC6")
 	for f in 4: await process_frame
 	await _shot(out + "/trees_spec_zoom_%s.png" % lang)

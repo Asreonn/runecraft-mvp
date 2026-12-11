@@ -2,7 +2,30 @@ extends RefCounted
 ## Stateless summon & meteor runtime helpers unifying scripts/tower.gd and scripts/minis.gd (R-4).
 ## Zero member variables, zero preload cycles, zero rune-pair branches.
 
+const RoadRoute := preload("res://scripts/world/road_route.gd")
 const METEOR_VICTIM_RADIUS := 0.45
+
+
+## Durability is one HP pool: passive wear bypasses incoming-damage reductions and reactions.
+static func decay_seconds(spec: Dictionary, life: float) -> float:
+	return life * float(spec.summon_decay.stretch)
+
+
+static func start_decay(state: Dictionary, spec: Dictionary, life: float) -> void:
+	state.erase("left")
+	state["max_hp"] = float(state.get("max_hp", spec.summon_decay.hive_hp))
+	state["hp"] = state.max_hp
+	state["decay_per_s"] = float(state.max_hp) / decay_seconds(spec, life)
+	state["alive"] = true
+
+
+static func decay(state: Dictionary, dt: float) -> bool:
+	state.hp = maxf(0.0, float(state.hp) - float(state.decay_per_s) * dt)
+	# Snap only floating-point residue at the zero boundary, never a gameplay timer.
+	if float(state.hp) <= float(state.max_hp) * 1e-10:
+		state.hp = 0.0
+		state.alive = false
+	return bool(state.alive)
 
 
 ## Leftover of a cooldown that ran out: the overshoot inside this step when it crossed zero
@@ -26,8 +49,8 @@ static func meteor_lead_tile(game, target, fallback_pos: Vector2, delay: float) 
 	var base: Vector2 = target.tile_pos()
 	var ahead: float = target.base_speed * target.speed_factor(game.now) * delay * 0.9
 	if ahead > 0.0:
-		var now_p: Vector3 = game.path_point(target.s)
-		var lead_p: Vector3 = game.path_point(target.s + ahead)
+		var now_p: Vector3 = RoadRoute.actor_point(game, target, target.s)
+		var lead_p: Vector3 = RoadRoute.actor_point(game, target, target.s + ahead)
 		base += Vector2(lead_p.x - now_p.x, lead_p.z - now_p.z) * 0.5
 	return base
 
@@ -94,8 +117,9 @@ static func ground_slam(cb, unit: Dictionary, summon: Dictionary, attack: Array,
 	var grounded_only := bool(params.get("slam_grounded_only", false))
 	var damage := attack.filter(func(o): return o.family == "Damage" and int(o.depth) == int(summon.depth))
 	var ops: Array = damage + summon.slots.get("slam", [])
-	cb.game.vfx.area(unit.pos, radius, str(damage[0].params.get("element", "physical")) if not damage.is_empty() else str(ctx.get("element", "physical")))
+	cb.game.vfx.area(unit.pos, radius, str(damage[0].params.get("element", "physical")) if not damage.is_empty() else str(ctx.get("element", "physical")), int(summon.get("grade", 1)))
 	cb.count("unit.golem.slam")
+	cb.ability_sound(summon, target, pos, ctx, "slam")
 	for enemy in cb.alive():
 		if not enemy.alive or enemy.leaked or (grounded_only and enemy.get("airborne") == true) or enemy.tile_pos().distance_to(pos) > radius:
 			continue
@@ -103,7 +127,7 @@ static func ground_slam(cb, unit: Dictionary, summon: Dictionary, attack: Array,
 		var uid: String = cb.next_hit_uid("ground_slam", enemy.eid)
 		hit["hit_uid"] = uid
 		hit["valid_hit_uid"] = uid
-		cb.run_event(ops, enemy, enemy.tile_pos(), hit)
+		cb.run_event(ops, enemy, pos, hit)
 		if stagger > 0.0 and enemy.alive:
 			var admitted: float = cb.control_dur(enemy, stagger * enemy.control_factor())
 			if admitted > 0.0:
@@ -112,5 +136,6 @@ static func ground_slam(cb, unit: Dictionary, summon: Dictionary, attack: Array,
 				cb.ledger.cc(int(ctx.tower), "stun", admitted, str(summon.uid))
 	var quake := float(params.get("quake", 0.0))
 	if quake > 0.0:
-		cb.minis.quake(pos, target, quake, damage, ctx, str(summon.uid))
+		cb.ability_sound(summon, target, pos, ctx, "quake")
+		cb.minis.quake(pos, target, quake, damage + summon.slots.get("quake", []), ctx, str(summon.uid))
 	return true

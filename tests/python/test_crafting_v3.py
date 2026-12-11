@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'rules/python'))
 import resolver as r
 import sim
+import legacy_water
 
 
 def step_to_first_field_tick(world):
@@ -64,7 +65,7 @@ class CraftingV3(unittest.TestCase):
             ('ice','chill'): [('ApplyStatus','slow')], ('ice','freeze'): [('ApplyStatus','cold')],
             ('ice','ice_shards'): [('OnDeath',None)], ('ice','frost_nova'): [('ExpandingRing',None)],
             ('electric','chain'): [('ChainTransfer',None)], ('electric','overload'): [('ApplyStatus','charge')],
-            ('water','wave'): [('TravelingWave',None)], ('stone','fragments'): [('SpawnFragments',None)],
+            ('water','pressure_wave'): [('Decompression',None)], ('stone','fragments'): [('SpawnFragments',None)],
             ('light','pierce'): [('Pierce',None)], ('meteor','meteor_area'): [('AreaImpact',None)],
             ('meteor','meteor_fragments'): [('SpawnFragments',None)], ('meteor','meteor_shower'): [('ScatteredImpacts',None)],
             ('volcano','lava_pool'): [('CreateGroundField',None)], ('golem','stone_skin'): [('Guard',None)],
@@ -146,7 +147,7 @@ class CraftingV3(unittest.TestCase):
         self.assertGreaterEqual(sim.gen_limit({'depth': 40}), sim.UNLIMITED)
 
     def test_picked_off_carrier_icd_and_mini_upgrade(self):
-        c = r.compile_recipe('fire3{burn:[water5:push]}')
+        c = legacy_water.compile_recipe('fire3{burn:[water5:push]}')
         # vNext: a push on a burn tick is an ordinary graft without off-carrier ICD
         op = next(o for o in r._walk(c.ops) if o.rune == 'water' and o.family == 'ForceMove')
         self.assertNotIn('off_carrier', op.params)
@@ -205,9 +206,13 @@ class CraftingV3(unittest.TestCase):
         ptick = next(o for o in native.slots['attack'] if o.params.get('status') == 'poison')
         self.assertEqual(ptick.params['max_stacks'], 8)
         self.assertNotIn('stack_bonus', ptick.params)
-        # heal_suppression and contagion transform the host status
-        on_burn_h = next(o for o in r.compile_recipe('fire5{burn:[poison5:heal_suppression]}').ops if o.params.get('status') == 'burn')
-        self.assertEqual(on_burn_h.params['heal_supp'], 0.4)
+        # corrosion and contagion transform the host status (heal suppression is poison's own nature since 9 Dec 2026;
+        # an old 'heal_suppression' pick migrates to 'corrosion')
+        on_burn_h = next(o for o in r.compile_recipe('fire5{burn:[poison5:corrosion]}').ops if o.params.get('status') == 'burn')
+        self.assertEqual(on_burn_h.params['acid_shred'], 0.03)
+        migrated = next(o for o in r.compile_recipe('fire5{burn:[poison5:heal_suppression]}').ops if o.params.get('status') == 'burn')
+        self.assertEqual(migrated.params['acid_shred'], 0.03)
+        self.assertEqual(r.compile_recipe('poison1').ops[0].params['heal_supp'], 0.2)
         on_burn_c = next(o for o in r.compile_recipe('fire5{burn:[poison5:contagion]}').ops if o.params.get('status') == 'burn')
         self.assertEqual(on_burn_c.params['contagion_n'], 2)
         self.assertEqual(r.compile_recipe('poison5:toxic_stack').ops[0].params['max_stacks'], r.SPEC['runes']['poison']['grades']['5']['max_stacks'])

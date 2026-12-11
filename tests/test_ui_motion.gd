@@ -68,7 +68,7 @@ func run(g, t) -> void:
 	panel.add_child(child)
 	var tw: Tween = Motion.open(panel)
 	t.check(tw != null and tw.is_running(), "opening tween starts")
-	t.check(panel.scale.is_equal_approx(Vector2.ONE * 0.84 * Motion.START_SCALE) and is_zero_approx(panel.modulate.a), "entrance starts at authored scale times 0.96 and zero opacity")
+	t.check(panel.scale.is_equal_approx(Vector2.ONE * 0.84 * Motion.START_SCALE) and is_zero_approx(panel.modulate.a), "entrance starts at authored scale times START_SCALE (1.0: 1:1 UI) and zero opacity")
 	tw.custom_step(Motion.OPEN + 0.01)
 	t.check(not tw.is_running() and panel.scale.is_equal_approx(Vector2.ONE * 0.84) and is_equal_approx(panel.modulate.a, 1.0), "opening finishes at authored transform")
 	var interrupted: Tween = Motion.open(panel)
@@ -81,8 +81,7 @@ func run(g, t) -> void:
 	Motion.open(panel, false)
 	t.check(panel.visible and child.get_parent() == panel and child.mouse_filter == Control.MOUSE_FILTER_STOP, "rapid reopen restores children and input synchronously")
 	Motion.close(panel)
-	await t.create_timer(Motion.CLOSE + 0.04).timeout
-	await t.process_frame
+	await t.wait_until(func(): return child.get_parent() == panel and not host.has_node("MotionExit"), 1000)
 	t.check(child.get_parent() == panel and not host.has_node("MotionExit"), "finished close restores hierarchy and frees its echo")
 	# A freed owner must not leave the detached exit branch alive.
 	var doomed: Control = Control.new()
@@ -124,7 +123,7 @@ func run(g, t) -> void:
 	scaled.mouse_entered.emit()
 	var button_tw: Tween = scaled.get_meta("btn_fx_tween")
 	button_tw.custom_step(Motion.HOVER + 0.01)
-	t.check(scaled.scale.is_equal_approx(Vector2(0.8, 0.7) * 1.02), "hover preserves authored button scale")
+	t.check(scaled.scale.is_equal_approx(Vector2(0.8, 0.7) * (1.02 if Motion.SCALE_MOTION else 1.0)), "hover preserves authored button scale (1:1 UI: no hover scale)")
 	RU.reduced_motion = true
 	scaled.mouse_exited.emit()
 	t.check(scaled.scale.is_equal_approx(Vector2(0.8, 0.7)), "reduced motion restores authored button scale")
@@ -151,8 +150,8 @@ func run(g, t) -> void:
 	before = host.get_child_count()
 	for i in 100: Fx.land(host, Vector2(50, 50), Color.CYAN)
 	t.check(t.get_nodes_in_group("ui_transient_fx").size() <= Fx.MAX_EFFECTS, "burst storm has a hard live effect cap")
-	await t.create_timer(Motion.LIGHT + 0.05).timeout
-	await t.process_frame
+	# 2026-11-27: the landing light's soft bloom (no rays) breathes out over LIGHT × 2.2
+	await t.wait_until(func(): return t.get_nodes_in_group("ui_transient_fx").is_empty(), 2000)
 	t.check(t.get_nodes_in_group("ui_transient_fx").is_empty() and host.get_child_count() == before, "all capped light nodes are reclaimed")
 	var slot: Control = Slot.new(g, "inv")
 	slot.size = Vector2(48, 48)
@@ -163,10 +162,10 @@ func run(g, t) -> void:
 	var origin: Vector2 = slot.position
 	slot._drop_data(Vector2.ZERO, {"src": "inv", "ok": false})
 	t.check(drops[0] == 0 and slot.invalid_flash == 1.0, "invalid drop shows red edge without calling transaction")
-	await t.create_timer(Motion.CLOSE * 2.0 + 0.04).timeout
+	await t.wait_until(func(): return slot.position.is_equal_approx(origin) and is_zero_approx(slot.invalid_flash), 1000)
 	t.check(slot.position.is_equal_approx(origin) and is_zero_approx(slot.invalid_flash), "invalid shake and red edge settle exactly")
 	slot._drop_data(Vector2.ZERO, {"src": "inv", "ok": true})
-	t.check(drops[0] == 1 and slot.scale.x > 1.0, "valid drop commits once and starts landing pop")
+	t.check(drops[0] == 1 and (slot.scale.x > 1.0 or slot.modulate.r > 1.0), "valid drop commits once and starts landing pop (1:1 UI: a light flash)")
 	# Real storefront callbacks: motion modes charge exactly the native price, fill exactly one cell immediately.
 	for reduced in [false, true]:
 		g.apply_setting("reduced_motion", reduced)
@@ -197,14 +196,17 @@ func run(g, t) -> void:
 	var escrow: Dictionary = ms.pending.duplicate(true)
 	stage._select(0)
 	t.check(stage.revealed == 0 and stage.selected.is_empty() and ms.pending == escrow, "face-down cards preserve paid escrow and reject early clicks")
-	for flip: Tween in stage._animations: flip.custom_step(Motion.POP + 0.01)
+	stage.finish_ritual()     # loot ritual v4: every remaining step through its real callbacks (DECISIONS 29 Nov)
 	t.check(stage.revealed == stage.cards.size() and not stage.confirm.disabled, "real flip callbacks enable visible cards")
 	var expected: Dictionary = ms.pending.options[0].duplicate(true)
+	expected.paid = 8
 	var armory_free: int = g.armory.count(null)
 	var paid_stones: int = g.stones
-	stage._select(0)
-	t.check(ms.pending.is_empty() and g.armory.count(null) == armory_free - 1 and g.stones == paid_stones, "revealed card click delivers once without another fee")
-	t.check(g.armory.any(func(it): return it is Dictionary and it == expected), "pack delivers the exact seeded item")
+	stage._select(0)                # user 9 Dec 2026: a click only chooses; the gold Keep button takes it
+	t.check(not ms.pending.is_empty() and stage.selected == [0], "a revealed card click only selects it")
+	stage._resolve_selected()
+	t.check(ms.pending.is_empty() and g.armory.count(null) == armory_free - 1 and g.stones == paid_stones, "Keep delivers the chosen card once without another fee")
+	t.check(g.armory.any(func(it): return it is Dictionary and it == expected), "pack delivers the exact seeded item with its paid stake")
 	var next_offer: Dictionary = ms.traveling.motion_pack.offers[0].duplicate(true)
 	next_offer.id = "motion_offer_reduced"
 	next_offer.sold = false
@@ -212,12 +214,13 @@ func run(g, t) -> void:
 	g.apply_setting("reduced_motion", true)
 	t.check(ms.buy_offer("motion_pack", next_offer.id), "reduced motion pack uses the same payment path")
 	stage.sync()
-	t.check(stage.revealed == stage.cards.size() and not stage.confirm.disabled, "reduced motion enables revealed cards immediately")
+	t.check(stage.revealed == stage.cards.size() and not stage.confirm.disabled, "reduced motion shows every card face up immediately")
 	t.check(stage._animations.is_empty() and stage.cards.all(func(c): return c.get_node("Front").visible and c.scale == Vector2.ONE), "reduced motion reveals pack cards without tweens")
 	armory_free = g.armory.count(null)
 	paid_stones = g.stones
 	stage._select(0)
-	t.check(ms.pending.is_empty() and g.armory.count(null) == armory_free - 1 and g.stones == paid_stones, "reduced motion pack delivers immediately once")
+	stage._resolve_selected()
+	t.check(ms.pending.is_empty() and g.armory.count(null) == armory_free - 1 and g.stones == paid_stones, "reduced motion pack delivers once on Keep")
 	g.apply_setting("reduced_motion", false)
 	g.notify("motion toast")
 	g.hud._update_live(0.0)
@@ -230,8 +233,9 @@ func run(g, t) -> void:
 	t.check(toast_tw.is_running() and g.hud.toast.modulate.a == 1.0, "repeating the same toast restarts an opaque scale entrance")
 	toast_tw.custom_step(Motion.OPEN + 0.01)
 	t.check(g.hud.toast.modulate.a == 1.0, "repeated toast returns to full opacity")
-	await t.create_timer(0.55).timeout
-	await t.process_frame
+	await t.wait_until(func():
+		return t.get_nodes_in_group("ui_transient_fx").is_empty() \
+			and t.get_nodes_in_group("ui_motion_exit").is_empty(), 2000)
 	t.check(t.get_nodes_in_group("ui_transient_fx").is_empty(), "purchase and pack lights leave no live effect nodes")
 	t.check(not stage.visible and t.get_nodes_in_group("ui_motion_exit").is_empty(), "pack close leaves no exit echo")
 	t.check(stage._card_row.get_child_count() == 0, "closed pack reclaims cards and persistent legendary rays")

@@ -1,0 +1,335 @@
+{
+  "seed": 1,
+  "start_mana": 200,
+  "start_stones": 30,
+  "starter_runes": [
+    "fire",
+    "fire",
+    "ice"
+  ],
+  "camps": [
+    {
+      "road": 0,
+      "archetype": "outpost",
+      "profile": "swarm",
+      "length": 5
+    },
+    {
+      "road": 1,
+      "archetype": "camp",
+      "profile": "raiders",
+      "length": 9
+    },
+    {
+      "road": 2,
+      "archetype": "outpost",
+      "profile": "armored",
+      "length": 15
+    }
+  ],
+  "schedule": [
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2
+    ]
+  ],
+  "opening_troops": [
+    "normal",
+    "normal",
+    "normal"
+  ],
+  "steps": [
+    {
+      "id": "welcome",
+      "chapter": 1,
+      "target": "world:castle",
+      "advance": "next",
+      "allow": []
+    },
+    {
+      "id": "castle_hp",
+      "chapter": 1,
+      "target": "castle_hp",
+      "advance": "next",
+      "allow": []
+    },
+    {
+      "id": "camera",
+      "chapter": 1,
+      "target": "",
+      "advance": [
+        "camera_moved",
+        "camera_zoomed"
+      ],
+      "allow": [
+        "camera"
+      ]
+    },
+    {
+      "id": "resources",
+      "chapter": 1,
+      "target": "resources",
+      "advance": "next",
+      "allow": []
+    },
+    {
+      "id": "next_wave",
+      "chapter": 2,
+      "target": "world:road:0",
+      "advance": "next",
+      "allow": [],
+      "secondary": "next_wave_preview"
+    },
+    {
+      "id": "camp",
+      "chapter": 2,
+      "target": "world:camp:0",
+      "advance": {
+        "event": "camp_inspected",
+        "match": {
+          "id": 0
+        }
+      },
+      "allow": [
+        "inspect_camp"
+      ]
+    },
+    {
+      "id": "buy_body",
+      "chapter": 3,
+      "target": "shop_body",
+      "advance": {
+        "event": "buy_body",
+        "match": {
+          "body": "sentinel",
+          "grade": 1
+        }
+      },
+      "allow": [
+        "shop",
+        "buy_body"
+      ]
+    },
+    {
+      "id": "place",
+      "chapter": 3,
+      "target": "world:build_0",
+      "advance": {
+        "event": "build",
+        "match": {
+          "target": "build_0"
+        }
+      },
+      "allow": [
+        "craft_tab",
+        "select_body",
+        "use_tower_body",
+        "build_cell",
+        "shop",
+        "drag_body"
+      ]
+    },
+    {
+      "id": "buy_rune",
+      "chapter": 4,
+      "target": "shop_rune",
+      "advance": {
+        "event": "buy_rune",
+        "match": {
+          "rune": "fire",
+          "grade": 1
+        }
+      },
+      "allow": [
+        "shop",
+        "buy_rune"
+      ]
+    },
+    {
+      "id": "socket",
+      "chapter": 4,
+      "target": "tower_socket",
+      "advance": {
+        "event": "socket",
+        "match": {
+          "tower": "first",
+          "recipe": "fire1"
+        }
+      },
+      "allow": [
+        "craft_tab",
+        "select_tower",
+        "socket",
+        "inventory",
+        "drag_rune"
+      ]
+    },
+    {
+      "id": "start_wave",
+      "chapter": 5,
+      "target": "wave_start",
+      "advance": {
+        "event": "wave_start",
+        "match": {
+          "wave": 1
+        }
+      },
+      "allow": [
+        "start_wave"
+      ]
+    },
+    {
+      "id": "enemy_intro",
+      "chapter": 5,
+      "target": "",
+      "advance": {
+        "event": "intro_finished",
+        "match": {
+          "group": "enemies",
+          "id": "normal"
+        }
+      },
+      "allow": []
+    },
+    {
+      "id": "wave_done",
+      "chapter": 5,
+      "target": "mana",
+      "advance": {
+        "event": "wave_end",
+        "match": {
+          "wave": 1,
+          "result": "cleared"
+        }
+      },
+      "allow": []
+    },
+    {
+      "id": "combine",
+      "chapter": 6,
+      "target": "combine",
+      "advance": {
+        "event": "combine",
+        "match": {
+          "inputs": [
+            "fire1",
+            "fire1"
+          ]
+        }
+      },
+      "allow": [
+        "craft_tab",
+        "combine",
+        "inventory",
+        "drag_rune"
+      ]
+    },
+    {
+      "id": "graft",
+      "chapter": 6,
+      "target": "graft",
+      "advance": {
+        "event": "craft",
+        "match": {
+          "base": "fire2"
+        }
+      },
+      "allow": [
+        "craft_tab",
+        "craft_set_base",
+        "craft_add",
+        "craft",
+        "inventory",
+        "drag_rune"
+      ]
+    },
+    {
+      "id": "scout",
+      "chapter": 7,
+      "target": "world:scout",
+      "advance": {
+        "event": "structure_discovered",
+        "match": {
+          "kind": "runestone"
+        }
+      },
+      "allow": [
+        "scout",
+        "clear_selection"
+      ]
+    },
+    {
+      "id": "structure",
+      "chapter": 7,
+      "target": "world:runestone",
+      "advance": {
+        "event": "structure",
+        "match": {
+          "mode": "structure",
+          "kind": "runestone"
+        }
+      },
+      "allow": [
+        "structure",
+        "structure_choose"
+      ]
+    },
+    {
+      "id": "second_front",
+      "chapter": 8,
+      "target": "world:build_1",
+      "advance": {
+        "event": "build",
+        "match": {
+          "target": "build_1"
+        }
+      },
+      "allow": [
+        "shop",
+        "buy_body",
+        "craft_tab",
+        "select_body",
+        "use_tower_body",
+        "build_cell",
+        "drag_body"
+      ]
+    },
+    {
+      "id": "champion",
+      "chapter": 8,
+      "target": "champion",
+      "advance": "next",
+      "allow": []
+    },
+    {
+      "id": "free_play",
+      "chapter": 8,
+      "target": "",
+      "advance": "next",
+      "allow": []
+    }
+  ],
+  "body_shelf": [
+    "sentinel"
+  ],
+  "late_camp_reveal": {
+    "id": 2,
+    "preview_wave": 5,
+    "radius": 2.5
+  }
+}

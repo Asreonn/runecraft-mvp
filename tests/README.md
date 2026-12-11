@@ -57,7 +57,7 @@ hide/restore cycles. This is separate from rendered UI/world acceptance.
 | `test_craft.gd` | Empty/full inventory variants of replacing an existing base, clearing several donors on several abilities, removing a pending donor, splitting a nested graft, combining two grafted runes, adding a donor and crafting; exact-capacity and one-slot-short return boundaries. |
 | `test_failures.gd` | Atomic rejection of invalid/same/max-grade/underfunded combines, empty or absent socket sources, absent base, locked graft ability, occupied output, underfunded/empty craft, empty output, invalid/occupied/underfunded building. |
 | `test_shop.gd` | All 13 rune IDs, three purchases each: exact quoted charge, exactly one G1 added and increasing price. Full/underfunded purchase rejection. Four buy/sell cycles and an oldest-first sale of five towers check quoted tower cost, increasing next price, original paid-price refund bounds and pricing floor. |
-| `test_summons.gd` | Real volcano/golem/hive spawn paths with a real nearby enemy, including hive beetles. Replacement, clearing and sale check group/owner metadata, entity/beetle reset, group cleanup and actual node destruction after two frames plus 0.4 seconds. |
+| `test_summons.gd` | Real volcano/golem/hive spawn paths with a real nearby enemy, including hive beetles. Replacement, clearing and sale check group/owner metadata, entity/beetle reset, group cleanup and actual node destruction observed through weak references within a bounded wall-clock window. |
 | `test_save.gd` | Fresh-scene JSON serialize/restore and disk save/load; inventory/craft/tower placements, all-items multiset, mana tolerance, stones, castle HP, all rune prices and tower price. Spawning/fighting saves replay the interrupted wave. Corrupt JSON, wrong version and missing file fail without changing snapshot or serialized state. |
 
 `fixtures/validate_recipes.gd` is an optional standalone fixture audit: it verifies
@@ -163,10 +163,13 @@ vardır; bu uzun ölçümün dış `bg.sh`/`timeout` sınırını da yeterince b
 
 ### AP12 headless CPU and outcome regression
 
-`test_crowd_cpu.gd` compares indexed traffic with the frozen pre-AP12 scanner,
-including corner/bucket boundaries, rank dissolution and forced movement. Its
-900-actor local-candidate guard is independent of host timing; its 250 ms CPU
-bound is deliberately generous.
+`test_crowd_cpu.gd` compares route positions and clearance at corner/bucket
+boundaries with the frozen pre-AP12 scanner. Its independent whole-army
+swept-core scan uses the current geometric contract on each pre-move snapshot.
+Current steering, forced movement, rank rules and conservative saturated cells
+have separate invariants. The 900-actor local-candidate guard is independent of
+host timing. The timing benchmark reports five samples and their maximum,
+including index rebuild, without a wall-clock pass threshold.
 
 The complete 120-row replay uses the live campaign ramp and fixed 50 ms simulation
 steps at both speeds. Run it under the shared Godot lock, `nice` and a hard timeout:

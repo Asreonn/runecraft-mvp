@@ -1,4 +1,5 @@
 extends RefCounted
+const RU := preload("res://ui/rune_ui.gd")
 ## QoL round (user 2026-11-19) — the damage HUD contract, on a real game with the real HUD:
 ## - the bottom-left panel shows THIS wave only (no scope / +/− buttons; a new wave empties it), its rows open the
 ##   centre all-towers report, and the report lists every tower with wave + run bars and never a scroll bar;
@@ -37,7 +38,12 @@ func run(_game, t) -> void:
 
 	# --- the bottom-left panel: this wave only, no scope or expand controls
 	var panel = g.hud.damage_panel
-	t.check(panel.visible, "the damage panel is visible while no tower is selected")
+	# HUD v3 (29 Nov): the compact panel is closed by default; the bottom-left damage key opens it
+	t.check(not panel.visible and g.hud.damage_key.visible, "closed by default, the damage key shows while no tower is selected")
+	g.hud.set_damage_open(true)
+	await t.process_frame
+	await t.process_frame
+	t.check(panel.visible and not g.hud.damage_key.visible, "the damage key opens the panel while no tower is selected")
 	t.check(panel.title.text == T.t("dmg_panel_title_wave"), "the panel title is this-wave only", panel.title.text)
 	for child in panel.get_children():
 		for node in _walk(child):
@@ -55,7 +61,14 @@ func run(_game, t) -> void:
 	t.check(rows.size() == 3, "the panel lists the strongest three towers of THIS wave", str(rows.size()))
 	var before_text: String = rows[0].get_child(0).get_child(0).text
 	var body_name: String = str(preload("res://scripts/bodies.gd").def(towers[0].body_id).get("tr" if T.lang == "tr" else "en", towers[0].body_id))
-	t.check(before_text.contains(body_name), "a row leads with the tower's body name", before_text)
+	t.check(before_text == panel.tower_label(towers[0]), "a damage row names the tower as body + rune (D9)", before_text)
+	rows[0].mouse_entered.emit()
+	towers[0]._spot_tw.custom_step(0.19)
+	t.check(towers[0].visual_root.scale.is_equal_approx(Vector3.ONE * 1.06) and towers[0].scale == Vector3.ONE,
+		"hover holds a 1.06× display-only scale")
+	rows[0].mouse_exited.emit()
+	towers[0]._spot_tw.custom_step(0.19)
+	t.check(towers[0].visual_root.scale == Vector3.ONE, "leaving the row clears the scale")
 
 	# --- a row click opens the centre all-towers report (the small panel never mutates into it)
 	rows[0].pressed.emit()
@@ -76,16 +89,28 @@ func run(_game, t) -> void:
 	await t.process_frame
 	t.check(not report.visible and g.selected_tower == towers[0], "a report row click selects that tower", str(g.selected_tower))
 
-	# --- a new wave empties the panel (the ledger resets it every wave)
+	t.check(g.hud.card_ui.class_label.text == RU.upper_tr(towers[0].display_name()) and
+		g.hud.card_ui.rarity_label.text == RU.upper_tr(body_name),
+		"selected tower card shows the individual name and body on its sub-line")
+
+	# --- a new wave: until its first hit the panel keeps the last wave's towers (final polish 2026-11-27, user)
+	var rows_before: int = panel.rows_box.get_children().filter(func(c): return c is Button).size()
 	g.damage_ledger.start_wave(1)
 	panel.refresh(true)
 	await t.process_frame
-	t.check(panel.rows_box.get_children().any(func(c): return not (c is Button)), "a fresh wave leaves no damage rows")
+	t.check(panel.rows_box.get_children().filter(func(c): return c is Button).size() == rows_before and rows_before > 0, "a fresh wave shows the last wave's rows until the first hit", str(rows_before))
+	t.check(panel.title.text == T.t("dmg_panel_title_last"), "the scope says it is the last wave (v3: hidden title + panel tooltip)", str(panel.title.text))
+	g.damage_ledger.new_map()
+	panel.refresh(true)
+	await t.process_frame
+	t.check(panel.rows_box.get_children().any(func(c): return not (c is Button)), "a new map with no damage leaves no damage rows")
 
 	# --- Extra Details (user 2026-11-19): one ability table — which rune mechanic, as which element, how much light
 	# control (slow, chill) and heavy control (freeze, stun, push) — with readable column heads
 	g.hud.tower_details.open(towers[0])
 	await t.process_frame
+	t.check(g.hud.tower_details.title.text == towers[0].display_name() and g.hud.tower_details.subtitle.text.contains(body_name),
+		"tower details keep the body name on the sub-line")
 	t.check(not _labels(g.hud.tower_details).has(T.t("details_by_ability")), "no ability table before any damage or control")
 	g.damage_ledger.record(towers[0].tid, 300.0, 300.0, "fire", {"src": "rune", "intent_uid": "r.fire3.burn"})
 	g.damage_ledger.record(towers[0].tid, 180.0, 180.0, "ice", {"src": "rune", "intent_uid": "r.ice3.frost_nova"})
@@ -103,7 +128,7 @@ func run(_game, t) -> void:
 	var dec := func(x: String) -> String: return x.replace(".", ",") if T.lang == "tr" else x
 	var unit := "sn" if T.lang == "tr" else "s"
 	t.check(labels.has("2× · %s %s" % [dec.call("6.5"), unit]), "light control: count and total seconds on the nova row", str(labels))
-	t.check(labels.has("2× · %s %s" % [dec.call("3.0"), unit]), "heavy control: freeze counted apart from slow", str(labels))
+	t.check(labels.has("2× · %s %s" % [dec.call("3"), unit]), "heavy control: freeze counted apart from slow", str(labels))
 	t.check(labels.has("1×"), "an instant push reads as a bare count", str(labels))
 	t.check(labels.any(func(l): return l.begins_with("↳ ")), "a grafted ability is marked as a graft row", str(labels))
 	t.check(labels.has(str(g.rl.element_name("fire")).capitalize()) and labels.has(str(g.rl.element_name("ice")).capitalize()),
@@ -202,10 +227,9 @@ func run(_game, t) -> void:
 		t.check(g.hud.pack_stage.title_label.text == T.t("v8_die_title"), "the die ritual is titled Die, not a pack", g.hud.pack_stage.title_label.text)
 		t.check(g.hud.pack_stage.counter.text.is_empty(), "the die ritual shows no choose-N-of-M helper line", g.hud.pack_stage.counter.text)
 		t.check(not g.hud.pack_stage.keep_button.visible, "the take button stays hidden while the die is still face down")
-		var die_wait := 0        # the flip lands on its own clock; poll instead of assuming a frame rate
-		while (not g.hud.pack_stage.keep_button.visible or g.hud.pack_stage.keep_button.disabled) and die_wait < 900:
-			await t.process_frame
-			die_wait += 1
+		for _i in 20: await t.process_frame
+		t.check(g.hud.pack_stage.revealed == 0, "the die stays face down until the player turns it (user 9 Dec)")
+		g.hud.pack_stage.finish_ritual()     # the player's click / Space, fast-forwarded through the real flip
 		t.check(g.hud.pack_stage.keep_button.visible and not g.hud.pack_stage.keep_button.disabled,
 			"the die's gold button is live after the flip", g.hud.pack_stage.keep_button.text)
 		t.check(g.hud.pack_stage.keep_button.text != T.t("v8_take_name", {"name": ""}),
@@ -242,6 +266,38 @@ func run(_game, t) -> void:
 		t.check(ms.reveal.is_empty(), "the Continue clears the blank die reveal")
 	else:
 		t.check(true, "no second unsold die offer left for the blank-die path (fixture keeps one)")
+	var tw = towers[0]
+	# 6 Dec notes: a donor without its own graft has no satellite (no copy of itself circles it)
+	tw.set_rune(t.node("fire", 3, {"fire_hit": [t.node("ice")]}))
+	tw._process(0.0)
+	var plain: Node3D = null
+	for child in tw.orbit.get_children():
+		if child.has_meta("orbit_i"):
+			plain = child
+			break
+	t.check(is_instance_valid(plain) and not plain.has_meta("satellite"), "a depth-2 donor has no satellite")
+	# a third-depth graft (the ice donor carries its own graft) circles its donor as a smaller rune
+	tw.set_rune(t.node("fire", 3, {"fire_hit": [t.node("ice", 2, {"ice_hit": [t.node("electric")]})]}))
+	tw._process(0.0)
+	var donor: Node3D = null
+	for child in tw.orbit.get_children():
+		if child.has_meta("orbit_i"):
+			donor = child
+			break
+	if t.check(is_instance_valid(donor) and donor.has_meta("satellite"), "a depth-3 graft circles its donor"):
+		var satellite: Node3D = donor.get_meta("satellite")
+		var size_ratio := satellite.scale.x / donor.scale.x
+		var radius: float = donor.get_meta("satellite_radius")
+		var relative := satellite.position - donor.position
+		var phase_before := atan2(relative.z, relative.x)
+		tw._process(0.15)
+		relative = satellite.position - donor.position
+		var angle := wrapf(atan2(relative.z, relative.x) - phase_before, -PI, PI)
+		t.check(is_equal_approx(size_ratio, 0.45) and is_equal_approx(relative.length(), radius),
+			"satellite has 45 percent scale and holds its orbit radius")
+		t.check(is_equal_approx(angle, 0.15 * 1.4 * 2.5), "satellite angular speed is 2.5 times its donor's")
+		tw.set_rune(null)
+		t.check(satellite.get_parent() == null, "unsocketing removes the satellite immediately")
 	t.finish()
 
 

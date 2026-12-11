@@ -19,7 +19,7 @@ func run(g, t) -> void:
 	var a = g.artifacts
 	t.context = "artifacts_v2/sources"
 	t.check(not g.structures.has_method("artifacts_enabled") and not g.structures.data().has("artifacts"), "artifacts are permanent: no on/off setting (user 2026-11-07)")
-	t.check(A.data().artifacts.size() == 27 + 36, "22 existing plus five simple artifacts plus 36 moved Specialization effects (tree v2)")
+	t.check(A.data().artifacts.keys().filter(func(k): return not bool(A.data().artifacts[k].get("v3_only", false))).size() == 27 + 36 + 5, "22 existing plus five simple plus 36 moved Specialization plus 5 Gameplay V2 artifacts")
 	var cases: Array = []
 	for source in A.data().sources:
 		var cfg: Dictionary = A.source_config(source)
@@ -87,9 +87,9 @@ func run(g, t) -> void:
 	a.restore()
 	t.context = "artifacts_v2/simple"
 	var tower_limit: int = g.armory_limit("tower")
-	# VN3-2b: S02's passive cells became tower cells with the passive system (see artifacts_v1.json note).
+	# 2026-11-27: S02 no longer duplicates S01 (Charm Bag: a rune per camp boss) — only S01 adds tower cells.
 	t.check(a.add("S01") and g.armory_limit("tower") == mini(g.ARMORY_PER_KIND, tower_limit + 4), "S01 tower slots only")
-	t.check(a.add("S02") and g.armory_limit("tower") == mini(g.ARMORY_PER_KIND, tower_limit + 8), "S02 adds four more tower slots")
+	t.check(a.add("S02") and g.armory_limit("tower") == mini(g.ARMORY_PER_KIND, tower_limit + 4), "S02 adds no armory cells")
 	var old_max: int = g.castle_max
 	g.castle_hp -= 5
 	var old_hp: int = g.castle_hp
@@ -105,29 +105,38 @@ func run(g, t) -> void:
 	g.structures.apply_curse("sealed_bag")
 	t.check(a.add("S03") and g.inventory_limit() == limit and g.structure_run.curses.has("sealed_bag"), "S03 offsets curse without deleting its record")
 	var stones: int = g.stones
+	var runes_before: int = g.inventory.filter(func(x): return x != null).size()
+	var mana_b: float = g.mana
 	a.on_boss_defeated(5)
 	t.check(g.stones == stones, "S03 grants no fallback while a lock curse exists")
+	t.check(g.inventory.filter(func(x): return x != null).size() == runes_before + 1 or (g.inv_free_slots() == 0 and g.mana > mana_b),
+		"S02 Charm Bag: a camp boss drops one rune (mana when the bag is full)")
 	g.structure_run.curses.clear()
 	a.on_boss_defeated(10)
 	t.check(g.stones == stones + 1 and not a.on_boss_defeated(10), "S03 fallback stone exactly once per unsealed boss")
 	var hp: int = g.castle_hp
 	roundtrip(g, t); a = g.artifacts
-	t.check(g.castle_max == old_max + 3 and g.castle_hp == hp and g.armory_limit("tower") == tower_limit + 8 and is_equal_approx(g.effective_mana_regen(), g.mana_regen * 1.1), "simple save never doubles heal/unlocks/regen")
+	t.check(g.castle_max == old_max + 3 and g.castle_hp == hp and g.armory_limit("tower") == tower_limit + 4 and is_equal_approx(g.effective_mana_regen(), g.mana_regen * 1.1), "simple save never doubles heal/unlocks/regen")
 	t.check(not a.replace(0, "C01"), "replacement forbidden when ownership is not full")
 	for id in ["C01", "C02", "C03"]: a.add(id)
 	t.check(a.replace(a.ids().find("S04"), "C04") and g.castle_max == old_max and g.castle_hp <= old_max, "full replacement removes S04 bonus safely")
 	t.check(a.replace(a.ids().find("S05"), "R01") and g.effective_mana_regen() == g.mana_regen, "replacing S05 removes regen bonus")
-	t.check(a.replace(a.ids().find("S01"), "R02") and g.armory_limit("tower") == tower_limit + 4, "replacing S01 removes its unused capacity bonus (S02 still grants four)")
-	t.check(a.replace(a.ids().find("S02"), "R03") and g.armory_limit("tower") == tower_limit, "replacing S02 removes the last capacity bonus")
+	t.check(a.replace(a.ids().find("S01"), "R02") and g.armory_limit("tower") == tower_limit, "replacing S01 removes its capacity bonus")
+	t.check(a.replace(a.ids().find("S02"), "R03") and g.armory_limit("tower") == tower_limit, "replacing S02 changes no capacity")
 	t.context = "artifacts_v2/icons-text-ownership"
+	var old_lang: String = T.lang          # restore the suite's language, not the (shared, GPU-run-written) settings file
 	for language in ["tr", "en"]:
 		T.load_lang(language)
 		for id in A.known_ids():
 			var row: Dictionary = A.data().artifacts[id]
-			t.check(FileAccess.file_exists("res://assets/ui/" + row.icon + ".png"), id + " existing Penpot icon")
+			var icon_ok: bool = FileAccess.file_exists("res://assets/ui/" + row.icon + ".png")
+			if str(row.icon).begins_with("f2d:"):    # run v3 sigils (Claude 2026-12-08): published by the 2D Factory
+				var key := str(row.icon).trim_prefix("f2d:")
+				icon_ok = DirAccess.dir_exists_absolute("res://assets/ui/f2d/%s" % ("icon." + key))
+			t.check(icon_ok, id + " existing icon (legacy Penpot export or 2D Factory sigil)")
 			for key in [row.name_key, row.desc_key]: t.check(T.t(key) != key and T.t(key) != "", str(key) + "/" + language)
 		for key in ["artifact_take", "artifact_decline", "artifact_single_offer", "merchant_artifact_keeper", "merchant_keeper_no_join", "merchant_keeper_line", "artifact_buy", "merchant_artifacts", "merchant_keeper_leave", "merchant_keeper_short"]: t.check(T.t(key) != key, key + "/" + language)
-	T.load_lang(str(g.settings.lang))
+	T.load_lang(old_lang if old_lang != "" else "en")
 	g.hud.refresh()
 	var sl = g.hud.get_meta("artifact_slots")[0]
 	var owned: Array = a.ids()
@@ -139,7 +148,10 @@ func run(g, t) -> void:
 	g = await t.fresh_game(); a = g.artifacts
 	t.context = "artifacts_v2/single"
 	var c = g.structures
-	for wave in [5, 10, 20, 25]: t.check(not c.after_camp(wave), "nonconfigured camp gives no artifact: " + str(wave))
+	# user 2026-11-27: every camp's warlord offers relics (camps 1-5 "boss" by camp depth, camp 6 "boss_final")
+	for wave in [5, 10, 20, 25]:
+		t.check(c.after_camp(wave) and c.meta().decision.source == "boss", "camp boss %d offers the boss source" % wave)
+		c.cancel()
 	t.check(c.after_camp(15) and c.meta().decision.source == "boss", "third camp selects boss source")
 	c.cancel()
 	t.check(c.after_camp(30) and c.meta().decision.source == "boss_final", "sixth camp selects final source")
@@ -153,7 +165,8 @@ func run(g, t) -> void:
 	c.state(id).pending = [{"kind":"artifact_token"}]
 	t.check(c.interact(id) and c.choose(0) and c.choose(0), "caravan opens paid/claimed single offer")
 	t.check(c.meta().decision.ids.size() == 1 and c.decision_view().line == T.t("artifact_single_offer"), "single choice has al/bırak presentation")
-	t.check(g.hud.structure_decision.confirm_button.text == T.t("artifact_take") and g.hud.structure_decision.cancel_button.text == T.t("artifact_decline") and not g.hud.structure_decision.confirm_button.disabled, "single take is preselected, explicit Al/Bırak buttons")
+	const RU := preload("res://ui/rune_ui.gd")
+	t.check(g.hud.structure_decision.confirm_button.text == T.t("artifact_take") and g.hud.structure_decision.cancel_button.visible and g.hud.structure_decision.cancel_button.tooltip_text == T.t("artifact_decline") and not g.hud.structure_decision.confirm_button.disabled, "single take is preselected, explicit Al button + top-right X decline")
 	roundtrip(g, t); c = g.structures; a = g.artifacts
 	var chosen: String = str(c.meta().decision.ids[0])
 	t.check(c.choose(0) and a.has(chosen), "single offer survives save and take")

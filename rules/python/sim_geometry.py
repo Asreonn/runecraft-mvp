@@ -155,6 +155,9 @@ def area_impact_v4(w, p, P, carry, target, pos, ctx, deferred, visited, natives,
     stagger_dur = float(P.get("stagger_dur", 0.0))
     max_targets = int(P.get("max_targets", 0))
     r = float(P["r"])
+    bm = getattr(w, "mods", None)
+    if bm is not None and bm.any("area_radius"):
+        r = bm.value("area_radius", r, {"rune": str(getattr(p, "rune", "")), "element": el})
     c = w.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.get("frac", 0.6)) * scale)
     area_carry = carry if float(P.get("frac", 0.0)) > 0.0 or P.get("carry_status", False) else []
     candidates = [e for e in w.alive() if abs(e.x - pos) <= r
@@ -197,7 +200,16 @@ def pierce_v4(w, p, P, carry, target, pos, ctx, deferred, visited, natives, scal
         visited.add(target.id)
     ordered = iter(sorted(matches))
     subs = p.slots.get("pierce", [])
-    for k in range(1, int(P.get("n", 1)) + 1):
+    bm = getattr(w, "mods", None)
+    rune_id = str(getattr(p, "rune", ""))
+    max_n = int(P.get("n", 1))
+    if bm is not None and bm.any("v3_rune_pierce_targets"):
+        max_n = int(bm.value("v3_rune_pierce_targets", float(max_n), {"rune": rune_id, "element": el}))
+    if bm is not None and rune_id == "light" and bm.has_entry("v3_light_infinite_pierce", {"rune": "light"}):
+        max_n = 999
+    pierce_pow = float(P.get("power", 1.0))
+    cp_mult = bm.value("v3_chain_pierce_power", 1.0, {"rune": rune_id, "element": el}) if bm is not None else 1.0
+    for k in range(1, max_n + 1):
         if directional:
             e = next((e for _, _, e in ordered if _is_alive(e) and e.id not in visited), None)
         else:
@@ -209,7 +221,7 @@ def pierce_v4(w, p, P, carry, target, pos, ctx, deferred, visited, natives, scal
         _count(w, "prop.Pierce.hit")
         if hasattr(w, "_hop"):
             w._hop(getattr(p, "verb", "") or "ışın delerek")
-        power = float(ctx.power) * scale * float(P.get("power", 1.0)) ** k
+        power = float(ctx.power) * scale * (pierce_pow ** k) * cp_mult
         c = w.child_ctx(ctx, ctx.gen + 1, power)
         c.dir = dir_x
         _deliver_hit(w, deferred, p, "pierce", carry, subs, natives, e, c, ctx)
@@ -326,6 +338,8 @@ def _hit_context(ctx, uid):
 def _deliver_hit(w, deferred, p, tag, carry, subs, natives, e, ctx, native_parent, apply_carry=True):
     uid = make_hit_uid(w, tag, p.uid, e.id)
     c = _hit_context(ctx, uid)
+    if not w.admit_impact_contact(c, e):
+        return
     was_alive = _is_alive(e)
     real0 = w.stats["damage_capped"]
     post = subs
@@ -338,6 +352,8 @@ def _deliver_hit(w, deferred, p, tag, carry, subs, natives, e, ctx, native_paren
             w.apply_payload(merged, e, c)
     if natives and _is_alive(e):
         nc = w.child_ctx(native_parent, native_parent.gen + 1, float(native_parent.power))
+        nc.impact_group_uid = ""
+        nc.impact_group_seen = set()
         nc.dir = c.dir
         w.apply_payload(natives, e, _hit_context(nc, uid))
     if post:

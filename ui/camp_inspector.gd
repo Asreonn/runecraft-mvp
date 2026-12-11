@@ -1,7 +1,7 @@
 extends VBoxContainer
 ## Camp / enemy inspector inside the shared bottom-left card (Penpot "07 Structures v16" S8 / S9).
 ## Enemy: portrait slot, name, health + shield bars, two-column stats, status slots (icon, live count).
-## Camp: name, wave stones (spent grey / left gold), army as inventory slots with ×count; champion has the gold frame.
+## Classic camps show their army counts. Directed camps show the enemy kinds seen so far and attacks remaining.
 ## The node tree is rebuilt only when its shape changes (selection, status set, army kinds); values update in place.
 const Assets := preload("res://scripts/runtime_assets.gd")
 const S := preload("res://ui/style.gd")
@@ -10,6 +10,11 @@ const T := preload("res://ui/i18n.gd")
 const HW := preload("res://ui/hud_widgets.gd")
 const UISkin := preload("res://ui/skin.gd")
 const Bar := preload("res://ui/bar.gd")
+const Kit := preload("res://ui/f2d.gd")
+const Parts := preload("res://ui/f2d_controls.gd")
+const Meter := preload("res://ui/f2d_meter.gd")
+const Motion := preload("res://ui/ui_motion.gd")
+const Tokens := preload("res://ui/tokens.gd")
 const RaritySlot := preload("res://ui/rarity_slot.gd")
 const Selection := preload("res://scripts/enemy_selection.gd")
 const Camps := preload("res://scripts/enemy_camps.gd")
@@ -26,6 +31,10 @@ var detail: VBoxContainer
 var portrait: Control
 var bars: VBoxContainer
 var hp_bar
+var _boss_view: Control
+var _boss_meter: Control
+var _boss_title: Label
+var _boss_amount: Label
 var shield_bar
 var pips: HBoxContainer
 var _labels: Dictionary = {}
@@ -39,6 +48,26 @@ func setup(g) -> void:
 	add_theme_constant_override("separation", 12)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 14)
+	var boss_view := Control.new()
+	_boss_view = boss_view
+	boss_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	boss_view.hide()
+	add_child(boss_view)
+	_boss_meter = Meter.new("bar.boss", Rect2(80, 33, 560, 22))
+	boss_view.add_child(_boss_meter)
+	_boss_meter.add_child(Parts.picture(Kit.tex("bar.boss", "caps"), Kit.size("bar.boss")))
+	_boss_title = Parts.label("", "batch_d.type.boss_title", "color.text.risk")
+	_boss_title.position = Vector2(80, 0)
+	_boss_title.size = Vector2(540, 28)
+	_boss_meter.add_child(_boss_title)
+	_boss_amount = Parts.label("", "batch_d.type.boss_hp", "color.text.primary")
+	_boss_amount.position = Vector2(80, 33)
+	_boss_amount.size = Vector2(560, 22)
+	_boss_amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_boss_amount.add_theme_color_override("font_outline_color", Tokens.color("color.ink.900"))
+	_boss_amount.add_theme_constant_override("outline_size", 4)
+	_boss_meter.add_child(_boss_amount)
+	boss_view.resized.connect(_fit_boss_view)
 	add_child(head)
 	portrait = _slot("icon_enemy", 64)
 	head.add_child(portrait)
@@ -81,7 +110,8 @@ func refresh() -> void:
 	if enemy != null and not Selection.selectable(game, enemy):
 		game.selected_enemy = null
 		enemy = null
-	var camp: bool = game.selected_camp >= 0 and game.selected_camp < game.camps.camps.size()
+	var camp_row: Dictionary = game.camps.inspect(game.selected_camp)
+	var camp := not camp_row.is_empty()
 	visible = is_instance_valid(enemy) or camp
 	game.hud.card_ui.content.visible = is_instance_valid(game.selected_tower) and not visible
 	game.hud.tower_card.visible = visible or game.hud.card_ui.content.visible
@@ -93,11 +123,18 @@ func refresh() -> void:
 		game.hud.tower_card.remove_meta("intro_tween")
 		game.hud.tower_card.modulate.a = 1.0
 		game.hud.tower_card.offset_bottom = -24.0
-	# Same bottom-left anchor; camp/enemy use the wider S8/S9 frame, the tower card keeps its own width.
+	# The camp and enemy views keep the shared inspector's original dimensions.
 	var Card := preload("res://ui/hud_tower_card.gd")
+	game.hud.card_ui.inspector_background.visible = visible
 	game.hud.tower_card.offset_bottom = -24.0
-	game.hud.tower_card.offset_top = -24.0 - Card.CARD_H
-	game.hud.tower_card.offset_right = 24.0 + Card.CARD_W
+	game.hud.tower_card.offset_top = -24.0 - (RU.BL_H if visible else Card.CARD_H)
+	game.hud.tower_card.offset_right = 24.0 + (RU.BL_W if visible else Card.CARD_W)
+	var rest_scale := Vector2.ONE * (RU.BL_SCALE if visible else 1.0)
+	if Motion.rest_scale(game.hud.tower_card) != rest_scale:
+		Motion.stop(game.hud.tower_card)
+		game.hud.tower_card.set_meta("motion_rest_scale", rest_scale)
+		game.hud.tower_card.scale = rest_scale
+		game.hud.tower_card.modulate.a = 1.0
 	if not visible:
 		_signature = ""
 		_shape = ""
@@ -109,10 +146,16 @@ func refresh() -> void:
 	_signature = identity
 	if is_instance_valid(enemy): _enemy(enemy)
 	else:
-		_camp(game.camps.inspect(game.selected_camp))
+		_camp(camp_row)
 		# the army never scrolls: the card hugs its rows instead of leaving an empty well
 		var h := get_combined_minimum_size().y - scroll.get_combined_minimum_size().y + detail.get_combined_minimum_size().y + 64.0
-		game.hud.tower_card.offset_top = -24.0 - clampf(ceilf(h), 176.0, Card.CARD_H)
+		game.hud.tower_card.offset_top = -24.0 - clampf(ceilf(h), 176.0, RU.BL_H)
+
+
+func _fit_boss_view() -> void:
+	# 1:1 (29 Nov): the meter takes the view's width (its factory bar tiles) instead of being scaled down
+	_boss_meter.size.x = minf(560.0, _boss_view.size.x)
+	_boss_view.custom_minimum_size.y = ceilf(_boss_meter.size.y)
 
 
 ## Every visible word of the inspector, including the status slots' names (their tooltips) — for content checks.
@@ -143,8 +186,13 @@ func _enemy(e) -> void:
 	if shape != _shape:
 		_shape = shape
 		_clear()
-		portrait.visible = true
-		bars.visible = true
+		# HUD v3: the boss's HP lives in the war-banner under the crest; the inspector shows the normal health row
+		var boss := false
+		_boss_view.visible = boss
+		portrait.visible = not boss
+		title.visible = not boss
+		hp_bar.visible = not boss
+		bars.visible = not boss or e.max_shield > 0.0
 		pips.visible = false
 		var grid := _stat_grid(["hp", "armor", "speed", "resist"] + (["shield"] if e.max_shield > 0.0 else []))
 		detail.add_child(grid)
@@ -175,20 +223,28 @@ func _enemy(e) -> void:
 	if face.texture != face_tex:
 		face.texture = face_tex
 		face.position = Vector2(4, 4); face.size = Vector2(56, 56)
-	var heading := T.t("inspect_enemy_" + str(e.kind))
+	# Same name as the next-wave card (enemy_info); the short inspect_ key stays for old kinds without a card.
+	var heading := T.t(e.display_name_key) if str(e.get("display_name_key")) != "" else (T.t("enemy_%s_name" % e.kind) if T.has("enemy_%s_name" % e.kind) else T.t("inspect_enemy_" + str(e.kind)))
 	if title.text != heading: title.text = heading
-	hp_bar.value = clampf(e.hp / maxf(1.0, e.max_hp), 0.0, 1.0); hp_bar.queue_redraw()
+	var health := clampf(e.hp / maxf(1.0, e.max_hp), 0.0, 1.0)
+	if _boss_view.visible:
+		HW.set_text(_boss_title, heading)
+		HW.set_text(_boss_amount, "%.0f / %.0f" % [maxf(0.0, e.hp), e.max_hp])
+		_boss_meter.set_progress(health)
+	else:
+		hp_bar.value = health
+		hp_bar.queue_redraw()
 	shield_bar.visible = e.max_shield > 0.0
 	shield_bar.value = clampf(e.shield / maxf(1.0, e.max_shield), 0.0, 1.0); shield_bar.queue_redraw()
 	_put("hp", "%.0f / %.0f" % [maxf(0.0, e.hp), e.max_hp])
 	_put("armor", "%" + "%.0f" % (e.effective_armor() * 100.0))
-	_put("speed", "%.2f" % (e.base_speed * e.speed_factor(game.now)))
+	_put("speed", RU.fmt_dec(e.base_speed * e.speed_factor(game.now), 2))
 	_put("resist", "%" + "%.0f" % (e.effective_control_resist() * 100.0))
 	if e.max_shield > 0.0: _put("shield", "%.0f / %.0f" % [maxf(0.0, e.shield), e.max_shield])
 	for family: String in families:
 		var pair: Array = _labels["st:" + family]
 		var a: Dictionary = active[family]
-		var line := T.t("inspect_status_line", {"name": T.t("inspect_status_" + family) if T.has("inspect_status_" + family) else family, "n": a.stacks, "seconds": "%.1f" % a.left})
+		var line := T.t("inspect_status_line", {"name": T.t("inspect_status_" + family) if T.has("inspect_status_" + family) else family, "n": a.stacks, "seconds": RU.fmt_dec(a.left, 1)})
 		if pair[0].tooltip_text != line: pair[0].tooltip_text = line
 		var count: String = ("×%d" % a.stacks) if int(a.stacks) > 1 else ("%.0f" % ceilf(a.left))
 		if pair[1].text != count: pair[1].text = count
@@ -215,13 +271,10 @@ func _extra_lines(e) -> Array[String]:
 	var out: Array[String] = []
 	if e.haste > 0.0: out.append(T.t("inspect_haste", {"n": "%.0f" % (e.haste * 100.0)}))
 	if not e.aura.is_empty():
-		out.append(T.t("inspect_aura", {"radius": "%.1f" % float(e.aura.get("radius", 0.0)), "n": "%.0f" % (float(e.aura.get("haste", 0.0)) * 100.0)}))
-	if not e.support.is_empty():
-		out.append(T.t("inspect_support", {"radius": "%.1f" % float(e.support.get("radius", 0.0)), "period": "%.1f" % float(e.support.get("period", 0.0)),
-			"heal": "%.0f" % (float(e.support.get("heal_fraction", 0.0)) * 100.0), "flat": "%.1f" % float(e.support.get("heal_flat", 0.0)),
-			"cleanse": "%.0f" % (float(e.support.get("status_shorten", 0.0)) * 100.0)}))
-		out.append(T.t("inspect_support_buff", {"armor": "%.0f" % (float(e.support.get("armor_up", 0.0)) * 100.0),
-			"resist": "%.0f" % (float(e.support.get("control_resist_up", 0.0)) * 100.0), "seconds": "%.1f" % float(e.support.get("buff_duration", 0.0))}))
+		out.append(T.t("inspect_aura", {"radius": RU.fmt_dec(float(e.aura.get("radius", 0.0)), 1), "n": "%.0f" % (float(e.aura.get("haste", 0.0)) * 100.0)}))
+	var info := preload("res://scripts/enemy_info.gd").info(str(e.kind), game, -1, e)
+	if not info.is_empty():
+		out.append(str(info.desc))
 	var spec = game.get("spec_fx")
 	if spec != null and spec.has("poison.source_view"):
 		# F7 UP03: poison stacks per source tower (records are already per tower)
@@ -229,7 +282,7 @@ func _extra_lines(e) -> Array[String]:
 		keys.sort_custom(func(a, b): return int(e.st[a].get("tower", 0)) < int(e.st[b].get("tower", 0)))
 		for k in keys:
 			var v: Dictionary = e.st[k]
-			out.append(T.t("inspect_poison_source", {"t": int(v.get("tower", 0)) + 1, "n": int(v.get("stacks", 1)), "seconds": "%.1f" % float(v.get("left", 0.0))}))
+			out.append(T.t("inspect_poison_source", {"t": int(v.get("tower", 0)) + 1, "n": int(v.get("stacks", 1)), "seconds": RU.fmt_dec(float(v.get("left", 0.0)), 1)}))
 	return out
 
 
@@ -261,17 +314,21 @@ func _status_icon(family: String) -> String:
 # ------------------------------------------------------------------ camp (S9)
 
 func _camp(row: Dictionary) -> void:
-	var kinds: Array = []
-	for kind in row.counts:
-		if int(row.counts[kind]) > 0: kinds.append(str(kind))
-	var shape := "camp|%s|%s" % [row.name, ",".join(kinds)]
+	var directed := row.has("seen_kinds")
+	var kinds: Array = row.get("seen_kinds", []).duplicate()
+	if not directed:
+		for kind in row.counts:
+			if int(row.counts[kind]) > 0: kinds.append(str(kind))
+	var shape := "camp|%s|%s|%s" % [row.name, ",".join(kinds), T.lang]
 	if shape != _shape:
 		_shape = shape
 		_clear()
 		portrait.visible = false
+		title.visible = true
+		_boss_view.hide()
 		bars.visible = false
 		pips.visible = true
-		for _i in Camps.WAVES_PER_CAMP:
+		for _i in (0 if directed else Camps.WAVES_PER_CAMP):
 			var pip := ColorRect.new()
 			pip.custom_minimum_size = Vector2(14, 14)
 			pip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -294,14 +351,20 @@ func _camp(row: Dictionary) -> void:
 			col.alignment = BoxContainer.ALIGNMENT_CENTER
 			col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			cell.add_child(col)
-			var kind_name := S.label(T.t("camp_kind_" + kind), 13, V8.DIM)
+			var name_key := "enemy_%s_name" % kind
+			if kind == "boss" and directed: name_key = str(row.get("champion", {}).get("name_key", name_key))
+			var kind_name := S.label(T.t(name_key), 13, V8.DIM)
 			kind_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			col.add_child(kind_name)
-			var count := S.label("", 18, S.TEXT, "bold")
-			col.add_child(count)
-			_labels["kind:" + kind] = count
+			if not directed:
+				var count := S.label("", 18, S.TEXT, "bold")
+				col.add_child(count)
+				_labels["kind:" + kind] = count
 			grid.add_child(cell)
 	if title.text != str(row.name): title.text = str(row.name)
+	if directed:
+		_put("state", T.t("director_camp_" + str(row.status)) + " · " + T.t("director_attacks_left", {"n": row.attacks_left}))
+		return
 	var spent := Camps.WAVES_PER_CAMP - int(row.waves_left)
 	for i in Camps.WAVES_PER_CAMP:
 		var pip: ColorRect = pips.get_child(i)

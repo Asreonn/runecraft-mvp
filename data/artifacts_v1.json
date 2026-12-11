@@ -48,6 +48,8 @@
       "desc_key": "artifact_C02_desc",
       "params": {
         "merchant_discount": 0.05,
+        "traveling_discount": 0.2,
+        "traveling_waves_add": 1,
         "min_price": 1
       },
       "icon": "icon_ar_C02",
@@ -63,7 +65,8 @@
       "name_key": "artifact_C03_name",
       "desc_key": "artifact_C03_desc",
       "params": {
-        "attack_speed_mult": 1.1
+        "attack_speed_mult": 1.1,
+        "roads_attack_speed_mult": 1.2
       },
       "icon": "icon_ar_C03",
       "sources": [
@@ -79,7 +82,8 @@
       "name_key": "artifact_C04_name",
       "desc_key": "artifact_C04_desc",
       "params": {
-        "boss_stones": 2
+        "boss_stones": 2,
+        "stones_per_attack": 2
       },
       "icon": "icon_ar_C04",
       "sources": [
@@ -433,13 +437,28 @@
     },
     "S02": {
       "rarity": "common",
-      "kind": "simple",
+      "kind": "economy",
       "name_key": "artifact_S02_name",
       "desc_key": "artifact_S02_desc",
       "params": {
-        "armory_kind": "tower",
-        "unlock_slots": 4,
-        "vn3_2b_note": "Was armory_kind 'passive'; remapped with the passive system so the artifact keeps granting usable cells. Balance review pending (S01+S02 now both add tower cells)."
+        "boss_rune_grade": 1,
+        "full_bag_mana": 40,
+        "rune_pool": [
+          "fire",
+          "ice",
+          "electric",
+          "poison",
+          "water",
+          "stone",
+          "light",
+          "blood",
+          "meteor",
+          "volcano",
+          "golem",
+          "hive",
+          "mana"
+        ],
+        "note": "user 2026-11-27: S01 and S02 both unlocked 4 tower armory slots (S02's old passive cells were remapped in VN3-2b). S02 is now the Charm Bag: each camp boss drops a random rune."
       },
       "sources": [
         "boss",
@@ -490,7 +509,8 @@
       "name_key": "artifact_S05_name",
       "desc_key": "artifact_S05_desc",
       "params": {
-        "mana_regen_mult": 1.1
+        "mana_regen_mult": 1.1,
+        "wave_clear_mult": 1.25
       },
       "sources": [
         "boss",
@@ -508,7 +528,7 @@
       "name_key": "artifact_XUF07_name",
       "desc_key": "artifact_XUF07_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_burn",
       "sources": [
         "boss",
         "caravan",
@@ -523,7 +543,7 @@
       "name_key": "artifact_XUF10_name",
       "desc_key": "artifact_XUF10_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_ember_splash",
       "sources": [
         "boss",
         "boss_final",
@@ -537,7 +557,7 @@
       "name_key": "artifact_XUF04_name",
       "desc_key": "artifact_XUF04_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_fire_trail",
       "sources": [
         "boss",
         "caravan",
@@ -552,7 +572,7 @@
       "name_key": "artifact_XUF02_name",
       "desc_key": "artifact_XUF02_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_fire_hit",
       "sources": [
         "boss",
         "caravan",
@@ -567,7 +587,7 @@
       "name_key": "artifact_XUF05_name",
       "desc_key": "artifact_XUF05_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_burn",
       "sources": [
         "boss",
         "caravan",
@@ -582,7 +602,7 @@
       "name_key": "artifact_XUF09_name",
       "desc_key": "artifact_XUF09_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_heat_wave",
       "sources": [
         "boss",
         "caravan",
@@ -597,7 +617,7 @@
       "name_key": "artifact_XUF01_name",
       "desc_key": "artifact_XUF01_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_heating_crater",
       "sources": [
         "boss",
         "caravan",
@@ -612,7 +632,7 @@
       "name_key": "artifact_XUF03_name",
       "desc_key": "artifact_XUF03_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_burn",
       "sources": [
         "boss",
         "caravan",
@@ -627,7 +647,7 @@
       "name_key": "artifact_XUE04_name",
       "desc_key": "artifact_XUE04_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_chain",
       "sources": [
         "boss",
         "caravan",
@@ -642,7 +662,7 @@
       "name_key": "artifact_XUE02_name",
       "desc_key": "artifact_XUE02_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_electric_hit",
       "sources": [
         "boss",
         "caravan",
@@ -657,7 +677,7 @@
       "name_key": "artifact_XUE07_name",
       "desc_key": "artifact_XUE07_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_chain",
       "sources": [
         "boss",
         "caravan",
@@ -672,7 +692,7 @@
       "name_key": "artifact_XUE08_name",
       "desc_key": "artifact_XUE08_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_conductive",
       "sources": [
         "boss",
         "caravan",
@@ -687,7 +707,7 @@
       "name_key": "artifact_XUE03_name",
       "desc_key": "artifact_XUE03_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_chain",
       "sources": [
         "boss",
         "caravan",
@@ -702,7 +722,7 @@
       "name_key": "artifact_XUE01_name",
       "desc_key": "artifact_XUE01_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_chain",
       "sources": [
         "boss",
         "caravan",
@@ -717,7 +737,7 @@
       "name_key": "artifact_XUE06_name",
       "desc_key": "artifact_XUE06_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_fork_arc",
       "sources": [
         "boss",
         "caravan",
@@ -732,7 +752,7 @@
       "name_key": "artifact_XUE10_name",
       "desc_key": "artifact_XUE10_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_fork_arc",
       "sources": [
         "boss",
         "boss_final",
@@ -746,7 +766,7 @@
       "name_key": "artifact_XUE05_name",
       "desc_key": "artifact_XUE05_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_chain",
       "sources": [
         "boss",
         "caravan",
@@ -761,7 +781,7 @@
       "name_key": "artifact_XUP09_name",
       "desc_key": "artifact_XUP09_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_poison_tick",
       "sources": [
         "boss",
         "caravan",
@@ -776,7 +796,7 @@
       "name_key": "artifact_XUP06_name",
       "desc_key": "artifact_XUP06_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_contagion",
       "sources": [
         "boss",
         "caravan",
@@ -791,7 +811,7 @@
       "name_key": "artifact_XUP07_name",
       "desc_key": "artifact_XUP07_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_intensity",
       "sources": [
         "boss",
         "caravan",
@@ -806,7 +826,7 @@
       "name_key": "artifact_XUP10_name",
       "desc_key": "artifact_XUP10_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_contagion",
       "sources": [
         "boss",
         "boss_final",
@@ -820,7 +840,7 @@
       "name_key": "artifact_XUP05_name",
       "desc_key": "artifact_XUP05_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_poison_tick",
       "sources": [
         "boss",
         "caravan",
@@ -835,7 +855,7 @@
       "name_key": "artifact_XUC03_name",
       "desc_key": "artifact_XUC03_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_confluence",
       "sources": [
         "boss",
         "caravan",
@@ -850,7 +870,7 @@
       "name_key": "artifact_XUC09_name",
       "desc_key": "artifact_XUC09_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_mana_echo",
       "sources": [
         "boss",
         "caravan",
@@ -865,7 +885,7 @@
       "name_key": "artifact_XUC07_name",
       "desc_key": "artifact_XUC07_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_confluence",
       "sources": [
         "boss",
         "caravan",
@@ -880,7 +900,7 @@
       "name_key": "artifact_XUC05_name",
       "desc_key": "artifact_XUC05_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_mana_echo",
       "sources": [
         "boss",
         "caravan",
@@ -895,7 +915,7 @@
       "name_key": "artifact_XUT15_name",
       "desc_key": "artifact_XUT15_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_tower",
       "sources": [
         "boss",
         "caravan",
@@ -910,7 +930,7 @@
       "name_key": "artifact_XUT08_name",
       "desc_key": "artifact_XUT08_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_pierce",
       "sources": [
         "boss",
         "caravan",
@@ -925,7 +945,7 @@
       "name_key": "artifact_XUT23_name",
       "desc_key": "artifact_XUT23_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_prism",
       "sources": [
         "boss",
         "boss_final",
@@ -939,7 +959,7 @@
       "name_key": "artifact_XUT20_name",
       "desc_key": "artifact_XUT20_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_tower",
       "sources": [
         "boss",
         "caravan",
@@ -954,7 +974,7 @@
       "name_key": "artifact_XUT02_name",
       "desc_key": "artifact_XUT02_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_tower",
       "sources": [
         "boss",
         "caravan",
@@ -969,7 +989,7 @@
       "name_key": "artifact_XUT04_name",
       "desc_key": "artifact_XUT04_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ab_intercept",
       "sources": [
         "boss",
         "caravan",
@@ -984,7 +1004,7 @@
       "name_key": "artifact_XUT11_name",
       "desc_key": "artifact_XUT11_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_tower",
       "sources": [
         "boss",
         "caravan",
@@ -999,7 +1019,7 @@
       "name_key": "artifact_XUT16_name",
       "desc_key": "artifact_XUT16_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_tower",
       "sources": [
         "boss",
         "caravan",
@@ -1014,7 +1034,7 @@
       "name_key": "artifact_XUT17_name",
       "desc_key": "artifact_XUT17_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_tower",
       "sources": [
         "boss",
         "caravan",
@@ -1029,7 +1049,7 @@
       "name_key": "artifact_XUT19_name",
       "desc_key": "artifact_XUT19_desc",
       "params": {},
-      "icon": "icon_pa_harvest",
+      "icon": "icon_tower",
       "sources": [
         "boss",
         "caravan",
@@ -1037,19 +1057,142 @@
         "altar"
       ],
       "grants_effect": "tower.wide_defense"
+    },
+    "N10": {
+      "rarity": "rare",
+      "kind": "economy",
+      "roads_only": true,
+      "name_key": "artifact_N10_name",
+      "desc_key": "artifact_N10_desc",
+      "params": {
+        "base_mana": 14,
+        "step_mana": 1,
+        "max_per_wave": 4
+      },
+      "icon": "icon_ar_C01",
+      "sources": [
+        "boss",
+        "boss_final",
+        "caravan",
+        "cave",
+        "E04"
+      ]
+    },
+    "N15": {
+      "rarity": "epic",
+      "kind": "economy",
+      "roads_only": true,
+      "name_key": "artifact_N15_name",
+      "desc_key": "artifact_N15_desc",
+      "params": {
+        "grade_step": 1
+      },
+      "icon": "icon_ar_C03",
+      "sources": [
+        "boss",
+        "boss_final",
+        "cave",
+        "altar",
+        "E04"
+      ]
+    },
+    "N18": {
+      "rarity": "rare",
+      "kind": "economy",
+      "roads_only": true,
+      "name_key": "artifact_N18_name",
+      "desc_key": "artifact_N18_desc",
+      "params": {
+        "discount": 0.3,
+        "max_favours": 3
+      },
+      "icon": "icon_ar_C02",
+      "sources": [
+        "boss",
+        "boss_final",
+        "caravan",
+        "cave",
+        "E04"
+      ]
+    },
+    "N25": {
+      "rarity": "epic",
+      "kind": "combat",
+      "roads_only": true,
+      "name_key": "artifact_N25_name",
+      "desc_key": "artifact_N25_desc",
+      "params": {
+        "dmg_per_extra_family": 0.08,
+        "max_bonus": 0.4
+      },
+      "icon": "icon_ar_R02",
+      "sources": [
+        "boss",
+        "boss_final",
+        "altar",
+        "cave",
+        "E04"
+      ]
+    },
+    "L06": {
+      "rarity": "legendary",
+      "kind": "economy",
+      "roads_only": true,
+      "name_key": "artifact_L06_name",
+      "desc_key": "artifact_L06_desc",
+      "params": {
+        "extra_offers": 1
+      },
+      "icon": "icon_ar_C04",
+      "sources": [
+        "boss_final",
+        "keeper",
+        "E04"
+      ]
     }
   },
   "sources": {
     "boss": {
       "offers": 3,
-      "weights": {
-        "common": 60,
-        "rare": 35,
-        "epic": 5,
-        "legendary": 0
-      },
+      "note": "user 2026-11-27: every camp's final boss offers a relic choice (3 or skip); by_depth = camp 1..5",
+      "by_depth": [
+        {
+          "common": 75,
+          "rare": 22,
+          "epic": 3,
+          "legendary": 0
+        },
+        {
+          "common": 65,
+          "rare": 30,
+          "epic": 5,
+          "legendary": 0
+        },
+        {
+          "common": 55,
+          "rare": 35,
+          "epic": 10,
+          "legendary": 0
+        },
+        {
+          "common": 40,
+          "rare": 44,
+          "epic": 16,
+          "legendary": 0
+        },
+        {
+          "common": 25,
+          "rare": 48,
+          "epic": 27,
+          "legendary": 0
+        }
+      ],
       "camps": [
-        3
+        1,
+        2,
+        3,
+        4,
+        5
       ]
     },
     "boss_final": {
@@ -1062,7 +1205,8 @@
       },
       "camps": [
         6
-      ]
+      ],
+      "fallback": "boss"
     },
     "caravan": {
       "offers": 1,

@@ -2,6 +2,8 @@ extends RefCounted
 ## Generic route-space control, fixed-anchor fields and swept single-pass delivery.
 ## No rune identities, visual callbacks or count caps participate in gameplay.
 
+const RoadRoute := preload("res://scripts/world/road_route.gd")
+const V3Artifacts := preload("res://scripts/v3_artifacts.gd")
 const EPS := 0.000001
 
 
@@ -22,10 +24,22 @@ static func capture(cb, target, pos: Vector2, ctx: Dictionary) -> void:
 	if target != null and target.path != null:
 		ctx["path_s"] = float(target.s)
 		ctx["route_id"] = route_of(target)
+		ctx["route_curve"] = target.path if RoadRoute.is_network(target.path) else null
 		ctx["route_seed_eid"] = int(target.eid)
 		return
 	if ctx.get("path_s", null) != null and str(ctx.get("route_id", "")) != "": return
 	var curve := curve_of(cb)
+	if RoadRoute.is_network(curve):
+		# Ground effects pick their real road, including branches, once at creation.
+		var origin := Vector3(pos.x * 2.0, 0.0, pos.y * 2.0)
+		var best := INF
+		for option: Curve3D in cb.game.wb.camp_curves + cb.game.wb.road_curves:
+			var distance := option.get_closest_point(origin).distance_squared_to(origin)
+			if distance < best:
+				curve = option
+				best = distance
+		ctx["path_s"] = curve.get_closest_offset(origin) * 0.5
+		ctx["route_curve"] = curve
 	if curve == null or curve.point_count < 2: return
 	ctx["route_id"] = str(curve.get_instance_id())
 	if ctx.get("path_s", null) == null:
@@ -52,21 +66,35 @@ static func has_route(ctx: Dictionary) -> bool:
 	return ctx.get("path_s", null) != null and str(ctx.get("route_id", "")) != ""
 
 
-static func eligible(cb, e, route_id: String) -> bool:
-	return is_instance_valid(e) and e.alive and not e.leaked and route_of(e) == route_id \
+static func projected_s(e, route_id: String, curve: Curve3D = null) -> float:
+	if route_of(e) == route_id:
+		return float(e.s)
+	if curve != null:
+		return RoadRoute.project(e.path, float(e.s), curve)
+	return INF
+
+
+static func eligible(cb, e, route_id: String, curve: Curve3D = null) -> bool:
+	return is_instance_valid(e) and e.alive and not e.leaked and is_finite(projected_s(e, route_id, curve)) \
 		and float(e.s) >= float(e.spawn_s) - EPS \
 		and (not cb.game.has_method("cell_visible") or cb.game.cell_visible(e.cell()))
 
 
 static func inside(f: Dictionary, e) -> bool:
-	return route_of(e) == str(f.route_id) and absf(float(e.s) - float(f.anchor_s)) <= float(f.route_radius) + EPS
+	var s := projected_s(e, str(f.route_id), f.get("route_curve"))
+	return absf(s - float(f.anchor_s)) <= float(f.route_radius) + EPS
 
 
-static func snapshot(cb, anchor: float, radius: float, route_id: String, exclude := -1) -> Array:
+static func snapshot(cb, anchor: float, radius: float, route_id: String, exclude := -1,
+		curve: Curve3D = null) -> Array:
 	var rows: Array = []
 	for e in cb.game.enemies:
-		if eligible(cb, e, route_id) and e.eid != exclude and absf(float(e.s) - anchor) <= radius + EPS:
-			rows.append([absf(float(e.s) - anchor), int(e.eid), e, float(e.s)])
+		if not eligible(cb, e, route_id, curve) or e.eid == exclude:
+			continue
+		var s := projected_s(e, route_id, curve)
+		var distance := absf(s - anchor)
+		if distance <= radius + EPS:
+			rows.append([distance, int(e.eid), e, s])
 	rows.sort_custom(func(a, b): return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
 	return rows
 
@@ -96,7 +124,7 @@ static func regenerate(cb, e, walked: float) -> void:
 
 
 static func planned_delta(cb, e, delta_s: float, ctx: Dictionary, count_limits := false) -> float:
-	if not eligible(cb, e, str(ctx.get("route_id", route_of(e)))) or e.path == null or cb._shield_delivery(e, ctx): return 0.0
+	if not eligible(cb, e, str(ctx.get("route_id", route_of(e))), ctx.get("route_curve")) or e.path == null or cb._shield_delivery(e, ctx): return 0.0
 	ensure_credit(cb, e)
 	var start: float = e.s
 	var end: float = e.path.get_baked_length() * 0.5 - 0.02
@@ -112,7 +140,7 @@ static func planned_delta(cb, e, delta_s: float, ctx: Dictionary, count_limits :
 
 
 static func move_route(cb, e, delta_s: float, ctx: Dictionary) -> float:
-	if not eligible(cb, e, str(ctx.get("route_id", route_of(e)))) or e.path == null:
+	if not eligible(cb, e, str(ctx.get("route_id", route_of(e))), ctx.get("route_curve")) or e.path == null:
 		cb.count("route.move.ineligible")
 		return 0.0
 	if cb._shield_delivery(e, ctx):
@@ -164,6 +192,7 @@ static func contact(cb, parent: Dictionary, op: Dictionary, instance_id: int, ti
 	ctx.hit_uid = uid
 	ctx.valid_hit_uid = uid
 	ctx["route_id"] = route_of(e)
+	ctx["route_curve"] = e.path if RoadRoute.is_network(e.path) else null
 	ctx["path_s"] = float(e.s)
 	ctx = cb._delivery_ctx(ctx, e)
 	ctx["route_contact"] = true
@@ -179,7 +208,15 @@ static func gather(cb, op: Dictionary, _target, _pos: Vector2, ctx: Dictionary, 
 	var instance_id: int = cb._route_seq
 	var anchor := float(ctx.path_s)
 	var exclude := int(ctx.get("route_seed_eid", -1)) if bool(p.get("exclude_seed", true)) else -1
-	var rows := snapshot(cb, anchor, float(p.get("route_radius", 1.0)), str(ctx.route_id), exclude)
+	var bm = cb.game.get("mods") if cb.game != null else null
+	var wctx := {"rune": str(op.get("rune", "wind"))}
+	var gather_r := float(p.get("route_radius", 1.0))
+	if bm != null and bm.any("v3_wind_gather_radius"):
+		gather_r = bm.value("v3_wind_gather_radius", gather_r, wctx)
+	var gather_dist := float(p.get("dist", 0.0))
+	if bm != null and bm.any("v3_wind_gather_strength"):
+		gather_dist = bm.value("v3_wind_gather_strength", gather_dist, wctx)
+	var rows := snapshot(cb, anchor, gather_r, str(ctx.route_id), exclude, ctx.get("route_curve"))
 	if rows.is_empty(): cb.count("prop.PathGather.empty")
 	for row in rows:
 		var e = row[2]
@@ -188,7 +225,7 @@ static func gather(cb, op: Dictionary, _target, _pos: Vector2, ctx: Dictionary, 
 		var pm: float = cb.pressure_hit(op, c)
 		mark_pressure(c, op)
 		c.power = float(c.power) * minf(1.0, pm)
-		var requested := signf(anchor - float(row[3])) * minf(absf(anchor - float(row[3])), float(p.get("dist", 0.0)))
+		var requested := signf(anchor - float(row[3])) * minf(absf(anchor - float(row[3])), gather_dist)
 		if absf(planned_delta(cb, e, requested, c)) <= EPS:
 			cb.count("prop.PathGather.move_rejected")
 			continue
@@ -204,6 +241,18 @@ static func gather(cb, op: Dictionary, _target, _pos: Vector2, ctx: Dictionary, 
 			continue
 		cb.count("prop.PathGather.hit")
 		cb.game.vfx.event("route_gather", e.world_pos(), str(p.get("element", "wind")))
+		if e.alive and bm != null and bm.has_entry("v3_wind_gather_wet", wctx):
+			var wet_s := float(bm.entry_params("v3_wind_gather_wet", wctx).get("wet_s", 1.0))
+			cb.apply_status(e, {"family": "ApplyStatus", "uid": "v3.wind_gather_wet", "rune": "wind", "grade": 1, "depth": 0,
+				"params": {"status": "wet", "dur": wet_s, "element": "water"}, "slots": {}}, c)
+			cb.count("v3.wind_gather_wet")
+		if e.alive and V3Artifacts.has(cb.game, "V3_STORM_CLOUD"):
+			var sc_s := V3Artifacts.param("V3_STORM_CLOUD", "s", 2.0)
+			cb.apply_status(e, {"family": "ApplyStatus", "uid": "v3.storm_cloud.cond", "rune": "wind", "grade": 1, "depth": 0,
+				"params": {"status": "conductive", "dur": sc_s, "element": "electric"}, "slots": {}}, c)
+			cb.apply_status(e, {"family": "ApplyStatus", "uid": "v3.storm_cloud.wet", "rune": "wind", "grade": 1, "depth": 0,
+				"params": {"status": "wet", "dur": sc_s, "element": "water"}, "slots": {}}, c)
+			cb.count("v3.storm_cloud")
 		var post: Array = subs.filter(func(o): return str(o.params.get("event_phase", "")) not in ["before_force_move", "pre_damage", "pre_tick_damage"])
 		if not post.is_empty() and e.alive:
 			c.carried = []
@@ -220,7 +269,7 @@ static func stream(cb, op: Dictionary, carry: Array, _target, _pos: Vector2, ctx
 	var visited := {}
 	if int(ctx.get("route_seed_eid", -1)) >= 0: visited[int(ctx.route_seed_eid)] = true
 	cb.route_streams.append({"sid": cb._route_seq, "tower": int(ctx.tower), "epoch": cb._epoch(int(ctx.tower)),
-		"anchor_s": float(ctx.path_s), "route_id": str(ctx.route_id), "front": 0.0,
+		"anchor_s": float(ctx.path_s), "route_id": str(ctx.route_id), "route_curve": ctx.get("route_curve"), "front": 0.0,
 		"length": maxf(0.0, float(op.params.get("length", 0.0))), "speed": maxf(EPS, float(op.params.get("speed", 1.0))),
 		"direction": -1.0 if float(op.params.get("direction", -1.0)) < 0.0 else 1.0,
 		"width": maxf(0.0, float(op.params.get("front_width", 0.15))), "visited": visited,
@@ -248,6 +297,8 @@ static func deliver(cb, op: Dictionary, carry: Array, subs: Array, e, ctx: Dicti
 
 
 static func step_streams(cb, dt: float) -> void:
+	if cb.route_streams.is_empty():
+		return
 	for s in cb.route_streams.duplicate():
 		if cb._epoch(int(s.tower)) != int(s.epoch):
 			cb.route_streams.erase(s)
@@ -257,15 +308,16 @@ static func step_streams(cb, dt: float) -> void:
 		s.front = cur
 		var matches: Array = []
 		for e in cb.game.enemies:
-			if not eligible(cb, e, str(s.route_id)) or s.visited.has(e.eid): continue
-			var d: float = (e.s - float(s.anchor_s)) * float(s.direction)
+			if not eligible(cb, e, str(s.route_id), s.route_curve) or s.visited.has(e.eid): continue
+			var d: float = (projected_s(e, str(s.route_id), s.route_curve) - float(s.anchor_s)) * float(s.direction)
 			if d >= maxf(0.0, prev - float(s.width) * 0.5) - EPS and d <= cur + float(s.width) * 0.5 + EPS:
 				matches.append([d, e.eid, e])
-		matches.sort_custom(func(a, b): return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
+		if matches.size() > 1:
+			matches.sort_custom(func(a, b): return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
 		for row in matches:
 			if cb._epoch(int(s.tower)) != int(s.epoch): break
 			var e = row[2]
-			if not eligible(cb, e, str(s.route_id)): continue
+			if not eligible(cb, e, str(s.route_id), s.route_curve): continue
 			s.visited[e.eid] = true
 			cb.count("prop.PathStream.hit")
 			cb.game.vfx.event("route_stream", e.world_pos(), str(s.op.params.get("element", "wind")))
@@ -287,7 +339,7 @@ static func make_field(cb, pos: Vector2, op: Dictionary, ctx: Dictionary) -> voi
 	var p: Dictionary = op.params
 	var interval := maxf(EPS, float(p.get("tick_interval", 1.0)))
 	var field := {"pos": pos, "r": float(p.get("r", p.get("route_radius", 1.0))), "route_radius": float(p.get("route_radius", p.get("r", 1.0))),
-		"element": str(p.get("element", "wind")), "shape": "route_band", "anchor_s": float(ctx.path_s), "route_id": str(ctx.route_id), "route_flow": p.route_flow.duplicate(),
+		"element": str(p.get("element", "wind")), "shape": "route_band", "anchor_s": float(ctx.path_s), "route_id": str(ctx.route_id), "route_curve": ctx.get("route_curve"), "route_flow": p.route_flow.duplicate(),
 		"left": float(p.dur), "dur": float(p.dur), "native": [], "subs": op.slots.get(str(p.get("tick_slot", "field")), []),
 		"gen": int(ctx.gen), "kind": str(p.kind), "tower": int(ctx.tower), "epoch": cb._epoch(int(ctx.tower)),
 		"next_tick": cb.game.now + interval, "tick_interval": interval, "tick_index": 0,
@@ -316,11 +368,11 @@ static func step_field(cb, f: Dictionary, _dt: float) -> void:
 	while float(f.next_tick) <= minf(cb.game.now, expires_at) + EPS:
 		f.tick_index = int(f.tick_index) + 1
 		f.next_tick = float(f.next_tick) + float(f.tick_interval)
-		var rows := snapshot(cb, float(f.anchor_s), float(f.route_radius), str(f.route_id))
+		var rows := snapshot(cb, float(f.anchor_s), float(f.route_radius), str(f.route_id), -1, f.get("route_curve"))
 		for row in rows:
 			if not cb.fields.has(f) or cb._epoch(int(f.tower)) != int(f.epoch): break
 			var e = row[2]
-			if not eligible(cb, e, str(f.route_id)): continue
+			if not eligible(cb, e, str(f.route_id), f.get("route_curve")): continue
 			cb.count("field.hit")
 			cb.count("field.picked_tick." + str(f.kind))
 			var c := contact(cb, f.ctx, f.op, int(f.fid), int(f.tick_index), e, true)

@@ -127,6 +127,23 @@ class TestEnemyV2(unittest.TestCase):
                         self.assertEqual(counts.get("mage", 0), 0)
                         self.assertEqual(counts.get("support", 0), 0)
 
+    def test_narrowed_speed_spread_and_camp_scaling(self):
+        from resolver import SPEC
+        from enemy_scaling import scaled_stats
+        enemies = SPEC["enemies"]
+        # Base speeds narrowed: fast 1.45, normal 1.0, brute 0.84, boss 0.72 (ratio <= 2.1x at camp 1).
+        self.assertAlmostEqual(enemies["fast"]["speed"], 1.45)
+        self.assertAlmostEqual(enemies["normal"]["speed"], 1.0)
+        self.assertAlmostEqual(enemies["brute"]["speed"], 0.84)
+        self.assertAlmostEqual(enemies["boss"]["speed"], 0.72)
+        self.assertLess(enemies["fast"]["speed"] / enemies["boss"]["speed"], 2.1)
+        # Camp 6 fast speed stays bounded (~1.67, not 3.5), ratio vs boss < 2.4x.
+        fast_c6 = scaled_stats(enemies["fast"], 100.0, SPEC, wave=26, map_index=1)
+        boss_c6 = scaled_stats(enemies["boss"], 100.0, SPEC, wave=26, map_index=1)
+        self.assertAlmostEqual(fast_c6["speed"], 1.45 * (1.0 + 0.03 * 5), places=4)
+        self.assertLess(fast_c6["speed"] / boss_c6["speed"], 2.4)
+        self.assertLessEqual(fast_c6["speed"], fast_c6["speed_cap"])
+
 
 if __name__ == '__main__':
     unittest.main()

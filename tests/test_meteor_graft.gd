@@ -4,6 +4,8 @@ extends RefCounted
 ## triggering event's power, is normalized by trigger pressure at compile time, and dies with its owner. Plus the
 ## M01 view-only trail checks.
 
+const Geometry := preload("res://scripts/combat_geometry.gd")
+const Propagators := preload("res://scripts/combat_propagators.gd")
 const V := preload("res://scripts/dev/vnext_validation.gd")
 
 
@@ -22,6 +24,10 @@ func run(game, t) -> void:
 		rl.set_locale("res://scripts/locale/%s.json" % lang)
 		t.check(rl.picked_export_preview(rl.parse("meteor3"), "meteor_strike", "retarget", rl.parse("electric5"), "chain").contains(rl.op_text(falls[0])), "%s preview is the compiled meteor" % lang)
 	rl.set_locale("res://scripts/locale/en.json")
+	for row in [["meteor3", "SpawnFragments"], ["meteor4", "ExpandingRing"], ["meteor5", "MultiImpact"], ["electric5{chain:[meteor5:meteor_shower]}", "ScatteredImpacts"]]:
+		var branch_ops: Array = rl.walk(rl.compile_recipe(row[0]).ops).filter(func(o): return o.family == row[1])
+		t.check(not branch_ops.is_empty() and branch_ops.all(func(o): return bool(o.params.get("impact_group", false))),
+			"%s declares a separate per-impact delivery group" % row[1])
 
 	t.context = "meteor_graft/runtime"
 	game = await t.fresh_game()
@@ -38,6 +44,50 @@ func run(game, t) -> void:
 	t.check(cb.stats.get("meteor.graft.scheduled", 0) == hops * 2.0, "the next attack drops its meteors too (no cooldown)")
 	V.advance(game, 1.0, 0.1)
 	t.check(cb.stats.get("meteor.graft.impact", 0) + cb.stats.get("meteor.graft.miss", 0) == hops * 2.0, "every meteor lands")
+	V.reset(game)
+	es = V.enemies(game, 2, 6.0, 0.3)
+	var grouped_fall: Dictionary = game.rl.walk(game.rl.compile_recipe("fire1{fire_hit:[meteor1:meteor_strike]}").ops).filter(func(o): return o.family == "MeteorFall")[0]
+	var grouped: Dictionary = cb.ctx_new(2)
+	grouped.impact_group_uid = "meteor.branch.test"
+	grouped.impact_group_seen = {}
+	var grouped_damage: Array = grouped_fall.slots.impact.duplicate(true)
+	for grouped_op in grouped_damage:
+		grouped_op.params.erase("pressure")
+	var grouped_deferred: Array = []
+	Propagators.transfer(cb, grouped_deferred, grouped_damage, [], es[0], grouped)
+	var grouped_first_damage: float = cb.damage_real
+	var child_group: Dictionary = cb.child_ctx(grouped, 1, 1.0)
+	Propagators.transfer(cb, grouped_deferred, grouped_damage, [], es[0], child_group)
+	t.check(cb.damage_real == grouped_first_damage, "a duplicate carrier is rejected before any carried damage")
+	Propagators.transfer(cb, grouped_deferred, grouped_damage, [], es[1], child_group)
+	t.check(cb.stats.get("impact_group.delivery", 0) == 2 and cb.stats.get("impact_group.duplicate", 0) == 1,
+		"one branch skips a repeated target but still delivers to a distinct target")
+	var separate_branch: Dictionary = cb.ctx_new(2)
+	separate_branch.impact_group_uid = "meteor.after_ring.test"
+	separate_branch.impact_group_seen = {}
+	Propagators.transfer(cb, grouped_deferred, grouped_damage, [], es[0], separate_branch)
+	t.check(cb.stats.get("impact_group.delivery", 0) == 3, "a separate Meteor branch may hit the same target")
+	var nested_slow: Dictionary = game.rl.compile_recipe("ice2").ops.filter(func(o): return o.family == "ApplyStatus" and o.params.status == "slow")[0].duplicate(true)
+	nested_slow.slots["apply"] = grouped_damage
+	var rain_group: Dictionary = cb.ctx_new(2)
+	rain_group.impact_group_uid = "meteor.rain.test"
+	rain_group.impact_group_seen = {}
+	var rain_stub := {"uid": "rain.test"}
+	var rain_before: float = cb.damage_real
+	Geometry._deliver_hit(cb, grouped_deferred, rain_stub, "scatter", [nested_slow], [], grouped_damage, es[0], rain_group, rain_group)
+	var rain_once: float = cb.damage_real
+	Geometry._deliver_hit(cb, grouped_deferred, rain_stub, "scatter", [nested_slow], [], grouped_damage, es[0], rain_group, rain_group)
+	t.check(rain_once > rain_before and cb.damage_real == rain_once, "overlapping rain admits native and nested status payload exactly once")
+	t.check(is_equal_approx(rain_once - rain_before, 2.0 * grouped_first_damage), "an admitted carrier preserves a same-target status subtree and native payload")
+	# Real scheduled rain: all three discs overlap, one contact for the whole branch.
+	var rain_op := {"uid": "scheduled.rain", "family": "ScatteredImpacts", "params": {"n": 3, "spread": 0.0, "r": 0.5, "delay": 0.1, "stagger_s": 0.1, "frac": 1.0, "impact_group": true}, "slots": {}, "depth": 0}
+	es[1].global_position = es[0].global_position + Vector3(0.2, 0, 0)
+	var rain_carry: Dictionary = cb.ctx_new(2)
+	rain_carry.carried = grouped_damage
+	var rain_damage_before: float = cb.damage_real
+	cb.run_event([rain_op], es[0], es[0].tile_pos(), rain_carry)
+	V.advance(game, 0.5, 0.05)
+	t.check(is_equal_approx(cb.damage_real - rain_damage_before, grouped_first_damage * 2.0), "three overlapping scheduled discs hit each of two targets once", "actual=%f expected=%f deliveries=%s duplicates=%s" % [cb.damage_real - rain_damage_before, grouped_first_damage * 2.0, cb.stats.get("impact_group.delivery", 0), cb.stats.get("impact_group.duplicate", 0)])
 	# Event power is kept through the delay.
 	V.reset(game)
 	es = V.enemies(game, 1, 6.0, 0.3)

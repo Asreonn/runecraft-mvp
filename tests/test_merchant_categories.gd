@@ -89,7 +89,7 @@ func _layout(g, t) -> void:
 						for j in range(i + 1, cards.size()):
 							separated = separated and not cards[i].get_global_rect().intersects(cards[j].get_global_rect())
 					for kind in expected:
-						var heading: Control = panel.product_sections[kind].get_node("Heading")
+						var heading: Control = panel.product_sections[kind].get_node("RuneHead")   # the visible heading (Heading is a hidden alias)
 						for card in cards:
 							separated = separated and not heading.get_global_rect().intersects(card.get_global_rect())
 					t.check(separated, label + " cards and headings never overlap")

@@ -32,62 +32,56 @@ const RUNE_ICON_RATIO := 0.72              # balanced breathing room so grade-st
 const HOST_ICON_RATIO := 0.74              # slightly stronger hero presence for Craft host socket
 const TOWER_ICON_RATIO := 0.49             # balanced breathing room for Tower emblems inside rarity+grade well
 
-## Centralized G1–G5 loot-grade visual palette aligned with RV.grade_color & Fx.GRADE_LIGHT:
-##   G1 = ordinary (neutral slate stone & dark well)
-##   G2 = slightly better (subtle emerald-tinted frame, deep jade interior & soft green inner bevel)
-##   G3 = meaningful (sapphire-washed stone frame, deep cobalt interior & bright sapphire bevel)
-##   G4 = premium (amethyst-silver frame, deep velvet-purple interior, crown glow & bright top bevel)
-##   G5 = exciting / high-value (burnished gilded frame, rich amber-gold interior, warm heart glow & corner glints)
+## G1–G5 grade light (user 9 Dec 2026: "rarity and grade colours are different things; for grade the light can grow
+## stronger without the colour changing"). Grade never recolours a slot: the frame and well stay the same stone, and
+## only the strength of the item's OWN light grows (a rune's element colour, a tower's rarity colour; see
+## item_light). The numbers here are the light ramp; `glow`/`bevel` are a neutral warm light for callers that have no
+## item colour. Rank marks (chevrons, a crown at G5) sit on the frame's top lip, see draw_grade_beads.
 const GRADE_VISUALS := [
-	# G1 — ordinary neutral slate
 	{
 		"frame_mod": Color("#B6BCCB"),
 		"body_bg": Color("#191C28"),
-		"glow": Color("#8B95AC"), "glow_a": 0.12, "glow_r": 0.50,
-		"core": Color("#D8DDE8"), "core_a": 0.00,
-		"bevel": Color("#646C82"), "bevel_a": 0.36, "bevel_w": 1.2,
-		"top_hi": Color("#AEB6CC"), "top_hi_a": 0.00,
-		"lift": 1.00,
+		"glow": Color("#FFF1C8"), "glow_a": 0.0, "glow_r": 0.50,
+		"core": Color("#FFF8E4"), "core_a": 0.0,
+		"bevel": Color("#FFF1C8"), "bevel_a": 0.3, "bevel_w": 1.2,
+		"top_hi": Color("#FFF8E4"), "top_hi_a": 0.0,
+		"lift": 1.0,
 	},
-	# G2 — slightly better (jade-emerald enamel & bevel)
 	{
-		"frame_mod": Color("#A9DEB2"),
-		"body_bg": Color("#143022"),
-		"glow": Color("#4AD46A"), "glow_a": 0.42, "glow_r": 0.62,
-		"core": Color("#B6F8BE"), "core_a": 0.12,
-		"bevel": Color("#62E07A"), "bevel_a": 0.72, "bevel_w": 1.5,
-		"top_hi": Color("#B8F7C2"), "top_hi_a": 0.24,
+		"frame_mod": Color("#BCC2D0"),
+		"body_bg": Color("#191C28"),
+		"glow": Color("#FFF1C8"), "glow_a": 0.26, "glow_r": 0.56,
+		"core": Color("#FFF8E4"), "core_a": 0.0,
+		"bevel": Color("#FFF1C8"), "bevel_a": 0.42, "bevel_w": 1.4,
+		"top_hi": Color("#FFF8E4"), "top_hi_a": 0.0,
 		"lift": 1.01,
 	},
-	# G3 — meaningful (royal sapphire depth & luminous inner edge)
 	{
-		"frame_mod": Color("#9ECDFC"),
-		"body_bg": Color("#122D4E"),
-		"glow": Color("#42B2FF"), "glow_a": 0.56, "glow_r": 0.68,
-		"core": Color("#BBE6FF"), "core_a": 0.22,
-		"bevel": Color("#66C6FF"), "bevel_a": 0.84, "bevel_w": 1.7,
-		"top_hi": Color("#C2EAFF"), "top_hi_a": 0.42,
+		"frame_mod": Color("#C2C8D5"),
+		"body_bg": Color("#191C28"),
+		"glow": Color("#FFF1C8"), "glow_a": 0.46, "glow_r": 0.62,
+		"core": Color("#FFF8E4"), "core_a": 0.08,
+		"bevel": Color("#FFF1C8"), "bevel_a": 0.56, "bevel_w": 1.6,
+		"top_hi": Color("#FFF8E4"), "top_hi_a": 0.18,
 		"lift": 1.02,
 	},
-	# G4 — premium (velvet amethyst enamel, rich lighting & crown highlight)
 	{
-		"frame_mod": Color("#D3B4FC"),
-		"body_bg": Color("#2E184F"),
-		"glow": Color("#C282FF"), "glow_a": 0.66, "glow_r": 0.72,
-		"core": Color("#EDD8FF"), "core_a": 0.32,
-		"bevel": Color("#D6A4FF"), "bevel_a": 0.92, "bevel_w": 1.9,
-		"top_hi": Color("#F0E0FF"), "top_hi_a": 0.60,
-		"lift": 1.03,
-	},
-	# G5 — exciting / high-value (burnished mythic gold enamel, radiant heart & gilded bevel)
-	{
-		"frame_mod": Color("#FFE096"),
-		"body_bg": Color("#472A0B"),
-		"glow": Color("#FFBE36"), "glow_a": 0.78, "glow_r": 0.76,
-		"core": Color("#FFF3BF"), "core_a": 0.44,
-		"bevel": Color("#FFDF6E"), "bevel_a": 0.98, "bevel_w": 2.1,
-		"top_hi": Color("#FFF5C8"), "top_hi_a": 0.82,
+		"frame_mod": Color("#C8CDDA"),
+		"body_bg": Color("#191C28"),
+		"glow": Color("#FFF1C8"), "glow_a": 0.64, "glow_r": 0.68,
+		"core": Color("#FFF8E4"), "core_a": 0.16,
+		"bevel": Color("#FFF1C8"), "bevel_a": 0.72, "bevel_w": 1.8,
+		"top_hi": Color("#FFF8E4"), "top_hi_a": 0.36,
 		"lift": 1.04,
+	},
+	{
+		"frame_mod": Color("#CED3DF"),
+		"body_bg": Color("#191C28"),
+		"glow": Color("#FFF1C8"), "glow_a": 0.80, "glow_r": 0.74,
+		"core": Color("#FFF8E4"), "core_a": 0.26,
+		"bevel": Color("#FFF1C8"), "bevel_a": 0.88, "bevel_w": 2.0,
+		"top_hi": Color("#FFF8E4"), "top_hi_a": 0.58,
+		"lift": 1.06,
 	},
 ]
 
@@ -122,8 +116,40 @@ static func grade_glow_color(grade: int) -> Color:
 	return grade_cfg(grade).glow
 
 
-## Draws Layer 1: the Penpot octagonal outer stone frame (`slot__armory__empty`) with pixel-exact
-## alignment and grade-driven stone modulation (or neutral/rarity tint for tower slots).
+static var _rune_light: Dictionary = {}
+static var _glyph_rects: Dictionary = {}
+
+
+## The used (non-transparent) region of a glyph texture, cached.
+static func _glyph_rect(tex: Texture2D) -> Rect2:
+	if tex == null:
+		return Rect2(0, 0, 1, 1)
+	var key := tex.get_rid()
+	if not _glyph_rects.has(key):
+		var img := tex.get_image()
+		var r := Rect2(Vector2.ZERO, tex.get_size())
+		if img != null:
+			if img.is_compressed(): img.decompress()
+			var u := img.get_used_rect()
+			if u.size.x > 0 and u.size.y > 0: r = Rect2(u)
+		_glyph_rects[key] = r
+	return _glyph_rects[key]
+
+
+## The item's own light colour: a rune's element glow, a tower's rarity colour. Grade only scales its strength.
+static func item_light(node) -> Color:
+	if node is Dictionary and node.has("tower"):
+		var Bodies := preload("res://scripts/bodies.gd")
+		return MerchantSkin.colour(Bodies.rarity(str(node.tower)) if preload("res://scripts/towers.gd").is_v2_body(node) else str(node.get("rarity", "common")))
+	var rid := str(node.get("rune", "mana")) if node is Dictionary else str(node)
+	if _rune_light.is_empty():
+		var j = JSON.parse_string(FileAccess.get_file_as_string("res://data/rune_colors_v4.json"))
+		_rune_light = j.get("runes", {}) if j is Dictionary else {}
+	var cid: String = preload("res://scripts/game.gd").COLOR_ID.get(rid, rid)
+	var c: Dictionary = _rune_light.get(cid, _rune_light.get("mana", {}))
+	return Color(str(c.get("core", "#FFF1C8")))
+
+
 static func draw_outer_frame(ci: CanvasItem, slot_rect: Rect2, mod: Color, grade := 1, dim := false, show_grade_sheen := true) -> void:
 	var m := mod
 	if dim:
@@ -182,7 +208,7 @@ static func draw_rarity_fill(ci: CanvasItem, well: Rect2, rcol: Color, dim := fa
 
 ## Draws the slot background inside the centered octagonal well: one grade-coloured fill, a soft top-lit glow and
 ## crown bloom, and a contact-shadow pedestal so the item icon pops. The stone frame is the only outline.
-static func draw_grade_well(ci: CanvasItem, well: Rect2, grade: int, dim := false, hover_t := 0.0, for_tower := false) -> void:
+static func draw_grade_well(ci: CanvasItem, well: Rect2, grade: int, dim := false, hover_t := 0.0, for_tower := false, tint := Color("#FFF1C8")) -> void:
 	# ONE canvas (user 2026-11-22: "every inventory slot looks like two nested canvases, one frame only"): the well is a
 	# single grade-coloured fill up to the frame's inner edge — no dark groove, no inner bevel ring, no rim catchlight or
 	# corner glints that drew a second frame inside the stone one. The glow and pedestal stay so the item still pops.
@@ -203,10 +229,10 @@ static func draw_grade_well(ci: CanvasItem, well: Rect2, grade: int, dim := fals
 	RU.draw_oct_poly(ci, inner, ch, bg)
 	var ga := float(cfg.glow_a) * dim_k * hov_k * tower_k
 	if ga > 0.008:
-		RU.draw_soft_glow(ci, c - Vector2(0.0, side * 0.06), Vector2.ONE * (side * float(cfg.glow_r) * 0.72), cfg.glow, clampf(ga, 0.0, 0.82))
+		RU.draw_soft_glow(ci, c, Vector2.ONE * (side * 0.40), tint, clampf(ga, 0.0, 0.82))
 	var ca := float(cfg.core_a) * dim_k * hov_k * tower_k
 	if ca > 0.008:
-		RU.draw_soft_glow(ci, c - Vector2(0.0, side * 0.08), Vector2.ONE * (side * 0.38), cfg.core, clampf(ca, 0.0, 0.48))
+		RU.draw_soft_glow(ci, c - Vector2(0.0, side * 0.08), Vector2.ONE * (side * 0.38), tint.lerp(cfg.core, 0.5), clampf(ca, 0.0, 0.48))
 	if g >= 2 and not dim:
 		RU.draw_soft_glow(ci, c + Vector2(0.0, side * 0.03), Vector2.ONE * (side * 0.35), Color("#080910"), 0.42 if g <= 4 else 0.48)
 
@@ -231,10 +257,12 @@ static func draw_rune_socket(
 	var cfg := grade_cfg(g)
 	var well := slot_well_rect(slot_rect)
 
-	# Layer 1: Outer stone frame (exact centered Penpot octagon, subtly tinted by grade)
+	var tint := item_light(node)
+	# Layer 1: Outer stone frame (the same stone at every grade; a higher grade only catches more light)
 	draw_outer_frame(ci, slot_rect, cfg.frame_mod, g, dim, true)
-	# Layers 2 & 3: Inner bevel + grade-colored jewel slot body + soft depth
-	draw_grade_well(ci, well, g, dim, hover_t, false)
+	# Layers 2 & 3: the well lit by the rune's own colour, stronger per grade
+	draw_grade_well(ci, well, g, dim, hover_t, false, tint)
+	draw_grade_trim(ci, slot_rect, g, dim, true)
 	# Layer 4: Crisp 3D voxel rune centered cleanly inside the well
 	var side := minf(well.size.x, well.size.y) * (icon_ratio + 0.035 * hover_t)
 	var bead_bias := -well.size.y * 0.025 if show_beads else 0.0
@@ -245,7 +273,7 @@ static func draw_rune_socket(
 	# Optional interactive state rim (selected / hover / drop / invalid)
 	if state_cb.is_valid():
 		state_cb.call()
-	# Layer 5: Crisp white grade beads anchored symmetrically at the lower stone lip
+	# Layer 5: rank marks on the top stone lip
 	if show_beads:
 		draw_grade_beads(ci, slot_rect, g)
 
@@ -274,7 +302,20 @@ static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 
 		var k := full.size.x / 108.0
 		var tex_r := Rect2(full.position - Vector2(8.0, 8.0) * k, Vector2(124.0, 128.0) * k)
 		var plate_mod := Color(0.55, 0.55, 0.6) if dim else Color.WHITE.lerp(Color(1.12, 1.12, 1.12), clampf(lift, 0.0, 1.0))
-		ci.draw_texture_rect(UISkin.tex("rune/slot__tower__plate__r-" + (rarity if rarity in ["common", "uncommon", "rare", "epic", "legendary"] else "common")), tex_r, false, plate_mod)
+		# the rare+ plates bake glow rays into the ring; the user rejected them (9 Dec 2026): neutral plate + a plain
+		# rarity ring at the same place (R1 of tools/rarity_grade_alts.gd) until the chosen rarity mark is in the factory
+		ci.draw_texture_rect(UISkin.tex("rune/slot__tower__plate__r-common"), tex_r, false, plate_mod)
+		if rarity != "common":
+			var rc := tex_r.position + Vector2(62.0, 62.0) * k
+			var rr := Rect2(rc - Vector2.ONE * full.size.x * 0.28, Vector2.ONE * full.size.x * 0.56)
+			var chm := rr.size.x * 0.30
+			var ring := PackedVector2Array([Vector2(rr.position.x + chm, rr.position.y), Vector2(rr.end.x - chm, rr.position.y),
+				Vector2(rr.end.x, rr.position.y + chm), Vector2(rr.end.x, rr.end.y - chm), Vector2(rr.end.x - chm, rr.end.y),
+				Vector2(rr.position.x + chm, rr.end.y), Vector2(rr.position.x, rr.end.y - chm), Vector2(rr.position.x, rr.position.y + chm)])
+			ring.append(ring[0])
+			ci.draw_polyline(ring, rcol.darkened(0.45) if dim else rcol, maxf(2.0, full.size.x * 0.07), true)
+		if has_grade:
+			draw_grade_trim(ci, full, grade, dim, false)
 
 		# Layer 2: the tower's own rune glyph carved into the plate (dark cut shadow + cream stroke, as in the Penpot
 		# tower collection); the Penpot glyph is 28 board units tall, the icon art fills 19/24 of its 48 px texture.
@@ -288,15 +329,19 @@ static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 
 			emb_col = Color(minf(1.0, emb_col.r * g_lift), minf(1.0, emb_col.g * g_lift), minf(1.0, emb_col.b * g_lift), emb_col.a)
 		var glyph := UISkin.tex(icon)
 		var cut := Vector2(1.0, 1.0) * maxf(0.8, k * 1.0)
-		ci.draw_texture_rect(glyph, Rect2(icon_c - Vector2.ONE * side * 0.5 + cut, Vector2.ONE * side), false, Color("#1E1C22", 0.9))
-		ci.draw_texture_rect(glyph, Rect2(icon_c - Vector2.ONE * side * 0.5, Vector2.ONE * side), false, emb_col)
+		# every glyph's art is fitted to the same box (user 9 Dec 2026: two towers' glyphs had different sizes —
+		# their textures carry different empty margins)
+		var src := _glyph_rect(glyph)
+		var gs := side * 19.0 / 24.0
+		var fit := gs / maxf(src.size.x, src.size.y)
+		var dst := Rect2(icon_c - src.size * fit * 0.5, src.size * fit)
+		ci.draw_texture_rect_region(glyph, Rect2(dst.position + cut, dst.size), src, Color("#1E1C22", 0.9))
+		ci.draw_texture_rect_region(glyph, dst, src, emb_col)
 		if frame.is_valid():
 			frame.call()
-		# Layer 5: Single crisp grade beads (or legacy rarity tier beads)
+		# Layer 5: rank marks (a legacy item without a grade shows none: rarity is the ring colour)
 		if has_grade:
 			draw_grade_beads(ci, full, grade)
-		else:
-			draw_grade_beads(ci, full, skin.QUALITIES.find(rarity) + 1)
 		return
 
 	# Rune: full 5-layer unified grade socket
@@ -323,11 +368,67 @@ static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 
 		ci.draw_string(f, at, t, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#7FE3F0"))
 
 
+## Grade mark (user 9 Dec 2026, option "G2 + G3": a Roman numeral tab + the frame's material): a dark chamfered tab on
+## the lower stone lip with I–V in cream. Name kept for the existing callers (cards, rewards, decisions).
 static func draw_grade_beads(ci: CanvasItem, full: Rect2, grade: int) -> void:
 	var g := clampi(grade, 1, 5)
-	var bkey := "rune/card__grade-beads__g%d" % g
-	var bw := full.size.x * 0.86
-	var bh := bw * (42.0 / 88.0)
-	var bx := full.position.x + (full.size.x - bw) * 0.5
-	var by := full.end.y - bh * 0.64
-	ci.draw_texture_rect(UISkin.tex(bkey), Rect2(bx, by, bw, bh), false)
+	var f: Font = preload("res://ui/style.gd").font("bold")
+	var t: String = ["I", "II", "III", "IV", "V"][g - 1]
+	var s := minf(full.size.x, full.size.y)
+	var fs := clampi(int(round(s * 0.16)), 9, 22)
+	var tw := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var th := maxf(float(fs) + 3.0, s * 0.17)
+	var w := maxf(tw + s * 0.16, s * 0.30)
+	var tr := Rect2(Vector2(full.get_center().x - w * 0.5, full.end.y - th * 0.55), Vector2(w, th))
+	if s < 8.0 or tr.size.x < 6.0 or tr.size.y < 6.0:
+		return                                   # a tiny socket (layout pass at size 0): nothing readable to draw
+	var ch := minf(th * 0.32, minf(tr.size.x, tr.size.y) * 0.45)   # keep the octagon convex (Godot refuses degenerate polygons)
+	ci.draw_colored_polygon(_oct_pts(tr.grow(1.5), ch + 0.5), Color("#0E0F15"))
+	ci.draw_colored_polygon(_oct_pts(tr, ch), Color("#2A2C36"))
+	var asc := f.get_ascent(fs) - f.get_descent(fs)
+	ci.draw_string(f, Vector2(tr.get_center().x - tw * 0.5, tr.get_center().y + asc * 0.5), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#FFF1C8"))
+
+
+static func _oct_pts(r: Rect2, ch: float) -> PackedVector2Array:
+	return PackedVector2Array([Vector2(r.position.x + ch, r.position.y), Vector2(r.end.x - ch, r.position.y),
+		Vector2(r.end.x, r.position.y + ch), Vector2(r.end.x, r.end.y - ch), Vector2(r.end.x - ch, r.end.y),
+		Vector2(r.position.x + ch, r.end.y), Vector2(r.position.x, r.end.y - ch), Vector2(r.position.x, r.position.y + ch)])
+
+
+## The frame's material per grade (same stone, no colour; user 9 Dec 2026): G1 plain; G2 four rivets; G3 + dark iron
+## caps on the four corner chamfers; G4 brighter rivets, steel caps and a steel inner rim; G5 white-silver caps and rim,
+## a keystone on top and studs on both sides. `inner_rim` is off for tower plates (their own ring sits there).
+static func draw_grade_trim(ci: CanvasItem, r: Rect2, grade: int, dim := false, inner_rim := true) -> void:
+	var g := clampi(grade, 1, 5)
+	if g < 2:
+		return
+	var s := minf(r.size.x, r.size.y)
+	var ch := s * OUTER_CHAMFER
+	var k := 0.55 if dim else 1.0
+	# user 9 Dec 2026: "make II and III clearer", "the dots are not nice": II = narrow light steel bands across the
+	# four corner chamfers, III = thick dark iron caps, IV = steel caps, V = white silver caps
+	var o := r.position
+	var e := r.position + Vector2(s, s)
+	var cap_t := s * (0.06 if g == 2 else 0.12) * 0.7071
+	var cap: Color = [Color("#C9CFDB"), Color("#3E4351"), Color("#A9B2C4"), Color("#EEF1F6")][g - 2]
+	for q in [[Vector2(o.x, o.y + ch), Vector2(o.x + ch, o.y), Vector2(cap_t, cap_t)], [Vector2(e.x - ch, o.y), Vector2(e.x, o.y + ch), Vector2(-cap_t, cap_t)],
+			[Vector2(e.x, e.y - ch), Vector2(e.x - ch, e.y), Vector2(-cap_t, -cap_t)], [Vector2(o.x + ch, e.y), Vector2(o.x, e.y - ch), Vector2(cap_t, -cap_t)]]:
+		var a: Vector2 = q[0]
+		var b: Vector2 = q[1]
+		var n: Vector2 = q[2]
+		ci.draw_colored_polygon(PackedVector2Array([a - n * 0.15, b - n * 0.15, b + n * 1.15, a + n * 1.15]), Color("#121319"))
+		ci.draw_colored_polygon(PackedVector2Array([a, b, b + n, a + n]), cap.darkened(1.0 - k))
+		ci.draw_polyline(PackedVector2Array([a, b]), cap.lightened(0.5).darkened(1.0 - k), maxf(1.2, s * 0.016), true)
+	if g >= 4 and inner_rim:
+		var inner := slot_well_rect(Rect2(r.position, Vector2(s, s))).grow(maxf(1.0, s * 0.012))
+		var pts := _oct_pts(inner, inner.size.x * WELL_CHAMFER)
+		pts.append(pts[0])
+		ci.draw_polyline(pts, (Color("#CDD4E2") if g == 4 else Color.WHITE).darkened(1.0 - k), maxf(1.2, s * 0.018), true)
+	if g >= 5:
+		var c := Vector2(r.position.x + s * 0.5, r.position.y + s * 0.02)
+		var kw := s * 0.16
+		ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-kw, -kw * 0.15), c + Vector2(kw, -kw * 0.15), c + Vector2(kw * 0.6, kw * 0.55), c + Vector2(-kw * 0.6, kw * 0.55)]), Color("#14121A"))
+		ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-kw * 0.85, -kw * 0.05), c + Vector2(kw * 0.85, -kw * 0.05), c + Vector2(kw * 0.5, kw * 0.45), c + Vector2(-kw * 0.5, kw * 0.45)]), Color("#F2F4F8").darkened(1.0 - k))
+		for sx in [-1.0, 1.0]:
+			var p := Vector2(r.position.x + s * 0.5 + sx * s * 0.5, r.position.y + s * 0.5)
+			ci.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -s * 0.08), p + Vector2(sx * s * 0.05, 0), p + Vector2(0, s * 0.08), p + Vector2(-sx * s * 0.02, 0)]), Color("#F2F4F8").darkened(1.0 - k))

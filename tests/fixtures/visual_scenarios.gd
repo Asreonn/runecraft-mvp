@@ -152,19 +152,17 @@ static func settle(t) -> void:
 
 static func settings(g, t, shot: Callable = Callable()) -> void:
 	g.hud.open_menu()
-	g.hud.settings_box.visible = true
+	g.hud.show_settings(true)
+	g.hud.settings_modal.select_tab("game")
 	await settle(t)
-	var toggle: CheckButton
-	for child in g.hud.settings_box.get_children():
-		if child is CheckButton and child.text == T.t("set_camera_effects"): toggle = child
+	var toggle: CheckButton = g.hud.settings_modal.find_child("Set_camera_effects", true, false) as CheckButton
 	if t.check(toggle != null, "localized camera-effects control present"):
 		toggle.button_pressed = false
 		t.check(not g.cam_rig.impulse.enabled, "camera effects can be disabled from the actual settings control")
-		t.check(g.hud.ui_rect().encloses(g.hud.menu_modal.get_global_rect()), "settings modal inside viewport")
-		var scroll: ScrollContainer = g.hud.menu_modal.get_child(0)
-		scroll.ensure_control_visible(toggle)
-		await settle(t)
-		t.check(scroll.get_global_rect().grow(1.0).encloses(toggle.get_global_rect()), "accessibility toggle reachable in menu scroll")
+		# 6 Dec: the shared tabbed settings view
+		var panel: Control = g.hud.settings_modal.panel
+		t.check(g.hud.settings_modal.visible and g.hud.ui_rect().encloses(panel.get_global_rect()), "settings modal inside viewport")
+		t.check(panel.get_global_rect().grow(1.0).encloses(toggle.get_global_rect()), "accessibility toggle reachable in the settings panel")
 		if shot.is_valid(): await shot.call("settings_camera_effects_off")
 		toggle.button_pressed = true
 	g.hud.close_menu()

@@ -1,0 +1,840 @@
+{
+  "schema": "runecraft.biomes.v3",
+  "doc": "Run v3 biome registry (5 biomes; a run draws 3 distinct biomes, 2 maps each). Legacy runs and old saves stay on meadow.",
+  "default": "meadow",
+  "order": [
+    "meadow",
+    "mountain",
+    "glacier",
+    "canyon",
+    "volcanic"
+  ],
+  "biomes": {
+    "meadow": {
+      "id": "meadow",
+      "name_en": "Green Meadow Plateau",
+      "name_tr": "Yeşil Çayır Platosu",
+      "tiles_prefix": "tiles/",
+      "props_prefix": "props/",
+      "water_base": "v3_raft_base",
+      "water_collar": "v3_raft_foam",
+      "castle_moss": "#6DBB4C",
+      "shader": {
+        "water_mode": 0,
+        "water_deep": [
+          0.09,
+          0.34,
+          0.52
+        ],
+        "water_light": [
+          0.24,
+          0.56,
+          0.66
+        ],
+        "water_glint": [
+          0.82,
+          0.94,
+          0.97
+        ],
+        "water_roughness": 0.32,
+        "water_emissive": 0.0,
+        "side_tint": [
+          1.04,
+          1.01,
+          0.96
+        ],
+        "saturation": 0.92,
+        "value": 0.98,
+        "skirt_color": "#8A5E36",
+        "highland_tint": [
+          1.09,
+          1.07,
+          0.9
+        ]
+      },
+      "decor": {
+        "mountains": [
+          "deco_rock_mountain_a",
+          "deco_rock_mountain_b"
+        ],
+        "trees_small": [
+          "deco_tree_box_small",
+          "deco_tree_cubes_c"
+        ],
+        "trees_medium": [
+          "deco_tree_cubes_a",
+          "deco_tree_cubes_b",
+          "deco_tree_box_tall"
+        ],
+        "trees_big": [
+          "deco_tree_box_big",
+          "deco_tree_round",
+          "deco_tree_box_side"
+        ],
+        "tree_variants": [
+          "",
+          "",
+          "_warm",
+          "_cool"
+        ],
+        "companion_trees": [
+          "deco_tree_box_small",
+          "deco_tree_cubes_b",
+          "deco_tree_box_side"
+        ],
+        "understory_bushes": [
+          "deco_bush_single",
+          "deco_bush_block_a",
+          "deco_bush_block_c"
+        ],
+        "rocks": [
+          "deco_rock_outcrop",
+          "deco_rock_block_a",
+          "deco_rock_block_b",
+          "deco_boulder_large",
+          "deco_stone_pair"
+        ],
+        "hill_bushes": [
+          "deco_bush_block_a",
+          "deco_bush_block_b",
+          "deco_rock_outcrop"
+        ],
+        "reeds": "deco_reeds",
+        "small": [
+          "deco_bush_block_c",
+          "deco_flower_clover_white",
+          "deco_flower_clover_red",
+          "deco_flower_clover_blue",
+          "deco_rock_block_c",
+          "deco_stone_pair",
+          "deco_bush_single"
+        ],
+        "tiny": [
+          "deco_grass_tiny",
+          "deco_grass_tiny",
+          "deco_grass_tiny",
+          "deco_grass_tiny",
+          "deco_flower_tiny_white",
+          "deco_flower_tiny_yellow"
+        ],
+        "flora": [
+          "deco_flower_tiny_yellow",
+          "deco_flower_tiny_white",
+          "deco_flower_clover_white",
+          "deco_flower_clover_red",
+          "deco_flower_clover_blue",
+          "deco_flower_tiny_yellow"
+        ],
+        "tuft": "deco_grass_tiny",
+        "forest_accents": [
+          "deco_log_short",
+          "deco_bush_single",
+          "deco_stone_pair"
+        ],
+        "bank_stone": "deco_stone_cube",
+        "footprints": {}
+      }
+    },
+    "mountain": {
+      "id": "mountain",
+      "name_en": "Alpine Mountain Pass",
+      "name_tr": "Dağ Geçidi",
+      "tiles_prefix": "tiles/biomes/mountain/",
+      "props_prefix": "props/biomes/mountain/",
+      "water_base": "v3_raft_base",
+      "water_collar": "v3_raft_foam",
+      "castle_moss": "#6D9C7A",
+      "shader": {
+        "water_mode": 1,
+        "water_deep": [
+          0.09,
+          0.28,
+          0.56
+        ],
+        "water_light": [
+          0.28,
+          0.58,
+          0.84
+        ],
+        "water_glint": [
+          0.88,
+          0.96,
+          1.0
+        ],
+        "water_roughness": 0.28,
+        "water_emissive": 0.0,
+        "side_tint": [
+          0.99,
+          1.01,
+          1.04
+        ],
+        "saturation": 0.94,
+        "value": 0.98,
+        "skirt_color": "#505B68",
+        "highland_tint": [
+          1.07,
+          1.06,
+          1.0
+        ]
+      },
+      "decor": {
+        "mountains": [
+          "mtn_crag_a",
+          "mtn_crag_b"
+        ],
+        "trees_small": [
+          "deco_tree_pine_small_a",
+          "deco_tree_pine_small_b"
+        ],
+        "trees_medium": [
+          "deco_tree_pine_med_a",
+          "deco_tree_pine_med_b"
+        ],
+        "trees_big": [
+          "deco_tree_pine_big_a",
+          "deco_tree_pine_big_b"
+        ],
+        "tree_variants": [
+          ""
+        ],
+        "companion_trees": [
+          "deco_tree_pine_small_a",
+          "deco_tree_pine_small_b",
+          "deco_tree_pine_med_a"
+        ],
+        "understory_bushes": [
+          "mtn_bush_juniper_a",
+          "mtn_bush_juniper_b"
+        ],
+        "rocks": [
+          "mtn_cairn",
+          "mtn_boulder_a",
+          "mtn_boulder_b"
+        ],
+        "hill_bushes": [
+          "mtn_bush_juniper_a",
+          "mtn_bush_juniper_b",
+          "mtn_cairn"
+        ],
+        "reeds": "mtn_bank_stones",
+        "small": [
+          "mtn_stone_pair",
+          "deco_flower_heather",
+          "mtn_bush_juniper_b"
+        ],
+        "tiny": [
+          "deco_grass_tiny",
+          "deco_grass_tiny",
+          "deco_flower_heather"
+        ],
+        "flora": [
+          "deco_flower_heather",
+          "deco_flower_heather",
+          "deco_grass_tiny"
+        ],
+        "tuft": "deco_grass_tiny",
+        "forest_accents": [
+          "mtn_cairn",
+          "mtn_bush_juniper_b",
+          "mtn_stone_pair"
+        ],
+        "bank_stone": "mtn_bank_stones",
+        "footprints": {
+          "mtn_crag_a": [
+            44,
+            44
+          ],
+          "mtn_crag_b": [
+            42,
+            42
+          ],
+          "deco_tree_pine_small_a": [
+            16,
+            16
+          ],
+          "deco_tree_pine_small_b": [
+            18,
+            18
+          ],
+          "deco_tree_pine_med_a": [
+            22,
+            22
+          ],
+          "deco_tree_pine_med_b": [
+            26,
+            22
+          ],
+          "deco_tree_pine_big_a": [
+            30,
+            30
+          ],
+          "deco_tree_pine_big_b": [
+            34,
+            26
+          ],
+          "mtn_cairn": [
+            16,
+            16
+          ],
+          "mtn_boulder_a": [
+            24,
+            20
+          ],
+          "mtn_boulder_b": [
+            18,
+            16
+          ],
+          "mtn_bush_juniper_a": [
+            16,
+            14
+          ],
+          "mtn_bush_juniper_b": [
+            12,
+            12
+          ],
+          "mtn_bank_stones": [
+            10,
+            8
+          ],
+          "mtn_stone_pair": [
+            12,
+            10
+          ],
+          "deco_flower_heather": [
+            8,
+            8
+          ],
+          "deco_grass_tiny": [
+            6,
+            5
+          ]
+        }
+      }
+    },
+    "glacier": {
+      "id": "glacier",
+      "name_en": "Glacier & Ice Lake",
+      "name_tr": "Buzul Gölü",
+      "tiles_prefix": "tiles/biomes/glacier/",
+      "props_prefix": "props/biomes/glacier/",
+      "water_base": "v3_frost_pedestal",
+      "water_collar": "v3_frost_collar",
+      "castle_moss": "#DCEBF5",
+      "shader": {
+        "water_mode": 1,
+        "water_deep": [
+          0.08,
+          0.28,
+          0.54
+        ],
+        "water_light": [
+          0.34,
+          0.72,
+          0.9
+        ],
+        "water_glint": [
+          0.9,
+          0.98,
+          1.0
+        ],
+        "water_roughness": 0.24,
+        "water_emissive": 0.0,
+        "side_tint": [
+          0.96,
+          1.01,
+          1.06
+        ],
+        "saturation": 0.96,
+        "value": 0.99,
+        "skirt_color": "#5A7088",
+        "highland_tint": [
+          0.9,
+          0.95,
+          1.03
+        ]
+      },
+      "decor": {
+        "mountains": [
+          "ice_glacier_a",
+          "ice_glacier_b"
+        ],
+        "trees_small": [
+          "ice_spire_small",
+          "deco_tree_snow_small"
+        ],
+        "trees_medium": [
+          "ice_spire_tall",
+          "deco_tree_snow_med"
+        ],
+        "trees_big": [
+          "ice_arch_monolith",
+          "deco_tree_snow_big"
+        ],
+        "tree_variants": [
+          ""
+        ],
+        "companion_trees": [
+          "ice_spire_small",
+          "deco_tree_snow_small"
+        ],
+        "understory_bushes": [
+          "ice_drift_a",
+          "ice_crystal_bush"
+        ],
+        "rocks": [
+          "ice_block_a",
+          "ice_rock_frost",
+          "ice_block_b"
+        ],
+        "hill_bushes": [
+          "ice_drift_a",
+          "ice_crystal_bush",
+          "ice_block_b"
+        ],
+        "reeds": "ice_floe_bank",
+        "small": [
+          "ice_shard_pair",
+          "deco_flower_frost",
+          "ice_crystal_bush"
+        ],
+        "tiny": [
+          "deco_grass_tiny",
+          "deco_grass_tiny",
+          "deco_flower_frost"
+        ],
+        "flora": [
+          "deco_flower_frost",
+          "deco_flower_frost",
+          "deco_grass_tiny"
+        ],
+        "tuft": "deco_grass_tiny",
+        "forest_accents": [
+          "ice_crystal_bush",
+          "ice_drift_a",
+          "ice_shard_pair"
+        ],
+        "bank_stone": "ice_floe_bank",
+        "footprints": {
+          "ice_glacier_a": [
+            44,
+            44
+          ],
+          "ice_glacier_b": [
+            42,
+            42
+          ],
+          "ice_spire_small": [
+            16,
+            16
+          ],
+          "deco_tree_snow_small": [
+            18,
+            18
+          ],
+          "ice_spire_tall": [
+            22,
+            22
+          ],
+          "deco_tree_snow_med": [
+            24,
+            24
+          ],
+          "ice_arch_monolith": [
+            32,
+            26
+          ],
+          "deco_tree_snow_big": [
+            30,
+            30
+          ],
+          "ice_block_a": [
+            22,
+            20
+          ],
+          "ice_rock_frost": [
+            24,
+            20
+          ],
+          "ice_block_b": [
+            16,
+            14
+          ],
+          "ice_drift_a": [
+            18,
+            14
+          ],
+          "ice_crystal_bush": [
+            14,
+            14
+          ],
+          "ice_floe_bank": [
+            10,
+            8
+          ],
+          "ice_shard_pair": [
+            10,
+            8
+          ],
+          "deco_flower_frost": [
+            8,
+            8
+          ],
+          "deco_grass_tiny": [
+            6,
+            6
+          ]
+        }
+      }
+    },
+    "canyon": {
+      "id": "canyon",
+      "name_en": "Desert Canyon",
+      "name_tr": "Çöl Kanyonu",
+      "tiles_prefix": "tiles/biomes/canyon/",
+      "props_prefix": "props/biomes/canyon/",
+      "water_base": "v3_sandstone_pier",
+      "water_collar": "v3_raft_foam",
+      "castle_moss": "#D68046",
+      "shader": {
+        "water_mode": 1,
+        "water_deep": [
+          0.06,
+          0.45,
+          0.42
+        ],
+        "water_light": [
+          0.16,
+          0.72,
+          0.64
+        ],
+        "water_glint": [
+          0.68,
+          0.95,
+          0.9
+        ],
+        "water_roughness": 0.28,
+        "water_emissive": 0.0,
+        "side_tint": [
+          1.06,
+          0.99,
+          0.94
+        ],
+        "saturation": 0.95,
+        "value": 0.98,
+        "skirt_color": "#8F3D20",
+        "highland_tint": [
+          1.09,
+          1.02,
+          0.9
+        ]
+      },
+      "decor": {
+        "mountains": [
+          "cyn_mesa_a",
+          "cyn_mesa_b"
+        ],
+        "trees_small": [
+          "cyn_cactus_single",
+          "cyn_hoodoo_small"
+        ],
+        "trees_medium": [
+          "cyn_cactus_arms",
+          "deco_tree_palm_med"
+        ],
+        "trees_big": [
+          "cyn_hoodoo_big",
+          "cyn_cactus_cluster"
+        ],
+        "tree_variants": [
+          ""
+        ],
+        "companion_trees": [
+          "cyn_cactus_single",
+          "cyn_hoodoo_small"
+        ],
+        "understory_bushes": [
+          "cyn_bush_scrub_a",
+          "cyn_bush_scrub_b"
+        ],
+        "rocks": [
+          "cyn_slab_a",
+          "cyn_slab_b",
+          "cyn_rock_arch"
+        ],
+        "hill_bushes": [
+          "cyn_bush_scrub_a",
+          "cyn_bush_scrub_b",
+          "cyn_slab_b"
+        ],
+        "reeds": "cyn_oasis_reeds",
+        "small": [
+          "cyn_stone_pair",
+          "deco_flower_desert",
+          "cyn_bush_scrub_b"
+        ],
+        "tiny": [
+          "deco_grass_tiny",
+          "deco_grass_tiny",
+          "deco_flower_desert"
+        ],
+        "flora": [
+          "deco_flower_desert",
+          "deco_flower_desert",
+          "deco_grass_tiny"
+        ],
+        "tuft": "deco_grass_tiny",
+        "forest_accents": [
+          "cyn_slab_b",
+          "cyn_bush_scrub_b",
+          "cyn_stone_pair"
+        ],
+        "bank_stone": "cyn_stone_pair",
+        "footprints": {
+          "cyn_mesa_a": [
+            44,
+            44
+          ],
+          "cyn_mesa_b": [
+            42,
+            42
+          ],
+          "cyn_cactus_single": [
+            12,
+            12
+          ],
+          "cyn_hoodoo_small": [
+            20,
+            18
+          ],
+          "cyn_cactus_arms": [
+            24,
+            12
+          ],
+          "deco_tree_palm_med": [
+            28,
+            28
+          ],
+          "cyn_hoodoo_big": [
+            32,
+            28
+          ],
+          "cyn_cactus_cluster": [
+            28,
+            24
+          ],
+          "cyn_slab_a": [
+            24,
+            20
+          ],
+          "cyn_slab_b": [
+            18,
+            16
+          ],
+          "cyn_rock_arch": [
+            26,
+            14
+          ],
+          "cyn_bush_scrub_a": [
+            16,
+            14
+          ],
+          "cyn_bush_scrub_b": [
+            12,
+            12
+          ],
+          "cyn_oasis_reeds": [
+            8,
+            6
+          ],
+          "cyn_stone_pair": [
+            12,
+            10
+          ],
+          "deco_flower_desert": [
+            7,
+            7
+          ],
+          "deco_grass_tiny": [
+            6,
+            5
+          ]
+        }
+      }
+    },
+    "volcanic": {
+      "id": "volcanic",
+      "name_en": "Ash & Volcanic Field",
+      "name_tr": "Kül ve Lav Alanı",
+      "tiles_prefix": "tiles/biomes/volcanic/",
+      "props_prefix": "props/biomes/volcanic/",
+      "water_base": "v3_basalt_pedestal",
+      "water_collar": "v3_ember_collar",
+      "castle_moss": null,
+      "shader": {
+        "water_mode": 2,
+        "water_deep": [
+          0.85,
+          0.21,
+          0.06
+        ],
+        "water_light": [
+          1.0,
+          0.56,
+          0.12
+        ],
+        "water_glint": [
+          1.0,
+          0.88,
+          0.36
+        ],
+        "water_roughness": 0.42,
+        "water_emissive": 0.34,
+        "side_tint": [
+          0.98,
+          0.99,
+          1.03
+        ],
+        "saturation": 0.98,
+        "value": 0.98,
+        "skirt_color": "#282A33",
+        "highland_tint": [
+          1.16,
+          1.12,
+          1.08
+        ]
+      },
+      "decor": {
+        "mountains": [
+          "vol_crag_a",
+          "vol_crag_b"
+        ],
+        "trees_small": [
+          "vol_basalt_small",
+          "vol_snag_small"
+        ],
+        "trees_medium": [
+          "vol_basalt_tall",
+          "vol_snag_med"
+        ],
+        "trees_big": [
+          "vol_obsidian_spire",
+          "vol_basalt_cluster"
+        ],
+        "tree_variants": [
+          ""
+        ],
+        "companion_trees": [
+          "vol_basalt_small",
+          "vol_snag_small"
+        ],
+        "understory_bushes": [
+          "vol_ember_cluster",
+          "vol_ash_mound"
+        ],
+        "rocks": [
+          "vol_vent_mound",
+          "vol_cinder_a",
+          "vol_cinder_b"
+        ],
+        "hill_bushes": [
+          "vol_ember_cluster",
+          "vol_ash_mound",
+          "vol_vent_mound"
+        ],
+        "reeds": "vol_lava_crystal",
+        "small": [
+          "vol_slag_pair",
+          "deco_flower_ember",
+          "vol_ember_cluster"
+        ],
+        "tiny": [
+          "deco_grass_tiny",
+          "deco_grass_tiny",
+          "deco_flower_ember"
+        ],
+        "flora": [
+          "deco_flower_ember",
+          "deco_flower_ember",
+          "deco_grass_tiny"
+        ],
+        "tuft": "deco_grass_tiny",
+        "forest_accents": [
+          "vol_vent_mound",
+          "vol_ember_cluster",
+          "vol_slag_pair"
+        ],
+        "bank_stone": "vol_slag_pair",
+        "footprints": {
+          "vol_crag_a": [
+            44,
+            44
+          ],
+          "vol_crag_b": [
+            42,
+            42
+          ],
+          "vol_basalt_small": [
+            18,
+            18
+          ],
+          "vol_snag_small": [
+            16,
+            16
+          ],
+          "vol_basalt_tall": [
+            24,
+            24
+          ],
+          "vol_snag_med": [
+            24,
+            18
+          ],
+          "vol_obsidian_spire": [
+            30,
+            30
+          ],
+          "vol_basalt_cluster": [
+            34,
+            30
+          ],
+          "vol_vent_mound": [
+            22,
+            22
+          ],
+          "vol_cinder_a": [
+            22,
+            18
+          ],
+          "vol_cinder_b": [
+            16,
+            14
+          ],
+          "vol_ember_cluster": [
+            16,
+            14
+          ],
+          "vol_ash_mound": [
+            14,
+            14
+          ],
+          "vol_lava_crystal": [
+            8,
+            8
+          ],
+          "vol_slag_pair": [
+            12,
+            10
+          ],
+          "deco_flower_ember": [
+            7,
+            7
+          ],
+          "deco_grass_tiny": [
+            6,
+            5
+          ]
+        }
+      }
+    }
+  }
+}

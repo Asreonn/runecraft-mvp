@@ -22,9 +22,11 @@ func run(game, t) -> void:
 			t.check(not dmg.is_empty() and str(dmg[0].params.element) == native_el, "%s unit attacks in its native Mode B element (K-V4-02)" % rid)
 			t.check(not u.params.has("icd"), "%s unit has no node cooldown" % rid)
 		t.check(rl.describe(c).find("Summons cannot") < 0, "%s: no 'cannot be grafted' text" % rid)
+	# Water G3 exports Hydrostatic Head since 2026-12-02 (push retired): a donor on a burn tick compiles cleanly; ticks are
+	# not direct hits, so the reader only counts on direct hits (WATER_MIGRATION.md).
 	var oc: Dictionary = rl.compile_recipe(t.node("fire", 3, {"burn": [t.node("water", 3)]}))
-	var push: Array = rl.walk(oc.ops).filter(func(o): return o.family == "ForceMove")
-	t.check(oc.rejected.is_empty() and push.size() == 1 and not push[0].params.has("off_carrier"), "push on a burn tick simply works (no off-carrier mode)")
+	var reader: Array = rl.walk(oc.ops).filter(func(o): return o.family == "HeadReader")
+	t.check(oc.rejected.is_empty() and reader.size() == 1 and rl.walk(oc.ops).filter(func(o): return o.family == "ForceMove").is_empty(), "Water G3 on a burn tick exports one Head reader, no ForceMove (push retired)")
 	var ok: Array = rl.check_graft("golem2", "stone_skin", "electric3")
 	t.check(ok[0], "craft table accepts Electric on Golem's Stone Skin", str(ok[1]))
 

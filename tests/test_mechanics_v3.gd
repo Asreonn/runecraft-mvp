@@ -1,4 +1,5 @@
 extends RefCounted
+const LegacyWater := preload("res://tests/fixtures/legacy_water.gd")
 ## Event-local evidence: lethal thresholds, first movement, held births and isolated mini attacks.
 
 func _status(rl, ops: Array, name: String) -> Dictionary:
@@ -47,7 +48,7 @@ func run(game, t) -> void:
 	t.check(not e.alive and cb.stats.get("freeze", 0) == 1 and cb.stats.get("kill_frozen", 0) == 1, "C40 lethal burn tick contributes cold before death", str(cb.stats))
 	t.check(cb.stats.get("status.cold", 0) == 1 and cb.stats.get("phase.pre_tick_damage", 0) > 0, "C40 cold tick delivered once")
 
-	var push_prog: Dictionary = rl.compile_recipe("water3{push:[blood3]}")
+	var push_prog: Dictionary = LegacyWater.compiler(game).compile_recipe("water3{push:[blood3]}")
 	var push_op: Dictionary = {}
 	for op in push_prog.ops:
 		if op.family == "ForceMove":
@@ -74,6 +75,7 @@ func run(game, t) -> void:
 	cb.run_event([electric, prime], e, e.tile_pos(), cb.ctx_new(41))
 	var dry: float = 1000000.0 - e.hp
 	t.check(e.has("prime") and not e.has("wet"), "C41 Mode A soak applies prime, never wet")
+	game.now += 0.05                              # the next attack (2026-11-24: never consumed in its own instant)
 	cb.run_event([electric, prime], e, e.tile_pos(), cb.ctx_new(41))
 	var primed_hit: float = (1000000.0 - e.hp) - dry
 	t.check(primed_hit > dry, "C41 primed next electric hit receives prime bonus", "dry=%f primed=%f" % [dry, primed_hit])
@@ -110,6 +112,21 @@ func run(game, t) -> void:
 	t.check(cb.stats.get("status.cold", 0) == 1, "C23 nested cold executes once")
 	# vNext keeps counting applications (never capping them): the pre-phase still rides the same single application.
 	t.check(int(chain_ctx.budget.left) == int(cb.UNLIMITED) - 1, "C23 pre-phase shares one target application with carried payload")
+
+	# A genuine high-generation delivery still lands. The nested copy has the
+	# same uid and must terminate by ancestry even with the vNext caps removed.
+	var recursive := chain.duplicate(true)
+	recursive.params.hops = 1
+	var repeat := recursive.duplicate(true)
+	repeat.slots.clear()
+	recursive.slots = {"jump": [repeat]}
+	var receiver = _enemy(game)
+	receiver.s = 6.4
+	receiver.sync_position()
+	cb.stats.clear()
+	cb.run_event([recursive], origin, origin.tile_pos(), cb.ctx_new(23, 40))
+	t.check(cb.stats.get("prop.ChainTransfer.hit", 0) == 1 and cb.stats.get("prop.ChainTransfer.run", 0) == 1
+		and cb.stats.get("lineage.blocked", 0) == 1, "vNext high-generation chain lands once and terminates on repeated ancestry", str(cb.stats))
 
 	# Birth records are delivered once, retained on invalid contact, and owned by the unit.
 	var birth_prog: Dictionary = rl.compile_recipe("hive3{brood:[ice3]}")
@@ -173,7 +190,6 @@ func run(game, t) -> void:
 			var cold_before: float = cb.stats.get("status.cold", 0)
 			cb.run_event(attack, e, e.tile_pos(), cb.ctx_new(int(ctx.tower)))
 			t.check(cb.stats.get("status.cold", 0) > cold_before, "vNext: unit attack payload is never budget-blocked")
-			t.check(cb.gen_limit({"depth": 40}) >= int(cb.UNLIMITED), "vNext: no generation cap (lineage instead)")
 			cb.minis.clear_owner(int(ctx.tower))
 			t.check(cb.minis.list.is_empty(), "clearing owner drops mini units and pending records")
 	# Graft cue (user, 2026-11-02): triggers are grouped per tower and donor family for the badges above the

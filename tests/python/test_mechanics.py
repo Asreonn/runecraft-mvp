@@ -198,7 +198,12 @@ def run_invariants():
     check("Mode B G1 damage keeps donor natural element", el.params["element"] == "electric", el.params["element"])
     c_mode_a = resolver.compile_recipe("fire3{burn:[electric4:overload]}")
     ov = [o for o in resolver._walk(c_mode_a.ops) if o.family == "ApplyStatus" and o.params.get("status") == "charge"][0]
-    check("Mode A G2-G5 inherits host element", ov.params["element"] == "fire", ov.params["element"])
+    # 2026-11-24 (user): a grafted STATUS keeps its own element (charge stays electric, burn stays fire) ...
+    check("Mode A status keeps its own element", ov.params["element"] == "electric", ov.params["element"])
+    # ... while other Mode A payloads (here Ember Splash's fork hits) still inherit the host element.
+    c_fork = resolver.compile_recipe("ice4{freeze:[fire4:ember_splash]}")
+    fk = [o for o in resolver._walk(c_fork.ops) if o.family == "Fork"][0]
+    check("Mode A non-status payload inherits host element", all(n.get("element") == "ice" for n in fk.params.get("native", [])), str(fk.params.get("native")))
 
 
 

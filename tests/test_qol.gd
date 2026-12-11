@@ -59,7 +59,8 @@ func _shopping(t) -> void:
 	var single := {"id": "qol_body", "type": "body", "item": {"tower": "sentinel", "grade": 1}, "price": 80, "currency": "stones", "sold": false}
 	g.merchants.castle.offers = [single]
 	var before_stones: int = g.stones
-	t.check(g.merchants.buy_offer("castle", "qol_body") and g.armory[1] == single.item and g.stones == before_stones - 80, "body single reaches armory in one purchase")
+	var body_quote := ceili(float(g.body_price("sentinel", 1)) * 1.25)
+	t.check(g.merchants.buy_offer("castle", "qol_body") and g.armory[1] == single.item.merged({"paid": body_quote}) and g.stones == before_stones - body_quote, "body single reaches armory at the current merchant quote")
 	t.check(g.saves.check(g.serialize()) == "", "body single stock validates and persists")
 	for size in ["small", "mega"]:
 		g.armory.fill(null)
@@ -77,7 +78,7 @@ func _shopping(t) -> void:
 			selected.append(m.pending.options[idx].duplicate(true))
 		t.check(m.confirm_pack(indices) and m.pending.is_empty() and g.stones == stones - 80, "confirm delivers without second charge: " + size)
 		for i in selected.size():
-			t.check(g.armory[i] == selected[i], "selected option arrives exactly: %s/%d" % [size, i])
+			t.check(g.armory[i] == selected[i].merged({"paid": 80 / kept}), "selected option arrives with its stake share: %s/%d" % [size, i])
 
 func _integrated_ui(t) -> void:
 	var g = await t.fresh_game()
@@ -124,7 +125,9 @@ func _integrated_ui(t) -> void:
 	t.check(hud.inv_slots.all(func(slot): return viewport_rect.encloses(slot.get_global_rect())), "all rune inventory slots fit headless viewport geometry")
 	t.check(hud.pages.craft.get_global_rect().encloses(hud.table.craft_btn.get_global_rect()), "craft action fits the unscrolled Craft page")
 	t.check(hud.pages.craft.get_global_rect().encloses(hud.table.cancel_btn.get_global_rect()), "Cancel action fits the unscrolled Craft page")
-	t.check(hud.craft_scroll == null and hud.rune_shop_scroll == null, "Craft and merchant need no scroll containers")
+	var craft_scrolls: Array = hud.pages.craft.find_children("*", "ScrollContainer", true, false)
+	t.check(craft_scrolls.all(func(node): return node == hud.craft_ui.inv_scroll)
+		and hud.merchant_panel.find_children("*", "ScrollContainer", true, false).is_empty(), "only the inventory can scroll inside Craft and Merchant")
 	var rune_cards_ok: bool = not hud.shop_slots.is_empty()
 	for card in hud.shop_slots.values():
 		rune_cards_ok = rune_cards_ok and hud.merchant_panel.is_ancestor_of(card) and not hud.pages.craft.is_ancestor_of(card)
@@ -165,8 +168,11 @@ func _ui_pack(g, t, size: String) -> void:
 	stage.request_close()
 	t.check(stage.discard_question.visible and m.pending == escrow and g.serialize().merchants.pending == escrow, "close asks before discard and save retains paid escrow: " + size)
 	stage.discard_question.hide()
-	# Real tween callbacks populate the reveal gate; do not forge revealed indices.
-	await t.create_timer(2.0).timeout
+	# Real tween callbacks populate the reveal gate; do not forge revealed indices. Nothing turns by itself (user 9 Dec
+	# 2026): the player's Space press, fast-forwarded through the real flips.
+	await t.create_timer(0.2).timeout
+	t.check(stage.revealed == 0, "cards stay face down until turned: " + size)
+	stage.finish_ritual()
 	t.check(stage.revealed == stage.cards.size(), "real reveal animation opens every selectable card: " + size)
 	var chosen := [m.pending.options[0].duplicate(true)]
 	if size == "mega":
@@ -177,9 +183,11 @@ func _ui_pack(g, t, size: String) -> void:
 		stage._select(999)
 		t.check(stage.selected == [0] and m.pending == escrow, "invalid index does not disturb partial selection")
 		stage._select(2)
-	t.check(m.pending.is_empty() and not stage.visible and g.stones == stones - 80, "last required UI selection auto delivers without confirm or second charge: " + size)
+	t.check(not m.pending.is_empty(), "the last required selection does not deliver by itself: " + size)
+	stage._resolve_selected()       # the gold Keep button
+	t.check(m.pending.is_empty() and not stage.visible and g.stones == stones - 80, "Keep delivers the chosen cards without a second charge: " + size)
 	for i in chosen.size():
-		t.check(g.armory[i] == chosen[i], "UI selected card delivered exactly: %s/%d" % [size, i])
+		t.check(g.armory[i] == chosen[i].merged({"paid": 80 / chosen.size()}), "UI selected card arrives with its stake share: %s/%d" % [size, i])
 
 func _output_bridge(t) -> void:
 	var g = await t.fresh_game()

@@ -21,6 +21,7 @@
   "statuses": {
     "burn|t0|r.fire3.burn": {
       "acc": 0.0,
+      "acid_shred": 0.02,
       "age": 2.0,
       "dps": 4.24061002451961,
       "element": "fire",
@@ -30,6 +31,7 @@
       "last_drop_t": 12.0,
       "left": 2.5,
       "next": 1.0,
+      "non_decompressive": false,
       "op": {
         "_tf_base": {
           "accel": 1.0,
@@ -51,13 +53,13 @@
         "node": "r",
         "params": {
           "accel": 0.85,
+          "acid_shred": 0.02,
           "dps": 4.24061002451961,
           "dur": 4.5,
           "element": "fire",
           "event_order": 2050,
           "event_phase": "status",
           "extra_max_stacks": 2,
-          "heal_supp": 0.3,
           "max_stacks": 1.0,
           "status": "burn",
           "trail_dps": 2.0,
@@ -92,6 +94,7 @@
                 "element": "poison",
                 "event_order": 2050,
                 "event_phase": "status",
+                "heal_supp": 0.3,
                 "max_stacks": 4.0,
                 "pressure": {
                   "econ": 1.0,
@@ -127,14 +130,14 @@
             "target": "burn"
           },
           {
-            "ability": "heal_suppression",
+            "ability": "corrosion",
             "depth": 1,
             "f": 4.1522491349481,
             "grade": 3,
             "imprint": false,
             "node": "r.burn0",
             "patch": {
-              "heal_supp": 0.3
+              "acid_shred": 0.02
             },
             "rune": "poison",
             "target": "burn"
@@ -167,6 +170,7 @@
       "last_drop_t": 11.0,
       "left": 4.75,
       "next": 1.0,
+      "non_decompressive": false,
       "op": {
         "abilities": [
           "poison_tick"
@@ -184,6 +188,7 @@
           "element": "poison",
           "event_order": 2050,
           "event_phase": "status",
+          "heal_supp": 0.3,
           "max_stacks": 4.0,
           "pressure": {
             "econ": 1.0,

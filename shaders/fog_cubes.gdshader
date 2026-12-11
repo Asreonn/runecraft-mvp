@@ -67,7 +67,9 @@ void vertex() {
 }
 
 float hash2(vec2 p) {
-	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
 }
 
 float vnoise(vec2 p) {
@@ -83,8 +85,11 @@ void fragment() {
 	float dist = texture(field, (at - field_rect.xy + 0.5) / field_rect.zw).r;   // 0 at explored ground, 1 deep inside
 	float inner = smoothstep(0.2, 0.95, dist);
 	vec3 mist = mix(border_tone.rgb, tone.rgb, mix(1.0 - border_mix, 1.0, inner));
-	float wisp = vnoise(at * 0.55 + vec2(fog_time * 0.05, fog_time * 0.032)) * 0.6 + vnoise(at * 1.3 - vec2(fog_time * 0.04, 0.0)) * 0.4;
-	mist *= 1.0 + (wisp - 0.5) * 2.0 * drift * (1.0 - inner);
+	// Deep-fog pixels (inner >= 0.999) have zero border drift: skip both noise evaluations completely.
+	if (inner < 0.999) {
+		float wisp = vnoise(at * 0.55 + vec2(fog_time * 0.05, fog_time * 0.032)) * 0.6 + vnoise(at * 1.3 - vec2(fog_time * 0.04, 0.0)) * 0.4;
+		mist *= 1.0 + (wisp - 0.5) * 2.0 * drift * (1.0 - inner);
+	}
 	vec3 c = mist * (0.985 + 0.03 * hash2(cell)) * mix(side_shade, 1.0, v_top) * v_shade;
 	ALBEDO = c * (1.0 + 0.04 * v_edge);         // moving border blocks catch a little more light at the crest
 }

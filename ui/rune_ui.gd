@@ -15,17 +15,17 @@ const TOP := 16.0
 const EDGE := 24.0
 const BAR_H := 44.0
 const BAR_D := 6.0
-const PANEL_TOP := 76.0
+const PANEL_TOP := 112.0   # HUD v3: see style_v8.PANEL_TOP
 const RP_W := 472.0
 const RP_PAD := 23.0          # rim 12 + pad 11 -> inner width 426 = 8*48 + 7*6
 const RP_IW := 426.0
 const CELL := 48.0
 const CGAP := 6.0
-const BL_W := 456.0
-const BL_H := 372.0  # exact panel__hud rim (12/12/12/24) + generous padding around body & dedicated footer
-## User 2026-11-22: the bottom-left tower card / camp / enemy inspector took too much room — "smaller, not more
-## compact": the same layout drawn at this scale from its bottom-left corner (456×372 → 383×312 on 1080p).
-const BL_SCALE := 0.84
+const BL_W := 383.0
+const BL_H := 312.0
+## User 2026-11-22: the bottom-left camp / enemy inspector took too much room ("smaller, not more compact") — it was
+## a 456×372 layout drawn at 0.84. 29 Nov ("scale is always 1:1"): it is laid out natively at 383×312, scale 1.
+const BL_SCALE := 1.0
 ## Measured opaque stone-rim insets (left, top, right, bottom in 1x design px inside control rect)
 ## Directly measured from assets/ui/rune/panel__*.png (bottom includes 3D stone depth lip!).
 const PANEL_RIM := {
@@ -274,29 +274,17 @@ static func lintel(title: String, width := 384.0, height := 44.0, font_size := 2
 	return holder
 
 
-## Run-end title banner (meta__title-banner__defeat / victory) with unstretched end castle/star emblems.
-static func title_banner(title: String, kind := "defeat", width := 520.0, height := 60.0) -> Control:
-	var disp := upper_tr(title)
-	var f := S.font("head")
-	var tw := f.get_string_size(disp, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x
-	var final_w := maxf(width, ceilf(tw) + 176.0)
-	var holder := Panel.new()
-	holder.custom_minimum_size = Vector2(final_w, height)
-	holder.size = Vector2(final_w, height)
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sb = preload("res://ui/tex_box.gd").new().setup(rtex("meta__title-banner__" + ("victory" if kind == "victory" else "defeat")), Vector4(78, 20, 78, 26), Vector4(74, 4, 74, 8))
-	sb.expand = Vector4(8, 8, 8, 8)
-	sb.tile_center_x = true
-	holder.add_theme_stylebox_override("panel", sb)
-	var lbl := S.label(disp, 28, Color("#FFF3E8") if kind == "defeat" else Color("#3A240A"), "head")
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-	lbl.offset_left = 72
-	lbl.offset_right = -72
-	lbl.offset_bottom = -4
-	holder.add_child(lbl)
-	return holder
+## Every title plate is drawn exactly this tall (user 2026-11-27 "başlık sıkıştırılmış", 29 Nov "scale 1:1");
+## callers place it and may widen it (it tiles), never resize its height.
+const BANNER_H := 36.0   # HUD v3 (30 Nov): the in-panel title height (hudv3_parts.title), never resized
+
+
+## Title plate for run end / rewards (gold = victory, red = defeat).
+static func title_banner(title: String, kind := "defeat", width := 520.0, _height := BANNER_H) -> Control:
+	## HUD v3 (user 29 Nov: "scale is always 1:1"): every title is the native 44 px factory lintel — gold for a
+	## victory, red for a defeat. The old Penpot banner was resampled to each caller's height; `_height` is ignored.
+	## 30 Nov (user: the plate read cheap, titles too big): the title sits inside the panel, in the channel's gap.
+	return preload("res://ui/hudv3_parts.gd").title(title, "gold" if kind == "victory" else "red")
 
 
 ## Stat number box using data__number-box__accent / neutral / muted with unstretched chamfered corners.
@@ -468,6 +456,55 @@ static func skin_speed_button(b: Button, kind: String, active := false) -> void:
 	attach_button_fx(b, false)
 
 
+## Reusable recessed cost pill component (shared by CRAFT, RECRUIT, combine drag-hint, etc.).
+static func make_cost_pill(cost_text: String, icon_key: String, tone := "gold") -> PanelContainer:
+	var pill := PanelContainer.new()
+	pill.name = "CostPill"
+	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pill.custom_minimum_size = Vector2(72, 28)
+	var ph := HBoxContainer.new()
+	ph.add_theme_constant_override("separation", 6)
+	ph.alignment = BoxContainer.ALIGNMENT_CENTER
+	ph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pill.add_child(ph)
+	if icon_key != "":
+		var ic := tex_rect(icon_key, Vector2(18, 18))
+		ic.name = "CostIcon"
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ph.add_child(ic)
+	var cl := S.label(cost_text, 15, Color("#FFF0B8"), "bold")
+	cl.name = "CostLabel"
+	cl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	cl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+	ph.add_child(cl)
+	style_cost_pill(pill, tone)
+	return pill
+
+
+static func style_cost_pill(pill: PanelContainer, tone := "gold") -> void:
+	var bg := Color("#4A2F0C")
+	var border := Color("#F2C14E", 0.55)
+	var ink := Color("#FFF0B8")
+	match tone:
+		"unaffordable":
+			bg = Color("#5A1C24")
+			border = Color("#E05A68")
+			ink = Color("#FFB8C0")
+		"disabled":
+			bg = Color("#23273A")
+			border = Color("#5B6380")
+			ink = Color("#C8E6FF")
+		"stone", "mana":
+			bg = Color("#1B2133")
+			border = Color("#6FC3E8", 0.72)
+			ink = Color("#CFEFFF")
+	pill.add_theme_stylebox_override("panel", flat_box(bg, border, 6, Vector4(10, 3, 10, 3), 1))
+	var cl: Label = pill.find_child("CostLabel", true, false)
+	if cl != null:
+		cl.add_theme_color_override("font_color", ink)
+
+
 ## Styled Rune Language button with recessed right cost well (kit_v1.py:price_button — ÜRET, KATIL, +1 PUAN, AÇ).
 static func action_cost_button(label_text: String, cost_text: String, icon_key: String, kind := "gold", sz := Vector2(232, 40), cb := Callable()) -> Button:
 	var b := Button.new()
@@ -495,26 +532,7 @@ static func action_cost_button(label_text: String, cost_text: String, icon_key: 
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.0))
 	hb.add_child(lbl)
-	var pill := PanelContainer.new()
-	pill.name = "CostPill"
-	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	pill.custom_minimum_size = Vector2(72, 26)
-	pill.add_theme_stylebox_override("panel", flat_box(Color("#5A3A10") if kind == "gold" else Color("#1D1F2D"), Color(0, 0, 0, 0.45), 6, Vector4(8, 2, 8, 2)))
-	var ph := HBoxContainer.new()
-	ph.add_theme_constant_override("separation", 6)
-	ph.alignment = BoxContainer.ALIGNMENT_CENTER
-	ph.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pill.add_child(ph)
-	if icon_key != "":
-		var ic := tex_rect(icon_key, Vector2(18, 18))
-		ic.name = "CostIcon"
-		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		ph.add_child(ic)
-	var cl := S.label(cost_text, 15, Color("#FFE9A8") if kind == "gold" else INK, "bold")
-	cl.name = "CostLabel"
-	cl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	ph.add_child(cl)
+	var pill := make_cost_pill(cost_text, icon_key, "gold" if kind == "gold" else "stone")
 	hb.add_child(pill)
 	if cb.is_valid():
 		b.pressed.connect(cb)
@@ -522,21 +540,22 @@ static func action_cost_button(label_text: String, cost_text: String, icon_key: 
 
 
 ## Update an action_cost_button dynamically without recreating it (auto-fits ActionLabel so it never collides with CostPill).
-static func update_cost_button(b: Button, label_text: String, cost_text: String, show_cost: bool, disabled_state: bool) -> void:
+static func update_cost_button(b: Button, label_text: String, cost_text: String, show_cost: bool, disabled_state: bool, unaffordable := false) -> void:
 	b.disabled = disabled_state
 	var pill: PanelContainer = b.find_child("CostPill", true, false)
 	if pill != null:
 		pill.visible = show_cost
-		pill.add_theme_stylebox_override("panel", flat_box(Color("#67626D") if disabled_state else Color("#5A3A10"), Color(0, 0, 0, 0.45), 6, Vector4(8, 2, 8, 2)))
+		var tone := "unaffordable" if unaffordable else ("disabled" if disabled_state else "gold")
+		style_cost_pill(pill, tone)
 		var cl: Label = pill.find_child("CostLabel", true, false)
 		if cl != null:
 			cl.text = cost_text
-			cl.add_theme_color_override("font_color", Color("#3A3640") if disabled_state else Color("#FFE9A8"))
 	var lbl: Label = b.find_child("ActionLabel", true, false)
 	if lbl != null:
 		lbl.text = upper_tr(label_text)
-		lbl.add_theme_color_override("font_color", Color("#55515D") if disabled_state else Color("#3A240A"))
-		var avail := maxf(64.0, maxf(b.size.x, b.custom_minimum_size.x) - 24.0 - (84.0 if show_cost else 0.0))
+		lbl.add_theme_color_override("font_color", Color("#3E3B46") if disabled_state else Color("#3A240A"))
+		var pill_w := maxf(84.0, pill.get_combined_minimum_size().x + 8.0) if (pill != null and show_cost) else 0.0
+		var avail := maxf(64.0, maxf(b.size.x, b.custom_minimum_size.x) - 24.0 - pill_w)
 		var f: Font = lbl.get_theme_font("font")
 		var fs := 15
 		while fs > 11 and f.get_string_size(lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > avail:

@@ -1,5 +1,5 @@
 extends RefCounted
-## M09 infrastructure only: authored event slots; no existing rune is rewired.
+## M09 lifecycle invariants and SUMMON-REWORK feedable field delivery.
 
 func _enemy(game, along := 8.0):
 	game._spawn("normal")
@@ -10,9 +10,11 @@ func _enemy(game, along := 8.0):
 	e.sync_position()
 	return e
 
-func _op(payload: Array, reasons: Array = ["walked_out", "pushed_out", "field_expired"], allow_dead := false) -> Dictionary:
-	return {"family": "CreateGroundField", "uid": "m09.fixture", "depth": 0,
-		"params": {"kind": "m09", "r": 0.1, "dur": 20.0, "native": []},
+func _op(payload: Array, reasons: Array = ["walked_out", "pushed_out", "field_expired"], allow_dead := false,
+		charge_cap := 0, merge_owner_cell := false, uid := "m09.fixture", duration := 20.0) -> Dictionary:
+	return {"family": "CreateGroundField", "uid": uid, "depth": 0,
+		"params": {"kind": "m09", "r": 0.1, "dur": duration, "native": [],
+			"field_charge_cap": charge_cap, "merge_owner_cell": merge_owner_cell},
 		"slots": {"field_enter": payload, "field_exit": payload},
 		"slot_meta": {"field_enter": {"carrier": "field_enter"},
 			"field_exit": {"carrier": "field_exit", "exit_reasons": reasons, "allow_dead": allow_dead}}}
@@ -236,12 +238,58 @@ func run(game, t) -> void:
 	rl.spec = shipped
 	var burn: Dictionary = trail_program.ops.filter(func(o): return o.family == "ApplyStatus" and o.params.status == "burn")[0]
 	e = _enemy(game)
-	cb.apply_status(e, burn, cb.ctx_new(920))
-	cb.move(e, 1.0, false)
+	cb.apply_status(e, burn, cb.ctx_new(920))      # 2026-11-24: the first trail piece is born at ignition (no walk needed)
 	var trail_hp: float = e.hp
 	t.check(cb.fields.size() == 1 and cb.fields[0].kind == "fire_trail" and trail_hp < 1000000.0,
 		"M09 test-spec lifecycle graft reaches status-produced trail")
 	cb.update_fields(0.0)
 	t.check(e.hp == trail_hp and cb.field_event_counts.get("field_enter", 0) == 1,
 		"M09 trail lifecycle graft delivers once without changing native tick")
+
+	_reset(cb)
+	var charged_crowd: Array = []
+	for _i in 4:
+		charged_crowd.append(_enemy(game))
+	var charged := _op(payload, ["walked_out", "pushed_out", "field_expired"], false, 3, true, "m09.charge")
+	cb.make_field(charged_crowd[0].tile_pos(), charged, cb.ctx_new(921))
+	var charged_field: Dictionary = cb.fields[0]
+	var charged_damaged := charged_crowd.filter(func(actor): return actor.hp < 1000000.0).size()
+	t.check(charged_field.field_charge == 0 and charged_field.field_discharged and cb.stats.get("field.discharge", 0) == 1,
+		"first eligible entry discharges once without waiting for the charge cap")
+	t.check(charged_damaged == 1 and cb.field_event_counts.get("field_enter", 0) == 4,
+		"field charge cap admits one payload; later entries do not repeat the discharge", str(charged_damaged))
+
+	_reset(cb)
+	e = _enemy(game)
+	cb.make_field(e.tile_pos(), _op([], [], false, 3, true, "m09.merge_a", 2.0), cb.ctx_new(922))
+	var merged_field: Dictionary = cb.fields[0]
+	merged_field.field_charge = 2
+	merged_field.left = 1.0
+	cb.make_field(e.tile_pos(), _op([], [], false, 3, true, "m09.merge_b", 20.0), cb.ctx_new(922))
+	t.check(cb.fields.size() == 1 and merged_field.left == 20.0, "same owner and cell merge refreshes one field")
+	t.check(merged_field.field_charge == 2 and merged_field.event_entries.field_enter.size() == 2,
+		"field merge preserves charge and unions distinct graft sources")
+	_reset(cb)
+	e = _enemy(game)
+	cb.make_field(e.tile_pos(), _op([], [], false, 3, true, "m09.feed"), cb.ctx_new(923))
+	var fed_field: Dictionary = cb.fields[0]
+	var shared_feed: Dictionary = cb.ctx_new(923)
+	shared_feed.valid_hit_uid = "one.contact"
+	cb.run_event(payload, e, e.tile_pos(), shared_feed)
+	cb.run_event(payload, e, e.tile_pos(), shared_feed)
+	cb.run_event(payload, e, e.tile_pos(), cb.ctx_new(999))
+	t.check(fed_field.field_charge == 1, "one owner contact feeds once; another owner cannot feed it")
+	var own_tick: Dictionary = cb.ctx_new(923)
+	own_tick.field_id = fed_field.fid
+	cb.run_event(payload, e, e.tile_pos(), cb.child_ctx(own_tick, 1, 1.0))
+	t.check(fed_field.field_charge == 1, "field ticks and their children cannot feed fields")
+	fed_field.event_ops.field_enter = payload
+	fed_field.event_entries.field_enter[0].ops = payload
+	cb.run_event(payload, e, e.tile_pos(), cb.ctx_new(923))
+	cb.run_event(payload, e, e.tile_pos(), cb.ctx_new(923))
+	t.check(fed_field.field_charge == 3 and fed_field.field_discharged and cb.stats.get("field.discharge", 0) == 1,
+		"accepted owner events feed an occupied cell and release a single stored payload at the cap")
+	var feed_after: float = e.hp
+	cb.run_event(payload, e, e.tile_pos(), cb.ctx_new(923))
+	t.check(is_equal_approx(feed_after - e.hp, single_damage), "discharged field never repeats its graft")
 	t.finish()

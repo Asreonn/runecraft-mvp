@@ -84,15 +84,14 @@ static func roll_offer(game, id: String, cfg: Dictionary, kind: String, rng: Ran
 			offer["pack"] = {"kind": str(pool[rng.randi_range(0, pool.size() - 1)]), "size": str(sizes[rng.randi_range(0, sizes.size() - 1)]), "quality": quality}
 			offer.price = Packs.price(offer.pack, base)
 		"body":
-			# VN3-2b: merchant singles deliver v2 bodies (grade = rank + 1, nearest lower open rarity) at the
-			# native body quote.
+			# Preserve the historical weight used to apportion the V1 visit's pack prices.
 			var body: Dictionary = Packs.roll_body(game, rng, rank)
 			if body.is_empty():
 				offer["item"] = {}
 				offer.price = 0
 			else:
 				offer["item"] = body
-				offer.price = game.body_price(str(body.tower), int(body.grade))
+				offer.price = game.body_price(str(body.tower), int(body.grade), false)
 		"rune":
 			var runes: Array = game.unlocks.filter("rune", game.spec.runes.keys()) if game.unlocks != null else game.spec.runes.keys()
 			offer["item"] = {"rune": str(runes[rng.randi_range(0, runes.size() - 1)]), "grade": rank + 1 if game.unlocks == null else game.unlocks.cap_rune(rank + 1), "grafts": {}}

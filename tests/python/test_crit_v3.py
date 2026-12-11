@@ -94,5 +94,42 @@ class CritV3(unittest.TestCase):
         self.assertEqual(a.run()['damage'] if hasattr(a, 'run') else 0, b.run()['damage'] if hasattr(b, 'run') else 0)
 
 
+
+class TrailBuildCrit(unittest.TestCase):
+    def test_faith_filtered_build_crit_values(self):
+        import v3_mods
+        entries = [
+            {"stat": "crit_chance", "kind": "flat", "value": 0.1, "filter": {"body": ["hunter"]}},
+            {"stat": "crit_chance", "kind": "inc", "value": 0.5},
+            {"stat": "crit_mult", "kind": "flat", "value": 0.25, "filter": {"mechanic": "focus"}},
+        ]
+        w = sim.World(["fire1"], mods=entries)
+        hunter = crit.values(w, "hunter")
+        self.assertAlmostEqual(hunter["chance"], (crit.base("hunter")["chance"] + 0.1) * 1.5)
+        self.assertAlmostEqual(hunter["mult"], crit.base("hunter")["mult"] + 0.25)
+        self.assertAlmostEqual(crit.values(w, "marker")["chance"], crit.base("marker")["chance"] * 1.5)
+        ranks = {str(n["id"]): 1 for n in v3_mods.faith_tree_data()["nodes"] if any(e.get("stat") == "crit_chance" for e in n.get("effects", []))}
+        self.assertTrue(ranks)
+        faithful = sim.World(["fire1"], faith_ranks=ranks)
+        self.assertGreater(crit.values(faithful, "hunter")["chance"], crit.base("hunter")["chance"])
+
+    def test_build_graft_crit_dot_and_status_bonus(self):
+        w = sim.World(["ice2"], mods=[
+            {"stat": "graft_crit", "kind": "flag", "value": True},
+            {"stat": "crit_dot", "kind": "flat", "value": 0.2},
+            {"stat": "crit_status", "kind": "inc", "value": 0.5},
+        ])
+        w.crit_on = True
+        op = resolver.Op(uid="crit_test", family="ApplyStatus", params={"status": "slow", "dur": 2.0, "pct": 0.2}, rune="ice", grade=2, depth=1, abilities=[])
+        ctx = w.ctx_new(0)
+        ctx.crit = SNAP
+        self.assertTrue(crit.eligible(w, op, ctx))
+        self.assertAlmostEqual(crit.stack_mult(w, op, ctx), 2.2)
+        expected = 1.0 + float(crit.RULES["status_bonus"]["dur_inc"]) * 1.5
+        self.assertAlmostEqual(crit.status_dur_mult(w, op, ctx, "slow"), expected)
+        self.assertAlmostEqual(w.mods_status_params(op, op.params, ctx)["dur"], 2.0 * expected)
+        w.mods.entries[0]["value"] = False
+        self.assertFalse(crit.eligible(w, op, ctx))
+
 if __name__ == '__main__':
     unittest.main()

@@ -57,7 +57,7 @@ func run(game, t) -> void:
 			cb.auras.clear()
 			ran += 1
 		t.check(bad.is_empty(), "host %s.%s accepts every compatible donor mechanic" % h, ", ".join(bad.slice(0, 6)))
-	t.check(compiled + rejected_explicit == abilities.size() * abilities.size() and ran == compiled and rejected_explicit == 3, "all ability pairs checked with three explicit V4 carrier rejections", "%d compiled, %d explicit rejections, %d ran in %d ms" % [compiled, rejected_explicit, ran, Time.get_ticks_msec() - start])
+	t.check(compiled + rejected_explicit == abilities.size() * abilities.size() and ran == compiled and rejected_explicit == 0, "all ability pairs checked; no explicit V4 carrier rejections remain (the three were Water backflow Replay on death/crystal carriers, retired 2026-12-02)", "%d compiled, %d explicit rejections, %d ran in %d ms" % [compiled, rejected_explicit, ran, Time.get_ticks_msec() - start])
 	# deeper graphs: subtrees travel with the picked node only, lineage keeps them finite
 	for recipe in ["fire2{burn:[ice3:freeze{freeze:[electric2:chain{chain:[volcano1:lava_blob]}]}]}",
 			"fire2{burn:[poison2:toxic_stack{toxic_stack:[blood4:rupture{rupture:[meteor5:meteor_shower]}]}]}",

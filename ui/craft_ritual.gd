@@ -1,4 +1,7 @@
 extends Control
+
+const AudioDirector := preload("res://scripts/audio/audio_director.gd")
+const RitualAudio := preload("res://ui/ritual_audio_v8.gd")
 ## The craft ritual: a finite, purely visual sequence over an already committed craft (it never owns items or
 ## charges mana). It plays IN the real rune table, like the earlier craft animation (the disc itself spins up and
 ## its glyphs light), only staged and layered:
@@ -6,13 +9,12 @@ extends Control
 ##   pull    0.30–1.15  every donor lifts, then falls into the core along a curved channel with a light trail
 ##   implode 1.10–1.30  the light contracts into the core, the host squashes (a short held beat)
 ##   burst   1.30       flash, shock ring, shards; the disc punches; one sound cue by result grade
-##   reveal  1.30–2.00  the real crafted rune pops in on its grade (loot) light, rays only from G3
+##   reveal  1.30–2.00  the real crafted rune pops in on its grade (loot) light, soft halo from G3
 ##   deliver 2.00–2.42  it flies to its inventory slot, which pops and catches the light
 ## Light layers use additive blending and only the Penpot VFX textures. Time is real time (UI, not the simulation).
 const S := preload("res://ui/style.gd")
 const UISkin := preload("res://ui/skin.gd")
 const Fx := preload("res://ui/ui_fx.gd")
-const Audio := preload("res://ui/ritual_audio_v8.gd")
 
 const CHARGE_END := 0.95
 const PULL_START := 0.30
@@ -47,6 +49,8 @@ var _front: Control                # additive light over the runes
 
 
 func play(host_node: Dictionary, donor_list: Array, result_node: Dictionary, origin: Vector2, to: Vector2, socket_list: Array = []) -> void:
+	AudioDirector.emit_at(self, "craft.ritual", Vector3.INF, {"donors": donor_list.size(), "fallback": func(): return RitualAudio.cue("common")})
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	name = "CraftRitual"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	host = host_node
@@ -93,7 +97,8 @@ func _layer(layer_name: String, light: bool) -> Control:
 	return layer
 
 
-func _process(dt: float) -> void:
+func _process(_dt: float) -> void:
+	var dt := preload("res://ui/ui_motion.gd").real_delta(self)
 	_step(dt)
 
 
@@ -120,7 +125,6 @@ func _step(dt: float) -> void:
 		_burst_done = true
 		if is_instance_valid(table):
 			table.punch = 1.0
-		Audio.play(self, ["common", "uncommon", "rare", "epic", "legendary"][grade - 1])
 	if not _landed and t >= DELIVER + DELIVER_TIME:
 		_landed = true
 		if is_instance_valid(arrival_slot):
@@ -209,16 +213,17 @@ func _draw_back() -> void:
 			impulse += exp(-since * 9.0)
 	if t < BURST:
 		_blit(_back, "vfx_glow", centre, Vector2.ONE * (96.0 + 64.0 * c + 30.0 * impulse), Color(col, 0.18 + 0.42 * c + 0.4 * impulse))
-	# reveal: grade light behind the real result; rays only for G3+ so common crafts stay calm
+	# reveal: grade light behind the real result; G3+ adds a wide soft breathing halo (no rays, user 2026-11-27)
 	if t >= BURST:
 		var r := t - BURST
 		var show := smoothstep(0.0, 0.18, r) * (1.0 - smoothstep(DELIVER - BURST, DELIVER - BURST + 0.22, r))
 		var at := _result_pos()
 		_blit(_back, "vfx_glow", at, Vector2.ONE * (130.0 + 8.0 * sin(r * 5.0)), Color(gcol, 0.55 * show))
 		if grade >= 3:
-			var rays: float = [0.0, 0.0, 0.32, 0.46, 0.62][grade - 1]
-			_blit(_back, "vfx8_rays", at, Vector2.ONE * (210.0 + 20.0 * grade), Color(gcol, rays * show), r * 0.45)
-			_blit(_back, "vfx8_rays", at, Vector2.ONE * (150.0 + 14.0 * grade), Color(gcol, rays * 0.6 * show), -r * 0.7)
+			var halo: float = [0.0, 0.0, 0.26, 0.36, 0.48][grade - 1]
+			var breath := 0.85 + 0.15 * sin(r * 3.2)
+			_blit(_back, "vfx_glow", at, Vector2.ONE * (250.0 + 26.0 * grade) * breath, Color(gcol, halo * show))
+			_blit(_back, "vfx_glow", at, Vector2.ONE * (170.0 + 16.0 * grade), Color(gcol.lightened(0.3), halo * 0.55 * show))
 		if grade >= 5:
 			_blit(_back, "vfx_loot_beam", at + Vector2(0, -70), Vector2(54, 210), Color(gcol, 0.35 * show))
 

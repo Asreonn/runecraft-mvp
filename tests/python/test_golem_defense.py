@@ -55,13 +55,55 @@ class GolemDefenseTests(unittest.TestCase):
         self.assertFalse(w.enemies[1].has('poison'))
         self.assertEqual(w.stats['golem.defense_trigger'], 1)
         defense.step(w, g, .1, 0)
-        # vNext: no off-carrier cooldown; the next event triggers again
+        self.assertEqual(w.stats['golem.defense_trigger'], 1)
+        self.assertEqual(w.stats['golem.defense_rate_limited'], 1)
+        w.enemies[1].x = 0.2
+        defense.step(w, g, .1, 0)
+        self.assertEqual(w.stats['golem.defense_trigger'], 2, 'a second attacker has an independent reaction window')
+        defense.step(w, g, .1, 0)
         self.assertEqual(w.stats['golem.defense_trigger'], 2)
         w.t = 2.01
         defense.step(w, g, .1, 0)
-        self.assertEqual(w.stats['golem.defense_trigger'], 3)
+        self.assertEqual(w.stats['golem.defense_trigger'], 4)
         w.tick_statuses(w.enemies[0], 1)
         self.assertTrue(w.enemies[0].has('slow'))
+
+    def test_contact_exit_cannot_reset_attacker_cycle(self):
+        w, t, g = self.fixture('golem2{stone_skin:[fire1]}', count=1)
+        e = w.enemies[0]
+        defense.step(w, g, .1, 0)
+        e.x = 2
+        defense.step(w, g, .1, 0)
+        e.x = 0
+        defense.step(w, g, .1, 0)
+        self.assertEqual(w.stats['golem.defense_trigger'], 1)
+        e.alive = False
+        defense.step(w, g, .1, 0)
+        self.assertFalse(g['reaction_until'])
+
+    def test_successful_hold_reacts_once_for_attacker_cycle(self):
+        w, t, g = self.fixture('golem4{intercept:[fire1]}', count=1)
+        e = w.enemies[0]
+        w.hold_enemy(e, .2, g, 0, 1, t.summon)
+        w.hold_enemy(e, .2, g, 0, 1, t.summon)
+        self.assertEqual(w.stats['golem.defense_trigger'], 1)
+
+    def test_intercept_slot_reacts_to_contact_with_same_window(self):
+        w, t, g = self.fixture('golem4{intercept:[fire1:fire_hit]}')
+        defense.step(w, g, .1, 0)
+        self.assertEqual(w.stats['golem.defense_trigger'], 1)
+        expected = sum(o.params['amount'] for o in resolver._walk(t.summon.slots['intercept']) if o.family == 'Damage')
+        self.assertAlmostEqual(w.enemies[0].hp, 1_000_000 - expected)
+        defense.step(w, g, .1, 0)
+        self.assertEqual(w.stats['golem.defense_trigger'], 1)
+
+    def test_native_relay_keeps_golem_attack_slot_and_body_anchor(self):
+        w, t, g = self.fixture('golem1{golem_punch:[fire1]}', count=1)
+        attack = t.hit_ops + t.summon.slots.get('attack', [])
+        self.assertTrue(any(o.family == 'Damage' and o.params.get('element') == 'fire' for o in resolver._walk(attack)))
+        before = w.enemies[0].hp
+        w.relay_attack({'native_tower': t}, w.enemies[0], t.root_ctx())
+        self.assertLess(w.enemies[0].hp, before)
 
     def test_lethal_graft_attacker_only(self):
         w, t, g = self.fixture('golem2{stone_skin:[fire1:fire_hit]}')
@@ -72,7 +114,8 @@ class GolemDefenseTests(unittest.TestCase):
 
     def test_lethal_damage_still_retaliates_then_unsummons(self):
         w, t, g = self.fixture('golem3{stone_skin:[poison2]}')
-        g['hp'] = .001
+        # Leave .001 HP after wear so the lethal event is an enemy contact.
+        g['hp'] = g['decay_per_s'] * .1 + .001
         t.update_golem(.1)
         self.assertIsNone(t.entity)
         self.assertEqual(t.timer, 1.5)
@@ -107,7 +150,7 @@ class GolemDefenseTests(unittest.TestCase):
 
     def test_same_node_icd_shared_between_two_golems(self):
         w, t, g = self.fixture('golem3{stone_skin:[poison2]}')
-        other = copy.copy(g)
+        other = copy.deepcopy(g)
         defense.step(w, g, .1, 0)
         defense.step(w, other, .1, 0)
         # vNext: no node cooldown on reactions
@@ -138,10 +181,12 @@ class GolemDefenseTests(unittest.TestCase):
     def test_finite_lifetime_without_contact(self):
         w, t, g = self.fixture()
         for e in w.enemies: e.x = 20
-        w.t = 12
-        t.update_golem(12)
+        # Unhurt summons now wear out over life * 1.6, rather than the old fixed life.
+        life = t.summon.params["life"] * sim.SPEC["summon_decay"]["stretch"]
+        w.t = life
+        t.update_golem(life)
         self.assertIsNone(t.entity)
-        self.assertEqual(w.stats['golem.lifetime'], 12)
+        self.assertEqual(w.stats['golem.lifetime'], life)
 
 
 if __name__ == '__main__':

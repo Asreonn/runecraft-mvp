@@ -19,6 +19,9 @@ var margin := Vector4(16, 16, 16, 16)       # left, top, right, bottom (1x)
 var tex_scale := 2.0
 var modulate := Color.WHITE
 var expand := Vector4.ZERO                  # draw outside the rect (glows, drop shadows), 1x
+## Scale all four borders with the drawn height (texture aspect kept): a banner drawn shorter than its art keeps
+## its end emblems round instead of squashing the stretched middle row (2026-11-27 title banners).
+var fit_height := false
 
 
 func setup(t: Texture2D, m: Vector4, content := Vector4(-1, -1, -1, -1)) -> StyleBox:
@@ -42,6 +45,12 @@ func _draw(rid: RID, rect: Rect2) -> void:
 	var t := minf(margin.y, r.size.y * 0.5)
 	var rr := minf(margin.z, r.size.x * 0.5)
 	var b := minf(margin.w, r.size.y * 0.5)
+	if fit_height:
+		var k := r.size.y / maxf(1.0, ts.y / s)
+		l = margin.x * k
+		t = margin.y * k
+		rr = margin.z * k
+		b = margin.w * k
 	var xs := [0.0, l, r.size.x - rr, r.size.x]
 	var ys := [0.0, t, r.size.y - b, r.size.y]
 	var us := [0.0, l * s, ts.x - rr * s, ts.x]

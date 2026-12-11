@@ -112,20 +112,20 @@ func run(g, t) -> void:
 		var node: Node3D = sd.holders[id]
 		var bounds: AABB = _static_bounds(node)
 		var center: Vector3 = node.position
-		fitting = fitting and node.get_child_count() == 5 and bounds.size.x > 5.9 and bounds.size.z > 5.4
+		fitting = fitting and node.get_child_count() == 1 and bounds.size.x > 0.5 and bounds.size.z > 0.5   # 2026-11-26: no camp barricades around POIs
 		fitting = fitting and bounds.position.x >= center.x - 3.001 and bounds.end.x <= center.x + 3.001
 		fitting = fitting and bounds.position.z >= center.z - 3.001 and bounds.end.z <= center.z + 3.001
 		for prop: Node3D in node.get_children():
 			fitting = fitting and prop.scale.is_equal_approx(Vector3.ONE) and is_equal_approx(prop.rotation.y, Snap.quarter(prop.rotation.y))
 		fitting = fitting and poi.footprint == [3, 3] and node.find_children("*", "CollisionObject3D", true, false).is_empty()
-	t.check(not sd.holders.is_empty() and fitting, "live structures fill 3x3 with five native-size parts, quarter turns and no collision")
+	t.check(not sd.holders.is_empty() and fitting, "live structures sit in 3x3 as one native-size model (no barricades), quarter turns and no collision")
 	for kind: String in Dressing.SPREAD_LAYOUTS:
 		var sample: Node3D = Node3D.new()
 		g.add_child(sample)
 		for row: Array in Dressing.layout({"kind": kind, "dressing_version": 2}):
 			sd._piece(sample, row, Vector2(3.0, 3.0))
 		var box: AABB = _static_bounds(sample)
-		t.check(sample.get_child_count() == 5 and box.size.x > 5.9 and box.size.z > 5.4 and box.position.x >= -3.001 and box.end.x <= 3.001 and box.position.z >= -3.001 and box.end.z <= 3.001, kind + ": all five native-size meshes occupy the wider footprint")
+		t.check(sample.get_child_count() == 1 and box.size.x > 0.5 and box.size.z > 0.5 and box.position.x >= -3.001 and box.end.x <= 3.001 and box.position.z >= -3.001 and box.end.z <= 3.001, kind + ": one native-size model inside the wider footprint, no barricades")
 		sample.free()
 	var saved: Dictionary = g.serialize()
 	var original_pois: Array = g.map.pois.duplicate(true)

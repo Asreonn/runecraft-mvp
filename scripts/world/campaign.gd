@@ -19,6 +19,8 @@ func map_seed(index: int = -1) -> int:
 	return posmod(int(run.seed) + (m - 1) * 104729, 2147483647)
 
 func boss_wave(n: int) -> bool:
+	if "camps" in game and game.camps != null and game.camps.roads_v1:
+		return game.camps.is_final_attack(n)
 	return n > 0 and n % WAVES_PER_CAMP == 0
 
 func multiplier(n: int, axis: String, boss: bool = false) -> float:
@@ -63,7 +65,16 @@ static func check_blob(blob: Variant) -> bool:
 	for feature in blob.get("modifiers", {}):
 		# Dictionary dot access creates StringName keys; in-memory snapshots must be as
 		# loadable as their JSON form (which turns those same keys into Strings).
-		if not (feature is String or feature is StringName) or not blob.modifiers[feature] is bool: return false
+		if not (feature is String or feature is StringName): return false
+		var value = blob.modifiers[feature]
+		if feature == "roads_rev":
+			if blob.modifiers.get("roads_v1", false) != true or not (value is int or value is float): return false
+			if float(value) not in [float(Rules.ROADS_SMALL_COMPOUND), float(Rules.ROADS_STAGE_E), float(Rules.ROADS_APPROACH)]: return false
+		elif feature == "v3_map":
+			# run v3: {kind, index} of the current strip map (scripts/world/strip_gen.gd)
+			if blob.modifiers.get("run_v3", false) != true or not value is Dictionary: return false
+		elif not value is bool:
+			return false
 	var carry: Variant = blob.get("carry")
 	if not carry is Dictionary or not carry.get("artifacts") is Array or not preload("res://scripts/artifacts.gd").valid_ids(carry.artifacts): return false
 	for k in ["mana", "stones"]:

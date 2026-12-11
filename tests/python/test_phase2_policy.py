@@ -191,7 +191,7 @@ class Phase2Policy(unittest.TestCase):
         for row in result['receipts']:
             self.assertEqual(row['quoted'],row['paid'])
             self.assertIn('fire_trail',row['actual_recipe'])
-            self.assertIn('water3:push',row['actual_recipe'])
+            self.assertIn('water3:hydrostatic_head',row['actual_recipe'])
 
     def test_measured_core_class_and_actual_recipe_native(self):
         with tempfile.TemporaryDirectory(dir=ROOT/'tests/artifacts') as folder:
@@ -201,7 +201,7 @@ class Phase2Policy(unittest.TestCase):
         for core in result['cores']:
             self.assertEqual(core['class'],'sharpshooter')
             self.assertIn('fire_trail',core['recipe'])
-            self.assertIn('water3:push',core['recipe'])
+            self.assertIn('water3:hydrostatic_head',core['recipe'])
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

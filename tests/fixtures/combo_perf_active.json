@@ -1,0 +1,51 @@
+{
+  "world": "classic",
+  "seed": 3,
+  "duration": 60,
+  "warmup": 8,
+  "speed": 3,
+  "enemies": {
+    "interval": 0.05,
+    "kinds": [
+      "normal",
+      "fast",
+      "brute",
+      "normal",
+      "fast",
+      "mage",
+      "shielded",
+      "boss"
+    ],
+    "hp": 6000
+  },
+  "towers": [
+    {
+      "recipe": "electric5{chain:[golem5]}",
+      "at": 4.0
+    },
+    {
+      "recipe": "electric5{chain:[volcano4]}",
+      "at": 6.0
+    },
+    {
+      "recipe": "light5{pierce:[hive5]}",
+      "at": 8.0
+    },
+    {
+      "recipe": "fire5{burn:[poison3]}",
+      "at": 10.0
+    },
+    {
+      "recipe": "ice5{ice_shards:[electric3]}",
+      "at": 12.0
+    },
+    {
+      "recipe": "meteor5",
+      "at": 14.0
+    }
+  ],
+  "spec": {
+    "waves.camp_templates.0.caps.mage": 2,
+    "waves.camp_templates.0.caps.shielded": 3
+  }
+}

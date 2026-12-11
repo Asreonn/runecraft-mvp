@@ -43,6 +43,7 @@ func _moved(inventory_changed := true, craft_changed := true) -> bool:
 
 
 func swap_inventory(a: int, b: int) -> void:
+	if game.has_method("guide_gate") and not game.guide_gate("swap_inventory"): return
 	var inv := _inv()
 	if a == b or a < 0 or a >= inv.size() or b < 0 or b >= inv.size() or not game.inv_open(a):
 		return
@@ -130,6 +131,7 @@ func put_armory(item) -> bool:
 
 
 func swap_armory(a: int, b: int) -> bool:
+	if game.has_method("guide_gate") and not game.guide_gate("swap_armory"): return false
 	if a < 0 or b < 0 or a >= game.armory.size() or b >= game.armory.size() or a == b:
 		return false
 	var old = game.armory[a]
@@ -143,21 +145,43 @@ func swap_armory(a: int, b: int) -> bool:
 	return true
 
 
+func armory_combine_match(target, donor) -> bool:
+	if not Towers.is_v2_body(target) or not Towers.is_v2_body(donor):
+		return false
+	return int(target.grade) == int(donor.grade) and (
+		str(target.tower) == str(donor.tower) or (game.artifacts != null and game.artifacts.has("N15")))
+
+
+func body_combine_fee(grade: int) -> int:
+	if not preload("res://scripts/run_v3.gd").active(game):
+		return 0
+	var base := float(int(game.spec.economy.combine.fee_mana_per_target_grade_minus_1) * grade)
+	return roundi(base * preload("res://scripts/v3_artifacts.gd").body_combine_fee_mult(game))
+
+
 func combine_armory(a: int, b: int) -> bool:
+	if game.has_method("gate") and not game.gate("combine_armory"):
+		return false
 	var inv: Array = game.armory
 	if a == b or a < 0 or b < 0 or a >= inv.size() or b >= inv.size():
 		return false
 	var ra = inv[a]
 	var rb = inv[b]
-	if not (Towers.is_v2_body(ra) and Towers.is_v2_body(rb)):
-		return false   # VN3-2b: armory combine is bodies-only (the passive branch went with the system)
-	# VN3 3.1: 2x the same body at the same grade -> one body one grade up (G5 is the cap). Atomic, no cost.
-	if not Towers.v2_body_ok(ra) or not Towers.v2_body_ok(rb) or not Towers.same_item(ra, rb) or int(ra.grade) >= 5:
+	# Ancient Foundation also accepts different body types. Slot `a` always survives.
+	if not Towers.v2_body_ok(ra) or not Towers.v2_body_ok(rb) or not armory_combine_match(ra, rb) or int(ra.grade) >= 5:
 		return false
 	if game.unlocks != null and int(ra.grade) >= game.unlocks.body_grade_cap():
-		game.notify(T.t("grade_locked", {"g": int(ra.grade) + 1}))      # F4: Grace DT10/DT11
+		game.notify_key("grade_locked", T.t("grade_locked", {"g": int(ra.grade) + 1}))      # F4: Grace DT10/DT11
 		return false
+	var bfee := body_combine_fee(int(ra.grade))
+	if bfee > 0:
+		if game.mana < bfee:
+			game.notify_key("msg_combine_cost", T.t("msg_combine_cost", {"n": bfee}))
+			return false
+		game.mana -= bfee
 	inv[a] = {"tower": ra.tower, "grade": int(ra.grade) + 1}
+	if ra.has("support_mode"):
+		inv[a]["support_mode"] = ra.support_mode
 	if ra.has("paid") or rb.has("paid"):
 		inv[a]["paid"] = int(ra.get("paid", 0)) + int(rb.get("paid", 0))
 	inv[b] = null
@@ -187,7 +211,7 @@ func all_items() -> Array:
 
 
 func _full() -> bool:
-	game.notify(T.t("msg_inv_full"))
+	game.notify_key("msg_inv_full", T.t("msg_inv_full"))
 	return false
 
 
@@ -195,6 +219,8 @@ func _full() -> bool:
 
 ## Put inventory rune `idx` into tower `t`. A sealed source cannot receive the old rune.
 func socket(t, idx: int) -> bool:
+	if game.has_method("gate") and not game.gate("socket"):
+		return false
 	var inv := _inv()
 	if t == null or idx < 0 or idx >= inv.size() or not _is_rune(inv[idx]):
 		return false
@@ -213,6 +239,8 @@ func socket(t, idx: int) -> bool:
 
 ## Put the craft output into tower `t`. The old tower rune needs a free inventory slot, otherwise nothing changes.
 func socket_output(t) -> bool:
+	if game.has_method("gate") and not game.gate("socket_output"):
+		return false
 	if t == null:
 		return false
 	if game.craft.output == null:
@@ -232,6 +260,8 @@ func socket_output(t) -> bool:
 
 
 func unsocket(t) -> bool:
+	if game.has_method("gate") and not game.gate("unsocket"):
+		return false
 	if t == null or t.rune == null:
 		return false
 	if not put(t.rune):
@@ -243,6 +273,8 @@ func unsocket(t) -> bool:
 # ------------------------------------------------------------------ combine
 
 func combine(a: int, b: int) -> bool:
+	if game.has_method("gate") and not game.gate("combine"):
+		return false
 	var inv := _inv()
 	if a == b or a < 0 or b < 0 or a >= inv.size() or b >= inv.size():
 		return false
@@ -251,19 +283,37 @@ func combine(a: int, b: int) -> bool:
 	if ra == null or rb == null:
 		return false
 	if not Towers.same_item(ra, rb):
-		game.notify(T.t("msg_combine_same"))
+		game.notify_key("msg_combine_same", T.t("msg_combine_same"))
 		return false
 	if Towers.is_body(ra) or Towers.is_body(rb):
 		return false
 	if int(ra.grade) >= 5:
-		game.notify(T.t("drop_max_grade"))
+		game.notify_key("drop_max_grade", T.t("drop_max_grade"))
 		return false
 	if game.unlocks != null and int(ra.grade) >= game.unlocks.rune_grade_cap():
-		game.notify(T.t("grade_locked", {"g": int(ra.grade) + 1}))      # F4: Grace DR13/DR14
+		game.notify_key("grade_locked", T.t("grade_locked", {"g": int(ra.grade) + 1}))      # F4: Grace DR13/DR14
 		return false
 	if ra.get("root_replacement") != null and rb.get("root_replacement") != null:
-		game.notify(T.t("msg_combine_same"))
+		game.notify_key("msg_combine_same", T.t("msg_combine_same"))
 		return false
+	var out := _merged(ra, rb)
+	if not graft_slots_open(out, out.grafts):
+		return _inactive_graft()
+	var fee: int = game.combine_fee(int(ra.grade))
+	if game.mana < fee:
+		game.notify_key("msg_combine_cost", T.t("msg_combine_cost", {"n": fee}))
+		return false
+	game.mana -= fee
+	out["paid_mana"] = _combined_mana(ra, rb, fee)
+	inv[a] = out
+	inv[b] = null
+	game.audio.play("craft.combine")
+	game.notify_key("msg_forged", T.t("msg_forged", {"rune": game.rl.rune_name(out.rune), "g": out.grade}))
+	return _moved(true, false)
+
+
+## Two equal runes -> one rune of the next grade carrying both sets of grafts (the combine rule, shared by every path).
+func _merged(ra, rb) -> Dictionary:
 	var out := {"rune": ra.rune, "grade": int(ra.grade) + 1, "grafts": {}}
 	for src in [ra, rb]:
 		if src.get("blessed", false):
@@ -274,17 +324,57 @@ func combine(a: int, b: int) -> bool:
 			if not out.grafts.has(ab):
 				out.grafts[ab] = []
 			out.grafts[ab] += src.grafts[ab]
+	return out
+
+
+func _combined_mana(a: Dictionary, b: Dictionary, fee: int) -> int:
+	var run := preload("res://scripts/run_v3.gd")
+	return run.rune_node_value(a, game.economy) + run.rune_node_value(b, game.economy) + fee
+
+
+## User 9 Dec 2026 ("drag a G2 fire onto the G2 fire tower and they combine there"): a rune dropped on a tower whose
+## rune is the same item combines in the socket instead of swapping. Same rule, caps and fee as the inventory combine.
+func tower_combine_ok(t, node) -> bool:
+	if t == null or not is_instance_valid(t) or t.rune == null or not _is_rune(node) or Towers.is_body(node):
+		return false
+	if not Towers.same_item(t.rune, node) or int(t.rune.grade) >= 5:
+		return false
+	# only the very same rune (same grafts too): a different tree on the same root is a replacement, not a combine
+	if game.rl.canonical(t.rune) != game.rl.canonical(node):
+		return false
+	if game.unlocks != null and int(t.rune.grade) >= game.unlocks.rune_grade_cap():
+		return false
+	if t.rune.get("root_replacement") != null and node.get("root_replacement") != null:
+		return false
+	return true
+
+
+## Combines the dropped rune (inventory slot `idx`, or the craft output when idx < 0) into tower `t`'s rune.
+func combine_on_tower(t, idx: int) -> bool:
+	if game.has_method("gate") and not game.gate("combine"):
+		return false
+	var inv := _inv()
+	var from_output := idx < 0
+	var node = game.craft.output if from_output else (inv[idx] if idx < inv.size() else null)
+	if not tower_combine_ok(t, node):
+		return false
+	var out := _merged(t.rune, node)
 	if not graft_slots_open(out, out.grafts):
 		return _inactive_graft()
-	var fee: int = game.combine_fee(int(ra.grade))
+	var fee: int = game.combine_fee(int(t.rune.grade))
 	if game.mana < fee:
-		game.notify(T.t("msg_combine_cost", {"n": fee}))
+		game.notify_key("msg_combine_cost", T.t("msg_combine_cost", {"n": fee}))
 		return false
 	game.mana -= fee
-	inv[a] = out
-	inv[b] = null
-	game.notify(T.t("msg_forged", {"rune": game.rl.rune_name(out.rune), "g": out.grade}))
-	return _moved(true, false)
+	out["paid_mana"] = _combined_mana(t.rune, node, fee)
+	if from_output:
+		game.craft.output = null
+	else:
+		inv[idx] = null
+	t.set_rune(out)
+	game.audio.play("craft.combine")
+	game.notify_key("msg_forged", T.t("msg_forged", {"rune": game.rl.rune_name(out.rune), "g": out.grade}))
+	return _moved(not from_output, from_output)
 
 
 # ------------------------------------------------------------------ craft table
@@ -418,7 +508,7 @@ func add_pending(ability: String, idx: int, pick := "") -> bool:
 		return false
 	var d = inv[idx]
 	if not _is_rune(d):
-		game.notify(T.t("msg_graft_rejected", {"why": T.t("armory_item_only")}))
+		game.notify_key("msg_graft_rejected", T.t("msg_graft_rejected", {"why": T.t("armory_item_only")}))
 		return false
 	if pick == "":
 		pick = default_pick(d)
@@ -432,7 +522,7 @@ func add_pending(ability: String, idx: int, pick := "") -> bool:
 		return _full()
 	var res: Array = game.graft_check(ability, d)
 	if not res[0]:
-		game.notify(T.t("msg_graft_rejected", {"why": str(res[1][0]) if res[1].size() > 0 else T.t("incompatible")}))
+		game.notify_key("msg_graft_rejected", T.t("msg_graft_rejected", {"why": str(res[1][0]) if res[1].size() > 0 else T.t("incompatible")}))
 		return false
 	var projected := merged()
 	if not graft_slots_open(projected, projected.grafts):
@@ -470,7 +560,7 @@ func ungraft(ability: String, i: int) -> bool:
 	lst.remove_at(i)
 	if lst.is_empty():
 		b.grafts.erase(ability)
-	game.notify(T.t("msg_ungrafted"))
+	game.notify_key("msg_ungrafted", T.t("msg_ungrafted"))
 	return _moved(false, true) # put() already revisions the inventory
 
 
@@ -494,7 +584,7 @@ func set_root_replacement(idx: int) -> bool:
 	var prepared_a = inv[idx]
 	var check := can_root_replace(game.craft.base, prepared_a)
 	if not bool(check.get("ok", false)):
-		game.notify(T.t("msg_graft_rejected", {"why": str(check.get("reason", T.t("incompatible")))}))
+		game.notify_key("msg_graft_rejected", T.t("msg_graft_rejected", {"why": str(check.get("reason", T.t("incompatible")))}))
 		return false
 	var back := _staged_root_returns()
 	var slots := _vacancies(idx)
@@ -544,7 +634,7 @@ func graft_slots_open(node: Dictionary, grafts: Dictionary) -> bool:
 
 
 func _inactive_graft() -> bool:
-	game.notify(T.t("msg_graft_rejected", {"why": T.t("incompatible")}))
+	game.notify_key("msg_graft_rejected", T.t("msg_graft_rejected", {"why": T.t("incompatible")}))
 	return false
 
 
@@ -571,6 +661,8 @@ func merged() -> Dictionary:
 	var rr = game.craft.get("root_replacement")
 	if rr != null:
 		var out_rr: Dictionary = {"rune": base.rune, "grade": base.grade, "grafts": {}, "root_replacement": rr.duplicate(true)}
+		if base.has("paid_mana"):
+			out_rr["paid_mana"] = base.paid_mana
 		if base.get("blessed", false):
 			out_rr["blessed"] = true
 		for ab in game.craft.pending:
@@ -589,13 +681,15 @@ func merged() -> Dictionary:
 
 
 func craft() -> bool:
+	if game.has_method("gate") and not game.gate("craft"):
+		return false
 	var c: Dictionary = game.craft
 	var has_rr: bool = c.get("root_replacement") != null
 	if c.base == null or (c.pending.is_empty() and not has_rr):
-		game.notify(T.t("status_need_graft"))
+		game.notify_key("status_need_graft", T.t("status_need_graft"))
 		return false
 	if c.output != null:
-		game.notify(T.t("status_take_output"))
+		game.notify_key("status_take_output", T.t("status_take_output"))
 		return false
 	var result := merged()
 	if (has_rr and not can_root_replace(c.base, c.root_replacement).ok) or not graft_slots_open(result, result.grafts):
@@ -606,17 +700,18 @@ func craft() -> bool:
 		return _full()
 	var fee: int = game.craft_fee()
 	if game.mana < fee:
-		game.notify(T.t("status_need_mana", {"n": fee}))
+		game.notify_key("status_need_mana", T.t("status_need_mana", {"n": fee}))
 		return false
 	if game.meta != null: game.meta.on_craft(c.base, c.pending)    # F3 stat: cross-family craft (G5 gate)
 	game.mana -= fee
+	if fee > 0 and game.has_method("v3_use_coupon") and game.v3_coupon_mult() < 1.0: game.v3_use_coupon()   # run v3 graft coupon
 	_inv()[slots[0]] = result
 	_return_runes(back, slots.slice(1))
 	last_crafted = result
 	c.base = null
 	c.pending = {}
 	c["root_replacement"] = null
-	game.notify(T.t("msg_crafted"))
+	game.notify_key("msg_crafted", T.t("msg_crafted"))
 	return _moved()
 
 

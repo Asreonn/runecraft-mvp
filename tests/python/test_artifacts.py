@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import sys
 import unittest
 ROOT=Path(__file__).resolve().parents[2]
@@ -190,7 +191,11 @@ class ArtifactTests(unittest.TestCase):
         actual=[World([r],count=6,seconds=6,artifacts=[]).run() for r in recipes]
         # Keep the frozen pre-artifact combat baseline: D6 adds summon telemetry;
         # route control adds only a natural-walking distance counter to these recipes.
-        # Every historical damage/status/economy value must still match exactly.
+        # SUMMON-REWORK (DECISION.md, 2026-12-03): only the hive3 row was refreshed
+        # for the approved initial pair. Playtest 2026-12-09 (G2/H14): only row 0
+        # (fire3{burn:[poison3]}) was refreshed for continuous fire_trail strips.
+        # The other four frozen rows stay unchanged.
+        # No-artifact defaults must continue matching explicit artifacts=[].
         legacy=[{k:v for k,v in row.items() if not k.startswith("golem.") and k != "route.walked"} for row in actual]
         self.assertEqual(json.loads(json.dumps(legacy)),json.loads(baseline.read_text()))
         self.assertEqual(actual,[World([r],count=6,seconds=6).run() for r in recipes])
@@ -208,15 +213,24 @@ class ArtifactTests(unittest.TestCase):
         rec='fire3{burn:[poison3]}'
         self.assertEqual(compile_recipe(rec).to_json(),compile_recipe(rec,artifacts=list(DATA['artifacts'])).to_json())
     def test_Z_godot_parity(self):
-        path=ROOT/'tests/artifacts/artifact-parity-godot.json'
-        if not path.exists():
-            with (ROOT/'tests/artifacts/artifact-parity-refresh.log').open('w') as log:
-                completed=subprocess.run(['timeout','1800','flock','/home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock',
-                                          'timeout','900','nice','-n','10','bash','tests/run.sh','--','--only','test_artifacts'],
-                                         cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,timeout=1810)
-            self.assertEqual(completed.returncode,0,'Godot parity refresh failed; see artifact-parity-refresh.log')
-        self.assertTrue(path.exists(),'Godot artifact scenarios did not produce parity results')
-        expected=json.loads(path.read_text());self.assertEqual(set(ROWS),{k for k,v in DATA['artifacts'].items() if v.get('kind')=='combat'})  # merged file also holds the 9 economy artifacts
+        artifacts = ROOT / 'tests/artifacts'
+        artifacts.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='artifact-parity-', dir=artifacts) as run:
+            path = Path(run) / 'godot.json'
+            with (artifacts / 'artifact-parity-refresh.log').open('w') as log:
+                completed = subprocess.run(
+                    ['timeout', '1800', 'flock', '/home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock',
+                     'timeout', '1200', 'nice', '-n', '10', 'bash', 'tests/run.sh', '--', '--only', 'test_artifacts',
+                     '--artifact-parity-out', str(path)],
+                    cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, timeout=1810,
+                )
+            self.assertEqual(completed.returncode, 0, 'Godot parity generation failed; see artifact-parity-refresh.log')
+            self.assertTrue(path.is_file(), 'Godot artifact scenarios did not produce fresh parity results')
+            expected = json.loads(path.read_text())
+        combat_ids = {key for key, row in DATA['artifacts'].items() if row.get('kind') == 'combat' and not row.get('roads_only')}
+        self.assertEqual(set(ROWS), combat_ids)
+        self.assertIsInstance(expected, dict)
+        self.assertEqual(set(expected), combat_ids)
         for aid,values in ROWS.items():
             self.assertEqual(set(values),set(expected[aid]))
             for key,value in values.items():

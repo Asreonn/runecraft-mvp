@@ -15,6 +15,7 @@ extends RefCounted
 
 const Styles := preload("res://scripts/vfx/vfx_styles.gd")
 const Kit := preload("res://scripts/vfx/vfx_kit.gd")
+const EnemyScript := preload("res://scripts/enemy.gd")
 const TowerScript := preload("res://scripts/tower.gd")
 const Support := preload("res://scripts/enemy_support.gd")
 const Waves := preload("res://scripts/vfx/vfx_waves.gd")
@@ -25,7 +26,6 @@ var kit: Kit
 var game
 var waves: Waves
 var _status_t := 0.0
-var _field_t := 0.0
 var _castle_hp := -1
 var _seen_ids: Dictionary = {}        # eid -> true once the spawn was shown (or skipped)
 var _route_samples: Dictionary = {}  # eid -> last observed route progress
@@ -40,9 +40,10 @@ var _traps: Dictionary = {}           # trap node id -> {pos, el, left}
 var _tower_attacks: Dictionary = {}   # tid -> attacks
 var _onset: Dictionary = {}           # "eid|kind" -> time shown
 var _loops: Dictionary = {}           # "eid|kind" -> attached looping status effect (statuses.<kind>.loop)
+var _loops_by_eid: Dictionary = {}    # eid -> Array[String] of keys in _loops
 var _cue_t: Dictionary = {}           # "eid|kind" -> next periodic status cue (statuses.<kind>.cue flipbook)
 var status_emits := 0
-var skin: StatusSkin = StatusSkin.new()           # status body shader + screen-constant glyph (Claude 23 Kas)
+var skin: StatusSkin = StatusSkin.new()           # status body shader + overhead status badges (Claude 23/26 Kas)
 var status_last: Dictionary = {}      # eid -> Array of kinds drawn last tick (tests / showcase)
 
 
@@ -50,6 +51,7 @@ func _init(v, k, g) -> void:
 	vfx = v
 	kit = k
 	game = g
+	_castle_hp = int(g.castle_hp)
 	waves = Waves.new(k, g)
 
 
@@ -68,6 +70,8 @@ func cosmetics_off() -> void:
 	for key in _loops.keys():
 		_release_loop(_loops[key])
 	_loops.clear()
+	_loops_by_eid.clear()
+	_loops_by_eid.clear()
 
 
 ## Active status kinds of an enemy, strongest visual priority first.
@@ -85,8 +89,14 @@ static func kinds_of(e, now: float) -> Array:
 		out["stun"] = true
 	if float(e.get("haste") if e.get("haste") != null else 0.0) > 0.0:
 		out["haste"] = true
-	var list: Array = out.keys().filter(func(s): return not Styles.status(s).is_empty())
-	list.sort_custom(func(a, b): return int(Styles.status(a).get("priority", 0)) > int(Styles.status(b).get("priority", 0)))
+	if out.is_empty():
+		return []
+	var list: Array = []
+	for s in out:
+		if not Styles.status(s).is_empty():
+			list.append(s)
+	if list.size() > 1:
+		list.sort_custom(func(a, b): return int(Styles.status(a).get("priority", 0)) > int(Styles.status(b).get("priority", 0)))
 	return list
 
 
@@ -120,7 +130,11 @@ func _on_screen(p: Vector3) -> bool:
 func step(dt: float) -> void:
 	waves.step()
 	skin.step(kit.time)
+	var cam = game.get("cam") if game != null else null
+	if cam != null and cam is Camera3D:
+		skin.set_zoom(cam.size, game.get("selected_enemy"))
 	_sample_stream_visits()
+	observe_castle()
 	if not active():
 		return
 	var now: float = float(game.now)
@@ -140,25 +154,34 @@ func step(dt: float) -> void:
 		if not _seen_ids.has(e.eid):
 			_seen_ids[e.eid] = true
 			if vis and _on_screen(e.global_position):
-				var ev: String = "boss_spawn" if e.kind == "boss" else "spawn"
-				kit.play(Styles.event(ev), e.global_position + Vector3(0, 0.1, 0), "arcane", {"mode": "target", "b": Kit.body(e.kind), "limit": Kit.limit(e.kind) if ev == "spawn" else 99.0})
+				vfx.spawn_appear(e.global_position, "arcane", e.kind == "boss", e.kind)
 		if not vis:
 			continue
 		_shield(e)
 		_support_cast(e, now)
 		_aura(e)
-		if (do_status or not status_last.has(e.eid) or kinds_of(e, now) != status_last[e.eid]) and _on_screen(e.global_position):
-			_statuses(e, now, period)
+		var prev_st = status_last.get(e.eid, null)
+		if do_status or prev_st == null:
+			if _on_screen(e.global_position):
+				_statuses(e, now, period, kinds_of(e, now))
+		else:
+			var cur_k := kinds_of(e, now)
+			if cur_k != prev_st and _on_screen(e.global_position):
+				_statuses(e, now, period, cur_k)
 	for id in _route_samples.keys():
 		if not alive_ids.has(id): _route_samples.erase(id)
 	# drop records of gone enemies
 	for id in _shields.keys():
 		if not alive_ids.has(id):
-			_drop_shield(id, false)
-	for key in _loops.keys():
-		if not alive_ids.has(int(str(key).get_slice("|", 0))):
-			_release_loop(_loops[key])
-			_loops.erase(key)
+			_drop_shield(id)
+	if not _loops_by_eid.is_empty():
+		for eid in _loops_by_eid.keys():
+			if not alive_ids.has(eid):
+				for key in _loops_by_eid[eid]:
+					if _loops.has(key):
+						_release_loop(_loops[key])
+						_loops.erase(key)
+				_loops_by_eid.erase(eid)
 	for id in _auras.keys():
 		if not alive_ids.has(id):
 			_drop_aura(id)
@@ -173,7 +196,6 @@ func step(dt: float) -> void:
 	if _onset.size() > 2048:
 		for key in _onset.keys():
 			if now - float(_onset[key]) > 2.0: _onset.erase(key)
-	_castle()
 	_towers(dt)
 	_fields(dt)
 
@@ -205,10 +227,13 @@ func _play_route(layers: Array, actor, start: float, finish: float, el: String) 
 ## Copy, never alias gameplay's visited dictionaries. Sampling also drops expired
 ## streams, including while cosmetics are disabled or no enemy can be drawn.
 func _sample_stream_visits() -> void:
+	if game == null or game.get("combat") == null or game.combat.route_streams.is_empty():
+		if not _stream_visits.is_empty():
+			_stream_visits.clear()
+		return
 	var live := {}
-	if game != null and game.get("combat") != null:
-		for stream in game.combat.route_streams:
-			live[int(stream.sid)] = stream.visited.duplicate()
+	for stream in game.combat.route_streams:
+		live[int(stream.sid)] = stream.visited.duplicate()
 	_stream_visits = live
 
 
@@ -244,8 +269,8 @@ func route_event(event_name: String, at: Vector3, el: String) -> void:
 
 # ------------------------------------------------------------------ statuses
 
-func _statuses(e, now: float, period: float) -> void:
-	var kinds := kinds_of(e, now)
+func _statuses(e, now: float, period: float, precomputed_kinds = null) -> void:
+	var kinds: Array = precomputed_kinds if precomputed_kinds is Array else kinds_of(e, now)
 	var shown: Array = []
 	var b: float = Kit.body(e.kind)
 	var lim: float = Kit.aura_limit(e.kind)
@@ -273,6 +298,10 @@ func _statuses(e, now: float, period: float) -> void:
 					var n = _flip_loop(e, el_l, b, local, lp) if lp.has("tex") or lp.has("cards") else kit.packfx.attach_loop(str(lp.fx), e, el_l, b * float(lp.get("size", 0.6)), local, lp)
 					if n != null:
 						_loops[key] = n
+						if not _loops_by_eid.has(e.eid):
+							_loops_by_eid[e.eid] = []
+						if not (_loops_by_eid[e.eid] as Array).has(key):
+							(_loops_by_eid[e.eid] as Array).append(key)
 			status_emits += 1
 			continue
 		# compact periodic cue (toon flipbook) so an ongoing status stays readable on the enemy itself
@@ -291,9 +320,10 @@ func _statuses(e, now: float, period: float) -> void:
 				status_emits += 1
 			continue
 		if visual == "stars":
+			var sb := status_model_bounds(e)
 			for i in 2:
 				var a: float = kit.time * 7.0 + float(i) * PI
-				var p: Vector3 = e.global_position + Vector3(cos(a) * b * 0.55, b * 1.55, sin(a) * b * 0.55)
+				var p: Vector3 = e.global_position + Vector3(cos(a) * b * 0.55, sb.y + 0.10, sin(a) * b * 0.55)
 				kit.mote(p, Vector3(-sin(a), 0, cos(a)) * b * 2.0, Vector3.ZERO, 0.2, b * 0.38, "star", Color(1.0, 0.88, 0.45), 1.6, false, 0.0, 0.0, 0.6)
 				status_emits += 1
 			continue
@@ -333,12 +363,20 @@ func _statuses(e, now: float, period: float) -> void:
 	status_last[e.eid] = shown
 	if not e.has_meta("st_skin_bounds"):
 		e.set_meta("st_skin_bounds", status_model_bounds(e))
-	skin.apply(e, kinds, func(s): return status_element(e, s), e.get_meta("st_skin_bounds"))
+	skin.time = kit.time
+	skin.apply(e, kinds, func(s): return status_element(e, s), e.get_meta("st_skin_bounds"), now)
 	# statuses that ended (or dropped out of the shown set) give their loop back to the pool
-	for key in _loops.keys():
-		if str(key).begins_with(str(e.eid) + "|") and not shown.has(str(key).get_slice("|", 1)):
-			_release_loop(_loops[key])
-			_loops.erase(key)
+	if _loops_by_eid.has(e.eid):
+		var elist: Array = _loops_by_eid[e.eid]
+		for i in range(elist.size() - 1, -1, -1):
+			var key: String = elist[i]
+			if not shown.has(key.get_slice("|", 1)):
+				if _loops.has(key):
+					_release_loop(_loops[key])
+					_loops.erase(key)
+				elist.remove_at(i)
+		if elist.is_empty():
+			_loops_by_eid.erase(e.eid)
 
 
 ## Flipbook status loop: `n` looping toon cards (e.g. tapered flames climbing the body, drops, sparks) held by a small
@@ -346,6 +384,10 @@ func _statuses(e, now: float, period: float) -> void:
 ## Local bounds from the actual approved model, including its import scale.
 ## Unconfigured headless enemies have no model and use a documented fallback.
 static func status_model_bounds(e) -> Vector2:
+	# Prefer rest-pose bounds computed at setup time so walk bob/lean/flinch never shifts status anchors.
+	var cached = e.get("model_bounds")
+	if cached is Vector2 and cached.y - cached.x >= 0.05:
+		return cached
 	var lo := INF
 	var hi := -INF
 	if e.get("model") != null:
@@ -357,7 +399,7 @@ static func status_model_bounds(e) -> Vector2:
 				lo = minf(lo, y)
 				hi = maxf(hi, y)
 	if not is_finite(lo) or hi - lo < .05:
-		return Vector2(0., Kit.body(e.kind) * 2.)
+		return EnemyScript.bounds_of(e)
 	return Vector2(lo, hi)
 
 
@@ -373,8 +415,19 @@ func _flip_loop(e, el: String, b: float, local: Vector3, lp: Dictionary) -> Node
 	var cards: Array = lp.get("cards", [{"tex": lp.get("tex", "flames"), "height":1.5, "width":.85, "center":.85}])
 	root.set_meta("model_height", h)
 	for row in cards:
-		var mat: ShaderMaterial = kit.flip_mat(str(row.tex), el, true, 1.0,
-			bool(row.get("ground", false)), str(lp.get("tone", "duo")), 1., float(lp.get("fps", 10.)))
+		var use_uber_mv: bool = str(row.get("shader", "")) == "mv"
+		var mat: ShaderMaterial
+		if use_uber_mv:
+			var rec: Dictionary = row.duplicate()
+			rec["loop_life"] = true
+			if not rec.has("flipbook_fps"):
+				rec["flipbook_fps"] = float(lp.get("fps", 18.0))
+			if not rec.has("billboard"):
+				rec["billboard"] = "upright"
+			mat = kit.uber_mat(el, rec, 1.0)
+		else:
+			mat = kit.flip_mat(str(row.tex), el, true, 1.0,
+				bool(row.get("ground", false)), str(lp.get("tone", "duo")), 1., float(lp.get("fps", 10.)))
 		var n := maxi(1, int(row.get("n", 1)))
 		for i in n:
 			var card: MeshInstance3D = kit.take("quad", mat)
@@ -386,14 +439,20 @@ func _flip_loop(e, el: String, b: float, local: Vector3, lp: Dictionary) -> Node
 			card.scale = Vector3(h * float(row.get("width", .85)), h * float(row.get("height", 1.5)), 1.)
 			if bool(row.get("ground", false)):
 				card.basis = Basis(Vector3.RIGHT, -PI * .5).scaled_local(card.scale)
-			card.set_instance_shader_parameter("fade", 1.)
-			card.set_instance_shader_parameter("roll", float(row.get("roll", 0.)))
-			card.set_instance_shader_parameter("mirror", 1. if i % 2 == 0 else -1.)
-			card.set_instance_shader_parameter("loop_phase", float(i) / float(n) + (.5 if float(row.get("center", .0)) > 1. else .0))
-			card.set_instance_shader_parameter("loop_first", float(row.get("first", 0)))
-			card.set_instance_shader_parameter("loop_last", float(row.get("last", -1)))
-			var crop: Array = row.get("crop", [0.,0.,1.,1.])
-			card.set_instance_shader_parameter("uv_crop", Vector4(crop[0], crop[1], crop[2], crop[3]))
+			if use_uber_mv:
+				card.set_instance_shader_parameter("progress", 0.35)
+				card.set_instance_shader_parameter("fade", 1.0)
+				card.set_instance_shader_parameter("seed_offset", float(i) / float(n) + (0.37 if float(row.get("center", .0)) > 1. else 0.0))
+				card.set_instance_shader_parameter("ramp_shift", 0.0)
+			else:
+				card.set_instance_shader_parameter("fade", 1.)
+				card.set_instance_shader_parameter("roll", float(row.get("roll", 0.)))
+				card.set_instance_shader_parameter("mirror", 1. if i % 2 == 0 else -1.)
+				card.set_instance_shader_parameter("loop_phase", float(i) / float(n) + (.5 if float(row.get("center", .0)) > 1. else .0))
+				card.set_instance_shader_parameter("loop_first", float(row.get("first", 0)))
+				card.set_instance_shader_parameter("loop_last", float(row.get("last", -1)))
+				var crop: Array = row.get("crop", [0.,0.,1.,1.])
+				card.set_instance_shader_parameter("uv_crop", Vector4(crop[0], crop[1], crop[2], crop[3]))
 	var native: Dictionary = lp.get("pack", {})
 	if not native.is_empty():
 		kit.packfx.attach_loop(str(native.fx), root, el, h * float(native.get("radius_height", .4)), Vector3(0, bounds.x + h * .6, 0), native)
@@ -430,24 +489,25 @@ func _shield(e) -> void:
 	var rec = _shields.get(e.eid)
 	if has and rec == null:
 		var b: float = Kit.body(e.kind)
+		var bounds := status_model_bounds(e)
 		var mi: MeshInstance3D = kit.take("sphere", kit.energy_mat("shield", 6, 0.75))
 		kit.remove_child(mi)
 		e.add_child(mi)
-		mi.position = vfx.hit_point(e) - e.global_position
-		mi.scale = Vector3.ONE * minf(b * 2.0, Kit.aura_limit(e.kind) * 2.0 - 0.01)
+		mi.position = Vector3(0, (bounds.x + bounds.y) * 0.5, 0)
+		mi.scale = Vector3.ONE * minf(b * 2.04, Kit.aura_limit(e.kind) * 2.0 - 0.01)
 		_shields[e.eid] = {"node": mi, "e": e}
 	elif not has and rec != null:
-		_drop_shield(e.eid, true)
+		# Scripted previews can drain a shield without delivering a combat hit.
+		if not e.shield_broken:
+			vfx.shield_break(e)
+		_drop_shield(e.eid)
 
 
-func _drop_shield(id: int, broke: bool) -> void:
+func _drop_shield(id: int) -> void:
 	var rec = _shields.get(id)
 	_shields.erase(id)
 	if rec == null:
 		return
-	var e = rec.e
-	if broke and is_instance_valid(e) and e.visible:
-		kit.play(Styles.layers("shield", "break"), vfx.hit_point(e), "shield", {"mode": "target", "b": Kit.body(e.kind), "limit": Kit.aura_limit(e.kind)})
 	kit.release(rec.node)
 
 
@@ -463,16 +523,19 @@ func _aura(e) -> void:
 		return
 	if _auras.has(e.eid):
 		return
+	game.audio.play("enemy.mage_haste", e.global_position)
 	var r: float = float(aura.get("radius", 3.0)) * 2.0
 	# Haste is authored arcane (status_recipes): the teal palette, never a fixed purple literal (GLM r8-4),
 	# and the aura now has an inside action: the pack rune sigil turning on the ground at the TRUE radius.
 	var el := str(aura.get("element", "arcane"))
-	var mi: MeshInstance3D = kit.take("plane", kit.aura_mat(Styles.color(el, "core"), 0.16, 48.0, 0.08))
+	# final polish 2026-11-27 (review: overlapping cyan circles hurt readability): lighter fill and sigil, and every
+	# active haste ring fades further while several overlap (_restack_auras) — the true radius stays readable
+	var mi: MeshInstance3D = kit.take("plane", kit.aura_mat(Styles.color(el, "core"), 0.10, 48.0, 0.08))
 	kit.remove_child(mi)
 	e.add_child(mi)
 	mi.position = Vector3(0, 0.05, 0)
 	mi.scale = Vector3(r * 2.0, 1.0, r * 2.0)
-	var sigil: MeshInstance3D = kit.take("quad", kit.flip_mat("rune_ring", el, true, 1.0, true, "duo", 0.85, 9.0))
+	var sigil: MeshInstance3D = kit.take("quad", kit.flip_mat("rune_ring", el, true, 1.0, true, "duo", 0.55, 9.0))
 	kit.remove_child(sigil)
 	e.add_child(sigil)
 	sigil.basis = Basis(Vector3.RIGHT, -PI * 0.5).scaled_local(Vector3.ONE * r * 2.0)
@@ -481,8 +544,20 @@ func _aura(e) -> void:
 	var roll0: float = kit.rng.randf() * TAU
 	sigil.set_instance_shader_parameter("roll", roll0)
 	sigil.set_instance_shader_parameter("mirror", 1.0)
-	vfx.fx.append({"node": sigil, "age": 0.0, "life": INF, "kind": "loop_flip", "roll0": roll0, "spin": 0.9})
-	_auras[e.eid] = {"node": mi, "sigil": sigil, "e": e}
+	var rec_fx := {"node": sigil, "age": 0.0, "life": INF, "kind": "loop_flip", "roll0": roll0, "spin": 0.9}
+	vfx.fx.append(rec_fx)
+	_auras[e.eid] = {"node": mi, "sigil": sigil, "e": e, "fx": rec_fx}
+	_restack_auras()
+
+
+## Overlapping haste rings: each one's sigil fades by 1/sqrt(n) of the live rings (1 ring = full, 4 rings = half).
+func _restack_auras() -> void:
+	var k := 1.0 / sqrt(float(maxi(1, _auras.size())))
+	for id in _auras:
+		var fxr = _auras[id].get("fx")
+		if fxr is Dictionary: fxr["fade_k"] = k
+		var sg = _auras[id].get("sigil")
+		if is_instance_valid(sg): (sg as MeshInstance3D).set_instance_shader_parameter("fade", k)
 
 
 func _drop_aura(id: int) -> void:
@@ -490,6 +565,7 @@ func _drop_aura(id: int) -> void:
 	if rec == null:
 		return
 	_auras.erase(id)
+	_restack_auras()
 	kit.release(rec.node)
 	for f in vfx.fx.duplicate():
 		if f.node == rec.sigil:
@@ -517,18 +593,22 @@ func _support_cast(e, now: float) -> void:
 			# Poison heal suppression reads as a sickly fizzle instead of the green heal motes.
 			var supp: float = Support.heal_suppression(ally, now)
 			var ev2 := "support_suppressed" if supp >= 0.5 else "support_heal"
+			if ev2 == "support_heal":
+				game.audio.play("enemy.support_heal", vfx.hit_point(ally))
 			var before: int = kit.total_emits()
 			kit.play(Styles.event(ev2), vfx.hit_point(ally), "poison" if supp >= 0.5 else "arcane", {"mode": "target", "b": Kit.body(ally.kind), "limit": Kit.limit(ally.kind)})
 			support_contacts.append({"eid": ally.eid, "event": ev2, "distance": ally.world_pos().distance_to(e.world_pos()), "radius": r,
 				"emitted": kit.total_emits() - before, "at": now})
 
 
-func _castle() -> void:
+func observe_castle() -> void:
 	var hp = game.get("castle_hp")
 	if hp == null:
 		return
 	if _castle_hp >= 0 and int(hp) < _castle_hp and game.get("wb") != null:
-		kit.play(Styles.event("castle_hit"), game.wb.castle_pos + Vector3(0, 0.9, 0), "physical", {"mode": "world"})
+		game.audio.play("castle.hit", game.wb.castle_pos)
+		if active():
+			kit.play(Styles.event("castle_hit"), game.wb.castle_pos + Vector3(0, 0.9, 0), "physical", {"mode": "world"})
 	_castle_hp = int(hp)
 
 
@@ -559,7 +639,7 @@ func _towers(dt: float) -> void:
 			kit.play(Styles.event("cast_ring"), t.global_position, el, {"mode": "world", "R": float(t.range_tiles()) * 2.0, "glow": glow})
 		# 3) traps: glyph when laid, burst when sprung (the trap disappears before its life ran out)
 		var traps = t.get("traps")
-		if traps is Array:
+		if traps is Array and (not traps.is_empty() or not _traps.is_empty()):
 			var live := {}
 			for tr in traps:
 				if not is_instance_valid(tr.node):
@@ -579,6 +659,24 @@ func _towers(dt: float) -> void:
 
 # ------------------------------------------------------------------ ground fields
 
+func _strip_sample(f: Dictionary) -> Vector3:
+	var pts: Array = f.get("points", [])
+	if pts.is_empty():
+		var fp: Vector2 = f.get("pos", Vector2.ZERO)
+		return Vector3(fp.x * 2.0, 0.06, fp.y * 2.0)
+	var tp: Vector2
+	if pts.size() == 1:
+		tp = pts[0].pos
+	else:
+		var idx: int = kit.rng.randi_range(0, pts.size() - 2)
+		tp = (pts[idx].pos as Vector2).lerp(pts[idx + 1].pos as Vector2, kit.rng.randf())
+	var a: float = kit.rng.randf() * TAU
+	var jitter: float = sqrt(kit.rng.randf()) * float(f.get("r", 0.6)) * 1.4
+	var wp := Vector2(tp.x * 2.0 + cos(a) * jitter, tp.y * 2.0 + sin(a) * jitter)
+	var cell := Vector2i(roundi(wp.x * 0.5), roundi(-wp.y * 0.5))
+	return Vector3(wp.x, game.cell_height(cell) + 0.07, wp.y)
+
+
 func _fields(dt: float) -> void:
 	var nodes = vfx.get("field_nodes")
 	if not (nodes is Dictionary) or nodes.is_empty():
@@ -588,28 +686,57 @@ func _fields(dt: float) -> void:
 		if not is_instance_valid(fn.node) or not fn.node.visible:
 			continue
 		var kind: String = str(fn.f.get("kind", ""))
-		var el: String = str(fn.f.get("element", {"fire_trail": "fire", "fire_field": "fire", "lava_pool": "lava"}.get(kind, "")))
+		var el: String = str(fn.f.get("element", {"fire_trail": "fire", "fire_field": "fire", "lava_pool": "lava",
+			"poison_trail": "poison", "v3_wet_ground": "water", "conductive_trail": "water", "ash": "fire", "ash_crown": "fire"}.get(kind, "")))
 		if el == "":
 			continue
 		var amb: Dictionary = Styles.element(el).get("field", {})
 		var root: Node3D = fn.node
+		var is_strip: bool = bool(fn.f.get("strip", false))
 		var fade: float = clampf(float(fn.f.get("left", 1.0)) / maxf(float(fn.f.get("dur", 1.0)), 0.01) * 3.0, 0.0, 1.0)
-		var expect: float = float(amb.get("per_s", 4.0)) * dt * float(kit.q.get("particles", 1.0)) * kit.lod * fade
+		var strip_scale: float = clampf(float((fn.f.get("points", []) as Array).size()) * 0.35, 1.0, 4.0) if is_strip else 1.0
+		var grow_r: float = 0.7 * (float(fn.f.get("r", 0.5)) / maxf(0.1, float(fn.f.get("base_r", fn.f.get("r", 0.5)))))
+		var expect: float = float(amb.get("per_s", 4.0)) * strip_scale * dt * float(kit.q.get("particles", 1.0)) * kit.lod * fade
 		var n := int(floor(expect))
 		if kit.rng.randf() < expect - float(n):
 			n += 1
 		for i in n:
-			var a: float = kit.rng.randf() * TAU
-			var r: float = sqrt(kit.rng.randf()) * 0.7
-			var p: Vector3 = root.global_position + Vector3(cos(a) * r, 0.06, sin(a) * r)
-			if fn.f.has("route_flow"):
+			var p: Vector3
+			if is_strip:
+				p = _strip_sample(fn.f)
+			elif fn.f.has("route_flow"):
 				p = game.path_point(float(fn.f.anchor_s) + kit.rng.randf_range(-float(fn.f.route_radius), float(fn.f.route_radius))) + Vector3(0, 0.06, 0)
-			kit.mote(p, Vector3(0, float(amb.get("up", 0.5)), 0), Vector3.ZERO, float(amb.get("life", 0.5)), float(amb.get("size", 0.08)),
+			else:
+				var a: float = kit.rng.randf() * TAU
+				var r: float = sqrt(kit.rng.randf()) * grow_r
+				p = root.global_position + Vector3(cos(a) * r, 0.06, sin(a) * r)
+			kit.mote(p, Vector3(kit.rng.randf_range(-0.18, 0.18), float(amb.get("up", 0.5)), kit.rng.randf_range(-0.18, 0.18)),
+				Vector3(0, float(amb.get("gravity", 0.0)), 0), float(amb.get("life", 0.5)), float(amb.get("size", 0.08)),
 				str(amb.get("shape", "ember")), Styles.color(el, str(amb.get("color", "core"))), 1.5, false, 0.0, 0.02, 0.4)
-		if kit.rng.randf() < float(amb.get("soft_per_s", 0.0)) * dt * fade:
-			var p2: Vector3 = root.global_position + Vector3(kit.rng.randf_range(-0.4, 0.4), 0.15, kit.rng.randf_range(-0.4, 0.4))
-			if fn.f.has("route_flow"):
+		# G6: licking flames on fire_field rim & along fire_trail strips; popping acid droplets on poison_trail strips
+		if kind in ["fire_field", "fire_trail", "ash_crown"] and kit.rng.randf() < 3.5 * strip_scale * dt * float(kit.q.get("particles", 1.0)) * fade:
+			var fp: Vector3
+			if is_strip:
+				fp = _strip_sample(fn.f)
+			else:
+				var fa: float = kit.rng.randf() * TAU
+				var rim_r: float = grow_r * kit.rng.randf_range(0.72, 0.98)
+				fp = root.global_position + Vector3(cos(fa) * rim_r, 0.08, sin(fa) * rim_r)
+			kit.play([{"layer": "flip", "tex": "flames", "size": 0.34, "life": 0.42, "tone": "duo", "blend": "mix",
+				"alpha": 0.9, "ink": 0.0, "erosion": 0.75, "roll": false, "world": true}], fp, el, {"mode": "world"})
+		elif kind == "poison_trail" and kit.rng.randf() < 4.5 * strip_scale * dt * float(kit.q.get("particles", 1.0)) * fade:
+			var pp: Vector3 = _strip_sample(fn.f) if is_strip else (root.global_position + Vector3(kit.rng.randf_range(-grow_r, grow_r), 0.08, kit.rng.randf_range(-grow_r, grow_r)))
+			kit.mote(pp, Vector3(kit.rng.randf_range(-0.4, 0.4), kit.rng.randf_range(0.55, 1.05), kit.rng.randf_range(-0.4, 0.4)),
+				Vector3(0, -2.6, 0), 0.45, 0.095, "bubble", Styles.color("poison", "hot"), 1.6, false, 0.0, 0.01, 0.35)
+		if kit.rng.randf() < float(amb.get("soft_per_s", 0.0)) * strip_scale * dt * fade:
+			var p2: Vector3
+			if is_strip:
+				p2 = _strip_sample(fn.f) + Vector3(0, 0.09, 0)
+			elif fn.f.has("route_flow"):
 				p2 = game.path_point(float(fn.f.anchor_s) + kit.rng.randf_range(-float(fn.f.route_radius), float(fn.f.route_radius))) + Vector3(0, 0.15, 0)
+			else:
+				var spread2 := grow_r * 0.65
+				p2 = root.global_position + Vector3(kit.rng.randf_range(-spread2, spread2), 0.15, kit.rng.randf_range(-spread2, spread2))
 			kit.mote(p2, Vector3(0, 0.35, 0), Vector3.ZERO, 1.1, 0.4, str(amb.get("soft", "smoke")), Styles.color(el, "smoke"), 0.35, true, 0.0, 0.03, 1.8)
 
 
@@ -622,7 +749,7 @@ func clear() -> void:
 	support_contacts.clear()
 	waves.clear()
 	for id in _shields.keys():
-		_drop_shield(id, false)
+		_drop_shield(id)
 	for id in _auras.keys():
 		_drop_aura(id)
 	_auras.clear()
@@ -634,3 +761,4 @@ func clear() -> void:
 	for key in _loops.keys():
 		_release_loop(_loops[key])
 	_loops.clear()
+	_loops_by_eid.clear()

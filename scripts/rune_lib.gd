@@ -11,7 +11,10 @@ var _verb_keys: Dictionary = {"": "default"}
 var spec: Dictionary
 var blessing: Dictionary
 const RuneDescribe := preload("res://scripts/rune_describe.gd")
+const SlotMigrations := preload("res://scripts/rune_slot_migrations.gd")
 const RuneModes := preload("res://scripts/rune_modes.gd")
+const Combat := preload("res://scripts/combat.gd")
+const SupportData := preload("res://scripts/support/support_data.gd")
 ## Summon families: the host runtime at depth 0, mini summons when grafted (decision 16).
 const SUMMONS := ["SummonVolcano", "SummonGolem", "SummonHive", "MeteorCall"]
 var _token := RegEx.new()
@@ -27,6 +30,9 @@ func _init(spec_path: String = "") -> void:
 	assert(data is Dictionary, _t("spec_load", {"path": spec_path}))
 	spec = data
 	blessing = preload("res://scripts/data_override.gd").load_json("res://data/structures_v1.json").get("blessing", {})
+	var problems := validate_spec()
+	if not problems.is_empty():
+		push_error("Invalid rune catalog %s: %s" % [spec_path, "; ".join(problems)])
 	for rid in spec.runes:
 		_index_rune(rid, spec.runes[rid])
 	for cid in spec.carriers:
@@ -101,7 +107,43 @@ func validate_rune_def(rune_id: String, r: Dictionary) -> Array[String]:
 		for op_key in a.get("ops", []):
 			if not r.ops.has(op_key):
 				errs.append("%s.%s: unknown op '%s'" % [rune_id, str(a.id), str(op_key)])
+	errs.append_array(_catalog_errors(rune_id, r))
 	return errs
+
+
+static func _check_families(value: Variant, path: String, errors: Array[String]) -> void:
+	if value is Dictionary:
+		if value.has("family"):
+			var family := str(value.family)
+			if family not in SUMMONS and not Combat.has_family(family):
+				errors.append("%s: unknown family '%s'" % [path, family])
+		for key in value:
+			var child = value[key]
+			if child is Dictionary or child is Array:
+				_check_families(child, "%s.%s" % [path, key], errors)
+	elif value is Array:
+		for i in value.size():
+			_check_families(value[i], "%s[%d]" % [path, i], errors)
+
+
+static func _catalog_errors(rid: String, r: Dictionary) -> Array[String]:
+	var errors: Array[String] = []
+	for key in r.ops:
+		_check_families(r.ops[key], "%s.ops.%s" % [rid, key], errors)
+	for a in r.abilities:
+		var path := "%s.%s" % [rid, a.get("id", "?")]
+		var graft: Dictionary = a.get("graft", {})
+		for key in graft.get("ops", {}):
+			_check_families(graft.ops[key], "%s.graft.ops.%s" % [path, key], errors)
+		for key in graft:
+			if key != "ops":
+				_check_families(graft[key], "%s.graft.%s" % [path, key], errors)
+		# Extensions without V4 projections can still be used as attack runes.
+		if a.has("v4"):
+			var error := SupportData.operator_error(path, a)
+			if not error.is_empty():
+				errors.append(error)
+	return errors
 
 
 func validate_spec() -> Array[String]:
@@ -245,7 +287,11 @@ func _parse_node(ctx: Dictionary) -> Dictionary:
 func validate(n: Dictionary) -> Dictionary:
 	if not spec.runes.has(n.get("rune", "")):
 		return _error("unknown_rune", str(n.get("rune", "")))
+	SlotMigrations.node(n, spec.get("ability_migrations", {}))
 	var r: Dictionary = spec.runes[n.rune]
+	var catalog_errors := _catalog_errors(n.rune, r)
+	if not catalog_errors.is_empty():
+		return _error("catalog", "; ".join(catalog_errors))
 	if n.has("blessed") and not n.blessed is bool:
 		return _error("syntax", "invalid blessing marker")
 	if n.has("root_replacement") and n.root_replacement != null:
@@ -483,7 +529,7 @@ func slot_ctx(h: Dictionary, carrier: String, p: Dictionary) -> Dictionary:
 					return out
 			out.rate = rate * maxf(1.0, n) * float(pv.success)
 			out.targets = maxf(1.0, n * float(pv.success))
-		"impact_area":
+		"impact_area", "decompression_splash":
 			var t := area_targets(float(p.get("r", p.get("nova_r", p.get("slam_r", 0.5)))))
 			out.rate = rate * t
 			out.targets = t
@@ -518,7 +564,7 @@ func contacts_per_trigger(family: String, p: Dictionary) -> float:
 			c = maxf(1.0, 2.0 * float(p.get("route_radius", 0.0)) * float(pv.get("route_density", 1.0)))
 		"PathStream":
 			c = maxf(1.0, float(p.get("length", 0.0)) * float(pv.get("route_density", 1.0)) * float(pv.success))
-		"AreaImpact", "Ring", "ExpandingRing":
+		"AreaImpact", "Ring", "ExpandingRing", "Decompression":
 			c = area_targets(float(p.get("r", 0.5)))
 		"SpawnFragments":
 			c = float(p.get("n", 1)) * float(pv.success)
@@ -1116,7 +1162,10 @@ func _compile_graft(n: Dictionary, r: Dictionary, stats: Dictionary, a: Dictiona
 	else:
 		var defs: Array = []
 		for key in g.ops:
-			defs.append(_bind(g.ops[key], stats, element))
+			# User 2026-11-24: a grafted STATUS keeps its own element (burn stays fire, wet stays water) — it is not
+			# re-coloured by the host; other payloads (hits, fields, forks) still inherit the host element.
+			var el_k: String = str(r.element) if str(g.ops[key].get("family", "")) == "ApplyStatus" else element
+			defs.append(_bind(g.ops[key], stats, el_k))
 		var info := pressure_mult(defs, host, native, depth, int(n.grade), host_grade)
 		info["node"] = path
 		var i := 0
@@ -1149,7 +1198,7 @@ func _compile_graft(n: Dictionary, r: Dictionary, stats: Dictionary, a: Dictiona
 	var kids: Array = n.grafts.get(a.id, [])
 	if not kids.is_empty():
 		var nested_owner = owner
-		if owner != null and owner.family == "ApplyStatus" and str(g.mode) != "transform" and str(a.slot) == "event":
+		if bool(g.get("inline_grafts", false)) or (owner != null and owner.family == "ApplyStatus" and str(g.mode) != "transform" and str(a.slot) == "event"):
 			nested_owner = null
 		var sh := _slot_host(host, a, nested_owner, out, depth)
 		sh["element"] = element
@@ -1287,8 +1336,8 @@ func gde(g: int) -> String:
 	return _t("grade_early" if g <= 2 else "grade_late", {"grade": g})
 
 func _f(x: float) -> String:
-	var nearest := float(_fixed(x, 0))
-	var s := _fixed(x, 1) if absf(x - nearest) > 1e-6 else str(int(nearest))
+	var s := _fixed(x, 3).rstrip("0").rstrip(".")
+	if s == "-0": s = "0"
 	return s.replace(".", _locale.decimal)
 
 func _pct(x: float) -> String:
@@ -1309,7 +1358,12 @@ func describe(text_or_compiled: Variant) -> String:
 
 func _tmpl(r: Dictionary, g: int) -> Dictionary:
 	var t: Dictionary = {"freeze_immunity": _f(float(spec.statuses.cold.get("reapply_immunity_s", 0.0)))}
+	var wet_head: Dictionary = spec.statuses.get("wet", {}).get("head", {})
+	t["wet_head_step_s"] = _f(float(wet_head.get("step_s", 0.5)))
+	t["wet_head_cap"] = int(wet_head.get("cap", 5))
 	var stats := grade_stats(r, g)
+	if stats.has("life"):
+		t["decay_s"] = _f(float(stats.life) * float(spec.summon_decay.stretch))
 	for k in stats:
 		var v = stats[k]
 		var numeric: bool = v is int or v is float or v is bool
@@ -1320,6 +1374,17 @@ func _tmpl(r: Dictionary, g: int) -> Dictionary:
 			t[k + "_pct"] = _pct(float(v))
 	for key in r.ops:
 		var op: Dictionary = r.ops[key]
+		for parameter in op:
+			var value = op[parameter]
+			# grade references ("$bite_s") resolve from this grade's stats (4 Dec: hive's bite interval read "?")
+			if value is String and str(value).begins_with("$") and stats.has(str(value).substr(1)):
+				var ref = stats[str(value).substr(1)]
+				if ref is int or ref is float:
+					value = ref
+			if value is int or value is float:
+				var field := "op_%s_%s" % [key, parameter]
+				t[field] = _f(value)
+				t[field + "_pct"] = _pct(value)
 		if op.family == "AreaImpact" and (op.frac is float or op.frac is int):
 			t[key + "_frac_pct"] = _pct(float(op.frac) * float(spec.coefficients.get("area_secondary_damage", 1.0)))
 	return t
@@ -1422,6 +1487,13 @@ func _same_locale_schema(reference: Variant, candidate: Variant) -> bool:
 			if not candidate.has(key) or not _same_locale_schema(reference[key], candidate[key]):
 				return false
 		return true
+	if reference is Array:
+		if not candidate is Array or reference.size() != candidate.size():
+			return false
+		for i in reference.size():
+			if not _same_locale_schema(reference[i], candidate[i]):
+				return false
+		return true
 	return candidate is String and _fields(reference) == _fields(candidate)
 
 func _lookup(parts: Array) -> String:
@@ -1467,14 +1539,15 @@ func presentation_index(ops: Array) -> Dictionary:
 func story_trigger(a: Dictionary, ops: Array) -> String:
 	return RuneDescribe.story_trigger(self, a, ops)
 
-func node_story(n: Dictionary, path: String, by_path: Dictionary) -> String:
-	return RuneDescribe.node_story(self, n, path, by_path)
+func node_story(n: Dictionary, path: String, by_path: Dictionary, host_rune := "", host_ability: Dictionary = {}) -> String:
+	return RuneDescribe.node_story(self, n, path, by_path, host_rune, host_ability)
 
 func _branch_story(n: Dictionary, a: Dictionary, path: String, by_path: Dictionary) -> String:
 	return RuneDescribe.branch_story(self, n, a, path, by_path)
 
-func ability_result(ability_id: String, path: String, by_path: Dictionary) -> String:
-	return RuneDescribe.ability_result(self, ability_id, path, by_path)
+func ability_result(ability_id: String, path: String, by_path: Dictionary,
+		host_rune := "", host_ability: Dictionary = {}) -> String:
+	return RuneDescribe.ability_result(self, ability_id, path, by_path, host_rune, host_ability)
 
 func ability_story(text_or_compiled: Variant, ability_id: String) -> String:
 	return RuneDescribe.ability_story(self, text_or_compiled, ability_id)

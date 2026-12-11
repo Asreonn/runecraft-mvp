@@ -1,123 +1,59 @@
 extends RefCounted
-## Bottom-left Selected Tower Card (440x320, kit_v1.py:bl_tower & summary_r8_1_zanaat.png / summary_r8_8_kule_mimari.png):
-## - Positioned at (24, 1080 - 24 - 8 - 320 = 728), face 440x320 + 8px bottom stone depth -> bottom edge 1056.
-## - Left column: 96x96 hero octagonal tower emblem in rarity color + grade beads, Cinzel 22 tower name,
-##   colored rarity subtitle, clean 2-column stats (Damage/Rune x, Attacks/s, Range/Real).
-## - Right side: Live mini nested radial rune tree connected via golden elbow line from hero emblem to
-##   interactive sock_slot (center) + grafted donor octagonal sockets around the dark carved ring + compact unsocket/policy bar.
-## - Bottom row: two crisp full-width Rune Language buttons: DETAYLAR (188x40) + SAT · N (188x40).
+## Selected tower presentation. The shared shell still hosts the camp and enemy inspectors.
 
 const S := preload("res://ui/style.gd")
 const V8 := preload("res://ui/style_v8.gd")
 const UISkin := preload("res://ui/skin.gd")
-const Slot := preload("res://ui/slot.gd")
-const Icon := preload("res://ui/rune_icon.gd")
 const RU := preload("res://ui/rune_ui.gd")
 const T := preload("res://ui/i18n.gd")
 const HW := preload("res://ui/hud_widgets.gd")
 const DamagePanel := preload("res://ui/damage_panel.gd")
-
-const CARD_W := RU.BL_W
-const CARD_H := RU.BL_H
-const LEFT_W := 190.0
-const NAME_MAX_FONT := 21
-const NAME_MIN_FONT := 14
 const Fx := preload("res://ui/ui_fx.gd")
+const Kit := preload("res://ui/f2d.gd")
+const Parts := preload("res://ui/f2d_controls.gd")
+const Tokens := preload("res://ui/tokens.gd")
+const V3 := preload("res://ui/hudv3_parts.gd")
+
+## HUD v3 (user 30 Nov: "too big for a small detail panel; the proportions are good"): the same card laid out natively
+## at 340×256 (was 420×316) — granite body, 76 px portrait well, 72 px body render, all art 1:1.
+const CARD_W := 360.0     # 30 Nov round 3: airier (user: "too cramped — open it up without growing it much")
+const CARD_H := 282.0
 
 var hud
 var content: Control
 var margin: MarginContainer
+var inspector_background: Panel
 var _hero_slot: Control
+var _body: TextureRect
+var _halo: TextureRect
+var _beads: TextureRect
+var _lintel: Panel
+var _body_material: ShaderMaterial
+var _portrait_key := ""
 var class_label: Label
 var rarity_label: Label
-var _stat_rows: Array = []          # [[key_lbl, val_lbl], ...]
-var _mini_tree: Control
+var _stat_rows: Array = []
 var remove_btn: Button
 var details_btn: Button
 var sell_btn: Button
 var policy_btn: Button
 
 
-class HeroTowerSlot extends Control:
-	var game
-	var item = null
-
-	func _init(g) -> void:
-		game = g
-		custom_minimum_size = Vector2(88, 88)
-		size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		mouse_filter = Control.MOUSE_FILTER_STOP
-
-	func set_item(n) -> void:
-		item = n
-		queue_redraw()
-
+class CornerSocket extends "res://ui/slot.gd":
 	func _draw() -> void:
-		if item == null or size.x < 8.0 or size.y < 8.0:
-			return
-		var r := Rect2(Vector2.ZERO, size.round())
-		Icon.draw(self, Icon.slot_well_rect(r), item, game, false, 0.0, Callable(), r)
-
-
-class MiniRuneRing extends Control:
-	var game
-	var tower = null
-	var hub_center := Vector2(102, 92)
-
-	func _init(g) -> void:
-		game = g
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _draw() -> void:
-		var c := hub_center
-		var r := 54.0
-		# Golden connector elbow from the left 88px tower emblem to the mini rune tree (kit_v1.py:3193)
-		var elbow := PackedVector2Array([Vector2(-114, 44), Vector2(14, 44), Vector2(c.x - 24.0, c.y - 24.0)])
-		draw_polyline(elbow, Color("#141520"), 7.0, true)
-		draw_polyline(elbow, Color("#F2C14E"), 2.2, true)
-		# Dark carved ritual ring + inner groove
-		draw_arc(c, r, 0.0, TAU, 56, Color("#141520"), 14.0, true)
-		draw_arc(c, r, 0.0, TAU, 56, Color("#1B1D2A"), 10.0, true)
-		draw_arc(c, 32.0, 0.0, TAU, 36, Color("#4A4655", 0.65), 1.4, true)
-		for i in 8:
-			var a := deg_to_rad(float(i) * 45.0 + 22.5)
-			var dp := c + Vector2.from_angle(a) * 32.0
-			draw_colored_polygon(PackedVector2Array([dp + Vector2(0, -2.0), dp + Vector2(2.0, 0), dp + Vector2(0, 2.0), dp + Vector2(-2.0, 0)]), Color("#7FE3F0", 0.75))
-		var rune = tower.rune if tower != null and is_instance_valid(tower) else null
-		if rune == null or not game.spec.runes.has(rune.rune):
-			return
-		var abilities: Array = game.spec.runes[rune.rune].abilities
-		var n := abilities.size()
-		for i in n:
-			var ab: Dictionary = abilities[i]
-			var locked: bool = int(ab.grade) > int(rune.grade)
-			var ang := -PI * 0.5 + TAU * float(i) / float(n)
-			var pt := c + Vector2.from_angle(ang) * r
-			var donors: Array = rune.get("grafts", {}).get(ab.id, [])
-			var scol: Color = Color("#4A4655") if locked else (Color(S.FAMILY_TINT.get(str(donors.back().rune), RU.RUNE)) if not donors.is_empty() else Color("#7FE3F0", 0.85))
-			var dir := Vector2.from_angle(ang)
-			draw_line(c + dir * 28.0, pt - dir * 16.0, Color("#141520"), 4.5, true)
-			draw_line(c + dir * 28.0, pt - dir * 16.0, scol, 1.8, true)
-			var sr := 14.0 if locked else 18.0
-			var out_r := Rect2(pt - Vector2(sr + 1.5, sr + 1.5), Vector2((sr + 1.5) * 2.0, (sr + 1.5) * 2.0))
-			var col_r := Rect2(pt - Vector2(sr, sr), Vector2(sr * 2.0, sr * 2.0))
-			RU.draw_oct_poly(self, out_r, out_r.size.x * Icon.OUTER_CHAMFER, Color("#141520"))
-			RU.draw_oct_poly(self, col_r, col_r.size.x * Icon.OUTER_CHAMFER, RU.FIELD_ALT if locked else RU.FIELD_LIT)
-			if not donors.is_empty():
-				var d = donors.back()
-				var sock := Rect2(pt - Vector2(13, 13), Vector2(26, 26))
-				Icon.draw_rune_socket(self, sock, d, false, 0.0, Icon.RUNE_ICON_RATIO, false)
-			else:
-				# User 2026-11-22: the mechanic icons were gone — every socket shows its ability's own glyph again (family
-				# tint when open, muted when locked, with a small lock pip) instead of a generic "+" / lock.
-				var glyph := UISkin.tex("icon_ab_" + str(ab.id))
-				var fam := Color(S.FAMILY_TINT.get(str(rune.rune), RU.RUNE))
-				if not locked:
-					RU.draw_oct_poly(self, Rect2(pt - Vector2(12, 12), Vector2(24, 24)), 24.0 * Icon.WELL_CHAMFER, RU.WELL, Color(fam, 0.75), 1.4)
-				var gs := 14.0 if locked else 18.0
-				draw_texture_rect(glyph, Rect2(pt - Vector2(gs, gs) * 0.5, Vector2(gs, gs)), false, Color(S.TEXT_MUTED, 0.45) if locked else fam)
-				if locked:
-					RU.draw_sigil(self, "lock", pt + Vector2(4, 4), 8.0, Color("#B8B2C4"), Color("#141520"), 1.8)
+		var family := "neutral" if node == null else str(node.rune)
+		var frame := Kit.tex("card.tower", "badge_" + family)
+		if frame == null:
+			frame = Kit.tex("card.tower", "badge_neutral")
+		var ink := Tokens.color("color.state.danger") if bad_t > drop_t else Tokens.color("color.rune.cyan")
+		var tint := Color.WHITE.lerp(ink, maxf(drop_t, bad_t) * 0.35)
+		draw_texture_rect(frame, Rect2(Vector2.ZERO, size), false, tint)
+		if node != null:
+			var texture := UISkin.tex("rune_%s_g%d" % [family, node.grade])
+			draw_texture_rect(texture, Rect2(Vector2(3, 3), size - Vector2(6, 6)), false)
+		else:
+			var icon := Kit.icon("ui", "plus", Tokens.color("color.rune.cyan"))
+			draw_texture_rect(icon, Rect2(Vector2(2, 2), size - Vector2(4, 4)), false)
 
 
 func _init(h) -> void:
@@ -125,148 +61,52 @@ func _init(h) -> void:
 
 
 func _tower_card() -> void:
-	hud.tower_card = Control.new()
-	hud.tower_card.name = "TowerCardPanel"
-	hud.tower_card.set_meta("audit_rim", RU.PANEL_RIM.hud)
-	hud.tower_card.anchor_top = 1.0; hud.tower_card.anchor_bottom = 1.0
-	hud.tower_card.offset_left = RU.EDGE
-	hud.tower_card.offset_right = RU.EDGE + CARD_W
-	hud.tower_card.offset_top = -RU.EDGE - CARD_H
-	hud.tower_card.offset_bottom = -RU.EDGE
-	# Shrink toward the bottom-left corner (RU.BL_SCALE). The camp / enemy inspectors change the card height, so the
-	# pivot follows every resize — a fixed pivot pushed a shorter card's bottom edge off screen.
-	hud.tower_card.pivot_offset = Vector2(0, CARD_H)
-	hud.tower_card.scale = Vector2.ONE * RU.BL_SCALE
-	var card: Control = hud.tower_card
+	var card := Control.new()
+	hud.tower_card = card
+	card.set_meta("tip_anchor", true)
+	card.name = "TowerCardPanel"
+	card.set_meta("audit_rim", RU.PANEL_RIM.hud)
+	card.anchor_top = 1.0
+	card.anchor_bottom = 1.0
+	card.offset_left = RU.EDGE
+	card.offset_right = RU.EDGE + CARD_W
+	card.offset_top = -RU.EDGE - CARD_H
+	card.offset_bottom = -RU.EDGE
+	card.pivot_offset = Vector2(0, CARD_H)
 	card.resized.connect(func(): card.pivot_offset = Vector2(0, card.size.y))
-	hud.root.add_child(hud.tower_card)
+	hud.root.add_child(card)
 
-	var bg := Panel.new()
-	bg.add_theme_stylebox_override("panel", V8.box("hud8_tower"))
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_STOP
-	hud.tower_card.add_child(bg)
+	inspector_background = Panel.new()
+	inspector_background.add_theme_stylebox_override("panel", preload("res://ui/hudv3_parts.gd").body_like(V8.box("hud8_tower")))
+	inspector_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	card.add_child(inspector_background)
+	margin = MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 36 if side == "bottom" else 24)
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(margin)
 
-	# Real stone-rim insets: 12px side/top rim + 12px padding = 24; 24px bottom rim+3D depth + 12px padding = 36
-	# so footer buttons (+5px 3D stone depth lip) always have clear dark-well breathing room above the bottom rim.
-	var m := MarginContainer.new()
-	margin = m
-	m.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for k in ["margin_left", "margin_right", "margin_top"]:
-		m.add_theme_constant_override(k, 24)
-	m.add_theme_constant_override("margin_bottom", 36)
-	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud.tower_card.add_child(m)
+	content = Panel.new()
+	content.add_theme_stylebox_override("panel", Kit.box("hudv3.band"))
+	content.size = Vector2(CARD_W, CARD_H)
+	var well := Parts.picture(Kit.tex("hudv3.portrait"), Vector2(76, 76))
+	_place(content, well, Rect2(16, 16, 76, 76))
+	card.add_child(content)
 
-	var root_box := VBoxContainer.new()
-	content = root_box
-	root_box.add_theme_constant_override("separation", 0)
-	m.add_child(root_box)
-
-	# Region 1: Body split (Left: Identity + Stats; Right: Mini Rune Wheel + Utility Bar)
-	var top_split := HBoxContainer.new()
-	top_split.name = "TowerBodyRegion"
-	top_split.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	top_split.add_theme_constant_override("separation", 14)
-	root_box.add_child(top_split)
-
-	# Left identity + 2-column stats (190px wide, clean vertical hierarchy)
-	var left_col := VBoxContainer.new()
-	left_col.custom_minimum_size = Vector2(LEFT_W, 0)
-	left_col.add_theme_constant_override("separation", 2)
-	top_split.add_child(left_col)
-
-	# 88x88 Hero octagonal tower slot (unified RuneIcon renderer — no baked placeholder glyph overlap or double beads)
-	_hero_slot = HeroTowerSlot.new(hud.game)
+	_halo = Parts.picture(Kit.tex("card.tower", "halo_neutral"), Vector2(88, 88))
+	_place(content, _halo, Rect2(10, 10, 88, 88))
+	_body = Parts.picture(null, Vector2(72, 72))
+	_body_material = ShaderMaterial.new()
+	_body_material.shader = preload("res://shaders/f2d_body_portrait.gdshader")
+	_place(content, _body, Rect2(18, 18, 72, 72))
+	_hero_slot = Control.new()
 	_bind_tip(_hero_slot, func(t): return _tower_tip(t))
-	left_col.add_child(_hero_slot)
-	var hero_gap := Control.new()
-	hero_gap.custom_minimum_size = Vector2(0, 10)
-	hero_gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	left_col.add_child(hero_gap)
+	_place(content, _hero_slot, Rect2(16, 16, 76, 76))
+	_beads = Parts.picture(null, Vector2(76, 76))
+	_place(content, _beads, Rect2(16, 16, 76, 76))
 
-	class_label = S.label("", NAME_MAX_FONT, RU.INK, "head")
-	class_label.custom_minimum_size = Vector2(LEFT_W, 26)
-	class_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_bind_tip(class_label, func(t): return _tower_tip(t))
-	left_col.add_child(class_label)
-
-	rarity_label = S.label("", 13, RU.GOOD, "head")
-	rarity_label.visible = true
-	left_col.add_child(rarity_label)
-	# Thin carved divider separates identity from numbers (clear hierarchy, 8px air above & below)
-	var div := ColorRect.new()
-	div.color = Color("#4A4655", 0.55)
-	div.custom_minimum_size = Vector2(LEFT_W, 1)
-	div.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var div_wrap := MarginContainer.new()
-	div_wrap.add_theme_constant_override("margin_top", 8)
-	div_wrap.add_theme_constant_override("margin_bottom", 8)
-	div_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	div_wrap.add_child(div)
-	left_col.add_child(div_wrap)
-
-	# Clean 2-column stats rows (Hasar / Saldırı/sn / Menzil — kit_v1.py:3187)
-	var stats_box := VBoxContainer.new()
-	stats_box.name = "TowerStats2Col"
-	stats_box.add_theme_constant_override("separation", 6)
-	stats_box.mouse_filter = Control.MOUSE_FILTER_STOP
-	stats_box.mouse_entered.connect(func():
-		var t = hud.game.selected_tower
-		if t != null: hud.show_tip(_tower_tip(t), stats_box))
-	stats_box.mouse_exited.connect(func(): hud.hide_tip(stats_box))
-	for i in 3:
-		var r := HBoxContainer.new()
-		r.add_theme_constant_override("separation", 8)
-		r.custom_minimum_size = Vector2(0, 22)
-		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var kl := S.label("", 14, RU.TEXT_DIM, "medium")
-		kl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var vl := S.label("", 14, RU.GOLD if i == 0 else RU.INK, "bold")
-		vl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		r.add_child(kl)
-		r.add_child(vl)
-		stats_box.add_child(r)
-		_stat_rows.append([kl, vl])
-	left_col.add_child(stats_box)
-
-	# Keep hidden tower_info / tower_dps / tower_mana labels alive for tests & tooltips
-	hud.tower_info = S.label("", 13, RU.TEXT_DIM, "medium")
-	hud.tower_info.visible = false
-	left_col.add_child(hud.tower_info)
-	hud.tower_dps = S.label("", 12, RU.GOLD, "bold")
-	hud.tower_dps.visible = false
-	left_col.add_child(hud.tower_dps)
-	hud.tower_mana = S.label("", 12, S.MANA.lightened(0.25), "bold")
-	hud.tower_mana.visible = false
-	left_col.add_child(hud.tower_mana)
-	hud.tower_card.visibility_changed.connect(func():
-		if not hud.tower_card.visible: hud.hide_tip(stats_box))
-
-	# Right column: VBox separating the mini radial rune wheel from the carved utility bar (no arbitrary y offsets)
-	var right_col := VBoxContainer.new()
-	right_col.name = "TowerRightCol"
-	right_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right_col.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right_col.add_theme_constant_override("separation", 10)
-	right_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	top_split.add_child(right_col)
-
-	var right_area := Control.new()
-	right_area.name = "MiniRuneArea"
-	right_area.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right_area.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	right_col.add_child(right_area)
-
-	_mini_tree = MiniRuneRing.new(hud.game)
-	_mini_tree.set_anchors_preset(Control.PRESET_FULL_RECT)
-	right_area.add_child(_mini_tree)
-
-	hud.sock_slot = Slot.new(hud.game, "socket", -1, Vector2(54, 54))
-	hud.sock_slot.hint = "+"
-	hud.sock_slot.position = _mini_tree.hub_center - Vector2(27, 27)
-	hud.sock_slot.size = Vector2(54, 54)
+	hud.sock_slot = CornerSocket.new(hud.game, "socket", -1, Vector2(40, 40))
 	hud.sock_slot.on_click = func(_dbl): hud.show_structure_of("tower")
 	hud.sock_slot.can_drop = func(d):
 		var t = hud.game.selected_tower
@@ -289,132 +129,152 @@ func _tower_card() -> void:
 		Fx.land(hud.fx_layer, hud.sock_slot.get_global_rect().get_center(), rcol, 58.0)
 	hud.sock_slot.drop_hint = func(d):
 		if d.node.has("tower"): return T.t("body_place_hint")
-		return T.t("drop_socket") if hud.game.selected_tower and hud.game.selected_tower.rune == null else T.t("drop_swap")
+		var st = hud.game.selected_tower
+		if st != null and hud.game.store.tower_combine_ok(st, d.node):
+			return T.t("drop_combine", {"g": int(st.rune.grade) + 1, "n": hud.game.combine_fee(int(st.rune.grade))})
+		return T.t("drop_socket") if st and st.rune == null else T.t("drop_swap")
 	hud.sock_slot.tooltip_fn = func(): return hud.tips.tip_for(hud.game.selected_tower.rune if hud.game.selected_tower else null)
-	right_area.add_child(hud.sock_slot)
 
-	# Clean recessed utility bar (flat mini controls with zero 3D-lip overhang inside the pill!)
-	var tool_pill := PanelContainer.new()
-	tool_pill.name = "TowerUtilityPill"
-	tool_pill.custom_minimum_size = Vector2(0, 34)
-	tool_pill.add_theme_stylebox_override("panel", RU.flat_box(RU.WELL, Color("#3A3D52", 0.72), 6, Vector4(8, 4, 6, 4), 1))
-	right_col.add_child(tool_pill)
+	_place(content, hud.sock_slot, Rect2(64, 64, 40, 40))
 
-	var mini_tools := HBoxContainer.new()
-	mini_tools.name = "TowerUtilityRow"
-	mini_tools.alignment = BoxContainer.ALIGNMENT_CENTER
-	mini_tools.add_theme_constant_override("separation", 6)
-	tool_pill.add_child(mini_tools)
+	_lintel = Panel.new()
+	_lintel.name = "TowerNameLintel"
+	_lintel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_lintel.add_theme_stylebox_override("panel", Kit.box("card.tower", "lintel"))
+	_place(content, _lintel, Rect2(112, 18, 232, 36))
+	class_label = Parts.label("", "batch_d.type.tower_name", "color.text.on_light")
+	class_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	class_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	class_label.clip_text = true
+	class_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_bind_tip(class_label, func(t): return _tower_tip(t))
+	_place(_lintel, class_label, Rect2(14, -2, 204, 36))      # inside lintel, lifted 2px for Eczar baseline
+	rarity_label = Parts.label("", "caption", "color.text.secondary")
+	_place(content, rarity_label, Rect2(114, 60, 230, 18))
 
-	hud.tower_name = S.label("", 12, RU.TEXT_DIM, "bold")
-	hud.tower_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hud.tower_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	hud.tower_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hud.tower_name = Parts.label("", "batch_d.type.tower_subline", "color.text.secondary")
 	hud.tower_name.clip_text = true
 	hud.tower_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	mini_tools.add_child(hud.tower_name)
+	_place(content, hud.tower_name, Rect2(114, 79, 230, 22))
 
-	remove_btn = _mini_pill_button(func(t):
-		if hud.game.unsocket(t):
-			Fx.pop(hud.sock_slot, 0.10), func(_t): return T.t("remove"), Vector2(26, 24))
-	remove_btn.name = "RemoveRuneBtn"
-	var rem_ic := RU.sigil_icon("minus", 13.0, RU.INK, RU.GROOVE, 2.8)
-	rem_ic.set_anchors_preset(Control.PRESET_CENTER)
-	rem_ic.offset_left = -6.5; rem_ic.offset_right = 6.5
-	rem_ic.offset_top = -6.5; rem_ic.offset_bottom = 6.5
-	remove_btn.add_child(rem_ic)
-	mini_tools.add_child(remove_btn)
+	var stats := Control.new()
+	stats.name = "TowerStats2Col"
+	_bind_tip(stats, func(t): return _tower_tip(t))
+	_place(content, stats, Rect2(16, 110, 328, 78))
+	for i in 3:
+		var y := 26 * i
+		var key := Parts.label("", "batch_d.type.stat_label", "color.text.secondary")
+		key.add_theme_font_size_override("font_size", 16)
+		var value := Parts.label("", "batch_d.type.stat_value", "color.text.number")
+		value.add_theme_font_size_override("font_size", 18)
+		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		var leader := Parts.picture(Kit.tex("row.stat"), Vector2.ZERO)
+		leader.stretch_mode = TextureRect.STRETCH_TILE      # the dotted leader repeats at 1:1, never scaled
+		_place(stats, leader, Rect2(0, y + 12, 328, 2))
+		_place(stats, key, Rect2(0, y, 328, 26))
+		_place(stats, value, Rect2(0, y, 328, 26))
+		_stat_rows.append([key, value, leader])
+	hud.tower_info = Parts.label("", "caption", "color.text.secondary")
+	hud.tower_dps = Parts.label("", "caption", "color.text.number")
+	hud.tower_mana = Parts.label("", "caption", "color.text.mana")
+	for label in [hud.tower_info, hud.tower_dps, hud.tower_mana]:
+		label.hide()
+		stats.add_child(label)
+	hud.tower_info.size = stats.size
+	card.visibility_changed.connect(func():
+		if not card.visible:
+			hud.hide_tip(stats))
 
-	policy_btn = _mini_pill_button(func(t): _policy_click(t), func(t): return _policy_tip(t), Vector2(68, 24))
+	policy_btn = _button(func(t): _policy_click(t), func(t): return _policy_tip(t))
 	policy_btn.name = "PolicyBtn"
+	Parts.skin_button(policy_btn, "card.tower", "details")
 	policy_btn.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	policy_btn.button_mask = MOUSE_BUTTON_MASK_LEFT | MOUSE_BUTTON_MASK_RIGHT
-	policy_btn.add_theme_font_size_override("font_size", 11)
-	mini_tools.add_child(policy_btn)
+	_place(content, policy_btn, Rect2(16, 192, 104, 28))
 
-	# Region 2: Dedicated Footer Container with clear top spacing & full dark-well containment
-	var footer := MarginContainer.new()
-	footer.name = "TowerFooter"
-	footer.add_theme_constant_override("margin_top", 14)
-	footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root_box.add_child(footer)
+	# 30 Nov (user): one bottom row of three actions — Details · Remove rune · Sell (HBox prevents EN/TR collisions)
+	var actions_row := HBoxContainer.new()
+	actions_row.name = "TowerActionsRow"
+	actions_row.add_theme_constant_override("separation", 6)
+	actions_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(content, actions_row, Rect2(16, 229, 328, 39))
 
-	details_btn = _action("", "stone", func(t): hud.tower_details.open(t), func(_t): return T.t("details_open"))
+	details_btn = _button(func(t): hud.tower_details.open(t), func(_t): return T.t("details_open"))
 	details_btn.name = "TowerDetailsBtn"
-	sell_btn = _action("", "danger", func(t): hud.game.sell_tower(t), func(t): return T.t("sell_refund", {"n": hud.game.economy.tower_refund(t)}))
+	_skin_card_action(details_btn, "secondary", 0.90)
+	details_btn.text = T.t("details_short")
+	actions_row.add_child(details_btn)
+
+	remove_btn = _button(func(t):
+		if hud.game.unsocket(t):
+			Fx.pop(hud.sock_slot, 0.10), func(_t): return T.t("remove"))
+	remove_btn.name = "RemoveRuneBtn"
+	_skin_card_action(remove_btn, "secondary", 1.25)
+	remove_btn.text = T.t("remove_rune")
+	actions_row.add_child(remove_btn)
+
+	sell_btn = _button(func(t): hud.game.sell_tower(t), func(t): return T.t("sell_refund", {"n": hud.game.economy.tower_refund(t)}))
 	sell_btn.name = "TowerSellBtn"
-
-	var actions := HBoxContainer.new()
-	actions.name = "TowerFooterActions"
-	actions.add_theme_constant_override("separation", 14)
-	footer.add_child(actions)
-
-	details_btn.text = RU.upper_tr(T.t("details_short"))
-	details_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	details_btn.custom_minimum_size = Vector2(176, 40)
-	details_btn.add_theme_font_size_override("font_size", 14)
-	actions.add_child(details_btn)
-
-	sell_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sell_btn.custom_minimum_size = Vector2(176, 40)
-	sell_btn.add_theme_font_size_override("font_size", 14)
-	actions.add_child(sell_btn)
+	_skin_card_action(sell_btn, "danger", 0.95)
+	actions_row.add_child(sell_btn)
 
 
-## Crisp flat carved mini-button for compact utility rows (no 3D brick overhang past its recessed pill).
-func _mini_pill_button(act: Callable, tip: Callable, sz: Vector2) -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = sz
-	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var sb_n := RU.flat_box(RU.FIELD_LIT, Color("#5A607A", 0.9), 4, Vector4(6, 2, 6, 2), 1)
-	var sb_h := RU.flat_box(RU.FIELD_LIT.lightened(0.10), RU.GOLD_DIM, 4, Vector4(6, 2, 6, 2), 1)
-	var sb_p := RU.flat_box(RU.WELL, RU.GOLD, 4, Vector4(6, 2, 6, 2), 1)
-	var sb_d := RU.flat_box(Color("#222433", 0.7), Color("#3A3D50", 0.55), 4, Vector4(6, 2, 6, 2), 1)
-	b.add_theme_stylebox_override("normal", sb_n)
-	b.add_theme_stylebox_override("hover", sb_h)
-	b.add_theme_stylebox_override("pressed", sb_p)
-	b.add_theme_stylebox_override("hover_pressed", sb_p)
-	b.add_theme_stylebox_override("disabled", sb_d)
-	b.add_theme_stylebox_override("focus", sb_n)
-	for ck in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(ck, RU.INK)
-	b.add_theme_color_override("font_disabled_color", RU.TEXT_MUTED)
-	b.add_theme_font_override("font", S.font("head"))
-	b.add_theme_font_size_override("font_size", 11)
-	RU.attach_button_fx(b, false)
-	b.pressed.connect(func():
-		var t = hud.game.selected_tower
-		if t != null and is_instance_valid(t): act.call(t))
-	b.mouse_entered.connect(func():
-		var t = hud.game.selected_tower
-		if t != null: hud.show_tip(tip.call(t), b))
-	b.mouse_exited.connect(func(): hud.hide_tip(b))
-	return b
-
-
-func _action(icon: String, kind: String, act: Callable, tip: Callable) -> Button:
-	var b := Button.new()
-	V8.skin_button(b, kind)
-	b.custom_minimum_size = Vector2(36, 36)
-	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	if icon != "":
-		b.icon = UISkin.tex(icon)
-		b.expand_icon = true
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
-		b.add_theme_constant_override("icon_max_width", 18)
-	b.add_theme_font_override("font", S.font("head"))
+func _skin_card_action(b: Button, kind: String, ratio: float) -> void:
+	V3.set_button_kind(b, kind)
+	for st in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+		var sb: StyleBox = b.get_theme_stylebox(st)
+		if sb != null:
+			var dup := sb.duplicate()
+			dup.content_margin_left = 10.0
+			dup.content_margin_right = 10.0
+			b.add_theme_stylebox_override(st, dup)
+	b.add_theme_font_override("font", Tokens.font("button"))
 	b.add_theme_font_size_override("font_size", 14)
+	b.custom_minimum_size = Vector2(0, 39)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.size_flags_stretch_ratio = ratio
+
+
+func _place(parent: Control, node: Control, bounds: Rect2) -> void:
+	parent.add_child(node)
+	node.position = bounds.position
+	node.size = bounds.size
+
+
+func _portrait(t, rarity: String) -> void:
+	var family: String = "neutral" if t.rune == null else str(t.rune.rune)
+	var grade := clampi(int(t.body_grade), 1, 5)
+	var key := "%s_g%d" % [str(t.body_id), grade]
+	var portrait_key := key + "/" + family + "/" + str(t.tower_class) + "/" + rarity
+	if _portrait_key == portrait_key:
+		return
+	_portrait_key = portrait_key
+	_halo.texture = Kit.tex("card.tower", "halo_" + family)
+	_beads.texture = Kit.tex("hudv3.beads", "g%d" % grade) if t.body_id != "" else null
+	if t.body_id == "":
+		_body.material = null
+		_body.texture = UISkin.tex("icon_cl_" + str(t.tower_class))
+		if _body.texture == null:
+			_body.texture = Kit.icon("ui", "home", Tokens.color("color.text.secondary"))
+		return
+	_body.texture = Kit.tex("portrait.body72", key)
+	_body.material = _body_material
+	_body_material.set_shader_parameter("rune_mask", Kit.tex("portrait.body_mask72", key))
+	var base := Tokens.color("color.rune.cyan")
+	var tint := base if family == "neutral" else Tokens.color("color.element." + family)
+	_body_material.set_shader_parameter("tint_ratio", Vector3(tint.r / base.r, tint.g / base.g, tint.b / base.b))
+
+
+func _button(action: Callable, tip: Callable) -> Button:
+	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.pressed.connect(func():
-		var t = hud.game.selected_tower
-		if t != null and is_instance_valid(t): act.call(t))
-	b.mouse_entered.connect(func():
-		var t = hud.game.selected_tower
-		if t != null: hud.show_tip(tip.call(t), b))
-	b.mouse_exited.connect(func(): hud.hide_tip(b))
+		var tower = hud.game.selected_tower
+		if is_instance_valid(tower):
+			action.call(tower))
+	RU.attach_button_fx(b, false)
+	_bind_tip(b, tip)
 	return b
 
 
@@ -422,13 +282,34 @@ func refresh(t) -> void:
 	var Bodies := preload("res://scripts/bodies.gd")
 	var HT := preload("res://ui/hud_towers.gd")
 	var rarity: String = Bodies.rarity(t.body_id) if t.body_id != "" else t.rarity
-	var item: Dictionary = {"tower": t.body_id, "grade": clampi(int(t.body_grade), 1, 5)} if t.body_id != "" else {"tower": t.tower_class, "rarity": rarity}
-	_hero_slot.set_item(item)
-	class_label.text = RU.upper_tr(HT.body_name(t.body_id)) if t.body_id != "" else RU.upper_tr(T.t("class_" + t.tower_class))
-	_fit_label(class_label, NAME_MAX_FONT, NAME_MIN_FONT, LEFT_W)
-	rarity_label.text = RU.upper_tr(T.t("rarity_" + rarity))
-	rarity_label.add_theme_color_override("font_color", V8.RARITY.get(rarity, S.TEXT))
-	if t.body_id != "":
+	_portrait(t, rarity)
+	class_label.text = RU.upper_tr(t.display_name()) if t.has_method("display_name") else RU.upper_tr(HT.body_name(t.body_id))   # N13
+	_fit_label(class_label, 18, 12, 196)    # 30 Nov: "the name font is too big"
+	var font := class_label.get_theme_font("font")
+	var text_width := font.get_string_size(class_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, class_label.get_theme_font_size("font_size")).x
+	_lintel.size.x = minf(232.0, maxf(120.0, ceilf(text_width) + 36.0))     # 18 px clear space each side (border included)
+	class_label.position = Vector2(12.0, -2.0)
+	class_label.size = Vector2(_lintel.size.x - 24.0, _lintel.size.y)
+	rarity_label.text = RU.upper_tr(HT.body_name(t.body_id)) if t.body_id != "" else RU.upper_tr(T.t("class_" + t.tower_class))   # N13: body under the tower name
+	rarity_label.clip_text = true
+	rarity_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	rarity_label.add_theme_color_override("font_color", Tokens.color("color.rarity." + rarity))
+	if t.body_id != "" and Bodies.role(t.body_id) == "supporter":
+		var reach: float = preload("res://scripts/support/support_data.gd").reach(t.body_id)
+		var potency: float = hud.game.combat.support.potency(t) if hud.game.combat != null and hud.game.combat.get("support") != null else float(Bodies.def(t.body_id).get("potency", 1.0)) * preload("res://scripts/support/support_data.gd").grade_potency(t.body_grade)
+		var power_text := "×" + RU.fmt_dec(potency, 2)
+		var reach_text := T.t("v8_support_reach", {"n": RU.fmt_dec(reach, 1)})
+		_stat_rows[0][0].text = T.t("v8_stat_support_power")
+		_stat_rows[0][1].text = power_text
+		_stat_rows[1][0].text = T.t("v8_stat_coverage")
+		_stat_rows[1][1].text = reach_text
+		_stat_rows[2][0].text = T.t("v8_stat_role")
+		_stat_rows[2][1].text = T.t("role_supporter")
+		hud.tower_info.text = "%s %s\n%s %s\n%s" % [
+			T.t("v8_stat_support_power"), power_text,
+			T.t("v8_stat_coverage"), reach_text,
+			T.t("support_mode_" + str(t.support_mode))]
+	elif t.body_id != "":
 		var row: Dictionary = hud.game.damage_ledger.row(t.tid, "wave")
 		var dmg_val: String = DamagePanel._num(float(row.total))
 		var aps_val: String = RU.fmt_dec(Bodies.aps(t.body_id, t.body_grade), 2)
@@ -460,13 +341,21 @@ func refresh(t) -> void:
 			T.t("v8_stat_power"), pwr_val,
 			T.t("v8_stat_range"), rng_val]
 	remove_btn.disabled = t.rune == null
+	details_btn.text = T.t("details_short")
+	remove_btn.text = T.t("remove_rune")
 	policy_btn.visible = hud.game.policies_open() or t.role() == "supporter"
 	# Supporter: the same button switches Dost/Düşman (the player's only choice; targets are automatic)
 	policy_btn.text = T.t("support_mode_" + str(t.support_mode)) if t.role() == "supporter" else T.t("target_policy_" + str(t.target_policy))
 	_fit_button(policy_btn, 11, 9)
-	sell_btn.text = "%s · %d" % [RU.upper_tr(T.t("sell")), hud.game.economy.tower_refund(t)]
-	_mini_tree.tower = t
-	_mini_tree.queue_redraw()
+	sell_btn.text = "%s · %d" % [T.t("sell"), hud.game.economy.tower_refund(t)]
+	_fit_action_btn(details_btn, 14, 12, 74.0)
+	_fit_action_btn(remove_btn, 14, 12, 108.0)
+	_fit_action_btn(sell_btn, 14, 12, 78.0)
+	for stat in _stat_rows:
+		var start: float = stat[0].get_minimum_size().x + 12.0
+		var finish: float = 328.0 - stat[1].get_minimum_size().x - 12.0
+		stat[2].position.x = start
+		stat[2].size.x = maxf(0.0, finish - start)
 
 
 func _policy_click(t) -> void:
@@ -525,7 +414,7 @@ static func _fit_label(l: Label, max_fs: int, min_fs: int, w: float) -> void:
 	while fs > min_fs and f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > w:
 		fs -= 1
 	l.add_theme_font_size_override("font_size", fs)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > w else TextServer.AUTOWRAP_OFF
+
 
 
 ## Fits a short button label cleanly inside the utility pill without pushing siblings out.
@@ -536,3 +425,11 @@ static func _fit_button(b: Button, max_fs: int, min_fs: int) -> void:
 		fs -= 1
 	b.add_theme_font_size_override("font_size", fs)
 	b.custom_minimum_size.x = clampf(ceilf(f.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x) + 16.0, 62.0, 82.0)
+
+
+static func _fit_action_btn(b: Button, max_fs: int, min_fs: int, max_text_w: float) -> void:
+	var f: Font = b.get_theme_font("font")
+	var fs := max_fs
+	while fs > min_fs and f.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > max_text_w:
+		fs -= 1
+	b.add_theme_font_size_override("font_size", fs)

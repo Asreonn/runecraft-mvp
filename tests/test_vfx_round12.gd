@@ -12,8 +12,6 @@ func run(g, t) -> void:
 	var e = g.enemies.back()
 	e.scale = Vector3.ONE; e.visible = true
 	var skin = v.monitor.skin
-	var meshes: Array = e.model.find_children("*", "MeshInstance3D", true, false)
-	var m: MeshInstance3D = meshes[0]
 	t.context = "vfx_r12/mixed_tick"
 	for combo in [["burn", "poison", "poison", 1.0, 2.0], ["stun", "bleed", "blood", 9.0, 5.0]]:
 		e.st.clear(); e.stun_until = -1.0
@@ -21,16 +19,20 @@ func run(g, t) -> void:
 			if status == "stun": e.stun_until = g.now + 2.0
 			else: e.st[status + "|r12"] = {"left": 2.0, "element": "fire" if status == "burn" else combo[2]}
 		v.monitor._statuses(e, g.now, .12)
+		var m: MeshInstance3D = e.model.find_children("*", "MeshInstance3D", true, false)[0]
 		g.now += .4
 		v.tick(e, combo[2]); skin.step(v.kit.time)
 		t.check(is_equal_approx(float(m.get_instance_shader_parameter("st_mode")), combo[3]), "persistent priority survives " + str(combo))
 		t.check(m.get_instance_shader_parameter("st_tick") == Styles.color(combo[2], "hot"), "tick colour belongs to ticking element " + combo[2])
 		t.check(is_equal_approx(float(m.get_instance_shader_parameter("st_tick_mode")), combo[4]), "tick pattern belongs to ticking element " + combo[2])
-		var glyph: Sprite3D = e.get_node("StatusGlyph")
-		t.check(glyph.texture == skin._icon(combo[1]), "mixed tick shows its own glyph")
+		var badges: MeshInstance3D = e.get_node("StatusIcons")
+		var slot: int = skin.badges_of(e).find(combo[1])
+		var ticks: Vector4 = badges.get_instance_shader_parameter("ic_tick")
+		t.check(skin.badges_of(e) == [combo[0], combo[1]], "both statuses keep a badge " + str(combo), str(skin.badges_of(e)))
+		t.check(slot == 1 and is_equal_approx(ticks[slot], v.kit.time) and ticks[0] < v.kit.time - 0.01, "mixed tick bounces its own badge only")
 		skin.step(v.kit.time + skin.PULSE_LIFE + .01)
 		t.check(is_zero_approx(float(m.get_instance_shader_parameter("st_pulse"))), "mixed pulse decays")
-		t.check(glyph.texture == skin._icon(combo[0]) and glyph.scale == Vector3.ONE, "persistent glyph returns after tick")
+		t.check(badges.visible and skin.badges_of(e).front() == combo[0], "persistent badge order holds after the tick")
 
 	t.context = "vfx_r12/priority"
 	for statuses in [["blind", "mana_mark"], ["blind", "imprint"], ["stun", "burn"], ["frozen", "stun", "burn"]]:
@@ -54,15 +56,16 @@ func run(g, t) -> void:
 	t.check(is_equal_approx(float(skin.mat.get_shader_parameter("st_time")), v.kit.time), "skin shares the kit clock")
 	g.now += .4; v.tick(e, "fire"); skin.step(v.kit.time)
 	v.set_cosmetics(false)
-	t.check(m.material_overlay == null and not e.get_node("StatusGlyph").visible and not e.get_node("StatusGlyphHalo").visible, "cosmetics off immediately strips overlay, glyph and halo")
+	t.check(e.model == null and not e.get_node("StatusIcons").visible, "cosmetics off immediately strips overlay and badges")
 	t.check(skin._pulse.is_empty() and v.monitor._loops.is_empty(), "cosmetics off clears pulse records and releases native loops")
 	v.tick(e, "poison")
 	t.check(skin._pulse.is_empty(), "ticks while cosmetics are closed cannot queue a later flash")
 	e.st.clear(); v._process(.2)
 	v.set_cosmetics(true); v._process(.13)
-	t.check(m.material_overlay == null and not e.get_node("StatusGlyph").visible, "expired status does not return on reopening")
+	t.check(e.model == null and not e.get_node("StatusIcons").visible, "expired status does not return on reopening")
 	e.st["poison|r12"] = {"left": 2.0, "element": "poison"}; v._process(.13)
-	t.check(m.material_overlay == skin.mat and e.get_node("StatusGlyph").visible, "live status returns through the real monitor step")
+	var live_mesh: MeshInstance3D = e.model.find_children("*", "MeshInstance3D", true, false)[0]
+	t.check(live_mesh.material_overlay == skin.mat and e.get_node("StatusIcons").visible, "live status returns through the real monitor step")
 	g.speed = old_speed; g.paused = old_pause; g.wave_state = old_state
 
 	t.context = "vfx_r12/native_lifetime"
@@ -150,7 +153,7 @@ func run(g, t) -> void:
 				t.check(root.get_node("VortexFunnel").visible and root.global_position.distance_to(g.path_point(anchor) + Vector3(0, .05, 0)) < .001, "funnel stays anchored through life")
 		v.field_end(f); v.kit.clear_all(); v.kit.anims.clear()
 	v.monitor.clear()
-	t.check(skin._carriers.is_empty() and skin._pulse.is_empty() and m.material_overlay == null, "monitor reset also clears all status carriers")
+	t.check(skin._carriers.is_empty() and skin._pulse.is_empty() and e.model == null, "monitor reset also clears all status carriers")
 	g.enemies.erase(e); g.remove_child(e); e.free()
 	g.remove_child(v); v.free()
 	t.finish()

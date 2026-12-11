@@ -34,7 +34,7 @@ func _craft_page(content: Rect2) -> Control:
 	page.add_theme_constant_override("separation", 12)
 	# Region 1 (Fixed): Crafting Wheel + CRAFT / CANCEL action row (never scrolled or pushed outside RightPanel)
 	hud.table = CraftTable.new(hud.game, hud)
-	hud.table.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	hud.table.size_flags_vertical = Control.SIZE_EXPAND_FILL   # 30 Nov (UI_RULES §4): the altar takes the free height
 	page.add_child(hud.table)
 	# Structure API remains available to tools; the full inspector owns the expanded tree.
 	var hidden := Control.new()
@@ -63,7 +63,7 @@ func _craft_page(content: Rect2) -> Control:
 	inv_scroll = ScrollContainer.new()
 	inv_scroll.name = "CraftInventoryScroll"
 	inv_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	inv_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	inv_scroll.size_flags_vertical = Control.SIZE_SHRINK_END   # the inventory sits on the bottom edge, exactly its height
 	inv_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	inv_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	var sb_theme := Theme.new()
@@ -84,6 +84,8 @@ func _craft_page(content: Rect2) -> Control:
 	inv_pad.add_theme_constant_override("margin_bottom", 2)
 	inv_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inv_scroll.add_child(inv_pad)
+	# the scroll is exactly as tall as its content (no scrolling, no empty strip under the artifacts)
+	inv_pad.minimum_size_changed.connect(func(): inv_scroll.custom_minimum_size.y = inv_pad.get_combined_minimum_size().y)
 
 	var inv_stack := VBoxContainer.new()
 	inv_stack.name = "CraftInventoryStack"
@@ -95,7 +97,7 @@ func _craft_page(content: Rect2) -> Control:
 	var runes_sec := VBoxContainer.new()
 	runes_sec.name = "RunesSection"
 	runes_sec.add_theme_constant_override("separation", 6)
-	rune_head = RU.section_head(T.t("runes"), "0 / 24", "prism", 17)
+	rune_head = RU.section_head(T.t("runes"), "0 / 24", "prism", 14)
 	runes_sec.add_child(rune_head)
 	hud.inv_title = HW.title(T.t("runes"), 15)
 	hud.inv_title.visible = false
@@ -117,7 +119,7 @@ func _craft_page(content: Rect2) -> Control:
 		slot.on_drop = func(d): _drop_on_inv(i, d)
 		slot.on_click = func(dbl): _click_inv(i, dbl)
 		slot.drop_hint = func(d): return _inv_hint(i, d)
-		slot.tooltip_fn = func(): return hud.tips.tip_for(hud.game.inventory[i]) + ("\n[color=#8C8590]%s[/color]" % T.t("tip_inv_actions") if hud.game.inventory[i] != null else "")
+		slot.tooltip_fn = func(): return _inv_tip(i)
 		hud.inv_slots.append(slot)
 		hud.inv_grid.add_child(slot)
 	runes_sec.add_child(hud.inv_grid)
@@ -179,13 +181,32 @@ func _drop_on_inv(i: int, d: Dictionary) -> void:
 			hud.game.craft_ungraft(str(d.idx.ability), int(d.idx.index))
 
 
-func _inv_hint(i: int, d: Dictionary) -> String:
+func _inv_tip(i: int) -> String:
+	var here = hud.game.inventory[i]
+	if here == null:
+		return ""
+	var out: String = hud.tips.tip_for(here)
+	if hud.sel_inv >= 0 and hud.sel_inv != i and hud.sel_inv < hud.game.inventory.size():
+		var sel = hud.game.inventory[hud.sel_inv]
+		if Towers.same_item(sel, here) and int(here.grade) < 5:
+			var fee: int = hud.game.combine_fee(int(here.grade))
+			var col := "#FF9EA8" if hud.game.mana < float(fee) else "#9FD6FF"
+			out += "\n[b][color=%s]%s[/color][/b]" % [col, T.t("drop_combine", {"g": int(here.grade) + 1, "n": fee})]
+	return out
+
+
+func _inv_hint(i: int, d: Dictionary) -> Variant:
 	var here = hud.game.inventory[i]
 	match d.src:
 		"inv":
 			var a = hud.game.inventory[d.idx]
 			if Towers.same_item(a, here):
-				return T.t("drop_combine", {"g": int(a.grade) + 1, "n": hud.game.combine_fee(int(a.grade))}) if int(a.grade) < 5 else T.t("drop_max_grade")
+				if int(a.grade) >= 5:
+					return {"text": T.t("drop_max_grade"), "ok": false}
+				var fee: int = hud.game.combine_fee(int(a.grade))
+				var raw: String = T.t("drop_combine", {"g": int(a.grade) + 1, "n": fee})
+				var clean := raw.get_slice("(", 0).strip_edges()
+				return {"text": clean, "cost": fee, "currency": "mana", "ok": hud.game.mana >= float(fee)}
 			return T.t("drop_swap") if here != null else T.t("drop_move")
 		"output":
 			return T.t("drop_take")
@@ -199,6 +220,7 @@ func _inv_hint(i: int, d: Dictionary) -> String:
 
 
 func _click_inv(i: int, dbl: bool) -> void:
+	if not hud.game.guide_gate("inventory"): return
 	if hud.game.selected_body >= 0:
 		hud.game.selected_body = -1
 	if hud.game.inventory[i] == null:

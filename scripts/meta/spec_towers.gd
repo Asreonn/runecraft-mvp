@@ -14,6 +14,7 @@ extends RefCounted
 ##   UT22 single crown keystone: tower cap = max(min_cap, BASE_CAP × tower_cap_mult), rune power ×rune_mult
 ##   UT23 distributed  keystone: ≥ far_tiles from every other tower ×far, any tower ≤ near_tiles ×near
 
+const RoadRoute := preload("res://scripts/world/road_route.gd")
 const BASE_CAP := 10      # UT22: the game has no tower cap; 10 = provisional reference count (F8 measures it)
 
 
@@ -39,8 +40,12 @@ static func castle_tiles(game, t) -> float:
 	return Vector2(w.x, w.z).length() * 0.5
 
 
-static func road_len(game) -> float:
-	return game.wb.curve.get_baked_length() * 0.5
+static func road_len(game, route: Curve3D = null) -> float:
+	return (game.wb.curve if route == null else route).get_baked_length() * 0.5
+
+
+static func _enemy_route(e) -> Curve3D:
+	return e.path if "path" in e and RoadRoute.is_network(e.path) else null
 
 
 ## Rune power multiplier of the tower from its placement (UT15, UT22, UT23).
@@ -83,7 +88,7 @@ static func hit_mult(game, t, e) -> float:
 		e.set_meta("xf_tower", int(t.tid))
 		e.set_meta("xf_at", now)
 	if _has(game, "tower.road_cutter"):
-		var segs: Array = segments(game, t)
+		var segs: Array = segments(game, t, _enemy_route(e))
 		if segs.size() >= 2:
 			var i := _segment_of(segs, float(e.s))
 			var mk := "rc_%d" % int(t.tid)
@@ -93,14 +98,17 @@ static func hit_mult(game, t, e) -> float:
 				m *= _p(game, "tower.road_cutter", "hit", 1.15)
 				game.combat.count("tower.road_cutter")
 	if _has(game, "tower.wide_defense"):
-		var L := road_len(game)
-		if L > 0.0 and int(clampf(float(e.s) / L * 3.0, 0.0, 2.999)) == int(clampf(_own_s(game, t) / L * 3.0, 0.0, 2.999)):
+		var route := _enemy_route(e)
+		var L := road_len(game, route)
+		if L > 0.0 and int(clampf(float(e.s) / L * 3.0, 0.0, 2.999)) == int(clampf(_own_s(game, t, route) / L * 3.0, 0.0, 2.999)):
 			m *= _p(game, "tower.wide_defense", "power", 1.06)
 	return m
 
 
 ## Road position closest to the tower (its "own" place on the road).
-static func _own_s(game, t) -> float:
+static func _own_s(game, t, route: Curve3D = null) -> float:
+	if route != null:
+		return route.get_closest_offset(game.cell_world(t.cell)) * 0.5
 	if t.has_meta("own_s"):
 		return float(t.get_meta("own_s"))
 	var best := 0.0
@@ -117,22 +125,23 @@ static func _own_s(game, t) -> float:
 
 
 ## Road intervals [s0, s1] inside the tower's range, in road order (cached per tower).
-static func segments(game, t) -> Array:
-	if t.has_meta("road_segments"):
-		return t.get_meta("road_segments")
+static func segments(game, t, route: Curve3D = null) -> Array:
+	var key := "road_segments" if route == null else "road_segments_%d" % route.get_instance_id()
+	if t.has_meta(key):
+		return t.get_meta(key)
 	var out: Array = []
 	var r: float = t.range_tiles()
-	var L := road_len(game)
+	var L := road_len(game, route)
 	var s := 0.0
 	var inside := false
 	while s <= L:
-		var p: Vector3 = game.path_point(s)
+		var p: Vector3 = RoadRoute.point(route, s) if route != null else game.path_point(s)
 		var inn := Vector2(p.x * 0.5, -p.z * 0.5).distance_to(Vector2(t.cell)) <= r
 		if inn and not inside: out.append([s, s])
 		if inn: out[-1][1] = s
 		inside = inn
 		s += 0.25
-	t.set_meta("road_segments", out)
+	t.set_meta(key, out)
 	return out
 
 
@@ -146,7 +155,7 @@ static func _segment_of(segs: Array, s: float) -> int:
 static func range_bonus(game, t, e) -> float:
 	if not _has(game, "tower.outer_line"):
 		return 0.0
-	if castle_tiles(game, t) < _p(game, "tower.outer_line", "min_tiles", 6.0) or float(e.s) > road_len(game) * 0.5:
+	if castle_tiles(game, t) < _p(game, "tower.outer_line", "min_tiles", 6.0) or float(e.s) > road_len(game, _enemy_route(e)) * 0.5:
 		return 0.0
 	return _p(game, "tower.outer_line", "range_add", 1.0)
 

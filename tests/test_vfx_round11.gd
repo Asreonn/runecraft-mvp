@@ -73,27 +73,20 @@ func run(g, t) -> void:
 	v.monitor._statuses(e, g.now, .12)
 	t.check(v.fx.filter(func(f): return f.get("node", null) == sroot).is_empty(),
 		"stun expiry releases the orbit record with the loop")
-	# glyph halo: a light plate behind the icon keeps dark cores readable (Claude r10 note)
+	# badges: a dark plate behind a bright icon keeps dark cores readable (Claude r10 note, 26 Kas badges)
 	e.st.clear()
 	e.st["charge|r11"] = {"left": 1.4, "stacks": 1, "element": "electric", "op": {"params": {}}}
 	v.monitor._statuses(e, g.now, .12)
-	var glyph: Sprite3D = e.get_node_or_null("StatusGlyph")
-	var halo: Sprite3D = e.get_node_or_null("StatusGlyphHalo")
-	t.check(glyph != null and glyph.visible, "charge shows its status glyph")
-	t.check(halo != null and halo.visible and halo.pixel_size > glyph.pixel_size and halo.render_priority < glyph.render_priority,
-		"the glyph carries a light halo plate behind the icon")
-	t.check(halo != null and halo.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA and halo.alpha_scissor_threshold <= 0.01,
-		"the halo blends with plain alpha — the 0.5 scissor default would discard it")
-	if glyph != null:
-		t.check(halo != null and halo.visible, "the halo plate is drawn for every glyph carrier")
-	# R11: the glyph tone is the LIGHTENED element tone and a halo plate backs it, so dark
-	# grounds cannot swallow the icon (Claude r10 note on the violet charge glyph).
+	var badges: MeshInstance3D = e.get_node_or_null("StatusIcons")
+	t.check(badges != null and badges.visible and v.monitor.skin.badges_of(e) == ["charge"], "charge shows its status badge")
+	var ctint: Color = badges.get_instance_shader_parameter("ic_tint0")
+	t.check(ctint.get_luminance() >= 0.42 or ctint == Styles.color("electric", "hot"),
+		"a dark-core element badge uses its hot tone", str(ctint))
 	e.st.clear()
 	e.st["bleed|r11"] = {"left": 1.4, "stacks": 1, "element": "blood", "op": {"params": {}}}
 	v.monitor._statuses(e, g.now, .12)
-	var glyph2: Sprite3D = e.get_node_or_null("StatusGlyph")
-	t.check(glyph2 != null and glyph2.modulate.is_equal_approx(Styles.color("blood", "core").lightened(0.15)),
-		"the glyph paints in the lightened element tone, brighter than the raw palette")
+	t.check(badges.get_instance_shader_parameter("ic_tint0") == v.monitor.skin.badge_tint("bleed", "blood"),
+		"the badge paints in the status element tone")
 
 	t.context = "vfx_r11/tick_bond"
 	# REVIEW_10-4: the tick is bound to the status — the skin pulses, the glyph pops, and
@@ -102,11 +95,11 @@ func run(g, t) -> void:
 	e.st["burn|r11"] = {"left": 2.0, "stacks": 3, "element": "fire", "op": {"params": {}}}
 	v.monitor._statuses(e, g.now, .12)
 	var pulses0: int = v.monitor.skin.pulses
-	var glyph_scale0: Vector3 = e.get_node("StatusGlyph").scale
 	v.tick(e, "fire")
 	v.monitor.skin.step(v.kit.time)
 	t.check(v.monitor.skin.pulses > pulses0, "a DoT tick fires the status skin pulse")
-	t.check(e.get_node("StatusGlyph").scale.x > glyph_scale0.x, "the tick pops the overhead status glyph")
+	t.check(is_equal_approx((e.get_node("StatusIcons").get_instance_shader_parameter("ic_tick") as Vector4).x, v.kit.time),
+		"the tick bounces the overhead status badge")
 	g.now += 0.3
 	# R12 (REVIEW_11-8): the tick accent is a documented SMALL accent (measured 0.576 /
 	# 0.576 / 0.518), never the 0.55–0.9 hit contract; every element is measured against

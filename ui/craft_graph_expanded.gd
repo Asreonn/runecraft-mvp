@@ -76,6 +76,7 @@ class ExpandedCanvas extends Control:
 
 
 func setup(g, h) -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	game = g
 	hud = h
 	name = "CraftGraphExpanded"
@@ -87,7 +88,7 @@ func setup(g, h) -> void:
 	frame_panel = Panel.new()
 	frame_panel.name = "CraftExpandedPanel"
 	frame_panel.set_meta("audit_rim", RU.PANEL_RIM.hud)
-	frame_panel.add_theme_stylebox_override("panel", V8.box("hud8_craft_panel"))
+	frame_panel.add_theme_stylebox_override("panel", preload("res://ui/hudv3_parts.gd").body_like(V8.box("hud8_craft_panel")))
 	frame_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(frame_panel)
 
@@ -131,12 +132,12 @@ func setup(g, h) -> void:
 
 	_compact_btn = HW.btn(RU.upper_tr(T.t("craft_compact_btn")), "btn", Vector2(144, 38), "", close)
 	_compact_btn.name = "CraftCompactBtn"
-	_compact_btn.add_theme_font_override("font", S.font("head"))
-	_compact_btn.add_theme_font_size_override("font_size", 13)
+	_compact_btn.visible = false                       # K-Kapat (H25): single top-right X closes the expanded view
 	head.add_child(_compact_btn)
 
-	_close_btn = RU.icon_button("close", Vector2(38, 38), close, T.t("close_hint"))
+	_close_btn = preload("res://ui/hudv3_parts.gd").close_button(close, T.t("close_hint"))
 	_close_btn.name = "CraftExpandedCloseBtn"
+	_close_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_close_btn)
 
 	# Center zoomable/pannable ritual canvas
@@ -252,6 +253,8 @@ func setup(g, h) -> void:
 	_cancel_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	foot.add_child(_cancel_btn)
 
+	if has_meta(&"ui_frame_usec"):
+		remove_meta(&"ui_frame_usec")
 	set_process(false)
 	_layout()
 
@@ -294,6 +297,8 @@ func close() -> void:
 	if _picker != null and _picker.visible:
 		_picker.cancel()
 	Motion.close(self)
+	if has_meta(&"ui_frame_usec"):
+		remove_meta(&"ui_frame_usec")
 	set_process(false)
 	hovered_uid = ""
 	hide_node_tip()
@@ -528,7 +533,7 @@ func _sync_footer() -> void:
 	var fits: bool = game.store.free_slots() >= needed_slots
 	var fee: int = game.craft_fee()
 	var disabled_now: bool = b == null or not has_input or game.craft.output != null or not fits or game.mana < fee
-	RU.update_cost_button(_craft_btn, T.t("craft"), RU.fmt_int(fee), fee > 0, disabled_now)
+	RU.update_cost_button(_craft_btn, T.t("craft"), RU.fmt_int(fee), fee > 0, disabled_now, fee > 0 and game.mana < fee)
 	_cancel_btn.disabled = not game.store.can_clear_table()
 
 	var info := _find_node_info(selected_uid)
@@ -633,7 +638,8 @@ func _on_canvas_input(ev: InputEvent) -> void:
 				graph_canvas.queue_redraw()
 
 
-func _process(dt: float) -> void:
+func _process(_dt: float) -> void:
+	var dt := preload("res://ui/ui_motion.gd").real_delta(self)
 	if not visible:
 		return
 	var dirty := false

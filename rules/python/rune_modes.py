@@ -166,7 +166,7 @@ def host_capabilities(spec: dict, host: dict) -> dict:
         "has_ally_anchor": True,
         "ally_anchor_kind": "summon" if sm is not None else "tower_or_castle",
         "has_damage": carrier in (
-            "projectile_hit", "impact_hit", "entity_attack", "dot_tick", "impact_area",
+            "projectile_hit", "impact_hit", "entity_attack", "dot_tick", "impact_area", "decompression_splash",
             "field", "retarget", "movement", "threshold", "event",
         ),
         "has_link_graph": True,

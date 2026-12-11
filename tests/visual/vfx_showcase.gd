@@ -98,12 +98,20 @@ func _ready() -> void:
 			return
 	seed(3)
 	game = load("res://main.tscn").instantiate()
+	# The capture owns simulation time. An encounter intro in the first two frames can lock fixture building.
+	game.sandbox = true
+	game.set_process(false)
+	game.set_physics_process(false)
 	add_child(game)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_setup_world()
 	_build_catalog()
-	assert(catalog_errors().is_empty(), str(catalog_errors()))
+	var problems := catalog_errors()
+	if not problems.is_empty():
+		push_error("VFX catalogue mismatch: " + str(problems))
+		get_tree().quit(1)
+		return
 	if "--selection-check-only" in a:
 		var selected: Array = catalog.filter(func(row): return matches_capture(row, capture_group, only))
 		print("VFX_SELECTION " + JSON.stringify(selected.map(func(row): return {"group":row.group, "name":row.name})))
@@ -145,6 +153,13 @@ func _setup_world() -> void:
 		e.refresh_visual(game.now, 0.0)
 		game.world_rt.update_enemy(e)
 		e.visible = true
+		# 4 Dec (ENEMIES_V3 §3): live support / drummer are area-aura kinds now (scripts/vfx/enemy_fx.gd); the showcase
+		# keeps exercising the legacy pulse / haste-aura visuals that old saves can still carry
+		if e.kind == "support":
+			e.support = LEGACY_SUPPORT.duplicate()
+			e.support_next_at = -1.0
+		elif e.kind == "mage":
+			e.aura = LEGACY_MAGE_AURA.duplicate()
 		crowd.append(e)
 	var cells: Array = game.wb.buildable.keys()
 	cells.sort_custom(func(x, y): return game.cell_world(x).distance_squared_to(center) < game.cell_world(y).distance_squared_to(center))
@@ -169,6 +184,11 @@ func _target(i: int):
 func _muzzle(i: int) -> Vector3:
 	var t = towers[i % towers.size()]
 	return t.global_position + Vector3(0, t.orbit.position.y, 0)
+
+
+const LEGACY_SUPPORT := {"period": 4.0, "radius": 2.5, "heal_fraction": 0.025, "heal_flat": 0.0, "status_shorten": 0.2,
+	"buff_duration": 2.5, "armor_up": 0.1, "control_resist_up": 0.12}
+const LEGACY_MAGE_AURA := {"type": "haste", "radius": 3, "haste": 0.1}
 
 
 func _enemy(kind: String):
@@ -347,7 +367,7 @@ func _build_catalog() -> void:
 	for el in ELEMENTS + ["shield"]:
 		_add("burst", el, func(i): v.burst(_target(i).global_position, el, 1.0))
 		_add("burst", "contact " + el, func(i): v.damage_number(_target(i), 5.0, el))
-	for s in ["burn", "poison", "bleed", "charge", "cold", "slow", "wet", "lit", "blind", "shred", "mana_mark", "support_buff", "imprint", "prime", "trailing", "haste"]:
+	for s in ["burn", "poison", "bleed", "charge", "cold", "slow", "wet", "lit", "blind", "shred", "mana_mark", "support_buff", "imprint", "prime", "trailing", "haste", "blessed", "marching"]:
 		_add("status", s, func(i):
 			var e = _target(i)
 			e.st[s + "|showcase"] = {"left": 1.4, "stacks": 5, "int": 3, "pct": 0.2, "op": {"params": {}}}
@@ -369,7 +389,7 @@ func _build_catalog() -> void:
 	for kind in ["fire_field", "ash", "ash_crown", "crater"]:
 		_add("field", kind, func(i): _stage_field(kind, i, 1.8))
 	# R13: every single-element and mixed tick gets exactly ONE live target, at both
-	# real camera zooms; its persistent skin/glyph returns after the tick pulse.
+	# real camera zooms; its persistent skin/badge returns after the tick pulse.
 	for pair in [["burn", "fire"], ["poison", "poison"], ["bleed", "blood"], ["charge", "electric"]]:
 		_add("tick", pair[0] + " tick", func(i):
 			var e = _target(i)
@@ -387,6 +407,18 @@ func _build_catalog() -> void:
 			v.monitor._statuses(e, game.now, .12)
 			v.tick(e, pair[2]))
 		catalog.back()["single"] = true
+	# 26 Kas badges: four statuses at once, rings drained to different points, the poison badge bounces on its tick.
+	_add("tick", "four badges + poison tick", func(i):
+		var e = _target(i)
+		var rows := [["burn", "fire", 0.8], ["poison", "poison", 0.35], ["wet", "water", 0.6], ["slow", "ice", 0.95]]
+		for r in rows:
+			e.st[r[0] + "|multi"] = {"left": 2.0, "element": r[1], "op": {"params": {}}}
+		v.monitor._statuses(e, game.now, .12)
+		for r in rows:
+			e.st[r[0] + "|multi"].left = 2.0 * float(r[2])
+		v.monitor._statuses(e, game.now, .12)
+		v.tick(e, "poison"))
+	catalog.back()["single"] = true
 	for cause in ["poof", "ash", "shatter", "melt", "spark", "blood", "crystal"]:
 		_add("death", cause, func(i):
 			var e = _target(i)
@@ -773,15 +805,16 @@ func _tower_evidence(tw) -> Dictionary:
 func _actor_evidence(actor) -> Dictionary:
 	var minimum := Vector3(INF, INF, INF)
 	var maximum := Vector3(-INF, -INF, -INF)
-	for node in actor.model.find_children("*", "MeshInstance3D", true, false):
-		var box: AABB = node.get_aabb()
+	for pair in preload("res://tests/fixtures/visual_scale.gd").mesh_poses(actor):
+		var box: AABB = pair[0].get_aabb()
 		for i in 8:
-			var point: Vector3 = node.global_transform * box.get_endpoint(i)
+			var point: Vector3 = pair[1] * box.get_endpoint(i)
 			minimum = minimum.min(point)
 			maximum = maximum.max(point)
 	var size: Vector3 = maximum - minimum
+	var sc: Vector3 = actor.model.scale if actor.model != null else actor._model_pose.basis.get_scale()
 	return {"eid": actor.eid, "kind": actor.kind, "scale": [actor.scale.x, actor.scale.y, actor.scale.z],
-		"model_scale": [actor.model.scale.x, actor.model.scale.y, actor.model.scale.z],
+		"model_scale": [sc.x, sc.y, sc.z],
 		"world_bounds": [size.x, size.y, size.z], "ground_gap": minimum.y - game.cell_height(actor.cell()),
 		"path_s": actor.s, "visible_actors": crowd.filter(func(e): return e.visible).size()}
 

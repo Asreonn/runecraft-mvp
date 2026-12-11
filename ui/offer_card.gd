@@ -22,7 +22,7 @@ var locked: bool = false:
 
 func setup(value: Dictionary, cost: int, base: bool = false, currency: String = "stones") -> void:
 	preload("res://ui/rune_ui.gd").attach_button_fx(self)
-	focus_mode = Control.FOCUS_NONE   # mouse cards: never keep keyboard focus (Space must pause, AO8)
+	focus_mode = Control.FOCUS_NONE   # mouse cards: never keep keyboard focus (keys must reach the game, AO8)
 	item = value.duplicate(true)
 	card_face = CardV8.new()
 	card_face.name = "CardFace"
@@ -56,6 +56,13 @@ func set_offer_state(sold: bool, reason: String = "") -> void:
 	disabled = sold or reason != ""
 
 func _show_tip() -> void:
+	if hud != null and item.has("tower"):
+		tooltip_text = ""
+		var extra := ""
+		if card_face != null and card_face.get("_blocked_reason") != null and str(card_face._blocked_reason) != "":
+			extra = str(card_face._blocked_reason)
+		hud.tips.show_body_tip(item, self, extra)
+		return
 	if not tooltip_fn.is_valid(): return
 	var text: String = str(tooltip_fn.call())
 	if hud != null:

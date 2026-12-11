@@ -25,7 +25,7 @@ for size in 1920x1080 1280x720 1440x1080 2560x1080 1080x1920; do
     shots="$PWD/tests/artifacts/visual_v1/${suite}-${size}-${lang}"
     mkdir -p "$shots"
     timeout 360 nice -n 10 gamescope --backend headless -w "$width" -h "$height" -- \
-      "${GODOT_BIN:-godot}" --path . --resolution "$size" --script "res://tests/$suite/run_$suite.gd" -- \
+      "${GODOT_BIN:-godot}" --audio-driver Dummy --path . --resolution "$size" --script "res://tests/$suite/run_$suite.gd" -- \
       --lang "$lang" --shots "$shots" > "$log" 2>&1
     cat "$log"
     if rg -q 'SCRIPT ERROR:|Parse Error:|^FAIL ' "$log"; then exit 1; fi

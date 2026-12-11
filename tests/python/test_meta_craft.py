@@ -64,6 +64,15 @@ class Craft(unittest.TestCase):
         self.assertTrue(has(b, 'poison'))
         self.assertEqual(w.stats.get('graft.second_place'), 1)
 
+    def test_second_place_uses_the_localized_radius(self):
+        w = world('fire3{fire_hit:[poison2:poison_tick]}', ['graft.second_place'])
+        w.spec_fx['graft.second_place']['range_tiles'] = 0.25
+        a, b = w.enemies[0], w.enemies[1]
+        hit(w, a)
+        hit(w, a)
+        self.assertFalse(has(b, 'poison'))
+        self.assertEqual(w.stats.get('graft.second_place', 0), 0)
+
     def test_delayed_warning_uc05(self):
         w0 = world('fire3{fire_hit:[meteor3:meteor_strike]}')
         hit(w0, w0.enemies[0])

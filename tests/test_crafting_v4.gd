@@ -13,9 +13,9 @@ const CARRIER := "meteor3=(" + PREPARED + ")"
 const CHAIN := "electric2{chain:[" + CARRIER + ":meteor_strike]}"
 
 const OPERATORS := [
-	["fire3{fire_hit:[water2:wet]}", "ApplyStatus", {"status": "prime", "element": "fire", "consume_on_hit": true}, "op_prime"],
+	["fire3{fire_hit:[water2:wet]}", "ApplyStatus", {"status": "prime", "element": "water", "consume_on_hit": true}, "op_prime"],   # 2026-11-24: statuses keep their element
 	["poison1{poison_tick:[ice5:frost_nova]}", "ExpandingRing", {"carry_status": true}, "op_expanding_ring"],
-	["fire1{fire_hit:[water5:wave]}", "TravelingWave", {"shape": "fan"}, "op_traveling_wave"],
+	["fire1{fire_hit:[water5:pressure_wave]}", "Decompression", {"r": 1.2, "spread_head": 1}, "op_decompression"],
 	["fire1{fire_hit:[golem5:quake_step]}", "TravelingWave", {"shape": "strip"}, "op_traveling_wave"],
 	["fire1{fire_hit:[meteor5:meteor_shower]}", "ScatteredImpacts", {"n": 3}, "op_scattered_impacts"],
 	["fire1{fire_hit:[blood4:rupture]}", "ThresholdCounter", {"threshold": 3, "adapter": "threshold_counter", "element": "fire"}, "op_threshold_counter"],
@@ -77,8 +77,9 @@ func _check_compiler(game, t) -> void:
 				t.check(native_ops.size() == 1 and int(native_ops[0].params.donor_grade) == 5
 					and native_ops[0].params.element == definition.element, "G1 uses donor grade and element " + str(ability.id))
 			else:
+				# 2026-11-24 (user): a grafted status keeps its own element; every other payload is the host's
 				t.check(not owned.is_empty() and native_ops.is_empty() and owned.all(func(op):
-					return op.family not in Describe.SUMMONS and op.params.get("element", "fire") == "fire"),
+					return op.family not in Describe.SUMMONS and op.params.get("element", "fire") == ("fire" if op.family != "ApplyStatus" else op.params.get("element", "fire"))),
 					"G2–G5 carries only host-owned mechanics " + str(ability.id))
 	t.check(count == game.spec.runes.size() * 5, "all registered abilities exercised")
 
@@ -256,16 +257,16 @@ func _check_save(game, t):
 	game.craft = {"base": game.rl.parse("meteor4"), "pending": {}, "output": null, "root_replacement": staged}
 	var name := "v4-%d-%d" % [OS.get_process_id(), Time.get_ticks_usec()]
 	var path: String = t.fixture_dir.path_join(name + ".json")
-	t.check(game.save_game(path), "writes v13 save")
+	t.check(game.save_game(path), "writes a current save")
 	var saved = game.saves.read(path)
-	if not t.check(saved is Dictionary and int(saved.version) == 13, "reads validated v13 save"):
+	if not t.check(saved is Dictionary and int(saved.version) == game.SAVE_VERSION, "reads a validated current save"):
 		return game
 	game = await t.fresh_game()
 	t.check(game.towers.is_empty(), "fresh scene has no source tower")
-	t.check(game.restore(saved), "restores v13 save")
+	t.check(game.restore(saved), "restores the current save")
 	t.check(game.towers.size() == 1 and game.towers[0].tid == serial and game.towers[0].cell == cell
 		and game.towers[0].rune == carrier and game.rl.canonical(game.towers[0].rune) == CARRIER,
-		"v13 restores exactly one tower with the original serial, cell and Mode C recipe")
+		"current save restores exactly one tower with the original serial, cell and Mode C recipe")
 	t.check(game.inventory[0] == carrier and game.craft.get("root_replacement") == staged,
 		"roundtrip preserves Mode C in inventory and table")
 
@@ -487,15 +488,14 @@ func _check_ui(game, t) -> void:
 		"Mode A commit charges the quoted fee for all staged donors")
 	ring.close()
 
-	game.craft.base = game.rl.parse("poison4")
+	game.craft.base = game.rl.parse("fire1")
 	game.inventory[0] = game.rl.parse("water4")
-	t.check(ring.open_for("contagion", 0), "incompatible choice remains inspectable in the picker")
-	ring.select_pick("backflow")
-	t.check(ring.selected_pick == "backflow" and ring._preview_text("backflow").contains(game.rl._t("v4_requires_repeatable_event")),
-		"selection explains why the host trigger cannot repeat")
+	t.check(ring.open_for("fire_hit", 0), "Water pressure ability is inspectable in the picker")
+	ring.select_pick("decompression")
+	t.check(ring.selected_pick == "decompression", "picker selects the new ability ID")
 	ring._confirm_pick()
-	t.check(ring.visible and game.craft.pending.is_empty() and game.inventory[0] == game.rl.parse("water4"),
-		"incompatible confirmation leaves the choice and inventory in place")
+	t.check(not ring.visible and game.craft.pending.get("fire_hit", []).size() == 1
+		and game.craft.pending.fire_hit[0].pick == "decompression", "selected pressure ability is staged")
 	ring.close()
 
 	# Mode C visibility in Floating Rune Inspector (RuneView), CraftGraphLayout, and Expanded Craft Graph
@@ -552,8 +552,9 @@ func _check_text(game, t) -> void:
 		var receiver: Dictionary = game.rl.parse("fire1")
 		var fusion := Describe.craft_mode_summary(game.rl, receiver, "fire_hit", game.rl.parse("blood4"), "rupture")
 		t.check(fusion.ok and str(fusion.summary).contains(game.rl._t("v4_fallback_counter")), lang + " explains counter fallback")
-		var negative := Describe.craft_mode_summary(game.rl, game.rl.parse("poison4"), "contagion", game.rl.parse("water4"), "backflow")
-		t.check(not negative.ok and negative.reason == game.rl._t("v4_requires_repeatable_event"), lang + " explains precise incompatibility")
+		var pressure := Describe.craft_mode_summary(game.rl, receiver, "fire_hit", game.rl.parse("water4"), "decompression")
+		t.check(pressure.ok and game.rl.ability_desc("water", "decompression", 4).contains("35"),
+			lang + " explains capped-head damage")
 		var echo: String = game.rl.rune_summary("fire2{burn:[mana4:mana_echo]}")
 		var cadence: String = game.rl.rune_summary("fire2{burn:[volcano5:heating_crater]}")
 		t.check(not echo.contains("{") and game.rl.locale_keys_used.has("templates.op_tf_echo"), lang + " describes the fresh echo transform")
@@ -598,6 +599,7 @@ func _check_combat_runtime(game, t) -> void:
 	V.hit(game, prime_recipe, es[0])
 	var dmg1: float = es[0].max_hp - es[0].hp
 	t.check(es[0].has("prime") and not es[0].has("wet"), "Mode A water2:wet applies prime and zero wet")
+	game.now += 0.05                          # the next attack: a prime is never consumed in the instant it was applied
 	V.hit(game, prime_recipe, es[0])
 	var dmg2: float = (es[0].max_hp - es[0].hp) - dmg1
 	t.check(V.stat(game, "prime.consume") == 1.0 and absf(dmg2 - dmg1 * 1.25) < 0.05,

@@ -88,13 +88,14 @@ static func step_waves(cb, dt: float) -> void:
 		var lower := maxf(float(w.center_exclude) if ring else 0.0, prev - half_width)
 		var upper := cur + half_width
 		var matches: Array = []
-		for e in cb.alive():
-			if w.hit_eids.has(e.eid):
+		for e in cb.game.enemies:
+			if not _is_alive(e) or w.hit_eids.has(e.eid):
 				continue
 			var d := _wave_distance(w, e.tile_pos() - w.pos)
 			if d >= lower and d <= upper:
 				matches.append([d, e.eid, e])
-		matches.sort_custom(_distance_less)
+		if matches.size() > 1:
+			matches.sort_custom(_distance_less)
 		for row in matches:
 			if cb._epoch(int(w.tower)) != int(w.epoch):
 				break
@@ -134,7 +135,7 @@ static func scattered_impacts(cb, p: Dictionary, P: Dictionary, carry: Array, ta
 			var combat = combat_ref.get_ref()
 			if combat == null or combat._epoch(tw) != epoch:
 				return
-			combat.game.vfx.area(_world_pos(at, 0.05), r, el)
+			combat.game.vfx.area(_world_pos(at, 0.05), r, el, int(p.get("grade", 1)))
 			combat.count("prop.ScatteredImpacts.impact")
 			var candidates: Array = combat.alive().filter(func(e): return (e.tile_pos() - at).length() <= r)
 			var deferred: Array = []
@@ -158,7 +159,7 @@ static func area_impact_v4(cb, p: Dictionary, P: Dictionary, carry: Array, targe
 	var r := float(P.r)
 	var c: Dictionary = cb.child_ctx(ctx, int(ctx.gen) + 1, float(ctx.power) * float(P.get("frac", 0.6)) * scale)
 	var area_carry: Array = carry if float(P.get("frac", 0.0)) > 0.0 or P.get("carry_status", false) else []
-	cb.game.vfx.area(_world_pos(pos, 0.05), r, el)
+	cb.game.vfx.area(_world_pos(pos, 0.05), r, el, int(p.get("grade", 1)))
 	var candidates: Array = []
 	for e in cb.alive():
 		if grounded_only and e.get("airborne") == true:
@@ -211,7 +212,16 @@ static func pierce_v4(cb, p: Dictionary, P: Dictionary, carry: Array, target, po
 	var prev_pos: Vector3 = target.global_position if target != null else _world_pos(origin, 0.6)
 	var subs: Array = p.get("slots", {}).get("pierce", [])
 	var next := 0
-	for k in range(1, int(P.get("n", 1)) + 1):
+	var bm = cb.game.get("mods") if cb.game != null else null
+	var fctx := {"rune": str(p.get("rune", "")), "element": el}
+	var max_n := int(P.get("n", 1))
+	if bm != null and bm.any("v3_rune_pierce_targets"):
+		max_n += int(bm.flat("v3_rune_pierce_targets", fctx))
+	if bm != null and bm.has_entry("v3_light_infinite_pierce", fctx):
+		max_n = 999
+		cb.count("v3.light_infinite_pierce")
+	var cp_mult: float = float(bm.value("v3_chain_pierce_power", 1.0, fctx)) if bm != null and bm.any("v3_chain_pierce_power") else 1.0
+	for k in range(1, max_n + 1):
 		var e = null
 		if directional:
 			while next < matches.size():
@@ -227,7 +237,7 @@ static func pierce_v4(cb, p: Dictionary, P: Dictionary, carry: Array, target, po
 			break
 		visited[e.eid] = true
 		cb.count("prop.Pierce.hit")
-		var c: Dictionary = cb.child_ctx(ctx, int(ctx.gen) + 1, float(ctx.power) * scale * pow(float(P.get("power", 1.0)), k))
+		var c: Dictionary = cb.child_ctx(ctx, int(ctx.gen) + 1, float(ctx.power) * scale * pow(float(P.get("power", 1.0)), k) * cp_mult)
 		c["dir"] = dir
 		var hit_pos: Vector3 = e.global_position
 		cb.game.vfx.link(prev_pos, hit_pos, el, "ışın deler")
@@ -339,6 +349,8 @@ static func _sector_less(a: Array, b: Array) -> bool:
 static func _deliver_hit(cb, deferred: Array, p: Dictionary, tag: String, carry: Array, subs: Array,
 		natives: Array, n, ctx: Dictionary, native_parent: Dictionary, apply_carry := true) -> void:
 	var c := ctx.duplicate(false)
+	if not cb.admit_impact_contact(c, n):
+		return
 	var uid := make_hit_uid(cb, tag, str(p.get("uid", "")), int(n.eid))
 	c["hit_uid"] = uid
 	c["valid_hit_uid"] = uid
@@ -366,6 +378,8 @@ static func _deliver_hit(cb, deferred: Array, p: Dictionary, tag: String, carry:
 			replay_delivery.append_array(merged)
 	if not natives.is_empty() and _is_alive(n):
 		var nc: Dictionary = cb.child_ctx(native_parent, int(native_parent.gen) + 1, float(native_parent.power))
+		nc["impact_group_uid"] = ""
+		nc["impact_group_seen"] = {}
 		nc["dir"] = c.get("dir", Vector2.ZERO)
 		nc["hit_uid"] = uid
 		nc["valid_hit_uid"] = uid

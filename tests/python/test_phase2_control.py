@@ -1,9 +1,11 @@
 """Enemy control traits act identically on durations, slows and force moves."""
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'rules/python'))
 import sim
+import legacy_water
 import resolver
 
 class ControlTraits(unittest.TestCase):
@@ -41,10 +43,51 @@ class ControlTraits(unittest.TestCase):
             self.assertAlmostEqual(e.st[('slow','test')]['left'],10-w.dt)
 
     def test_push_scales_distance(self):
-        op = next(o for o in resolver._walk(resolver.compile_recipe('water3').ops) if o.family == 'ForceMove')
+        op = next(o for o in resolver._walk(legacy_water.compile_recipe('water3').ops) if o.family == 'ForceMove')
         for r in [0,.5,1]:
             w,e,c = self.world(r)
             w.push(e,op,c)
             self.assertAlmostEqual(6-e.x,op.params['dist']*(1-r))
+
+    def test_push_resistance_uses_existing_stacks_and_decays(self):
+        op = next(o for o in resolver._walk(legacy_water.compile_recipe('water3').ops) if o.family == 'ForceMove')
+        w, e, c = self.world(0)
+        dist = op.params['dist']
+        w.push(e, op, c)
+        w.push(e, op, c)
+        self.assertAlmostEqual(6 - e.x, dist * 1.6)
+        self.assertEqual(e.push_stacks, 2)
+        w.t = 1.5
+        w.decay_push_resistance(e)
+        self.assertEqual(e.push_stacks, 1)
+        w.t = 3.0
+        w.decay_push_resistance(e)
+        self.assertEqual(e.push_stacks, 0)
+
+    def test_conductive_water_fire_cannot_hold_enemy_over_four_seconds(self):
+        recipe = 'electric5{conductive:[water5:push,fire5:burn]}'
+
+        def run(multiplier):
+            with patch.dict(sim.SPEC['push_resistance'], distance_multiplier=multiplier):
+                world = sim.World(['electric5'] * 6, hp=1_000_000, count=1, tower_xs=[7] * 6, seconds=12)
+                for tower in world.towers:
+                    tower.hit_ops = legacy_water.compile_recipe(recipe).ops
+                enemy = world.enemies[0]
+                enemy.x = start = 5.0
+                recovered = None
+                for step in range(round(world.seconds / world.dt)):
+                    world.step()
+                    if (step + 1) % round(1.0 / world.dt) == 0 and enemy.x > start + 0.05 and recovered is None:
+                        recovered = round(world.t, 2)
+                self.assertGreater(world.stats['push.without_bleed'], 0)
+                return recovered, enemy.x
+
+        old_recovered, old_end = run(1.0)
+        self.assertIsNone(old_recovered)
+        self.assertLess(old_end, 5.0)
+        recovered, end = run(0.6)
+        self.assertLessEqual(recovered, 4.0)
+        self.assertGreater(end, 10.0)
+
 
 if __name__ == '__main__': unittest.main(verbosity=2)

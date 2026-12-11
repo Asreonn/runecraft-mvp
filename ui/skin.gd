@@ -28,7 +28,21 @@ static func load_png(path: String) -> Image:
 ## The 18 Rune Kit vNext ability glyphs now have their own Penpot exports (02 Icons, 2026-11-22); the borrowed-icon
 ## fallback table is gone.
 
+## 2D Factory icons referenced from data as "f2d:<set>.<name>" (e.g. the run v3 artifact sigils "f2d:artifact.v3_spoils",
+## Claude 2026-12-08). Callers may have prefixed "icon_"; anything before "f2d:" is ignored. Tinted like the legacy
+## pale relic glyphs and cropped tight (the glyph fills the socket like the legacy art) so old and new read as one set.
+const F2D_TINT := Color("#efe6cf")
+
 static func tex(name: String) -> Texture2D:
+	var fi := name.find("f2d:")
+	if fi >= 0:
+		var key := name.substr(fi)
+		if not _tex.has(key):
+			var parts := name.substr(fi + 4).split(".", true, 1)
+			var t: Texture2D = preload("res://ui/f2d.gd").icon_tight(parts[0], parts[1], F2D_TINT) if parts.size() == 2 else null
+			if t == null: push_warning("missing f2d icon: " + key)
+			_tex[key] = t if t != null else ImageTexture.create_from_image(Image.create(4, 4, false, Image.FORMAT_RGBA8))
+		return _tex[key]
 	_audit_requested_texture(name)
 	if not _tex.has(name):
 		if OS.has_environment("RC_TEX_LOG"): print("TEXLOAD ", name)     # Penpot kit audit: which exports the game really uses

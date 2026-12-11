@@ -37,6 +37,7 @@ func run(game, t) -> void:
 				and not program.get("ops", []).is_empty() and program.get("rejected", []).is_empty(),
 				"compile", str(program.get("error", program.get("rejected", [])))):
 			compiled[id] = program
+	_chain_onkill_isolated(game, t)
 	if game.rl.spec.has("v4") and compiled.size() == rows.size():
 		for row in rows:
 			t.context = "crafting_v4_130_matrix/" + str(row.id)
@@ -47,6 +48,28 @@ func run(game, t) -> void:
 	elif not game.rl.spec.has("v4"):
 		print("V4 runtime oracles deferred: mechanics spec has no v4 section")
 	t.finish()
+
+
+## F114 mechanism without the scenario's timing: a chain hop that kills fires the jump-slot OnKill (child event) once
+## per kill; a lethal PRIMARY hit does not (OnKill lives in the hop payload).
+func _chain_onkill_isolated(game, t) -> void:
+	t.context = "crafting_v4_130_matrix/F114_isolated"
+	_reset(game)
+	var program: Dictionary = game.rl.compile_recipe("electric2{chain:[hive2:brood]}")
+	var es := V.enemies(game, 3, 5.6, 0.3, 1000.0)
+	es[1].hp = 1.0
+	es[2].hp = 1.0
+	game.combat.stats.clear()
+	_cast(game, program, es[0])
+	t.check(not es[1].alive and not es[2].alive and V.stat(game, "onkill.trigger") == 2.0 and V.stat(game, "onkill.child_event") == 2.0,
+		"two lethal chain hops fire the jump-slot OnKill twice", str(game.combat.stats))
+	_reset(game)
+	var es2 := V.enemies(game, 3, 5.6, 0.3, 1000.0)
+	es2[0].hp = 1.0
+	game.combat.stats.clear()
+	_cast(game, program, es2[0])
+	t.check(not es2[0].alive and V.stat(game, "onkill.trigger") == 0.0, "a lethal primary hit does not (OnKill is in the hop payload)")
+	_reset(game)
 
 
 func _family(op: Dictionary) -> String:
@@ -173,10 +196,22 @@ func _exercise_matrix(game, t, rows: Array, compiled: Dictionary) -> void:
 					enemies[index].hp = 90.0
 				elif bucket >= 2:
 					enemies[index].hp = 5.0
+		if row.get("seed_wet_head", false):
+			for enemy in enemies:
+				var hp: float = enemy.hp
+				var wet_ops: Array = game.rl.compile_recipe("water2").ops.filter(func(o): return o.family == "ApplyStatus")
+				game.combat.run_event(wet_ops, enemy, enemy.tile_pos(), game.combat.ctx_new(TEST_TOWER))
+				game.combat.tick_statuses(enemy, 2.0)
+				enemy.hp = hp
+			game.combat.stats.clear()
+			game.combat.damage_total = 0.0
 		var baseline_hp: Array = enemies.map(func(e): return float(e.hp))
 		# F008's authored Fork is every third bleed tick; F113's OnKill waits for that DoT to
-		# finish the low-health target. Give these delayed event contracts enough runtime to fire.
-		var sim_frames := 1200 if row.id in ["F008", "F113"] else 300
+		# finish the low-health target. F114's OnKill sits in the chain's jump slot, so only a kill landed BY A HOP
+		# counts: the fixture tower hits 2.1 and its hops 1.5 / 1.0, so the first hop kill of a 5 HP target lands
+		# around 13.7 s — the edge of the 15 s window, lost to small spacing changes (quality pass 2026-11-27 trace;
+		# the mechanism itself is checked in isolation below). Give these delayed event contracts enough runtime.
+		var sim_frames := 1200 if row.id in ["F008", "F113", "F114"] else 300
 		for _frame in sim_frames:
 			tower.step(DT)
 			game.lanes.begin_step()
@@ -243,6 +278,10 @@ func _donor_participated(game, row: Dictionary, compiled_row: Dictionary) -> boo
 			return float(st.get("field.create", 0)) > 0.0 or float(st.get("field.tick", 0)) > 0.0 or float(st.get("field.created_logical", 0)) > 0.0 or not game.combat.fields.is_empty()
 		"ForceMove":
 			return float(st.get("push", 0)) > 0.0 or float(st.get("force_move", 0)) > 0.0 or float(st.get("prop.ForceMove.hit", 0)) > 0.0
+		"HeadReader":
+			return V.stat(game, "water.head_amp") > 0.0
+		"Decompression":
+			return V.stat(game, "water.decompression") > 0.0
 		"Replay":
 			return float(st.get("replay.fire", 0)) > 0.0 or float(st.get("replay.scheduled", 0)) > 0.0
 		"OnDeath":

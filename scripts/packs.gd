@@ -38,9 +38,12 @@ static func valid(pack) -> bool:
 ## reward) now delivers a v2 body item: grade = rolled rarity rank + 1; the body is a random OPEN body whose
 ## fixed rarity matches the rolled rarity, else the nearest lower rarity that has an open body. One shared
 ## implementation; deterministic from the caller's rng. Returns {} when no body is open at all.
-static func roll_body(game, rng: RandomNumberGenerator, rank: int) -> Dictionary:
+static func roll_body(game, rng: RandomNumberGenerator, rank: int, named_pool: Array = []) -> Dictionary:
 	var rarities: Array = Towers.data().rarities.keys()
 	var open: Array = game.unlocks.filter("body", Bodies.pool_ids(game), Bodies.rarity) if game.unlocks != null else Bodies.pool_ids(game)
+	if not named_pool.is_empty():
+		var mapped: Array = named_pool.map(func(id): return str(Bodies.data().legacy_class_map.get(str(id), str(id))))
+		open = open.filter(func(id): return str(id) in mapped)
 	var grade := clampi(rank + 1, 1, int(Bodies.data().max_grade))
 	if game.unlocks != null: grade = game.unlocks.cap_body(grade)      # F4: body grade cap (Grace DT10/DT11)
 	var from := clampi(rank, 0, rarities.size() - 1)
@@ -77,7 +80,7 @@ static func generate(game, run_seed: int, serial: int, pack: Dictionary, extra_o
 	var out := []
 	for i in int(data().sizes[pack.size].shown) + maxi(0, extra_options):
 		var rank := Towers.weighted(rng, weights)
-		var body: Dictionary = roll_body(game, rng, rank)
+		var body: Dictionary = roll_body(game, rng, rank, def.get("pool", []) if str(pack.kind) != "tower_any" else [])
 		if body.is_empty():
 			return []                       # no open body: never promise an undeliverable option
 		out.append(body)

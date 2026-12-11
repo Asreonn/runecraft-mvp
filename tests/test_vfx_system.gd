@@ -121,6 +121,7 @@ func run(g, t) -> void:
 	# mage aura
 	g._spawn("mage", g.camps.camps[0].s)
 	var mage = g.enemies.back()
+	mage.aura = {"type": "haste", "radius": 3, "haste": 0.1}     # legacy haste aura (old saves); live drummers use enemy_fx
 	mage.visible = true
 	mon.step(0.01)
 	t.check(mon._auras.has(mage.eid), "mage haste aura drawn at its true radius")
@@ -197,6 +198,29 @@ static func _scan_layers(node, bad: Array) -> void:
 					var book := str(L.get("tex", ""))
 					if preload("res://scripts/vfx/vfx_styles.gd").flipbook(book).is_empty() or not FileAccess.file_exists("res://assets/vfx/flipbooks/%s.png" % book):
 						bad.append("flipbook " + book)
+				"uber_mesh":
+					var mk := str(L.get("mesh", "shock_ring_band"))
+					var gk_ok := mk.begins_with("gk:") and mk.trim_prefix("gk:") in Kit.GATEKEEPER_MESHES
+					if not (mk in Kit.MESH_KIT_FILES or mk in Kit.MESH_FILES or mk in ["quad", "plane", "sphere"] or gk_ok):
+						bad.append("uber_mesh " + mk)
+					var msk := str(L.get("mask", "mask_ring_soft"))
+					var ns := str(L.get("noise", "noise_cellular"))
+					if not ((msk in Kit.UBER_TEXTURES or msk.begins_with("gk:")) and FileAccess.file_exists(Styles.texture_path(msk))):
+						bad.append("uber_mask " + msk)
+					if not ((ns in Kit.UBER_TEXTURES or ns.begins_with("gk:")) and FileAccess.file_exists(Styles.texture_path(ns))):
+						bad.append("uber_noise " + ns)
+					for extra_tex in ["mv_vel", "secondary_mask", "offset_noise"]:
+						if L.has(extra_tex):
+							var et := str(L[extra_tex])
+							if not FileAccess.file_exists(Styles.texture_path(et)):
+								bad.append("uber_" + extra_tex + " " + et)
+					if L.has("ramp"):
+						var rname := str(L.ramp)
+						var rpath := Styles.ramp_path(rname) if rname.begins_with("gk:") else ("res://assets/vfx/textures/ramps/ramp_%s.png" % rname)
+						if not FileAccess.file_exists(rpath):
+							bad.append("uber_ramp " + rname)
+				"uber_embers", "distort_ring":
+					pass
 				_:
 					bad.append("layer " + str(L.layer))
 		for k in node:

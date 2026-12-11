@@ -7,6 +7,23 @@ static func config() -> Dictionary:
 	return preload("res://scripts/data_override.gd").load_json("res://data/world_v1.json")
 
 
+const ROADS_SMALL_COMPOUND := 1
+const ROADS_STAGE_E := 2
+const ROADS_APPROACH := 3
+
+
+static func road_config(cfg: Dictionary, revision: int) -> Dictionary:
+	if revision < ROADS_SMALL_COMPOUND:
+		return cfg.roads.merged(cfg.roads_legacy, true)
+	return cfg.roads
+
+
+static func start_reveal_radius(cfg: Dictionary, roads: bool, modifiers: Dictionary) -> float:
+	if roads:
+		return float(road_config(cfg, int(modifiers.get("roads_rev", 0))).start_reveal_radius)
+	return float(cfg.start_reveal_radius)
+
+
 ## Path tiles from the castle where wave `n` enters (progress hook: later stages move the entry outward).
 static func entry_distance(cfg: Dictionary, n: int) -> int:
 	var d := 0

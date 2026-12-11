@@ -27,32 +27,35 @@ func run(g, t) -> void:
 			break
 		kit.step(2.0)
 		t.check(kit.anims.is_empty(), action + " returns transient layers to pool")
+	var BodyView := preload("res://scripts/body_view.gd")
 	var tower = t.build(g)
+	var placement: Kit = g.vfx._placement_kit
 	for body_id in ["current", "prism"]:
 		tower.configure_body(body_id, 1)
 		var actual_y: float = tower.orbit.position.y
-		t.check(is_equal_approx(actual_y, 0.864 if body_id == "current" else 1.9008), body_id + " fixture has its authored socket height")
+		var expected_y: float = BodyView.rune_y(body_id, 1) * tower.VIEW_SCALE
+		t.check(is_equal_approx(actual_y, expected_y) and actual_y > 0.5, body_id + " fixture has its authored socket height")
 		for action in ["rune_socket", "rune_unsocket"]:
-			kit.clear_all()
+			placement.clear_all()
 			# Exercise the unchanged gameplay facade: origin identifies the actual tower.
 			g.vfx.event(action, tower.position, "fire")
-			var stones: Array = kit.anims.filter(func(a): return a.kind == "action_stone")
+			var stones: Array = placement.anims.filter(func(a): return a.kind == "action_stone")
 			t.check(stones.size() == 1, body_id + " " + action + " owns one rune stone")
 			if stones.size() == 1:
 				var stone: Dictionary = stones[0]
 				var endpoint: Vector3 = stone.end if action == "rune_socket" else stone.start
 				t.check(endpoint.is_equal_approx(Vector3(0, actual_y, 0)), body_id + " " + action + " reaches the real socket")
-				if action == "rune_socket": kit.step(float(stone.life) * 0.8)
+				if action == "rune_socket": placement.step(float(stone.life) * 0.8)
 				t.check(stone.node.position.is_equal_approx(tower.position + Vector3(0, actual_y, 0)), body_id + " " + action + " mesh endpoint matches the socket")
-	kit.clear_all()
+	placement.clear_all()
 	g.vfx.event("rune_socket", at, "fire", {"socket_y": 2.345, "tower": tower})
-	var explicit: Array = kit.anims.filter(func(a): return a.kind == "action_stone")
+	var explicit: Array = placement.anims.filter(func(a): return a.kind == "action_stone")
 	t.check(explicit.size() == 1 and is_equal_approx(float(explicit[0].end.y), 2.345), "explicit socket_y context is preserved")
-	kit.clear_all()
+	placement.clear_all()
 	g.vfx.event("rune_unsocket", at, "fire", {"tower": tower})
-	var contextual: Array = kit.anims.filter(func(a): return a.kind == "action_stone")
+	var contextual: Array = placement.anims.filter(func(a): return a.kind == "action_stone")
 	t.check(contextual.size() == 1 and is_equal_approx(float(contextual[0].start.y), tower.orbit.position.y), "tool tower context supplies its actual socket")
-	kit.clear_all()
+	placement.clear_all()
 	t.context = "vfx_r4/pooled_state"
 	var loop_mat := kit.flip_mat("flames", "fire", true, 1.0, false, "duo", 1.0, 13.0)
 	var old: MeshInstance3D = kit.take("quad", loop_mat)
@@ -125,6 +128,9 @@ func run(g, t) -> void:
 		g._spawn(kind, g.camps.camps[0].s - 1.0)
 		var actor = g.enemies.back()
 		actor.visible = true
+		if kind == "support":       # legacy pulse visuals (live supports are area auras since 4 Dec)
+			actor.support = {"period": 4.0, "radius": 2.5, "heal_fraction": 0.025, "heal_flat": 0.0, "status_shorten": 0.2, "buff_duration": 2.5, "armor_up": 0.1, "control_resist_up": 0.12}
+			actor.support_next_at = -1.0
 		lab.crowd.append(actor)
 	lab._build_catalog()
 	for camera in ["close", "game"]:

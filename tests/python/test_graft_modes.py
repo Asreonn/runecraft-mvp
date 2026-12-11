@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'rules/python'))
@@ -22,6 +23,33 @@ def flattened(ops):
         yield op
         for children in op.slots.values():
             yield from flattened(children)
+
+
+def dump_recipes(recipes):
+    ART.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='dump-', dir=ART) as run:
+        run_dir = Path(run)
+        inp, out = run_dir / 'recipes.json', run_dir / 'godot.json'
+        inp.write_text(json.dumps(recipes))
+        env = dict(os.environ)
+        for key in ('XDG_DATA_HOME', 'XDG_CACHE_HOME', 'XDG_CONFIG_HOME'):
+            env[key] = str(run_dir / key.lower())
+        lock = Path('/home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock')
+        command = ['flock', '-w', '1200', str(lock), 'timeout', '1200', 'nice', '-n', '10',
+                   os.environ.get('GODOT_BIN', 'godot'), '--headless', '--path', str(ROOT),
+                   '--script', 'res://tests/manual/graft_modes_dump.gd', '--', str(inp), str(out)]
+        proc = subprocess.run(command, capture_output=True, text=True, env=env, timeout=2420)
+        log = proc.stdout + proc.stderr
+        (ART / 'engine.log').write_text(log)
+        if proc.returncode != 0 or any(line.startswith(('ERROR:', 'SCRIPT ERROR:', 'Parse Error:')) for line in log.splitlines()):
+            raise RuntimeError('Godot graft dump failed; see graft_modes/engine.log')
+        actual = json.loads(out.read_text())
+    if not isinstance(actual, dict) or set(actual) != {'picked', 'picked_plus_hit', 'all_open'}:
+        raise ValueError('Godot graft dump has unexpected modes')
+    for mode, rows in actual.items():
+        if not isinstance(rows, dict) or set(rows) != set(recipes):
+            raise ValueError(f'Godot graft dump has unexpected {mode} recipe coverage')
+    return actual
 
 
 def main():
@@ -42,24 +70,7 @@ def main():
         'fire1{fire_hit:[ice1:freeze]}',
     ])
     recipes = sorted(recipes)
-    inp, out = ART/'recipes.json', ART/'godot.json'
-    recipes_json = json.dumps(recipes)
-    # the cached engine dump is only valid for the same recipes AND the current spec/compiler
-    sources = [ROOT/'data/rune_mechanics_v1.json', ROOT/'scripts/rune_lib.gd', ROOT/'scripts/rune_modes.gd']
-    fresh = out.exists() and all(out.stat().st_mtime >= p.stat().st_mtime for p in sources)
-    if not (fresh and inp.exists() and inp.read_text() == recipes_json):
-        inp.write_text(recipes_json)
-        env = dict(os.environ)
-        for key in ('XDG_DATA_HOME', 'XDG_CACHE_HOME', 'XDG_CONFIG_HOME'):
-            env[key] = str(ART/key.lower())
-        lock = next((p for p in (ROOT/'work/locks/godot.lock', ROOT.parent.parent/'locks/godot.lock') if p.exists()), ROOT/'work/locks/godot.lock')
-        command = ['flock', '-w', '1200', str(lock), 'timeout', '180', 'nice', '-n', '10',
-                   os.environ.get('GODOT_BIN', 'godot'), '--headless', '--path', str(ROOT),
-                   '--script', 'res://tests/manual/graft_modes_dump.gd', '--', str(inp), str(out)]
-        proc = subprocess.run(command, capture_output=True, text=True, env=env, timeout=1260)
-        (ART/'engine.log').write_text(proc.stdout + proc.stderr)
-        assert proc.returncode == 0 and 'SCRIPT ERROR' not in proc.stdout + proc.stderr, proc.stdout + proc.stderr
-    actual = json.loads(out.read_text())
+    actual = dump_recipes(recipes)
     failures, totals = [], {}
     try:
         for mode in MODES:

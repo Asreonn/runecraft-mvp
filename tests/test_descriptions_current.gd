@@ -15,6 +15,16 @@ func run(g, t) -> void:
 			var stats: Dictionary = g.rl.grade_stats("ice", grade)
 			var text: String = g.rl.ability_desc("ice", "freeze", grade)
 			t.check(text.contains(g.rl._f(stats.cold_threshold)) and text.contains(g.rl._f(stats.freeze)) and text.contains(g.rl._f(g.spec.statuses.cold.reapply_immunity_s)), "%s ice G%d uses running thresholds, duration and immunity" % [lang, grade])
+		var wet_head: Dictionary = g.spec.statuses.wet.head
+		var head_text: String = g.rl.ability_desc("water", "hydrostatic_head", 3)
+		t.check(head_text.contains(g.rl._f(wet_head.step_s)) and head_text.contains(g.rl._f(float(wet_head.cap))), "%s Water head description uses the shared step and cap" % lang, head_text)
+		var decomp: Dictionary = g.spec.runes.water.ops.decompression
+		var water_g4: Dictionary = g.rl.grade_stats("water", 4)
+		var decomp_text: String = g.rl.ability_desc("water", "decompression", 4)
+		t.check(decomp_text.contains(g.rl._pct(decomp.head_bonus)) and decomp_text.contains(g.rl._pct(decomp.splash_frac)) and decomp_text.contains(g.rl._f(water_g4.decomp_r)), "%s Water decompression description uses shared power and grade radius" % lang)
+		var water_g5: Dictionary = g.rl.grade_stats("water", 5)
+		var wave_text: String = g.rl.ability_desc("water", "pressure_wave", 5)
+		t.check(wave_text.contains(g.rl._f(water_g5.decomp_r)) and wave_text.contains(g.rl._f(water_g5.decomp_spread_head)), "%s Water pressure wave description uses grade radius and spread" % lang)
 		var donor := {"rune": "fire", "grade": 3, "grafts": {}}
 		var c: Dictionary = g.rl.compile_recipe("ice3{freeze:[fire3:fire_trail]}")
 		# vNext: the chooser previews the exact resulting recipe (host binding + trigger pressure), picked mechanic only.

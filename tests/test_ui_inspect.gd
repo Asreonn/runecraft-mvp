@@ -13,7 +13,7 @@ func run(g, t) -> void:
 	g.select_camp(0)
 	g.hud.refresh()
 	t.check(panel.visible and card.visible and not g.hud.card_ui.content.visible and panel.get_parent() == g.hud.card_ui.margin, "camp replaces tower content within the same frame")
-	t.check(panel.title.text == T.t("camp_name", {"n": 1}) and panel.text().contains(T.t("camp_kind_boss")), "camp number, boss and army shown")
+	t.check(panel.title.text == T.t("camp_name", {"n": 1}) and panel.text().contains(T.t("enemy_boss_name")), "camp number, boss and army shown")   # names, not jobs (ENEMIES_V3)
 	t.check(panel.text().contains(T.t("camp_waves_n", {"n": g.camps.inspect(0).waves_left})), "remaining camp waves shown")
 	g._spawn("shielded", g.camps.camps[0].s)
 	var enemy = g.enemies.back()
@@ -46,19 +46,21 @@ func run(g, t) -> void:
 		enemy.frozen_until = g.now + 1.5
 		enemy.stun_until = g.now + 1.0
 		g.hud._update_live(0.0)
-		t.check(panel.visible and card.visible and not g.hud.card_ui.content.visible and panel.title.text == T.t("inspect_enemy_shielded"), lang + " enemy replaces content")
+		t.check(panel.visible and card.visible and not g.hud.card_ui.content.visible and panel.title.text == T.t("enemy_shielded_name"), lang + " enemy replaces content")
 		t.check(panel.text().contains("37 / 100") and panel.text().contains("12 / 50") and is_equal_approx(panel.hp_bar.value, 0.3725) and is_equal_approx(panel.shield_bar.value, 0.25), lang + " live health/shield pools")
-		t.check(panel._labels.armor.text == "%25" and panel._labels.resist.text == "%30" and panel._labels.speed.text == "0.00", lang + " effective armor/resistance and frozen speed")
+		t.check(panel._labels.armor.text == "%25" and panel._labels.resist.text == "%30" and panel._labels.speed.text == _dec(lang, "0.00"), lang + " effective armor/resistance and frozen speed")
 		for status in ["burn", "poison", "cold", "wet", "slow", "shred", "support_buff", "frozen", "stun", "trailing"]:
 			t.check(panel.text().contains(T.t("inspect_status_" + status)), lang + " active " + status)
 		t.check(not panel.text().contains(T.t("inspect_status_blind")), lang + " expired status excluded")
 		enemy.hp = 22.0; enemy.shield = 0.0; enemy.st.clear(); enemy.frozen_until = -1.0; enemy.stun_until = -1.0
 		g.hud._update_live(0.0)
-		t.check(panel.text().contains("22 / 100") and panel._labels.speed.text == "1.10" and not panel.text().contains(T.t("inspect_status_burn")), lang + " live damage, thaw and status expiry without changed signal")
+		t.check(panel.text().contains("22 / 100") and panel._labels.speed.text == _dec(lang, "1.10") and not panel.text().contains(T.t("inspect_status_burn")), lang + " live damage, thaw and status expiry without changed signal")
 		enemy.aura = {"haste": 0.2, "radius": 3.0}
 		enemy.support = {"period": 4.0, "radius": 3.0, "heal_fraction": 0.1, "armor_up": 0.1, "control_resist_up": 0.12}
 		g.hud._update_live(0.0)
-		t.check(panel.text().contains(T.t("inspect_aura", {"n": "20", "radius": "3.0"})) and panel.text().contains(T.t("inspect_support_buff", {"armor": "10", "resist": "12", "seconds": "0.0"})), lang + " aura and support shown")
+		# ENEMIES_V3 (4 Dec): the kind's one-sentence description replaces the old support detail rows
+		var info: Dictionary = preload("res://scripts/enemy_info.gd").info(str(enemy.kind), g, -1, enemy)
+		t.check(panel.text().contains(T.t("inspect_aura", {"n": "20", "radius": _dec(lang, "3.0")})) and panel.text().contains(str(info.desc)), lang + " aura and support shown")
 		enemy.aura = {}; enemy.support = {}
 	T.load_lang(language)
 	g.select_tower(tower); g.hud.refresh()
@@ -97,3 +99,8 @@ func run(g, t) -> void:
 	t.check(g.selected_enemy == null and not card.visible, "load clears transient enemy selection")
 	g.cam.global_transform = camera
 	t.finish()
+
+
+## The inspector writes decimals with the locale separator (TR: comma).
+func _dec(lang: String, s: String) -> String:
+	return s.replace(".", ",") if lang == "tr" else s

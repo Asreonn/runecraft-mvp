@@ -15,11 +15,17 @@ extends Node3D
 @export var edge_margin: float = 0.0
 @export var distance: float = 60.0
 
+var input_gate: Callable
+var intro_lock := false
+signal player_moved
+signal player_zoomed
+
 var yaw_index: int = 0                 # which corner the view looks across (0..3)
 const YAW_OFFSET := PI * 0.25
 
 var _cam: Camera3D
 var _bounds: Rect2
+var min_target_bounds: Rect2 = Rect2()  # G5 / H12: optional guaranteed target reach (v3 strip maps: every camp + 3 tiles)
 var overscroll := 0.0                   # how far past the world edges the view may go (0: never — user, 2026-11-02: the camera never shows outside the world; the 24-tile apron lets castle and path leave the screen)
 var _target: Vector3 = Vector3.ZERO
 var _focus_target: Vector3 = Vector3.ZERO
@@ -79,16 +85,20 @@ func setup(cam: Camera3D, bounds: Rect2, target: Vector3, size: float) -> void:
 func handle_input(ev: InputEvent) -> bool:
 	if not is_instance_valid(_cam):
 		return false
+	if intro_lock:
+		return true
 	if ev is InputEventMouseButton:
 		var button: InputEventMouseButton = ev as InputEventMouseButton
 		if button.button_index == MOUSE_BUTTON_WHEEL_UP or button.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			if button.pressed:
+			if button.pressed and _player_input_allowed():
 				var wheel_factor: float = pow(maxf(zoom_step, 1.001), maxf(button.factor, 0.01))
+				var before := _wanted_size
 				zoom_at(1.0 / wheel_factor if button.button_index == MOUSE_BUTTON_WHEEL_UP else wheel_factor, button.global_position)
+				if not is_equal_approx(before, _wanted_size): player_zoomed.emit()
 			return true
 		if button.button_index == MOUSE_BUTTON_MIDDLE:
 			_dragging = false
-			if button.pressed:
+			if button.pressed and _player_input_allowed():
 				var hit: Variant = screen_to_ground(button.global_position)
 				if hit is Vector3:
 					_dragging = true
@@ -103,13 +113,18 @@ func handle_input(ev: InputEvent) -> bool:
 			return true
 	if ev is InputEventMouseMotion and _dragging:
 		_drag_cursor = (ev as InputEventMouseMotion).global_position
+		var before := _target
 		_apply_view()
+		if not before.is_equal_approx(_target): player_moved.emit()
 		return true
 	if ev is InputEventKey:
 		var key: InputEventKey = ev as InputEventKey
 		var code: int = key.physical_keycode if key.physical_keycode != 0 else key.keycode
-		if key.pressed and not key.echo and (code == KEY_Q or code == KEY_E):
-			rotate_step(-1 if code == KEY_Q else 1)
+		var K := preload("res://scripts/keybinds.gd")
+		if key.pressed and not key.echo and (K.is_action(key, "rot_left") or K.is_action(key, "rot_right")):
+			if _player_input_allowed():
+				rotate_step(-1 if K.is_action(key, "rot_left") else 1)
+				player_moved.emit()
 			return true
 	return false
 
@@ -144,6 +159,8 @@ func _process(dt: float) -> void:
 		_smooth_size = _wanted_size
 	if not _dragging:
 		var axes: Vector2 = _pan_axes()
+		if intro_lock or not axes.is_zero_approx() and not _player_input_allowed(true):
+			axes = Vector2.ZERO
 		var right: Vector3 = Vector3(cos(_yaw), 0.0, -sin(_yaw))
 		var up: Vector3 = Vector3(-sin(_yaw), 0.0, -cos(_yaw))
 		var desired: Vector3 = (right * axes.x + up * (axes.y / sin(_pitch()))) * pan_speed * _cam.size
@@ -159,6 +176,7 @@ func _process(dt: float) -> void:
 			_zoom_anchored = false
 			_focusing = false
 			_target += travel
+			if not axes.is_zero_approx(): player_moved.emit()
 		elif _focusing:
 			var reachable: Vector3 = _clamp_point(_focus_target, minf(_smooth_size, _fit_size()))
 			_target = _target.lerp(reachable, 1.0 - exp(-maxf(pan_accel, 0.0) * real_dt))
@@ -226,6 +244,42 @@ func zoom_at(factor: float, screen_pos: Vector2) -> void:
 		_zoom_anchored = false
 
 
+## The ground-plane angle in screen coordinates at the current animated yaw.
+func ground_direction_angle(direction: Vector3) -> float:
+	var right := Vector3(cos(_yaw), 0.0, -sin(_yaw))
+	var up := Vector3(-sin(_yaw), 0.0, -cos(_yaw))
+	return atan2(-direction.dot(up), direction.dot(right))
+
+
+func _player_input_allowed(silent := false) -> bool:
+	return not input_gate.is_valid() or bool(input_gate.call("camera", {}, not silent))
+
+func begin_intro() -> Dictionary:
+	intro_lock = true
+	_dragging = false
+	_zoom_anchored = false
+	_velocity = Vector3.ZERO
+	var state := {"target": _focus_target if _focusing else _target, "size": _wanted_size,
+		"yaw": _yaw, "yaw_goal": _yaw_goal, "yaw_from": _yaw_from, "yaw_index": yaw_index,
+		"rotate_elapsed": _rotate_elapsed, "rotating": _rotating}
+	_rotating = false
+	return state
+
+func follow_intro(point: Vector3, size: float) -> void:
+	focus(point, size)
+
+func restore_intro(state: Dictionary) -> void:
+	_yaw = state.yaw
+	_yaw_goal = state.yaw_goal
+	_yaw_from = state.yaw_from
+	yaw_index = state.yaw_index
+	_rotate_elapsed = state.rotate_elapsed
+	_rotating = state.rotating
+	focus(state.target, state.size)
+
+func end_intro() -> void:
+	intro_lock = false
+
 func focus(point: Vector3, size: float = -1.0) -> void:
 	_focus_target = Vector3(point.x, 0.0, point.z)
 	_focusing = true
@@ -261,9 +315,10 @@ func screen_to_ground(screen_pos: Vector2, plane_y: float = 0.0) -> Variant:
 
 
 func _pan_axes() -> Vector2:
+	var K := preload("res://scripts/keybinds.gd")
 	var axes: Vector2 = Vector2(
-		float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)),
-		float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)) - float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)))
+		float(K.held("cam_right") or Input.is_physical_key_pressed(KEY_RIGHT)) - float(K.held("cam_left") or Input.is_physical_key_pressed(KEY_LEFT)),
+		float(K.held("cam_up") or Input.is_physical_key_pressed(KEY_UP)) - float(K.held("cam_down") or Input.is_physical_key_pressed(KEY_DOWN)))
 	if edge_margin > 0.0 and DisplayServer.window_is_focused() and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		var mouse: Vector2 = _cam.get_viewport().get_mouse_position()
 		var rect: Rect2 = _cam.get_viewport().get_visible_rect()
@@ -323,6 +378,11 @@ func _clamp_point(point: Vector3, view_size: float) -> Vector3:
 	var high_x: float = _bounds.end.x - ox
 	var low_z: float = _bounds.position.y + oz
 	var high_z: float = _bounds.end.y - oz
+	if min_target_bounds.has_area():
+		low_x = minf(low_x, min_target_bounds.position.x)
+		high_x = maxf(high_x, min_target_bounds.end.x)
+		low_z = minf(low_z, min_target_bounds.position.y)
+		high_z = maxf(high_z, min_target_bounds.end.y)
 	return Vector3(
 		clampf(point.x, low_x, high_x) if low_x <= high_x else _bounds.get_center().x,
 		0.0,

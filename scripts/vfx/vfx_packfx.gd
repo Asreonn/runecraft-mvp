@@ -191,26 +191,32 @@ func release_loop(n: Node3D) -> void:
 	loops_live = maxi(0, loops_live - 1)
 
 
+var _active_clocks: Dictionary = {}
+
 func step(dt: float) -> void:
-	for id in _clocks.keys():
-		var clock: Dictionary = _clocks[id]
-		if not is_instance_valid(clock.node):
-			_clocks.erase(id)
-			continue
-		if not clock.active: continue
-		clock.time += maxf(dt, 0.)
-		var rate: float = maxf(float(kit.game.time_mult()), 0.) if kit.game != null else 1.
-		for particle in clock.particles:
-			particle.speed_scale = rate * float(particle.get_meta("pack_base_speed", 1.))
-		for player in clock.players:
-			if dt > 0.: player.advance(dt)
-			if clock.node.has_meta("loop_key") and not player.is_playing():
-				var clip := "main" if player.has_animation("main") else "open"
-				if player.has_animation(clip):
-					player.play(clip)
-					player.advance(0.)
-		for material in clock.materials:
-			material.set_shader_parameter("pack_time", clock.time)
+	var rate: float = maxf(float(kit.game.time_mult()), 0.) if kit.game != null else 1.
+	if not _active_clocks.is_empty():
+		for id in _active_clocks.keys():
+			var clock: Dictionary = _active_clocks[id]
+			if not is_instance_valid(clock.node):
+				_active_clocks.erase(id)
+				_clocks.erase(id)
+				continue
+			if not clock.active:
+				_active_clocks.erase(id)
+				continue
+			clock.time += maxf(dt, 0.)
+			for particle in clock.particles:
+				particle.speed_scale = rate * float(particle.get_meta("pack_base_speed", 1.))
+			for player in clock.players:
+				if dt > 0.: player.advance(dt)
+				if clock.node.has_meta("loop_key") and not player.is_playing():
+					var clip := "main" if player.has_animation("main") else "open"
+					if player.has_animation(clip):
+						player.play(clip)
+						player.advance(0.)
+			for material in clock.materials:
+				material.set_shader_parameter("pack_time", clock.time)
 	for i in range(_live.size() - 1, -1, -1):
 		var L: Dictionary = _live[i]
 		if kit.time >= float(L.until) or not is_instance_valid(L.node):
@@ -342,17 +348,26 @@ func _set_params(root: Node, param: String, v: Variant) -> void:
 
 
 func _restart(n: Node3D) -> void:
-	var clock: Dictionary = _clocks.get(n.get_instance_id(), {})
+	var id := n.get_instance_id()
+	var clock: Dictionary = _clocks.get(id, {})
 	if not clock.is_empty():
 		clock.active = true
 		clock.time = 0.
+		_active_clocks[id] = clock
+		var rate: float = maxf(float(kit.game.time_mult()), 0.) if kit.game != null else 1.
 		for material in clock.materials: material.set_shader_parameter("pack_time", 0.)
 		for particle in clock.particles:
-			particle.speed_scale = maxf(float(kit.game.time_mult()), 0.) * float(particle.get_meta("pack_base_speed", 1.))
+			particle.speed_scale = rate * float(particle.get_meta("pack_base_speed", 1.))
+			(particle as GPUParticles3D).restart()
+		for player in clock.players:
+			var clip := "main" if player.has_animation("main") else "open"
+			if player.has_animation(clip):
+				player.play(clip)
+				player.seek(0., true)
+				player.advance(0.)
+		return
 	for p in n.find_children("*", "GPUParticles3D", true, false):
 		(p as GPUParticles3D).restart()
-	# Drive the animation directly: vendor play() methods can schedule recursive
-	# animation_finished coroutines which survive parking and duplicate on reuse.
 	for player in n.find_children("*", "AnimationPlayer", true, false):
 		var clip := "main" if player.has_animation("main") else "open"
 		if player.has_animation(clip):
@@ -361,10 +376,18 @@ func _restart(n: Node3D) -> void:
 			player.advance(0.)
 
 
-
 func _park(n: Node3D) -> void:
-	if _clocks.has(n.get_instance_id()): _clocks[n.get_instance_id()].active = false
+	var id := n.get_instance_id()
+	_active_clocks.erase(id)
 	n.visible = false
+	var clock: Dictionary = _clocks.get(id, {})
+	if not clock.is_empty():
+		clock.active = false
+		for p in clock.particles:
+			(p as GPUParticles3D).emitting = false
+		for ap in clock.players:
+			(ap as AnimationPlayer).stop()
+		return
 	for p in n.find_children("*", "GPUParticles3D", true, false):
 		(p as GPUParticles3D).emitting = false
 	for ap in n.find_children("*", "AnimationPlayer", true, false):

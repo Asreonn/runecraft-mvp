@@ -11,8 +11,11 @@ func run(g, t) -> void:
 	hud.select_tab("craft", false)
 	var panel: Rect2 = hud.right_panel.get_global_rect()
 	var menu: Rect2 = hud.menu_button.get_global_rect()
-	t.check(is_equal_approx(craft_tab.get_global_rect().position.x, panel.position.x), "first tab starts at the panel edge")
-	t.check(absf(shop_tab.get_global_rect().end.x - (menu.position.x - hud.TAB_GAP)) <= 1.0, "last tab ends one gap before the menu button", str(shop_tab.get_global_rect()))
+	# HUD v3 + D2 (9 Dec): the tabs sit 8 px inside the 8 px frame groove (x = 16 px inside the panel's left edge),
+	# equal width with 8 px gaps between tabs and before the menu key, all inside the band.
+	var band: Rect2 = hud._top_keys().get_global_rect()
+	t.check(absf(craft_tab.get_global_rect().position.x - (panel.position.x + 16.0)) <= 1.0 and is_equal_approx(band.position.x, panel.position.x), "first tab key sits 16 px inside the panel edge (8 px inside groove)")
+	t.check(menu.position.x - shop_tab.get_global_rect().end.x >= 8.0 and band.encloses(shop_tab.get_global_rect()) and band.encloses(menu), "last tab key ends before the menu key, inside the band", str(shop_tab.get_global_rect()))
 	t.check(is_equal_approx(craft_tab.size.x, shop_tab.size.x), "tabs share the width equally")
 	t.check(craft_tab.get_node("HotkeyBadge").position.x + 20.0 <= craft_tab.size.x, "hotkey badge stays inside its tab")
 
@@ -26,10 +29,16 @@ func run(g, t) -> void:
 	t.check(mp.merchant_ids() == ["castle", "al_test"], "selector lists castle first, then discovered merchants", str(mp.merchant_ids()))
 	t.check(mp._prev.visible and mp._next.visible and mp._dots.get_child_count() == 2, "arrows and pager appear with two merchants")
 	var contents: VBoxContainer = mp._contents
-	t.check(contents.get_child(1).find_child("MerchantRunes7", true, false) != null, "runes come first under the header")
+	var _hdr_i := -1
+	var _run_i := -1
+	for _ci in contents.get_child_count():
+		var _c: Node = contents.get_child(_ci)
+		if _c.name == "MerchantSelector": _hdr_i = _ci
+		if _run_i < 0 and _c.find_child("MerchantRunes7", true, false) != null: _run_i = _ci
+	t.check(_hdr_i >= 0 and _run_i == _hdr_i + 1, "runes come first under the header", str([_hdr_i, _run_i]))
 	mp.cycle(1)
 	var RU := preload("res://ui/rune_ui.gd")
-	t.check(mp.merchant_id == "al_test" and mp.title.text.begins_with(RU.upper_tr(preload("res://ui/i18n.gd").t("merchant_traveling"))), "next arrow switches to the traveling merchant")
+	t.check(mp.merchant_id == "al_test" and RU.upper_tr(mp.title.text).begins_with(RU.upper_tr(preload("res://ui/i18n.gd").t("merchant_traveling"))), "next arrow switches to the traveling merchant")
 	t.check(not mp.singles.get_parent().visible, "castle-only sections hide for a traveling merchant")
 	mp.cycle(1)
 	t.check(mp.merchant_id == "castle", "selector wraps around to the castle")
@@ -54,7 +63,7 @@ func run(g, t) -> void:
 	t.check(packs.size() == 2, "traveling merchant shows its packs", str(packs.size()))
 	for pack in packs:
 		var face = pack.card_face
-		t.check(face.frame.texture == preload("res://ui/style_v8.gd").tex("rune/panel__card__normal") and face.get_node("Layers/KindIcon").texture == preload("res://ui/style_v8.gd").tex("rune/pack__pouch__" + str(pack.pack.quality)), "pack uses the Rune Language layered pack card")
+		t.check(face.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile") and face.get_node("Layers/KindIcon").get_meta("chest") == "tower", "pack uses the HUD v3 tile with its 3D chest render")
 		var pick: Label = face.find_child("PickLine", true, false)
 		t.check(pick != null and pick.get_minimum_size().x <= pick.size.x + 0.5, "pick line fits its carved slot", pick.text if pick != null else "")
 		t.check(face.title_label.get_minimum_size().x <= face.title_label.size.x + 0.5, "pack name fits its plaque", face.title_label.text)

@@ -42,7 +42,7 @@ static func play(parent: Node, quality: String) -> AudioStreamPlayer:
 	player.finished.connect(player.queue_free)
 	# Dummy/muted audio backends may not report finished; bound lifetime independently.
 	var reference: WeakRef = weakref(player)
-	parent.get_tree().create_timer(player.stream.get_length() + 0.2).timeout.connect(func() -> void:
+	parent.get_tree().create_timer(player.stream.get_length() + 0.2, true, false, true).timeout.connect(func() -> void:
 		var remaining: Node = reference.get_ref()
 		if remaining != null:
 			remaining.queue_free())

@@ -54,6 +54,12 @@ func _wallet(t) -> void:
 	t.check(not a.spend("s1", 3, "grace") and a.spend("s1", 2, "grace") and not a.spend("s1", 2, "grace"), "spend needs balance and is idempotent per txn id")
 	t.check(a.balance() == 0 and a.earned() == 2 and a.spent() == 2 and _invariant(a), "earned − spent = balance and equals the ledger")
 	t.check(Account.shared().path == "" if Account.shared_path_override == "" else true, "`--script` processes get a memory shared account (never the player file)")
+	# 10 Dec 2026: a WON run is a final settlement too (the faith tree unlocks, kills credited once)
+	var w = Account.memory()
+	w.data.active_run = {"run_id": "won-run"}
+	var wr: Dictionary = Prog.settle(w, "won-run", 40, "won")
+	t.check("won" in Prog.rules().settlement.final_reasons and Prog.active_run(w) == "" and int(wr.get("credited", 0)) == 40,
+		"won run settles finally and clears the active run", str(wr))
 
 
 func _files(t) -> void:

@@ -1,4 +1,6 @@
 extends Control
+
+const AudioDirector := preload("res://scripts/audio/audio_director.gd")
 ## A rune slot: square well + rune icon on its grade (rarity) light. Drag source and drop target via callbacks.
 ## kind: "inv" | "base" | "graft" | "pending" | "output" | "socket" | "shop"
 
@@ -9,6 +11,7 @@ const Prim := preload("res://ui/ui_primitives.gd")
 const W := preload("res://ui/widgets.gd")
 const S := preload("res://ui/style.gd")
 const Icon := preload("res://ui/rune_icon.gd")
+const RelicSocket := preload("res://ui/relic_socket.gd")
 const UISkin := preload("res://ui/skin.gd")
 const RU := preload("res://ui/rune_ui.gd")
 
@@ -57,6 +60,9 @@ var no_effect: bool = false:
 			queue_redraw()
 var glyph: Texture2D = null           # an icon drawn instead of the rune (ability choices on the graft ring)
 var glyph_tint := Color.WHITE
+## Relic belt (2026-11-27): a glyph slot with a rarity draws the rarity-ringed frame and lit well (same as the
+## reward cards' sockets) instead of the plain armory well, so a relic's tier reads at a glance.
+var rarity := ""
 var locked: bool = false:
 	set(value):
 		if locked != value:
@@ -103,6 +109,7 @@ func set_node(n, sel := false) -> void:
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_process(hover or get_viewport().gui_is_dragging())
 
 
@@ -114,14 +121,19 @@ func _notification(what: int) -> void:
 
 
 func _tip(on: bool) -> void:
+	if on and (conceal or bool(get_meta("reward_pending", false))):
+		return
 	if game and game.hud:
-		if on and tooltip_fn.is_valid():
+		if on and node is Dictionary and node.has("tower"):
+			game.hud.tips.show_body_tip(node, self)
+		elif on and tooltip_fn.is_valid():
 			game.hud.show_tip(tooltip_fn.call(), self)
 		elif not on:
 			game.hud.hide_tip(self)
 
 
-func _process(dt: float) -> void:
+func _process(_dt: float) -> void:
+	var dt := preload("res://ui/ui_motion.gd").real_delta(self)
 	var motion_dt := 1.0 if Motion.reduced_motion else dt
 	var target := 1.0 if hover else 0.0
 	var vp := get_viewport()
@@ -154,6 +166,8 @@ func _process(dt: float) -> void:
 	if changed:
 		queue_redraw()
 	elif not dragging:
+		if has_meta(&"ui_frame_usec"):
+			remove_meta(&"ui_frame_usec")
 		set_process(false)
 
 
@@ -185,7 +199,16 @@ func _draw() -> void:
 	if node != null and not conceal:
 		# Unified 5-layer grade-driven slot rendering for both Rune and Tower items (outer frame + bevel + body + icon + beads)
 		Icon.draw(self, well, node, game, dim, hover_t, func() -> void: _overlay_state(st, r), r)
+	elif kind == "artifact" and bool(get_meta("cursed", false)):
+		RelicSocket.draw_cursed(self, r, hover_t)
 	elif glyph != null:
+		if rarity != "" and not locked:
+			# relic: hexagonal rarity socket (ui/relic_socket.gd), icon filling its well — towers keep the octagon
+			var rw: Rect2 = RelicSocket.draw_socket(self, r, rarity, false, hover_t)
+			RelicSocket.draw_icon(self, rw, glyph, glyph_tint.lerp(Color.WHITE, 0.15 * hover_t))
+			if stack_existing > 0:
+				W.badge(self, "%d" % stack_existing, Vector2(size.x - 1, 1), "badge8")
+			return                                   # hover lifts the well light; the octagon state rim would not fit
 		draw_texture_rect(UISkin.tex("rune/slot__armory__empty"), tex_r, false)
 		var gs := well.size.x * (0.52 if locked else 0.62)
 		var gr := Rect2(well.get_center() - Vector2(gs, gs) * 0.5, Vector2(gs, gs))
@@ -194,6 +217,9 @@ func _draw() -> void:
 		else:
 			draw_texture_rect(glyph, gr, false, glyph_tint.lerp(Color.WHITE, 0.15 * hover_t))
 			_overlay_state(st, r)
+	elif kind == "artifact":
+		# relic belt: empty / locked sockets keep the relic hexagon (final polish 2026-11-27)
+		RelicSocket.draw_empty(self, r, locked, hover_t, UISkin.tex("icon_lock") if locked else null)
 	elif locked:
 		draw_texture_rect(UISkin.tex("rune/slot__locked"), tex_r, false, Color("#9C9EA8"))
 	else:
@@ -242,6 +268,8 @@ func _overlay_state(st: String, r: Rect2) -> void:
 
 
 func _gui_input(ev: InputEvent) -> void:
+	if conceal or bool(get_meta("reward_pending", false)):
+		return
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 		if kind in ["base", "pending", "graft"] and node != null:
 			_table_click = true
@@ -266,7 +294,9 @@ func _gui_input(ev: InputEvent) -> void:
 
 func _get_drag_data(_p: Vector2) -> Variant:
 	_table_click = false
-	if node == null or kind in ["shop", "pick", "artifact"]:
+	if node == null or conceal or bool(get_meta("reward_pending", false)) or kind in ["shop", "pick", "artifact"]:
+		return null
+	if game.has_method("guide_gate") and not game.guide_gate("drag_body" if kind == "armory" else "drag_rune"):
 		return null
 	if kind == "armory" and game.selected_body >= 0:
 		game.selected_body = -1
@@ -283,16 +313,30 @@ func _get_drag_data(_p: Vector2) -> Variant:
 	prev.add_child(holder)
 	set_drag_preview(prev)
 	game.hud.on_drag_start(kind)
+	AudioDirector.emit_at(self, "ui.drag_pick")
 	return {"src": kind, "idx": index, "node": node, "from": self}
 
 
 func _can_drop_data(_p: Vector2, data: Variant) -> bool:
+	if conceal or bool(get_meta("reward_pending", false)):
+		return false
 	var ok: bool = data is Dictionary and data.has("src") and can_drop.is_valid() and can_drop.call(data)
 	if game and game.hud and data is Dictionary and data.get("from") != self:
 		var t := ""
+		var cost := 0
+		var currency := ""
+		var hint_ok := ok
 		if drop_hint.is_valid():
-			t = drop_hint.call(data)
-		game.hud.set_drag_hint(self, t, ok)
+			var res: Variant = drop_hint.call(data)
+			if res is Dictionary:
+				t = str(res.get("text", ""))
+				cost = int(res.get("cost", 0))
+				currency = str(res.get("currency", ""))
+				if res.has("ok"):
+					hint_ok = bool(res.ok)
+			else:
+				t = str(res)
+		game.hud.set_drag_hint(self, t, hint_ok, cost, currency)
 	return ok
 
 
@@ -301,7 +345,7 @@ func _invalid_drop() -> void:
 	Motion.stop(self, "invalid_flash_tw")
 	invalid_flash = 1.0
 	queue_redraw()
-	var tw := create_tween()
+	var tw := create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	set_meta("invalid_flash_tw", tw)
 	tw.tween_interval(Motion.CLOSE)
 	tw.tween_method(func(value: float): invalid_flash = value; queue_redraw(), 1.0, 0.0, Motion.duration(Motion.CLOSE))
@@ -312,5 +356,6 @@ func _drop_data(_p: Vector2, data: Variant) -> void:
 		_invalid_drop()
 		return
 	on_drop.call(data)
+	AudioDirector.emit_at(self, "ui.drag_drop")
 	Fx.pop(self, 0.08)
 	Fx.land(self, size * 0.5, Color("#7FE3F0"), size.x * 0.85)

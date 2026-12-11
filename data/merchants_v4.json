@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "price_scale_per_map": 0.12,
+  "rune_price_decay_keep": 1.0,
+  "castle": {
+    "rune_limit": 8,
+    "category_count": 4,
+    "tower_start": 4,
+    "tower_limit": 8,
+    "categories": {
+      "elements": [
+        "fire",
+        "ice",
+        "electric",
+        "poison",
+        "water",
+        "stone",
+        "light",
+        "blood",
+        "mana",
+        "wind"
+      ],
+      "summons": [
+        "meteor",
+        "volcano",
+        "golem",
+        "hive"
+      ]
+    },
+    "chest_weights": {
+      "body": 45,
+      "rune": 35,
+      "artifact": 20
+    }
+  },
+  "merchant": {
+    "base_count": 1,
+    "resident_capacity": 1,
+    "buy_once_mult": 1.25,
+    "trader_free_opens": 3
+  },
+  "professions": {
+    "tower_merchant": {
+      "resident_cost": 6,
+      "product": "body",
+      "pool": 6,
+      "stock": 4,
+      "grade_2_chance": 0.1,
+      "fallback_stall": "tower_architect"
+    },
+    "rune_merchant": {
+      "resident_cost": 6,
+      "product": "rune",
+      "pool": 4,
+      "fallback_stall": "rune_trader"
+    },
+    "money_changer": {
+      "resident_cost": 6,
+      "product": "exchange",
+      "rate": [
+        10,
+        18
+      ],
+      "step_mana": 1,
+      "max_per_wave": 4,
+      "fallback_stall": "money_changer"
+    },
+    "packer": {
+      "resident_cost": 10,
+      "product": "pack",
+      "stock": 3,
+      "artifact_chance": 0.15,
+      "size_weights": {
+        "small": 60,
+        "large": 30,
+        "mega": 10
+      },
+      "fallback_stall": "packer"
+    },
+    "gambler": {
+      "resident_cost": 10,
+      "product": "gamble",
+      "stock": 2,
+      "fallback_stall": "gambler"
+    },
+    "priest": {
+      "resident_cost": 10,
+      "product": "heal",
+      "heal": [
+        3,
+        8
+      ],
+      "mana": 30,
+      "fallback_stall": "priest"
+    },
+    "blacksmith": {
+      "resident_cost": 16,
+      "product": "dismantle",
+      "stones": 16,
+      "fallback_stall": "blacksmith"
+    }
+  },
+  "gamble": {
+    "small": {
+      "price": 16,
+      "shown": 4,
+      "kept": 1,
+      "quality": "common"
+    }
+  }
+}

@@ -41,7 +41,10 @@ func run(g, t) -> void:
 	t.check(top == 1 + Prog.grace_points_total() and top > 40, "max level = 1 + every purchasable Grace point (%d)" % top)
 	var need2 := Prog.xp_to_next(1)
 	var need3 := Prog.xp_to_next(2)
-	t.check(need2 > 0 and need3 >= need2 and Prog.xp_to_next(40) > 5 * need2, "early levels are fast, later ones slower (%d, %d … %d)" % [need2, need3, Prog.xp_to_next(40)])
+	# 4 Dec (user): every level is a new mechanic — few levels per run, a gentle rise (no steep late slowdown)
+	t.check(need2 > 0 and need3 >= need2 and Prog.xp_to_next(40) > need2 and Prog.xp_to_next(40) < 4 * need2,
+		"levels get a little dearer, never a wall (%d, %d … %d)" % [need2, need3, Prog.xp_to_next(40)])
+	t.check(Prog.level_info(160).level <= 5, "a ~160-kill first run gives at most 4 new Grace points (level %d)" % Prog.level_info(160).level)
 	var r: Dictionary = Prog.settle(a, "run-A", need2 + need3 + 1, "lost")
 	t.check(int(r.credited) == need2 + need3 + 1 and int(r.levels_gained) == 2 and Prog.level(a) == 3 and Prog.points_earned(a) == 2, "one run crosses two levels: +2 Grace points", str(r))
 	var r2: Dictionary = Prog.settle(a, "run-A", need2 + need3 + 1, "lost")
@@ -78,7 +81,7 @@ func run(g, t) -> void:
 	t.check(ST.grace_completion(full) == 1.0 and ST.grace_available(full) == 0, "with the experience gates met the whole lower tree is owned and the points match exactly (completion 100%)", str([ST.grace_completion(full), ST.grace_available(full)]))
 	var u = Unlocks.from_account(fresh)
 	t.check(u.v3 and u.rune_open("fire") and not u.rune_open("poison") and u.merchant_open("rune_trader") and not u.merchant_open("gambler"), "start snapshot: start runes + the rune trader only")
-	t.check(not u.feature("targeting") and not u.feature("shop_reroll") and not u.feature("speed5") and not u.artifacts_open(), "start snapshot: no optional features, no relics")
+	t.check(not u.feature("targeting") and not u.feature("shop_reroll") and not u.feature("speed5") and u.artifacts_open() and not u.artifact_rarity_open("rare"), "start snapshot: no optional features; common relics open (First Holy Relic starts open), rare not")
 	var uf = Unlocks.from_account(full)
 	var runes_ok := true
 	for r_id in ST.all_runes():
@@ -215,7 +218,7 @@ func run(g, t) -> void:
 	fh.close()
 	var mig = Account.open(path)
 	t.check(mig.balance() == 20 and mig.earned() == 20 and int(mig.data.st3_migration.refunded_hrp) == 5, "migration refunds every v1 HRP purchase (balance 15 → 20)", str([mig.balance(), mig.data.get("st3_migration")]))
-	t.check(ST.grace_state(mig, "GR_poison").state == "owned" and ST.grace_state(mig, "GA_first").state == "owned" and Unlocks.from_account(mig).rune_open("poison") and Unlocks.from_account(mig).artifact_slot_limit() == 2, "v1 Grace purchases keep their content (Poison, first relic + 2 slots) for free")
+	t.check(ST.grace_state(mig, "GR_poison").state == "owned" and ST.grace_state(mig, "GA_first").state == "owned" and Unlocks.from_account(mig).rune_open("poison") and Unlocks.from_account(mig).artifact_slot_limit() == 6, "v1 Grace purchases keep their content (Poison, first relic; 6 base slots) for free")
 	t.check(ST.grace_spent(mig) == 0, "legacy unlocks cost no Grace points")
 	var ids_m: Array = ST.spec_ids(mig.selected_profile())
 	t.check(ids_m.has("S00") and ST.spec_errors(mig, ids_m).is_empty(), "the old build maps onto a valid v3 build", str(ids_m))

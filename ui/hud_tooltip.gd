@@ -1,22 +1,17 @@
 extends RefCounted
+
+const AudioDirector := preload("res://scripts/audio/audio_director.gd")
 ## Short loot-style tooltip for runes; never covers its slot, hidden while the inspector is open.
 ## Part of the HUD, split out of hud.gd: hud.gd keeps every public member (tests, game.gd and the inspector use
 ## them), this file holds the code that builds / updates them through `hud`.
 
-const V8 := preload("res://ui/style_v8.gd")
 const Keywords := preload("res://ui/keyword_text.gd")
 const S := preload("res://ui/style.gd")
-const UISkin := preload("res://ui/skin.gd")
-const Slot := preload("res://ui/slot.gd")
-const Bar := preload("res://ui/bar.gd")
-const CraftTable := preload("res://ui/craft_table.gd")
-const RuneTree := preload("res://ui/rune_tree.gd")
-const RV := preload("res://ui/rune_view.gd")
 const T := preload("res://ui/i18n.gd")
-const HW := preload("res://ui/hud_widgets.gd")
-const PANEL_X := 1464
-const PANEL_W := 440
-const PAD := 26
+const Kit := preload("res://ui/f2d.gd")
+const Tokens := preload("res://ui/tokens.gd")
+
+const TIP_PADDING := Vector2(22, 18)
 
 var hud
 var locked := false
@@ -25,6 +20,7 @@ var nested: Array[PanelContainer] = []
 var _outside_time := 0.0
 var _viewport := Vector2.ZERO
 var _tip_contents: VBoxContainer
+var _card_header: HBoxContainer
 
 
 func _init(h) -> void:
@@ -33,32 +29,57 @@ func _init(h) -> void:
 
 func _tooltip() -> void:
 	hud.tip = PanelContainer.new()
-	hud.tip.add_theme_stylebox_override("panel", preload("res://ui/rune_ui.gd").flat_box(Color("#25283C", 0.97), Color("#9EA6BE"), 10, Vector4(18, 16, 18, 16), 2))
+	hud.tip.name = "TooltipPanel"
+	hud.tip.add_theme_stylebox_override("panel", _tip_box())
 	hud.tip.custom_minimum_size = Vector2(340, 0)
 	hud.tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.tip.visible = false
-	hud.tip_text = RichTextLabel.new()
-	hud.tip_text.bbcode_enabled = true
-	hud.tip_text.fit_content = true
-	hud.tip_text.custom_minimum_size = Vector2(300, 0)
-	hud.tip_text.add_theme_font_override("normal_font", S.font("body"))
-	hud.tip_text.add_theme_font_override("bold_font", S.font("bold"))
-	hud.tip_text.add_theme_font_size_override("normal_font_size", 14)
-	hud.tip_text.add_theme_font_size_override("bold_font_size", 15)
-	hud.tip_text.add_theme_color_override("default_color", S.TEXT_DIM)
-	hud.tip_text.add_theme_constant_override("line_separation", 4)
+	hud.tip_text = _rich_label(300)
 	hud.tip_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bind_keywords(hud.tip_text, 0)
 	_tip_contents = VBoxContainer.new()
-	_tip_contents.add_theme_constant_override("separation", 8)
+	_tip_contents.add_theme_constant_override("separation", 10)
 	_tip_contents.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card_header = HBoxContainer.new()
+	_card_header.name = "TowerCardHeader"
+	_card_header.add_theme_constant_override("separation", 14)
+	_card_header.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card_header.visible = false
+	_tip_contents.add_child(_card_header)
 	_tip_contents.add_child(hud.tip_text)
 	hud.tip.add_child(_tip_contents)
 	hud.tip_layer = CanvasLayer.new()
+	hud.tip_layer.name = "TooltipLayer"
 	hud.tip_layer.layer = 100
 	hud.add_child(hud.tip_layer)
 	hud.tip.theme = hud.root.theme
 	hud.tip_layer.add_child(hud.tip)
+
+
+static func _tip_box() -> StyleBox:
+	var style: StyleBox = Kit.box("tooltip.rich").duplicate()
+	for side in [SIDE_LEFT, SIDE_RIGHT]:
+		style.set_content_margin(side, TIP_PADDING.x)
+	for side in [SIDE_TOP, SIDE_BOTTOM]:
+		style.set_content_margin(side, TIP_PADDING.y)
+	return style
+
+
+static func _rich_label(width: float) -> RichTextLabel:
+	var label := RichTextLabel.new()
+	label.bbcode_enabled = true
+	label.fit_content = true
+	label.meta_underlined = true
+	label.custom_minimum_size.x = width
+	label.add_theme_font_override("normal_font", Tokens.font("tooltip.body"))
+	label.add_theme_font_override("bold_font", Tokens.font("body_strong"))
+	# The title uses RichTextLabel's separate inline font slot.
+	label.add_theme_font_override("bold_italics_font", Tokens.font("card_title"))
+	label.add_theme_font_size_override("normal_font_size", Tokens.font_size("tooltip.body"))
+	label.add_theme_font_size_override("bold_font_size", Tokens.font_size("body_strong"))
+	label.add_theme_color_override("default_color", Tokens.color("color.text.primary"))
+	label.add_theme_constant_override("line_separation", 4)
+	return label
 
 
 func tip_for(node, tower = null) -> String:
@@ -66,9 +87,11 @@ func tip_for(node, tower = null) -> String:
 		return ""
 	if node.has("tower"):
 		return Keywords.format(preload("res://ui/merchant_skin.gd").body_tip(node))
+	if node.has("artifact") and hud.game.get("artifacts") != null:
+		return Keywords.format(hud.game.artifacts.tooltip(str(node.artifact)))
 	var rl = hud.game.rl
-	var g := int(node.grade)
-	var out := "[b][color=#%s]%s[/color][/b]\n" % [RV.grade_color(g).lerp(S.TRIM_LIGHT, 0.4).to_html(false), rl.node_label(node)]
+	var out := "[font_size=%d][b][i][color=#%s]%s[/color][/i][/b][/font_size]\n" % [
+		Tokens.font_size("card_title"), Tokens.color("color.text.accent").to_html(false), rl.node_label(node)]
 	out += "\n\n" + rl.rune_summary(node, 6)
 	out += _event_reader(node, tower)
 	out += "\n" + T.t("tip_alt")
@@ -87,7 +110,12 @@ func _event_reader(node, tower) -> String:
 	var per: Dictionary = g.combat.ability_events_last.get(int(tower.tid), {})
 	if per.is_empty():
 		return ""
-	var ids: Array = per.keys()
+	# Counts belong to the tower, not the rune: after a rune swap the last wave's ids can be another rune's abilities
+	# (user's 30 Nov session: 13 failed lookups). Only this rune's own abilities are named.
+	var own: Array = g.rl.spec.runes.get(str(node.rune), {}).get("abilities", []).map(func(a): return str(a.get("id", "")))
+	var ids: Array = per.keys().filter(func(ab): return own.has(str(ab)))
+	if ids.is_empty():
+		return ""
 	ids.sort_custom(func(a, b): return int(per[a]) > int(per[b]) if int(per[a]) != int(per[b]) else str(a) < str(b))
 	var parts: Array = ids.map(func(ab): return "%s %d" % [g.rl.ability_name(str(node.rune), str(ab)), int(per[ab])])
 	return "\n" + T.t("tip_ability_events", {"list": " · ".join(parts)})
@@ -96,6 +124,71 @@ func _event_reader(node, tower) -> String:
 func show_tip(text: String, owner: Control) -> void:
 	if locked or text == "" or not is_instance_valid(owner) or hud.inspector.visible:
 		return
+	if _card_header != null:
+		_card_header.visible = false
+	_show_tip_common(text, owner)
+
+
+## D6: Tower hover opens the full tower purchase card face (CardV8 1:1) with name, rarity, grade,
+## 2-3 concrete stats (power, attacks/s, range) and a single keyworded "what it does" sentence.
+func show_body_tip(item: Dictionary, owner: Control, extra_line := "") -> void:
+	if locked or item.is_empty() or not item.has("tower") or not is_instance_valid(owner) or hud.inspector.visible:
+		return
+	var M := preload("res://ui/merchant_skin.gd")
+	var CardV8 := preload("res://ui/card_v8.gd")
+	var Towers := preload("res://scripts/towers.gd")
+	var Bodies := preload("res://scripts/bodies.gd")
+	if _card_header != null:
+		for old in _card_header.get_children():
+			_card_header.remove_child(old)
+			old.queue_free()
+		var face := CardV8.new()
+		face.setup(item, 0, "stones", false)
+		face.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_card_header.add_child(face)
+		var info := VBoxContainer.new()
+		info.add_theme_constant_override("separation", 5)
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_card_header.add_child(info)
+		var id := str(item.tower)
+		var grade := clampi(int(item.get("grade", 1)), 1, 5)
+		var rar := Bodies.rarity(id) if Towers.is_v2_body(item) else str(item.get("rarity", "common"))
+		var rcol: Color = M.colour(rar)
+		var nm := S.label(M.body_name(item), 19, Tokens.color("color.bone.50"), "head")
+		info.add_child(nm)
+		var meta_lbl := S.label("%s · G%d" % [T.t("rarity_" + rar), grade], 13, rcol, "bold")
+		info.add_child(meta_lbl)
+		if Towers.is_v2_body(item):
+			if Bodies.role(id) == "supporter":
+				var pot: float = float(Bodies.def(id).get("potency", 1.0)) * preload("res://scripts/support/support_data.gd").grade_potency(grade)
+				info.add_child(_stat_pair(T.t("body_stat_support"), "×" + M.exact_number(pot)))
+			else:
+				info.add_child(_stat_pair(T.t("body_stat_power"), "×" + M.number(Bodies.rune_mult(id, grade))))
+				info.add_child(_stat_pair(T.t("body_stat_aps"), T.t("body_stat_aps_val", {"n": M.number(Bodies.aps(id, grade))})))
+			info.add_child(_stat_pair(T.t("body_stat_range"), T.t("body_stat_tiles", {"n": M.exact_number(M.body_range_tiles(id))})))
+		_card_header.visible = true
+	var desc := M.body_mechanic_line(str(item.tower), int(item.get("grade", 1))) if Towers.is_v2_body(item) else M.body_tip(item)
+	if extra_line != "":
+		desc += "\n[color=#FF9EA8]%s[/color]" % extra_line
+	_show_tip_common(desc, owner)
+
+
+static func _stat_pair(k: String, v: String) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var kl := S.label(k, 13, Tokens.color("color.text.secondary"), "medium")
+	kl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(kl)
+	var vl := S.label(v, 14, Tokens.color("color.text.number"), "bold")
+	vl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(vl)
+	return row
+
+
+func _show_tip_common(text: String, owner: Control) -> void:
 	hud.tip_owner = owner
 	hud.tip_text.fit_content = true
 	hud.tip_text.custom_minimum_size = Vector2(300, 0)
@@ -109,8 +202,10 @@ func show_tip(text: String, owner: Control) -> void:
 	var rm: bool = preload("res://ui/rune_ui.gd").reduced_motion
 	hud.tip.modulate.a = 1.0 if (was_visible or rm) else 0.0
 	_place_tip(owner)
+	if not was_visible:
+		AudioDirector.emit_at(hud, "ui.tooltip")
 	if not was_visible and not rm:
-		var tw: Tween = hud.create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		var tw: Tween = hud.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		hud.tip.set_meta("tip_tw", tw)
 		tw.tween_property(hud.tip, "modulate:a", 1.0, 0.09)
 	if alt_held:
@@ -123,17 +218,27 @@ func show_tip(text: String, owner: Control) -> void:
 
 func _place_tip(owner: Control) -> void:
 	var vp: Vector2 = hud.ui_rect().size
-	var width := minf(348.0, vp.x - 16.0)
+	var width := minf(Kit.size("tooltip.rich").x, vp.x - 16.0)
 	hud.tip.custom_minimum_size = Vector2(width, 0)
-	hud.tip_text.custom_minimum_size.x = width - 48.0
+	hud.tip_text.custom_minimum_size.x = width - TIP_PADDING.x * 2.0
 	hud.tip.reset_size()
 	var max_h := vp.y - 16.0
 	if hud.tip.size.y > max_h:
 		hud.tip_text.fit_content = false
 		hud.tip_text.custom_minimum_size.y = maxf(48.0, max_h - 48.0)
 		hud.tip.size.y = max_h
-	var r := _owner_rect(owner)
-	var p := Vector2(r.position.x - hud.tip.size.x - 12.0, r.position.y)
+	# A tip opened from inside a card (e.g. the tower card's corner rune badge) sits beside the whole card,
+	# never over it: an ancestor marked "tip_anchor" replaces the owner rect.
+	var anchor: Control = owner
+	var n: Node = owner
+	while n != null and n != hud.root:
+		if n is Control and n.has_meta("tip_anchor"):
+			anchor = n
+			break
+		n = n.get_parent()
+	var or_ := _owner_rect(owner)
+	var r := _owner_rect(anchor)
+	var p := Vector2(r.position.x - hud.tip.size.x - 12.0, or_.position.y)
 	if p.x < 8.0:
 		p.x = r.end.x + 12.0
 	p.x = clampf(p.x, 8.0, maxf(8.0, vp.x - hud.tip.size.x - 8.0))
@@ -182,6 +287,8 @@ func _open_hovered_meta(label: RichTextLabel, meta: String, depth: int) -> void:
 				old.visible = false
 				old.queue_free()
 		hud.tip_owner = label
+		if _card_header != null:
+			_card_header.visible = false
 		hud.tip_text.text = Keywords.definition(meta.trim_prefix("kw:"))
 		hud.tip_text.fit_content = true
 		hud.tip_text.custom_minimum_size.y = 0
@@ -225,21 +332,14 @@ func open_keyword(id: String, parent_depth: int) -> void:
 		old.visible = false
 		old.queue_free()
 	var panel := PanelContainer.new()
+	panel.name = "TooltipNested_" + id
 	panel.theme = hud.root.theme
 	panel.set_meta("keyword", id)
-	panel.add_theme_stylebox_override("panel", preload("res://ui/rune_ui.gd").flat_box(Color("#25283C", 0.97), Color("#9EA6BE"), 10, Vector4(18, 16, 18, 16), 2))
+	panel.add_theme_stylebox_override("panel", _tip_box())
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	panel.custom_minimum_size = Vector2(300, 0)
-	var label := RichTextLabel.new()
-	label.bbcode_enabled = true
-	label.fit_content = true
-	label.custom_minimum_size = Vector2(260, 0)
+	var label := _rich_label(260)
 	label.mouse_filter = Control.MOUSE_FILTER_STOP
-	label.add_theme_font_override("normal_font", S.font("body"))
-	label.add_theme_font_override("bold_font", S.font("bold"))
-	label.add_theme_font_size_override("normal_font_size", 14)
-	label.add_theme_color_override("default_color", S.TEXT_DIM)
-	label.add_theme_constant_override("line_separation", 4)
 	label.text = text
 	bind_keywords(label, parent_depth + 1)
 	panel.add_child(label)
@@ -266,11 +366,51 @@ func _place_nested(index: int) -> void:
 		label.fit_content = false
 		label.custom_minimum_size.y = max_h - 48.0
 		panel.size.y = max_h
+	var used: Array[Rect2] = [hud.tip.get_global_rect()]
+	for k in index:
+		if is_instance_valid(nested[k]):
+			used.append(nested[k].get_global_rect())
 	var r := parent.get_global_rect()
-	var point := Vector2(r.end.x + 6, r.position.y + 22)
-	if point.x + panel.size.x > vp.x - 8:
-		point.x = r.position.x - panel.size.x - 6
-	panel.position = _clamp(panel, point)
+	var prefer_left := false
+	if index == 0:
+		prefer_left = r.get_center().x > vp.x * 0.5
+	else:
+		var grand: Control = hud.tip if index == 1 else nested[index - 2]
+		prefer_left = r.position.x < grand.get_global_rect().position.x
+	var min_x := r.position.x
+	var max_x := r.end.x
+	for u in used:
+		min_x = minf(min_x, u.position.x)
+		max_x = maxf(max_x, u.end.x)
+	var left_pt := Vector2(r.position.x - panel.size.x - 6.0, r.position.y + 22.0)
+	var right_pt := Vector2(r.end.x + 6.0, r.position.y + 22.0)
+	var cands: Array[Vector2] = []
+	if prefer_left:
+		cands.append(left_pt)
+		cands.append(right_pt)
+	else:
+		cands.append(right_pt)
+		cands.append(left_pt)
+	cands.append(Vector2(min_x - panel.size.x - 6.0, r.position.y + 22.0))
+	cands.append(Vector2(max_x + 6.0, r.position.y + 22.0))
+	cands.append(Vector2(r.position.x, r.end.y + 6.0))
+	cands.append(Vector2(r.position.x, r.position.y - panel.size.y - 6.0))
+	var best := _clamp(panel, cands[0])
+	var best_area := 1e12
+	for cand in cands:
+		var pt := _clamp(panel, cand)
+		var rect := Rect2(pt, panel.size)
+		var area := 0.0
+		for u in used:
+			var inter := rect.intersection(u)
+			if inter.has_area():
+				area += inter.get_area()
+		if area < best_area:
+			best_area = area
+			best = pt
+			if area <= 0.01:
+				break
+	panel.position = best
 
 ## Pointer grace permits crossing the small gutter, but never leaves detached locked tips behind.
 func update(dt: float, pointer: Vector2) -> void:
@@ -304,6 +444,8 @@ func close_all() -> void:
 		panel.queue_free()
 	nested.clear()
 	hud.tip.visible = false
+	if _card_header != null:
+		_card_header.visible = false
 	hud.tip_owner = null
 	hud.tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.tip_text.mouse_filter = Control.MOUSE_FILTER_IGNORE

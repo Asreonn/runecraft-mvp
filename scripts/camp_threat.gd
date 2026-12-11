@@ -1,4 +1,5 @@
 extends RefCounted
+const Data := preload("res://scripts/data_override.gd")
 ## Camp threat budget and seeded random army composition (v2).
 ## Constrains drawn army threat to camp budget (±10 %) and respects special unit caps.
 ## Special units (mage, shielded, support) never scale with normal count.
@@ -9,12 +10,23 @@ const THREAT_VALUES := {
 	"fast": 1.15,
 	"brute": 2.6,
 	"shielded": 2.2,
-	"mage": 2.8,
-	"support": 2.5,
+	"mage": 2.6,
+	"support": 3.0,
+	"splitter": 3.0,
+	"mudling": 0.0,
+	"mudlet": 0.0,
+	"necromancer": 3.4,
+	"rattle": 0.3,
+	"portal": 3.2,
+	"clockwright": 4.0,
+	"piper": 2.8,
+	"armadillo": 2.2,
+	"oiler": 1.4,
 	"boss": 14.0,
 }
 
 const SPECIAL_KINDS := ["mage", "shielded", "support"]
+static var _kind_rules: Dictionary = {}
 
 const DEFAULT_CAMP_TEMPLATES: Array = [
 	# Camp 1: Fundamentals (Normal, Fast, Brute, Boss) - No special units
@@ -83,6 +95,11 @@ static func get_camp_templates(spec: Dictionary = {}) -> Array:
 	return DEFAULT_CAMP_TEMPLATES
 
 
+static func get_kind_rules() -> Dictionary:
+	if _kind_rules.is_empty(): _kind_rules = Data.load_json("res://data/camps_v2.json")
+	return _kind_rules
+
+
 static func threat_of_army(troops: Array, threat_values: Dictionary) -> float:
 	var total := 0.0
 	for k in troops:
@@ -102,15 +119,31 @@ static func template_for(camp_index: int, wave_in_camp: int, spec: Dictionary = 
 
 
 static func generate_wave(camp_index: int, wave_in_camp: int, global_wave: int, seed_val: int, spec: Dictionary = {}, budget_mult: float = 1.0) -> Dictionary:
-	var threat_values: Dictionary = get_threat_values(spec)
-	var template: Dictionary = template_for(camp_index, wave_in_camp, spec)
-	
-	var wave_idx: int = clamp(wave_in_camp - 1, 0, template.threat_per_wave.size() - 1)
-	var target_budget: float = float(template.threat_per_wave[wave_idx]) * budget_mult
+	var template := template_for(camp_index, wave_in_camp, spec)
+	var wave_idx := clampi(wave_in_camp - 1, 0, template.threat_per_wave.size() - 1)
+	var budget := float(template.threat_per_wave[wave_idx]) * budget_mult
+	var threat_values := get_threat_values(spec)
+	var champion := float(threat_values.get("boss", 14.0)) if wave_in_camp == 5 else 0.0
+	return _draw(template, budget, champion, [], threat_values, camp_index, wave_in_camp, global_wave, seed_val,
+		false, get_kind_rules(), 1)
+
+
+static func director_wave(camp: Dictionary, attack: Dictionary, wave: int, seed_val: int, spec: Dictionary, data: Dictionary, biome := 1, previous_s_kinds: Array = []) -> Dictionary:
+	var template: Dictionary = data.compositions[camp.composition].duplicate()
+	template["min_wave"] = data.kind_first_wave
+	if attack.has("weights"): template["weights"] = attack.weights
+	var champion: float = float(attack.total) - float(attack.regular)
+	return _draw(template, float(attack.total), champion, attack.champion.get("escorts", []),
+		get_threat_values(spec), camp.id, attack.index, wave, seed_val, true, data, biome, previous_s_kinds)
+
+
+static func _draw(template: Dictionary, target_budget: float, champion: float, escorts: Array,
+		threat_values: Dictionary, camp_index: int, wave_in_camp: int, global_wave: int, seed_val: int, round_small := false,
+		rules: Dictionary = {}, biome := 1, previous_s_kinds: Array = []) -> Dictionary:
+	var is_boss_wave := champion > 0.0
 	var min_budget: float = target_budget * 0.90
 	var max_budget: float = target_budget * 1.10
 	
-	var is_boss_wave: bool = (wave_in_camp == 5)
 	var caps: Dictionary = template.get("caps", {}).duplicate()
 	var min_waves: Dictionary = template.get("min_wave", {}).duplicate()
 	var weights: Dictionary = template.get("weights", {}).duplicate()
@@ -120,25 +153,47 @@ static func generate_wave(camp_index: int, wave_in_camp: int, global_wave: int, 
 	if rng_state <= 0: rng_state += 2147483646
 	
 	var troops: Array = []
-	var special_counts: Dictionary = {"mage": 0, "shielded": 0, "support": 0}
+	var special_counts: Dictionary = {}
+	for kind in template.get("caps", {}): special_counts[str(kind)] = 0
+	var tiers: Dictionary = rules.get("kind_tiers", {})
+	var first_biome: Dictionary = rules.get("kind_first_biome", {})
+	var first_wave: Dictionary = rules.get("kind_first_wave", {})
+	var s_limit := 2 if biome >= 2 else 1
+	var s_kinds: Dictionary = {}
+	for kind in previous_s_kinds: s_kinds[str(kind)] = true
+	var sa_power := 0.0
 	var current_threat := 0.0
 	
 	if is_boss_wave:
 		troops.append("boss")
-		current_threat += float(threat_values.get("boss", 14.0))
+		current_threat += champion
+		for escort: String in escorts:
+			if int(caps.get(escort, 1)) <= 0: continue
+			troops.append(escort)
+			current_threat += float(threat_values[escort])
+			if special_counts.has(escort): special_counts[escort] += 1
+			if str(tiers.get(escort, "")) == "S": s_kinds[escort] = true
+			if str(tiers.get(escort, "")) in ["S", "A"]: sa_power += float(threat_values[escort])
 	assert(current_threat <= max_budget, "champion threat exceeds the authored camp budget")
 	# Explicit teaching rows can guarantee the first sighting, without RNG skipping it.
 	var minimum: Dictionary = template.get("minimum", {})
 	for k in minimum:
-		var n: int = mini(int(minimum[k]), int(caps.get(k, minimum[k])))
+		var existing := troops.count(k)
+		var n: int = mini(maxi(0, int(minimum[k]) - existing), maxi(0, int(caps.get(k, minimum[k])) - existing))
 		for _j in n:
-			if global_wave < int(min_waves.get(k, 1)): break
+			if global_wave < maxi(int(min_waves.get(k, 1)), int(first_wave.get(k, 1))) or biome < int(first_biome.get(k, 1)): break
+			if str(tiers.get(k, "")) == "S" and not s_kinds.has(k) and s_kinds.size() >= s_limit: break
 			var cost: float = float(threat_values.get(k, 1.0))
 			if current_threat + cost > max_budget: break
 			troops.append(k)
 			current_threat += cost
 			if special_counts.has(k): special_counts[k] += 1
+			if str(tiers.get(k, "")) == "S": s_kinds[k] = true
+			if str(tiers.get(k, "")) in ["S", "A"]: sa_power += cost
 	
+	var mandatory_count := troops.size()
+	assert(s_kinds.size() <= s_limit, "mandatory troops exceed the S-kind limit")
+	assert(sa_power <= max_budget * 0.35 + 1e-9, "mandatory troops exceed the S/A power allowance")
 	# Draw candidate units until near budget
 	var attempts := 0
 	while current_threat < target_budget * 0.92 and attempts < 200:
@@ -149,11 +204,18 @@ static func generate_wave(camp_index: int, wave_in_camp: int, global_wave: int, 
 		
 		for k in weights:
 			var allowed := true
+			var kind_tier := str(tiers.get(k, ""))
+			if biome < int(first_biome.get(k, 1)) or global_wave < maxi(int(first_wave.get(k, 1)), int(min_waves.get(k, 1))):
+				allowed = false
 			if special_counts.has(k):
 				if special_counts[k] >= int(caps.get(k, 0)):
 					allowed = false
 				if global_wave < int(min_waves.get(k, 1)):
 					allowed = false
+			if kind_tier == "S" and not s_kinds.has(k) and s_kinds.size() >= s_limit:
+				allowed = false
+			if kind_tier in ["S", "A"] and sa_power + float(threat_values.get(k, 1.0)) > target_budget * 0.35 + 1e-9:
+				allowed = false
 			if allowed:
 				candidate_keys.append(k)
 				var w := float(weights[k])
@@ -182,6 +244,8 @@ static func generate_wave(camp_index: int, wave_in_camp: int, global_wave: int, 
 			current_threat += t_cost
 			if special_counts.has(chosen):
 				special_counts[chosen] += 1
+			if str(tiers.get(chosen, "")) == "S": s_kinds[chosen] = true
+			if str(tiers.get(chosen, "")) in ["S", "A"]: sa_power += t_cost
 		else:
 			# If this unit would exceed max budget, try smaller units
 			if chosen != "normal":
@@ -199,15 +263,17 @@ static func generate_wave(camp_index: int, wave_in_camp: int, global_wave: int, 
 	
 	# 2. If over max_budget, downgrade or remove non-boss units
 	var trim_idx := troops.size() - 1
-	while trim_idx >= 0 and current_threat > max_budget:
+	while trim_idx >= mandatory_count and current_threat > max_budget:
 		var k := str(troops[trim_idx])
 		if k != "boss":
 			var t_cost: float = float(threat_values.get(k, 1.0))
-			if current_threat - t_cost >= min_budget:
+			var closer := round_small and troops.size() > 1 and absf(current_threat - t_cost - target_budget) < absf(current_threat - target_budget)
+			if current_threat - t_cost >= min_budget or closer:
 				troops.remove_at(trim_idx)
 				current_threat -= t_cost
 				if special_counts.has(k):
 					special_counts[k] -= 1
+				if str(tiers.get(k, "")) in ["S", "A"]: sa_power -= t_cost
 			elif k != "normal":
 				var norm_cost: float = float(threat_values.get("normal", 1.0))
 				if current_threat - t_cost + norm_cost >= min_budget and current_threat - t_cost + norm_cost <= max_budget:
@@ -215,12 +281,48 @@ static func generate_wave(camp_index: int, wave_in_camp: int, global_wave: int, 
 					current_threat = current_threat - t_cost + norm_cost
 					if special_counts.has(k):
 						special_counts[k] -= 1
+					if str(tiers.get(k, "")) in ["S", "A"]: sa_power -= t_cost
 		trim_idx -= 1
+
+	# Ratios use actual power, including the champion's authored factor and mandatory guards.
+	# Preserve authored minima: first fill spare budget, then replace optional high-tier draws.
+	var normal_cost := float(threat_values.get("normal", 1.0))
+	while sa_power > current_threat * 0.35 + 1e-9:
+		if current_threat + normal_cost <= max_budget + 1e-9:
+			troops.append("normal")
+			current_threat += normal_cost
+			continue
+		var victim := -1
+		for i in range(troops.size() - 1, mandatory_count - 1, -1):
+			if str(tiers.get(troops[i], "")) in ["S", "A"]:
+				victim = i
+				break
+		assert(victim >= 0, "mandatory troops cannot satisfy actual-power ratio within budget")
+		if victim < 0: break
+		var removed := str(troops[victim])
+		var removed_cost := float(threat_values.get(removed, 1.0))
+		troops[victim] = "normal"
+		current_threat += normal_cost - removed_cost
+		sa_power -= removed_cost
+		while current_threat < min_budget and current_threat + normal_cost <= max_budget + 1e-9:
+			troops.append("normal")
+			current_threat += normal_cost
+	# Recompute diagnostics after all trimming/replacements; S count means distinct kinds.
+	s_kinds.clear()
+	for k in special_counts: special_counts[k] = 0
+	for k in troops:
+		if str(tiers.get(k, "")) == "S": s_kinds[k] = true
+		if special_counts.has(k): special_counts[k] += 1
 
 	# Front guards precede their protected champion; no boss-first solo focus exploit.
 	if is_boss_wave:
 		troops.erase("boss")
-		troops.insert(mini(troops.size(), int(floor(troops.size() * float(template.get("boss_position", 0.75))))), "boss")
+		for escort: String in escorts: troops.erase(escort)
+		var at := mini(troops.size(), floori(troops.size() * float(template.get("boss_position", 0.75))))
+		troops.insert(at, "boss")
+		for escort: String in escorts:
+			troops.insert(at, escort)
+			at += 1
 	return {
 		"troops": troops,
 		"threat": current_threat,
@@ -228,5 +330,8 @@ static func generate_wave(camp_index: int, wave_in_camp: int, global_wave: int, 
 		"min_budget": min_budget,
 		"max_budget": max_budget,
 		"caps": caps,
-		"special_counts": special_counts
+		"special_counts": special_counts,
+		"s_count": s_kinds.size(),
+		"s_kinds": s_kinds.keys(),
+		"sa_power": sa_power
 	}

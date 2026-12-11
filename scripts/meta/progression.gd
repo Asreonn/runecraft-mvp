@@ -141,6 +141,17 @@ static func active_run(account) -> String:
 	return str(cur.get("run_id", "")) if cur is Dictionary else ""
 
 
+## An interrupted first write can leave a lock with no run to continue.
+static func reconcile_active_run(account, has_checkpoint: Callable) -> void:
+	var run_id := active_run(account)
+	if run_id == "" or has_checkpoint.call(run_id):
+		return
+	var previous: Dictionary = account.data.active_run
+	account.data.active_run = {}
+	if not account.save():
+		account.data.active_run = previous
+
+
 ## Settle a saved run blob that is being abandoned / replaced (menu New Run over a save, End Run). The blob's
 ## campaign run holds run_id + kills.
 static func settle_saved_blob(account, blob, reason: String) -> Dictionary:

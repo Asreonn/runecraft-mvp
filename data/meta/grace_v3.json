@@ -4,6 +4,21 @@
  "currency": "grace_points",
  "root": "G00",
  "source": "tools/meta/trees_v3.py",
+ "layout": "v7_tree",
+ "boughs": [
+  [
+   "runes"
+  ],
+  [
+   "towers",
+   "towers_support"
+  ],
+  [
+   "features",
+   "merchants",
+   "artifacts"
+  ]
+ ],
  "branches": [
   "runes",
   "towers",
@@ -11,6 +26,7 @@
   "merchants",
   "artifacts"
  ],
+ "wheels": [],
  "nodes": [
   {
    "id": "G00",
@@ -34,7 +50,8 @@
     "pos": [
      0.0,
      0.0
-    ]
+    ],
+    "cat": "core"
    },
    "migration_key": [
     "D00"
@@ -69,9 +86,25 @@
     "name_key": "st3_GR_fire",
     "icon": "rune:fire",
     "pos": [
-     354.1,
-     64.7
-    ]
+     488.2,
+     374.7
+    ],
+    "leaves": 2,
+    "route": [
+     [
+      0.0,
+      227.4
+     ],
+     [
+      293.8,
+      189.8
+     ],
+     [
+      425.5,
+      274.8
+     ]
+    ],
+    "cat": "runes"
    },
    "migration_key": []
   },
@@ -104,9 +137,25 @@
     "name_key": "st3_GR_water",
     "icon": "rune:water",
     "pos": [
-     334.8,
-     132.3
-    ]
+     525.7,
+     266.4
+    ],
+    "leaves": 2,
+    "route": [
+     [
+      0.0,
+      227.4
+     ],
+     [
+      293.8,
+      189.8
+     ],
+     [
+      425.5,
+      274.8
+     ]
+    ],
+    "cat": "runes"
    },
    "migration_key": []
   },
@@ -139,9 +188,25 @@
     "name_key": "st3_GR_electric",
     "icon": "rune:electric",
     "pos": [
-     307.7,
-     186.8
-    ]
+     443.3,
+     465.4
+    ],
+    "leaves": 1,
+    "route": [
+     [
+      0.0,
+      227.4
+     ],
+     [
+      293.8,
+      189.8
+     ],
+     [
+      425.5,
+      274.8
+     ]
+    ],
+    "cat": "runes"
    },
    "migration_key": []
   },
@@ -174,9 +239,25 @@
     "name_key": "st3_GR_ice",
     "icon": "rune:ice",
     "pos": [
-     271.8,
-     236.0
-    ]
+     546.6,
+     173.9
+    ],
+    "leaves": 1,
+    "route": [
+     [
+      0.0,
+      227.4
+     ],
+     [
+      293.8,
+      189.8
+     ],
+     [
+      425.5,
+      274.8
+     ]
+    ],
+    "cat": "runes"
    },
    "migration_key": []
   },
@@ -209,9 +290,11 @@
     "name_key": "st3_GR_poison",
     "icon": "rune:poison",
     "pos": [
-     511.5,
-     202.1
-    ]
+     686.3,
+     347.7
+    ],
+    "leaves": 2,
+    "cat": "runes"
    },
    "migration_key": [
     "DR02"
@@ -246,9 +329,11 @@
     "name_key": "st3_GR_stone",
     "icon": "rune:stone",
     "pos": [
-     699.1,
-     242.5
-    ]
+     835.0,
+     469.2
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DR03"
@@ -283,9 +368,11 @@
     "name_key": "st3_GR_wind",
     "icon": "rune:wind",
     "pos": [
-     878.6,
-     304.8
-    ]
+     993.3,
+     558.1
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DR04"
@@ -320,9 +407,11 @@
     "name_key": "st3_GR_light",
     "icon": "rune:light",
     "pos": [
-     470.2,
-     285.4
-    ]
+     578.6,
+     607.5
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DR09"
@@ -357,9 +446,11 @@
     "name_key": "st3_GR_blood",
     "icon": "rune:blood",
     "pos": [
-     632.6,
-     384.0
-    ]
+     713.9,
+     749.6
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DR05"
@@ -394,9 +485,11 @@
     "name_key": "st3_GR_mana",
     "icon": "rune:mana",
     "pos": [
-     795.0,
-     482.6
-    ]
+     849.3,
+     891.7
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DR23"
@@ -431,9 +524,11 @@
     "name_key": "st3_GR_meteor",
     "icon": "rune:meteor",
     "pos": [
-     545.7,
-     68.7
-    ]
+     620.8,
+     526.1
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DR06"
@@ -468,9 +563,11 @@
     "name_key": "st3_GR_volcano",
     "icon": "rune:volcano",
     "pos": [
-     734.2,
-     92.4
-    ]
+     766.0,
+     649.1
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DR24"
@@ -505,9 +602,11 @@
     "name_key": "st3_GR_golem",
     "icon": "rune:golem",
     "pos": [
-     415.3,
-     360.6
-    ]
+     713.5,
+     227.0
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DR10"
@@ -542,9 +641,11 @@
     "name_key": "st3_GR_hive",
     "icon": "rune:hive",
     "pos": [
-     558.8,
-     485.1
-    ]
+     880.3,
+     280.1
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DR10"
@@ -582,9 +683,11 @@
     "name_key": "st3_GR_G4",
     "icon": "",
     "pos": [
-     676.1,
-     300.8
-    ]
+     857.5,
+     388.4
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DR13"
@@ -625,9 +728,11 @@
     "name_key": "st3_GR_G5",
     "icon": "",
     "pos": [
-     849.7,
-     378.0
-    ]
+     1020.0,
+     462.0
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DR14"
@@ -675,9 +780,11 @@
     "name_key": "st3_GR_D2",
     "icon": "",
     "pos": [
-     534.7,
-     128.7
-    ]
+     652.4,
+     451.1
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DF03"
@@ -712,9 +819,11 @@
     "name_key": "st3_GR_D3",
     "icon": "",
     "pos": [
-     719.5,
-     173.1
-    ]
+     805.0,
+     556.6
+    ],
+    "leaves": 1,
+    "cat": "runes"
    },
    "migration_key": [
     "DF04"
@@ -749,9 +858,25 @@
     "name_key": "st3_GT_hunter",
     "icon": "body:hunter",
     "pos": [
-     228.2,
-     278.4
-    ]
+     215.8,
+     699.9
+    ],
+    "leaves": 2,
+    "route": [
+     [
+      0.0,
+      227.4
+     ],
+     [
+      82.2,
+      425.4
+     ],
+     [
+      205.8,
+      573.0
+     ]
+    ],
+    "cat": "towers"
    },
    "migration_key": []
   },
@@ -784,9 +909,25 @@
     "name_key": "st3_GT_ricochet",
     "icon": "body:ricochet",
     "pos": [
-     178.0,
-     312.9
-    ]
+     148.1,
+     731.2
+    ],
+    "leaves": 1,
+    "route": [
+     [
+      0.0,
+      227.4
+     ],
+     [
+      82.2,
+      425.4
+     ],
+     [
+      205.8,
+      573.0
+     ]
+    ],
+    "cat": "towers"
    },
    "migration_key": []
   },
@@ -819,9 +960,25 @@
     "name_key": "st3_GT_prism",
     "icon": "body:prism",
     "pos": [
-     122.7,
-     338.4
-    ]
+     280.0,
+     657.1
+    ],
+    "leaves": 1,
+    "route": [
+     [
+      0.0,
+      227.4
+     ],
+     [
+      82.2,
+      425.4
+     ],
+     [
+      205.8,
+      573.0
+     ]
+    ],
+    "cat": "towers"
    },
    "migration_key": []
   },
@@ -854,9 +1011,25 @@
     "name_key": "st3_GT_sentinel",
     "icon": "body:sentinel",
     "pos": [
-     63.9,
-     354.3
-    ]
+     333.5,
+     609.9
+    ],
+    "leaves": 1,
+    "route": [
+     [
+      0.0,
+      227.4
+     ],
+     [
+      82.2,
+      425.4
+     ],
+     [
+      205.8,
+      573.0
+     ]
+    ],
+    "cat": "towers"
    },
    "migration_key": []
   },
@@ -889,9 +1062,11 @@
     "name_key": "st3_GT_piercer",
     "icon": "body:piercer",
     "pos": [
-     348.6,
-     425.4
-    ]
+     281.7,
+     913.5
+    ],
+    "leaves": 2,
+    "cat": "towers"
    },
    "migration_key": [
     "DT02"
@@ -926,9 +1101,11 @@
     "name_key": "st3_GT_rhythm",
     "icon": "body:rhythm",
     "pos": [
-     492.8,
-     552.0
-    ]
+     317.9,
+     1143.1
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "DT04"
@@ -963,9 +1140,11 @@
     "name_key": "st3_GT_trapper",
     "icon": "body:trapper",
     "pos": [
-     97.6,
-     541.3
-    ]
+     435.3,
+     796.1
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "DT03"
@@ -1000,9 +1179,11 @@
     "name_key": "st3_GT_current",
     "icon": "body:current",
     "pos": [
-     131.3,
-     728.3
-    ]
+     537.2,
+     982.3
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "DT03"
@@ -1037,9 +1218,11 @@
     "name_key": "st3_GT_disruptor",
     "icon": "body:disruptor",
     "pos": [
-     165.0,
-     915.2
-    ]
+     639.0,
+     1168.6
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "DT21"
@@ -1074,9 +1257,11 @@
     "name_key": "st3_GT_marker",
     "icon": "body:marker",
     "pos": [
-     187.4,
-     517.1
-    ]
+     365.5,
+     857.7
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "DT05"
@@ -1111,9 +1296,11 @@
     "name_key": "st3_GT_resonance",
     "icon": "body:resonance",
     "pos": [
-     252.2,
-     695.7
-    ]
+     451.0,
+     1058.4
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "DT06"
@@ -1148,9 +1335,11 @@
     "name_key": "st3_GT_bell",
     "icon": "body:bell",
     "pos": [
-     317.0,
-     874.3
-    ]
+     536.5,
+     1259.0
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "DT07"
@@ -1185,9 +1374,11 @@
     "name_key": "st3_GT_harvest",
     "icon": "body:harvest",
     "pos": [
-     271.9,
-     478.1
-    ]
+     193.3,
+     954.5
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "DT20"
@@ -1225,9 +1416,11 @@
     "name_key": "st3_GT_LEG",
     "icon": "",
     "pos": [
-     365.9,
-     643.2
-    ]
+     238.5,
+     1177.8
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "DT14"
@@ -1262,9 +1455,11 @@
     "name_key": "st3_GT_executioner",
     "icon": "body:executioner",
     "pos": [
-     459.8,
-     808.4
-    ]
+     283.7,
+     1401.1
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "DT14"
@@ -1302,9 +1497,11 @@
     "name_key": "st3_GT_B4",
     "icon": "",
     "pos": [
-     444.4,
-     591.7
-    ]
+     376.9,
+     1110.0
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "DT10"
@@ -1349,9 +1546,11 @@
     "name_key": "st3_GT_B5",
     "icon": "",
     "pos": [
-     558.5,
-     743.6
-    ]
+     448.3,
+     1320.4
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "DT11"
@@ -1396,9 +1595,25 @@
     "name_key": "st3_GT_support_core",
     "icon": "body:support_core",
     "pos": [
-     -39.4,
-     357.8
-    ]
+     -4.9,
+     758.1
+    ],
+    "leaves": 5,
+    "route": [
+     [
+      0.0,
+      227.4
+     ],
+     [
+      82.2,
+      425.4
+     ],
+     [
+      -4.1,
+      636.8
+     ]
+    ],
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1431,9 +1646,11 @@
     "name_key": "st3_GT_support_horizon",
     "icon": "body:support_horizon",
     "pos": [
-     21.1,
-     549.6
-    ]
+     -101.4,
+     980.0
+    ],
+    "leaves": 1,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1466,9 +1683,11 @@
     "name_key": "st3_GT_support_director",
     "icon": "body:support_director",
     "pos": [
-     -45.4,
-     548.1
-    ]
+     -26.2,
+     988.9
+    ],
+    "leaves": 2,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1501,9 +1720,11 @@
     "name_key": "st3_GT_support_pulse",
     "icon": "body:support_pulse",
     "pos": [
-     -125.7,
-     535.4
-    ]
+     69.0,
+     985.2
+    ],
+    "leaves": 2,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1536,9 +1757,11 @@
     "name_key": "st3_GT_support_annulus",
     "icon": "body:support_annulus",
     "pos": [
-     28.3,
-     739.5
-    ]
+     -125.2,
+     1209.3
+    ],
+    "leaves": 1,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1571,9 +1794,11 @@
     "name_key": "st3_GT_support_twins",
     "icon": "body:support_twins",
     "pos": [
-     -61.1,
-     737.5
-    ]
+     -32.4,
+     1220.2
+    ],
+    "leaves": 2,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1606,9 +1831,11 @@
     "name_key": "st3_GT_support_accumulator",
     "icon": "body:support_accumulator",
     "pos": [
-     -139.3,
-     726.8
-    ]
+     116.9,
+     1210.8
+    ],
+    "leaves": 1,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1642,9 +1869,11 @@
     "name_key": "st3_GT_support_resonator",
     "icon": "body:support_resonator",
     "pos": [
-     -198.7,
-     712.8
-    ]
+     53.3,
+     1218.9
+    ],
+    "leaves": 1,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1677,9 +1906,11 @@
     "name_key": "st3_GT_support_crossing",
     "icon": "body:support_crossing",
     "pos": [
-     35.6,
-     929.3
-    ]
+     -148.9,
+     1438.5
+    ],
+    "leaves": 1,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1712,9 +1943,11 @@
     "name_key": "st3_GT_support_tracker",
     "icon": "body:support_tracker",
     "pos": [
-     -46.4,
-     928.8
-    ]
+     -6.6,
+     1452.4
+    ],
+    "leaves": 1,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1747,9 +1980,11 @@
     "name_key": "st3_GT_support_weaver",
     "icon": "body:support_weaver",
     "pos": [
-     -107.1,
-     923.8
-    ]
+     -70.4,
+     1449.4
+    ],
+    "leaves": 1,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1782,9 +2017,11 @@
     "name_key": "st3_GT_support_sacrifice",
     "icon": "body:support_sacrifice",
     "pos": [
-     -55.9,
-     1118.6
-    ]
+     -7.6,
+     1683.9
+    ],
+    "leaves": 1,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1817,9 +2054,11 @@
     "name_key": "st3_GT_support_threshold",
     "icon": "body:support_threshold",
     "pos": [
-     -175.1,
-     913.4
-    ]
+     139.1,
+     1440.3
+    ],
+    "leaves": 1,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1853,9 +2092,11 @@
     "name_key": "st3_GT_support_constellation",
     "icon": "body:support_constellation",
     "pos": [
-     42.9,
-     1119.2
-    ]
+     -172.6,
+     1667.7
+    ],
+    "leaves": 1,
+    "cat": "towers_support"
    },
    "migration_key": []
   },
@@ -1866,7 +2107,7 @@
    "branch": "artifacts",
    "sub": "slots",
    "tier": 1,
-   "cost": 1,
+   "cost": 0,
    "prerequisites": [
     "G00"
    ],
@@ -1884,177 +2125,39 @@
     {
      "stat": "unlock",
      "kind": "unlock",
-     "category": "artifact_slots",
-     "value": 2
-    },
-    {
-     "stat": "unlock",
-     "kind": "unlock",
      "category": "artifact_group",
      "value": "basic"
     }
    ],
    "eligibility": {},
-   "start_open": false,
+   "start_open": true,
    "ui": {
     "name_key": "st3_GA_first",
     "icon": "",
     "pos": [
-     -333.4,
-     135.8
-    ]
+     -508.4,
+     321.8
+    ],
+    "leaves": 7,
+    "route": [
+     [
+      0.0,
+      227.4
+     ],
+     [
+      -248.8,
+      283.7
+     ],
+     [
+      -427.1,
+      270.3
+     ]
+    ],
+    "cat": "artifacts"
    },
    "migration_key": [
     "DA01",
     "DA02"
-   ]
-  },
-  {
-   "id": "GA_slot3",
-   "tree": "grace",
-   "category": "artifacts",
-   "branch": "artifacts",
-   "sub": "slots",
-   "tier": 2,
-   "cost": 1,
-   "prerequisites": [
-    "GA_first"
-   ],
-   "excludes": "",
-   "tags": [
-    "artifacts"
-   ],
-   "effects": [
-    {
-     "stat": "unlock",
-     "kind": "unlock",
-     "category": "artifact_slots",
-     "value": 3
-    }
-   ],
-   "eligibility": {},
-   "start_open": false,
-   "ui": {
-    "name_key": "st3_GA_slot3",
-    "icon": "",
-    "pos": [
-     -438.5,
-     332.0
-    ]
-   },
-   "migration_key": [
-    "DA03"
-   ]
-  },
-  {
-   "id": "GA_slot4",
-   "tree": "grace",
-   "category": "artifacts",
-   "branch": "artifacts",
-   "sub": "slots",
-   "tier": 2,
-   "cost": 1,
-   "prerequisites": [
-    "GA_slot3"
-   ],
-   "excludes": "",
-   "tags": [
-    "artifacts"
-   ],
-   "effects": [
-    {
-     "stat": "unlock",
-     "kind": "unlock",
-     "category": "artifact_slots",
-     "value": 4
-    }
-   ],
-   "eligibility": {},
-   "start_open": false,
-   "ui": {
-    "name_key": "st3_GA_slot4",
-    "icon": "",
-    "pos": [
-     -590.0,
-     446.7
-    ]
-   },
-   "migration_key": [
-    "DA04"
-   ]
-  },
-  {
-   "id": "GA_slot5",
-   "tree": "grace",
-   "category": "artifacts",
-   "branch": "artifacts",
-   "sub": "slots",
-   "tier": 3,
-   "cost": 1,
-   "prerequisites": [
-    "GA_slot4"
-   ],
-   "excludes": "",
-   "tags": [
-    "artifacts"
-   ],
-   "effects": [
-    {
-     "stat": "unlock",
-     "kind": "unlock",
-     "category": "artifact_slots",
-     "value": 5
-    }
-   ],
-   "eligibility": {},
-   "start_open": false,
-   "ui": {
-    "name_key": "st3_GA_slot5",
-    "icon": "",
-    "pos": [
-     -741.4,
-     561.4
-    ]
-   },
-   "migration_key": [
-    "DA05"
-   ]
-  },
-  {
-   "id": "GA_slot6",
-   "tree": "grace",
-   "category": "artifacts",
-   "branch": "artifacts",
-   "sub": "slots",
-   "tier": 3,
-   "cost": 2,
-   "prerequisites": [
-    "GA_slot5"
-   ],
-   "excludes": "",
-   "tags": [
-    "artifacts"
-   ],
-   "effects": [
-    {
-     "stat": "unlock",
-     "kind": "unlock",
-     "category": "artifact_slots",
-     "value": 6
-    }
-   ],
-   "eligibility": {},
-   "start_open": false,
-   "ui": {
-    "name_key": "st3_GA_slot6",
-    "icon": "",
-    "pos": [
-     -892.9,
-     676.1
-    ]
-   },
-   "migration_key": [
-    "DA06"
    ]
   },
   {
@@ -2063,10 +2166,10 @@
    "category": "artifacts",
    "branch": "artifacts",
    "sub": "slots",
-   "tier": 4,
+   "tier": 2,
    "cost": 2,
    "prerequisites": [
-    "GA_slot6"
+    "GA_first"
    ],
    "excludes": "",
    "tags": [
@@ -2086,9 +2189,11 @@
     "name_key": "st3_GA_slot7",
     "icon": "",
     "pos": [
-     -1044.4,
-     790.8
-    ]
+     -715.6,
+     214.1
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": [
     "DA07"
@@ -2100,7 +2205,7 @@
    "category": "artifacts",
    "branch": "artifacts",
    "sub": "slots",
-   "tier": 4,
+   "tier": 3,
    "cost": 2,
    "prerequisites": [
     "GA_slot7"
@@ -2123,9 +2228,11 @@
     "name_key": "st3_GA_slot8",
     "icon": "",
     "pos": [
-     -1195.9,
-     905.5
-    ]
+     -883.0,
+     264.2
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": [
     "DA08"
@@ -2160,9 +2267,11 @@
     "name_key": "st3_GA_rare",
     "icon": "",
     "pos": [
-     -472.5,
-     281.5
-    ]
+     -699.1,
+     297.5
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": [
     "DA14"
@@ -2197,9 +2306,11 @@
     "name_key": "st3_GA_epic",
     "icon": "",
     "pos": [
-     -635.8,
-     378.7
-    ]
+     -862.6,
+     367.1
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": [
     "DA15"
@@ -2234,9 +2345,11 @@
     "name_key": "st3_GA_legendary",
     "icon": "",
     "pos": [
-     -799.0,
-     475.9
-    ]
+     -1026.1,
+     436.6
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": [
     "DA16"
@@ -2271,9 +2384,11 @@
     "name_key": "st3_GA_combat",
     "icon": "",
     "pos": [
-     -529.2,
-     149.8
-    ]
+     -634.0,
+     496.5
+    ],
+    "leaves": 5,
+    "cat": "artifacts"
    },
    "migration_key": []
   },
@@ -2306,9 +2421,11 @@
     "name_key": "st3_GA_fire",
     "icon": "",
     "pos": [
-     -669.3,
-     315.6
-    ]
+     -748.4,
+     685.7
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": []
   },
@@ -2341,9 +2458,11 @@
     "name_key": "st3_GA_chain",
     "icon": "",
     "pos": [
-     -693.0,
-     259.4
-    ]
+     -710.6,
+     755.3
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": []
   },
@@ -2376,9 +2495,11 @@
     "name_key": "st3_GA_poison",
     "icon": "",
     "pos": [
-     -712.0,
-     201.5
-    ]
+     -812.4,
+     536.5
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": []
   },
@@ -2411,9 +2532,11 @@
     "name_key": "st3_GA_graft",
     "icon": "",
     "pos": [
-     -726.2,
-     142.2
-    ]
+     -782.4,
+     612.7
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": []
   },
@@ -2446,9 +2569,11 @@
     "name_key": "st3_GA_tower",
     "icon": "",
     "pos": [
-     -735.4,
-     82.0
-    ]
+     -838.5,
+     457.8
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": []
   },
@@ -2481,9 +2606,25 @@
     "name_key": "st3_GM_rune_trader",
     "icon": "",
     "pos": [
-     -232.2,
-     275.1
-    ]
+     -358.6,
+     583.4
+    ],
+    "leaves": 3,
+    "route": [
+     [
+      0.0,
+      227.4
+     ],
+     [
+      -248.8,
+      283.7
+     ],
+     [
+      -301.2,
+      490.0
+     ]
+    ],
+    "cat": "merchants"
    },
    "migration_key": []
   },
@@ -2516,9 +2657,11 @@
     "name_key": "st3_GM_tower_architect",
     "icon": "",
     "pos": [
-     -306.1,
-     457.0
-    ]
+     -468.1,
+     761.5
+    ],
+    "leaves": 1,
+    "cat": "merchants"
    },
    "migration_key": []
   },
@@ -2551,9 +2694,11 @@
     "name_key": "st3_GM_gambler",
     "icon": "",
     "pos": [
-     -354.8,
-     420.3
-    ]
+     -515.4,
+     703.6
+    ],
+    "leaves": 1,
+    "cat": "merchants"
    },
    "migration_key": []
   },
@@ -2595,9 +2740,11 @@
     "name_key": "st3_GM_relic_dealer",
     "icon": "",
     "pos": [
-     -411.8,
-     614.8
-    ]
+     -577.6,
+     939.6
+    ],
+    "leaves": 1,
+    "cat": "merchants"
    },
    "migration_key": [
     "DM08"
@@ -2632,9 +2779,11 @@
     "name_key": "st3_GM_host1",
     "icon": "",
     "pos": [
-     -399.1,
-     378.5
-    ]
+     -417.2,
+     813.7
+    ],
+    "leaves": 1,
+    "cat": "merchants"
    },
    "migration_key": []
   },
@@ -2667,9 +2816,11 @@
     "name_key": "st3_GM_host2",
     "icon": "",
     "pos": [
-     -536.9,
-     509.2
-    ]
+     -514.7,
+     1004.0
+    ],
+    "leaves": 1,
+    "cat": "merchants"
    },
    "migration_key": []
   },
@@ -2726,9 +2877,25 @@
     "name_key": "st3_GF_targeting",
     "icon": "",
     "pos": [
-     -148.1,
-     328.1
-    ]
+     -233.9,
+     689.2
+    ],
+    "leaves": 2,
+    "route": [
+     [
+      0.0,
+      227.4
+     ],
+     [
+      -248.8,
+      283.7
+     ],
+     [
+      -196.5,
+      578.9
+     ]
+    ],
+    "cat": "features"
    },
    "migration_key": [
     "DT15"
@@ -2764,9 +2931,11 @@
     "name_key": "st3_GF_reroll",
     "icon": "",
     "pos": [
-     -198.1,
-     513.1
-    ]
+     -276.0,
+     916.7
+    ],
+    "leaves": 1,
+    "cat": "features"
    },
    "migration_key": []
   },
@@ -2799,9 +2968,11 @@
     "name_key": "st3_GF_speed5",
     "icon": "",
     "pos": [
-     -253.6,
-     488.0
-    ]
+     -334.1,
+     880.8
+    ],
+    "leaves": 1,
+    "cat": "features"
    },
    "migration_key": []
   }

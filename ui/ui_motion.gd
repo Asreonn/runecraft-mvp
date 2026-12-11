@@ -1,4 +1,12 @@
 extends RefCounted
+
+## UI animation time, independent of the SceneTree pause and Engine time scale.
+static func real_delta(node: Node) -> float:
+	var now := Time.get_ticks_usec()
+	var prev := int(node.get_meta(&"ui_frame_usec", now))
+	node.set_meta(&"ui_frame_usec", now)
+	return (now - prev) * 0.000001
+
 ## Shared visual-only motion. Controls retain their authored layout/scale; state commits synchronously.
 ## Exit echoes borrow the existing children for 120ms while the real surface is already hidden/noninteractive.
 ## Reopening restores them synchronously; no gameplay callback ever waits for a tween.
@@ -8,7 +16,10 @@ const HOVER := 0.14
 const PRESS := 0.12
 const POP := 0.22
 const LIGHT := 0.22
-const START_SCALE := 0.96
+## UI art is drawn 1:1 (user 29 Nov: "scale is always 1:1"): motion never scales a control. Opening is a fade,
+## a pop is a short brightness flash, hover is a tint. START_SCALE stays for old callers (now 1.0).
+const SCALE_MOTION := false
+const START_SCALE := 0.96 if SCALE_MOTION else 1.0
 static var reduced_motion := false
 
 static func duration(seconds: float) -> float:
@@ -42,7 +53,7 @@ static func open(c: Control, animate := true) -> Tween:
 	_pivot(c, base)
 	c.scale = base * START_SCALE
 	c.modulate.a = 0.0
-	var tw: Tween = c.create_tween().set_parallel(true).set_ease(Tween.EASE_OUT)
+	var tw: Tween = c.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true).set_ease(Tween.EASE_OUT)
 	c.set_meta("motion_tw", tw)
 	tw.tween_property(c, "scale", base, OPEN).set_trans(Tween.TRANS_BACK)
 	tw.tween_property(c, "modulate:a", 1.0, OPEN).set_trans(Tween.TRANS_CUBIC)
@@ -87,7 +98,7 @@ static func close(c: Control, animate := true) -> void:
 		if is_instance_valid(echo): echo.queue_free()
 	c.tree_exiting.connect(on_exit, CONNECT_ONE_SHOT)
 	c.get_meta("motion_exit")["on_exit"] = on_exit
-	var tw: Tween = echo.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var tw: Tween = echo.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	c.get_meta("motion_exit")["tween"] = tw
 	tw.tween_property(echo, "modulate:a", 0.0, CLOSE)
 	tw.tween_callback(func():
@@ -136,8 +147,16 @@ static func pop(c: Control, amount := 0.08) -> void:
 	c.scale = base
 	if reduced_motion: return
 	_pivot(c, base)
+	if not SCALE_MOTION:
+		# 1:1 pop: a short light flash instead of a scale bump
+		var flash := 1.0 + 2.5 * amount
+		c.modulate = Color(flash, flash, flash, c.modulate.a)
+		var ft: Tween = c.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		c.set_meta("motion_pop", ft)
+		ft.tween_property(c, "modulate", Color(1, 1, 1, c.modulate.a), POP)
+		return
 	c.scale = base * (1.0 + amount)
-	var tw: Tween = c.create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var tw: Tween = c.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	c.set_meta("motion_pop", tw)
 	tw.tween_property(c, "scale", base, POP)
 
@@ -146,6 +165,6 @@ static func pulse(c: Control, col: Color) -> void:
 	stop(c, "motion_pulse")
 	c.modulate = Color.WHITE if reduced_motion else col
 	if reduced_motion: return
-	var tw: Tween = c.create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var tw: Tween = c.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	c.set_meta("motion_pulse", tw)
 	tw.tween_property(c, "modulate", Color.WHITE, POP)

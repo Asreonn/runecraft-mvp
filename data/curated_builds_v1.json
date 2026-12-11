@@ -1,0 +1,1366 @@
+{
+  "schema": 1,
+  "status": "verified_compiler_pool_v1",
+  "note": "Compiler-verified curated crafted-rune discoveries (31 recipes covering all 14 rune families, zero off-carrier penalties, low-to-mid grade mechanical starters; V2b additions benchmarked via tools/build_bench.gd). Filtered at runtime by player unlocks.",
+  "builds": [
+    {
+      "id": "cinder_blight",
+      "name": "Cinder Blight",
+      "recipe": "fire2{burn:[poison1:poison_tick]}",
+      "host": "fire",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "poison",
+          "grade": 1,
+          "pick": "poison_tick"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "fire",
+        "poison"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 150,
+      "role": "sustained_dot",
+      "tier": "early",
+      "suitable_enemies": [
+        "armored",
+        "healers",
+        "swarm"
+      ],
+      "suitable_bodies": [
+        "high_cadence",
+        "area"
+      ],
+      "weaknesses": [
+        "fast raiders outrunning DoT ramp"
+      ],
+      "upgrade_paths": [
+        "Raise Fire to G3 for fire_trail",
+        "Raise Poison donor to G3 for corrosion"
+      ],
+      "synergy_artifacts": [
+        "R02 Long Breath",
+        "N25 Elemental Covenant",
+        "L05 Death Garden"
+      ]
+    },
+    {
+      "id": "frost_arc",
+      "name": "Frost Arc",
+      "recipe": "electric2{chain:[ice2:chill]}",
+      "host": "electric",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "ice",
+          "grade": 2,
+          "pick": "chill"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "electric",
+        "ice"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 200,
+      "role": "instant_crowd_control",
+      "tier": "early",
+      "suitable_enemies": [
+        "raiders",
+        "distributed",
+        "swarm"
+      ],
+      "suitable_bodies": [
+        "high_cadence",
+        "supporter"
+      ],
+      "weaknesses": [
+        "low single-target boss DPS without follow-up carry"
+      ],
+      "upgrade_paths": [
+        "Raise Ice donor to G3 freeze",
+        "Graft Water G2 wet onto electric_hit for wet_conducts + wet_freezes_faster"
+      ],
+      "synergy_artifacts": [
+        "R02 Long Breath",
+        "N20 Storm Crossing",
+        "L02 Deep Winter"
+      ]
+    },
+    {
+      "id": "gale_hemorrhage",
+      "name": "Gale Hemorrhage",
+      "recipe": "wind2{confluence:[blood1:bleed]}",
+      "host": "wind",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "blood",
+          "grade": 1,
+          "pick": "bleed"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "wind",
+        "blood"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 150,
+      "role": "forced_movement_bleed",
+      "tier": "early",
+      "suitable_enemies": [
+        "raiders",
+        "distributed",
+        "swarm"
+      ],
+      "suitable_bodies": [
+        "wide_range",
+        "junction_control"
+      ],
+      "weaknesses": [
+        "high control_resist bosses reduce forced_bleed pull distance"
+      ],
+      "upgrade_paths": [
+        "Raise Wind to G3 countercurrent",
+        "Raise Blood to G3 open_wound or nest Stone G2 shred on bleed"
+      ],
+      "synergy_artifacts": [
+        "N25 Elemental Covenant",
+        "N02 Ambush Doctrine",
+        "R03 Field Mastery"
+      ]
+    },
+    {
+      "id": "shatter_beam",
+      "name": "Shatter Beam",
+      "recipe": "light3{pierce:[stone2:armor_shred]}",
+      "host": "light",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "stone",
+          "grade": 2,
+          "pick": "armor_shred"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "light",
+        "stone"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 310,
+      "role": "column_armor_enabler",
+      "tier": "mid",
+      "suitable_enemies": [
+        "armored",
+        "shielded",
+        "distributed"
+      ],
+      "suitable_bodies": [
+        "long_range",
+        "supporter"
+      ],
+      "weaknesses": [
+        "needs straight road corridors for maximum pierce hits"
+      ],
+      "upgrade_paths": [
+        "Raise Light to G4 prism / G5 illuminate",
+        "Graft Fire G2 burn on pierce for burn_softens_shred"
+      ],
+      "synergy_artifacts": [
+        "R07 Shared Target",
+        "N19 Old Guard",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "crater_frost",
+      "name": "Crater Frost",
+      "recipe": "meteor2{meteor_area:[ice2:chill]}",
+      "host": "meteor",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "ice",
+          "grade": 2,
+          "pick": "chill"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "meteor",
+        "ice"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 240,
+      "role": "area_burst_cc",
+      "tier": "early",
+      "suitable_enemies": [
+        "swarm",
+        "armored",
+        "healers"
+      ],
+      "suitable_bodies": [
+        "heavy_impact",
+        "choke"
+      ],
+      "weaknesses": [
+        "slow meteor drop can miss fast raiders without prior slow"
+      ],
+      "upgrade_paths": [
+        "Raise Meteor to G4 aftershock",
+        "Raise Ice donor to G3 freeze"
+      ],
+      "synergy_artifacts": [
+        "N13 Overkill Tithe",
+        "R02 Long Breath",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "tithe_volley",
+      "name": "Tithe Volley",
+      "recipe": "electric2{chain:[mana1:mana_siphon]}",
+      "host": "electric",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "mana",
+          "grade": 1,
+          "pick": "mana_siphon"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "electric",
+        "mana"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 150,
+      "role": "frontline_mana_engine",
+      "tier": "early",
+      "suitable_enemies": [
+        "swarm",
+        "raiders",
+        "distributed"
+      ],
+      "suitable_bodies": [
+        "high_cadence",
+        "frontline"
+      ],
+      "weaknesses": [
+        "low income if placed behind high-burst killers; bounded by per-node income cap"
+      ],
+      "upgrade_paths": [
+        "Raise Mana donor to G3 mana_mark or G5 crystallize",
+        "Raise Electric to G5 fork_arc"
+      ],
+      "synergy_artifacts": [
+        "N10 Mint Licence",
+        "N12 Siphon Ledger",
+        "N02 Ambush Doctrine"
+      ]
+    },
+    {
+      "id": "brood_venom",
+      "name": "Brood Venom",
+      "recipe": "hive2{beetle_bite:[poison1:poison_tick]}",
+      "host": "hive",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "poison",
+          "grade": 1,
+          "pick": "poison_tick"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "hive",
+        "poison"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 190,
+      "role": "pursuit_stacking_dot",
+      "tier": "early",
+      "suitable_enemies": [
+        "distributed",
+        "shielded",
+        "healers"
+      ],
+      "suitable_bodies": [
+        "summon_carrier"
+      ],
+      "weaknesses": [
+        "delayed beetle arrival on short front approaches"
+      ],
+      "upgrade_paths": [
+        "Raise Hive to G3 swarm_focus",
+        "Raise Poison to G3 corrosion / G4 contagion"
+      ],
+      "synergy_artifacts": [
+        "L03 Broken Legion",
+        "R02 Long Breath",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "molten_shred",
+      "name": "Molten Shred",
+      "recipe": "volcano2{splash:[stone2:armor_shred]}",
+      "host": "volcano",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "stone",
+          "grade": 2,
+          "pick": "armor_shred"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "volcano",
+        "stone"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 240,
+      "role": "choke_area_shred",
+      "tier": "early",
+      "suitable_enemies": [
+        "armored",
+        "swarm",
+        "shielded"
+      ],
+      "suitable_bodies": [
+        "choke",
+        "area"
+      ],
+      "weaknesses": [
+        "stationary volcano placement loses value if front goes quiet"
+      ],
+      "upgrade_paths": [
+        "Raise Volcano to G4 lava_pool",
+        "Add Fire G2 burn for burn_softens_shred"
+      ],
+      "synergy_artifacts": [
+        "R03 Field Mastery",
+        "R07 Shared Target",
+        "N04 War Banner"
+      ]
+    },
+    {
+      "id": "bulwark_chill",
+      "name": "Bulwark Chill",
+      "recipe": "golem2{stone_skin:[ice2:chill]}",
+      "host": "golem",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "ice",
+          "grade": 2,
+          "pick": "chill"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "golem",
+        "ice"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 240,
+      "role": "defensive_road_blocker",
+      "tier": "early",
+      "suitable_enemies": [
+        "raiders",
+        "armored",
+        "boss"
+      ],
+      "suitable_bodies": [
+        "frontline_blocker"
+      ],
+      "weaknesses": [
+        "golem HP pool can fall early against high-DPS swarms without support"
+      ],
+      "upgrade_paths": [
+        "Raise Golem to G3 ground_slam / G4 intercept",
+        "Raise Ice donor to G3 freeze"
+      ],
+      "synergy_artifacts": [
+        "R02 Long Breath",
+        "N04 War Banner",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "tidal_conduit",
+      "name": "Tidal Conduit",
+      "recipe": "water2{wet:[electric2:chain]}",
+      "host": "water",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "electric",
+          "grade": 2,
+          "pick": "chain"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "water",
+        "electric"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 200,
+      "role": "wet_conductive_enabler",
+      "tier": "early",
+      "suitable_enemies": [
+        "swarm",
+        "raiders",
+        "shielded"
+      ],
+      "suitable_bodies": [
+        "high_cadence",
+        "supporter"
+      ],
+      "weaknesses": [
+        "burns nearby will douse wet if paired recklessly with Fire"
+      ],
+      "upgrade_paths": [
+        "Raise Electric donor to G4 overload",
+        "Pair with Ice carry tower for wet_freezes_faster"
+      ],
+      "synergy_artifacts": [
+        "N20 Storm Crossing",
+        "N25 Elemental Covenant",
+        "E02 Echo Seed"
+      ]
+    },
+    {
+      "id": "ash_fracture",
+      "name": "Ash Fracture",
+      "recipe": "stone3{fragments:[fire2:burn]}",
+      "host": "stone",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "fire",
+          "grade": 2,
+          "pick": "burn"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "stone",
+        "fire"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 310,
+      "role": "anti_armor_shred_burn",
+      "tier": "mid",
+      "suitable_enemies": [
+        "armored",
+        "shielded",
+        "healers"
+      ],
+      "suitable_bodies": [
+        "heavy_hit",
+        "crit"
+      ],
+      "weaknesses": [
+        "slow base Stone cadence (2.2s) needs speed support"
+      ],
+      "upgrade_paths": [
+        "Raise Stone to G4 fracture_line",
+        "Raise Fire donor to G3 fire_trail"
+      ],
+      "synergy_artifacts": [
+        "N03 Relay Beacons",
+        "N25 Elemental Covenant",
+        "N13 Overkill Tithe"
+      ]
+    },
+    {
+      "id": "crimson_trail",
+      "name": "Crimson Trail",
+      "recipe": "fire3{fire_trail:[blood1:bleed]}",
+      "host": "fire",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "blood",
+          "grade": 1,
+          "pick": "bleed"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "fire",
+        "blood"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 260,
+      "role": "ground_denial_bleed",
+      "tier": "mid",
+      "suitable_enemies": [
+        "raiders",
+        "swarm",
+        "healers"
+      ],
+      "suitable_bodies": [
+        "choke",
+        "junction"
+      ],
+      "weaknesses": [
+        "stationary enemies (frozen/blocked) take less movement-bleed"
+      ],
+      "upgrade_paths": [
+        "Raise Blood donor to G2 intensity / G4 rupture",
+        "Pair with Wind countercurrent for forced_bleed"
+      ],
+      "synergy_artifacts": [
+        "R03 Field Mastery",
+        "E03 Path Echo",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "dazzling_current",
+      "name": "Dazzling Current",
+      "recipe": "wind3{countercurrent:[light2:dazzle]}",
+      "host": "wind",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "light",
+          "grade": 2,
+          "pick": "dazzle"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "wind",
+        "light"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 310,
+      "role": "anti_support_push_field",
+      "tier": "mid",
+      "suitable_enemies": [
+        "healers",
+        "raiders",
+        "armored"
+      ],
+      "suitable_bodies": [
+        "supporter",
+        "choke"
+      ],
+      "weaknesses": [
+        "low direct DPS; requires damage carry covering the same stretch"
+      ],
+      "upgrade_paths": [
+        "Raise Wind to G5 vortex",
+        "Raise Light donor to G5 illuminate"
+      ],
+      "synergy_artifacts": [
+        "R03 Field Mastery",
+        "R07 Shared Target",
+        "N03 Relay Beacons"
+      ]
+    },
+    {
+      "id": "glacial_prism",
+      "name": "Glacial Prism",
+      "recipe": "ice3{freeze:[light2:dazzle]}",
+      "host": "ice",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "light",
+          "grade": 2,
+          "pick": "dazzle"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "ice",
+        "light"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 310,
+      "role": "freeze_refract_setup",
+      "tier": "mid",
+      "suitable_enemies": [
+        "healers",
+        "raiders",
+        "boss"
+      ],
+      "suitable_bodies": [
+        "supporter",
+        "high_cadence"
+      ],
+      "weaknesses": [
+        "needs fast cold stacking (Water wet or high attack speed) to reach threshold 4"
+      ],
+      "upgrade_paths": [
+        "Raise Ice to G4 ice_shards",
+        "Pair with Light carry tower for frozen_refracts"
+      ],
+      "synergy_artifacts": [
+        "L02 Deep Winter",
+        "R02 Long Breath",
+        "R07 Shared Target"
+      ]
+    },
+    {
+      "id": "harvest_quench",
+      "name": "Harvest Quench",
+      "recipe": "mana2{harvest:[water2:wet]}",
+      "host": "mana",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "water",
+          "grade": 2,
+          "pick": "wet"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "mana",
+        "water"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 200,
+      "role": "economy_primer_support",
+      "tier": "early",
+      "suitable_enemies": [
+        "swarm",
+        "raiders",
+        "armored"
+      ],
+      "suitable_bodies": [
+        "frontline",
+        "supporter"
+      ],
+      "weaknesses": [
+        "low solo kill power; needs Electric or Ice follow-up towers"
+      ],
+      "upgrade_paths": [
+        "Raise Mana host to G3 mana_mark",
+        "Add Electric or Ice carry behind it"
+      ],
+      "synergy_artifacts": [
+        "N10 Mint Licence",
+        "N12 Siphon Ledger",
+        "N03 Relay Beacons"
+      ]
+    },
+    {
+      "id": "scarlet_barrage",
+      "name": "Scarlet Barrage",
+      "recipe": "blood2{bleed:[stone2:armor_shred]}",
+      "host": "blood",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "stone",
+          "grade": 2,
+          "pick": "armor_shred"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "blood",
+        "stone"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 200,
+      "role": "mobile_armor_breaker",
+      "tier": "early",
+      "suitable_enemies": [
+        "armored",
+        "raiders",
+        "shielded"
+      ],
+      "suitable_bodies": [
+        "frontline",
+        "high_cadence"
+      ],
+      "weaknesses": [
+        "less effective on targets locked in place by freeze"
+      ],
+      "upgrade_paths": [
+        "Raise Blood to G4 rupture",
+        "Pair with Wind pushback for forced_bleed"
+      ],
+      "synergy_artifacts": [
+        "R07 Shared Target",
+        "N02 Ambush Doctrine",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "venom_pyre",
+      "name": "Venom Pyre",
+      "recipe": "poison2{toxic_stack:[fire2:burn]}",
+      "host": "poison",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "fire",
+          "grade": 2,
+          "pick": "burn"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "poison",
+        "fire"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 200,
+      "role": "stacking_dual_dot",
+      "tier": "early",
+      "suitable_enemies": [
+        "armored",
+        "healers",
+        "boss"
+      ],
+      "suitable_bodies": [
+        "high_cadence",
+        "focus"
+      ],
+      "weaknesses": [
+        "requires sustained uptime to reach toxic_stack thresholds"
+      ],
+      "upgrade_paths": [
+        "Raise Poison to G3 corrosion / G4 contagion",
+        "Add Stone shred tower for burn_softens_shred"
+      ],
+      "synergy_artifacts": [
+        "R02 Long Breath",
+        "L05 Death Garden",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "cyclone_lacerator",
+      "name": "Cyclone Lacerator",
+      "recipe": "wind2{confluence:[blood2:bleed{bleed:[stone1:stone_hit]}]}",
+      "host": "wind",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "blood",
+          "grade": 2,
+          "pick": "bleed"
+        },
+        {
+          "rune": "stone",
+          "grade": 1,
+          "pick": "stone_hit",
+          "depth": 2
+        }
+      ],
+      "depth": 2,
+      "required_families": [
+        "wind",
+        "blood",
+        "stone"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 266,
+      "role": "nested_forced_bleed_burst",
+      "tier": "mid",
+      "suitable_enemies": [
+        "raiders",
+        "swarm",
+        "distributed"
+      ],
+      "suitable_bodies": [
+        "junction_control",
+        "high_cadence"
+      ],
+      "weaknesses": [
+        "depth-2 falloff (0.72^2) keeps stone hits modest until upgraded"
+      ],
+      "upgrade_paths": [
+        "Upgrade Stone donor to G2 armor_shred (unlocks 2nd family for Elemental Covenant!)",
+        "Raise Wind to G3 countercurrent"
+      ],
+      "synergy_artifacts": [
+        "N25 Elemental Covenant",
+        "N17 Grafter's Insight",
+        "E02 Echo Seed"
+      ]
+    },
+    {
+      "id": "storm_prism_lance",
+      "name": "Storm Prism Lance",
+      "recipe": "light3{pierce:[water2:wet{wet:[electric2:chain]}]}",
+      "host": "light",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "water",
+          "grade": 2,
+          "pick": "wet"
+        },
+        {
+          "rune": "electric",
+          "grade": 2,
+          "pick": "chain",
+          "depth": 2
+        }
+      ],
+      "depth": 2,
+      "required_families": [
+        "light",
+        "water",
+        "electric"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 426,
+      "role": "nested_wet_conducts_beam",
+      "tier": "late_mid",
+      "suitable_enemies": [
+        "swarm",
+        "shielded",
+        "distributed"
+      ],
+      "suitable_bodies": [
+        "long_range",
+        "corridor_carry"
+      ],
+      "weaknesses": [
+        "needs straight corridor for pierce; Fire burn douses wet"
+      ],
+      "upgrade_paths": [
+        "Raise Light to G4 prism",
+        "Raise Electric donor to G4 overload"
+      ],
+      "synergy_artifacts": [
+        "N25 Elemental Covenant",
+        "N20 Storm Crossing",
+        "N17 Grafter's Insight"
+      ]
+    },
+    {
+      "id": "rime_soak",
+      "name": "Rime Soak",
+      "recipe": "ice2{chill:[water2:wet]}",
+      "host": "ice",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "water",
+          "grade": 2,
+          "pick": "wet"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "ice",
+        "water"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 200,
+      "role": "control_setup",
+      "tier": "early",
+      "suitable_enemies": [
+        "fast_raiders",
+        "swarm"
+      ],
+      "suitable_bodies": [
+        "high_cadence",
+        "area"
+      ],
+      "weaknesses": [
+        "low direct damage on bosses"
+      ],
+      "upgrade_paths": [
+        "Raise Ice to G3 for freeze",
+        "Raise Water donor to G3 for hydrostatic head"
+      ],
+      "synergy_artifacts": [
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "frostburn",
+      "name": "Frostburn",
+      "recipe": "fire2{burn:[ice2:chill]}",
+      "host": "fire",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "ice",
+          "grade": 2,
+          "pick": "chill"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "fire",
+        "ice"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 200,
+      "role": "sustained_dot",
+      "tier": "early",
+      "suitable_enemies": [
+        "armored",
+        "fast_raiders"
+      ],
+      "suitable_bodies": [
+        "high_cadence"
+      ],
+      "weaknesses": [
+        "water allies douse the burn"
+      ],
+      "upgrade_paths": [
+        "Raise Fire to G3 for fire_trail",
+        "Raise Ice donor to G3 for freeze"
+      ],
+      "synergy_artifacts": [
+        "N25 Elemental Covenant",
+        "R02 Long Breath"
+      ]
+    },
+    {
+      "id": "storm_deluge",
+      "name": "Storm Deluge",
+      "recipe": "electric3{chain:[water2:wet]}",
+      "host": "electric",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "water",
+          "grade": 2,
+          "pick": "wet"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "electric",
+        "water"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 310,
+      "role": "wet_conductive_chain",
+      "tier": "early",
+      "suitable_enemies": [
+        "swarm",
+        "raiders",
+        "shielded"
+      ],
+      "suitable_bodies": [
+        "high_cadence",
+        "frontline"
+      ],
+      "weaknesses": [
+        "fire allies nearby douse wet"
+      ],
+      "upgrade_paths": [
+        "Raise Electric to G4 overload / G5 fork_arc",
+        "Raise Water donor to G3 for stronger hydrostatic synergy"
+      ],
+      "synergy_artifacts": [
+        "N25 Elemental Covenant",
+        "R02 Long Breath"
+      ]
+    },
+    {
+      "id": "glacier_surge",
+      "name": "Glacier Surge",
+      "recipe": "ice3{chill:[water2:wet]}",
+      "host": "ice",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "water",
+          "grade": 2,
+          "pick": "wet"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "ice",
+        "water"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 310,
+      "role": "wet_freeze_control",
+      "tier": "early",
+      "suitable_enemies": [
+        "raiders",
+        "swarm",
+        "boss"
+      ],
+      "suitable_bodies": [
+        "high_cadence",
+        "choke"
+      ],
+      "weaknesses": [
+        "fire allies nearby douse wet"
+      ],
+      "upgrade_paths": [
+        "Raise Ice to G4 ice_shards for frozen death bursts",
+        "Pair with Electric carry for wet_conducts"
+      ],
+      "synergy_artifacts": [
+        "L02 Deep Winter",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "ember_chain",
+      "name": "Ember Chain",
+      "recipe": "electric2{chain:[fire2:burn]}",
+      "host": "electric",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "fire",
+          "grade": 2,
+          "pick": "burn"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "electric",
+        "fire"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 200,
+      "role": "chained_dot_spread",
+      "tier": "early",
+      "suitable_enemies": [
+        "swarm",
+        "armored",
+        "distributed"
+      ],
+      "suitable_bodies": [
+        "high_cadence",
+        "frontline"
+      ],
+      "weaknesses": [
+        "single-target boss DPS is modest without chain bounces"
+      ],
+      "upgrade_paths": [
+        "Raise Electric to G3 conductive",
+        "Raise Fire donor to G3 fire_trail"
+      ],
+      "synergy_artifacts": [
+        "N25 Elemental Covenant",
+        "R02 Long Breath"
+      ]
+    },
+    {
+      "id": "spark_trail",
+      "name": "Spark Trail",
+      "recipe": "fire3{fire_trail:[electric2:chain]}",
+      "host": "fire",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "electric",
+          "grade": 2,
+          "pick": "chain"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "fire",
+        "electric"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 310,
+      "role": "ground_field_chain",
+      "tier": "early",
+      "suitable_enemies": [
+        "swarm",
+        "raiders",
+        "distributed"
+      ],
+      "suitable_bodies": [
+        "choke",
+        "junction"
+      ],
+      "weaknesses": [
+        "isolated single targets give fewer chain bounces"
+      ],
+      "upgrade_paths": [
+        "Raise Fire to G4 ember_splash",
+        "Raise Electric donor to G4 overload"
+      ],
+      "synergy_artifacts": [
+        "R03 Field Mastery",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "searing_shatter",
+      "name": "Searing Shatter",
+      "recipe": "fire3{fire_trail:[stone2:armor_shred]}",
+      "host": "fire",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "stone",
+          "grade": 2,
+          "pick": "armor_shred"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "fire",
+        "stone"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 310,
+      "role": "ground_field_armor_shred",
+      "tier": "mid",
+      "suitable_enemies": [
+        "armored",
+        "healers",
+        "boss"
+      ],
+      "suitable_bodies": [
+        "choke",
+        "frontline"
+      ],
+      "weaknesses": [
+        "fast raiders leave short fire trails before shred stacks"
+      ],
+      "upgrade_paths": [
+        "Raise Fire to G4 ember_splash",
+        "Pair with heavy physical carries"
+      ],
+      "synergy_artifacts": [
+        "R03 Field Mastery",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "plague_arc",
+      "name": "Plague Arc",
+      "recipe": "electric3{chain:[poison2:toxic_stack]}",
+      "host": "electric",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "poison",
+          "grade": 2,
+          "pick": "toxic_stack"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "electric",
+        "poison"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 310,
+      "role": "chained_poison_ramp",
+      "tier": "mid",
+      "suitable_enemies": [
+        "swarm",
+        "armored",
+        "healers"
+      ],
+      "suitable_bodies": [
+        "high_cadence",
+        "frontline"
+      ],
+      "weaknesses": [
+        "isolated single targets ramp poison slower"
+      ],
+      "upgrade_paths": [
+        "Raise Poison donor to G3 corrosion / G4 contagion",
+        "Raise Electric to G5 fork_arc"
+      ],
+      "synergy_artifacts": [
+        "R02 Long Breath",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "blood_bolt",
+      "name": "Blood Bolt",
+      "recipe": "electric2{chain:[blood2:bleed]}",
+      "host": "electric",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "blood",
+          "grade": 2,
+          "pick": "bleed"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "electric",
+        "blood"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 200,
+      "role": "chained_anti_raider_bleed",
+      "tier": "early",
+      "suitable_enemies": [
+        "raiders",
+        "distributed",
+        "swarm"
+      ],
+      "suitable_bodies": [
+        "frontline",
+        "high_cadence"
+      ],
+      "weaknesses": [
+        "frozen enemies do not walk to trigger bleed ticks"
+      ],
+      "upgrade_paths": [
+        "Raise Blood donor to G3 open_wound / G4 rupture",
+        "Pair with Wind pushback for forced_bleed"
+      ],
+      "synergy_artifacts": [
+        "N25 Elemental Covenant",
+        "R02 Long Breath"
+      ]
+    },
+    {
+      "id": "volcanic_spark",
+      "name": "Volcanic Spark",
+      "recipe": "volcano2{splash:[electric2:chain]}",
+      "host": "volcano",
+      "host_grade": 2,
+      "donors": [
+        {
+          "rune": "electric",
+          "grade": 2,
+          "pick": "chain"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "volcano",
+        "electric"
+      ],
+      "min_unlocked_grade": 2,
+      "mana_equivalent": 240,
+      "role": "summon_splash_chain",
+      "tier": "mid",
+      "suitable_enemies": [
+        "swarm",
+        "distributed",
+        "armored"
+      ],
+      "suitable_bodies": [
+        "choke",
+        "area"
+      ],
+      "weaknesses": [
+        "stationary volcano needs dense traffic along its lane"
+      ],
+      "upgrade_paths": [
+        "Raise Volcano to G3 wide_eruption / G4 lava_pool",
+        "Pair with Water primer for wet_conducts"
+      ],
+      "synergy_artifacts": [
+        "L03 Broken Legion",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "meteor_blaze",
+      "name": "Meteor Blaze",
+      "recipe": "meteor3{meteor_area:[fire2:burn]}",
+      "host": "meteor",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "fire",
+          "grade": 2,
+          "pick": "burn"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "meteor",
+        "fire"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 390,
+      "role": "area_burst_ignite",
+      "tier": "mid",
+      "suitable_enemies": [
+        "swarm",
+        "distributed",
+        "armored"
+      ],
+      "suitable_bodies": [
+        "heavy_impact",
+        "choke"
+      ],
+      "weaknesses": [
+        "delayed meteor drop benefits from slow or chill support"
+      ],
+      "upgrade_paths": [
+        "Raise Meteor to G4 aftershock",
+        "Raise Fire donor to G3 fire_trail"
+      ],
+      "synergy_artifacts": [
+        "R02 Long Breath",
+        "N25 Elemental Covenant"
+      ]
+    },
+    {
+      "id": "quake_venom",
+      "name": "Quake Venom",
+      "recipe": "golem3{ground_slam:[poison2:toxic_stack]}",
+      "host": "golem",
+      "host_grade": 3,
+      "donors": [
+        {
+          "rune": "poison",
+          "grade": 2,
+          "pick": "toxic_stack"
+        }
+      ],
+      "depth": 1,
+      "required_families": [
+        "golem",
+        "poison"
+      ],
+      "min_unlocked_grade": 3,
+      "mana_equivalent": 390,
+      "role": "road_blocker_poison_slam",
+      "tier": "mid",
+      "suitable_enemies": [
+        "swarm",
+        "armored",
+        "boss"
+      ],
+      "suitable_bodies": [
+        "frontline_blocker"
+      ],
+      "weaknesses": [
+        "golem can fall early against unmitigated burst swarms"
+      ],
+      "upgrade_paths": [
+        "Raise Golem to G4 intercept",
+        "Raise Poison donor to G3 corrosion"
+      ],
+      "synergy_artifacts": [
+        "L03 Broken Legion",
+        "N25 Elemental Covenant"
+      ]
+    }
+  ]
+}

@@ -130,12 +130,22 @@ def mark_pressure_applied(op, ctx):
 
 
 def gather(w, p, carry, target, pos, ctx):
+    import resolver
+    import v3_mods
     P = p.params
     if ctx.path_s is None or not w.route_active:
         count(w, "route.no_route")
         return
     anchor = ctx.path_s
-    snapshot = [(e, e.x) for e in members(w, anchor, float(P.get("route_radius", 0.5)), ctx.route_id,
+    bm = getattr(w, "mods", None)
+    rune_id = str(getattr(p, "rune", "wind"))
+    radius = float(P.get("route_radius", 0.5))
+    if bm is not None and bm.any("v3_wind_gather_radius"):
+        radius = bm.value("v3_wind_gather_radius", radius, {"rune": rune_id})
+    gather_dist = float(P.get("dist", 0.0))
+    if bm is not None and bm.any("v3_wind_gather_strength"):
+        gather_dist = bm.value("v3_wind_gather_strength", gather_dist, {"rune": rune_id})
+    snapshot = [(e, e.x) for e in members(w, anchor, radius, ctx.route_id,
                       ctx.route_seed_eid if P.get("exclude_seed", True) else -1)]
     subs = p.slots.get("gather", [])
     pre, post = movement_phases(subs)
@@ -149,7 +159,7 @@ def gather(w, p, carry, target, pos, ctx):
         if w.shield_delivery(e, c):
             count(w, "route.move.blocked")
             continue
-        dist = min(abs(anchor - source_s), max(0.0, float(P.get("dist", 0.0))))
+        dist = min(abs(anchor - source_s), max(0.0, gather_dist))
         if dist <= EPS:
             continue
         delta = (1 if anchor > source_s else -1) * dist
@@ -167,6 +177,24 @@ def gather(w, p, carry, target, pos, ctx):
             actual = move_route(w, e, delta, c)
             if abs(actual) > EPS:
                 count(w, "prop.PathGather.hit")
+                if active(e) and bm is not None and bm.has_entry("v3_wind_gather_wet", {"rune": "wind"}):
+                    wp = bm.entry_params("v3_wind_gather_wet", {"rune": "wind"})
+                    w_op = resolver.Op(uid="v3_wind_wet", family="ApplyStatus",
+                                       params={"status": "wet", "dur": float(wp.get("wet_s", 2.0))},
+                                       rune="wind", grade=1, depth=0, abilities=[])
+                    w.apply_status(e, w_op, c)
+                    count(w, "v3.wind_gather_wet")
+                if active(e) and v3_mods.has_art(w, "V3_STORM_CLOUD"):
+                    sc_s = v3_mods.v3_artifact_param("V3_STORM_CLOUD", "s", 2.0)
+                    sc_cond = resolver.Op(uid="v3_storm_cloud_cond", family="ApplyStatus",
+                                          params={"status": "conductive", "dur": sc_s},
+                                          rune="wind", grade=1, depth=0, abilities=[])
+                    sc_wet = resolver.Op(uid="v3_storm_cloud_wet", family="ApplyStatus",
+                                         params={"status": "wet", "dur": sc_s},
+                                         rune="wind", grade=1, depth=0, abilities=[])
+                    w.apply_status(e, sc_cond, c)
+                    w.apply_status(e, sc_wet, c)
+                    count(w, "v3.storm_cloud")
                 if post and active(e):
                     c.carried = []
                     w.run_event(post, e, e.x, c, carrier="forced_move")

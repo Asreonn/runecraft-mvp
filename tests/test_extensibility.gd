@@ -51,8 +51,22 @@ func run(game, t) -> void:
 			{"id": "solar_flare", "grade": 2, "ops": ["mark", "echo"], "slot": "echo_hit", "carrier": "retarget"},
 		],
 	}
-	var reg_errs: Array[String] = game.rl.register_rune("solar", solar_def)
-	t.check(reg_errs.is_empty(), "synthetic rune registered cleanly", str(reg_errs))
+	var unbound: Array[String] = game.rl.register_rune("solar", solar_def)
+	var admission_log := "\n".join(unbound)
+	t.check(admission_log.contains("unknown family 'SolarMark'") and admission_log.contains("unknown family 'SolarEcho'")
+		and not game.rl.spec.runes.has("solar"), "unregistered families reject the rune with paths", admission_log)
+	var wrong: Dictionary = game.rl.spec.runes.ice.duplicate(true)
+	wrong.abilities[0].v4.operator = "InvokeNativeAtack"
+	var issues: Array[String] = game.rl.register_rune("wrong", wrong)
+	t.check("UNRESOLVED_SUPPORT_PROJECTION wrong.ice_hit (operator InvokeNativeAtack)" in issues
+		and not game.rl.spec.runes.has("wrong"), "unknown Supporter operator rejects the rune with its ability path", str(issues))
+	var hit: Dictionary = game.rl.spec.runes.fire.ops.hit
+	var family: String = hit.family
+	hit.family = "Dammage"
+	var invalid: Dictionary = game.rl.compile_recipe("fire1")
+	hit.family = family
+	t.check(invalid.get("error", {}).get("code") == "catalog" and str(invalid).contains("fire.ops.hit"),
+		"compiler rejects a catalog mutation instead of emitting an undeliverable op", str(invalid))
 
 	Combat.register_payload("SolarMark", func(cb, e, o: Dictionary, ctx: Dictionary, _pos):
 		cb.count("ext.solar_mark")
@@ -69,6 +83,9 @@ func run(game, t) -> void:
 		var c: Dictionary = cb.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(p.params.get("frac", 0.5)) * scale)
 		CombatPropagators.transfer(cb, deferred, carry, subs, nxt, c)
 	)
+
+	var reg_errs: Array[String] = game.rl.register_rune("solar", solar_def)
+	t.check(reg_errs.is_empty(), "synthetic rune registered with its runtime handlers", str(reg_errs))
 
 	# Compile, validate, describe, and check color fallbacks for the synthetic rune
 	var recipe := "solar2{solar_flare:[fire2:burn]}"

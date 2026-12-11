@@ -330,6 +330,7 @@ func _build() -> void:
 	dyn.valid.add_theme_font_size_override("normal_font_size", 11)
 	dyn.valid.add_theme_font_size_override("bold_font_size", 11)
 	va.add_child(dyn.valid)
+	_audio_lab()
 
 
 func _spin_inline(key: String, lo: float, hi: float, val: float, cb = null) -> SpinBox:
@@ -371,11 +372,7 @@ func _set_path(on: bool) -> void:
 	if path_mesh == null:
 		path_mesh = MeshInstance3D.new()
 		var im := ImmediateMesh.new()
-		var mat := StandardMaterial3D.new()
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.albedo_color = Color(1.0, 0.85, 0.3, 0.9)
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.no_depth_test = true
+		var mat := preload("res://scripts/world/path_highlight.gd").material(true)
 		im.surface_begin(Mesh.PRIMITIVE_LINE_STRIP, mat)
 		var length: float = game.wb.curve.get_baked_length()
 		var step := 0.5
@@ -661,6 +658,7 @@ func _spawn_units() -> void:
 # ------------------------------------------------------------------ diagnostics
 
 func _process(dt: float) -> void:
+	_audio_lab_step(dt)
 	refresh_t -= dt
 	if refresh_t > 0.0:
 		return
@@ -668,6 +666,15 @@ func _process(dt: float) -> void:
 	dyn.head.text = "Preset: %s · seed %d · %s" % [DevSession.PRESETS.get(DevSession.active_preset, {}).get("label", "?"), game.seed_value,
 		"campaign parked (restored on exit)" if DevSession.parked != null else "no campaign parked"]
 	dyn.wave_status.text = lab.status_text()
+	var director: Dictionary = DevSession.parked_director
+	if not director.is_empty():
+		var rows: Array[String] = []
+		for i in director.schedule.size():
+			rows.append("W%d %s" % [int(director.completed) + i + 1, str(director.schedule[i])])
+		var lines: Array[String] = []
+		for start in range(0, rows.size(), 3):
+			lines.append(" · ".join(rows.slice(start, start + 3)))
+		dyn.wave_status.text += "\n" + "\n".join(lines)
 	var fps := Engine.get_frames_per_second()
 	dyn.perf.text = "FPS %d · frame %.1f ms · sim %.1f s · speed ×%.2f%s · enemies %d · towers %d · units %d (+%d LOD) · fields %d · scheduled %d · telemetry %d (dropped %d)" % [
 		fps, 1000.0 / maxf(1.0, fps), game.now, game.speed, " PAUSED" if game.paused else "", game.enemies.size(), game.towers.size(),
@@ -777,3 +784,46 @@ func _run_suite() -> void:
 				lines.append("    [color=#9AA]%s: %s[/color]" % [row.name, str(row.actual)])
 	dyn.valid.text = "\n".join(lines)
 	_notify("Validation: %d / %d" % [res.passed, res.total])
+
+
+var _audio_stats: Label
+var _audio_stress_left := 0.0
+var _audio_spawn_credit := 0.0
+
+func _audio_lab() -> void:
+	var tr: bool = game.settings.get("lang", "en") == "tr"
+	var section := _section("Ses Laboratuvarı" if tr else "Audio Lab")
+	section.add_child(_opt("audio_event", game.audio.events.keys()))
+	var candidate := _check("audio_candidates", bool(game.settings.audio_candidates), func(on):
+		game.apply_setting("audio_candidates", on))
+	candidate.text = "Aday sesler" if tr else "Candidate audio"
+	section.add_child(_row([candidate, _btn("Çal" if tr else "Play", func():
+		game.audio.play(_sel("audio_event")))]))
+	section.add_child(_row([
+		_label("Kule" if tr else "Towers"), _spin_inline("audio_towers", 1, 100, 20),
+		_label("Atış/sn" if tr else "Shots/s"), _spin_inline("audio_rate", 1, 20, 4)]))
+	section.add_child(_btn("Yük testi (10 sn)" if tr else "Stress (10 s)", func():
+		_audio_stress_left = 10.0
+		_audio_spawn_credit = 0.0))
+	_audio_stats = _label("")
+	section.add_child(_audio_stats)
+
+
+func _audio_lab_step(dt: float) -> void:
+	if _audio_stats == null:
+		return
+	if _audio_stress_left > 0.0:
+		var used := minf(dt, _audio_stress_left)
+		_audio_stress_left -= used
+		_audio_spawn_credit += used * float(w.audio_towers.value) * float(w.audio_rate.value)
+		var event := _sel("audio_event")
+		var origin: Vector3 = game.cell_world(game.map.get("castle", Vector2i.ZERO))
+		while _audio_spawn_credit >= 1.0:
+			game.audio.play(event, origin, {"tower": int(_audio_spawn_credit) % int(w.audio_towers.value)})
+			_audio_spawn_credit -= 1.0
+	if _audio_stats.is_visible_in_tree():
+		var stats: Dictionary = game.audio.statistics
+		var values := [game.audio.voices.size(), stats.coalesced, stats.culled, stats.dropped, _audio_stress_left]
+		var tr: bool = game.settings.get("lang", "en") == "tr"
+		_audio_stats.text = ("Etkin %d · birleşen %d · kadraj dışı %d · düşen %d · %.1f sn" if tr
+			else "Active %d · coalesced %d · culled %d · dropped %d · %.1f s") % values

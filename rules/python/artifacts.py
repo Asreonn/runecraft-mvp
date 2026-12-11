@@ -130,7 +130,6 @@ class Effects:
         return bonus
 
     def graft(self,o,target,ctx):
-        if o.family=='ApplyStatus' and target is not None and o.params['status']=='stun' and self.w.t<target.stun_icd.get(o.uid,-1): return
         if o.params.get('mini') and not self.w.can_spawn(ctx.tower): return
         if not self.has('E02') or o.depth<=0 or ctx.artifact_repeat or ctx.budget.get('artifact_repeating') or ctx.gen>=self.w.bud.get('max_generation_hard', 1 << 40): return
         node=o.uid.rsplit('.',1)[0] if '.' in o.uid else o.uid

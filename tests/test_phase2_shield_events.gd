@@ -76,7 +76,49 @@ func run(game, t) -> void:
 	t.check(not e.has("wet") and other.has("wet"), "chain recipient independently gets HP status delivery")
 	t.check(w.combat.seen == [[98001, "shield_hit", 98001], [98002, "hp_hit", 98002]], "real chain delivery carries distinct target event context")
 	other.free()
+	_reset(w, e, 0.0)
+	e.s = 12.0
+	w.combat.push(e, push, w.combat.ctx_new(0))
+	w.combat.push(e, push, w.combat.ctx_new(0))
+	var decay: float = float(game.spec.push_resistance.decay_seconds)
+	var multiplier: float = float(game.spec.push_resistance.distance_multiplier)
+	t.check(e.push_stacks == 2 and is_equal_approx(e.s, 12.0 - 2.0 * (1.0 + multiplier)),
+		"Godot applies the shared push multiplier before adding a stack")
+	w.now = decay - 0.01
+	w.combat.tick_statuses(e, 0.01)
+	t.check(e.push_stacks == 2, "push resistance retains both stacks before the first decay boundary")
+	w.now = decay
+	w.combat.tick_statuses(e, 0.01)
+	t.check(e.push_stacks == 1, "one push stack decays at the first simulation boundary")
+	w.now = decay * 3.0
+	w.combat.tick_statuses(e, 0.01)
+	t.check(e.push_stacks == 0, "catch-up decay stops at zero")
+	e.shield = 10.0
+	w.combat.push(e, push, w.combat.ctx_new(0))
+	e.shield = 0.0
+	w.combat.push(e, _op("ForceMove", {"dist": 0.0}), w.combat.ctx_new(0))
+	t.check(e.push_stacks == 0, "a shielded or zero-distance push adds no resistance")
 	e.free()
+	var shielded := Enemy.new()
+	shielded.setup(98003, "shielded", 100.0, game.wb.curve, game.spec)
+	game.add_child(shielded)
+	shielded.hp = shielded.max_hp * 0.65
+	shielded.shield = shielded.max_hp * 1.2
+	shielded.refresh_visual(game.now, 0.0)
+	var quad := shielded.shield_bar.mesh as QuadMesh
+	t.check(shielded.shield_bar.visible and is_equal_approx(quad.size.x, shielded.bar_w * 1.2),
+		"shield segment uses max HP, including shield larger than max HP")
+	t.check(is_equal_approx(quad.center_offset.x - quad.size.x * 0.5, shielded.bar_w * 0.15),
+		"shield segment starts at the HP fill end")
+	var rest := shielded.shield_bar.material_override
+	shielded.flash_shield_bar()
+	t.check(shielded.shield_bar.material_override != rest, "a shield hit switches to the flash material")
+	shielded._shield_flash.custom_step(0.081)
+	t.check(shielded.shield_bar.material_override == rest, "flash resets after 80 ms")
+	shielded.shield = 0.0
+	shielded.refresh_visual(game.now, 0.0)
+	t.check(not shielded.shield_bar.visible, "a broken shield has no segment")
+	shielded.free()
 	w.combat = null
 	t.finish()
 
@@ -84,9 +126,9 @@ class TracedCombat extends "res://scripts/combat.gd":
 	var seen: Array = []
 	func _init(g, spec_dict: Dictionary) -> void:
 		super(g, spec_dict)
-	func deal(e, amount: float, element: String, ctx: Dictionary, armor_bypass: float = 0.0) -> void:
+	func deal(e, amount: float, element: String, ctx: Dictionary, armor_bypass: float = 0.0, is_crit := false) -> void:
 		seen.append([e.eid, ctx.get("hit_event", ""), ctx.get("hit_target", -1)])
-		super.deal(e, amount, element, ctx, armor_bypass)
+		super.deal(e, amount, element, ctx, armor_bypass, is_crit)
 
 class FixtureWorld extends RefCounted:
 	var now := 0.0
@@ -102,7 +144,12 @@ class FixtureVFX extends RefCounted:
 		pass
 	func link(_from: Vector3, _to: Vector3, _element: String, _verb: String) -> void:
 		pass
-	func damage_number(_enemy, _amount: float, _element: String) -> void:
+	func damage_number(_enemy, _amount: float, _element: String, _is_crit := false) -> void:
+		pass
+	func shield_break(_enemy) -> void:
 		pass
 	func burst(_pos: Vector3, _element: String, _power: float) -> void:
+		pass
+
+	func push(_enemy) -> void:
 		pass

@@ -127,11 +127,10 @@ class Plan:
         self.socket(tower['id'], slot)
 
     def build(self, rune, grade, cell):
-        price = self.rounded(self.shop['tower_cost_base'] * min(self.shop['tower_cost_growth'] ** self.next_tower,
-                                                             self.shop['tower_price_max_mult']))
-        self.stones -= price
+        body = next(row for row in self.obs['shop'] if row['kind'] == 'tower' and row['body'] == 'hunter')
+        self.stones -= body['price']
         armory = self.armory.index(None)
-        self.action('buy_tower', **{'class': 'sharpshooter'})
+        self.action('buy_tower', body=body['body'], grade=1)
         self.action('build', armory=armory, cell=cell)
         slot = self.acquire(rune, grade)
         self.socket(self.next_tower, slot)
@@ -149,24 +148,27 @@ class Plan:
 
 def bot(observation):
     plan = Plan(observation)
-    # Fixed seed-3 acceptance positions from the earlier smoke test, all checked against visible cells.
     path = [row['cell'] for row in observation['map']['cells'] if row['path']]
+    levels = {tuple(row['cell']): row['level'] for row in observation['map']['cells']}
     legal = next(row for row in observation['actions'] if row['type'] == 'build')['arguments']['cell']
-    # Keep a compact defence near the castle; Light pierces ranks, Stone supplies focused damage.
-    positions = sorted(legal, key=lambda cell: (min(abs(cell[0]-x)+abs(cell[1]-y) for x,y in path),
-                                              abs(cell[0]-58)+abs(cell[1]-15), cell))
-    if not observation['towers']:
-        plan.build('light', 2, [59, 14])
+    def coverage(cell):
+        reach = plan.spec['reference']['tower_range_tiles'] + (levels[tuple(cell)] >= 1)
+        return sum(math.dist(cell, point) <= reach for point in path)
+
+    positions = [cell for cell in legal if cell not in plan.occupied and coverage(cell) > 0]
+    positions.sort(key=lambda cell: (
+        -coverage(cell) + sum(max(0.0, 3.0 - math.dist(cell, other)) for other in plan.occupied), cell[1], cell[0]
+    ))
+    if len(plan.occupied) < 2:
+        rune = 'light' if not plan.occupied else 'stone'
+        assert positions and plan.affordable(lambda p: p.build(rune, 2, positions[0])), 'Paid opening defence is unavailable'
         return plan.actions
     for tower in sorted(observation['towers'], key=lambda t: (t['rune']['grade'], t['id'])):
         if tower['rune']['grade'] < 5:
             plan.affordable(lambda p, tower=tower: p.upgrade(tower))
-    for cell in positions:
-        if cell in plan.occupied or len(plan.occupied) >= 10:
-            continue
+    if positions and len(plan.occupied) < 10:
         rune = ('light', 'stone', 'ice', 'fire')[len(plan.occupied) % 4]
-        if not plan.affordable(lambda p, rune=rune, cell=cell: p.build(rune, 2, cell)):
-            break
+        plan.affordable(lambda p: p.build(rune, 2, positions[0]))
     return plan.actions
 
 
@@ -190,10 +192,12 @@ def run(args):
     assert not (served / 'save.json').exists(), 'Use a fresh artifact directory'
     process = start(served)
     rows = []
+    turns_by_wave = {}
+    request_id = 0
     try:
         # The shared Godot lock must be available while the one headless process is idle.
         with transport.GODOT_LOCK.open('a') as shared:
-            fcntl.flock(shared, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            transport.acquire(shared, time.monotonic() + 120, process)
             fcntl.flock(shared, fcntl.LOCK_UN)
         engine_pid = transport.read(served / 'server.json')['child_pid']
         initial = transport.read(served / 'observation.json')
@@ -206,29 +210,41 @@ def run(args):
             observation = transport.read(served / 'observation.json')
             assert observation['decision'] == 'build', observation['decision']
             actions = bot(observation)
-            action_file = out / f'wave_{wave}.json'
-            transport.atomic(action_file, actions)
-            started = time.monotonic()
-            line = invoke('--send', served, action_file)
-            served_seconds = time.monotonic() - started
-            assert transport.read(served / 'server.json')['child_pid'] == engine_pid, 'Engine restarted between turns'
-            observed = transport.read(served / 'observation.json')
-            assert all(row['ok'] for row in observed['results']), observed['results']
+            turn_files = turns_by_wave[wave] = []
+            served_seconds = replay_seconds = lock_wait_seconds = 0.0
+            for decision in range(9):
+                suffix = f'_decision_{decision}' if decision else ''
+                action_file = out / f'wave_{wave}{suffix}.json'
+                transport.atomic(action_file, actions)
+                turn_files.append(action_file)
+                started = time.monotonic()
+                line = invoke('--send', served, action_file)
+                served_seconds += time.monotonic() - started
+                request_id += 1
+                wait_until(lambda: transport.read(served / 'server.json')['request_id'] == request_id, timeout=5)
+                server = transport.read(served / 'server.json')
+                assert server['child_pid'] == engine_pid, 'Engine restarted between turns'
+                assert server['request_id'] == request_id
+                ack = transport.read(served / 'outbox' / f'done_{request_id}')
+                lock_wait_seconds += ack.get('lock_wait_seconds', 0.0)
+                observed = transport.read(served / 'observation.json')
+                assert all(row['ok'] for row in observed['results']), observed['results']
+                if not args.benchmark:
+                    started = time.monotonic()
+                    invoke('--load', replay / 'save.json', '--actions', action_file, '--out', replay)
+                    replay_seconds += time.monotonic() - started
+                    replay_obs = transport.read(replay / 'observation.json')
+                    assert equal(observed, replay_obs), f'Observation mismatch at wave {wave}, turn {request_id}'
+                # Journal grows once per request, including native camp decisions.
+                assert len(transport.read(served / 'save.json')['player_turn']['journal']) == request_id + 1
+                if observed['decision'] != 'structure_choice':
+                    break
+                actions = [{'type': 'cancel'}] if observed['structure_choice'].get('cancel') else [{'type': 'choose', 'index': 0}]
             assert observed['hud']['wave'] == wave and observed['decision'] == 'build', observed['hud']
             transport.atomic(out / f'observation_{wave}.json', observed)
-            replay_seconds = 0.0
-            if not args.benchmark:
-                started = time.monotonic()
-                invoke('--load', replay / 'save.json', '--actions', action_file, '--out', replay)
-                replay_seconds = time.monotonic() - started
-                replay_obs = transport.read(replay / 'observation.json')
-                assert equal(observed, replay_obs), f'Observation mismatch at wave {wave}'
-            # Journal size grows once per submitted turn, no replay appended between sends.
-            assert len(transport.read(served / 'save.json')['player_turn']['journal']) == wave + 1
             rows.append(dict(wave=wave, served_seconds=served_seconds, replay_seconds=replay_seconds,
                              hp=observed['hud']['castle_hp'], kills=observed['last_wave']['kills'],
-                             leaks=observed['last_wave']['leaks'],
-                             lock_wait_seconds=transport.read(served / 'outbox' / f'done_{wave}').get('lock_wait_seconds', 0.0)))
+                             leaks=observed['last_wave']['leaks'], lock_wait_seconds=lock_wait_seconds))
             transport.atomic(out / 'timings.json', {'waves': rows})
             print(f'WAVE {wave} served={served_seconds:.3f}s replay={replay_seconds:.3f}s {line}', flush=True)
             if wave == 3 and args.crash:
@@ -237,11 +253,12 @@ def run(args):
                 os.killpg(transport.read(served / 'server.json')['child_pid'], signal.SIGKILL)
                 process.wait(timeout=15)
                 assert process.returncode != 0
-                (served / 'outbox' / 'done_3').unlink()
+                done = served / 'outbox' / f'done_{request_id}'
+                done.unlink()
                 process = start(served)
                 engine_pid = transport.read(served / 'server.json')['child_pid']
                 assert equal(transport.read(served / 'observation.json'), observed)
-                assert transport.read(served / 'outbox' / 'done_3')['ok']
+                assert transport.read(done)['ok']
                 print('CRASH_RECOVERY_OK wave=3 missing acknowledgement reconstructed', flush=True)
         stop(process, served)
         if args.benchmark:
@@ -251,7 +268,8 @@ def run(args):
             for row in rows:
                 wave = row['wave']
                 started = time.monotonic()
-                invoke('--load', replay / 'save.json', '--actions', out / f'wave_{wave}.json', '--out', replay)
+                for action_file in turns_by_wave[wave]:
+                    invoke('--load', replay / 'save.json', '--actions', action_file, '--out', replay)
                 row['replay_seconds'] = time.monotonic() - started
                 assert equal(transport.read(replay / 'observation.json'), transport.read(out / f'observation_{wave}.json')), f'Observation mismatch at wave {wave}'
                 transport.atomic(out / 'timings.json', {'waves': rows})

@@ -656,6 +656,44 @@
     "pct": 0.08
    }
   },
+  "HeadReader": {
+   "tags": [
+    "wet"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "grant": true,
+    "native_grant": true,
+    "combine": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "wet"
+    ],
+    "pct": 0.0
+   }
+  },
+  "Decompression": {
+   "tags": [
+    "wet"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "grant": true,
+    "native_grant": true,
+    "combine": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "wet"
+    ],
+    "pct": 0.0
+   }
+  },
   "PrimeStatus": {
    "tags": [
     "mark",
@@ -1167,6 +1205,23 @@
    "enemy": {
     "kind": "slow",
     "pct": 0.06
+   }
+  },
+  "StatusArmorCorrode": {
+   "tags": [
+    "dot",
+    "armor"
+   ],
+   "ally": {
+    "kind": "status_patch",
+    "status": "$host_status",
+    "patch": {
+     "acid_shred": 0.01
+    }
+   },
+   "enemy": {
+    "kind": "armor_down",
+    "pct": 0.08
    }
   }
  }

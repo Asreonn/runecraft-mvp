@@ -38,7 +38,11 @@ func _tests() -> void:
 	_expert_shop()
 	check(game.towers.size()==count and _intent_done(game.towers[0],0),"affordable first measured deep recipe precedes fourth body")
 	check(not failed,"no partial native purchase failure")
-	game.wave=4
+	var next_boss := 1
+	while next_boss <= game.camps.last_wave() and not game.campaign.boss_wave(next_boss):
+		next_boss += 1
+	check(next_boss <= game.camps.last_wave(), "the active scheduler has a champion wave")
+	game.wave = next_boss - 1
 	var first_tree: Dictionary=game.towers[0].rune.duplicate(true)
 	check(_emergency_upgrade(),"boss allows one emergency upgrade after first complete tree")
 	check(not _emergency_upgrade(),"same attempt cannot repeat emergency upgrade")

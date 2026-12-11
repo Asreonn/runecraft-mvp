@@ -7,14 +7,20 @@ active armor_up/control_resist_up field, while ordinary status ticking expires i
 from __future__ import annotations
 
 
-def heal_suppression(ally):
+def heal_suppression(ally, now=None):
     suppression = 0.0
     for key, status in ally.st.items():
-        if key[0] != 'poison' or status.get('left', 0) <= 0:
+        kind = key[0] if isinstance(key, tuple) else key.split('|', 1)[0]
+        if kind not in ('poison', 'burn', 'bleed', 'imprint') or status.get('left', 0) <= 0:
             continue
         op = status.get('op')
         params = op.get('params', {}) if isinstance(op, dict) else getattr(op, 'params', {})
-        suppression = max(suppression, params.get('heal_supp', 0.0))
+        suppression = max(suppression, status.get("support_params", {}).get("heal_supp", params.get("heal_supp", 0.0)))
+    if now is not None:
+        body = getattr(ally, "body_heal_cut", {})
+        if body.get("until", -1) > now:
+            suppression = max(suppression, body.get("pct", 0.0))
+    suppression = max(suppression, getattr(ally, "sup_heal", 0.0))
     return min(1.0, max(0.0, suppression))
 
 
@@ -56,7 +62,7 @@ def pulse(source, allies, now, stats=None):
         affected += 1
         heal = max(0.0, cfg.get('heal_flat', 0)) + ally.max_hp * max(0.0, cfg.get('heal_fraction', 0))
         missing = max(0.0, ally.max_hp - ally.hp)
-        actual = min(missing, heal * (1 - heal_suppression(ally)))
+        actual = min(missing, heal * (1 - heal_suppression(ally, now)))
         ally.hp += actual
         stats['support.healed'] = stats.get('support.healed', 0) + actual
         stats['support.heal_suppressed'] = stats.get('support.heal_suppressed', 0) + min(missing, heal) - actual

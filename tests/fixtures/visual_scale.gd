@@ -3,12 +3,27 @@ const Enemy := preload("res://scripts/enemy.gd")
 
 static func set_view(e, value: float) -> void:
 	var ratio := value / float(e.get_meta("visual_scale", Enemy.VIEW_SCALE))
-	e.model.scale *= ratio
+	var pose: Transform3D = e._model_pose
+	e._model_pose = pose.scaled_local(Vector3.ONE * ratio)
+	if e.model != null:
+		e.model.transform = e._model_pose
+	e._sync_batch()
 	for bar in [e.hp_bar, e.hp_back, e.shield_bar]:
 		if is_instance_valid(bar):
 			bar.scale *= ratio
 			bar.position *= ratio
 	e.set_meta("visual_scale", value)
+
+static func mesh_poses(e) -> Array:
+	var poses := []
+	if e.model != null:
+		for mi: MeshInstance3D in e.model.find_children("*", "MeshInstance3D", true, false):
+			poses.append([mi.mesh, mi.global_transform])
+	elif e._batch_group != null:
+		var group = e._batch_group
+		poses.append([group.body.instances.mesh, e.global_transform * e._model_pose * group.part_pose])
+	return poses
+
 
 static func measure(g, t, lang: String) -> void:
 	var rows := []
@@ -20,8 +35,8 @@ static func measure(g, t, lang: String) -> void:
 			set_view(e, candidate)
 			var bounds := AABB()
 			var first := true
-			for mi: MeshInstance3D in e.model.find_children("*", "MeshInstance3D", true, false):
-				var box: AABB = mi.global_transform * mi.mesh.get_aabb()
+			for pair in mesh_poses(e):
+				var box: AABB = pair[1] * pair[0].get_aabb()
 				bounds = box if first else bounds.merge(box)
 				first = false
 			boxes.append(Rect2(Vector2(bounds.position.x, bounds.position.z), Vector2(bounds.size.x, bounds.size.z)))

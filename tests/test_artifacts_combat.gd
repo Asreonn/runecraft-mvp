@@ -267,9 +267,18 @@ func run(g, t) -> void:
 		e.position = tower.position + Vector3(0,0,2)
 		tower.timer = 0.0
 		tower.step(0.01)
-		t.check(cb.minis.active_units(tower.tid)==3, "L03 native " + rid + " admits three actors/calls")
+		# 30 Nov: the quota counts every attacking body (hive beetles included), the Python reference's rule.
+		var bodies: int = cb.minis.list.size() + cb.minis.list.reduce(func(acc, m): return acc + m.get("children", []).size(), 0) + int(cb.minis.pending_meteors.get(tower.tid, 0))
+		t.check(cb.minis.active_units(tower.tid)==bodies and (bodies > 3 if rid == "hive" else bodies == 3),
+			"L03 native " + rid + " counts every attacking body (%d)" % bodies)
 		if rid != "meteor":
-			t.check(is_equal_approx(float(cb.minis.list[0].left), float(tower.summon.params.life)), "L03 native " + rid + " retains host lifetime")
+			# Golem/Hive retain host HP wear (longer unhurt life); Volcano keeps its fixed timer.
+			var unit: Dictionary = cb.minis.list[0]
+			var life: float = float(tower.summon.params.life)
+			if rid in ["golem", "hive"]:
+				t.check(is_equal_approx(float(unit.max_hp) / float(unit.decay_per_s), life * float(g.spec.summon_decay.stretch)), "L03 native " + rid + " retains host HP wear")
+			else:
+				t.check(is_equal_approx(float(unit.left), life), "L03 native " + rid + " retains host lifetime")
 	cb.minis.clear()
 	tower.set_rune(null)
 
@@ -336,8 +345,14 @@ func run(g, t) -> void:
 	var actual := {"hp":e.hp,"stats":cb.stats,"damage":cb.damage_total,"statuses":e.st}
 	var expected = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/artifact_no_owned_godot.json"))
 	t.check(JSON.parse_string(JSON.stringify(actual))==expected, "no artifact equals original combat HP stats statuses and damage", JSON.stringify(actual))
-	var out := FileAccess.open("res://tests/artifacts/artifact-parity-godot.json",FileAccess.WRITE)
-	out.store_string(JSON.stringify(rows,"\t"))
-	out.close()
+	var args := OS.get_cmdline_user_args()
+	var dump := args.find("--artifact-parity-out")
+	if dump >= 0:
+		var path: String = args[dump + 1] if dump + 1 < args.size() else ""
+		var out := FileAccess.open(path, FileAccess.WRITE) if not path.is_empty() else null
+		if out == null or not out.store_string(JSON.stringify(rows, "\t")):
+			t.check(false, "could not write artifact parity dump", path)
+		if out != null:
+			out.close()
 	g.remove_meta("test_artifacts")
 	t.finish()

@@ -131,7 +131,7 @@ func _ui_shots(dir: String) -> void:
 	await game.get_tree().create_timer(0.4).timeout
 	await _snap(dir, "06_shop")
 	game.hud.select_tab("menu")
-	game.hud.settings_box.visible = true
+	game.hud.show_settings(true)
 	await game.get_tree().create_timer(0.4).timeout
 	await _snap(dir, "07_menu")
 	game.get_tree().quit()
@@ -231,7 +231,7 @@ func _shots(dir: String) -> void:
 		await game.get_tree().create_timer(0.4).timeout
 		await _snap(dir, "00_shop")
 		game.hud.select_tab("menu")
-		game.hud.settings_box.visible = true
+		game.hud.show_settings(true)
 		await game.get_tree().create_timer(0.4).timeout
 		await _snap(dir, "00_menu")
 		game.hud.select_tab("craft")

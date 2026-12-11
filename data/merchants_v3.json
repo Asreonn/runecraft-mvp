@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "doc": "Run v3 castle bazaar, travelling merchants, showcase packs, and pack curses (docs/design/RUN_V3_MASTER_PLAN.md §6, docs/design/run_v3/BALANCE.md §5.3 & §6).",
+  "catalogue": {
+    "start_count": 7,
+    "base_capacity": 8,
+    "trader_start_capacity": 12,
+    "trader_free_opens": 3,
+    "max_capacity": 16,
+    "start_fixed_bodies": [
+      "sentinel",
+      "hunter"
+    ],
+    "start_supporter_count": 1,
+    "start_random_body_count": 2,
+    "start_pack_size": "small",
+    "start_consumables": [],
+    "include_exchange": true
+  },
+  "line_stock": {
+    "body": 2,
+    "pack": 1,
+    "consumable": 1,
+    "exchange": -1
+  },
+  "prices": {
+    "body_mult": 1.0,
+    "body_rarity_mult": {
+      "common": 1.0,
+      "uncommon": 1.25,
+      "rare": 1.65,
+      "epic": 2.4,
+      "legendary": 3.75
+    },
+    "body_grade_mult": [
+      1.0,
+      1.85,
+      3.4,
+      6.4,
+      12.0
+    ],
+    "packs": {
+      "small": {
+        "price": 10,
+        "currency": "stones",
+        "shown": 4,
+        "kept": 1,
+        "quality": "common",
+        "rarity": "common",
+        "min_rarity": "common",
+        "curse_chance": 0.0,
+        "rarity_weights": {
+          "common": 70,
+          "uncommon": 30
+        },
+        "grade_weights": [
+          58,
+          26,
+          10,
+          4,
+          2
+        ]
+      },
+      "large": {
+        "price": 16,
+        "currency": "stones",
+        "shown": 4,
+        "kept": 1,
+        "quality": "uncommon",
+        "rarity": "rare",
+        "min_rarity": "uncommon",
+        "curse_chance": 0.2,
+        "rarity_weights": {
+          "uncommon": 55,
+          "rare": 45
+        },
+        "grade_weights": [
+          28,
+          38,
+          20,
+          10,
+          4
+        ]
+      },
+      "mega": {
+        "price": 26,
+        "currency": "stones",
+        "shown": 4,
+        "kept": 1,
+        "quality": "rare",
+        "rarity": "epic",
+        "min_rarity": "rare",
+        "curse_chance": 0.2,
+        "rarity_weights": {
+          "rare": 50,
+          "epic": 40,
+          "legendary": 10
+        },
+        "grade_weights": [
+          0,
+          30,
+          35,
+          22,
+          13
+        ]
+      }
+    },
+    "rune_packs": {
+      "small": {
+        "price": 10,
+        "currency": "stones",
+        "shown": 4,
+        "kept": 1,
+        "rarity": "common",
+        "min_rarity": "common",
+        "grade_weights": [
+          58,
+          26,
+          10,
+          4,
+          2
+        ],
+        "curse_chance": 0.0
+      },
+      "large": {
+        "price": 16,
+        "currency": "stones",
+        "shown": 4,
+        "kept": 1,
+        "rarity": "rare",
+        "min_rarity": "rare",
+        "grade_weights": [
+          15,
+          35,
+          28,
+          14,
+          8
+        ],
+        "curse_chance": 0.2
+      }
+    },
+    "consumables": {
+      "graft_coupon": {
+        "price": 25,
+        "currency": "mana",
+        "discount": 0.5,
+        "count": 1,
+        "maps": 1,
+        "rarity": "rare"
+      }
+    },
+    "artifacts": {
+      "common": 12,
+      "rare": 18,
+      "epic": 28,
+      "legendary": 40
+    },
+    "exchange": {
+      "base_mana": 14,
+      "step_mana": 1,
+      "max_per_wave": 4,
+      "stones_out": 1
+    },
+    "artifact_packs": {
+      "small": {
+        "currency": "stones",
+        "shown": 3,
+        "kept": 1,
+        "rarity": "common",
+        "quality": "common",
+        "min_rarity": "common",
+        "rarity_weights": {
+          "common": 100
+        }
+      },
+      "large": {
+        "currency": "stones",
+        "shown": 3,
+        "kept": 1,
+        "rarity": "rare",
+        "quality": "rare",
+        "min_rarity": "rare",
+        "rarity_weights": {
+          "rare": 100
+        }
+      },
+      "mega": {
+        "currency": "stones",
+        "shown": 3,
+        "kept": 1,
+        "rarity": "epic",
+        "quality": "epic",
+        "min_rarity": "epic",
+        "rarity_weights": {
+          "epic": 85,
+          "legendary": 15
+        }
+      }
+    },
+    "artifact_pack_pricing": {
+      "doc": "User 9 Dec 2026: an artifact chest costs less than one artifact of its band (prices.artifacts, band-weighted) and more the more cards it shows: price = band artifact price x factor[shown].",
+      "shown_factor": {
+        "2": 0.6,
+        "3": 0.75,
+        "4": 0.9
+      },
+      "shown_choices": [
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "merchant": {
+    "start_map": 1,
+    "base_count": 1,
+    "products_per_merchant": 5,
+    "buy_once_mult": 1.25,
+    "open_trade_stones": {
+      "common": 6,
+      "uncommon": 6,
+      "rare": 10,
+      "epic": 16,
+      "legendary": 16
+    },
+    "types": [
+      "smith",
+      "runesmith",
+      "packer",
+      "keeper"
+    ],
+    "always_open_types": [
+      "smith"
+    ],
+    "buy_once_only_types": [
+      "keeper"
+    ]
+  },
+  "showcase": {
+    "price_mult": 0.8,
+    "champion_pack": {
+      "outpost": "small",
+      "camp": "large",
+      "town": "large",
+      "fortress": "mega"
+    }
+  },
+  "pack_curses": {
+    "chance": 0.2,
+    "sizes": [
+      "large",
+      "mega"
+    ],
+    "maps_left": 2,
+    "curses": {
+      "greed": {
+        "axis": "shop_price",
+        "mult": 1.2,
+        "maps": 2
+      },
+      "heavy_magic": {
+        "axis": "graft_fee",
+        "mult": 1.25,
+        "maps": 2
+      },
+      "fragile_throne": {
+        "axis": "castle_max_hp",
+        "delta": -4,
+        "maps": 2
+      },
+      "dry_spring": {
+        "axis": "wave_clear_mana",
+        "mult": 0.8,
+        "maps": 2
+      },
+      "hungry_crown": {
+        "axis": "champion_reward",
+        "mult": 0.5,
+        "maps": 2
+      },
+      "thin_stock": {
+        "axis": "catalogue_lines",
+        "delta": -2,
+        "maps": 2
+      },
+      "night_blindness": {
+        "axis": "tower_range",
+        "delta": -0.5,
+        "maps": 2
+      },
+      "bloody_road": {
+        "axis": "champion_leak_base",
+        "delta": 1,
+        "maps": 2
+      }
+    }
+  },
+  "doc_packs": "User 9 Dec 2026: one pack never mixes common with rare — each size rolls inside a narrow rarity band (rarity_weights), grade on its own table (grade_weights); a size whose band has no open body is not offered. Artifact packs (same day): 3 artifacts, keep 1, one rarity band per size (small common, large rare, mega epic/legendary); sold by the Relic Keeper; needs a free artifact slot. Gamble (same evening): tower and rune chests can roll up to G5 and ignore the tree's grade cap."
+}

@@ -245,14 +245,6 @@ func cap_body(grade: int) -> int:
 	return clampi(grade, 1, body_grade_cap())
 
 
-## Clamps a freshly created item ({rune, grade} or v2 body {tower, grade}) in place; returns it.
-func cap_item(item: Dictionary) -> Dictionary:
-	if item.has("grade"):
-		if item.has("rune"): item.grade = cap_rune(int(item.grade))
-		elif item.has("tower"): item.grade = cap_body(int(item.grade))
-	return item
-
-
 func artifact_slot_limit() -> int:
 	return MAX_ARTIFACT_SLOTS if all_open else artifact_slots
 

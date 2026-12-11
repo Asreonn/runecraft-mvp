@@ -1,0 +1,162 @@
+{
+  "schema": "runecraft.map.v3",
+  "doc": "Run v3 strip map generator parameters (docs/design/run_v3/MAPS.md). Read by scripts/world/strip_gen.gd.",
+  "canvas_size": 48,
+  "apron": 8,
+  "strips": {
+    "normal": {
+      "width": 44,
+      "height": 18,
+      "min_aspect": 2.2,
+      "min_buildable": 120
+    },
+    "boss": {
+      "width": 38,
+      "height": 17,
+      "min_aspect": 2.2,
+      "min_buildable": 120
+    }
+  },
+  "templates": [
+    "snake",
+    "spiral",
+    "straight_bend",
+    "fork",
+    "proc"
+  ],
+  "template_aliases": {
+    "long-straight-plus-sharp-bend": "straight_bend",
+    "long_straight_bend": "straight_bend",
+    "long_straight_plus_sharp_bend": "straight_bend"
+  },
+  "geometry": {
+    "parallel_min_sep": 9,
+    "castle_compound_radius": 2,
+    "merge_min_outside_compound": 12,
+    "merge_ratio_target": 0.40,
+    "merge_ratio_min": 0.30,
+    "merge_ratio_max": 0.50,
+    "u_bend_width_min": 9,
+    "u_bend_width_max": 10,
+    "base_tower_range": 4.0,
+    "high_ground_range_bonus": 1.0,
+    "strip_road_margin": 2
+  },
+  "terrain": {
+    "plateaus": {
+      "count_min": 2,
+      "count_max": 4,
+      "width_min": 2,
+      "width_max": 4,
+      "height_min": 2,
+      "height_max": 3,
+      "merge_anchor_dist_min": 5,
+      "merge_anchor_dist_max": 7
+    },
+    "river": {
+      "count": 1,
+      "bridges_per_river": 1,
+      "reeds_chance": 0.25
+    },
+    "crystal_ridge": {
+      "chance": 0.55,
+      "cells_min": 2,
+      "cells_max": 3,
+      "models": [
+        "v3_crystal_ridge_a",
+        "v3_crystal_ridge_b"
+      ]
+    },
+    "forest": {
+      "outer_density": 0.80,
+      "apron_density": 0.84,
+      "inner_grove_min": 3,
+      "inner_grove_max": 6,
+      "inner_grove_size_min": 4,
+      "inner_grove_size_max": 9
+    },
+    "mountains": {
+      "outer_clusters_min": 3,
+      "outer_clusters_max": 6,
+      "cluster_size_min": 2,
+      "cluster_size_max": 5
+    },
+    "decor": {
+      "outer_rock_chance": 0.32,
+      "small_decor_chance": 0.30
+    },
+    "gen3": {
+      "doc": "v3_map.gen >= 3: tiles only within strip + margin; decor only within strip + 1 (the start-explored frame); extra inner groves; detour barriers (rows inside the U mouth, share of rock spurs)",
+      "margin": 2,
+      "extra_groves": 3,
+      "barrier_inside": 1,
+      "barrier_depth": 3,
+      "barrier_span": 0.7,
+      "barrier_max": 12,
+      "barrier_rock_share": 0.45
+    }
+  },
+  "elements": {
+    "count": {
+      "normal": [1, 2],
+      "boss": [1, 1]
+    },
+    "min_spacing": 2,
+    "types": {
+      "rune_spring": {
+        "cells": 1,
+        "build_on": false,
+        "road_dist_min": 1,
+        "road_dist_max": 4,
+        "min_adj_buildable": 2,
+        "model": "v3_rune_spring"
+      },
+      "mana_crystal": {
+        "cells": 1,
+        "build_on": false,
+        "road_dist_min": 1,
+        "road_dist_max": 2,
+        "min_adj_buildable": 2,
+        "model": "v3_mana_crystal"
+      },
+      "old_foundation": {
+        "cells": 3,
+        "build_on": true,
+        "road_dist_min": 1,
+        "road_dist_max": 4,
+        "min_adj_buildable": 1,
+        "models": [
+          "v3_old_foundation_a",
+          "v3_old_foundation_b",
+          "v3_old_foundation_c"
+        ]
+      },
+      "rock_ridge": {
+        "cells": 1,
+        "build_on": true,
+        "road_dist_min": 1,
+        "road_dist_max": 4,
+        "min_adj_buildable": 1,
+        "model": "v3_rock_ridge"
+      },
+      "gate": {
+        "cells": 1,
+        "build_on": false,
+        "road_dist_min": 1,
+        "road_dist_max": 1,
+        "min_adj_buildable": 1,
+        "model": "v3_gate_closed",
+        "model_open": "v3_gate_open"
+      },
+      "current_stone": {
+        "cells": 1,
+        "build_on": false,
+        "road_dist_min": 1,
+        "road_dist_max": 4,
+        "water_dist_max": 3,
+        "min_adj_buildable": 1,
+        "model": "v3_current_stone"
+      }
+    }
+  }
+}

@@ -4405,7 +4405,8 @@
    },
    "effect_id": "graft.second_place",
    "params": {
-    "window_s": 1.0
+    "window_s": 1.0,
+    "range_tiles": 1.5
    },
    "trigger": "same graft on the same target within 1 s",
    "limit": "retargets once to the nearest other enemy",

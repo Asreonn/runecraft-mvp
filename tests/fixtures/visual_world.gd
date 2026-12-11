@@ -74,7 +74,10 @@ static func captures(g, t, shot: Callable) -> void:
 		var center_s: float = g.camps.camps[0].s if place == "camp" else g.map.path.size() - 2.5
 		var center: Vector3 = g.cell_world(g.camps.camps[0].cell) if place == "camp" else g.wb.castle_pos
 		g.world_rt._on_revealed(g.world_rt.vis.reveal_disk(Vector2(center.x, -center.z) * 0.5, 12.0))
+		# This historical VFX A/B replaces the facade while retaining its enemies.
+		g.vfx.enemy_batch_enabled = false
 		var actors := Scenes.crowd(g, center_s)
+		g.vfx.enemy_batch_enabled = true
 		g.camps.update_visibility()
 		# Real build on the nearest available cell; no fabricated tower/castle/tent meshes.
 		var cells: Array = g.wb.buildable.keys()

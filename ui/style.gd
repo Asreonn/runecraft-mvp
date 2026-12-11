@@ -29,27 +29,13 @@ static var _fonts: Dictionary = {}
 
 
 static func font(kind := "body") -> Font:
-	if kind == "head" and not _fonts.has(kind):
-		var base: FontFile = Assets.font("res://fonts/Cinzel-Variable.ttf")   # OFL, carved-stone capitals
-		var fv := FontVariation.new()
-		fv.base_font = base
-		fv.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 800}
-		_fonts[kind] = fv
-	if kind == "story" and not _fonts.has(kind):
-		# narrative voice (M03/QoL 2026-11-19): the serif display face, softly slanted — story text reads as
-		# a tale, never as one more outcome line; the same runtime font cache rules as every other kind
-		var tale: FontFile = Assets.font("res://fonts/NotoSerifDisplay-Bold.ttf")
-		var sv := FontVariation.new()
-		sv.base_font = tale
-		sv.variation_transform = Transform2D(Vector2(1.0, 0.0), Vector2(0.22, 1.0), Vector2.ZERO)
-		_fonts[kind] = sv
+	## One type system (user 30 Nov: "the fonts are inconsistent between panels"): every old role maps onto the
+	## HUD v3 token fonts — display / titles / story in Eczar, everything else in Nunito.
 	if not _fonts.has(kind):
-		var path: String = {"head": "res://fonts/NotoSerifDisplay-Bold.ttf", "bold": "res://fonts/NotoSans-Bold.ttf",
-			"medium": "res://fonts/NotoSans-Medium.ttf"}.get(kind, "res://fonts/NotoSans-Regular.ttf")
-		var f: FontFile = Assets.font(path)   # runtime load: no editor import needed
-		f.hinting = TextServer.HINTING_LIGHT
-		f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-		_fonts[kind] = f
+		var Tokens := preload("res://ui/tokens.gd")
+		var role: String = {"head": "panel_title", "display": "panel_title", "story": "story", "bold": "body_strong",
+			"black": "button", "medium": "body"}.get(kind, "body")
+		_fonts[kind] = Tokens.font(role)
 	return _fonts[kind]
 
 

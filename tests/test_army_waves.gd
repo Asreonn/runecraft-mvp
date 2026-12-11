@@ -31,7 +31,8 @@ func run(g, t) -> void:
 		t.check(after.complete and after.groups_over_0_6s <= 3 and after.maximum_gap_seconds <= 0.75 + 0.00001, "wave %d continuous army: <=3 groups, X=0.75s unblocked admission" % n, str(after.maximum_gap_seconds))
 		var origin: float = g.camps.camps[g.camps.owner(n)].s
 		var same_camp := true
-		for s in after.origins: same_camp = same_camp and is_equal_approx(float(s), origin)
+		# enemy_feel (2026-11-26): each spawn is staggered up to 0.12 behind the camp edge along its lane (rank_stagger_for)
+		for s in after.origins: same_camp = same_camp and float(s) >= origin - 0.0001 and float(s) <= origin + 0.12 + 0.05
 		t.check(same_camp, "wave %d wholly from its one camp" % n)
 	var f := FileAccess.open("res://tests/artifacts/camp-waves-after.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(rows, "  ")); f.close()

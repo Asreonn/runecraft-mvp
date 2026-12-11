@@ -13,7 +13,7 @@ func _state(g, recipe: String, pos: Vector3, tower := 70) -> Dictionary:
 	var c: Dictionary = g.rl.compile_recipe(recipe)
 	var summon: Dictionary = c.ops.filter(func(o): return o.family == "SummonGolem" and int(o.depth) == 0)[0]
 	var s := {"node": g.vfx.summon("summons/golem.glb", pos, 1.0), "pos": pos}
-	g.combat.golem_defense.start(s, summon.params, c.ops)
+	g.combat.golem_defense.start(s, summon.params, c.ops, summon.slots.get("intercept", []))
 	return s
 
 func run(g, t) -> void:
@@ -72,11 +72,30 @@ func run(g, t) -> void:
 	t.check(e.has("slow") or cb.stats.get("status.slow", 0) > 0, "nested poison tick delivers G2 chill")
 	var triggers: float = cb.stats.get("golem.defense_trigger", 0)
 	defense.step(s, 0.1, 73, 1.0)
-	# vNext: no off-carrier cooldown - every damaged step runs the defense branch.
-	t.check(cb.stats.get("golem.defense_trigger", 0) == triggers + 1, "vNext: each damaging contact runs the defense branch (no ICD)")
+	t.check(cb.stats.get("golem.defense_trigger", 0) == triggers, "same attacker cannot repeat the defense reaction inside its contact window")
+	t.check(cb.stats.get("golem.defense_rate_limited", 0) == 1, "blocked repeat is recorded for this attacker")
 	g.now += 2.01
 	defense.step(s, 0.1, 73, 1.0)
-	t.check(cb.stats.get("golem.defense_trigger", 0) == triggers + 2, "vNext: and keeps running later")
+	t.check(cb.stats.get("golem.defense_trigger", 0) == triggers + 1, "same attacker can react again after the contact window")
+	var intercept := _state(g, "golem4{intercept:[fire1:fire_hit]}", p)
+	cb.stats.clear()
+	var intercept_hp_before: float = e.hp
+	defense.step(intercept, 0.1, 74, 1.0)
+	t.check(e.hp < intercept_hp_before and cb.stats.get("golem.defense_trigger", 0) == 1, "Intercept graft reacts to incoming body contact")
+	defense.step(intercept, 0.1, 74, 1.0)
+	t.check(cb.stats.get("golem.defense_trigger", 0) == 1, "Intercept reaction also obeys one reaction per attacker window")
+	var cycle_before: float = cb.stats.get("golem.defense_trigger", 0)
+	e.global_position = p + Vector3(4, 0, 0)
+	defense.step(intercept, 0.1, 74, 1.0)
+	e.global_position = p
+	defense.step(intercept, 0.1, 74, 1.0)
+	t.check(cb.stats.get("golem.defense_trigger", 0) == cycle_before, "leaving contact cannot reset the same attack cycle")
+	g.now += 1.01
+	e.frozen_until = -1.0
+	e.stun_until = -1.0
+	cb.minis.hold(e, 0.2, 74, "hold.test", {"slots": {"intercept": intercept.intercept_reactions}}, intercept)
+	cb.minis.hold(e, 0.2, 74, "hold.test", {"slots": {"intercept": intercept.intercept_reactions}}, intercept)
+	t.check(cb.stats.get("golem.defense_trigger", 0) == cycle_before + 1, "successful Intercept hold delivers once per attacker cycle")
 	# Dead golem immediately leaves gameplay and cannot swing on the death step.
 	for old in g.enemies: old.alive = false
 	var tower = t.build(g)
@@ -94,6 +113,15 @@ func run(g, t) -> void:
 	t.check(tower.entity == null and is_equal_approx(tower.timer, 1.5), "zero HP unsummons early with normal cooldown")
 	t.check(not original.node.is_in_group("summons") and original.node.get_meta("unsummoning", false), "death begins visual unsummon immediately")
 	t.check(tower.attacks == old_attacks and not original.alive, "dead golem never punches")
+	tower.set_rune(t.node("golem", 1, {"golem_punch": [t.node("fire", 1)]}))
+	e = _enemy(g, at)
+	tower.timer = 0.0
+	tower._golem(0.0)
+	var relay_fire_ops: Array = tower.hit_ops + tower.summon.slots.get("attack", [])
+	t.check(g.rl.walk(relay_fire_ops).any(func(op): return op.family == "Damage" and op.params.element == "fire"), "native Golem attack graft remains attached to its body")
+	var relay_hp_before: float = e.hp
+	cb.minis.relay_attack({"native_owner": tower}, e, cb.ctx_new(tower.tid))
+	t.check(e.hp < relay_hp_before, "native Relay strike lands from the living Golem body")
 	# Mini whole donors retain armor and defense branches; selected punch does not invent stone skin.
 	for old in g.enemies: old.alive = false
 	e = _enemy(g, p)

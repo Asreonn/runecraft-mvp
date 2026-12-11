@@ -54,7 +54,7 @@ func run(g, t) -> void:
 	t.check(not m.confirm_pack([-1]) and g.serialize() == before, "negative selection refused atomically")
 	t.check(not m.confirm_pack([4]) and g.serialize() == before, "out of range selection refused atomically")
 	t.check(m.confirm_pack([0, 2]), "keep selected cards and confirm")
-	t.check(g.armory[0] == chosen[0] and g.armory[1] == chosen[1] and m.pending.is_empty(), "exact selected items reach inventory once")
+	t.check(g.armory[0] == chosen[0].merged({"paid": 40}) and g.armory[1] == chosen[1].merged({"paid": 40}) and m.pending.is_empty(), "exact selected items reach inventory once")
 	before = g.serialize()
 	t.check(not m.confirm_pack([0]) and g.serialize() == before, "cannot confirm a paid pack twice")
 	t.fill_armory(g, false)

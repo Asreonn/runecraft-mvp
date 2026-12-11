@@ -6,6 +6,8 @@ extends RefCounted
 ## (nearest-attacker bond chain), triangle (self + two nearest other supporters). Order everywhere:
 ## eligible → provider → scorer → stable sort (distance², id) → capacity, with hold / switch gaps against flicker.
 
+const RoadRoute := preload("res://scripts/world/road_route.gd")
+const CombatFields := preload("res://scripts/combat_fields.gd")
 const TRI_MIN_AREA := 0.5
 
 
@@ -43,7 +45,10 @@ static func region(game, s, body: Dictionary, st: Dictionary, mode: String, cand
 				if ow == null or not is_instance_valid(ow) or ow.role() != "attacker":
 					continue
 				if tower_pos(ow).distance_to(c) <= float(cv.link_r) + 0.01:
-					fs.append({"c": field_pos(Vector2(f.pos)), "r": maxf(0.5, float(f.get("r", 0.5)))})
+					if bool(f.get("strip", false)):
+						fs.append({"strip": f})
+					else:
+						fs.append({"c": field_pos(Vector2(f.pos)), "r": maxf(0.5, float(f.get("r", 0.5)))})
 					owners[ow.tid] = true
 			return {"kind": "fields", "c": c, "fields": fs, "owners": owners, "r": float(cv.link_r)}
 		"overlap":
@@ -133,7 +138,10 @@ static func inside(reg: Dictionary, p: Vector2) -> bool:
 			return absf(v.angle_to(reg.dir)) <= float(reg.half) + 0.001
 		"fields":
 			for f in reg.fields:
-				if p.distance_to(f.c) <= float(f.r) + 0.01:
+				if f.has("strip"):
+					if CombatFields.point_in_strip(f.strip, field_pos(p)):
+						return true
+				elif p.distance_to(f.c) <= float(f.r) + 0.01:
 					return true
 			return false
 		"overlap":
@@ -191,8 +199,8 @@ static func select(game, s, body: Dictionary, st: Dictionary, mode: String, reg:
 	if score == "threat":
 		# Tracker: ally = the most active attacker (attacks so far), enemy = the furthest along the path
 		rows.sort_custom(func(a, b):
-			var sa: float = float(a[0].attacks) if mode == "ally" else float(a[0].s)
-			var sb: float = float(b[0].attacks) if mode == "ally" else float(b[0].s)
+			var sa: float = float(a[0].attacks) if mode == "ally" else RoadRoute.progress(a[0])
+			var sb: float = float(b[0].attacks) if mode == "ally" else RoadRoute.progress(b[0])
 			return sa > sb if sa != sb else a[3] < b[3])
 	else:
 		rows.sort_custom(func(a, b): return a[2] < b[2] if a[2] != b[2] else a[3] < b[3])

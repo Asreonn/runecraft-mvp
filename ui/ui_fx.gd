@@ -67,7 +67,7 @@ static func bolt(parent: Control, from: Vector2, to: Vector2, col: Color, durati
 	var head := sprite(holder, "vfx8_spark", from, Vector2(14, 14), Color(col, 0.0))
 	tail.pivot_offset = Vector2(46, 4.5)
 	var mid := (from + to) * 0.5 + (to - from).orthogonal().normalized() * bend
-	var tween := holder.create_tween()
+	var tween := holder.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_interval(delay)
 	tween.tween_method(func(t: float):
 		var p: Vector2 = from.lerp(mid, t).lerp(mid.lerp(to, t), t)
@@ -84,21 +84,64 @@ static func bolt(parent: Control, from: Vector2, to: Vector2, col: Color, durati
 	tween.tween_callback(holder.queue_free)
 
 
-## Landing light: a quick soft flash and one thin expanding ring. Small by design; used where an item arrives.
+## Landing light: a quick soft flash, one thin expanding ring and a wide soft bloom that breathes out. Small by
+## design; used where an item arrives. (User 2026-11-27: the hard reveal rays looked ugly — no rays anywhere in the UI.)
 static func land(parent: Control, at: Vector2, col: Color, extent := 64.0) -> void:
 	var holder := _holder(parent, "LandingLight")
 	if holder == null: return
-	var flash := sprite(holder, "rune/vfx__core-flash", at, Vector2.ONE * extent * 1.4, Color(col, 0.75))
-	var ring := sprite(holder, "rune/vfx__ring-glow", at, Vector2.ONE * extent, Color(col, 0.7))
-	var rays := sprite(holder, "rune/vfx__reveal-rays__4", at, Vector2.ONE * extent * 1.8, Color(col, 0.35))
+	var bloom := sprite(holder, "vfx_glow", at, Vector2.ONE * extent * 2.2, Color(col, 0.5))
+	var flash := sprite(holder, "rune/vfx__core-flash", at, Vector2.ONE * extent * 1.4, Color(col, 0.7))
+	var ring := sprite(holder, "rune/vfx__ring-glow", at, Vector2.ONE * extent, Color(col, 0.55))
 	ring.scale = Vector2.ONE * 0.65
-	var tween := holder.create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	for image in [flash, ring, rays]:
+	bloom.scale = Vector2.ONE * 0.6
+	var tween := holder.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	for image in [flash, ring]:
 		tween.tween_property(image, "modulate:a", 0.0, Motion.LIGHT)
+	tween.tween_property(bloom, "modulate:a", 0.0, Motion.LIGHT * 2.2).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(bloom, "scale", Vector2.ONE, Motion.LIGHT * 2.2)
 	tween.tween_property(flash, "scale", Vector2.ONE * 0.7, Motion.LIGHT)
 	tween.tween_property(ring, "scale", Vector2.ONE * 1.25, Motion.LIGHT)
-	tween.tween_property(rays, "rotation", 0.16, Motion.LIGHT)
 	tween.chain().tween_callback(holder.queue_free)
+
+
+## Standing soft halo (additive Penpot vfx_glow) behind a precious item; callers breathe its alpha.
+static func halo(parent: Node, at: Vector2, extent: Vector2, col: Color) -> TextureRect:
+	return sprite(parent, "vfx_glow", at, extent, col)
+
+
+## Loot feel v1 (docs/design/LOOT_FEEL_V1.md): a burst of additive spark dots flying out with a little gravity.
+static func sparks(parent: Control, at: Vector2, col: Color, count := 16, radius := 90.0, duration := 0.75) -> void:
+	var holder := _holder(parent, "LootSparks")
+	if holder == null: return
+	var tween := holder.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+	for k in count:
+		var ang := TAU * (float(k) + randf() * 0.8) / float(count) - PI * 0.5
+		var dist := radius * randf_range(0.55, 1.15)
+		var dir := Vector2(cos(ang), sin(ang) * 0.85 - 0.25)
+		var sz := randf_range(7.0, 14.0)
+		var tint := col.lightened(randf_range(0.0, 0.45))
+		var dot := sprite(holder, "vfx8_spark", at, Vector2(sz, sz), Color(tint, 1.0))
+		var life := duration * randf_range(0.7, 1.0)
+		tween.tween_method(func(t: float):
+			var e := 1.0 - pow(1.0 - t, 3.0)
+			var p: Vector2 = at + dir * dist * e + Vector2(0, 46.0 * t * t)
+			dot.position = p - dot.size * 0.5
+			dot.modulate.a = clampf((1.0 - t) * 1.6, 0.0, 1.0),
+			0.0, 1.0, life)
+	tween.chain().tween_callback(holder.queue_free)
+
+
+## Loot feel v1: a soft full-screen wash in a rarity colour (legendary reveals). Light only, never blocks input.
+static func wash(parent: Control, col: Color, strength := 0.32, duration := 0.55) -> void:
+	var holder := _holder(parent, "LootWash")
+	if holder == null: return
+	var view: Vector2 = parent.get_viewport_rect().size
+	var local: Vector2 = parent.get_global_transform().affine_inverse() * (view * 0.5)
+	var glow := sprite(holder, "vfx_glow", local, view * Vector2(1.5, 1.8), Color(col, 0.0))
+	var tween := holder.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(glow, "modulate:a", strength, 0.07)
+	tween.tween_property(glow, "modulate:a", 0.0, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(holder.queue_free)
 
 
 static func pop(control: Control, amount := 0.14) -> void:

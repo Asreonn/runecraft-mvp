@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ST3 skill trees v3 data checks (2026-11-23; replaces the v1/v2 checks of test_meta_trees.py, archived with the old
 trees in production/archive/skill_trees_v1_v2/):
-  * the generators are up to date (tools/meta/trees_v3.py, trees_v3_locale.py rewrite nothing);
+  * the tree files and all generated locale strings are up to date, and verification writes nothing;
   * every node: unique id, known tree / tier, existing prerequisites, reachable from its root, no cycle, cost > 0 unless
     start-open, every effect stat / unlock category known to the runtime, every eligibility reference real;
   * Grace covers every real rune and body one by one, every real V2 merchant one by one (the rune trader open), the
@@ -33,10 +33,10 @@ def check(cond, msg):
 files = ["data/meta/grace_v3.json", "data/meta/spec_v3.json", "scripts/locale/en.json", "scripts/locale/tr.json"]
 before = {p: (ROOT / p).read_text() for p in files}
 for tool in ("tools/meta/trees_v3.py", "tools/meta/trees_v3_locale.py"):
-    r = subprocess.run([sys.executable, tool], cwd=ROOT, capture_output=True, text=True)
-    check(r.returncode == 0, tool + " runs: " + r.stderr[-300:])
+    r = subprocess.run([sys.executable, tool, "--check"], cwd=ROOT, capture_output=True, text=True, timeout=30)
+    check(r.returncode == 0, tool + " generated output matches: " + r.stderr[-300:])
 for p, txt in before.items():
-    check((ROOT / p).read_text() == txt, p + " is up to date (re-run the ST3 generators)")
+    check((ROOT / p).read_text() == txt, p + " was untouched by verification")
 
 G = json.loads((ROOT / "data/meta/grace_v3.json").read_text())
 S = json.loads((ROOT / "data/meta/spec_v3.json").read_text())
@@ -116,7 +116,7 @@ for a, row in ART["artifacts"].items():
     k = row.get("kind")
     art_groups.add("combat" if k == "combat" else ({"burn": "fire", "chain": "chain", "poison": "poison", "graft": "graft", "tower": "tower"}[row["grants_effect"].split(".")[0]] if k == "spec" else "basic"))
 check(groups == art_groups, "Grace: every relic family has its package node %s" % sorted(groups ^ art_groups))
-check(not any("support" in n["branch"] for n in G["nodes"] + S["nodes"]), "no support-tower nodes (support towers are not in the game)")
+check(not any("support" in n["branch"] for n in G["nodes"] + S["nodes"]), "no dedicated Supporter branch (body unlocks already cover Supporters)")
 # completable
 points = sum(int(n["cost"]) for n in G["nodes"] if not n["start_open"])
 lvl = PROG["level"]

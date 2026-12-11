@@ -20,6 +20,7 @@ var ability := ""
 var craft_affordable := false
 var craft_fee := 0
 var prices := {}
+var shop_grade := 1
 var affordable := {}
 # Diagnostics count actual work, not received notifications.
 var counts := {"inventory": 0, "craft": 0, "tower": 0, "shop_styles": 0}
@@ -33,7 +34,7 @@ func needed() -> bool:
 	return (g.store.armory_version != armory_version or g.selected_body != selected_body or g.ui_money_version != money_version or g.ui_settings_version != settings_version
 		or g.store.inventory_version != inventory_version or g.store.craft_version != craft_version
 		or g.towers.size() != tower_count or g.wave != wave or g.wave_state != wave_state
-		or hud.table.selected_ability != ability or hud.sel_inv != sel_inv
+		or hud.table.selected_ability != ability or hud.sel_inv != sel_inv or hud.shop_grade != shop_grade
 		or not is_same(t, tower) or (is_instance_valid(t) and t.ui_version != tower_version))
 
 func refresh(force := false) -> void:
@@ -45,6 +46,8 @@ func refresh(force := false) -> void:
 	var owned_changed: bool = force or tower_count != g.towers.size()
 	var wave_changed: bool = force or wave != g.wave or wave_state != g.wave_state
 	var money_changed: bool = force or money_version != g.ui_money_version
+	var grade_changed: bool = force or shop_grade != hud.shop_grade
+	shop_grade = hud.shop_grade
 	var t = g.selected_tower
 	var tv: int = t.ui_version if is_instance_valid(t) else -1
 	var tower_changed: bool = force or not is_same(t, tower) or tv != tower_version
@@ -80,8 +83,10 @@ func refresh(force := false) -> void:
 		var used := 0
 		for i in g.INV_SIZE:
 			hud.inv_slots[i].locked = not g.inv_open(i)        # AV11: the last cells stay sealed until unlocked
-			hud.inv_slots[i].set_node(g.inventory[i], i == hud.sel_inv)
-			if g.inventory[i] != null:
+			var item = hud.reward_fly.displayed_item("rune", g.inventory[i], i) if hud.reward_fly != null else g.inventory[i]
+			hud.inv_slots[i].set_meta("reward_pending", not is_same(item, g.inventory[i]))
+			hud.inv_slots[i].set_node(item, i == hud.sel_inv)
+			if item != null:
 				used += 1
 		hud.inv_count.text = "%d / %d" % [used, g.inventory_limit()]
 		if hud.craft_ui != null and hud.craft_ui.rune_head != null:
@@ -92,9 +97,9 @@ func refresh(force := false) -> void:
 			hud.inv_bar.queue_redraw()
 		hud.inv_count.add_theme_color_override("font_color", S.BAD if used >= g.inventory_limit() else (S.GOLD if used >= g.inventory_limit() - 2 else S.TEXT_DIM))
 		hud.shop_count.text = T.t("inventory_count", {"n": used, "max": g.inventory_limit()})
-	if inv_changed or wave_changed or settings_changed:
+	if inv_changed or wave_changed or settings_changed or grade_changed:
 		for rid in hud.shop_prices:
-			var cost: int = g.rune_cost(rid)
+			var cost: int = g.castle_rune_price(rid, hud.shop_grade)
 			if prices.get(rid, -1) != cost:
 				prices[rid] = cost
 				var price_lbl: Label = hud.shop_prices[rid]

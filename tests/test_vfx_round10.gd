@@ -59,7 +59,7 @@ func run(g, t) -> void:
 	var socket_y := 1.9008
 	v.event("rune_socket", Vector3.ZERO, "fire", {"mode": "world", "socket_y": socket_y})
 	var charge: Node3D = null
-	for L in v.kit.packfx._live:
+	for L in v._placement_kit.packfx._live:
 		if str(L.key).begins_with("bb_blank_charge|fire"):
 			charge = L.node
 	t.check(charge != null, "socket charge beat plays")
@@ -68,7 +68,7 @@ func run(g, t) -> void:
 	var ring_at_socket := false
 	var star_above_socket := false
 	var ground_circle := false
-	for rec in v.kit.anims:
+	for rec in v._placement_kit.anims:
 		if rec.kind != "flip":
 			continue
 		var y: float = (rec.node as Node3D).global_position.y
@@ -82,26 +82,26 @@ func run(g, t) -> void:
 	t.check(star_above_socket, "socket star crowns the anchor")
 	t.check(ground_circle, "the ground sigil stays on the ground")
 	var socket_flips: int = 0
-	for rec in v.kit.anims:
+	for rec in v._placement_kit.anims:
 		if rec.kind == "flip" and (rec.node as Node3D).global_position.y > socket_y - 0.5:
 			socket_flips += 1
 	t.check(socket_flips >= 2, "socket beats really left the tower base", str(socket_flips))
-	v.kit.clear_all()
-	v.kit.anims.clear()
+	v._placement_kit.clear_all()
+	v._placement_kit.anims.clear()
 
 	# The unsocket DEPARTS from the same anchor: its ring lifts off the socket.
 	v.event("rune_unsocket", Vector3.ZERO, "physical", {"mode": "world", "socket_y": socket_y})
-	var flips: Array = v.kit.anims.filter(func(rec): return rec.kind == "flip")
+	var flips: Array = v._placement_kit.anims.filter(func(rec): return rec.kind == "flip")
 	var heights: Array = flips.map(func(rec): return (rec.node as Node3D).global_position.y)
 	t.check(heights.any(func(y): return absf(y - socket_y) < 0.01), "unsocket ring starts at the socket anchor")
-	v.kit.step(0.2)
+	v._placement_kit.step(0.2)
 	var lifted := 0
 	for rec in flips:
 		if is_instance_valid(rec.node) and (rec.node as Node3D).global_position.y > float(heights[flips.find(rec)]) + 0.1:
 			lifted += 1
 	t.check(lifted >= 1, "the unsocket ring departs upward from the socket", str(lifted))
-	v.kit.clear_all()
-	v.kit.anims.clear()
+	v._placement_kit.clear_all()
+	v._placement_kit.anims.clear()
 
 	t.context = "vfx_r10/ash_rise"
 	# REVIEW_9-8: lift only raised the spawn point; the puffs must CLIMB through their life.
@@ -264,7 +264,10 @@ func run(g, t) -> void:
 			t.check(float(L.get("size", 9.0)) <= 0.45 and int(L.get("n", 1)) >= 2, "cast cuts open beside the model, small and scattered")
 	# REVIEW_9-9: the healed ally carries the event.
 	var heal: Array = Styles.event("support_heal")
-	t.check(heal.any(func(L): return str(L.get("tex", "")) == "hit_star"), "heal pops a star on the ally")
+	t.check(heal.size() == 1 and str(heal[0].get("tex", "")) == "spark_impact"
+		and str(heal[0].get("blend", "")) == "add" and is_equal_approx(float(heal[0].get("size", 0)), 0.26 * 0.6)
+		and is_equal_approx(float(heal[0].get("alpha", 0)), 0.4),
+		"heal is a small 40% additive spark without a solid core")
 	t.check(heal.any(func(L): return float(L.get("rise", 0.0)) > 0.0), "heal sparks rise on the body")
 	# REVIEW_9-9 / GLM-9-1: the shipped runtime matrix covers every element's impact/burst.
 	for el in Probe.MATRIX_ELEMENTS:

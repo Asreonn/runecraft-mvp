@@ -22,7 +22,7 @@ func pack_offer(g, merchant: String, suffix: String = "0") -> Dictionary:
 func run(g, t) -> void:
 	t.context = "artifacts/data-api"
 	var a = g.artifacts
-	t.check(Artifacts.data().artifacts.size() == 63 and int(Artifacts.data().slots) == 8, "63 catalogue entries (27 + 36 tree-v2 X*) and eight runtime slots")
+	t.check(Artifacts.data().artifacts.keys().filter(func(k): return not bool(Artifacts.data().artifacts[k].get("v3_only", false))).size() == 68 and int(Artifacts.data().slots) == 8, "68 catalogue entries (27 + 36 tree-v2 X* + 5 Gameplay V2) and eight runtime slots")
 	for id in Artifacts.data().artifacts:
 		var row: Dictionary = Artifacts.data().artifacts[id]
 		t.check(row.name_key == "artifact_%s_name" % id and row.desc_key == "artifact_%s_desc" % id, id + " uses locale keys only")
@@ -220,6 +220,6 @@ func run(g, t) -> void:
 	t.check(g.saves.check(g.serialize()) == "", "new map artifact save validates")
 	g.hud.refresh()
 	var slots: Array = g.hud.get_meta("artifact_slots")
-	t.check(slots.size() == 16 and slots[0].get_node("ArtifactName").text == Artifacts.text("C01", "name") and not slots[0].locked and slots[8].locked, "HUD retains 16 cells and owned names with eight usable slots")
+	t.check(slots.size() == Artifacts.slot_count() and slots[0].get_node("ArtifactName").text == Artifacts.text("C01", "name") and not slots[0].locked, "HUD shows the data's 8 artifact cells (user 30 Nov: 8, not 16) and owned names")
 	t.check(slots[0].tooltip_fn.call().contains(Artifacts.text("C01", "name")), "HUD owned artifact tooltip uses locale or ID fallback")
 	t.finish()

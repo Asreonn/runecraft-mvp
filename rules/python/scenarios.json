@@ -107,13 +107,13 @@
   {
    "id": "v4-07",
    "towers": [
-    "water3{water_hit:[blood1]}"
+    "wind2{confluence:[blood1:bleed]}"
    ],
-   "tr": "Tek kule: önce kanama, sonra itiş; itiş mesafesi kanama hasarı üretir.",
+   "tr": "Rüzgâr yer değiştirmesi Kan kanamasını tetikler.",
    "expect": {
     "sim_pos": [
      "bleed_forced",
-     "pushed_tiles"
+     "prop.PathGather.hit"
     ]
    }
   },
@@ -122,13 +122,18 @@
    "towers": [
     "blood1{bleed:[water3]}"
    ],
-   "tr": "Kan ana rün, Su G3 kanama yuvasında: kanama yürünen her karoda tetiklenir; itiş orada taşıyıcı dışıdır (karar 16): yarı güçte ve kule başına en çok 2 sn'de bir, bu yüzden döngü kuramaz. Su hasarı ve ıslatma her karoda taşınır.",
+   "tr": "Kanama hareketi Su okuyucusunu taşısa da doğrudan isabet değildir.",
    "expect": {
-    "off_carrier_family": "ForceMove",
+    "compile_has": [
+     "HeadReader"
+    ],
     "rejected_none": true,
     "sim_pos": [
      "by_element.water",
      "statuses.wet"
+    ],
+    "sim_zero": [
+     "water.head_amp"
     ],
     "root_rune": "blood"
    }
@@ -136,17 +141,16 @@
   {
    "id": "v4-09",
    "towers": [
-    "fire3",
-    "water4{water_hit:[blood1]}"
+    "electric4{electric_hit:[water4:decompression]}",
+    "water2"
    ],
    "compare_to": [
-    "water4{water_hit:[blood1]}"
+    "electric4{electric_hit:[water4:decompression]}"
    ],
-   "tr": "Başka kulenin yanması Su itişini ×1,5 yapar; kanama daha çok hasar alır.",
+   "tr": "Başka bir Su kulesinin ıslatması Elektrik isabetine eklenen Basınç Boşalmasını açar.",
    "expect": {
     "greater": [
-     "pushed_tiles",
-     "bleed_forced"
+     "water.decompression"
     ]
    }
   },
@@ -477,8 +481,8 @@
   },
   {
    "id": "rej-locked-push",
-   "recipe": "water2{push:[blood1]}",
-   "tr": "Su itişi G3'te açılır.",
+   "recipe": "water2{hydrostatic_head:[blood1]}",
+   "tr": "Hidrostatik Baş G3’te açılır.",
    "expect": {
     "error": "locked_on_receiver"
    }
@@ -598,27 +602,27 @@
     },
     "sim_pos": [
      "birth.pending",
-     "birth.delivered_at_birth",
      "birth.delivered_first_contact",
-     "statuses.cold"
+     "statuses.cold",
+     "summons.hive"
     ]
-   }
+   },
+   "note_tr": "İlk iki böcek birlikte doğar; bu akışta doğuş anında yakın hedef bulunması gerekmez. Yakın hedefte anlık doğuş teslimi ayrı deterministik testle doğrulanır."
   },
   {
    "id": "mechanics-v3-C19",
-   "recipe": "water3{push:[blood3]}",
+   "recipe": "water4{decompression:[blood1:bleed]}",
    "towers": [
-    "water3{push:[blood3]}"
+    "water4{decompression:[blood1:bleed]}"
    ],
    "expect": {
     "compile_slot_has": {
-     "slot": "push",
-     "family": "ApplyStatus"
+     "slot": "decompression",
+     "family": "InvokeNativeAttack"
     },
     "sim_pos": [
-     "push.with_bleed",
-     "phase.before_force_move",
-     "bleed_forced"
+     "water.decompression",
+     "statuses.bleed"
     ]
    }
   },

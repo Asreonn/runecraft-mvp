@@ -1,4 +1,7 @@
 extends Control
+
+const AudioLabels := preload("res://scripts/audio/audio_labels.gd")
+const AudioDirector := preload("res://scripts/audio/audio_director.gd")
 ## Rune Language (Rün Dili) Main Menu + Account & Profile + the two skill trees (ST3: ui/meta_trees_view.gd, Specialization
 ## up / Grace down from one centre) over a live calm 3D voxel map (summary_r8_4..6, 9, 10).
 ## The top plaque also shows the ST3 player level: a level badge + a thin XP bar beside the HRP indicator, the Lütuf
@@ -23,6 +26,7 @@ const TreesView := preload("res://ui/meta_trees_view.gd")      # ST3: both trees
 const GAME_SCENE := "res://main.tscn"
 const GAME_SCRIPT := "res://scripts/game.gd"
 const SAVE_PATH := "user://runecraft_save.json"
+const Slots := preload("res://scripts/meta/slots.gd")
 const SETTINGS_PATH := "user://runecraft_settings.json"
 const GRACE_PER_PAGE := 12
 const GAME_ARGS := ["--seed", "--world", "--econ", "--demo"]
@@ -52,12 +56,15 @@ var _top_left_bar: HBoxContainer
 var _back_btn: Button
 var _plaque_krp: Label
 var _plaque_profile: Label
+var _keeper: Control
 var _plaque_level: Label           # ST3: the player level badge next to the HRP indicator
 var _plaque_xp: Control            # ST3: thin XP bar to the next level (RU SegmentedBar)
 var _grace_badge: PanelContainer   # ST3: unspent-Grace-point badge on the Lütuf nav button
 var _grace_badge_lbl: Label
 var _notice_chip: PanelContainer   # ST3: the one short level-up notice line
 var _notice_lbl: Label
+var audio: AudioDirector
+var _settings_modal: Control         # main-menu Settings (user 2026-11-24), same file as the in-game settings
 var _notice_tw: Tween
 var _nav_panel: Panel
 var _nav_btns: Dictionary = {}
@@ -65,6 +72,7 @@ var _account_frame: Panel
 var _account_lintel: Control
 var _grace_view: Control
 var _spec_view: Control
+var _run_card: PanelContainer       # 6 Dec: the saved run's card on the home page (map, wave, castle, towers, saved time)
 
 
 static func _game_args() -> bool:
@@ -93,17 +101,37 @@ class SpecPipBar48 extends Control:
 			draw_rect(Rect2(x + 1.0, y + 1.0, 7.0, 11.0), RU.GOLD if i < count else Color("#1D2030"))
 
 
+## Set by the tutorial's run-end "New run": go through _start(false) so a saved normal run is settled as replaced.
+static var start_new_run_on_ready := false
+
+
 func _ready() -> void:
 	if autostart and _game_args():
 		_start.call_deferred(false)
 		return
+	if start_new_run_on_ready:
+		start_new_run_on_ready = false
+		_start.call_deferred(false)
+		return
 	var lang := "en"
+	var fps = null
 	if FileAccess.file_exists(SETTINGS_PATH):
 		var st = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_PATH))
-		if st is Dictionary: lang = str(st.get("lang", "en"))
+		if st is Dictionary:
+			lang = str(st.get("lang", "en"))
+			fps = st.get("max_fps")
+	var pacing := preload("res://scripts/frame_pacing.gd")
+	pacing.apply(fps)                       # the menu's live 3D backdrop is capped like the game (2026-11-26)
+	add_child(pacing.new())
 	if lang_override != "": lang = lang_override
 	T.load_lang(lang)
+	audio = AudioDirector.new()
+	audio.name = "AudioDirector"
+	add_child(audio)
+	audio.apply_settings(_load_settings())
+	audio.music_state("menu")
 	account = Account.shared()
+	preload("res://scripts/meta/progression.gd").reconcile_active_run(account, _has_run_checkpoint)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 
 	# Calm live 3D voxel world backdrop (summary_r8_4..6, 9, 10)
@@ -117,6 +145,7 @@ func _ready() -> void:
 
 	_build_top_plaque()
 	_build_nav_column()
+	_build_run_card()
 
 	# Surface wrapper for Account / Grace / Spec
 	account_panel = Control.new()
@@ -127,7 +156,7 @@ func _ready() -> void:
 	# Account & Profile panel frame (exact kit_v1.py:3658 rect x=520..1896, y=76..1048)
 	_account_frame = Panel.new()
 	_account_frame.name = "AccountFrame"
-	_account_frame.add_theme_stylebox_override("panel", UISkin.box("hud8_meta_panel"))
+	_account_frame.add_theme_stylebox_override("panel", preload("res://ui/hudv3_parts.gd").body_like(UISkin.box("hud8_meta_panel")))
 	_account_frame.mouse_filter = Control.MOUSE_FILTER_STOP
 	account_panel.add_child(_account_frame)
 
@@ -137,6 +166,18 @@ func _ready() -> void:
 	am.add_theme_constant_override("margin_top", 38)
 	am.add_theme_constant_override("margin_bottom", 34)
 	_account_frame.add_child(am)
+	var acc_close := preload("res://ui/hudv3_parts.gd").close_button(func(): _show("home"), T.t("close"))
+	acc_close.name = "AccountClose"
+	acc_close.anchor_left = 1.0
+	acc_close.anchor_right = 1.0
+	acc_close.anchor_top = 0.0
+	acc_close.anchor_bottom = 0.0
+	acc_close.offset_left = -42.0
+	acc_close.offset_right = -10.0
+	acc_close.offset_top = 8.0
+	acc_close.offset_bottom = 40.0
+	acc_close.z_index = 2
+	_account_frame.add_child(acc_close)
 
 	var ascroll := ScrollContainer.new()
 	ascroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -154,9 +195,11 @@ func _ready() -> void:
 	_ui_root.add_child(_account_lintel)
 
 	# ST3: one view, Specialization up + Grace down from one centre ("grace" / "spec" pages focus its halves)
-	_spec_view = TreesView.new()
+	# run v3 (K3): the faith tree replaces Grace + Specialization once new runs are v3 runs
+	_spec_view = preload("res://ui/faith_tree_view.gd").new() if preload("res://scripts/game.gd").new_runs_v3 else TreesView.new()
 	_spec_view.name = "TreesView"
 	_spec_view.visible = false
+	if "own_keeper" in _spec_view: _spec_view.own_keeper = false     # the menu's keeper stays on top at the same pixels
 	_spec_view.setup(account)
 	_spec_view.back_requested.connect(func(): _show("home"))
 	_spec_view.changed.connect(_sync_top_plaque)
@@ -166,6 +209,9 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_fit)
 	_rebuild_account_body()
 	_show("home")
+	if reopen_page != "":
+		_show(reopen_page)
+		reopen_page = ""
 	_show_level_notice()
 
 
@@ -181,6 +227,12 @@ func _build_top_plaque() -> void:
 	_back_btn = RU.icon_button("icon-prev", Vector2(44, 44), func(): _show("home"), T.t("back"))
 	_back_btn.visible = false
 	_top_left_bar.add_child(_back_btn)
+	if preload("res://scripts/game.gd").new_runs_v3:
+		# user 9 Dec: the in-game keeper (level medallion + XP rim + faith / profile wells), fixed on every meta page
+		_keeper = preload("res://ui/meta_keeper.gd").new()
+		_keeper.setup(account)
+		add_child(_keeper)
+		return
 
 	var plaque := PanelContainer.new()
 	plaque.custom_minimum_size = Vector2(540, RU.BAR_H)     # KRP + level badge + XP bar + profile name (ST3)
@@ -231,7 +283,7 @@ func _build_top_plaque() -> void:
 func _build_nav_column() -> void:
 	_nav_panel = Panel.new()
 	_nav_panel.name = "NavColumn"
-	_nav_panel.add_theme_stylebox_override("panel", UISkin.box("hud8_meta_panel"))
+	_nav_panel.add_theme_stylebox_override("panel", preload("res://ui/hudv3_parts.gd").body_like(UISkin.box("hud8_meta_panel")))
 	_nav_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_ui_root.add_child(_nav_panel)
 
@@ -256,23 +308,67 @@ func _build_nav_column() -> void:
 	# RUNECRAFT carved lintel (340×44, 28px Cinzel, kit_v1.py:3589)
 	var title_wrap := HBoxContainer.new()
 	title_wrap.alignment = BoxContainer.ALIGNMENT_CENTER
-	title_wrap.add_child(RU.lintel("RuneCraft", 340.0, 44.0, 26))
+	if preload("res://scripts/game.gd").new_runs_v3:
+		title_wrap.add_child(_wordmark())        # user 9 Dec: "fix the RUNECRAFT title" — a real wordmark, not a plaque
+	else:
+		title_wrap.add_child(RU.lintel("RuneCraft", 340.0, 44.0, 26))
 	v.add_child(title_wrap)
 
 	var gap := Control.new()
 	gap.custom_minimum_size.y = 8
 	v.add_child(gap)
 
-	var has_save := _saved_run() != null
+	var has_save := _saved_run() != null and _run_playable(_saved_run())
 	continue_btn = _nav_button("continue", T.t("mm_continue"), "play", "gold" if has_save else "stone", func(): _start(true))
 	continue_btn.disabled = not has_save
 	v.add_child(continue_btn)
 	v.add_child(_nav_button("new_run", T.t("mm_new_run"), "plus", "stone" if has_save else "gold", func(): _start(false)))
+	var tutorial := _nav_button("tutorial", T.t("tut_menu"), "play", "stone", _start_tutorial)
+	var badge := TextureRect.new()
+	badge.name = "TutorialBadge"
+	badge.texture = preload("res://ui/f2d.gd").tex("coach.badge")
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tutorial.add_child(badge)
+	badge.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	badge.offset_left = -30
+	badge.offset_right = -22
+	badge.offset_top = -4
+	badge.offset_bottom = 4
+	badge.visible = preload("res://scripts/tutorial.gd").fresh_badge(account)
+	v.add_child(tutorial)
 	v.add_child(_nav_button("account", T.t("mm_account"), "profile", "stone", func(): _show("home" if page == "account" else "account")))
-	v.add_child(_nav_button("grace", T.t("mm_grace"), "tree", "stone", func(): _show("grace")))
+	var is_v3: bool = preload("res://scripts/game.gd").new_runs_v3
+	v.add_child(_nav_button("grace", T.t("mm_faith_tree") if is_v3 else T.t("mm_grace"), "tree", "stone", func(): _show("grace")))
 	_attach_grace_badge()
-	v.add_child(_nav_button("spec", T.t("mm_spec"), "gate", "stone", func(): _show("spec")))
-	v.add_child(_nav_button("quit", T.t("mm_quit"), "door", "danger", func(): get_tree().quit()))
+	if not is_v3:
+		v.add_child(_nav_button("spec", T.t("mm_spec"), "gate", "stone", func(): _show("spec")))
+	v.add_child(_nav_button("settings", T.t("settings"), "gear", "stone", func(): _open_settings()))
+	var quit := _nav_button("quit", T.t("mm_quit"), "door", "danger", func(): pass)
+	quit.pressed.connect(func(): _confirm_quit(quit))
+	v.add_child(quit)
+
+
+## The game's wordmark: heavy Cinzel capitals in warm gold, a dark carved outline and a drop shadow, wide tracking.
+func _wordmark() -> Control:
+	var face: FontFile = preload("res://scripts/runtime_assets.gd").font("res://fonts/Cinzel-Variable.ttf")
+	var fv := FontVariation.new()
+	fv.base_font = face
+	fv.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 900}
+	fv.spacing_glyph = 2
+	var l := Label.new()
+	l.name = "GameTitle"
+	l.text = "RUNECRAFT"
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_font_override("font", fv)
+	l.add_theme_font_size_override("font_size", 50)
+	l.add_theme_color_override("font_color", Color("#F4CD6A"))
+	l.add_theme_color_override("font_outline_color", Color("#1E1408"))
+	l.add_theme_constant_override("outline_size", 10)
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
+	l.add_theme_constant_override("shadow_offset_x", 0)
+	l.add_theme_constant_override("shadow_offset_y", 5)
+	l.add_theme_constant_override("shadow_outline_size", 12)
+	return l
 
 
 func _nav_button(key: String, label_text: String, icon_name: String, family: String, cb: Callable) -> Button:
@@ -309,6 +405,7 @@ func _nav_button(key: String, label_text: String, icon_name: String, family: Str
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.0))
 	h.add_child(lbl)
+	b.set_meta("label", lbl)
 
 	b.pressed.connect(cb)
 	_nav_btns[key] = b
@@ -335,29 +432,163 @@ func _attach_grace_badge() -> void:
 	b.add_child(_grace_badge)
 
 
+## The newest playable run among the manual save and the rolling autosaves (user 30 Nov: "I couldn't load my save" —
+## Continue read only the manual file, which still held an ended run, while the live run existed only as autosaves).
+## Without a playable one it returns the manual save, so "New run" still settles it.
+## 6 Dec overhaul: the run the player would continue, at a glance — bottom right of the home page, level with the
+## nav column's foot. Title in the channel gap, the map/wave line, three number boxes and the Continue key.
+func _build_run_card() -> void:
+	var info := _saved_run_info()
+	if info.is_empty():
+		return
+	var d: Dictionary = info.blob
+	var Parts := preload("res://ui/hudv3_parts.gd")
+	_run_card = PanelContainer.new()
+	_run_card.name = "RunCard"
+	var sb: StyleBox = preload("res://ui/f2d.gd").box("hudv3.band").duplicate()
+	for side in [SIDE_LEFT, SIDE_RIGHT]: sb.set_content_margin(side, 26.0)
+	sb.set_content_margin(SIDE_TOP, 46.0)
+	sb.set_content_margin(SIDE_BOTTOM, 26.0)
+	_run_card.add_theme_stylebox_override("panel", sb)
+	_run_card.custom_minimum_size.x = 452
+	_ui_root.add_child(_run_card)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	_run_card.add_child(v)
+	var run: Dictionary = d.get("run", {}) if d.get("run") is Dictionary else {}
+	var head := S.label("%s  ·  %s" % [T.t("mm_run_map", {"m": int(run.get("map_index", 1))}), T.t("mm_run_wave", {"w": int(d.get("wave", 0))})], 22, RU.INK, "head")
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(head)
+	var nums := HBoxContainer.new()
+	nums.alignment = BoxContainer.ALIGNMENT_CENTER
+	nums.add_theme_constant_override("separation", 10)
+	var towers: Array = d.get("towers", []) if d.get("towers") is Array else []
+	nums.add_child(RU.number_box(str(int(d.get("castle_hp", 0))), T.t("mm_run_castle"), "neutral", Vector2(126, 78)))
+	nums.add_child(RU.number_box(str(towers.size()), T.t("mm_run_towers_lbl"), "neutral", Vector2(126, 78)))
+	nums.add_child(RU.number_box(str(int(float(d.get("mana", 0)))), T.t("mm_run_mana"), "neutral", Vector2(126, 78)))
+	v.add_child(nums)
+	var go := Parts.button(T.t("mm_continue"), "secondary", Vector2(0, 44))    # one gold Continue per screen (nav)
+	go.name = "RunCardContinue"
+	go.pressed.connect(func(): _start(true))
+	v.add_child(go)
+	Parts.dress(_run_card)
+	Parts.place_title(_run_card, T.t("mm_run_card"))
+
+
+## The quit key asks once (6 Dec QoL): the first click says "Quit the game?" for 3 s, the second quits.
+func _confirm_quit(b: Button = null) -> void:
+	if b == null:
+		b = _nav_btns.get("quit")
+	if b == null:
+		return
+	var lbl: Label = b.get_meta("label") if b.has_meta("label") else null
+	if bool(b.get_meta("armed", false)):
+		get_tree().quit()
+		return
+	b.set_meta("armed", true)
+	if lbl != null:
+		lbl.text = RU.upper_tr(T.t("mm_quit_confirm"))
+	get_tree().create_timer(3.0).timeout.connect(func():
+		if is_instance_valid(b):
+			b.set_meta("armed", false)
+			if lbl != null:
+				lbl.text = RU.upper_tr(T.t("mm_quit"))
+	)
+
+
+func _start_tutorial() -> void:
+	var game_script := preload("res://scripts/game.gd")
+	game_script.tutorial_requested = true
+	_enter_game("res://main.tscn")
+
 func _saved_run():
-	if not FileAccess.file_exists(SAVE_PATH):
+	var best = null
+	var best_t := -1
+	var paths: Array = [Slots.at(SAVE_PATH)]
+	for e in preload("res://scripts/save_system.gd").autosave_entries():
+		paths.append(e.path)
+	for path in paths:
+		var d = _read_blob(path)
+		if d == null or not _run_playable(d):
+			continue
+		var t := int(FileAccess.get_modified_time(path))
+		if t > best_t:
+			best = d
+			best_t = t
+	return best if best != null else _read_blob(Slots.at(SAVE_PATH))
+
+
+func _has_run_checkpoint(run_id: String) -> bool:
+	var paths: Array = [Slots.at(SAVE_PATH), preload("res://scripts/dev/dev_session.gd").PARK_PATH]
+	for entry in preload("res://scripts/save_system.gd").autosave_entries():
+		paths.append(entry.path)
+	for path in paths:
+		var saved = _read_blob(path)
+		if _run_playable(saved) and str(saved.get("run", {}).get("run_id", "")) == run_id:
+			return true
+	return false
+
+
+## The playable save the Continue key would load, with its file time ({} when there is none).
+func _saved_run_info() -> Dictionary:
+	var paths: Array = [Slots.at(SAVE_PATH)]
+	for e in preload("res://scripts/save_system.gd").autosave_entries():
+		paths.append(e.path)
+	var best := {}
+	for path in paths:
+		var d = _read_blob(path)
+		if d == null or not _run_playable(d):
+			continue
+		var t := int(FileAccess.get_modified_time(path))
+		if best.is_empty() or t > int(best.time):
+			best = {"blob": d, "time": t}
+	return best
+
+
+func _read_blob(path: String):
+	if not FileAccess.file_exists(path):
 		return null
-	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
 	return d if d is Dictionary and d.has("seed") and d.has("version") else null
+
+
+## User 2026-11-24: a run that ended (castle fell, campaign finished, run ended from the menu) can no longer be
+## continued — its kills were settled for good (progression runs[run_id].final) or the save itself says it is over.
+func _run_playable(d) -> bool:
+	if not d is Dictionary:
+		return false
+	if str(d.get("wave_state", "")) == "lost":
+		return false
+	var run: Dictionary = d.get("run", {}) if d.get("run") is Dictionary else {}
+	var rid := str(run.get("run_id", ""))
+	if rid != "" and account != null:
+		var runs = account.data.get("progress", {}).get("runs", {}) if account.data.get("progress") is Dictionary else {}
+		if runs is Dictionary and bool(runs.get(rid, {}).get("final", false)):
+			return false
+	return true
 
 
 func _start(resume: bool) -> void:
 	var game_script = load(GAME_SCRIPT)
 	if resume:
 		var d = _saved_run()
-		if d == null: return
+		if d == null or not _run_playable(d): return
 		game_script.pending_load = preload("res://scripts/save_system.gd").ints(d)
 	else:
 		var old = _saved_run()
 		if old != null and account != null:      # ST3: the replaced run's kills count once (it can no longer continue)
 			preload("res://scripts/meta/progression.gd").settle_saved_blob(account, old, "replaced")
 		game_script.menu_new_run = true
-	get_tree().change_scene_to_file(GAME_SCENE)
+	_enter_game(GAME_SCENE)
 
 
 func _sync_top_plaque() -> void:
 	if account == null:
+		return
+	if _keeper != null:
+		if _grace_badge != null: _grace_badge.visible = false     # run v3 has no Grace points
+		_keeper.set_account(account)
+		move_child(_keeper, get_child_count() - 1)
 		return
 	_plaque_krp.text = str(account.balance())
 	_plaque_profile.text = RU.upper_tr(str(account.selected_profile().get("name", "")))
@@ -402,7 +633,7 @@ func _show_level_notice() -> int:
 	_notice_chip.reset_size()
 	if _notice_tw != null and _notice_tw.is_valid():
 		_notice_tw.kill()
-	_notice_tw = _notice_chip.create_tween()
+	_notice_tw = _notice_chip.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	Motion.open(_notice_chip)
 	_notice_tw.tween_interval(3.4)
 	_notice_tw.tween_callback(func(): Motion.close(_notice_chip))
@@ -420,6 +651,8 @@ func _show(which: String) -> void:
 	_top_left_bar.visible = not (is_spec or is_grace)
 	_back_btn.visible = false
 	_nav_panel.visible = is_home or is_acc
+	if _run_card != null:
+		_run_card.visible = is_home
 	account_panel.visible = not is_home
 	_account_frame.visible = is_acc
 	_account_lintel.visible = is_acc
@@ -439,13 +672,19 @@ func _fit() -> void:
 		return
 	# Exact kit_v1.py:3579 NavColumn (64, 196, 424, 708) & kit_v1.py:3658 AccountFrame (520, 76, 1376, 972) at 1920x1080
 	var nav_w := clampf(424.0, 320.0, vp.x * 0.28)
-	var nav_h := minf(708.0, vp.y - 110.0)
+	var is_v3: bool = preload("res://scripts/game.gd").new_runs_v3
+	var nav_h := minf(716.0 if is_v3 else 776.0, vp.y - 110.0)
 	var nav_x := clampf(64.0, 24.0, maxf(24.0, vp.x * 0.035))
 	var nav_y := maxf(84.0, floorf((vp.y - nav_h) * 0.5 + 10.0))
 	_nav_panel.position = Vector2(nav_x, nav_y)
 	_nav_panel.size = Vector2(nav_w, nav_h)
+	if _run_card != null:
+		_run_card.reset_size()
+		_run_card.position = (vp - _run_card.size - Vector2(nav_x, vp.y - nav_y - nav_h)).round()
 
 	if page == "account":
+		if _account_narrow() != _acc_stacked:
+			_rebuild_account_body()          # the two-column rows re-stack when the panel crosses the narrow width
 		var ax := nav_x + nav_w + 32.0
 		var ay := RU.PANEL_TOP
 		var aw := maxf(520.0, vp.x - ax - RU.EDGE)
@@ -466,14 +705,38 @@ func _fit() -> void:
 
 # ------------------------------------------------------------------ Account & Profile panel (summary_r8_5_hesap.png)
 
+## Panel width below which the account page's two-column rows (~1248 px wide) stack into one column (4:3 / 1440×1080).
+const ACC_TWO_COL_W := 1300.0
+var _acc_stacked := false
+
+
+## Same geometry as _fit(): true when the account panel is too narrow for the two-column rows.
+func _account_narrow() -> bool:
+	var vp := get_viewport_rect().size
+	var nav_w := clampf(424.0, 320.0, vp.x * 0.28)
+	var nav_x := clampf(64.0, 24.0, maxf(24.0, vp.x * 0.035))
+	var aw := maxf(520.0, vp.x - (nav_x + nav_w + 32.0) - RU.EDGE)
+	return aw < ACC_TWO_COL_W
+
+
+func _acc_cols() -> BoxContainer:
+	var b := BoxContainer.new()
+	b.vertical = _acc_stacked
+	b.add_theme_constant_override("separation", 20 if _acc_stacked else 32)
+	return b
+
+
 func _rebuild_account_body() -> void:
 	for c in account_body.get_children():
 		c.queue_free()
+	_acc_stacked = _account_narrow()
 	_sync_top_plaque()
+	if preload("res://scripts/game.gd").new_runs_v3:
+		_rebuild_account_body_v3()
+		return
 
 	# Row 1: Two columns — Left: KUTSAL RÜN PARÇASI | Right: İLERLEME (kit_v1.py:3667-3691)
-	var top_cols := HBoxContainer.new()
-	top_cols.add_theme_constant_override("separation", 32)
+	var top_cols := _acc_cols()
 	account_body.add_child(top_cols)
 
 	# Left: KRP Wallet
@@ -548,8 +811,7 @@ func _rebuild_account_body() -> void:
 	top_cols.add_child(prog_v)
 
 	# Row 2: Two columns — Left: DENEYİM | Right: SON İŞLEMLER
-	var mid_cols := HBoxContainer.new()
-	mid_cols.add_theme_constant_override("separation", 32)
+	var mid_cols := _acc_cols()
 	account_body.add_child(mid_cols)
 
 	var exp_v := VBoxContainer.new()
@@ -610,7 +872,7 @@ func _rebuild_account_body() -> void:
 	var max_p: int = int(Account.rules().profiles.max)
 	account_body.add_child(RU.section_head(T.t("acc_profiles"), "%d / %d" % [profs.size(), max_p], "marker", 16))
 	var pgrid := GridContainer.new()
-	pgrid.columns = 3
+	pgrid.columns = 2 if _acc_stacked else 3       # a profile card is ~316 px wide; three need the wide panel
 	pgrid.add_theme_constant_override("h_separation", 16)
 	pgrid.add_theme_constant_override("v_separation", 14)
 	account_body.add_child(pgrid)
@@ -697,9 +959,10 @@ func _profile_card(p: Dictionary) -> Control:
 		sel.add_child(ck)
 	acts.add_child(sel)
 
-	var web_btn := RU.glyph_button("gate", "stone", Vector2(44, 40), func():
+	var is_v3: bool = preload("res://scripts/game.gd").new_runs_v3
+	var web_btn := RU.glyph_button("tree" if is_v3 else "gate", "stone", Vector2(44, 40), func():
 		account.select_profile(pid)
-		_show("spec"), T.t("mm_spec"))
+		_show("grace" if is_v3 else "spec"), T.t("mm_faith_tree") if is_v3 else T.t("mm_spec"))
 	acts.add_child(web_btn)
 
 	var ren_btn := RU.glyph_button("check" if renaming else "pen", "gold" if renaming else "stone", Vector2(44, 40), func():
@@ -754,6 +1017,281 @@ func _empty_profile_card() -> Control:
 	return btn
 
 
+# ------------------------------------------------------------------ Account page, run v3 (user 9 Dec 2026)
+## "KRP everywhere must go; a new profile must start empty and the stats must follow the selected profile": the v3
+## page shows the selected profile's faith, faith level, tree progress, experience and run records; every profile is
+## a whole save slot (scripts/meta/slots.gd). The Holy Rune Piece wallet, Grace points and Specialization are not part
+## of run v3 and are not shown.
+
+static var reopen_page := ""
+var _confirm_delete_slot := ""
+
+
+func _rebuild_account_body_v3() -> void:
+	var RunV3 := preload("res://scripts/run_v3.gd")
+	var FTree := preload("res://scripts/meta/faith_tree.gd")
+	var f: Dictionary = RunV3.faith_store(account)
+	var total := float(f.get("total", 0.0))
+	var lv := RunV3.faith_level(total)
+	var lo := RunV3.faith_threshold(lv)
+	var hi := RunV3.faith_threshold(lv + 1)
+	var v3d: Dictionary = account.data.get("v3", {}) if account.data.get("v3") is Dictionary else {}
+
+	var top_cols := _acc_cols()
+	account_body.add_child(top_cols)
+	# Left: İNANÇ — spendable, earned in total, mechanic rights
+	var wal_v := VBoxContainer.new()
+	wal_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	wal_v.add_theme_constant_override("separation", 12)
+	wal_v.add_child(RU.section_head(T.t("acc_faith_title"), "", "sentinel", 16))
+	var wal_h := HBoxContainer.new()
+	wal_h.add_theme_constant_override("separation", 14)
+	var med := Control.new()
+	med.custom_minimum_size = Vector2(96, 96)
+	med.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var mbg := RaritySlot.new()
+	mbg.setup("legendary")
+	mbg.size = Vector2(96, 96)
+	med.add_child(mbg)
+	var mic := TextureRect.new()
+	mic.texture = preload("res://ui/f2d.gd").icon_tight("ui", "faith", RU.GOLD, 1)
+	mic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	mic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	mic.position = Vector2(22, 20)
+	mic.size = Vector2(52, 52)
+	med.add_child(mic)
+	wal_h.add_child(med)
+	wal_h.add_child(RU.number_box(RU.fmt_int(floori(float(f.get("faith", 0.0)))), T.t("acc_balance"), "accent", Vector2(148, 86)))
+	wal_h.add_child(RU.number_box(RU.fmt_int(floori(total)), T.t("acc_earned"), "neutral", Vector2(148, 86)))
+	wal_h.add_child(RU.number_box(str(RunV3.mechanic_rights(account)), T.t("acc_rights"), "muted", Vector2(148, 86)))
+	wal_v.add_child(wal_h)
+	top_cols.add_child(wal_v)
+	# Right: İLERLEME — faith level + XP to the next level, tree stones bought
+	var prog_v := VBoxContainer.new()
+	prog_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	prog_v.add_theme_constant_override("separation", 12)
+	prog_v.add_child(RU.section_head(T.t("acc_progress"), "", "current", 16))
+	var into := int(total - lo)
+	var need := maxi(1, int(hi - lo))
+	var lv_row := HBoxContainer.new()
+	lv_row.add_theme_constant_override("separation", 12)
+	var lv_info := VBoxContainer.new()
+	lv_info.custom_minimum_size.x = 138
+	lv_info.add_theme_constant_override("separation", 0)
+	lv_info.add_child(S.label(T.t("acc_faith_level"), 14, RU.TEXT_DIM, "medium"))
+	lv_info.add_child(S.label(str(lv), 26, RU.INK, "bold"))
+	lv_row.add_child(lv_info)
+	var xp_bar := RU.segmented_bar(clampf(float(into) / float(need), 0.0, 1.0), RU.GOLD, 10, Vector2(262, 18))
+	xp_bar.name = "FaithXpBar"
+	xp_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	xp_bar.mouse_filter = Control.MOUSE_FILTER_PASS
+	xp_bar.tooltip_text = T.t("run_faith_tip", {"lv": lv, "into": into, "need": need, "faith": floori(float(f.get("faith", 0.0))), "rights": RunV3.mechanic_rights(account)})
+	lv_row.add_child(xp_bar)
+	lv_row.add_child(S.label("%s / %s" % [RU.fmt_int(into), RU.fmt_int(need)], 15, RU.GOLD, "bold"))
+	prog_v.add_child(lv_row)
+	var got := 0
+	var all := 0
+	for n: Dictionary in FTree.nodes():
+		if bool(n.get("start_open", false)): continue
+		all += int(n.get("ranks", 1))
+		got += FTree.rank(account, str(n.id))
+	var tr_row := HBoxContainer.new()
+	tr_row.add_theme_constant_override("separation", 12)
+	var tr_info := VBoxContainer.new()
+	tr_info.custom_minimum_size.x = 138
+	tr_info.add_theme_constant_override("separation", 0)
+	tr_info.add_child(S.label(T.t("acc_tree_ranks"), 14, RU.TEXT_DIM, "medium"))
+	tr_info.add_child(S.label("%d / %d" % [got, all], 26, RU.INK, "bold"))
+	tr_row.add_child(tr_info)
+	var tr_bar := RU.segmented_bar(float(got) / float(maxi(1, all)), RU.GOLD, 8, Vector2(262, 18))
+	tr_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tr_row.add_child(tr_bar)
+	var go_tree := HW.btn(RU.upper_tr(T.t("acc_go_tree")), "btn", Vector2(210, 40), "", func(): _show("grace"))
+	go_tree.add_theme_font_override("font", S.font("head"))
+	go_tree.add_theme_font_size_override("font_size", 14)
+	tr_row.add_child(go_tree)
+	prog_v.add_child(tr_row)
+	top_cols.add_child(prog_v)
+
+	# Row 2: DENEYİM | KOŞULAR
+	var mid_cols := _acc_cols()
+	account_body.add_child(mid_cols)
+	var exp_rows: Array = []
+	for sid in ["families_used_in_combat", "bodies_used_in_combat", "cross_family_crafts", "camp_bosses_defeated", "maps_completed"]:
+		exp_rows.append([STAT_GLYPH.get(sid, "prism"), T.t("stat_" + sid), str(account.stat(sid))])
+	mid_cols.add_child(_stat_column(T.t("acc_stats"), "prism", exp_rows))
+	var runs = account.data.get("progress", {}).get("runs", {}) if account.data.get("progress") is Dictionary else {}
+	var bestiary = v3d.get("bestiary", {})
+	var run_rows: Array = [
+		["rune/resource__icon__wave", T.t("acc_runs_played"), str((runs as Dictionary).size() if runs is Dictionary else 0)],
+		["prism", T.t("acc_mechanics_owned"), str(int(f.get("rights_used", 0)))],
+		["current", T.t("acc_max_tier"), str(int(v3d.get("max_tier", 0)))],
+		["rune/resource__icon__enemy", T.t("acc_total_kills"), RU.fmt_int(Prog.total_kills(account))],
+		["sentinel", T.t("acc_known_enemies"), str((bestiary as Dictionary).size() if bestiary is Dictionary else 0)],
+	]
+	mid_cols.add_child(_stat_column(T.t("acc_runs"), "harvest", run_rows))
+
+	# Row 3: PROFİLLER — save slots
+	var slots: Array = Slots.list()
+	account_body.add_child(RU.section_head(T.t("acc_profiles"), "%d / %d" % [slots.size(), Slots.MAX], "marker", 16))
+	var pgrid := GridContainer.new()
+	pgrid.columns = 2 if _acc_stacked else 3
+	pgrid.add_theme_constant_override("h_separation", 16)
+	pgrid.add_theme_constant_override("v_separation", 14)
+	account_body.add_child(pgrid)
+	for sl in slots:
+		pgrid.add_child(_slot_card(sl))
+	if slots.size() < Slots.MAX:
+		pgrid.add_child(_empty_slot_card())         # one "new profile" card, not a wall of empty ones
+
+
+func _stat_column(title: String, glyph: String, rows: Array) -> Control:
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 2)
+	col.add_child(RU.section_head(title, "", glyph, 16))
+	for i in rows.size():
+		var zp := PanelContainer.new()
+		zp.custom_minimum_size.y = 36
+		zp.add_theme_stylebox_override("panel", RU.flat_box(RU.FIELD_LIT if i % 2 == 0 else RU.FIELD_ALT, Color(0, 0, 0, 0), 4, Vector4(10, 5, 12, 5), 0))
+		var rh := HBoxContainer.new()
+		rh.add_theme_constant_override("separation", 10)
+		rh.add_child(RU.sigil_icon(str(rows[i][0]), 20.0, RU.GOLD))
+		var sl := S.label(str(rows[i][1]), 15, RU.INK, "medium")
+		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		rh.add_child(sl)
+		rh.add_child(S.label(str(rows[i][2]), 16, RU.INK, "bold"))
+		zp.add_child(rh)
+		col.add_child(zp)
+	return col
+
+
+## A whole-save profile card: name, the slot's own faith level and faith, Select / Rename / Delete (delete asks once).
+func _slot_card(slot: Dictionary) -> Control:
+	var sid := str(slot.id)
+	var selected := sid == Slots.selected()
+	var renaming := sid == _renaming_profile_id
+	var acc = Slots.account_of(sid)
+	var RunV3 := preload("res://scripts/run_v3.gd")
+	var f: Dictionary = RunV3.faith_store(acc)
+	var card := PanelContainer.new()
+	card.name = "Slot_" + sid
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.custom_minimum_size = Vector2(280, 184)
+	card.add_theme_stylebox_override("panel", RU.flat_box(RU.FIELD, RU.GOLD if selected else Color("#40465E"), 12, Vector4(16, 14, 16, 14), 2 if selected else 1))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	card.add_child(v)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
+	var av := PanelContainer.new()
+	av.custom_minimum_size = Vector2(52, 52)
+	av.add_theme_stylebox_override("panel", RU.flat_box(RU.WELL, RU.GOLD if selected else Color("#4C526B"), 10, Vector4(10, 10, 10, 10), 2))
+	av.add_child(RU.sigil_icon("profile", 26.0, RU.GOLD if selected else RU.INK, RU.GROOVE, 2.5))
+	head.add_child(av)
+	var name_edit := LineEdit.new()
+	name_edit.text = str(slot.get("name", ""))
+	name_edit.max_length = 24
+	name_edit.editable = renaming
+	name_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_edit.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	name_edit.custom_minimum_size.y = 40
+	name_edit.add_theme_font_override("font", S.font("bold"))
+	name_edit.add_theme_font_size_override("font_size", 16)
+	name_edit.add_theme_color_override("font_color", RU.INK)
+	name_edit.add_theme_color_override("font_uneditable_color", RU.INK)
+	name_edit.add_theme_stylebox_override("normal", RU.flat_box(RU.WELL, RU.RUNE if renaming else Color("#2F3348"), 8, Vector4(12, 4, 12, 4), 2 if renaming else 1))
+	name_edit.add_theme_stylebox_override("read_only", RU.flat_box(RU.WELL, Color("#2F3348"), 8, Vector4(12, 4, 12, 4), 1))
+	name_edit.text_submitted.connect(func(txt):
+		_renaming_profile_id = ""
+		Slots.rename(sid, txt)
+		_sync_top_plaque()
+		_rebuild_account_body())
+	head.add_child(name_edit)
+	if renaming:
+		name_edit.call_deferred("grab_focus")
+	v.add_child(head)
+	# the slot's own numbers: faith level + spendable faith
+	var nums := HBoxContainer.new()
+	nums.add_theme_constant_override("separation", 10)
+	nums.add_child(S.label(T.t("acc_faith_level"), 14, RU.TEXT_DIM, "medium"))
+	nums.add_child(S.label(str(RunV3.faith_level(float(f.get("total", 0.0)))), 16, RU.INK, "bold"))
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nums.add_child(gap)
+	var fic := TextureRect.new()
+	fic.texture = preload("res://ui/f2d.gd").icon_tight("ui", "faith", RU.GOLD, 1)
+	fic.custom_minimum_size = Vector2(18, 18)
+	fic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	fic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	nums.add_child(fic)
+	nums.add_child(S.label(RU.fmt_int(floori(float(f.get("faith", 0.0)))), 16, RU.GOLD, "bold"))
+	v.add_child(nums)
+	var acts := HBoxContainer.new()
+	acts.add_theme_constant_override("separation", 8)
+	var sel := HW.btn(RU.upper_tr(T.t("acc_selected")) if selected else RU.upper_tr(T.t("acc_select")), "btn_gold" if selected else "btn", Vector2(128, 40), "", func():
+		if not selected:
+			_select_slot(sid))
+	sel.name = "SlotSelect"
+	sel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sel.add_theme_font_override("font", S.font("head"))
+	sel.add_theme_font_size_override("font_size", 14)
+	if selected:
+		var ck := RU.sigil_icon("check", 18.0, Color("#3A240A"), Color("#FFE9A8", 0.5), 3.0)
+		ck.position = Vector2(14, 10)
+		sel.add_child(ck)
+	acts.add_child(sel)
+	var ren_btn := RU.glyph_button("check" if renaming else "pen", "gold" if renaming else "stone", Vector2(44, 40), func():
+		if renaming:
+			_renaming_profile_id = ""
+			Slots.rename(sid, name_edit.text)
+			_sync_top_plaque()
+		else:
+			_renaming_profile_id = sid
+		_rebuild_account_body(), T.t("acc_rename"))
+	acts.add_child(ren_btn)
+	var arming := _confirm_delete_slot == sid
+	var del_btn := RU.glyph_button("check" if arming else "trash", "danger", Vector2(44, 40), func():
+		if _confirm_delete_slot != sid:
+			_confirm_delete_slot = sid
+			_rebuild_account_body()
+			return
+		_confirm_delete_slot = ""
+		var was_selected := sid == Slots.selected()
+		Slots.delete(sid)
+		if was_selected:
+			_reload_on("account")
+		else:
+			_rebuild_account_body(), T.t("acc_delete_confirm") if arming else T.t("acc_delete"))
+	del_btn.name = "SlotDelete"
+	del_btn.disabled = Slots.list().size() <= 1
+	acts.add_child(del_btn)
+	v.add_child(acts)
+	return card
+
+
+func _empty_slot_card() -> Control:
+	var btn := _empty_profile_card()
+	for c in btn.pressed.get_connections():
+		btn.pressed.disconnect(c.callable)
+	btn.pressed.connect(func():
+		if not Slots.create().is_empty():
+			_reload_on("account"))
+	return btn
+
+
+func _select_slot(sid: String) -> void:
+	if Slots.select(sid):
+		_reload_on("account")
+
+
+## A profile switch swaps the account, the run save and the autosaves: the menu is rebuilt from scratch on that page.
+func _reload_on(which: String) -> void:
+	reopen_page = which
+	get_tree().reload_current_scene.call_deferred()
+
+
 # ------------------------------------------------------------------ Public helpers (preserved for tests & views)
 
 func effect_label(id: String) -> String:
@@ -778,3 +1316,120 @@ func grace_frontier() -> Array:
 
 func spec_name(id: String) -> String:
 	return TT.name_of(id)
+
+
+# ------------------------------------------------------------------ Settings (user 2026-11-24)
+
+const SETTING_DEFAULTS := preload("res://ui/settings_view.gd").DEFAULTS
+
+
+func _load_settings() -> Dictionary:
+	var st: Dictionary = SETTING_DEFAULTS.duplicate()
+	if FileAccess.file_exists(SETTINGS_PATH):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_PATH))
+		if d is Dictionary:
+			st.merge(d, true)
+	return st
+
+
+## The same keys and file as the in-game Menu → Settings (scripts/game.gd apply_setting); window settings apply at
+## once, the rest when a run starts. A language change rebuilds the menu.
+func _set_setting(key: String, value) -> void:
+	var st := _load_settings()
+	st[key] = value
+	if audio != null:
+		audio.apply_settings(st)
+	var f := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(st))
+		f.close()
+	if DisplayServer.get_name() != "headless":
+		if key == "fullscreen":
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if bool(value) else DisplayServer.WINDOW_MODE_WINDOWED)
+		elif key == "max_fps":
+			preload("res://scripts/frame_pacing.gd").apply(value)
+	if key == "reduced_motion":
+		RU.reduced_motion = bool(value)
+	if key == "lang":
+		get_tree().reload_current_scene.call_deferred()
+
+
+func _open_settings() -> void:
+	if _settings_modal != null and is_instance_valid(_settings_modal):
+		_settings_modal.queue_free()
+	AudioDirector.emit_at(self, "ui.open")
+	# 6 Dec overhaul: the shared tabbed Settings screen (ui/settings_view.gd), same view as in game
+	var view = preload("res://ui/settings_view.gd").new()
+	_ui_root.add_child(view)
+	view.setup("menu", func(key): return _load_settings().get(key), _set_setting,
+		{"reset_profile": func():
+			preload("res://scripts/meta/account.gd").wipe_profile()
+			get_tree().reload_current_scene.call_deferred()})
+	_nav_panel.visible = false               # round-1 critique: the modal must not sit over other panels
+	if _run_card != null: _run_card.visible = false
+	view.closed.connect(func():
+		_settings_modal = null
+		_show(page))
+	_settings_modal = view
+
+
+## Settings pages for tools/menu_shots.gd.
+func settings_tabs() -> Array:
+	return _settings_modal.tabs() if _settings_modal != null and is_instance_valid(_settings_modal) else []
+
+
+func settings_tab(id: String) -> void:
+	if _settings_modal != null and is_instance_valid(_settings_modal):
+		_settings_modal.select_tab(id)
+
+
+func _close_settings() -> void:
+	if _settings_modal != null and is_instance_valid(_settings_modal):
+		_settings_modal.close_view()
+	_settings_modal = null
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not (event is InputEventKey) or not event.is_pressed() or event.echo or event.keycode != KEY_ESCAPE:
+		return
+	if _settings_modal != null and is_instance_valid(_settings_modal):
+		AudioDirector.emit_at(self, "ui.cancel")
+		_close_settings()
+		get_viewport().set_input_as_handled()
+	elif page != "home":
+		AudioDirector.emit_at(self, "ui.cancel")
+		_show("home")
+		get_viewport().set_input_as_handled()
+
+
+static func uses_v3_transition(saved, new_run_v3: bool, tutorial: bool) -> bool:
+	if tutorial: return false
+	if saved == null: return new_run_v3
+	return preload("res://scripts/run_v3.gd").enabled(saved.get("run", {}))
+
+
+## D10 (H21): In Run v3, menu -> game opens the single unified V3Transition screen (never the old loading_screen).
+func _enter_game(path: String) -> void:
+	var GameScript := preload("res://scripts/game.gd")
+	var run_d: Dictionary = GameScript.pending_load.get("run", {}) if GameScript.pending_load != null else {}
+	var run_v3 := preload("res://scripts/run_v3.gd")
+	var use_v3 := uses_v3_transition(GameScript.pending_load, GameScript.new_runs_v3, GameScript.tutorial_requested)
+	if use_v3:
+		var map_idx := maxi(1, int(run_d.get("map_index", 1)))
+		var biome_def: Dictionary = {}
+		if GameScript.pending_load != null:
+			var bid := run_v3.biome_for_map(run_d.get("v3", {}).get("biomes", []), map_idx)
+			biome_def = run_v3.biome_def(bid)
+		preload("res://ui/v3_transition.gd").open_root(get_tree(), map_idx, {}, biome_def)
+	else:
+		preload("res://ui/loading_screen.gd").open(get_tree())
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if get_tree().change_scene_to_file(path) != OK:
+		GameScript.tutorial_requested = false
+		if use_v3:
+			var vls = preload("res://ui/v3_transition.gd").current_root(get_tree())
+			if vls != null: vls.finish()
+		else:
+			var ls = preload("res://ui/loading_screen.gd").current(get_tree())
+			if ls != null: ls.finish()

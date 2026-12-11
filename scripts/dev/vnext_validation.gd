@@ -20,7 +20,7 @@ const TITLES := {
 	"T12": "100 fields from one tower all exist",
 	"T13": "100+ towers on valid cells, no count rejection",
 	"T14": "200+ fragments and 1000+ meteors: every logical event lands",
-	"T15": "Lineage: a node never re-runs itself in its own lineage",
+	"T15": "Lineage: a decompression splash never decompresses again",
 	"T16": "Legacy recipes (crafting v3 / save v5) still load and keep their picks",
 }
 
@@ -72,6 +72,14 @@ static func hit(game, recipe: String, target, tower := -100) -> Dictionary:
 	var c: Dictionary = game.rl.compile_recipe(recipe)
 	game.combat.run_event(c.ops, target, target.tile_pos(), game.combat.ctx_new(tower, 0, null, 1.0))
 	return c
+
+
+## A tower's direct hit (head readers and decompression only read direct hits).
+static func direct_hit(game, recipe: String, target) -> void:
+	var c: Dictionary = game.rl.compile_recipe(recipe)
+	var ctx: Dictionary = game.combat.ctx_new(-100, 0, null, 1.0)
+	ctx["direct_hit"] = true
+	game.combat.run_event(c.ops, target, target.tile_pos(), ctx)
 
 
 ## Advance simulation time by whole seconds: statuses tick, scheduled events land, units act.
@@ -253,18 +261,25 @@ static func run_one(game, name: String) -> Dictionary:
 			_check(rows, "T14 every scattered impact lands (no logical loss)", landed14 == sched, sched, landed14)
 			counts = {"fragments": frags, "scattered": sched, "landed": landed14, "chain_hits": stat(game, "prop.ChainTransfer.hit"), "fragment_hits": stat(game, "prop.SpawnFragments.hit")}
 		"T15":
-			var e = enemies(game, 2, 6.0, 0.3)[0]
-			hit(game, "water4", e)
-			_check(rows, "T15 one backflow scheduled", stat(game, "replay.scheduled") == 1.0, 1, stat(game, "replay.scheduled"))
-			advance(game, 1.0)
-			_check(rows, "T15 the replay fires once", stat(game, "replay.fire") == 1.0, 1, stat(game, "replay.fire"))
-			_check(rows, "T15 the replay does not re-run its own node", stat(game, "replay.scheduled") == 1.0 and stat(game, "lineage.blocked") >= 1.0, "1 scheduled, >=1 blocked", "%d / %d" % [stat(game, "replay.scheduled"), stat(game, "lineage.blocked")])
-			hit(game, "water4", e)
-			_check(rows, "T15 the next natural event replays again", stat(game, "replay.scheduled") == 2.0, 2, stat(game, "replay.scheduled"))
+			# Water grafts (2026-12-02): the Replay ability left Water; the lineage rule is now checked on the
+			# decompression splash, which never decompresses again (non_decompressive lineage).
+			var es: Array = enemies(game, 3, 6.0, 0.2)
+			for e in es:
+				direct_hit(game, "water2", e)     # wet
+				e.wet_head = 5                    # head at cap (the ramp itself is tested in test_water_rework)
+			var d0 := stat(game, "water.decompression")
+			direct_hit(game, "water4", es[0])
+			_check(rows, "T15 one decompression per capped direct hit", stat(game, "water.decompression") == d0 + 1.0, d0 + 1.0, stat(game, "water.decompression"))
+			_check(rows, "T15 the splash on capped wet neighbours does not decompress again", es[1].wet_head == 5 and stat(game, "water.decompression") == d0 + 1.0, d0 + 1.0, stat(game, "water.decompression"))
+			direct_hit(game, "water4", es[0])
+			_check(rows, "T15 the next natural hit decompresses again", stat(game, "water.decompression") == d0 + 2.0, d0 + 2.0, stat(game, "water.decompression"))
 		"T16":
-			for recipe in ["fire3{burn:[electric3{chain:[ice1]}]}", "ice5{freeze:[fire3:fire_trail]}", "fire3{fire_hit:[golem3{golem_punch:[ice3]}]}", "water3{push:[blood3]}"]:
+			# Legacy Water slot push migrates to hydrostatic_head at the same grade (WATER_MIGRATION.md).
+			var legacy := {"fire3{burn:[electric3{chain:[ice1]}]}": "fire3{burn:[electric3{chain:[ice1]}]}", "ice5{freeze:[fire3:fire_trail]}": "ice5{freeze:[fire3:fire_trail]}",
+				"fire3{fire_hit:[golem3{golem_punch:[ice3]}]}": "fire3{fire_hit:[golem3{golem_punch:[ice3]}]}", "water3{push:[blood3]}": "water3{hydrostatic_head:[blood3]}"}
+			for recipe in legacy:
 				var c: Dictionary = game.rl.compile_recipe(recipe)
-				_check(rows, "T16 %s loads" % recipe, not c.has("error") and str(c.canonical) == recipe, recipe, c.get("canonical", c.get("error", {}).get("message", "?")))
+				_check(rows, "T16 %s loads" % recipe, not c.has("error") and str(c.canonical) == legacy[recipe], legacy[recipe], c.get("canonical", c.get("error", {}).get("message", "?")))
 			var path := "res://tests/fixtures/roundtrip.json"
 			if FileAccess.file_exists(path):
 				var d = JSON.parse_string(FileAccess.get_file_as_string(path))

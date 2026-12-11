@@ -1,13 +1,17 @@
 extends RefCounted
 ## Deterministic finite consignments, recruitment and paid pack escrow.
+const Artifacts := preload("res://scripts/artifacts.gd")
 const Pools := preload("res://scripts/merchant_pools.gd")
 const Packs := preload("res://scripts/packs.gd")
 const Towers := preload("res://scripts/towers.gd")
+const Bodies := preload("res://scripts/bodies.gd")
 const GLB := preload("res://scripts/glb.gd")
 const S := preload("res://ui/skin.gd")
 const Offers := preload("res://scripts/merchant_offers.gd")
 const Q := preload("res://scripts/quality.gd")
 const T := preload("res://ui/i18n.gd")
+const RunV3 := preload("res://scripts/run_v3.gd")
+const BazaarV3 := preload("res://scripts/bazaar_v3.gd")
 ## VN3-4: new runs meet the four V2 merchants (scripts/merchant_offers.gd); saves without the flag keep V1 stock.
 ## A V2 merchant reuses the V1 archetype of its kind for icon, stall and restock timing; the Relic Dealer is the V1
 ## artifact keeper unchanged (one artifact, then it leaves).
@@ -25,14 +29,31 @@ var reveal: Dictionary = {}
 var serial := 0
 var stalls: Dictionary = {}
 var _vis_revision := -1
+var _v3 = null
 
 func _init(g) -> void:
 	game = g
 
 func setup() -> void:
 	refresh_castle()
-	var cells: Array = game.wb.buildable.keys()
 	var center: Vector2i = game.map.castle
+	if game.map.has("v3"):
+		# Castle v5 (user 2026-12-08): the castle merchant stands on the compact castle5 market plaza tile beside the gate.
+		var market: Vector2i = preload("res://scripts/world_builder.gd").castle5_market_cell(game.map)
+		castle["cell"] = [market.x, market.y]
+		_stall("castle", market)
+		discover()
+		return
+	if game.map.has("road_net") and not game.map.road_net.roads.is_empty() and game.map.road_net.roads[0].has("approach"):
+		# Castle v4 (user 2026-12-03): the castle merchant stands on the castle's own market plaza in the compound's
+		# camera-facing quadrant between two roads (world_builder.CASTLE_MARKET_OFFSET), never on a road-side cell.
+		# Only on maps with castle approaches (roads_rev >= 3); older road saves keep their merchant's physical cell.
+		var market: Vector2i = center + preload("res://scripts/world_builder.gd").CASTLE_MARKET_OFFSET
+		castle["cell"] = [market.x, market.y]
+		_stall("castle", market)
+		discover()
+		return
+	var cells: Array = game.wb.buildable.keys()
 	cells.sort_custom(func(a, b):
 		var da: int = (a - center).length_squared()
 		var db: int = (b - center).length_squared()
@@ -74,15 +95,14 @@ func _stock(id: String, wave: int, travel: bool) -> Array:
 		var pack := {"kind": kind, "size": cfg.sizes[rng.randi_range(0, cfg.sizes.size() - 1)], "quality": _pick_quality(cfg, rng)}
 		out.append({"id": "%s_%d_pack_%d" % [id, salt, i], "type": "pack", "pack": pack, "price": Packs.price(pack, game.economy.tower_cost(0, false)), "currency": "stones", "sold": false})
 	if travel:
-		# VN3-2b: the road shelf sells v2 bodies (grade = rarity rank + 1, nearest lower open rarity) at the
-		# native body quote game.body_price.
+		# Keep the original body weights in the V1 visit budget so pack prices stay stable.
 		for i in 2:
 			var rank: int = Pools.QUALITIES.find(str(cfg.body_rarities[i % cfg.body_rarities.size()]))
 			var body: Dictionary = Packs.roll_body(game, rng, rank)
 			if body.is_empty():
 				continue
 			out.append({"id": "%s_body_%d" % [id, i], "type": "body", "item": body,
-				"price": game.body_price(str(body.tower), int(body.grade)), "currency": "stones", "sold": false})
+				"price": game.body_price(str(body.tower), int(body.grade), false), "currency": "stones", "sold": false})
 	return out
 
 func visit_stock(id: String, archetype_id: String = "") -> Array:
@@ -150,9 +170,11 @@ func recruit_reason(id: String) -> String:
 	return ""
 
 func recruit(id: String) -> bool:
+	if game.has_method("gate") and not game.gate("merchant"):
+		return false
 	var why: String = recruit_reason(id)
 	if why != "":
-		game.notify(preload("res://ui/i18n.gd").t(why))
+		game.notify_key(why, preload("res://ui/i18n.gd").t(why))
 		return false
 	game.stones -= recruit_cost()
 	_join(id)
@@ -209,6 +231,8 @@ func _restock_joined(id: String) -> void:
 	m.restock_wave = completed_wave() + int(cfg.restock.waves)
 
 func discover() -> void:
+	if RunV3.active(game):
+		return
 	if game.world_rt == null:
 		return
 	for poi in game.map.get("pois", []):
@@ -287,6 +311,10 @@ func process() -> void:
 		discover()
 
 func on_wave_cleared() -> void:
+	if RunV3.active(game):
+		_bazaar_v3().on_wave_cleared()
+		game.changed.emit()
+		return
 	refresh_castle()
 	for id in traveling:
 		if joined(str(id)):
@@ -307,9 +335,11 @@ func completed_wave() -> int:
 	return maxi(0, game.wave - 1) if game.wave_state in ["spawning", "fighting"] else game.wave
 
 func remaining_waves(id: String) -> int:
-	return maxi(0, int(traveling.get(id, {}).get("expires_wave", completed_wave())) - completed_wave())
+	var bonus: int = game.artifacts.traveling_lifetime_bonus() if game.artifacts != null else 0
+	return maxi(0, int(traveling.get(id, {}).get("expires_wave", completed_wave())) + bonus - completed_wave())
 
 func active(id: String) -> bool:
+	if game.has_method("bazaar_closed") and game.bazaar_closed(): return false
 	if id == "castle":
 		return true
 	if not traveling.has(id):
@@ -320,10 +350,272 @@ func active(id: String) -> bool:
 		return true
 	return game.cell_visible(Vector2i(int(m.cell[0]), int(m.cell[1])))
 
+func _collect_rune_nodes(node: Dictionary, out: Array) -> void:
+	if node.is_empty() or not node.has("rune"):
+		return
+	out.append(node)
+	if node.get("root_replacement") is Dictionary and not (node.root_replacement as Dictionary).is_empty():
+		_collect_rune_nodes(node.root_replacement, out)
+	var grafts = node.get("grafts", {})
+	if grafts is Dictionary:
+		var keys: Array = grafts.keys()
+		keys.sort()
+		for k in keys:
+			var lst = grafts[k]
+			if lst is Array:
+				for child in lst:
+					if child is Dictionary:
+						_collect_rune_nodes(child, out)
+
+func _royal_recipe_cost(item: Dictionary) -> int:
+	var nodes: Array = []
+	_collect_rune_nodes(item, nodes)
+	var saved: Dictionary = game.economy.rune_buys.duplicate()
+	var total := 0
+	for n in nodes:
+		var rid := str(n.rune)
+		var g := int(n.grade)
+		total += game.economy.rune_grade_cost(rid, g)
+		game.economy.on_rune_bought(rid, 1 << maxi(0, g - 1))
+	game.economy.rune_buys = saved
+	var graft_fees: int = int(game.rl.cost(item).get("graft_fees_mana", 0))
+	return maxi(1, total + graft_fees)
+
+func _royal_castle_offer(key: String, rng: RandomNumberGenerator) -> Dictionary:
+	var runes: Array = game.unlocks.filter("rune", game.spec.runes.keys()) if game.unlocks != null else game.spec.runes.keys()
+	runes.sort()
+	if runes.is_empty():
+		return {}
+	var gcap := int(game.shop_grade_cap()) if game.has_method("shop_grade_cap") else 5
+	if gcap < 1:
+		return {}
+	var map_idx := int(game.campaign.run.map_index) if game.get("campaign") != null else 1
+	var rg := mini(3 if map_idx >= 2 else 2, gcap)
+	var rid := str(runes[rng.randi_range(0, runes.size() - 1)])
+	var item := {"rune": rid, "grade": rg, "grafts": {}}
+	return {"id": key, "type": "rune", "item": item, "price": maxi(1, game.economy.rune_grade_cost(rid, rg)),
+		"currency": "mana", "sold": false, "royal": true}
+
+func _royal_tower_smith_offer(key: String, m: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+	var open_bodies: Array = game.unlocks.filter("body", Bodies.pool_ids(game), Bodies.rarity) if game.unlocks != null else Bodies.pool_ids(game)
+	if open_bodies.is_empty():
+		return {}
+	var max_g: int = mini(int(Bodies.data().max_grade), int(game.unlocks.body_grade_cap()) if game.unlocks != null else int(Bodies.data().max_grade))
+	if max_g < 1:
+		return {}
+	var body: Dictionary = {}
+	if m.get("v2") is Dictionary:
+		var ident: Dictionary = m.v2
+		var items := Offers.pool(game, "tower")
+		if items.is_empty():
+			return {}
+		var pp := Q._pack_pool("tower", items)
+		var qlvl := Offers.quality_level(game, "tower", int(ident.level))
+		var bg := str(ident.rarity)
+		var biome := int(ident.get("biome", 1))
+		var rr = Q.roll(rng, "tower_base_rarity", qlvl, bg, "common", biome, pp[2], false)
+		if rr == null:
+			return {}
+		var ids: Array = (pp[1][int(rr)] as Array).duplicate()
+		ids.sort()
+		if ids.is_empty():
+			return {}
+		var bid := str(ids[rng.randi_range(0, ids.size() - 1)])
+		var gr = Q.roll(rng, "grade", qlvl, bg, "common", biome, Q.grade_mask(max_g), false)
+		if gr == null:
+			return {}
+		body = {"tower": bid, "grade": mini(max_g, int(gr) + 2)}
+	else:
+		var cfg := Pools.definition("tower_smith")
+		var rank := Towers.weighted(rng, cfg.rarity_weights)
+		body = Packs.roll_body(game, rng, rank)
+		if body.is_empty():
+			return {}
+		body["grade"] = mini(max_g, int(body.grade) + 1)
+	return {"id": key, "type": "body", "item": body, "price": game.body_price(str(body.tower), int(body.grade), false),
+		"currency": "stones", "sold": false, "royal": true}
+
+func _royal_runesmith_offer(key: String, rng: RandomNumberGenerator) -> Dictionary:
+	var gcap := int(game.shop_grade_cap()) if game.has_method("shop_grade_cap") else 5
+	if gcap < 1:
+		return {}
+	var Structures := preload("res://scripts/structures.gd")
+	var eligible: Array = []
+	for b in Structures.curated_builds():
+		if not b is Dictionary:
+			continue
+		var recipe_str := str(b.get("recipe", ""))
+		if recipe_str.is_empty():
+			continue
+		var parsed = game.rl.parse(recipe_str)
+		if not (parsed is Dictionary) or parsed.has("error"):
+			continue
+		var nodes: Array = []
+		_collect_rune_nodes(parsed, nodes)
+		if nodes.is_empty():
+			continue
+		var ok := true
+		for n in nodes:
+			if int(n.get("grade", 1)) > gcap:
+				ok = false; break
+			if game.unlocks != null and not game.unlocks.rune_open(str(n.get("rune", ""))):
+				ok = false; break
+		if ok:
+			eligible.append({"id": str(b.get("id", "")), "item": parsed})
+	if eligible.is_empty():
+		return {}
+	var pick: Dictionary = eligible[rng.randi_range(0, eligible.size() - 1)]
+	return {"id": key, "type": "rune", "item": pick.item, "curated_id": str(pick.id),
+		"price": _royal_recipe_cost(pick.item), "currency": "mana", "sold": false, "royal": true}
+
+func _royal_charm_seller_offer(key: String, m: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+	# VN3-2b removed passives/charms; charm_seller's single slot now sells runes (merchants_v1.json).
+	# Closest faithful implementation: one unlocked rune one grade above stock's best rune (capped at shop_grade_cap).
+	var runes: Array = game.unlocks.filter("rune", game.spec.runes.keys()) if game.unlocks != null else game.spec.runes.keys()
+	runes.sort()
+	if runes.is_empty():
+		return {}
+	var gcap := int(game.shop_grade_cap()) if game.has_method("shop_grade_cap") else 5
+	if gcap < 1:
+		return {}
+	var best_g := 0
+	for o in m.get("offers", []):
+		if o is Dictionary and str(o.get("type", "")) == "rune" and o.get("item") is Dictionary:
+			best_g = maxi(best_g, int(o.item.get("grade", 1)))
+	if best_g <= 0:
+		return {}
+	var target_g := clampi(best_g + 1, 1, gcap)
+	var rid := str(runes[rng.randi_range(0, runes.size() - 1)])
+	var item := {"rune": rid, "grade": target_g, "grafts": {}}
+	return {"id": key, "type": "rune", "item": item, "price": maxi(1, game.economy.rune_grade_cost(rid, target_g)),
+		"currency": "mana", "sold": false, "royal": true}
+
+func _royal_pack_trader_offer(key: String, m: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+	var open_bodies: Array = game.unlocks.filter("body", Bodies.pool_ids(game), Bodies.rarity) if game.unlocks != null else Bodies.pool_ids(game)
+	if open_bodies.is_empty():
+		return {}
+	var best_rank := -1
+	for o in m.get("offers", []):
+		if o is Dictionary and str(o.get("type", "")) == "pack" and o.get("pack") is Dictionary and str(o.pack.get("size", "")) != "die":
+			best_rank = maxi(best_rank, Pools.QUALITIES.find(str(o.pack.get("quality", "common"))))
+	if best_rank < 0:
+		return {}
+	var target_quality: String = Pools.QUALITIES[mini(Pools.QUALITIES.size() - 1, best_rank + 1)]
+	var kinds: Array = Packs.data().kinds.keys()
+	kinds.sort()
+	if kinds.is_empty():
+		return {}
+	var sizes: Array = Packs.data().traveling.sizes
+	var pack := {"kind": str(kinds[rng.randi_range(0, kinds.size() - 1)]), "size": str(sizes[rng.randi_range(0, sizes.size() - 1)]), "quality": target_quality}
+	return {"id": key, "type": "pack", "pack": pack, "price": Packs.price(pack, game.economy.tower_cost(0, false)),
+		"currency": "stones", "sold": false, "royal": true}
+
+func _royal_keeper_offer(key: String, m: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+	if game.artifacts == null:
+		return {}
+	if game.unlocks != null and not game.unlocks.artifacts_open():
+		return {}
+	var in_stock := {}
+	for o in m.get("offers", []):
+		if o is Dictionary and str(o.get("type", "")) == "artifact":
+			in_stock[str(o.get("artifact", ""))] = true
+	var Artifacts := preload("res://scripts/artifacts.gd")
+	var art_data: Dictionary = Artifacts.data()
+	var order: Array = art_data.rarity_luck.order
+	var floor_idx: int = order.find("epic")
+	var prices: Dictionary = Pools.definition("artifact_keeper").get("prices", {})
+	var weights_by_rarity: Dictionary = game.artifacts.rarity_weights("keeper")
+	var roads: bool = game.camps != null and bool(game.camps.roads_v1)
+	var candidates: Array = art_data.artifacts.keys()
+	candidates.sort()
+	candidates = candidates.filter(func(aid):
+		var id_s := str(aid)
+		if game.artifacts.has(id_s) or in_stock.has(id_s): return false
+		var row: Dictionary = art_data.artifacts[id_s]
+		if not roads and bool(row.get("roads_only", false)): return false
+		if not ("keeper" in row.get("sources", [])): return false
+		var rar := str(row.get("rarity", ""))
+		if order.find(rar) < floor_idx or not prices.has(rar): return false
+		if game.unlocks != null:
+			if not game.unlocks.artifact_rarity_open(rar): return false
+			if not game.unlocks.artifact_group_open(Artifacts.group_of(id_s)): return false
+		if rar == "legendary" and not game.artifacts.legendary_room(id_s): return false
+		return float(weights_by_rarity.get(rar, 0.0)) > 0.0)
+	if candidates.is_empty():
+		return {}
+	var rarities: Array = []
+	var weights: Array = []
+	for r in order:
+		if candidates.any(func(aid): return str(art_data.artifacts[aid].rarity) == str(r)):
+			rarities.append(str(r))
+			weights.append(float(weights_by_rarity.get(r, 0.0)))
+	var chosen_rarity: String = str(rarities[Towers.weighted(rng, weights)])
+	var pool: Array = candidates.filter(func(aid): return str(art_data.artifacts[aid].rarity) == chosen_rarity)
+	var chosen: String = str(pool[rng.randi_range(0, pool.size() - 1)])
+	return {"id": key, "type": "artifact", "artifact": chosen, "price": int(prices[chosen_rarity]),
+		"currency": "stones", "sold": false, "royal": true}
+
+func _royal_offer(id: String) -> Dictionary:
+	var m: Dictionary = castle if id == "castle" else traveling[id]
+	var cycle: int = int(m.get("wave", 0)) if id == "castle" else int(m.get("stock_cycle", 0))
+	var key := "%s_royal_%d" % [id, cycle]
+	if m.get("royal_offer") is Dictionary and str(m.royal_offer.get("id", "")) == key:
+		return m.royal_offer
+	var rng := Towers.rng_for(game.seed_value, int(key.hash()), 161)
+	var arch := "castle" if id == "castle" else str(m.get("archetype", ""))
+	var offer := {}
+	match arch:
+		"castle": offer = _royal_castle_offer(key, rng)
+		"tower_smith": offer = _royal_tower_smith_offer(key, m, rng)
+		"runesmith": offer = _royal_runesmith_offer(key, rng)
+		"charm_seller": offer = _royal_charm_seller_offer(key, m, rng)
+		"pack_trader": offer = _royal_pack_trader_offer(key, m, rng)
+		"artifact_keeper": offer = _royal_keeper_offer(key, m, rng)
+	if offer.is_empty():
+		m.erase("royal_offer")
+		return {}
+	m["royal_offer"] = offer
+	return offer
+
+func _mint_offer() -> Dictionary:
+	var rem: int = game.artifacts.mint_remaining()
+	return {"id": "castle_mint_exchange", "type": "mint_exchange", "price": game.artifacts.mint_price(),
+		"currency": "mana", "sold": rem <= 0, "remaining": rem, "royal": false}
+
 func offers_for(id: String) -> Array:
 	if not active(id):
 		return []
-	return castle.offers if id == "castle" else traveling[id].offers
+	var offers: Array = castle.offers if id == "castle" else traveling[id].offers
+	var offset: int = game.structures.offset("merchant_stock") if game.structures != null else 0
+	# Keep the saved stock and the offers associated with in-progress purchases.
+	var out: Array = offers.slice(0, maxi(0, offers.size() + offset)) if offset < 0 else offers.duplicate()
+	if game.artifacts != null and game.artifacts.has("L06"):
+		var ro := _royal_offer(id)
+		if not ro.is_empty():
+			out.append(ro)
+	if id == "castle" and game.artifacts != null and game.artifacts.has("N10"):
+		out.append(_mint_offer())
+	return out
+
+func buy_mint_exchange() -> bool:
+	if game.has_method("gate") and not game.gate("merchant"):
+		return false
+	if game.artifacts == null or not game.artifacts.has("N10"):
+		return false
+	if game.artifacts.mint_remaining() <= 0:
+		return false
+	var cost: int = game.artifacts.mint_price()
+	if game.mana < float(cost):
+		game.notify_key("merchant_mana", T.t("merchant_mana"))
+		return false
+	game.mana -= float(cost)
+	game.stones += 1
+	game.artifacts.record_mint_use()
+	game.audio.play("eco.buy")
+	game.runlog.add("merchant_buy", {"merchant": "castle", "type": "mint_exchange", "currency": "mana", "price": cost, "item": "stone"})
+	serial += 1
+	game.changed.emit()
+	return true
 
 func _offer(id: String, offer_id: String) -> Dictionary:
 	for offer in offers_for(id):
@@ -337,11 +629,16 @@ func reserved_slots() -> int:
 func price_for(id: String, offer_id: String) -> int:
 	var o := _offer(id, offer_id)
 	var p := _base_price(id, o)
-	if o.is_empty() or o.sold or str(o.get("currency", "stones")) != "stones" or not first_buy_ready(id):
+	if o.is_empty() or o.sold or str(o.get("type", "")) == "mint_exchange":
 		return p
-	if game.mods != null and game.mods.any("shop_first_discount"):       # ST3 Haggling: a share off, never below 1
-		return maxi(1, roundi(float(p) * (1.0 - game.mods.value("shop_first_discount", 0.0))))
-	return maxi(int(game.spec_fx.p("merchant.price_memory", "min_price", 1)), p - int(game.spec_fx.p("merchant.price_memory", "stones_off", 1)))
+	if str(o.get("currency", "stones")) == "stones" and first_buy_ready(id):
+		if game.mods != null and game.mods.any("shop_first_discount"):       # ST3 Haggling: a share off, never below 1
+			p = maxi(1, roundi(float(p) * (1.0 - game.mods.value("shop_first_discount", 0.0))))
+		else:
+			p = maxi(int(game.spec_fx.p("merchant.price_memory", "min_price", 1)), p - int(game.spec_fx.p("merchant.price_memory", "stones_off", 1)))
+	if game.artifacts != null and game.artifacts.trade_favours() > 0:
+		p = game.artifacts.trade_favour_price(p)
+	return p
 
 
 ## F7 Specialization UM02 inspect: on a travelling merchant's first visit one offer may be re-rolled from the eligible
@@ -499,6 +796,8 @@ func _first_buy_done(id: String) -> void:
 ## ST3 Wholesaler: unsold offers ×shop_price (sold offers keep the price they were bought at).
 func _base_price(id: String, o: Dictionary) -> int:
 	var p := _raw_price(id, o)
+	if o.get("type") == "mint_exchange":
+		return p
 	if p > 0 and not o.get("sold", false) and game.mods != null and game.mods.any("shop_price"):
 		return maxi(1, roundi(float(p) * game.mods.value("shop_price", 1.0)))
 	return p
@@ -507,12 +806,46 @@ func _base_price(id: String, o: Dictionary) -> int:
 func _raw_price(id: String, o: Dictionary) -> int:
 	if o.is_empty():
 		return 0
-	if o.type == "artifact": return int(o.price)
+	if o.sold or o.type in ["artifact", "mint_exchange"]:
+		return int(o.price)
+	var is_castle := (id == "castle")
+	if bool(o.get("royal", false)):
+		match str(o.type):
+			"body":
+				var bp: int = game.body_price(str(o.item.get("tower", "")), int(o.item.get("grade", 1)), false)
+				return game.artifacts.traveling_price(bp) if (game.camps != null and game.camps.roads_v1 and not is_castle) else bp
+			"rune":
+				var grafts = o.item.get("grafts", {})
+				if grafts is Dictionary and not grafts.is_empty():
+					var rp: int = _royal_recipe_cost(o.item)
+					return game.artifacts.traveling_price(rp) if (game.camps != null and game.camps.roads_v1 and not is_castle) else rp
+				return maxi(1, game.economy.rune_grade_cost(str(o.item.rune), int(o.item.grade)))
+			"pack":
+				var pp: int = Packs.price(o.pack, game.economy.tower_cost(0, false))
+				return game.artifacts.merchant_price(float(pp) * (game.structures.modifier("merchant") if game.structures != null else 1.0), is_castle)
+	var premium := float(game.spec.economy.merchant_premium)
+	if o.type == "body" and premium > 0.0:
+		var body_id := str(o.item.get("tower", ""))
+		var grade := int(o.item.get("grade", 1))
+		if o.item.has("rolls"):
+			# Old stock can retain a class item even when the local armory sells its modern equivalent.
+			body_id = str(Bodies.data().legacy_class_map.get(body_id, "hunter"))
+			grade = int(Towers.data().rarities[o.item.rarity].grade)
+		if Bodies.has(body_id):
+			var body_base := float(game.body_price(body_id, grade)) * premium
+			if game.camps != null and game.camps.roads_v1 and not is_castle:
+				return game.artifacts.traveling_price(ceili(body_base))
+			return ceili(body_base)
 	if o.has("v2"):
-		return int(o.price) if o.sold else game.artifacts.merchant_price(int(o.price) * (game.structures.modifier("merchant") if game.structures != null else 1.0))
-	if o.type == "rune" and not o.sold:
-		return maxi(1, game.artifacts.merchant_price(Pools.rune_quote(game, o.item) * float(identity(id).price_modifiers.get("rune", 1.0)) * (game.structures.modifier("merchant") if game.structures != null else 1.0)))
-	return int(o.price) if o.sold else game.artifacts.merchant_price(int(o.price) * (game.structures.modifier("merchant") if game.structures != null else 1.0))
+		var quote := int(o.price)
+		if o.type == "rune":
+			var converted: int = game.economy.merchant_stones(Pools.rune_quote(game, o.item))
+			if converted > 0:
+				quote = converted
+		return game.artifacts.merchant_price(quote * (game.structures.modifier("merchant") if game.structures != null else 1.0), is_castle)
+	if o.type == "rune":
+		return maxi(1, game.artifacts.merchant_price(Pools.rune_quote(game, o.item) * float(identity(id).price_modifiers.get("rune", 1.0)) * (game.structures.modifier("merchant") if game.structures != null else 1.0), is_castle))
+	return game.artifacts.merchant_price(int(o.price) * (game.structures.modifier("merchant") if game.structures != null else 1.0), is_castle)
 
 func offer_reason(id: String, offer_id: String) -> String:
 	if not pending.is_empty():
@@ -524,6 +857,10 @@ func offer_reason(id: String, offer_id: String) -> String:
 		return "merchant_invalid"
 	if o.sold:
 		return "merchant_sold"
+	if o.type == "mint_exchange":
+		if game.artifacts == null or not game.artifacts.has("N10") or game.artifacts.mint_remaining() <= 0:
+			return "merchant_sold"
+		return "merchant_mana" if game.mana < float(o.price) else ""
 	if o.type == "artifact":
 		if not is_keeper(id) or game.artifacts.has(str(o.artifact)): return "merchant_invalid"
 		return "merchant_stones" if game.stones < price_for(id, offer_id) else ""
@@ -536,9 +873,13 @@ func offer_reason(id: String, offer_id: String) -> String:
 	return ""
 
 func buy_offer(id: String, offer_id: String) -> bool:
+	if game.has_method("gate") and not game.gate("merchant"):
+		return false
 	if offer_reason(id, offer_id) != "":
 		return false
 	var o := _offer(id, offer_id)
+	if o.type == "mint_exchange":
+		return buy_mint_exchange()
 	if o.type == "artifact":
 		if game.artifacts.is_full(): return open_keeper(id)
 		return buy_artifact(id, offer_id)
@@ -548,25 +889,33 @@ func buy_offer(id: String, offer_id: String) -> bool:
 	var options: Array = Packs.generate(game, game.seed_value, serial, o.pack, extra) if o.type == "pack" else []
 	if o.type == "pack" and options.is_empty():
 		return false
-	if o.type == "body" and not game.store.put_armory(o.item.duplicate(true)):
-		return false
 	var cost := price_for(id, offer_id)
+	if o.type == "body":
+		var body: Dictionary = o.item.duplicate(true)
+		body["paid"] = cost
+		if not game.store.put_armory(body): return false
 	if o.type == "rune":
 		if not game.store.put(o.item.duplicate(true)):
 			return false
-		for i in int(pow(2, int(o.item.grade) - 1)):
-			game.economy.on_rune_bought(str(o.item.rune))
+		var bought_nodes: Array = []
+		_collect_rune_nodes(o.item, bought_nodes)
+		for n in bought_nodes:
+			game.economy.on_rune_bought(str(n.rune), 1 << maxi(0, int(n.grade) - 1))
 	if o.currency == "mana":
 		game.mana -= cost
 	else:
 		game.stones -= cost
 	if o.currency != "mana": _first_buy_done(id)
+	if game.artifacts != null: game.artifacts.consume_trade_favour()
 	o.price = cost
 	o.sold = true
 	if o.type == "pack":
-		pending = {"pack": o.pack.duplicate(true), "options": options, "kept": int(Packs.data().sizes[o.pack.size].kept), "merchant": id, "offer": offer_id}
+		pending = {"pack": o.pack.duplicate(true), "options": options, "kept": int(Packs.data().sizes[o.pack.size].kept), "merchant": id, "offer": offer_id, "paid": cost}
 		if extra > 0: pending["extra_options"] = extra
 		game.artifacts.pack_bought(id)
+	game.audio.play("eco.buy")
+	game.runlog.add("merchant_buy", {"merchant": id, "type": str(o.get("type", "")), "currency": str(o.get("currency", "")), "price": o.price,
+		"item": game.runlog.recipe(o.get("item")) if o.get("item") is Dictionary and o.get("item").has("rune") else str(o.get("item", o.get("pack", "")))})
 	serial += 1
 	game.changed.emit()
 	return true
@@ -579,13 +928,15 @@ func _buy_v2_pack(id: String, o: Dictionary) -> bool:
 	var v: Dictionary = o.v2
 	var got = Offers.open(game, v, traveling[id].v2)
 	if got == null:
-		game.notify(T.t("merchant_v2_unavailable"))
+		game.notify_key("merchant_v2_unavailable", T.t("merchant_v2_unavailable"))
 		return false
 	var cost := price_for(id, str(o.id))
 	game.stones -= cost
 	_first_buy_done(id)
+	if game.artifacts != null: game.artifacts.consume_trade_favour()
 	o.price = cost
 	o.sold = true
+	game.audio.play("eco.buy")
 	serial += 1
 	var items: Array = (got as Array).map(func(c): return _v2_item(str(v.unit), c))
 	if items.is_empty():
@@ -593,7 +944,7 @@ func _buy_v2_pack(id: String, o: Dictionary) -> bool:
 			"pack": o.pack.duplicate(true), "merchant": id}
 	else:
 		pending = {"pack": o.pack.duplicate(true), "options": items, "kept": maxi(1, Offers.picks(v)),
-			"merchant": id, "offer": str(o.id), "v2": true, "die": str(v.type) == "die"}
+			"merchant": id, "offer": str(o.id), "v2": true, "die": str(v.type) == "die", "paid": cost}
 	game.changed.emit()
 	return true
 
@@ -608,14 +959,18 @@ func open_keeper(id: String) -> bool:
 	return game.structures._open_artifact(ids, "keeper", {"merchant": id, "offer_ids": offer_ids})
 
 func buy_artifact(id: String, offer_id: String, slot: int = -1) -> bool:
+	if game.has_method("gate") and not game.gate("merchant"):
+		return false
 	if not is_keeper(id) or offer_reason(id, offer_id) != "": return false
 	var o: Dictionary = _offer(id, offer_id)
 	var cost: int = price_for(id, offer_id)
 	if not (game.artifacts.replace(slot, str(o.artifact)) if slot >= 0 else game.artifacts.add(str(o.artifact))): return false
 	game.stones -= cost
 	_first_buy_done(id)
+	if game.artifacts != null: game.artifacts.consume_trade_favour()
 	o.sold = true
 	o.price = cost
+	game.audio.play("eco.buy")
 	serial += 1
 	leave(id)
 	return true
@@ -632,24 +987,48 @@ func confirm_pack(indices: Array) -> bool:
 	# its Mana Stone value instead of taking a cell (VN3-2b: never a passive item, never a lost payment).
 	var items: int = 0
 	var runes: int = 0
+	var relics: int = 0
 	for i in indices:
-		if pending.options[i].has("rune"):
+		if pending.options[i].has("artifact"):
+			relics += 1                                    # artifact packs (9 Dec 2026) take an artifact slot
+		elif pending.options[i].has("rune"):
 			runes += 1                                     # V2 rune packs fill the rune bag
 		elif not Towers.is_passive(pending.options[i]):
 			items += 1
+	if relics > 0 and (game.artifacts == null or game.artifacts.is_full()):
+		return false
 	if game.armory.count(null) < items or game.store.free_slots() < runes:
 		return false
 	var options: Array = pending.options
+	# Allocate the stake across the picks once. Rune and artifact picks do not transfer it to another body.
+	var paid_price := int(pending.get("paid", 0))
+	if not pending.has("paid"):
+		paid_price = int(_offer(str(pending.get("merchant", "")), str(pending.get("offer", ""))).get("price", 0))
+	var kept := int(pending.kept)
 	pending = {}
+	var pick_number := 0
 	for i in indices:
+		var share := int(float(paid_price) / kept)
+		if pick_number < paid_price % kept: share += 1
+		pick_number += 1
 		var option: Dictionary = options[i]
 		if Towers.is_passive(option):
 			game.stones += Packs.removed_value(option, game.economy.tower_cost(0, false))
 			continue
-		if option.has("rune"):
-			game.store.put(option.duplicate(true))
+		var delivered: Dictionary = option.duplicate(true)
+		var curse_data = delivered.get("curse")
+		delivered.erase("curse")
+		delivered.erase("cursed_upgrade")
+		if curse_data is Dictionary and RunV3.active(game):
+			_bazaar_v3().apply_pack_curse(curse_data)
+		if delivered.has("artifact"):
+			game.artifacts.add(str(delivered.artifact))
 			continue
-		game.armory[game.armory.find(null)] = option.duplicate(true)
+		if delivered.has("rune"):
+			game.store.put(delivered)
+			continue
+		delivered["paid"] = int(delivered.get("paid", share))
+		game.armory[game.armory.find(null)] = delivered
 	game.store.invalidate_armory()
 	game.changed.emit()
 	return true
@@ -661,10 +1040,59 @@ func at_cell(cell: Vector2i) -> String:
 			return id
 	return ""
 
+## The merchant whose stall building is under the screen point (a ray against each visible stall's model bounds,
+## nearest first), "" if none. The stall model can be larger than its cell, so its whole building is clickable.
+func at_screen(screen_pos: Vector2) -> String:
+	var cam: Camera3D = game.get_viewport().get_camera_3d()
+	if cam == null: return ""
+	var from: Vector3 = cam.project_ray_origin(screen_pos)
+	var dir: Vector3 = cam.project_ray_normal(screen_pos)
+	var best := ""
+	var best_d := INF
+	for id in stalls:
+		var n: Node3D = stalls[id] if is_instance_valid(stalls[id]) else null
+		if n == null or not n.visible: continue
+		var box := AABB()
+		var first := true
+		for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+			var b: AABB = mi.global_transform * mi.get_aabb()
+			box = b if first else box.merge(b)
+			first = false
+		if first: continue
+		var hit: Variant = box.intersects_ray(from, dir)
+		if hit != null and from.distance_to(hit as Vector3) < best_d:
+			best_d = from.distance_to(hit as Vector3)
+			best = str(id)
+	return best
+
 ## VN3 (2026-11-19): a real merchant stall per merchant type (props/v2/stall_*), replacing the placeholder crate.
 const STALL_BY_ARCHETYPE := {"runesmith": "rune_trader", "charm_seller": "rune_trader", "castle": "castle",
 	"tower_smith": "tower_architect", "pack_trader": "gambler", "artifact_keeper": "relic_dealer",
 	"rune_trader": "rune_trader", "tower_architect": "tower_architect", "relic_dealer": "relic_dealer", "gambler": "gambler"}
+
+func _stall_yaw(id: String, cell: Vector2i) -> float:
+	if game.map.get("layout_v5", false) and id != "castle":
+		for poi: Dictionary in game.map.pois:
+			if poi.id == id:
+				var front: Vector2i = poi.front
+				return atan2(float(front.y), float(front.x))
+	# Quarter-turn orientation (model +X = open counter front).
+	# User 2026-11-26: the counter faces the camera in its original view (yaw index 0 looks from world +X/+Z, i.e. cell
+	# +x and cell -y). Of those two sides take the one nearer the road; the back sides are used only if both are blocked.
+	var lvl: int = game.cell_level(cell)
+	var ok_dir := func(d: Vector2i) -> bool:
+		var nb := cell + d
+		return game.in_map(nb) and game.cell_level(nb) <= lvl
+	var facing := [Vector2i(1, 0), Vector2i(0, -1)]
+	if posmod(hash([id, cell]), 2) == 1:              # user 2026-11-26: either camera side, at random (stable)
+		facing.reverse()
+	var dir: Vector2i = facing[0]
+	for alt: Vector2i in facing + [Vector2i(-1, 0), Vector2i(0, 1)]:
+		if ok_dir.call(alt):
+			dir = alt
+			break
+	var w := Vector3(dir.x, 0.0, -dir.y)
+	return atan2(-w.z, w.x)
 
 func _stall(id: String, cell: Vector2i) -> void:
 	var kind: String = "castle" if id == "castle" else STALL_BY_ARCHETYPE.get(str(traveling.get(id, {}).get("archetype", "")), "rune_trader")
@@ -675,14 +1103,12 @@ func _stall(id: String, cell: Vector2i) -> void:
 	n.name = "Merchant_" + id
 	n.set_meta("cell", cell)
 	n.position = game.cell_world(cell)
+	n.rotation.y = _stall_yaw(id, cell)
 	game.add_child(n)
+	preload("res://scripts/structure_dressing.gd").attach_idle(n, "v2/stall_%s" % kind)
 	preload("res://scripts/voxel_snap.gd").node(n)
-	var chip := Sprite3D.new()
-	chip.texture = S.tex(str(identity(id).icon)) if is_keeper(id) else S.tex("merchant_sign")  # Penpot "Merchant / sign" (sheet merchant8)
-	chip.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	chip.pixel_size = 0.0075
-	chip.position.y = 1.7
-	n.add_child(chip)
+	# User 2026-11-26: no floating clickable icon over the stall any more; clicking the stall building itself opens
+	# the merchant (at_screen() below, used by game.world_click).
 	stalls[id] = n
 	game.wb.take_cell(cell)
 
@@ -694,6 +1120,8 @@ func _update_stalls() -> void:
 func serialize() -> Dictionary:
 	var out := {"castle": castle.duplicate(true), "traveling": traveling.duplicate(true), "pending": pending.duplicate(true), "serial": serial}
 	if v2: out["v2"] = true
+	if RunV3.active(game):
+		out["bazaar_v3"] = v3_to_blob()
 	return out
 
 func restore(blob: Dictionary, legacy := false) -> void:
@@ -705,6 +1133,9 @@ func restore(blob: Dictionary, legacy := false) -> void:
 	traveling = {}
 	serial = 0
 	v2 = bool(blob.get("v2", false))
+	_v3 = null
+	if blob.get("bazaar_v3") is Dictionary:
+		v3_from_blob(blob.bazaar_v3)
 	if legacy:
 		refresh_castle()
 		if game.world_rt != null:
@@ -826,12 +1257,63 @@ static func check_blob(blob, inventory: Array) -> String:
 					return "bad merchant rune"
 			elif offer.get("type") == "artifact":
 				var row: Dictionary = preload("res://scripts/artifacts.gd").data().artifacts.get(str(offer.get("artifact", "")), {})
-				if m.get("archetype", "") != "artifact_keeper" or row.is_empty() or "keeper" not in row.get("sources", []) or int(offer.price) != int(Pools.definition("artifact_keeper").prices.get(row.get("rarity", ""), -1)): return "bad keeper artifact"
+				var base_p: int = int(Pools.definition("artifact_keeper").prices.get(row.get("rarity", ""), -1))
+				if m.get("archetype", "") != "artifact_keeper" or row.is_empty() or "keeper" not in row.get("sources", []) or base_p < 0: return "bad keeper artifact"
+				if offer.sold:
+					if int(offer.price) < 1 or int(offer.price) > base_p: return "bad keeper artifact"
+				elif int(offer.price) != base_p: return "bad keeper artifact"
 			# VN3-2b: type "passive" items validate only so an old blob still loads; unsold ones are dropped
 			# at restore and delivered copies were refunded by the migration.
 			elif offer.get("type") != "passive" or not Towers.passive_ok(offer.get("item")):
 				return "bad merchant item"
+		if m.has("royal_offer"):
+			var royal = m.royal_offer
+			if not royal is Dictionary or not royal.get("id") is String or ids.has(royal.id) or not royal.get("sold") is bool or not _integer(royal.get("price")):
+				return "damaged Royal Offer"
+			if not royal.get("royal") is bool or not royal.royal:
+				return "damaged Royal Offer marker"
+			match royal.get("type"):
+				"rune":
+					if royal.get("currency") != "mana" or not _crafted_rune_ok(royal.get("item")):
+						return "bad Royal Offer rune"
+				"body":
+					if royal.get("currency") != "stones" or not Towers.v2_body_ok(royal.get("item")):
+						return "bad Royal Offer body"
+				"pack":
+					if royal.get("currency") != "stones" or not Packs.valid(royal.get("pack")):
+						return "bad Royal Offer pack"
+				"artifact":
+					var arow: Dictionary = preload("res://scripts/artifacts.gd").data().artifacts.get(str(royal.get("artifact", "")), {})
+					var abase: int = int(Pools.definition("artifact_keeper").prices.get(arow.get("rarity", ""), -1))
+					if m.get("archetype", "") != "artifact_keeper" or royal.get("currency") != "stones" or arow.is_empty() or "keeper" not in arow.get("sources", []) or abase < 0:
+						return "bad Royal Offer artifact"
+					if m.offers.any(func(o): return o is Dictionary and str(o.get("artifact", "")) == str(royal.artifact)):
+						return "bad Royal Offer artifact"
+					if royal.sold:
+						if int(royal.price) < 1 or int(royal.price) > abase or not bool(m.get("departed", false)):
+							return "bad Royal Offer artifact"
+					elif int(royal.price) != abase:
+						return "bad Royal Offer artifact"
+				_:
+					return "bad Royal Offer type"
+			if m.get("archetype", "") == "artifact_keeper" and royal.sold:
+				var stock_sold: int = (m.offers as Array).filter(func(o): return o is Dictionary and bool(o.get("sold", false))).size()
+				if stock_sold > 0:
+					return "bad keeper receipt"
 	var p: Dictionary = blob.pending
+	if p.has("paid") and not _integer(p.paid): return "invalid paid pack price"
+	if not p.is_empty() and bool(p.get("v3", false)):
+		if not p.get("options") is Array or not _integer(p.get("kept")) or int(p.kept) < 1 or int(p.kept) > p.options.size() or p.options.size() > 5:
+			return "damaged paid pack"
+		for item in p.options:
+			if not item is Dictionary:
+				return "bad paid pack item"
+			var clean: Dictionary = item.duplicate(true)
+			clean.erase("curse")
+			clean.erase("cursed_upgrade")
+			if not (Artifacts.known_ids().has(str(clean.artifact)) if clean.has("artifact") else (_rune_ok(clean) if clean.has("rune") else Towers.body_ok(clean))):
+				return "bad paid pack item"
+		return ""
 	if not p.is_empty() and bool(p.get("v2", false)):
 		if not p.get("options") is Array or not _integer(p.get("kept")) or int(p.kept) < 1 or int(p.kept) > p.options.size() or p.options.size() > 5:
 			return "damaged paid pack"
@@ -856,8 +1338,171 @@ static func check_blob(blob, inventory: Array) -> String:
 static func _integer(n) -> bool:
 	return (n is int or n is float) and is_finite(float(n)) and float(n) == floorf(float(n)) and float(n) >= 0
 
+static var _spec_cache: Dictionary = {}
+
+static func _rune_spec() -> Dictionary:
+	if _spec_cache.is_empty():
+		_spec_cache = JSON.parse_string(FileAccess.get_file_as_string("res://data/rune_mechanics_v1.json"))
+	return _spec_cache
+
 static func _rune_ok(item) -> bool:
 	if not item is Dictionary or item.size() != 3 or not item.get("rune") is String or not _integer(item.get("grade")) or int(item.grade) < 1 or int(item.grade) > 5 or item.get("grafts") != {}:
 		return false
-	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/rune_mechanics_v1.json"))
-	return spec.runes.has(item.rune)
+	return _rune_spec().runes.has(item.rune)
+
+static func _crafted_rune_ok(item, is_child := false) -> bool:
+	if not item is Dictionary or not item.get("rune") is String or not _integer(item.get("grade")) or int(item.grade) < 1 or int(item.grade) > 5:
+		return false
+	var spec := _rune_spec()
+	if not spec.runes.has(item.rune):
+		return false
+	var grafts = item.get("grafts")
+	if not grafts is Dictionary:
+		return false
+	var allowed_keys := ["rune", "grade", "grafts"]
+	if is_child:
+		allowed_keys.append("pick")
+	for k in item:
+		if not str(k) in allowed_keys:
+			return false
+	var abilities: Array = spec.runes[item.rune].get("abilities", [])
+	var ab_grade := {}
+	for ab in abilities:
+		ab_grade[str(ab.id)] = int(ab.grade)
+	if item.has("pick"):
+		var pk = item.get("pick")
+		if not pk is String or not ab_grade.has(pk) or int(ab_grade[pk]) > int(item.grade):
+			return false
+	for slot in grafts:
+		if not slot is String or not ab_grade.has(slot) or int(ab_grade[slot]) > int(item.grade):
+			return false
+		var kids = grafts[slot]
+		if not kids is Array:
+			return false
+		for child in kids:
+			if not _crafted_rune_ok(child, true):
+				return false
+	return true
+
+
+# ------------------------------------------------------------------ Run v3 bazaar (scripts/bazaar_v3.gd)
+
+func _bazaar_v3():
+	if _v3 == null:
+		_v3 = BazaarV3.new(game, self)
+	return _v3
+
+
+func v3_catalogue() -> Array:
+	return _bazaar_v3().catalogue()
+
+
+func v3_castle_body_price(body_id: String, grade := 1) -> int:
+	return _bazaar_v3().castle_body_price(body_id, grade)
+
+
+func v3_capacity() -> int:
+	return _bazaar_v3().capacity()
+
+
+func catalogue_capacity() -> int:
+	return v3_capacity()
+
+
+func v3_buy_line(id: String) -> bool:
+	return _bazaar_v3().buy_line(id)
+
+
+func v3_remove_line(id: String) -> bool:
+	return false                                   # v4: the castle has no removable lines (MERCHANTS_V4 §1)
+
+
+func v3_exchange() -> bool:
+	for m: Dictionary in _bazaar_v3().visiting_merchants():   # v4: the exchange belongs to the money changer
+		if str(m.type) == "money_changer":
+			for p: Dictionary in m.products:
+				if str(p.line_type) == "exchange":
+					return _bazaar_v3().buy_once(str(m.id), str(p.id))
+	return false
+
+
+func v3_merchants() -> Array:
+	return _bazaar_v3().visiting_merchants()
+
+
+func v3_buy_once(merchant_id: String, product_id: String) -> bool:
+	return _bazaar_v3().buy_once(merchant_id, product_id)
+
+
+func v3_add_to_stall(merchant_id: String, product_id: String, replace_line_id: String = "") -> Dictionary:
+	return _bazaar_v3().add_to_stall(merchant_id, product_id, replace_line_id)
+
+
+func v3_open_trade(merchant_id: String, product_id: String) -> Dictionary:
+	return _bazaar_v3().add_to_stall(merchant_id, product_id)
+
+
+func v3_showcase() -> Array:
+	return _bazaar_v3().showcase()
+
+
+func v3_buy_showcase(i: int) -> Dictionary:
+	return _bazaar_v3().buy_showcase(i)
+
+
+func v3_on_map_start(map_index: int) -> void:
+	_bazaar_v3().on_map_start(map_index)
+
+
+func v3_on_map_end() -> void:
+	_bazaar_v3().on_map_end()
+
+
+func v3_on_wave_cleared() -> void:
+	_bazaar_v3().on_wave_cleared()
+
+
+func on_champion_killed(archetype: String) -> void:
+	_bazaar_v3().on_champion_killed(archetype)
+
+
+func v3_to_blob() -> Dictionary:
+	return _bazaar_v3().to_blob()
+
+
+func v3_from_blob(d: Dictionary) -> void:
+	_bazaar_v3().from_blob(d)
+
+
+# ------------------------------------------------------------------ merchants v4 (docs/design/MERCHANTS_V4.md)
+
+func v3_castle_runes() -> Array:
+	return _bazaar_v3().castle_runes() if _bazaar_v3() != null else []
+
+
+func v3_castle_towers() -> Array:
+	return _bazaar_v3().castle_towers()
+
+
+func v3_rune_categories() -> Array:
+	return _bazaar_v3().rune_categories()
+
+
+func v3_choose_category(category: String) -> bool:
+	return _bazaar_v3().choose_category(category)
+
+
+func v3_add_to_castle(merchant_id: String, replace_id := "") -> Dictionary:
+	return _bazaar_v3().add_to_stall(merchant_id, "", replace_id)
+
+
+func v3_dismantle(merchant_id: String, product_id: String, tower_id: int) -> bool:
+	return _bazaar_v3().buy_once(merchant_id, product_id, tower_id)
+
+
+func v3_apply_event(effect: Dictionary, source: String) -> bool:
+	return _bazaar_v3().apply_event(effect, source)
+
+
+func v3_has_resident(type: String) -> bool:
+	return _bazaar_v3().has_resident(type)

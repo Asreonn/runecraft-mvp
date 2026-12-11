@@ -318,8 +318,8 @@ func _catalog(game, t) -> void:
 	var original: Dictionary = game.serialize()
 	var saved: Dictionary = original.duplicate(true)
 	saved.inventory[0] = game.rl.parse("wind5=(%s)" % prepared)
-	t.check(int(saved.version) == 13 and game.restore(saved) and game.inventory[0] == saved.inventory[0],
-		"save v13 preserves Wind and its prepared branches without a schema bump")
+	t.check(int(saved.version) == game.SAVE_VERSION and game.restore(saved) and game.inventory[0] == saved.inventory[0],
+		"current save preserves Wind and its prepared branches")
 	t.check(game.restore(original), "catalog save probe restores its original game state")
 	var offered := false
 	for visit in 200:

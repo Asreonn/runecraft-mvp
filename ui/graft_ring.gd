@@ -29,6 +29,7 @@ var inventory_index := -1
 var donor: Dictionary
 var host: Dictionary
 var selected_pick := ""
+var hovered_pick := ""
 var rows: Array = []             # [{ability, slot, label, locked, ang}]
 var centre_slot
 var close_btn: Button
@@ -39,11 +40,14 @@ var spin := 0.0
 
 
 func _init(g, tbl = null) -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	game = g
 	table = tbl
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_ALL
+	if has_meta(&"ui_frame_usec"):
+		remove_meta(&"ui_frame_usec")
 	set_process(false)
 	confirmed.connect(_confirm_pick)
 
@@ -86,6 +90,14 @@ func open_for(slot: String, idx: int, from_pos = null) -> bool:
 			if selected_pick == id:
 				_confirm_pick()
 		s.tooltip_fn = func(): return _tip(id, locked, int(a.grade))
+		if not locked:
+			s.mouse_entered.connect(func():
+				hovered_pick = id
+				if table != null: table.update_cost())
+			s.mouse_exited.connect(func():
+				if hovered_pick == id:
+					hovered_pick = ""
+					if table != null: table.update_cost())
 		add_child(s)
 		var txt: String = game.rl.ability_name(donor.rune, id) if not locked else T.t("grade_short", {"g": int(a.grade)})
 		var l := S.label(txt, 13, S.TEXT_MUTED if locked else S.TRIM_LIGHT, "bold")
@@ -194,11 +206,11 @@ func _confirm_pick() -> void:
 	var pick := selected_pick
 	var split: Array = game.store.pick_split(donor, pick)
 	if split[1].size() > game.store.free_slots(inventory_index):
-		game.notify(T.t("msg_inv_full"))
+		game.notify_key("msg_inv_full", T.t("msg_inv_full"))
 		return
 	var preview := Describe.craft_mode_summary(game.rl, game.store.merged(), ability, split[0], pick)
 	if not preview.ok:
-		game.notify(T.t("msg_graft_rejected", {"why": preview.reason}))
+		game.notify_key("msg_graft_rejected", T.t("msg_graft_rejected", {"why": preview.reason}))
 		return
 	var at: Vector2 = from
 	close()
@@ -214,8 +226,11 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	if has_meta(&"ui_frame_usec"):
+		remove_meta(&"ui_frame_usec")
 	set_process(false)
 	selected_pick = ""
+	hovered_pick = ""
 	_clear()
 	if game.hud and game.hud.tip_owner != null and not is_instance_valid(game.hud.tip_owner):
 		game.hud.tip_owner = null
@@ -245,6 +260,23 @@ func _clear() -> void:
 	root_transfer_btn = null
 
 
+func projected_fee() -> int:
+	if donor == null or host == null or ability.is_empty():
+		return 0
+	var pick := hovered_pick if hovered_pick != "" else selected_pick
+	if pick == "":
+		for r in rows:
+			if not r.locked:
+				pick = str(r.ability)
+				break
+	if pick == "":
+		return 0
+	var split: Array = game.store.pick_split(donor, pick)
+	var projected: Dictionary = game.craft.pending.duplicate()
+	projected[ability] = projected.get(ability, []) + [split[0]]
+	return int(game.craft_fee_for(host, game.craft.get("root_replacement"), projected))
+
+
 ## Status line of the craft table while the ring is open.
 func status_text() -> String:
 	var head := "%s → %s" % [game.rl.node_label(donor), game.rl.ability_name(host.rune, ability)]
@@ -271,7 +303,6 @@ func _preview_text(pick: String) -> String:
 	var receiver: Dictionary = game.store.merged() if inventory_index >= 0 and game.craft.base != null else host
 	var preview := Describe.craft_mode_summary(game.rl, receiver, ability, split[0], pick)
 	var lines := [
-		game.rl.ability_short(donor.rune, pick, int(donor.grade)),
 		"[b][lb]%s[rb][/b] %s" % [preview.badge, preview.summary if preview.ok else preview.reason],
 		"[color=#9FD3FF]%s[/color] %s" % [T.t("graft_conversion"), game.rl.slot_trigger(host.rune, ability)],
 	]
@@ -289,7 +320,7 @@ func _preview_text(pick: String) -> String:
 	var projected: Dictionary = game.craft.pending.duplicate()
 	projected[ability] = projected.get(ability, []) + [split[0]]
 	var fee: int = game.craft_fee_for(host, game.craft.get("root_replacement"), projected)
-	lines.append("[color=#8C877D]%s[/color]" % T.t("pick_fee", {"n": fee}))
+	lines.append("[b][color=#9FD6FF]%s[/color][/b]" % T.t("pick_fee", {"n": fee}))
 	return "\n".join(lines)
 
 
@@ -327,7 +358,8 @@ static func _ease(x: float) -> float:
 	return 1.0 + 2.2 * t * t * t + 1.2 * t * t        # ease-out with a small overshoot
 
 
-func _process(dt: float) -> void:
+func _process(_dt: float) -> void:
+	var dt := preload("res://ui/ui_motion.gd").real_delta(self)
 	spin += dt
 	if open_t < 1.0:
 		open_t = minf(1.0, open_t + dt / OPEN_S)

@@ -2,6 +2,7 @@ extends RefCounted
 ## VN3-4: merchant V2 offer generation (scripts/merchant_offers.gd on scripts/quality.gd). Stock size per level,
 ## relic dealer only with relics unlocked, gambler sells only bets, packs open from their stored seed (no re-roll),
 ## gambler packs can be fully blank and never give G5, no locked item in any pack, no duplicate item+grade.
+const Pools := preload("res://scripts/merchant_pools.gd")
 const MO := preload("res://scripts/merchant_offers.gd")
 const Q := preload("res://scripts/quality.gd")
 
@@ -68,5 +69,34 @@ func run(g, t) -> void:
 	var die = MO.open(g, {"type": "die", "unit": "rune", "seed": 77}, {"level": 2, "rarity": "common"})
 	t.check(die != null and die.size() <= 1, "a single die gives one item or nothing")
 	t.check(MO.picks(offer) == 2 and MO.picks({"type": "pack", "format": "2to1"}) == 1, "picks follow N→K")
+	# Inject a test rate without setting the live economy to an unmeasured number.
+	var old_rate = g.spec.economy.get("mana_per_stone")
+	var rune := {"rune": "fire", "grade": 3, "grafts": {}}
+	var stock := {"type": "rune", "item": rune, "price": 100, "sold": false, "v2": true}
+	g.spec.economy["mana_per_stone"] = 10.0
+	t.check(g.economy.merchant_stones(400.0) == 50, "400 mana at a test rate of 10 uses the 25% premium")
+	var expected := ceili(float(Pools.rune_quote(g, rune)) / 10.0 * 1.25)
+	t.check(g.merchants._raw_price("fixture", stock) == expected, "unsold V2 rune uses its native buy-and-combine quote")
+	stock.sold = true
+	t.check(g.merchants._raw_price("fixture", stock) == 100, "sold V2 rune retains its recorded receipt")
+	var body := {"type": "body", "item": {"tower": "sentinel", "grade": 1}, "price": 100, "sold": false, "v2": true}
+	var body_price := ceili(float(g.body_price("sentinel", 1)) * 1.25)
+	t.check(g.merchants._raw_price("fixture", body) == body_price, "merchant body is the local quote plus 25 percent")
+	body.erase("v2")
+	t.check(g.merchants._raw_price("fixture", body) == body_price, "legacy merchant body uses the same premium")
+	body.item = {"tower": "focus", "rarity": "uncommon", "rolls": {}}
+	var legacy_price := ceili(float(g.body_price("hunter", 2)) * 1.25)
+	t.check(g.merchants._raw_price("fixture", body) == legacy_price, "legacy class stock prices against the corresponding local body")
+	body.sold = true
+	t.check(g.merchants._raw_price("fixture", body) == 100, "paid body keeps its original receipt")
+	for kind in ["pack", "die"]:
+		t.check(g.merchants._raw_price("fixture", {"type": "pack", "price": 75, "sold": false, "v2": {"type": kind}}) == 75,
+			"%s keeps its stone label" % kind)
+	t.check(g.merchants._raw_price("fixture", {"type": "artifact", "price": 240, "sold": false}) == 240, "artifact keeps its stone label")
+
+	if old_rate == null:
+		g.spec.economy.erase("mana_per_stone")
+	else:
+		g.spec.economy["mana_per_stone"] = old_rate
 	t.fresh_all_unlocked = true
 	t.finish()

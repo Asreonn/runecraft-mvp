@@ -26,7 +26,17 @@ func run(g, t) -> void:
 		var ctx: Dictionary = g.combat.ctx_new(-100, 0, null, 1.0, host)
 		g.combat.run_event(c.ops, es[0], es[0].tile_pos(), ctx)
 		_advance(g, 1.2)
-		_check_plays(g, t, host, "fusion keeps host element")
+		# 2026-11-24 (user): a grafted STATUS keeps its own element (water host + fire burn → water hit, fire burn);
+		# every other Mode A payload plays in the host element.
+		var keeps := false
+		for k in definition.abilities[1].get("graft", {}).get("ops", {}):
+			var gop: Dictionary = definition.abilities[1].graft.ops[k]
+			keeps = keeps or (str(gop.get("family", "")) == "ApplyStatus" and gop.has("element"))
+		if keeps:
+			var plays: Dictionary = g.vfx.kit.element_plays
+			t.check(int(plays.get(host, 0)) > 0 and plays.keys().all(func(el): return el == host or el == element), "fusion: host hit + the status in its own element", str(plays))
+		else:
+			_check_plays(g, t, host, "fusion keeps host element")
 		t.check(g.combat.child_ctx(ctx, 1, 0.5).element == host, "child context preserves host colour")
 
 		t.context = "vfx_element/ModeB/" + rid
@@ -204,6 +214,8 @@ func _check_roots(g, t) -> void:
 		g.combat.minis._spawn_one(call, es[0], es[0].tile_pos(), ctx, 0)
 		g.vfx.last_link.clear()
 		g.vfx._update_movers(0.2)
+		g.now += 0.2                                  # L4 (30 Nov): the impact lands from the combat scheduler
+		g.combat.step_scheduled(0.2)
 		t.check(g.vfx.last_link.get("el") == element, "grafted meteor call retains birth element")
 		var helper := _op("OnKill", {"life": 3.0}, {"attack": []})
 		g.combat.minis.spawn_helper(helper, es[0].tile_pos(), ctx)

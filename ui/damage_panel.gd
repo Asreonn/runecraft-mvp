@@ -15,11 +15,15 @@ const T := preload("res://ui/i18n.gd")
 const Bodies := preload("res://scripts/bodies.gd")
 
 const ROWS := 4
-const W := 320.0
-const ROW_H := 34.0
-const ROW_GAP := 6.0
-const PAD := Vector4(20, 18, 20, 30)   # left, top, right, bottom (bottom = 24 px stone rim + depth + air)
-const HEAD_H := 26.0
+## HUD v3 compact panel (critic rounds 1–2: "the table reads as a dashboard"): 300 wide on a granite band, no title row,
+## a close key + the all-towers report key in the top-right corner, rows = tower socket + bar + number (the tower's
+## name stays in the row for tooltips/tests but is hidden; hovering a row spotlights the tower in the world).
+## Hidden by default: the bottom-left damage key opens it (hud.set_damage_open).
+const W := 300.0
+const ROW_H := 40.0
+const ROW_GAP := 10.0
+const PAD := Vector4(16, 12, 16, 16)
+const HEAD_H := 28.0
 
 
 class MiniTowerSlot extends Control:
@@ -60,7 +64,7 @@ func setup(h) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	var bg := Panel.new()
-	bg.add_theme_stylebox_override("panel", V8.box("hud8_tower"))
+	bg.add_theme_stylebox_override("panel", preload("res://ui/f2d.gd").box("hudv3.band"))
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	bg.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -86,14 +90,20 @@ func setup(h) -> void:
 	head_row.custom_minimum_size = Vector2(0, HEAD_H)
 	head_row.add_theme_constant_override("separation", 8)
 	v.add_child(head_row)
-	_head = RU.section_head(T.t("dmg_panel_title_wave"), "", "hunter", 13)
+	_head = Control.new()   # v3: no visible title; the scope text lives in `title` (hidden) for tests and tooltips
 	_head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_head.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_head.set_meta("scope_text", "")
 	head_row.add_child(_head)
-	var open_btn := RU.glyph_button("fit", "stone", Vector2(28, 26), func(): hud.damage_report.open(), T.t("dmg_report_open"))
+	var V3 := preload("res://ui/hudv3_parts.gd")
+	var open_btn := V3.key(Rect2(0, 0, 32, 32), "", "expand")
 	open_btn.name = "DamageReportOpen"
-	open_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	open_btn.add_theme_constant_override("icon_max_width", 16)
+	open_btn.tooltip_text = T.t("dmg_report_open")
+	open_btn.pressed.connect(func(): hud.damage_report.open())
 	head_row.add_child(open_btn)
+	var close_btn := V3.close_button(func(): hud.set_damage_open(false), T.t("close"))
+	close_btn.name = "DamagePanelClose"
+	head_row.add_child(close_btn)
 	title = S.label(T.t("dmg_panel_title_wave"), 16, S.TRIM_LIGHT, "head")
 	title.visible = false
 	v.add_child(title)
@@ -111,11 +121,12 @@ func _fit_height(n: int) -> void:
 	offset_top = -RU.EDGE - h
 
 
+## D9 (H10): "Delici · Zehir G3" (body name + socketed rune & grade).
 func tower_label(t) -> String:
-	if t.body_id != "" and Bodies.has(t.body_id):
-		var d := Bodies.def(t.body_id)
-		return str(d.get("tr" if T.lang == "tr" else "en", t.body_id))
-	return T.t("dmg_tower_n", {"n": t.tid + 1})
+	var bname: String = str(preload("res://ui/hud_towers.gd").body_name(str(t.body_id))) if str(t.get("body_id")) != "" else str(t.display_name())
+	if t.rune != null and t.rune is Dictionary and t.rune.has("rune"):
+		return "%s · %s G%d" % [bname, T.rune_name(str(t.rune.rune)), int(t.rune.get("grade", 1))]
+	return bname
 
 
 func refresh(force := false) -> void:
@@ -127,7 +138,19 @@ func refresh(force := false) -> void:
 	var g = hud.game
 	var alive: Array = g.towers.map(func(t): return t.tid)
 	var top: Array = g.damage_ledger.top(ROWS, "wave", alive)
-	var sig := str(top.map(func(r): return [r[0], roundi(float(r[1].total))]))
+	# final polish 2026-11-27 (user): before this wave's first hit the panel is not empty — it keeps the last wave's
+	# towers (then the run totals after a load), and the header says which
+	var scope := "wave"
+	if top.is_empty():
+		top = g.damage_ledger.top(ROWS, "last", alive)
+		scope = "last"
+	if top.is_empty():
+		top = g.damage_ledger.top(ROWS, "run", alive)
+		scope = "run" if not top.is_empty() else "wave"
+	if title != null:
+		title.text = T.t({"wave": "dmg_panel_title_wave", "last": "dmg_panel_title_last", "run": "dmg_panel_title_run"}[scope])
+		tooltip_text = title.text
+	var sig := scope + str(top.map(func(r): return [r[0], roundi(float(r[1].total))]))
 	if sig == _sig and not force:
 		return
 	_sig = sig
@@ -180,12 +203,16 @@ func refresh(force := false) -> void:
 		btn.add_theme_stylebox_override("pressed", btn_hov)
 		btn.add_theme_stylebox_override("focus", btn_norm)
 		btn.pressed.connect(func(): hud.damage_report.open())
+		# final polish 2026-11-27 (user): hovering a row shows WHICH tower it is in the world (glow pulse + marker)
+		btn.mouse_entered.connect(func(): if is_instance_valid(tw) and tw.has_method("spotlight"): tw.spotlight(true))
+		btn.mouse_exited.connect(func(): if is_instance_valid(tw) and tw.has_method("spotlight"): tw.spotlight(false))
+		btn.tree_exiting.connect(func(): if is_instance_valid(tw) and tw.has_method("spotlight"): tw.spotlight(false))
 
 		# Child 0: mid column (get_child(0).get_child(0) is the tower body name Label)
 		var mid := VBoxContainer.new()
 		mid.set_anchors_preset(Control.PRESET_FULL_RECT)
-		mid.offset_left = 40
-		mid.offset_right = -56
+		mid.offset_left = 48
+		mid.offset_right = -62
 		mid.offset_top = 2
 		mid.offset_bottom = -2
 		mid.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -194,8 +221,10 @@ func refresh(force := false) -> void:
 		var name_l := S.label(tower_label(tw), 13, RU.INK, "bold")
 		name_l.clip_text = true
 		name_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		name_l.visible = false
+		btn.tooltip_text = name_l.text
 		mid.add_child(name_l)
-		var bar := RU.segmented_bar(float(r[1].total) / maxf(1.0, best), RU.GOLD, 5, Vector2(120, 8))
+		var bar := RU.segmented_bar(float(r[1].total) / maxf(1.0, best), RU.GOLD, 5, Vector2(160, 10))
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		mid.add_child(bar)
 		btn.add_child(mid)
@@ -204,20 +233,20 @@ func refresh(force := false) -> void:
 		var rarity: String = Bodies.rarity(tw.body_id) if tw.body_id != "" else str(tw.rarity)
 		var item: Dictionary = {"tower": tw.body_id, "grade": clampi(int(tw.body_grade), 1, 5)} if tw.body_id != "" else {"tower": tw.tower_class, "rarity": rarity}
 		var slot_box := MiniTowerSlot.new(hud.game, item)
-		slot_box.position = Vector2(1, 1)
-		slot_box.size = Vector2(32, 32)
+		slot_box.position = Vector2(0, 0)
+		slot_box.size = Vector2(40, 40)
 		btn.add_child(slot_box)
 
 		# Child 2: Right-aligned damage number
-		var val := S.label(_num(float(r[1].total)), 13, RU.INK, "bold")
+		var val := S.label(_num(float(r[1].total)), 17, Color("#F2C14E"), "bold")
 		val.anchor_left = 1.0
 		val.anchor_right = 1.0
 		val.anchor_top = 0.0
 		val.anchor_bottom = 1.0
-		val.offset_left = -54
+		val.offset_left = -60
 		val.offset_right = -2
 		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		val.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		val.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		val.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		btn.add_child(val)
 		_row_bars.append(bar)
@@ -229,5 +258,5 @@ func refresh(force := false) -> void:
 
 static func _num(x: float) -> String:
 	if x >= 10000.0:
-		return "%.1fk" % (x / 1000.0)
+		return RU.fmt_dec(x / 1000.0, 1) + "k"
 	return RU.fmt_int(roundi(x))

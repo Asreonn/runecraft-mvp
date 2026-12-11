@@ -15,6 +15,12 @@ const T := preload("res://ui/i18n.gd")
 
 
 func run(_g, t) -> void:
+	# These desktop layout assertions need a desktop viewport on the headless backend.
+	var original_size: Vector2i = t.root.size
+	var original_scale_size: Vector2i = t.root.content_scale_size
+	t.root.size = Vector2i(1920, 1080)
+	t.root.content_scale_size = t.root.size
+	await t.process_frame
 	t.context = "meta_level_ui/locale"
 	for lang in ["tr", "en"]:
 		var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://scripts/locale/%s.json" % lang))
@@ -25,13 +31,15 @@ func run(_g, t) -> void:
 		t.check(not T.t("st3_level_tip", {"n": 7, "a": 3, "b": 39}).contains("{"), lang + " resolves the level tooltip placeholders")
 		t.check(not T.t("st3_level_notice", {"n": 2, "p": 2}).contains("{"), lang + " resolves the notice placeholders")
 
-	# fixture: one settled run leaves the account at level 2 with 3 xp inside the level and one pending level-up
+	# fixture: one settled run leaves the account at level 2, part way into it, with one pending level-up
+	# (front-loaded curve 4 Dec: level 2 may need only a few kills, so the fixture stays inside it from the data)
 	t.context = "meta_level_ui/plaque"
 	var need1: int = Prog.xp_to_next(1)
+	var into2: int = maxi(1, Prog.xp_to_next(2) - 1)
 	var acc = Account.memory()
-	Prog.settle(acc, "ui-run", need1 + 3, "lost")
+	Prog.settle(acc, "ui-run", need1 + into2, "lost")
 	var info: Dictionary = Prog.level_info(Prog.total_kills(acc))
-	t.check(int(info.level) == 2 and int(info.into) == 3 and int(info.need) > 0, "fixture: level 2, 3 xp into it", str(info))
+	t.check(int(info.level) == 2 and int(info.into) == into2 and int(info.need) > 0, "fixture: level 2, part way into it", str(info))
 	Account._shared = acc
 	var Menu = load("res://ui/meta_menu.gd")
 	Menu.autostart = false
@@ -105,6 +113,9 @@ func run(_g, t) -> void:
 	menu.queue_free()
 	Menu.autostart = true
 	Account.reset_shared()
+	t.root.size = original_size
+	t.root.content_scale_size = original_scale_size
+	await t.process_frame
 	t.finish()
 
 

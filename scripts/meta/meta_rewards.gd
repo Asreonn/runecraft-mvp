@@ -59,7 +59,7 @@ static func _pick_quantity(rng: RandomNumberGenerator, rows: Array) -> int:
 
 func _grant_notice(n: int) -> void:
 	if n > 0 and game.has_method("notify"):
-		game.notify(T.t("hrp_gained", {"n": n, "total": account.balance()}))
+		game.notify_key("hrp_gained", T.t("hrp_gained", {"n": n, "total": account.balance()}))
 
 
 # ------------------------------------------------------------------ camp boss
@@ -72,6 +72,13 @@ func boss_key(camp_id: int, map := -1) -> String:
 func on_camp_boss(camp_id: int, multiplier := 1) -> int:
 	var key := boss_key(camp_id)
 	if account.claim(key) != null:
+		return 0
+	if game != null and preload("res://scripts/run_v3.gd").active(game):
+		# run v3 has no Holy Rune Pieces (user 9 Dec: "fix every KRP"): the boss counts for the stats only
+		account.data.claims[key] = {"hrp": 0, "why": "v3", "map": map_index(), "multiplier": 1}
+		if account.once("stat:" + key):
+			account.stat_count("camp_bosses_defeated")
+		account.save()
 		return 0
 	var b: Dictionary = cfg().boss
 	var row: Dictionary = b.by_map[str(clampi(map_index(), 1, b.by_map.size()))]

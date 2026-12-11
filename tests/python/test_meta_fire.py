@@ -110,7 +110,8 @@ class Fire(unittest.TestCase):
         for e in w.enemies[:4]:
             hit(w, e)
         self.assertEqual(w.stats.get('burn.flame_wave'), 1)
-        self.assertTrue(w.wide_trail.get(w.towers[0].id))
+        # 2026-11-24: trails start at ignition, so the wide piece is already laid (flag set → consumed at once)
+        self.assertTrue(w.wide_trail.get(w.towers[0].id) or w.stats.get('burn.flame_wave.trail', 0) >= 1)
         hit(w, w.enemies[4])                                  # cooldown: no second wave
         self.assertEqual(w.stats.get('burn.flame_wave'), 1)
 

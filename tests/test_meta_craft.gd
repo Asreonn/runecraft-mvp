@@ -23,6 +23,13 @@ func _setup(t, recipe: String, fx: Array, n := 6, gap := 0.5) -> Array:
 	return V.enemies(g, n, 8.0, gap)
 
 
+## Tooltip text without BBCode: keyword links can wrap part of an ability name ("[url=kw:fire]Ateş[/url] Oku" in TR).
+static func _plain(bb: String) -> String:
+	var re := RegEx.new()
+	re.compile("\\[[^\\]]*\\]")
+	return re.sub(bb, "", true)
+
+
 func _hit(e) -> void:
 	g.combat.run_event(tower.hit_ops, e, e.tile_pos(), tower.root_ctx())
 
@@ -61,6 +68,12 @@ func run(_g, t) -> void:
 	_hit(es[0])
 	t.check(_has(es[1], "poison") and _st("graft.second_place") == 1, "UC07: a repeat within 1 s goes to the nearest other enemy")
 
+	es = await _setup(t, "fire3{fire_hit:[poison2:poison_tick]}", ["graft.second_place"], 2, 1.0)
+	g.spec_fx = SpecEffects.with({"graft.second_place": {"range_tiles": 0.25}})
+	_hit(es[0])
+	_hit(es[0])
+	t.check(not _has(es[1], "poison") and _st("graft.second_place") == 0, "UC07 uses the configured redirect radius")
+
 	t.context = "meta_craft/UC05"
 	var at := {}
 	for on in [false, true]:
@@ -77,8 +90,13 @@ func run(_g, t) -> void:
 	t.check(int(g.combat.ability_events.get(tower.tid, {}).get("fire_hit", 0)) == 3, "UC01: host ability events are counted per tower")
 	g.combat.ability_events_last = g.combat.ability_events
 	g.selected_tower = tower
-	var tip: String = g.hud.tips.tip_for(tower.rune)
+	var tip: String = _plain(g.hud.tips.tip_for(tower.rune))
 	t.check(tip.find("3") >= 0 and tip.find(g.rl.ability_name("fire", "fire_hit")) >= 0, "UC01: the rune tooltip lists last wave's counts", tip)
+	# user's 30 Nov session: after a rune swap last wave's ids belonged to the old rune (failed lookups)
+	g.combat.ability_events_last = {tower.tid: {"poison_tick": 4, "fire_hit": 2}}
+	tip = _plain(g.hud.tips.tip_for(tower.rune))
+	t.check(tip.find(g.rl.ability_name("fire", "fire_hit")) >= 0 and tip.find(g.rl.ability_name("poison", "poison_tick")) < 0,
+		"UC01: after a rune swap only the current rune's abilities are listed", tip)
 	g.spec_fx = SpecEffects.new()
 	t.check(g.hud.tips.tip_for(tower.rune).find(T_line(g)) < 0, "without UC01 the line is absent")
 

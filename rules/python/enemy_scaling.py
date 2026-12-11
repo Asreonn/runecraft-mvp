@@ -1,6 +1,9 @@
 """Pure per-type spawn stats; runtime world-unit conversion stays in Godot."""
 from copy import deepcopy
 
+BEHAVIOR_KEYS = ("on_death_children", "summon", "on_death_zone", "tower_aura",
+                 "tower_pulse", "on_first_hit", "on_death_portal")
+
 
 def scale_axis(base, cfg, camp, wave, map_idx, additive=False):
     value = float(cfg.get('base', base))
@@ -24,6 +27,7 @@ def scaled_stats(t, hp_base, spec=None, wave=1, map_index=1):
                control_resist=min(1, max(0, t.get('control_resist', 0))),
                aura=deepcopy(t.get('aura', {})), support=deepcopy(t.get('support', {})),
                speed_cap=3.5, armor_cap=1.0, control_resist_cap=1.0)
+    out.update({key: deepcopy(t[key]) for key in BEHAVIOR_KEYS if key in t})
     out['shield'] = out['hp'] * t.get('shield', 0)
     if not enabled:
         return out
@@ -36,8 +40,8 @@ def scaled_stats(t, hp_base, spec=None, wave=1, map_index=1):
                 limit = min(.95, max(0, limit))
             out[axis + '_cap'] = limit
             out[axis] = min(out[axis], limit)
-    for family in ('aura', 'support'):
+    for family in ('aura', 'support') + BEHAVIOR_KEYS:
         for parameter, cfg in scaling.get(family, scaling.get('special', {}).get(family, {})).items():
-            if isinstance(out[family].get(parameter), (float, int)):
+            if isinstance(out.get(family, {}).get(parameter), (float, int)):
                 out[family][parameter] = scale_axis(out[family][parameter], cfg, camp, within, map_idx)
     return out

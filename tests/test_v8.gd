@@ -10,7 +10,7 @@ const QUALITIES := ["common", "uncommon", "rare", "epic", "legendary"]
 func run(g, t) -> void:
 	var hud = g.hud
 	t.context = "v8/shell"
-	# AO8: Space pauses even when a button was clicked last (focus used to swallow it)
+	# Model A (2026-12-01): Space is no longer a pause key; HUD buttons still take no keyboard focus
 	var was_paused: bool = g.paused
 	var focused: Button = g.hud.tabs.values()[0]
 	t.check(focused.focus_mode == Control.FOCUS_NONE, "HUD buttons take no keyboard focus")
@@ -18,14 +18,12 @@ func run(g, t) -> void:
 	space.keycode = KEY_SPACE
 	space.pressed = true
 	g.hud._input(space)
-	t.check(g.paused != was_paused, "Space toggles pause from the HUD input, before the GUI")
-	g.hud._input(space)
-	t.check(g.paused == was_paused, "Space toggles back")
+	t.check(g.paused == was_paused, "Space does not pause (no tactical pause)")
 	var fresh = load("res://scripts/game.gd").new()
 	t.check(not fresh.settings.has("ui_scale") and is_equal_approx(load("res://ui/hud.gd").DESIGN_SCALE, 1.0), "no UI scale setting; the HUD is designed at authoritative 1:1 1920x1080 scale")
 	fresh.free()
 	t.check(hud.panel_collapsed and not hud.right_panel.visible, "run starts with panel closed")
-	t.check(hud.panel_handle == null, "obsolete collapse handle absent")
+	t.check(hud.right_panel.find_child("PanelHandle", true, false) == null, "obsolete collapse handle absent")
 	t.check(hud.tabs.size() == 2 and hud.tabs.has("craft") and hud.tabs.has("shop"), "only Craft and Merchant tabs")
 	var camera: Transform3D = g.cam.global_transform
 	var target: Vector3 = g.cam_rig._target
@@ -129,8 +127,8 @@ func _geometry(g, t) -> void:
 	await t.process_frame
 	panel = hud.right_panel.get_global_rect()
 	var contents: Control = hud.merchant_panel.get_node("MerchantContents")
-	var merchant_budget: float = hud.ui_rect().size.y - V8.PANEL_TOP - 24.0 - 2.0 * hud.PAD - 4.0
-	t.check(hud.merchant_panel.get_combined_minimum_size().y <= merchant_budget and contents.get_combined_minimum_size().y <= merchant_budget, "actual Merchant and inner list fit available logical height inside frame", "%s / %s" % [hud.merchant_panel.get_combined_minimum_size(), contents.get_combined_minimum_size()])
+	# 30 Nov: measured directly (the awning now hangs inside the frame; the old PAD budget predates HUD v3)
+	t.check(panel.grow(0.5).encloses(contents.get_global_rect()) and contents.get_global_rect().size.y >= contents.get_combined_minimum_size().y - 0.5, "actual Merchant and inner list fit available logical height inside frame", "%s in %s" % [contents.get_global_rect(), panel])
 	t.check(hud.tower_shop_slots.size() == (preload("res://ui/hud_towers.gd").open_bodies(g) as Array).size() and hud.merchant_panel.singles.get_child_count() == (preload("res://ui/hud_towers.gd").open_bodies(g) as Array).size(), "castle sells one card per open body (VN3-2b)")
 	t.check(hud.merchant_panel.pack_cards().is_empty(), "castle sells no packs (AV5)")
 	t.check(hud.shop_slots.size() == g.rl.spec.runes.size(), "castle has every unlocked rune card")
@@ -178,8 +176,10 @@ func _viewport_sweep(g, t) -> void:
 		await t.process_frame
 		await t.process_frame
 		rect = hud.right_panel.get_global_rect()
-		var merchant_budget: float = hud.ui_rect().size.y - V8.PANEL_TOP - 24.0 - 2.0 * hud.PAD - 4.0
-		t.check(hud.merchant_panel.get_node("MerchantContents").get_combined_minimum_size().y <= merchant_budget, "actual Merchant content fits available logical height without scrolling")
+		# HUD v3 (29 Nov): measured directly — the merchant contents end inside the right panel's frame, no scrolling
+		# (was a budget of screen − PANEL_TOP − 24 − 2·PAD that predates the v3 body margins)
+		var mc: Control = hud.merchant_panel.get_node("MerchantContents")
+		t.check(rect.grow(0.5).encloses(mc.get_global_rect()) and mc.get_global_rect().size.y >= mc.get_combined_minimum_size().y - 0.5 and hud.merchant_panel.find_children("*", "ScrollContainer", true, false).is_empty(), "actual Merchant content fits available logical height without scrolling", "%s in %s" % [mc.get_global_rect(), rect])
 		t.check(hud.tower_shop_slots.values().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all6 tower cards enclosed")
 		t.check(hud.merchant_panel.pack_cards().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all4 pack cards enclosed")
 		t.check(hud.shop_slots.values().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all rune cards enclosed")
@@ -203,9 +203,9 @@ func _arena(g, t) -> void:
 	var table = g.hud.table
 	t.check(preload("res://ui/skin.gd").tex("craft_circle").get_width() > 4, "restored round circle uses existing Penpot export")
 	# Rün Dili kiti (Argon, 20 Kas)
-	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture == V8.tex("rune/panel__hud-tall") and not g.hud.right_panel.get_node("PanelArt").has_node("StoneDecor"), "craft panel: Rün Dili hud-tall frame, moss removed")
-	t.check(table.craft_btn.get_theme_stylebox("normal").texture == V8.tex("rune/button__primary__normal") and table.craft_btn.get_theme_stylebox("disabled").texture == V8.tex("rune/button__primary__disabled"), "Craft is the Rün Dili primary gold button")
-	t.check(table.cancel_btn.get_theme_stylebox("normal").texture == V8.tex("rune/button__secondary__normal") and table.cancel_btn.size.y >= 40.0 and not table.cancel_btn.has_node("StoneDecor"), "Cancel is the Rün Dili secondary stone button, cracks removed")
+	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture == preload("res://ui/f2d.gd").tex("hudv3.band") and not g.hud.right_panel.get_node("PanelArt").has_node("StoneDecor"), "craft panel: HUD v3 granite body, moss removed")
+	t.check(table.craft_btn.get_theme_stylebox("normal").texture == preload("res://ui/f2d.gd").tex("hudv3.button", "primary") and table.craft_btn.get_theme_stylebox("disabled").texture == preload("res://ui/f2d.gd").tex("hudv3.button", "disabled"), "Craft is the HUD v3 primary gold button")
+	t.check(table.cancel_btn.get_theme_stylebox("normal").texture == preload("res://ui/f2d.gd").tex("hudv3.button", "secondary") and table.cancel_btn.size.y >= 40.0 and not table.cancel_btn.has_node("StoneDecor"), "Cancel is the HUD v3 secondary stone button, cracks removed")
 	g.inventory.fill(null)
 	g.craft = {"base": t.node("ice", 5), "pending": {}, "output": null}
 	g.store.invalidate()
@@ -232,25 +232,25 @@ func _cards(g, t) -> void:
 		var tower := Offer.new()
 		tower.setup({"tower": "volley", "rarity": quality, "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}, 17)
 		var face = tower.card_face
-		t.check(face.frame.texture == V8.tex("rune/panel__card__normal") and face.get_node("Layers/TowerSlot").offer == tower.item, "tower Rune Language card uses clean rarity slot renderer: " + quality)
+		t.check(face.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile") and face.get_node("Layers/TowerSlot").offer == tower.item, "tower Rune Language card uses clean rarity slot renderer: " + quality)
 		t.check(not tower.type_label.visible and face.price_seat.visible and face.price_label.text == "17", "tower price seat and no helper subtitle: " + quality)
-		t.check(face.base_size == Vector2(100, 150) and face.get_node("Layers/TowerSlot").offer.tower == "volley", "tower Rune Language card dimensions and item renderer (100x150): " + quality)
+		t.check(face.base_size == Vector2(98, 134) and face.get_node("Layers/TowerSlot").offer.tower == "volley", "tower card is the fixed HUD v3 tile (98x134): " + quality)
 		tower.free()
 		var body_id: String = {"common": "sentinel", "uncommon": "hunter", "rare": "ricochet", "epic": "bell", "legendary": "executioner"}[quality]
 		var body_face := Card.new()
 		body_face.setup({"tower": body_id, "grade": i + 1}, 23)
-		t.check(body_face.frame.texture == V8.tex("rune/panel__card__normal") and body_face.get_node("Layers/TowerSlot").offer.tower == body_id, "body card uses clean rarity slot renderer: " + quality)
+		t.check(body_face.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile") and body_face.get_node("Layers/TowerSlot").offer.tower == body_id, "body card uses clean rarity slot renderer: " + quality)
 		t.check(body_face.get_node("Layers/TowerSlot").offer.grade == i + 1, "body renderer receives its exact grade for one bead row: " + quality)
 		var glow: TextureRect = body_face.get_node("Layers/BackLight")
-		t.check(glow.texture == RU.soft_glow_tex() and glow.material is CanvasItemMaterial and glow.get_index() == 0, "Rune Language soft card back light sits behind the face, additive: " + quality)
+		t.check(glow.texture == RU.soft_glow_tex() and glow.material is CanvasItemMaterial and glow.get_index() == 1, "rarity halo sits just above the tile frame, additive: " + quality)
 		body_face.set_hover(true)
-		t.check(body_face.frame.texture == V8.tex("rune/panel__card__hover"), "hover switches card to Rune Language hover frame: " + quality)
+		t.check(body_face.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile", "hover"), "hover switches card to Rune Language hover frame: " + quality)
 		body_face.set_selected(true)
-		t.check(body_face.frame.texture == V8.tex("rune/panel__card__selected") and body_face.highlight.visible, "selected switches card to Rune Language selected frame: " + quality)
+		t.check(body_face.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile", "selected"), "selected switches card to Rune Language selected frame: " + quality)
 		body_face.free()
 		var pack := Pack.new()
 		pack.setup({"kind": "tower_any", "size": "small", "quality": quality}, 31, {"shown": 2, "kept": 1})
-		t.check(pack.card_face.frame.texture == V8.tex("rune/panel__card__normal") and pack.card_face.get_node("Layers/PackSlot").get_script() == preload("res://ui/rarity_slot.gd") and pack.card_face.get_node("Layers/KindIcon").texture == V8.tex("rune/pack__pouch__" + quality), "pack uses clean rarity slot and pouch per quality: " + quality)
+		t.check(pack.card_face.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile") and pack.card_face.get_node("Layers/KindIcon").get_meta("chest") == "tower", "tower pack shows the 3D tower chest render: " + quality)
 		t.check(pack.card_face.price_seat.visible and pack.card_face.price_label.text == "31", "pack Rune Language price seat: " + quality)
 		pack.free()
 	var die := Pack.new()
@@ -258,20 +258,20 @@ func _cards(g, t) -> void:
 	var die_face: TextureRect = die.card_face.find_child("DieFace", true, false)
 	t.check(die_face != null and die_face.texture == V8.tex("rune/pack__die__idle") and die_face.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "die storefront card shows the Rune Language die face, aspect kept")
 	t.check(die.card_face.find_child("PickLine", true, false) == null, "a single-result die carries no pick line")
-	t.check(die.card_face.title_label.text == RU.upper_tr(preload("res://ui/i18n.gd").t("v8_die_name_tower")), "the die plaque names the die", die.card_face.title_label.text)
+	t.check(die.card_face.title_label.text == preload("res://ui/i18n.gd").t("v8_die_name_tower"), "the die plaque names the die", die.card_face.title_label.text)
 	t.check(preload("res://ui/merchant_skin.gd").pack_name(die.pack) == preload("res://ui/i18n.gd").t("v8_die_name_tower"), "the die tooltip names the die, not a pack")
 	die.free()
 	var rune := Card.new()
 	rune.setup({"rune": "fire", "grade": 1}, 13, "mana")
-	t.check(rune.frame.texture == V8.tex("rune/panel__card__normal") and rune.get_node("Layers/RuneSlot").texture == V8.tex("rune/slot__inventory__empty") and rune.get_node("Layers/GradeBeads").texture == V8.tex("rune/card__grade-beads__g1"), "rune card uses Rune Language card + spotless empty stone slot + grade beads")
+	t.check(rune.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile") and rune.get_node("Layers/RuneSlot").texture == V8.tex("rune/slot__inventory__empty") and rune.get_node("Layers/GradeBeads").texture == V8.tex("rune/card__grade-beads__g1"), "rune card uses Rune Language card + spotless empty stone slot + grade beads")
 	rune.free()
 	var face := Card.new()
 	face.setup({"tower": "executioner", "grade": 5}, 0, "stones", false)
 	t.check(not face.price_seat.visible, "ritual hides price seat contents")
 	face.set_selected(true)
-	t.check(face.highlight.visible and face.highlight.texture == V8.tex("rune/panel__card__selected"), "selection lights the Rune Language card frame")
+	t.check(face.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile", "selected"), "selection lights the tile frame gold")
 	face.set_offer_state(true)
-	t.check(face.frame.texture == V8.tex("rune/panel__card__disabled") and face.overlay.get_child_count() > 0 and face.overlay.get_child(0).color.a >= 0.4, "Sold state uses disabled card frame and dim veil")
+	t.check(face.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile", "sold") and face.overlay.get_child_count() > 0 and face.overlay.get_child(0).color.a >= 0.4, "Sold state uses disabled card frame and dim veil")
 	face.set_offer_state(false, "blocked")
 	var why: Control = face.overlay.get_node_or_null("BlockedReason")
 	t.check(why != null and why.text == "blocked", "Blocked state stores reason text and red price plaque")
@@ -304,11 +304,19 @@ func _feedback(g, t) -> void:
 		if flight is TextureRect:
 			textures.append(flight.texture)
 		t.check(textures.has(V8.tex("vfx8_spark")) and textures.has(V8.tex("vfx8_trail")), "purchase flies approved spark plus trail")
-	await t.create_timer(0.8).timeout
+	await t.create_timer(0.8, true, false, true).timeout
 	t.check(craft_nodes.any(func(child): return is_instance_valid(child)), "craft ritual stays visible through charge and convergence")
-	await t.create_timer(1.8).timeout
+	if is_instance_valid(flight):
+		var flight_ref: WeakRef = weakref(flight)
+		await t.wait_until(func(): return flight_ref.get_ref() == null, 3000)
 	t.check(not is_instance_valid(flight), "purchase feedback frees itself")
-	t.check(craft_nodes.all(func(child): return not is_instance_valid(child)), "craft feedback frees itself")
+	# N4 (29 Nov): the craft ritual runs on real time (UI animation ignores pause and game speed), while this runner's
+	# timers are game time and can outrun the wall clock; wait up to 3 real seconds for it to finish.
+	var real_start := Time.get_ticks_msec()
+	while craft_nodes.any(func(child): return is_instance_valid(child)) and Time.get_ticks_msec() - real_start < 3000:
+		await t.process_frame
+	t.check(craft_nodes.all(func(child): return not is_instance_valid(child)), "craft feedback frees itself",
+		str(craft_nodes.filter(func(child): return is_instance_valid(child)).map(func(child): return "%s:%s" % [child.name, child.get_class()])))
 	t.check(graft_nodes.all(func(child): return not is_instance_valid(child)), "fresh graft feedback stops and frees itself")
 
 func _ritual(g, t) -> void:
@@ -323,7 +331,7 @@ func _ritual(g, t) -> void:
 	# VN3 (user 2026-11-19): the ritual opens like any panel — no darkened world — and every option card is drawn at
 	# the stage's card height (bigger than the old ×1.3), shrinking only to fit beside an open right panel.
 	t.check(is_equal_approx(stage.get_node("RitualScrim").color.a, 0.0), "ritual does not darken the world")
-	t.check(stage.cards.all(func(card): return absf(card.size.y - stage._card_h) < 0.5 and stage._card_h >= 140.0), "ritual cards use the stage card height", str(stage._card_h))
+	t.check(stage.cards.all(func(card): return absf(card.size.y - stage._card_h) < 0.5 and stage._card_h == 134.0), "ritual cards are the native 98×134 tile (1:1, no scale)", str(stage._card_h))
 	t.check(stage._pack_art.has_node("BrokenSeal"), "opened Penpot pack carries broken seal")
 	var tower = t.build(g)
 	g.select_tower(tower)
@@ -337,25 +345,27 @@ func _ritual(g, t) -> void:
 	stage.request_close()
 	t.check(stage.discard_question.visible and m.pending == pending, "Esc request never loses paid options")
 	stage.discard_question.hide()
-	await t.create_timer(2.0).timeout
-	t.check(stage.revealed == stage.cards.size(), "real staggered flips reveal all cards")
-	t.check(stage.cards.all(func(card): return card.get_node("Fits").visible and not card.get_node("Fits").text.is_empty()), "each revealed ritual card has fits line")
+	# user 9 Dec 2026: nothing turns by itself — the player clicks each card or presses Space (here: Space, fast-forwarded)
+	await t.create_timer(0.3).timeout
+	t.check(stage.revealed == 0, "cards stay face down until the player turns them")
+	stage.finish_ritual()
+	t.check(stage.revealed == stage.cards.size(), "Space turns every card through the real flips")
+	t.check(stage.cards.all(func(card): return not card.get_node("Fits").visible), "no fits line under the revealed cards (user 9 Dec)")
 	for i: int in stage.cards.size():
 		if Card.quality_of(m.pending.options[i]) == "legendary":
-			var rays: TextureRect = stage.cards[i].get_node_or_null("LegendaryRays")
-			if t.check(rays != null and rays.texture == V8.tex("vfx8_rays"), "legendary reveal uses soft Penpot rays"):
-				var before_rotation: float = rays.rotation
-				stage._process(1.0)
-				t.check(rays.rotation > before_rotation, "legendary rays rotate slowly")
+			var halo: TextureRect = stage.cards[i].get_node_or_null("LegendaryHalo")
+			t.check(halo != null and halo.texture == V8.tex("vfx_glow") and stage.cards[i].get_node_or_null("LegendaryRays") == null, "legendary reveal uses a soft halo, no rays (2026-11-27)")
 	stage._select(0)
 	t.check(stage.selected == [0] and m.pending == pending, "partial mega selection preserves paid escrow")
 	var faces: Array = stage.cards[0].find_children("*", "Control", true, false).filter(func(n): return n.get_script() == Card)
 	if t.check(faces.size() == 1, "ritual reuses shared card face"):
 		var face = faces[0]
-		t.check(face.highlight.visible and face.highlight.texture == V8.tex("rune/panel__card__selected") and face.highlight.modulate.a == 1.0, "ritual selected card lights its own rim")
+		t.check(face.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile", "selected"), "ritual selected card lights its own rim")
 		t.check(not face.price_seat.visible, "ritual has no price text")
 	stage._select(2)
-	t.check(m.pending.is_empty() and not stage.visible and g.armory.count(null) == g.ARMORY_SIZE - 2, "final pick auto resolves exactly two paid items")
+	t.check(not m.pending.is_empty() and stage.selected == [0, 2], "the last pick does not resolve by itself")
+	stage._resolve_selected()
+	t.check(m.pending.is_empty() and not stage.visible and g.armory.count(null) == g.ARMORY_SIZE - 2, "Keep resolves exactly the two chosen paid items")
 
 func _locales(t) -> void:
 	t.context = "v8/locales"

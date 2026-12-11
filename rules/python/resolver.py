@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import math
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from data_override import load_data
 import rune_modes
@@ -21,25 +21,75 @@ ROOT = Path(__file__).resolve().parents[2]
 SPEC_PATH = ROOT / "data" / "rune_mechanics_v1.json"
 
 
-def load_spec(path: Path = SPEC_PATH) -> dict:
-    spec = load_data(path)
-    for rid, r in spec["runes"].items():
-        r["id"] = rid
-        r["ability_by_id"] = {a["id"]: a for a in r["abilities"]}
-    return spec
-
-
-SPEC = load_spec()
-BLESSING = load_data(ROOT / "data" / "structures_v1.json")["blessing"]
 HOST_ONLY = {"SummonVolcano", "SummonGolem", "SummonHive", "MeteorCall"}   # summons: host runtime at depth 0, mini summons when grafted
 PAYLOAD = {"Damage", "ApplyStatus", "ForceMove", "CreateGroundField", "ModifyIncomingDamage", "ManaSiphon"}
 PROPAGATORS = {"ChainTransfer", "Pierce", "AreaImpact", "SpawnFragments", "MultiImpact", "PathGather", "PathStream"}
+ALLY_PAYLOAD = {"Guard", "Intercept", "CadenceRamp"}
+RUNTIME_PAYLOAD = PAYLOAD | ALLY_PAYLOAD | {"OnDeath", "OnKill", "Link", "ThresholdCounter", "HeadReader", "Decompression"}
+RUNTIME_PROPAGATORS = PROPAGATORS | {
+    "Fork", "Line", "Wave", "Ring", "Replay", "Volley", "Relay", "MeteorFall", "Aura",
+    "ExpandingRing", "TravelingWave", "ScatteredImpacts", "InvokeNativeAttack",
+}
+FAMILIES = HOST_ONLY | RUNTIME_PAYLOAD | RUNTIME_PROPAGATORS
+SUPPORT_OPERATORS = {
+    key for key, row in json.loads((ROOT / "data" / "support_projections_v1.json").read_text())["operators"].items()
+    if row
+}
 
 
 class RecipeError(ValueError):
     def __init__(self, code: str, msg: str):
         super().__init__(f"{code}: {msg}")
         self.code = code
+
+
+def _check_families(value, path, errors):
+    if isinstance(value, dict):
+        if "family" in value:
+            family = value["family"]
+            if not isinstance(family, str) or family not in FAMILIES:
+                errors.append(f"{path}: unknown family {family!r}")
+        for key, child in value.items():
+            if isinstance(child, (dict, list)):
+                _check_families(child, f"{path}.{key}", errors)
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            _check_families(child, f"{path}[{index}]", errors)
+
+
+def catalog_errors(rune_id, rune):
+    errors = []
+    for key, definition in rune["ops"].items():
+        _check_families(definition, f"{rune_id}.ops.{key}", errors)
+    for ability in rune["abilities"]:
+        path = f"{rune_id}.{ability['id']}"
+        graft = ability.get("graft", {})
+        for key, definition in graft.get("ops", {}).items():
+            _check_families(definition, f"{path}.graft.ops.{key}", errors)
+        for key, definition in graft.items():
+            if key != "ops":
+                _check_families(definition, f"{path}.graft.{key}", errors)
+        if "v4" in ability:
+            operator = ability["v4"].get("operator", "")
+            if not isinstance(operator, str) or operator not in SUPPORT_OPERATORS:
+                errors.append(f"UNRESOLVED_SUPPORT_PROJECTION {path} (operator {operator or '?'})")
+    return errors
+
+
+def load_spec(path: Path = SPEC_PATH) -> dict:
+    spec = load_data(path)
+    errors = []
+    for rid, r in spec["runes"].items():
+        errors.extend(catalog_errors(rid, r))
+        r["id"] = rid
+        r["ability_by_id"] = {a["id"]: a for a in r["abilities"]}
+    if errors:
+        raise RecipeError("catalog", f"{path}: " + "; ".join(errors))
+    return spec
+
+
+SPEC = load_spec()
+BLESSING = load_data(ROOT / "data" / "structures_v1.json")["blessing"]
 
 
 # ---------------------------------------------------------------- parse
@@ -160,7 +210,16 @@ def parse(text: str, spec: dict = SPEC) -> Node:
 def validate(n: Node, spec: dict = SPEC) -> None:
     if n.rune not in spec["runes"]:
         raise RecipeError("unknown_rune", n.rune)
+    aliases = spec.get("ability_migrations", {}).get(n.rune, {})
+    if n.pick in aliases:
+        n.pick = aliases[n.pick]
+    for old, new in aliases.items():
+        if old in n.grafts:
+            n.grafts.setdefault(new, []).extend(n.grafts.pop(old))
     r = spec["runes"][n.rune]
+    errors = catalog_errors(n.rune, r)
+    if errors:
+        raise RecipeError("catalog", "; ".join(errors))
     if not isinstance(n.blessed, bool):
         raise RecipeError("syntax", "invalid blessing marker")
     if n.root_replacement is not None:
@@ -403,7 +462,7 @@ def slot_ctx(h: dict, carrier: str, p: dict, spec: dict = SPEC) -> dict:
                 return out
         out["rate"] = rate * max(1.0, n) * float(pv["success"])
         out["targets"] = max(1.0, n * float(pv["success"]))
-    elif carrier == "impact_area":
+    elif carrier in ("impact_area", "decompression_splash"):
         t = area_targets(float(p.get("r", p.get("nova_r", p.get("slam_r", 0.5)))), spec)
         out["rate"] = rate * t
         out["targets"] = t
@@ -430,7 +489,7 @@ def contacts_per_trigger(family: str, p: dict, spec: dict = SPEC) -> float:
         c = max(1.0, 2.0 * float(p.get("route_radius", 0.0)) * float(pv.get("route_density", 1.0)))
     elif family == "PathStream":
         c = max(1.0, float(p.get("length", 0.0)) * float(pv.get("route_density", 1.0)) * float(pv["success"]))
-    elif family in ("AreaImpact", "Ring", "ExpandingRing"):
+    elif family in ("AreaImpact", "Ring", "ExpandingRing", "Decompression"):
         c = area_targets(float(p.get("r", 0.5)), spec)
     elif family == "SpawnFragments":
         c = float(p.get("n", 1)) * float(pv["success"])
@@ -734,7 +793,8 @@ def _compile_node(n: Node, depth: int, host: dict, path: str, rejected, notes, s
         locked = [a for a in r["abilities"] if a["grade"] > n.grade]
         if locked:
             nxt = locked[0]
-            notes.append({"path": path, "text": f"✗ {r['tr']} G{n.grade}: '{nxt['tr']}' yok ({r['tr']} {gde(nxt['grade'])} açılır)"})
+            notes.append({"path": path, "text": _text("compile_locked", rune=_rune_name(n.rune, spec),
+                grade=n.grade, ability=_ability_name(n.rune, nxt), unlock=gde(nxt["grade"]))})
     out = []
     for a in open_abs:
         out += _compile_graft(n, r, stats, a, depth, host, path, rejected, notes, spec, host_grade)
@@ -978,7 +1038,8 @@ def _compile_graft(n: Node, r: dict, stats: dict, a: dict, depth: int, host: dic
         if made:
             st.params["pressure"] = {"m": 1.0, "econ": 1.0, "n": 0.0, "n0": 0.0, "r": 1.0, "node": path}
     else:
-        defs = [_bind(d, stats, element) for d in g["ops"].values()]
+        # User 2026-11-24: a grafted STATUS keeps its own element (burn stays fire); other payloads inherit the host's
+        defs = [_bind(d, stats, r["element"] if d.get("family") == "ApplyStatus" else element) for d in g["ops"].values()]
         info = pressure_mult(defs, host, native, depth, n.grade, host_grade, spec)
         info["node"] = path
         for key, d in zip(g["ops"].keys(), defs):
@@ -1007,7 +1068,7 @@ def _compile_graft(n: Node, r: dict, stats: dict, a: dict, depth: int, host: dic
     kids = n.grafts.get(a["id"])
     if kids:
         nested_owner = owner
-        if owner is not None and owner.family == "ApplyStatus" and g["mode"] != "transform" and a["slot"] == "event":
+        if g.get("inline_grafts") or (owner is not None and owner.family == "ApplyStatus" and g["mode"] != "transform" and a["slot"] == "event"):
             nested_owner = None
         sh = _slot_host(host, a, nested_owner, out, depth, spec)
         sh["element"] = element
@@ -1080,7 +1141,9 @@ def gde(g) -> str:
 
 
 def _f(x) -> str:
-    s = f"{x:.1f}" if abs(x - round(x)) > 1e-6 else f"{int(round(x))}"
+    s = f"{x:.3f}".rstrip("0").rstrip(".")
+    if s == "-0":
+        s = "0"
     return s.replace(".", ",")
 
 
@@ -1090,27 +1153,78 @@ def _pct(x) -> str:
 
 def op_text(o: Op, spec: dict = SPEC) -> str:
     t = _op_text(o, spec)
-    if o.params.get("off_carrier"):
-        t += f" (taşıyıcı dışı: en çok {_f(o.params['off_carrier'])} sn'de bir)"
+    if o.params.get("every", 0) > 1:
+        key = "op_every_target" if o.params.get("every_scope") == "target" else "op_every"
+        t += _text(key, n=int(o.params["every"]))
     return t
 
 
-_MINI_TR = {"SummonVolcano": "mini volkan", "SummonGolem": "mini golem", "SummonHive": "mini kovan", "MeteorCall": "tek meteor"}
+_TEXT = json.loads((ROOT / "scripts" / "locale" / "tr.json").read_text(encoding="utf-8"))
+_SPREAD_CARRIERS = {"dot_tick", "status_apply", "threshold", "forced_move", "movement", "mark"}
+_SPREADERS = {"ChainTransfer", "Pierce", "AreaImpact", "SpawnFragments", "MultiImpact", "Fork", "Line", "Wave",
+              "Ring", "Replay", "Volley", "Relay", "ExpandingRing", "TravelingWave", "ScatteredImpacts", "PathStream"}
+_RETARGETS = {"SpawnFragments", "ChainTransfer", "Pierce", "Fork", "Line"}
+_SLOT_TRIGGERS = {slot: "slot_trigger_" + slot for slot in ("infect", "echo", "harvest", "refresh", "extra_blobs")}
+
+
+def _text(key: str, **values) -> str:
+    return _TEXT["templates"][key].format(**values)
+
+
+def _ability_name(rune_id: str, ability: dict) -> str:
+    return _TEXT["runes"].get(rune_id, {}).get("abilities", {}).get(ability["id"], {}).get("name", ability["tr"])
+
+
+def _rune_name(rune_id: str, spec: dict) -> str:
+    return _TEXT["runes"].get(rune_id, {}).get("name", spec["runes"][rune_id]["tr"])
+
+
+def _op_payload(o: Op, spec: dict, slot: str = "") -> str:
+    ops = [x for x in o.slots.get(slot, []) if x.node == o.node]
+    ops += [Op("", x["family"], x, o.rune, o.grade, o.depth, []) for x in o.params.get("native", [])]
+    return " ".join(op_text(x, spec) for x in ops)
 
 
 def _op_text(o: Op, spec: dict = SPEC) -> str:
     p, el = o.params, spec["element_tr"]
     f = o.family
+    if o.family == "HeadReader":
+        return _text("op_head_reader", pct=_pct(o.params["head_rate"]))
+    if o.family == "Decompression":
+        p = o.params
+        text = _text("op_decompression", bonus=_pct(p["head_bonus"]),
+                     share=_pct(p["splash_frac"]), radius=_f(p["r"]))
+        return text + (_text("op_pressure_wave_spread") if p["spread_head"] > 0 else "")
+
     if p.get("mini"):
-        nat = ", ".join(_op_text(x, spec) for x in o.slots.get("attack", []) + o.slots.get("impact", []))
-        life = f" {_f(p['life'])} sn" if "life" in p else ""
-        return f"{_MINI_TR[f]}{life} ({nat}; her olayda bir, sınırsız)"
+        return _text("op_mini", kind=_TEXT["mini_kind"][f], effects=_op_payload(o, spec, "attack"),
+                     life=_text("op_mini_life", life=_f(p["life"])) if "life" in p else "")
+    if f == "InvokeNativeAttack":
+        src = f"{_rune_name(o.rune, spec)} G{o.grade}"
+        ops = " ".join(op_text(x, spec) for x in _visible_ops(o.slots.get("attack", [])) if x.node == o.node)
+        return _text("op_invoke_native", src=src, effects=ops)
+    if f == "MeteorFall":
+        key = "op_meteor_fall_one" if p["n"] == 1 else "op_meteor_fall"
+        return _text(key, count=p["n"], delay=_f(p["delay"]), effects=_op_payload(o, spec, "impact"))
+    if f == "Fork":
+        zero = p["frac"] == 0 and p.get("carry_status")
+        key = "op_fork_status" if zero else "op_fork"
+        key += "_one" if p["k"] == 1 else ""
+        return (_text(key, count=p["k"], pct=_pct(p["frac"] * p.get("scale", 1)), every="") +
+                " " + _op_payload(o, spec)).strip()
+    if f == "ThresholdCounter":
+        return _text("op_threshold_counter", n=p["threshold"], damage=_f(p["burst"]), element=el.get(p.get("element"), "mana"))
+    if f in {"ExpandingRing", "TravelingWave", "ScatteredImpacts"}:
+        key = {"ExpandingRing": "op_expanding_ring", "TravelingWave": "op_traveling_wave",
+               "ScatteredImpacts": "op_scattered_impacts"}[f]
+        return _text(key, pct=_pct(p.get("frac", 1) * p.get("scale", 1)), radius=_f(p.get("r", 0)),
+                     length=_f(p.get("length", 0)), count=p.get("n", 1), spread=_f(p.get("spread", 0)))
     if f not in ("Damage", "ApplyStatus", "ForceMove", "PathGather", "PathStream", "ChainTransfer", "Pierce", "AreaImpact", "SpawnFragments",
                  "MultiImpact", "CreateGroundField", "ModifyIncomingDamage", "ManaSiphon", "SummonVolcano",
                  "SummonGolem", "SummonHive", "MeteorCall"):
         return spec.get("family_tr", {}).get(f, f)
     if f == "Damage":
-        return f"{_f(p['amount'])} {el[p['element']]} hasarı"
+        return _text("op_damage", amount=_f(p["amount"]), element=el[p["element"]])
     if f == "ApplyStatus":
         s = p["status"]
         if s == "burn":
@@ -1130,20 +1244,30 @@ def _op_text(o: Op, spec: dict = SPEC) -> str:
         if s == "charge":
             return f"{_f(p['max'])} yükte boşalma +{_f(p['burst'])} elektrik, {_f(p['stun'])} sn şok"
         if s == "poison":
-            t = f"zehir {_f(p['dps'])}/sn × {_f(p['dur'])} sn"
-            if p.get("max_stacks", 1) > 1:
-                t += f", {_f(p['max_stacks'])} yığına kadar"
+            text = _text("op_poison", dur=_f(p["dur"]), dps=_f(p["dps"]))
+            stacks = p.get("max_stacks", 1) + p.get("extra_max_stacks", 0)
+            if stacks > 1:
+                text += _text("op_stacks", stacks=stacks)
+            if p.get("accel", 1) < 1:
+                text += _text("op_increased_tick_rate")
+            if p.get("armor_bypass"):
+                text += _text("op_poison_bypass", pct=_pct(p["armor_bypass"]))
+            if p.get("persist"):
+                text += _text("op_poison_persist", pct=_pct(p["persist"]))
             if p.get("heal_supp"):
-                t += f", iyileşme −%{_pct(p['heal_supp'])}"
-            if p.get("contagion"):
-                t += f", ölünce %{_pct(p['contagion'])} bulaşma"
-            return t
+                text += _text("op_heal_supp", pct=_pct(p["heal_supp"]))
+            if p.get("acid_shred"):
+                text += _text("op_acid", pct=_pct(p["acid_shred"]))
+            if p.get("contagion_n"):
+                text += _text("op_contagion", count=p["contagion_n"])
+            return text
         if s == "wet":
             return f"ıslaklık {_f(p['dur'])} sn"
         if s == "shred":
             return f"zırh −%{_pct(p['pct'])} ({_f(p['dur'])} sn)"
         if s == "blind":
-            return f"kamaşma {_f(p['dur'])} sn"
+            return _text("op_blind", dur=_f(p["dur"]), resist_pct=_pct(p.get("control_resist_down", 0)),
+                         slow_pct=_pct(p.get("slow_pct", 0)))
         if s == "lit":
             return f"aydınlatma: +%{_pct(p['pct'])} alınan hasar ({_f(p['dur'])} sn)"
         if s == "mana_mark":
@@ -1170,15 +1294,19 @@ def _op_text(o: Op, spec: dict = SPEC) -> str:
     if f == "ManaSiphon":
         return f"bu olaydaki hasarın %{_pct(p['siphon'])}'i mana"
     if f == "ChainTransfer":
-        return f"{o.verb or 'seker'}: {_f(p['hops'])} hedef (her sekmede ×{_f(p['power'])})"
+        return _text("op_chain_one" if p["hops"] == 1 else "op_chain", hops=p["hops"],
+                     power=_f(p["power"] * p.get("scale", 1)))
     if f == "Pierce":
-        return f"{_f(p['n'])} hedef delme (×{_f(p['power'])})"
+        return _text("op_pierce", count=p["n"], power=_f(p["power"] * p.get("scale", 1)))
     if f == "AreaImpact":
-        return f"{_f(p['r'])} karo alan (%{_pct(p['frac'])})"
-    if f == "SpawnFragments":
-        return f"{_f(p['n'])} parça (%{_pct(p['frac'])})"
-    if f == "MultiImpact":
-        return f"{_f(p['n'])} küçük meteor (%{_pct(p['frac'])})"
+        if p["frac"] == 0 and p.get("fallback_status") and not p.get("native"):
+            return _text("op_area_status", radius=_f(p["r"]), status=_TEXT["statuses"][p["fallback_status"]])
+        if p["frac"] == 0 and p.get("native"):
+            return _text("op_area_payload", radius=_f(p["r"]), effect=_op_payload(o, spec))
+        return _text("op_area", radius=_f(p["r"]), pct=_pct(p["frac"] * p.get("scale", 1)))
+    if f in {"SpawnFragments", "MultiImpact"}:
+        return _text("op_fragments" if f == "SpawnFragments" else "op_meteors",
+                     count=p["n"], pct=_pct(p["frac"] * p.get("scale", 1)))
     if f == "CreateGroundField":
         if p.get("route_flow"):
             flow = p["route_flow"]
@@ -1195,21 +1323,61 @@ def _op_text(o: Op, spec: dict = SPEC) -> str:
     return f
 
 
+def _visible_ops(ops, parent=None):
+    for op in ops:
+        if op.node != parent:
+            yield op
+        for slot, children in op.slots.items():
+            if slot != "incoming":
+                yield from _visible_ops(children, op.node if slot in ("attack", "impact", "then") else None)
+
+
+def _display_node(n: Node, spec: dict, root=False) -> Node:
+    if not n.root_replacement or (not root and not rune_modes.is_g1_pick(spec, n.rune, n.pick)):
+        return n
+    return replace(rune_modes.effective_root(n), pick="",
+                   grafts=rune_modes.collect_replacement_grafts(n, "" if root else n.pick))
+
+
 def describe(recipe, spec: dict = SPEC) -> str:
-    """Text shown on the OUTPUT rune after crafting (no preview before)."""
+    """Describe the compiled rune in the reference's Turkish output."""
     c = recipe if isinstance(recipe, Compiled) else compile_recipe(recipe, spec)
-    n = c.root
-    r = spec["runes"][n.rune]
+    n = _display_node(c.root, spec, root=True)
     by_path: dict = {}
+    seen = set()
+    for o in _visible_ops(c.ops):
+        if o.uid not in seen:
+            by_path.setdefault(o.node, []).append(o)
+            seen.add(o.uid)
     for o in _walk(c.ops):
-        by_path.setdefault(o.uid.rsplit(".", 2)[0], []).append(o)
-    rej: dict = {}
-    for x in c.rejected:
-        rej.setdefault(x.path, []).append(x)
+        for entry in o.transformed_by + o.patched_by:
+            params = {"patch": entry["patch"], "target": entry["target"], "host": o.params}
+            by_path.setdefault(entry["node"], []).append(Op(o.uid, "Transform", params, entry["rune"],
+                entry["grade"], entry["depth"], [entry["ability"]], node=entry["node"]))
+    rejected: dict = {}
+    for rejection in c.rejected:
+        rejected.setdefault(rejection.path, []).append(rejection)
     notes = {x["path"]: x["text"] for x in c.notes}
-    picked_name = " · " + r["ability_by_id"][n.pick]["tr"] if n.pick else ""
-    lines = [f"{r['tr']} G{n.grade}{picked_name}" + (f"  · {n.size() - 1} aşı, derinlik {n.depth() - 1}" if n.size() > 1 else "")]
-    lines += _node_lines(n, "r", 0, by_path, rej, notes, spec)
+    title = f"{_rune_name(n.rune, spec)} G{n.grade}"
+    if c.root is not n:
+        title = _text("op_root_replacement", dst=f"{_rune_name(c.root.rune, spec)} G{c.root.grade}", src=title)
+    lines = [title]
+    rune = spec["runes"][n.rune]
+    values = _tmpl(rune, n.grade, spec)
+    for a in rune["abilities"]:
+        name = _ability_name(n.rune, a)
+        if n.pick and n.pick != a["id"]:
+            lines.append(_text("grade_unlock", grade=a["grade"], ability=name))
+            continue
+        if a["grade"] > n.grade:
+            lines.append(_text("ability_locked", ability=name, grade=a["grade"], unlock=gde(a["grade"])))
+            continue
+        entry = _TEXT["runes"].get(n.rune, {}).get("abilities", {}).get(a["id"], {})
+        desc = entry.get("desc", a["desc_tr"]).format_map(values)
+        if n.blessed or c.root is not n:
+            desc = " ".join(op_text(o, spec) for o in by_path.get("r", []) if a["id"] in o.abilities)
+        lines.append(_text("ability_line", grade=a["grade"], ability=name, desc=desc))
+        lines += _kid_lines(n, a, "r", 0, by_path, rejected, notes, spec)
     return "\n".join(lines)
 
 
@@ -1223,50 +1391,177 @@ def _tmpl(r: dict, g: int, spec: dict = SPEC) -> dict:
         if isinstance(v, (int, float)):
             t[k + "_pct"] = _pct(v)
     for key, op in r['ops'].items():
+        for parameter, value in op.items():
+            # grade references ("$bite_s") resolve from this grade's stats (Godot twin: rune_lib.gd, 4 Dec)
+            if isinstance(value, str) and value.startswith("$") and type(stats.get(value[1:])) in (int, float):
+                value = stats[value[1:]]
+            if type(value) in (int, float):
+                field = f"op_{key}_{parameter}"
+                t[field] = _f(value)
+                t[field + "_pct"] = _pct(value)
         if op['family'] == 'AreaImpact' and isinstance(op['frac'], (int, float)):
             t[key + '_frac_pct'] = _pct(op['frac'] * spec['coefficients'].get('area_secondary_damage', 1.0))
     return _Default(t)
 
 
-def _node_lines(n: Node, path: str, depth: int, by_path, rej, notes, spec) -> list:
-    r = spec["runes"][n.rune]
-    out = []
-    ind = "    " * depth
-    if depth == 0:
-        t = _tmpl(r, n.grade, spec)
-        for a in r["abilities"]:
-            if n.pick and a["id"] != n.pick:
-                continue
-            if a["grade"] > n.grade:
-                out.append(f"  🔒 {a['tr']} ({gde(a['grade'])} açılır)")
-                continue
-            desc = "; ".join(op_text(op, spec) for op in by_path.get("r", []) if a["id"] in op.abilities) if n.blessed else a["desc_tr"].format_map(t)
-            out.append(f"• {a['tr']}: {desc}")
-            out += _kid_lines(n, a, path, depth, by_path, rej, notes, spec)
-        return out
-    return out
+def _story_trigger(rune: dict, a: dict, host_ops: list) -> str:
+    for op in reversed(host_ops):
+        if a["id"] not in op.abilities:
+            continue
+        if a["carrier"] == "retarget" and op.family in _RETARGETS and "trigger_key" not in a:
+            return _text("story_target_" + op.family)
+        if a["carrier"] == "threshold" and op.family == "ApplyStatus":
+            p = op.params
+            key, count = {
+                "cold": ("story_cold", p.get("threshold")),
+                "charge": ("story_charge_stacks", p.get("max")),
+                "poison": ("story_poison", p.get("stack_threshold", p.get("max_stacks"))),
+                "bleed": ("story_bleed", p.get("max_int")),
+            }.get(p["status"], ("", None))
+            if count is not None:
+                if p["status"] == "charge" and op.depth == 0 and any(
+                        x.family == "Damage" and x.params["element"] == p["element"] for x in host_ops):
+                    key = "story_charge"
+                return _text(key, n=_f(count))
+    family = rune["ops"][a["ops"][-1]]["family"] if a["ops"] else ""
+    key = "story_target_" + family if a["carrier"] == "retarget" and family in _RETARGETS else _SLOT_TRIGGERS.get(a["slot"], "slot_trigger_" + a["carrier"])
+    return _text(a.get("trigger_key", key), ability=a["tr"])
 
 
-def _kid_lines(n: Node, a: dict, path: str, depth: int, by_path, rej, notes, spec) -> list:
-    out = []
+def _delivery_note(a: dict, ops: list) -> str:
+    if a["carrier"] != "retarget":
+        return ""
+    for op in reversed(ops):
+        if a["id"] not in op.abilities:
+            continue
+        p = op.params
+        scale = p.get("scale", 1)
+        if op.family in {"ChainTransfer", "Pierce"} and p["power"] < 1 and scale <= 1:
+            return _text("graft_chain_power" if op.family == "ChainTransfer" else "graft_pierce_power", pct=_pct(p["power"]))
+        if op.family in {"Fork", "SpawnFragments", "Line", "PathStream"}:
+            fraction = p.get("frac", 1) * scale
+            return _text("graft_delivery_power", pct=_pct(fraction)) if 0 < fraction < 1 else ""
+    return ""
+
+
+def _status_word(status: str) -> str:
+    return _TEXT["statuses"].get(status, status)
+
+
+def _pressure_note(o: Op, spec: dict) -> str:
+    p = o.params
+    pr = p.get("pressure", {})
+    if pr.get("n0", 0) <= 0:
+        return ""
+    economy = any(key in p for key in spec["coefficients"].get("economy_params", []))
+    if economy:
+        key, factor = "graft_income_pressure", pr["econ"]
+    elif (any(key in p for key in spec["coefficients"]["damage_params"]) or
+          any(key in p for key in ("scale", "native_attack", "mini", "native", "route_flow"))):
+        factor = pr["m"]
+        key = "graft_weaker" if factor < 1 else "graft_stronger"
+    else:
+        return ""
+    return _text(key, r=_f(pr["r"]), factor=f"{factor:.2f}".replace(".", ",")) if abs(factor - 1) >= 0.05 else ""
+
+
+def _graft_details(o: Op, host_effect: str, carrier: str, siblings: list, element: str, spec: dict) -> list:
+    p = o.params
+    spread = (host_effect and carrier in _SPREAD_CARRIERS and o.family in _SPREADERS
+              and not any(x.family in {"Damage", "ApplyStatus", "ForceMove"} for x in siblings))
+    word = _text("effect_push") if host_effect == "push" else _status_word(host_effect)
+    dot = host_effect in {"burn", "poison", "bleed"}
+    inheritance = ""
+    if spread and o.family == "ChainTransfer":
+        text = _text("op_chain_status" if dot else "op_chain_spread", hops=p["hops"], status=word)
+    elif spread and o.family == "SpawnFragments":
+        text = _text("op_fragment_spread", count=p["n"], status=word)
+    elif spread and o.family in {"Ring", "ExpandingRing"}:
+        text = _text("op_ring_spread", radius=_f(p["r"]), status=word)
+    elif spread and o.family in {"Line", "Wave", "TravelingWave", "PathStream"}:
+        text = _text("op_line_spread", length=_f(p["length"]), status=word)
+    elif spread and not p.get("fallback_status"):
+        text = _text("op_spread_status_dot" if dot else "op_spread_status", status=word)
+    elif o.family == "Link" and host_effect and carrier in _SPREAD_CARRIERS:
+        text = _text("op_link_effect", status=word)
+    elif o.family == "Transform":
+        patch, target = p["patch"], p["target"]
+        if "cadence_ramp" in patch:
+            text = _text("op_tf_cadence", pct=_pct(patch["cadence_ramp"]), step=_f(patch.get("cadence_step_s", 2)),
+                         cap=_pct(patch.get("cadence_cap", 0.6)))
+        elif "extra_max_stacks" in patch:
+            maximum = p["host"].get("max_stacks", 1) + p["host"].get("extra_max_stacks", 0)
+            text = _text("op_tf_stacks", stacks=maximum, interval=_f(p["host"].get("accel", 1) ** (maximum - 1)))
+        else:
+            text = _text("graft_transform_status", status=_status_word(target))
+    else:
+        text = op_text(o, spec)
+    own_element = spec["runes"][o.rune]["element"]
+    if p.get("native_attack"):
+        inheritance = _text("graft_native_element", element=spec["element_tr"][own_element])
+    elif o.family == "ApplyStatus" and not p.get("adapter"):
+        inheritance = ""  # a grafted status stays itself; the op text already names it
+    elif not spread and not p.get("statuses_only") and element != own_element and (
+            o.family in {"Damage", "ThresholdCounter"} or (o.family in _SPREADERS and o.family != "Relay")
+            or (o.family == "CreateGroundField" and any(x["family"] == "Damage" for x in p.get("native", [])))):
+        inheritance = _text("graft_host_element", element=spec["element_tr"][element])
+    mini = _text("graft_summon") if p.get("mini") else ""
+    return [part for part in (text, inheritance, mini) if part]
+
+
+def _first_sentences(text: str, keep: int) -> str:
+    sentences = [x for x in text.split(". ") if x]
+    return text if len(sentences) <= keep else ". ".join(sentences[:keep]) + ". …"
+
+
+def _kid_lines(n: Node, a: dict, path: str, depth: int, by_path, rejected, notes, spec, upstream_weakened=False, element=None) -> list:
     kids = n.grafts.get(a["id"], [])
-    car = spec["carriers"][a["carrier"]]["tr"]
-    ind = "    " * (depth + 1)
+    if not kids:
+        return []
+    rune = spec["runes"][n.rune]
+    host_ops = by_path.get(path, [])
+    trigger = _story_trigger(rune, a, host_ops)
+    delivery = _delivery_note(a, host_ops)
+    weakened = bool(delivery) or upstream_weakened
+    host_effect = ""
+    for key in a["ops"]:
+        op = rune["ops"][key]
+        if op["family"] in {"ApplyStatus", "ForceMove"}:
+            host_effect = op.get("status", "push")
+            break
+    out = []
+    indent = "    " * (depth + 1)
     for i, k in enumerate(sorted_kids(kids, spec)):
         kp = f"{path}.{a['id']}{i}"
+        shown = _display_node(k, spec)
         kr = spec["runes"][k.rune]
-        own = [o for o in by_path.get(kp, []) if o.depth == depth + 1]
-        body = "; ".join(op_text(o, spec) for o in own) or "katkı yok"
-        picked_name = " · " + kr["ability_by_id"][k.pick]["tr"] if k.pick else ""
-        out.append(f"{ind}↳ {kr['tr']} G{k.grade}{picked_name} — {car}: {body}")
-        for x in rej.get(kp, []):
-            out.append(f"{ind}    ✗ {spec['family_tr'][x.family]} taşınmadı: {x.reason}")
+        own = [op for op in by_path.get(kp, []) if op.depth == depth + 1]
+        effective_element = element or rune["element"]
+        parts = [_graft_details(op, host_effect, a["carrier"], own, effective_element, spec) for op in own]
+        effects = " ".join(part[0] for part in parts if part)
+        extras = [text for part in parts for text in part[1:]]
+        # Godot mirror: the overview keeps the first three effect sentences (user 30 Nov: no wall of text).
+        details = list(dict.fromkeys(([_first_sentences(effects, 3)] if effects else []) + extras
+                                     + [note for o in own if (note := _pressure_note(o, spec))]))
+        source = f"{_rune_name(k.rune, spec)} G{k.grade}"
+        if k.pick:
+            ability = kr["ability_by_id"][k.pick]
+            source += f" · {_ability_name(k.rune, ability)}" + _text("graft_pick_grade", grade=ability["grade"])
+        level = _text("graft_level", level=depth + 2)
+        if a["carrier"] == "heal":
+            out.append(_text("graft_dormant", indent=indent, level=level, source=source, ability=_ability_name(n.rune, a)))
+            continue
+        out.append(_text("graft_line", indent=indent, level=level, trigger=trigger, source=source,
+                         body=" ".join(details) or _text("no_contribution")))
+        for x in rejected.get(kp, []):
+            out.append(_text("rejected_line", indent=indent, family=spec["family_tr"].get(x.family, x.family), reason=x.reason))
         if kp in notes:
-            out.append(f"{ind}    {notes[kp]}")
-        for ka in kr["abilities"]:
-            if ka["grade"] <= k.grade and (not k.pick or ka["id"] == k.pick) and k.grafts.get(ka["id"]):
-                out.append(f"{ind}    [{kr['tr']} · {ka['tr']}]")
-                out += _kid_lines(k, ka, kp, depth + 1, by_path, rej, notes, spec)
+            out.append(indent + "    " + notes[kp])
+        for ka in spec["runes"][shown.rune]["abilities"]:
+            if ka["grade"] <= shown.grade and (not shown.pick or ka["id"] == shown.pick):
+                nested_element = spec["runes"][shown.rune]["element"] if any(
+                    o.params.get("native_attack") for o in own) else effective_element
+                out += _kid_lines(shown, ka, kp, depth + 1, by_path, rejected, notes, spec, weakened, nested_element)
     return out
 
 

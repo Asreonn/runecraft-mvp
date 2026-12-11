@@ -17,7 +17,7 @@ func run(g, t) -> void:
 		e.visible = true
 		var bounds := Monitor.status_model_bounds(e)
 		var h: float = bounds.y - bounds.x
-		t.check(h > .1 and e.model != null, kind + ": real model height measured", str(h))
+		t.check(h > .1 and e._batch_group != null, kind + ": real model height measured", str(h))
 		for status in ["burn", "poison", "blind", "bleed", "charge", "cold", "slow", "wet", "lit", "shred", "mana_mark", "imprint", "prime", "trailing", "support_buff", "haste"]:
 			e.st.clear()
 			e.st[status + "|r8"] = {"left":1.4, "stacks":1, "op":{"params":{}}}

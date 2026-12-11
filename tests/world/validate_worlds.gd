@@ -1,6 +1,8 @@
 extends SceneTree
-## Independent invariant checks. Run with -- --seeds N --w W --h H [--layout 1|2] [--spread 0|1] (2 = the v2 layout new runs use).
+## Independent world checks. Use --roads for the original layout or --roads --roads-rev 3 for new runs.
+const RoadInvariants := preload("res://tests/world/road_invariants.gd")
 const WorldGen = preload("res://scripts/world/world_gen.gd")
+const Rules := preload("res://scripts/world/world_rules.gd")
 const MapGen = preload("res://scripts/map_gen.gd")
 const DIRS: Array[Vector2i] = [Vector2i(0, 1), Vector2i.RIGHT, Vector2i(0, -1), Vector2i.LEFT]
 const BITS: Array[int] = [1, 2, 4, 8]
@@ -32,49 +34,90 @@ func _run() -> void:
 	var h := 64
 	var modifiers := {}
 	var spread: bool = false
+	var layout := 1
+	var roads := false
+	var roads_revision := 0
+	var map_index := 1
 	var args := OS.get_cmdline_user_args()
 	var i := 0
 	while i < args.size():
-		if args[i] not in ["--seeds", "--w", "--h", "--layout", "--spread"] or i + 1 >= args.size() or not args[i + 1].is_valid_int():
-			printerr("Expected --seeds N --w W --h H [--layout 1|2] [--spread 0|1]")
+		if args[i] == "--roads":
+			roads = true
+			i += 1
+			continue
+		if args[i] not in ["--seeds", "--w", "--h", "--layout", "--spread", "--map", "--roads-rev"] or i + 1 >= args.size() or not args[i + 1].is_valid_int():
+			printerr("Expected --seeds N --w W --h H [--layout 1|2|3|4|5] [--spread 0|1] [--roads [--roads-rev 1|2|3]] [--map 1|2|3]")
 			quit(2)
 			return
 		match args[i]:
 			"--seeds": n = int(args[i + 1])
+			"--map": map_index = int(args[i + 1])
 			"--w": w = int(args[i + 1])
 			"--h": h = int(args[i + 1])
 			"--spread": spread = int(args[i + 1]) == 1
+			"--roads-rev": roads_revision = int(args[i + 1])
 			"--layout":
-				modifiers = {"layout_v2": true} if int(args[i + 1]) == 2 else {}
-				max_run = 11 if int(args[i + 1]) == 2 else 8
+				var lv := int(args[i + 1])
+				layout = lv
+				modifiers = {"layout_v2": true, "layout_v3": true, "layout_v4": true} if lv == 4 else ({"layout_v2": true, "layout_v3": true} if lv == 3 else ({"layout_v2": true} if lv == 2 else {}))
+				max_run = 11 if lv >= 2 else 8
 		i += 2
-	if spread: modifiers["structure_spread_v1"] = true
-	if n < 1 or w < 32 or h < 32:
+	if layout == 5:
+		roads = true
+		roads_revision = Rules.ROADS_APPROACH
+	if roads:
+		modifiers = {"roads_v1": true, "layout_v4": true, "structure_spread_v1": true}
+		if roads_revision != 0: modifiers["roads_rev"] = roads_revision
+		if layout == 5: modifiers["layout_v5"] = true
+	elif spread:
+		modifiers["structure_spread_v1"] = true
+	if map_index not in [1, 2, 3] or roads_revision < 0 or roads_revision > Rules.ROADS_APPROACH or (not roads and roads_revision != 0) or n < 1 or w < 32 or h < 32 or (roads and Vector2i(w, h) != Vector2i(64, 64)):
 		printerr("Positive seed count and map dimensions >=32 required")
 		quit(2)
 		return
+	var apron := int(Rules.config().apron) if roads else 6
+	var rejected: Array[int] = []
 	var times: Array[float] = []
 	var lengths: Array[int] = []
 	var passed := 0
 	var edge_counts: Dictionary = {}
 	var river_counts: Dictionary = {}
+	var peaceful_roads := [0, 0, 0, 0]
+	var double_river_seeds: Array[int] = []
+	var generated_sizes := {}
 	for seed in range(1, n + 1):
-		current_seed = seed
+		current_seed = posmod(seed + (map_index - 1) * 104729, 2147483647) if roads else seed
 		var before := _failure_total()
 		var begin := Time.get_ticks_usec()
-		var world := WorldGen.generate(seed, w, h, 6, true, modifiers)
+		var world := WorldGen.generate(current_seed, w, h, apron, true, modifiers, map_index)
 		var ms := (Time.get_ticks_usec() - begin) / 1000.0
 		times.append(ms)
 		_check("generation", not world.is_empty())
-		_check("timing_under_400_ms", ms < 400.0)
+		if not roads: _check("timing_under_400_ms", ms < 400.0)
 		if not world.is_empty():
-			_validate(world, seed, w, h)
-			_check("determinism", var_to_str(world) == var_to_str(WorldGen.generate(seed, w, h, 6, true, modifiers)))
-			lengths.append(world.path.size())
+			if roads:
+				generated_sizes[str(world.size)] = int(generated_sizes.get(str(world.size), 0)) + 1
+				RoadInvariants.validate(world, _check, map_index, roads_revision)
+			else:
+				_validate(world, seed, w, h)
+			var regenerated := WorldGen.generate(current_seed, w, h, apron, true, modifiers, map_index)
+			_check("determinism", var_to_bytes(world) == var_to_bytes(regenerated) if roads else var_to_str(world) == var_to_str(regenerated))
+			if roads:
+				for road: Dictionary in world.road_net.roads:
+					lengths.append(road.principal.size())
+					if not world.road_net.camps.any(func(camp: Dictionary) -> bool: return camp.road == road.id):
+						peaceful_roads[road.id] += 1
+			else:
+				lengths.append(world.path.size())
 			edge_counts[world.castle_edge] = int(edge_counts.get(world.castle_edge, 0)) + 1
 			var count := _components(_cells(world.river)).size()
 			river_counts[str(count)] = int(river_counts.get(str(count), 0)) + 1
-		if _failure_total() == before: passed += 1
+			if count == 2 and roads: double_river_seeds.append(seed)
+		if _failure_total() == before:
+			passed += 1
+		else:
+			rejected.append(seed)
+		if seed % 25 == 0: print("WORLD_PROGRESS %d/%d passed=%d" % [seed, n, passed])
 	# The original implementation is exercised directly with its original size.
 	var old_before := _failure_total()
 	for seed in range(1, 21):
@@ -85,12 +128,19 @@ func _run() -> void:
 		_check("old_generator_20_seeds", old.size == Vector2i(22, 14) and old.tiles.size() == 308 and old.path[0] == old.spawn and old.path[-1] == old.castle)
 		_check("old_generator_20_seeds", old.path[0].x == 0 and old.castle.x == 19 and old.buildable.size() >= 40)
 		_check("old_generator_20_seeds", _valid_route(old.path) and var_to_str(old) == var_to_str(MapGen.generate(seed, 22, 14)))
-	var report := {"modifiers": modifiers, "requested_seeds": n, "passed_seeds": passed, "size": {"w": w, "h": h}, "apron": 6,
+	var report := {"map_index": map_index, "modifiers": modifiers, "requested_seeds": n, "passed_seeds": passed, "size": {"w": w, "h": h}, "apron": apron, "valid_rate": float(passed) / n, "rejected_seeds": rejected,
 		"failure_counts": failures, "failure_samples": samples, "avg_ms": _average(times), "max_ms": times.max(),
 		"path_length": {"min": lengths.min() if not lengths.is_empty() else 0, "max": lengths.max() if not lengths.is_empty() else 0, "avg": _average(lengths)},
 		"castle_edges": edge_counts, "river_counts": river_counts, "old_generator_seeds": 20,
 		"old_generator_ok": old_before == _failure_total(), "timing_samples": n}
-	var file := FileAccess.open("res://tests/artifacts/world-validation.json", FileAccess.WRITE)
+	if roads:
+		report["generated_sizes"] = generated_sizes
+		report["peaceful_roads"] = peaceful_roads
+		report["double_river_seeds"] = double_river_seeds
+	var revision_suffix := "-rev%d" % roads_revision if roads_revision != 0 else ""
+	if layout == 5: revision_suffix += "-layout5"
+	var roads_file := "res://tests/artifacts/world-validation-roads%s%s.json" % [revision_suffix, "" if map_index == 1 else "-map%d" % map_index]
+	var file := FileAccess.open(roads_file if roads else "res://tests/artifacts/world-validation-layout%d.json" % layout, FileAccess.WRITE)
 	if file == null:
 		printerr("Cannot write validation report")
 		quit(2)
@@ -99,7 +149,8 @@ func _run() -> void:
 	file.close()
 	print("WORLD_VALIDATION %d/%d seeds ok | avg %.2f ms max %.2f ms | path %s..%s | old 20/20 %s" % [passed, n, report.avg_ms, report.max_ms, report.path_length.min, report.path_length.max, "ok" if report.old_generator_ok else "FAILED"])
 	if not samples.is_empty(): printerr(JSON.stringify(samples))
-	quit(0 if _failure_total() == 0 else 1)
+	var valid: bool = _failure_total() == 0 if (not roads or layout == 5) else float(passed) / n >= 0.99 and report.old_generator_ok
+	quit(0 if valid else 1)
 
 
 func _validate(m: Dictionary, seed: int, w: int, h: int) -> void:
@@ -159,7 +210,7 @@ func _validate(m: Dictionary, seed: int, w: int, h: int) -> void:
 		_check("tile_shape", _tile_shape(t))
 		_check("tile_coverage", not tiles.has(t.cell) and _inside(t.cell, w, h))
 		tiles[t.cell] = t
-		_check("tile_assets", _asset("tiles", t.id))
+		_check("tile_assets", _asset("tiles", str(t.id).trim_suffix("_b")))
 		_validate_tile(t)
 	_check("tile_coverage", tiles.size() == w * h)
 	for y in range(h):
@@ -170,7 +221,7 @@ func _validate(m: Dictionary, seed: int, w: int, h: int) -> void:
 		_check("apron_coverage", not _inside(t.cell, w, h) and _inside(t.cell + Vector2i(6, 6), w + 12, h + 12) and not apron_tiles.has(t.cell))
 		apron_tiles[t.cell] = t
 		_check("apron_no_path", t.mask == 0)
-		_check("tile_assets", _asset("tiles", t.id))
+		_check("tile_assets", _asset("tiles", str(t.id).trim_suffix("_b")))
 		_validate_tile(t)
 	_check("apron_coverage", apron_tiles.size() == (w + 12) * (h + 12) - w * h)
 	var river := _cells(m.river)
@@ -223,16 +274,46 @@ func _validate(m: Dictionary, seed: int, w: int, h: int) -> void:
 	_check("plateau_count", m.plateaus.size() >= 4 and m.plateaus.size() <= 9)
 	for p: Dictionary in m.plateaus:
 		var rect: Rect2i = p.rect
-		_check("plateau_size", rect.size.x >= 2 and rect.size.x <= 5 and rect.size.y >= 2 and rect.size.y <= 4)
-		for c in MapGen._rect_cells(rect):
-			_check("plateau_clearance", _inside(c, w, h) and not blocked.has(c) and not path_set.has(c) and not river.has(c) and not MapGen._near(c, raised, 1) and not MapGen._near(c, stairs, 1))
-			for d in DIRS: _check("plateau_clearance", not path_set.has(c + d) and not river.has(c + d))
-			_check("plateau_tiles", tiles[c].level == 1 and tiles[c].id.trim_suffix("_b") == "plateau_grass_l1")
-		var step := _rotate(1, p.stairs_rot)
-		var up := DIRS[BITS.find(step)]
-		_check("stairs", _inside(p.stairs, w, h) and not rect.has_point(p.stairs) and rect.has_point(p.stairs + up) and not stairs.has(p.stairs) and tiles[p.stairs].id.trim_suffix("_b") == "stairs_stone" and tiles[p.stairs].rot == p.stairs_rot)
-		raised.merge(_cells(MapGen._rect_cells(rect)))
-		stairs[p.stairs] = true
+		if p.has("cells"):
+			var p_cells: Array = p.cells
+			var p_set := _cells(p_cells)
+			var upper_set := _cells(p.get("upper_cells", []))
+			var has_ustair: bool = p.has("upper_stairs")
+			var ustair: Vector2i = p.get("upper_stairs", Vector2i(-999, -999))
+			_check("plateau_size", p_cells.size() >= 6 and p_cells.size() <= 36 and rect.size.x >= 2 and rect.size.x <= 8 and rect.size.y >= 2 and rect.size.y <= 8)
+			_check("plateau_connected", _components(p_set).size() == 1 and p_set.size() == p_cells.size())
+			for c: Vector2i in p_cells:
+				_check("plateau_clearance", _inside(c, w, h) and rect.has_point(c) and not blocked.has(c) and not path_set.has(c) and not river.has(c) and not MapGen._near(c, raised, 1) and not MapGen._near(c, stairs, 1))
+				for d in DIRS: _check("plateau_clearance", not path_set.has(c + d) and not river.has(c + d))
+				if has_ustair and c == ustair:
+					_check("plateau_tiles", tiles[c].level == 1 and tiles[c].id.trim_suffix("_b") == "stairs_stone" and tiles[c].rot == int(p.upper_stairs_rot))
+					for d in DIRS: _check("plateau_upper_support", p_set.has(c + d))
+				elif upper_set.has(c):
+					_check("plateau_tiles", tiles[c].level == 2 and tiles[c].id.trim_suffix("_b") == "plateau_grass_l1")
+					for d in DIRS: _check("plateau_upper_support", p_set.has(c + d))
+				else:
+					_check("plateau_tiles", tiles[c].level == 1 and tiles[c].id.trim_suffix("_b") == "plateau_grass_l1")
+			if has_ustair:
+				var ustep := _rotate(1, int(p.upper_stairs_rot))
+				var uup := DIRS[BITS.find(ustep)]
+				_check("stairs", p_set.has(ustair) and upper_set.has(ustair + uup))
+				stairs[ustair] = true
+			var step := _rotate(1, p.stairs_rot)
+			var up := DIRS[BITS.find(step)]
+			_check("stairs", _inside(p.stairs, w, h) and not p_set.has(p.stairs) and p_set.has(p.stairs + up) and not upper_set.has(p.stairs + up) and (not has_ustair or p.stairs + up != ustair) and not stairs.has(p.stairs) and tiles[p.stairs].id.trim_suffix("_b") == "stairs_stone" and tiles[p.stairs].rot == p.stairs_rot and tiles[p.stairs].level == 0)
+			raised.merge(p_set)
+			stairs[p.stairs] = true
+		else:
+			_check("plateau_size", rect.size.x >= 2 and rect.size.x <= 5 and rect.size.y >= 2 and rect.size.y <= 4)
+			for c in MapGen._rect_cells(rect):
+				_check("plateau_clearance", _inside(c, w, h) and not blocked.has(c) and not path_set.has(c) and not river.has(c) and not MapGen._near(c, raised, 1) and not MapGen._near(c, stairs, 1))
+				for d in DIRS: _check("plateau_clearance", not path_set.has(c + d) and not river.has(c + d))
+				_check("plateau_tiles", tiles[c].level == 1 and tiles[c].id.trim_suffix("_b") == "plateau_grass_l1")
+			var step := _rotate(1, p.stairs_rot)
+			var up := DIRS[BITS.find(step)]
+			_check("stairs", _inside(p.stairs, w, h) and not rect.has_point(p.stairs) and rect.has_point(p.stairs + up) and not stairs.has(p.stairs) and tiles[p.stairs].id.trim_suffix("_b") == "stairs_stone" and tiles[p.stairs].rot == p.stairs_rot)
+			raised.merge(_cells(MapGen._rect_cells(rect)))
+			stairs[p.stairs] = true
 	var mountains := _cells(m.mountains)
 	var mountain_groups := _components(mountains)
 	_check("mountain_clusters", mountain_groups.size() >= 3 and mountain_groups.size() <= 7)

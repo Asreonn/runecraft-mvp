@@ -23,6 +23,7 @@ const HW := preload("res://ui/hud_widgets.gd")
 const Bar := preload("res://ui/bar.gd")
 const T := preload("res://ui/i18n.gd")
 const Bodies := preload("res://scripts/bodies.gd")
+const V3 := preload("res://ui/hudv3_parts.gd")
 const W := 880.0                 # width; the height hugs the content (user 2026-11-19: "smaller, less empty space")
 const ROWS := 4                  # at most this many rows per breakdown list
 
@@ -32,7 +33,9 @@ var scope := "wave"
 var title: Label
 var subtitle: Label
 var rune_line: Label
+var _mech_line: RichTextLabel
 var icon: TextureRect
+var _card_slot: Control
 var scope_btn: Button               # unused since the tab pair (kept so older callers still resolve)
 var tab_buttons: Dictionary = {}
 var tiles: HBoxContainer
@@ -54,12 +57,14 @@ func setup(h) -> void:
 	add_child(catcher)
 	card = PanelContainer.new()
 	card.name = "DetailsCard"
-	card.add_theme_stylebox_override("panel", V8.box("hud8_tower"))
+	card.add_theme_stylebox_override("panel", preload("res://ui/f2d.gd").box("hudv3.band"))   # HUD v3 granite body (30 Nov: softer, less dense speckle)
 	card.custom_minimum_size = Vector2(W, 0)
 	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	card.grow_vertical = Control.GROW_DIRECTION_BOTH
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(card)
+	V3.dress(card, true, 42.0)
+	V3.place_close(card, close, T.t("details_close"))
 	var m := MarginContainer.new()
 	for k in ["margin_left", "margin_right"]:
 		m.add_theme_constant_override(k, 36)
@@ -69,30 +74,48 @@ func setup(h) -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 16)
 	m.add_child(v)
-	# header: body icon · name / rarity line / rune · scope toggle · close
+	# header (D9): D6 tower purchase card (CardV8 1:1) on left · name, stats, socketed rune & concrete mechanic beside it
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 16)
+	head.add_theme_constant_override("separation", 18)
 	v.add_child(head)
+	_card_slot = Control.new()
+	_card_slot.name = "DetailsTowerCard"
+	_card_slot.custom_minimum_size = Vector2(98, 134)
+	_card_slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_card_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.add_child(_card_slot)
 	icon = TextureRect.new()
+	icon.visible = false
 	icon.custom_minimum_size = Vector2(56, 56)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(icon)
 	var names := VBoxContainer.new()
-	names.add_theme_constant_override("separation", 2)
+	names.add_theme_constant_override("separation", 4)
 	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	names.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(names)
-	title = S.label("", 32, S.TRIM_LIGHT, "head")
+	title = S.label("", 24, S.TRIM_LIGHT, "head")    # 30 Nov: smaller name
 	names.add_child(title)
-	subtitle = S.label("", 17, S.TEXT_DIM, "bold")
+	subtitle = S.label("", 15, S.TEXT_DIM, "bold")
 	names.add_child(subtitle)
-	rune_line = S.label("", 16, S.TEXT, "bold")
+	rune_line = S.label("", 15, S.TEXT, "bold")
 	names.add_child(rune_line)
-	var close_btn := RU.icon_button("close", Vector2(40, 40), close, T.t("details_close"))
-	close_btn.name = "Close"
-	close_btn.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	head.add_child(close_btn)
+	_mech_line = RichTextLabel.new()
+	_mech_line.name = "BodyMechanicLine"
+	_mech_line.bbcode_enabled = true
+	_mech_line.fit_content = true
+	_mech_line.scroll_active = false
+	_mech_line.meta_underlined = true
+	_mech_line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_mech_line.add_theme_font_override("normal_font", preload("res://ui/tokens.gd").font("tooltip.body"))
+	_mech_line.add_theme_font_override("bold_font", preload("res://ui/tokens.gd").font("body_strong"))
+	_mech_line.add_theme_font_size_override("normal_font_size", 14)
+	_mech_line.add_theme_font_size_override("bold_font_size", 14)
+	_mech_line.add_theme_color_override("default_color", preload("res://ui/tokens.gd").color("color.text.primary"))
+	if hud != null and hud.tips != null:
+		hud.tips.bind_keywords(_mech_line, -1)
+	names.add_child(_mech_line)
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 4)
 	v.add_child(tabs)
@@ -102,8 +125,9 @@ func setup(h) -> void:
 		b.toggle_mode = true
 		b.focus_mode = Control.FOCUS_NONE
 		b.custom_minimum_size = Vector2(170, 40)
-		b.add_theme_font_size_override("font_size", 16)
-		V8.skin_button(b, "stone")
+		V3.set_active(b, false)
+		b.add_theme_font_override("font", preload("res://ui/tokens.gd").font("panel_title"))
+		b.add_theme_font_size_override("font_size", 18)
 		b.pressed.connect(func(): set_scope(sc))
 		tabs.add_child(b)
 		tab_buttons[sc] = b
@@ -139,11 +163,20 @@ func open(t) -> void:
 ## an anchor-point + grow trick would leave the card growing right/down from the centre instead.
 func _place() -> void:
 	var vp: Vector2 = hud.ui_rect().size
-	card.custom_minimum_size.x = minf(W, 2.0 * preload("res://ui/pack_stage.gd").free_half_width(hud, vp.x))
+	var avail_w := vp.x - 32.0
+	var right_limit := vp.x - 16.0
+	if is_instance_valid(hud.right_panel) and hud.right_panel.visible and not hud.panel_collapsed:
+		right_limit = hud.right_panel.position.x - 12.0
+		avail_w = maxf(480.0, right_limit - 16.0)
+	card.custom_minimum_size.x = minf(W, avail_w)
 	card.reset_size()
 	var cs: Vector2 = card.get_combined_minimum_size()
 	card.size = Vector2(maxf(cs.x, card.custom_minimum_size.x), cs.y)
-	card.position = ((vp - card.size) * 0.5).round()
+	var px := (vp.x - card.size.x) * 0.5
+	if px + card.size.x > right_limit:
+		px = maxf(16.0, right_limit - card.size.x)
+	var py := clampf((vp.y - card.size.y) * 0.5, 116.0, maxf(116.0, vp.y - card.size.y - 16.0))
+	card.position = Vector2(px, py).round()
 
 
 func close() -> void:
@@ -159,8 +192,8 @@ func set_scope(s: String) -> void:
 
 static func _n(x) -> String:
 	var f := float(x)
-	if f >= 100000.0: return "%.0fk" % (f / 1000.0)
-	if f >= 10000.0: return "%.1fk" % (f / 1000.0)
+	if f >= 100000.0: return RU.fmt_dec(f / 1000.0, 0) + "k"
+	if f >= 10000.0: return RU.fmt_dec(f / 1000.0, 1) + "k"
 	return str(roundi(f))
 
 
@@ -202,22 +235,42 @@ func refresh() -> void:
 	_sig = sig
 	for sc in tab_buttons:
 		tab_buttons[sc].set_pressed_no_signal(sc == scope)
-		V8.skin_button(tab_buttons[sc], "gold" if sc == scope else "stone")      # the selected scope reads at once
+		V3.set_active(tab_buttons[sc], sc == scope)      # the selected scope reads at once (gold active key)
+	var M := preload("res://ui/merchant_skin.gd")
+	var CardV8 := preload("res://ui/card_v8.gd")
+	for old_c in _card_slot.get_children():
+		_card_slot.remove_child(old_c)
+		old_c.queue_free()
 	if t.body_id != "" and Bodies.has(t.body_id):
 		var d := Bodies.def(t.body_id)
 		var rarity := Bodies.rarity(t.body_id)
 		var rc: Color = V8.RARITY.get(rarity, S.TEXT)
-		title.text = "%s · G%d" % [str(d.get("tr" if T.lang == "tr" else "en", t.body_id)), t.body_grade]
+		var bname := str(d.get("tr" if T.lang == "tr" else "en", t.body_id))
+		title.text = t.display_name()
 		title.add_theme_color_override("font_color", rc.lerp(S.TRIM_LIGHT, 0.35))
-		subtitle.text = T.t("details_body_line", {"rarity": T.t("rarity_" + rarity), "dmg": "%.2f" % Bodies.rune_mult(t.body_id, t.body_grade),
-			"aps": "%.2f" % Bodies.aps(t.body_id, t.body_grade)})
-		icon.texture = UISkin.tex(str(d.get("icon", "icon_tower")))
-		icon.modulate = rc.lightened(0.15)
+		var range_txt := T.t("body_stat_range") + " " + T.t("body_stat_tiles", {"n": M.exact_number(t.range_tiles())})
+		if Bodies.role(t.body_id) == "supporter":
+			var potency: float = g.combat.support.potency(t) if g.combat != null and g.combat.get("support") != null else float(d.get("potency", 1.0)) * preload("res://scripts/support/support_data.gd").grade_potency(t.body_grade)
+			subtitle.text = "%s · G%d · %s · %s" % [bname, t.body_grade, T.t("details_body_support", {"rarity": T.t("rarity_" + rarity), "p": M.exact_number(potency)}), range_txt]
+		else:
+			subtitle.text = "%s · G%d · %s · %s" % [bname, t.body_grade, T.t("details_body_line", {"rarity": T.t("rarity_" + rarity), "dmg": M.number(Bodies.rune_mult(t.body_id, t.body_grade)),
+				"aps": M.number(Bodies.aps(t.body_id, t.body_grade))}), range_txt]
+		var face := CardV8.new()
+		face.setup({"tower": t.body_id, "grade": t.body_grade}, 0, "stones", false)
+		_card_slot.add_child(face)
+		_card_slot.visible = true
+		icon.visible = false
+		_mech_line.text = preload("res://ui/keyword_text.gd").format(M.body_mechanic_line(t.body_id, t.body_grade))
+		_mech_line.visible = true
 	else:
-		title.text = T.t("dmg_tower_n", {"n": t.tid + 1})
-		subtitle.text = ""
+		title.text = t.display_name()
+		title.add_theme_color_override("font_color", S.TRIM_LIGHT)
+		subtitle.text = T.t("class_" + str(t.tower_class))
 		icon.texture = UISkin.tex("icon_tower")
 		icon.modulate = Color.WHITE
+		icon.visible = true
+		_card_slot.visible = false
+		_mech_line.visible = false
 	rune_line.text = "%s G%d" % [g.rl.rune_name(t.rune.rune), int(t.rune.grade)] if t.rune != null else T.t("empty_tower")
 	for c in tiles.get_children():
 		tiles.remove_child(c); c.queue_free()
@@ -268,10 +321,29 @@ func refresh() -> void:
 			var hl := S.label(T.t(key), 15, S.TRIM_LIGHT, "bold")
 			hl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 			grid.add_child(hl)
-		var order: Array = abilities.keys()
-		order.sort_custom(func(x, y): return float(by_ability.get(x, 0.0)) > float(by_ability.get(y, 0.0)) if float(by_ability.get(x, 0.0)) != float(by_ability.get(y, 0.0)) else x < y)
-		for uid in order.slice(0, 8):
-			_ability_row(grid, g, str(uid), float(by_ability.get(uid, 0.0)), total, r.get("ability_element", {}).get(uid, {}), cc_by_ability.get(uid, {}))
+		# D9: group artifact-born children (e.g. .v3_trail) one level directly under their parent ability
+		var roots: Array[String] = []
+		var children_by_parent: Dictionary = {}
+		for uid_raw in abilities.keys():
+			var uid := str(uid_raw)
+			var info := _ability_info(g, uid)
+			var puid := str(info.get("parent_uid", ""))
+			if puid != "" and abilities.has(puid):
+				var arr: Array = children_by_parent.get(puid, [])
+				arr.append(uid)
+				children_by_parent[puid] = arr
+			else:
+				roots.append(uid)
+		roots.sort_custom(func(x, y): return float(by_ability.get(x, 0.0)) > float(by_ability.get(y, 0.0)) if float(by_ability.get(x, 0.0)) != float(by_ability.get(y, 0.0)) else x < y)
+		var ordered: Array[String] = []
+		for r_uid in roots:
+			ordered.append(r_uid)
+			var kids: Array = children_by_parent.get(r_uid, [])
+			kids.sort_custom(func(x, y): return float(by_ability.get(x, 0.0)) > float(by_ability.get(y, 0.0)) if float(by_ability.get(x, 0.0)) != float(by_ability.get(y, 0.0)) else x < y)
+			for k_uid in kids:
+				ordered.append(str(k_uid))
+		for uid in ordered.slice(0, 10):
+			_ability_row(grid, g, uid, float(by_ability.get(uid, 0.0)), total, r.get("ability_element", {}).get(uid, {}), cc_by_ability.get(uid, {}))
 	var spec = g.get("spec_fx") if g != null else null
 	if spec != null and spec.has("poison.split_rows") and (float(r.get("poison_tick", 0.0)) > 0.0 or float(r.get("poison_hit", 0.0)) > 0.0):
 		# F7 UP08: poison damage as tick vs application rows
@@ -340,45 +412,14 @@ func _cc_cell(ccs: Dictionary, kinds: Array) -> Label:
 			secs += float(ccs[k].get("seconds", 0.0))
 	var txt := "—"
 	if n > 0:
-		var s := "%.1f" % secs
-		txt = ("%d× · %s sn" % [n, s.replace(".", ",")] if T.lang == "tr" else "%d× · %s s" % [n, s]) if secs > 0.0 else "%d×" % n
+		var s := preload("res://ui/merchant_skin.gd").number(secs)
+		txt = ("%d× · %s sn" % [n, s] if T.lang == "tr" else "%d× · %s s" % [n, s]) if secs > 0.0 else "%d×" % n
 	var l := S.label(txt, 15, S.TEXT if n > 0 else S.TEXT_MUTED, "bold")
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.custom_minimum_size.x = 96
 	return l
 
 
-## Name, icon and tint of an op uid: "r.fire5.burn" → Fire · Burn; "r.burn0.electric5.chain" → ↳ Electric · Bounce
-## (a graft); "body.harvest" → the body's death wave.
+## Name, icon and tint of an op uid via DamageLedger.ability_label (D9: zero raw IDs, artifact children one level deep).
 static func _ability_info(g, uid: String) -> Dictionary:
-	var out := {"name": uid, "icon": "icon_tower", "colour": Color.WHITE, "graft": false}
-	if uid.begins_with("body."):
-		var mech := uid.trim_prefix("body.")
-		out.name = T.t("details_body_" + mech) if T.has("details_body_" + mech) else mech.capitalize()
-		for bid in Bodies.ids():          # the body's own Rune Language glyph (C11), not the old generic tower icon
-			if str(bid) == mech or Bodies.mechanic(str(bid)) == mech:
-				out.icon = str(Bodies.def(str(bid)).get("icon", out.icon))
-				break
-		return out
-	var segs := uid.split(".")
-	if segs.size() < 3:
-		return out
-	var host := segs[segs.size() - 2]
-	var key := segs[segs.size() - 1]
-	var rune := ""
-	for ch in host:
-		if ch >= "0" and ch <= "9": break
-		rune += ch
-	if not g.spec.runes.has(rune):
-		return out
-	var ability := key
-	for a in g.spec.runes[rune].abilities:
-		if key in a.get("ops", []):
-			ability = str(a.id)
-			break
-	out.graft = segs.size() > 3
-	var ab_name: String = str(g.rl.ability_name(rune, ability)) if g.spec.runes[rune].get("ability_by_id", {}).has(ability) or g.spec.runes[rune].abilities.any(func(a): return str(a.id) == ability) else ability
-	out.name = ("↳ " if out.graft else "") + "%s · %s" % [g.rl.rune_name(rune), ab_name]
-	out.icon = "icon_ab_" + ability
-	out.colour = g.element_color(str(g.spec.runes[rune].get("element", rune)))
-	return out
+	return preload("res://scripts/damage_ledger.gd").ability_label(g, uid)

@@ -1,0 +1,6376 @@
+{
+ "schema": "runecraft.rune_mechanics",
+ "version": 2,
+ "date": "2026-11-22",
+ "status": "Crafting Engine V4 (70 abilities, 3 craft modes, K-V4-01..K-V4-10; Wind provisional)",
+ "sources": {
+  "v4": "design/source_package/RuneCraft_Rune_Ability_Function_Plan_MVP_v4.md",
+  "user": "user decisions 2026-10-30 (override v4): one distinct unlock per grade; Fire G1 hit / G2 burn / G3 trail; volcano = summon spouting lava blobs, Electric makes blobs hop; combine 2 runes = grade up; runes cost mana, towers cost mana stone; graft removal returns contents, fee burns; extra status interactions allowed; no craft preview; abilities per rune = natural count (min 2 besides hit), unlock spread over grades, unlock fast; balance to be set; Mana rune: grafting it earns mana (damage -> mana, later a mark that turns all damage around the marked enemy into mana); mana stones are collected as enemies die",
+  "proposal": "Claude's choices where the user left room: unlock grades, extra abilities marked proposal, numbers, interactions marked proposal"
+ },
+ "principles": [
+  "V4 (2026-11-22): 3 distinct crafting modes — Mode A MECHANIC_FUSION (G2-G5, host element/payload), Mode B NATIVE_ATTACK (G1, full donor native attack at actual item grade + G1 subtree only), Mode C ROOT_REPLACEMENT (same-family prepared A replaces B's root, never A+B).",
+  "No gameplay caps: every meteor, volcano, fragment, wave and field is real. Power per contact falls with trigger pressure R = N/N0.",
+  "Distinct geometries, valid_hit_uid deduplication, ally-only support anchors, and zero rune-pair code."
+ ],
+ "reference": {
+  "attack_period_s": 1.5,
+  "tick_s": 1.0,
+  "field_tick_s": 1.0,
+  "tower_range_tiles": 4.0,
+  "tower_offset_from_path_tiles": 2.0,
+  "wave": {
+   "count": 6,
+   "hp": 120,
+   "speed_tiles_s": 1.0,
+   "spacing_tiles": 0.6,
+   "armor_pct": 0.1
+  },
+  "sim_seconds": 14.0,
+  "dt": 0.05,
+  "attack_period_note": "attack_period_s is the default; a rune may override with attack_s (Taş 2.2 heavy, Işık 1.2, Elektrik 1.3)."
+ },
+ "coefficients": {
+  "model": "vnext",
+  "depth_damage": 1.0,
+  "depth_control": 0.85,
+  "sibling_same_damage": [
+   1.0,
+   0.5,
+   0.25,
+   0.125
+  ],
+  "damage_params": [
+   "amount",
+   "arc",
+   "bite",
+   "boulder_dmg",
+   "burst",
+   "dps",
+   "ember_dmg",
+   "field_dps",
+   "frac",
+   "heat_dmg",
+   "lava",
+   "mark_pct",
+   "per_tile",
+   "power",
+   "punch",
+   "rupture",
+   "shard_dmg",
+   "siphon",
+   "trail_dps"
+  ],
+  "control_params": [
+   "pct",
+   "dist",
+   "pull",
+   "field_slow",
+   "paralysis",
+   "control_resist_down",
+   "slow_pct"
+  ],
+  "note": "Durations, counts, radii are never scaled. graft_event_power defines event weighting; all_payload applies the existing carrier coefficient to every grafted damage/control-class number, including native payloads. Host ops are unchanged.",
+  "width_decay": 0.75,
+  "width_params": {
+   "Damage": [
+    "amount"
+   ],
+   "ApplyStatus:burn": [
+    "dps",
+    "trail_dps"
+   ],
+   "ApplyStatus:poison": [
+    "dps"
+   ],
+   "ApplyStatus:bleed": [
+    "per_tile",
+    "rupture"
+   ],
+   "ApplyStatus:charge": [
+    "burst"
+   ],
+   "ApplyStatus:cold": [
+    "shard_dmg"
+   ],
+   "CreateGroundField": [
+    "native.amount"
+   ],
+   "ForceMove": [
+    "dist"
+   ],
+   "ManaSiphon": [
+    "siphon"
+   ],
+   "ChainTransfer": [
+    "power"
+   ],
+   "Pierce": [
+    "power"
+   ],
+   "AreaImpact": [
+    "frac"
+   ],
+   "SpawnFragments": [
+    "frac"
+   ],
+   "MultiImpact": [
+    "frac"
+   ],
+   "SummonVolcano": [
+    "native.amount"
+   ],
+   "SummonGolem": [
+    "native.amount"
+   ],
+   "SummonHive": [
+    "native.amount"
+   ],
+   "MeteorCall": [
+    "native.amount"
+   ]
+  },
+  "v1": {
+   "depth_damage": 0.7,
+   "note": "Rune Mechanics v1 (until 2026-11-01): depth x0.7, sibling_same_damage only for same-element Damage at one depth (floor 0.125 -> unbounded width), fixed max_generation. Selectable with model = \"v1\" for measurements."
+  },
+  "note_v2": "Rune Mechanics v2 (2026-11-01): damage depth x0.80 (economy x0.72) per graft level on damage-class numbers (damage, DoT, field damage, propagator power/frac, Mana siphon/mark), control x0.85 (unchanged). Width: every op list (one event or one sub-event slot) groups GRAFTED ops by effect family (Damage+element, each DoT/proc status, field kind, push, Mana siphon, each propagator family); sorted strongest first, rank r is scaled by width_decay^r. No floor: a family on one event is bounded by 1/(1-0.75) = 4x its strongest graft. Host (depth 0) ops are never scaled. Utility statuses (slow, wet, shred, blind, lit, stun, mana mark) are not width-scaled: strongest wins at runtime. Activation (hops, pierce count, fragments, durations, radii) is never scaled - only strength.",
+  "depth_economy": 0.72,
+  "economy_params": [
+   "siphon",
+   "mark_pct"
+  ],
+  "area_secondary_damage": 1.0,
+  "ap_note": "AP round 2: damage depth .80, economy .72, control .85, width .75 retained for A/B. Field off-carrier ICD .25s, other families2s. Cold reapply immunity .65s after freeze end. Default picked pending user choice.",
+  "host_grade_scale": 0.15,
+  "note_ba18": "BA18 (2026-11-06, user-locked balance 22): depth_damage 1.0 (no graft-depth damage penalty; control stays x0.85); host_grade_scale 0.15: grafted damage-class numbers x(1 + 0.15*max(0, tower host grade - donor grade)). waves.hp_base 22.4 (14 x1.6). Measured in work/balance_p2 full22_v10.",
+  "graft_event_power": {
+   "mode": "all_payload",
+   "basis": "carrier_coef",
+   "note": "M07 provisional: use the existing per-event carrier coefficients as expected-trigger weights (coef = 1/sqrt(N_expected)). Apply once to every graft payload damage/control parameter, including native field and summon attack payloads; never counts, durations, radii, cooldowns or host ops. Retarget .6 implies N_expected=2.778, dot_tick .45 implies 4.938, field .3 implies 11.111. No base rune or carrier numbers changed."
+  },
+  "note_vnext": "vNext/V4: one central frequency normalization (vnext.pressure). Legacy carrier coefficients, width decay, sibling diminishing, off-carrier and mini multipliers are not applied."
+ },
+ "budgets": {
+  "chain_range_tiles": 1.5,
+  "note": "vNext/V4: no gameplay caps on applications, fields, generations or summons (vnext.removed_caps). Lineage stops semantic self-recursion.",
+  "field_stacking": "Overlapping fields of the same kind from the same tower do not stack: an enemy is hit by at most one of them per field tick.",
+  "field_reentry_icd_s": 1.0
+ },
+ "interactions": [
+  {
+   "id": "wet_conducts",
+   "if_target": "wet",
+   "on": "Damage:electric",
+   "effect": {
+    "damage_mult": 1.5,
+    "chain_range_mult": 1.5,
+    "chain_prefers": "wet"
+   },
+   "source": "user-allowed",
+   "tr": "Islak hedef elektrikten ×1,5 hasar alır; sekme ıslak hedefleri önce seçer ve menzili ×1,5 olur."
+  },
+  {
+   "id": "wet_freezes_faster",
+   "if_target": "wet",
+   "on": "ApplyStatus:cold",
+   "effect": {
+    "threshold_minus": 1
+   },
+   "source": "user-allowed",
+   "tr": "Islak hedef bir eksik soğukla donar."
+  },
+  {
+   "id": "wet_douses_burn",
+   "if_target": "wet",
+   "on": "ApplyStatus:burn",
+   "effect": {
+    "duration_mult": 0.5,
+    "remove_status": "wet"
+   },
+   "source": "user-allowed",
+   "tr": "Islak hedefte yanma yarı süre sürer ve ıslaklık kurur."
+  },
+  {
+   "id": "burning_push",
+   "if_target": "burn",
+   "on": "ForceMove",
+   "effect": {
+    "dist_mult": 1.5
+   },
+   "source": "v4",
+   "tr": "Yanan hedef ×1,5 itilir (v4 Su G4 kuralı, artık genel etkileşim)."
+  },
+  {
+   "id": "forced_bleed",
+   "if_target": "bleed",
+   "on": "ForceMove",
+   "effect": {
+    "counts_as_movement": true
+   },
+   "source": "v4",
+   "tr": "Zorla hareket (itiş, çekiş) kanama mesafesine sayılır; ışınlanma sayılmaz."
+  },
+  {
+   "id": "frozen_pushed_short",
+   "if_target": "frozen",
+   "on": "ForceMove",
+   "effect": {
+    "dist_mult": 0.5
+   },
+   "source": "proposal",
+   "tr": "Donmuş hedef yarı mesafe itilir."
+  },
+  {
+   "id": "burn_softens_shred",
+   "if_target": "burn",
+   "on": "ApplyStatus:shred",
+   "effect": {
+    "pct_mult": 1.5
+   },
+   "source": "user-allowed"
+  },
+  {
+   "id": "frozen_refracts",
+   "if_target": "frozen",
+   "on": "Damage:light",
+   "effect": {
+    "retarget": {
+     "max_bounces": 2,
+     "range_tiles": 2.5,
+     "power": 0.7
+    }
+   },
+   "source": "user-allowed"
+  }
+ ],
+ "carriers": {
+  "projectile_hit": {
+   "tr": "her isabette",
+   "coef": 1,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ForceMove",
+    "ChainTransfer",
+    "Pierce",
+    "Fork",
+    "AreaImpact",
+    "SpawnFragments",
+    "MultiImpact",
+    "CreateGroundField",
+    "EveryNth",
+    "ManaSiphon"
+   ],
+   "chain_verb": "mermi sekerek"
+  },
+  "impact_hit": {
+   "tr": "her çarpmada",
+   "coef": 1.0,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ForceMove",
+    "AreaImpact",
+    "SpawnFragments",
+    "CreateGroundField",
+    "ManaSiphon"
+   ],
+   "chain_verb": "çarpma"
+  },
+  "entity_attack": {
+   "tr": "çağrının her vuruşunda",
+   "coef": 1.0,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ForceMove",
+    "ChainTransfer",
+    "Pierce",
+    "Fork",
+    "AreaImpact",
+    "SpawnFragments",
+    "CreateGroundField",
+    "EveryNth",
+    "ManaSiphon"
+   ],
+   "chain_verb": "vuruş sekerek"
+  },
+  "dot_tick": {
+   "tr": "her tikte",
+   "coef": 0.45,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ChainTransfer",
+    "ManaSiphon"
+   ],
+   "chain_verb": "durum yandakine atlayarak"
+  },
+  "status_apply": {
+   "tr": "durum her uygulandığında",
+   "coef": 0.6,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ChainTransfer",
+    "ManaSiphon"
+   ],
+   "chain_verb": "durum yandakine geçerek"
+  },
+  "threshold": {
+   "tr": "eşik dolduğu an",
+   "coef": 1.0,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ChainTransfer",
+    "AreaImpact",
+    "ForceMove",
+    "ManaSiphon"
+   ],
+   "chain_verb": "etki yandakine geçerek",
+   "note": "Rare event (freeze, discharge, max stacks): full coefficient."
+  },
+  "retarget": {
+   "tr": "ulaşılan her yeni hedefte",
+   "coef": 0.6,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ForceMove",
+    "ChainTransfer",
+    "ManaSiphon"
+   ],
+   "chain_verb": "parça sekerek"
+  },
+  "impact_area": {
+   "tr": "alandaki her hedefte",
+   "coef": 0.6,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ForceMove",
+    "SpawnFragments",
+    "ManaSiphon"
+   ],
+   "chain_verb": "alan"
+  },
+  "field": {
+   "tr": "alanın içindekilere (her sn)",
+   "coef": 0.3,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ChainTransfer",
+    "ManaSiphon"
+   ],
+   "chain_verb": "alan etkisi yandakine atlayarak"
+  },
+  "forced_move": {
+   "tr": "itildiğinde",
+   "coef": 1.0,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ManaSiphon"
+   ],
+   "chain_verb": "itiş"
+  },
+  "movement": {
+   "tr": "yürüdüğü her karoda",
+   "coef": 0.4,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ManaSiphon"
+   ],
+   "chain_verb": "hareket"
+  },
+  "death": {
+   "tr": "öldüğü an",
+   "coef": 1.0,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ChainTransfer",
+    "AreaImpact",
+    "SpawnFragments",
+    "ManaSiphon"
+   ],
+   "chain_verb": "ölüm etkisi yandakine geçerek"
+  },
+  "spawn": {
+   "tr": "doğuşta (0,3 karo)",
+   "coef": 1.0,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ForceMove",
+    "ManaSiphon"
+   ],
+   "chain_verb": "doğuş"
+  },
+  "mark": {
+   "tr": "işaretlendiğinde",
+   "coef": 1.0,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ManaSiphon"
+   ],
+   "chain_verb": "işaret"
+  },
+  "heal": {
+   "tr": "iyileşmeye çalıştığında",
+   "coef": 0.5,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ManaSiphon"
+   ],
+   "chain_verb": "iyileşme"
+  },
+  "defense": {
+   "tr": "golem hasar aldığında",
+   "coef": 1.0,
+   "off_carrier_min_icd_s": 2.0,
+   "allows": [
+    "ModifyIncomingDamage"
+   ],
+   "chain_verb": "savunma"
+  },
+  "field_enter": {
+   "tr": "alana girişte",
+   "coef": 1.0,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ForceMove",
+    "ChainTransfer",
+    "Pierce",
+    "Fork",
+    "AreaImpact",
+    "SpawnFragments",
+    "MultiImpact",
+    "CreateGroundField",
+    "EveryNth",
+    "ManaSiphon"
+   ],
+   "chain_verb": "alan olayı"
+  },
+  "field_exit": {
+   "tr": "alandan çıkışta",
+   "coef": 1.0,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ForceMove",
+    "ChainTransfer",
+    "Pierce",
+    "Fork",
+    "AreaImpact",
+    "SpawnFragments",
+    "MultiImpact",
+    "CreateGroundField",
+    "EveryNth",
+    "ManaSiphon"
+   ],
+   "chain_verb": "alan olayı"
+  },
+  "decompression_splash": {
+   "tr": "basınç sıçraması",
+   "coef": 0.6,
+   "allows": [
+    "Damage",
+    "ApplyStatus",
+    "ForceMove",
+    "SpawnFragments",
+    "ManaSiphon"
+   ],
+   "chain_verb": "sıçrama"
+  }
+ },
+ "family_tr": {
+  "Damage": "hasar",
+  "ApplyStatus": "durum",
+  "ForceMove": "itiş",
+  "ChainTransfer": "sekme",
+  "Pierce": "delme",
+  "Fork": "çatal",
+  "AreaImpact": "alan darbesi",
+  "SpawnFragments": "parça",
+  "MultiImpact": "küçük meteorlar",
+  "CreateGroundField": "yer alanı",
+  "EveryNth": "her N. atış",
+  "ModifyIncomingDamage": "zırh",
+  "SummonVolcano": "volkan çağrısı",
+  "SummonGolem": "golem çağrısı",
+  "SummonHive": "kovan çağrısı",
+  "MeteorCall": "meteor çağrısı",
+  "ManaSiphon": "mana sifonu",
+  "Line": "çatlak hat",
+  "Replay": "geri akış",
+  "Ring": "artçı halka",
+  "Volley": "çift atış",
+  "Relay": "aktarım",
+  "Aura": "komuta alanı",
+  "Link": "bağ",
+  "OnDeath": "ölümde",
+  "OnKill": "öldürmede",
+  "MeteorFall": "meteor",
+  "Wave": "sarsıntı dalgası",
+  "Guard": "koruma",
+  "ExpandingRing": "genişleyen halka",
+  "TravelingWave": "ilerleyen dalga",
+  "ScatteredImpacts": "dağınık darbeler",
+  "ThresholdCounter": "eşik patlaması",
+  "InvokeNativeAttack": "doğal saldırı",
+  "Intercept": "önleme",
+  "CadenceRamp": "hızlanan tempo",
+  "PathGather": "yolda yakınsama",
+  "PathStream": "yol tüneli",
+  "HeadReader": "hidrostatik baş",
+  "Decompression": "basınç boşalması"
+ },
+ "element_tr": {
+  "fire": "ateş",
+  "ice": "buz",
+  "electric": "elektrik",
+  "water": "su",
+  "physical": "fiziksel",
+  "light": "ışık",
+  "blood": "kan",
+  "impact": "çarpma",
+  "lava": "lav",
+  "poison": "zehir",
+  "arcane": "mana",
+  "wind": "rüzgâr"
+ },
+ "push_resistance": {
+  "distance_multiplier": 0.6,
+  "decay_seconds": 1.5
+ },
+ "economy": {
+  "merchant_premium": 1.25,
+  "mana_per_stone": 12,
+  "currencies": {
+   "mana": "Savaşta +2,5/sn; öldürme +8; dalga temizleme 65+7×dalga. Hazırlık geliri geri sayımla sınırlı, erken çağrı kalanını öder. Keşif uçuşu karo başına 2 mana harcar.",
+   "mana_stone": "Düşman öldürünce kazanılır (normal/hızlı 1, iri 3, boss 10). Kule gövdeleri, pasifler, paketler ve tüccar katılımı için harcanır."
+  },
+  "rune_buy_g1_mana": {
+   "default": 40,
+   "summon": 60
+  },
+  "combine": {
+   "rule": "Aynı tür ve aynı grade iki rün → bir üst grade. İki girdinin aşıları çıktıda birleşir.",
+   "fee_mana_per_target_grade_minus_1": 10,
+   "source": "user (combine) + proposal (fee, graft merge)"
+  },
+  "graft_fee": {
+   "formula": "20 * 1.3^(N-2)",
+   "N": "aşıdan sonraki ağaç düğüm sayısı",
+   "donor_consumed": true,
+   "build_order": "en derindeki düğümden başlanır, kardeşler kanonik sırada",
+   "base_mana": 20,
+   "growth": 1.3
+  },
+  "graft_remove": {
+   "returns": "verici rün ve onun alt ağacı aynen",
+   "fee": "yanar",
+   "source": "user"
+  },
+  "sell": {
+   "tower_refund_pct_of_paid": 0.5,
+   "note": "mana_refund_pct 0.6 was never implemented; towers refund mana stones",
+   "superseded": {
+    "mana_refund_pct": 0.6
+   }
+  },
+  "tower_cost_stones": {
+   "formula": "see economy.shop (multiplicative)",
+   "superseded": "4 + 2*(n-1) (until 2026-10-31)"
+  },
+  "mana_regen_per_s": 2.0,
+  "passive_mana": false,
+  "passive_mana_note": "Gameplay V2 D6 (2026-12-01): no mana from waiting; regen_per_s stays only for old tools that set passive_mana true.",
+  "mana_per_kill": 6,
+  "stones_per_kill": {
+   "normal": 1,
+   "fast": 1,
+   "brute": 3,
+   "boss": 10,
+   "support": 2,
+   "mage": 2,
+   "splitter": 2,
+   "mudling": 0,
+   "mudlet": 0,
+   "necromancer": 3,
+   "rattle": 0,
+   "portal": 2,
+   "clockwright": 3,
+   "piper": 2,
+   "armadillo": 2,
+   "oiler": 1
+  },
+  "start": {
+   "mana": 120,
+   "mana_note": "Gameplay V2 D6/D17 (2026-12-01): 80 + the 40 mana the first 20 s countdown used to pay (passive mana is off).",
+   "mana_stone": 20,
+   "castle_hp": 20
+  },
+  "mana_income": {
+   "global_cap_exponent": 0.7,
+   "note": "Each real HP removal converts once through the strongest eligible siphon or mark. Marks cover only their victim. Per-node income integrates exp(-raw/cap), bounded by grade cap per second; shared hard budget strongest_cap*(sum_equipped_caps/strongest_cap)^exponent. Provisional tuning; damage and active investment determine income. Equal-strength converters select the least used normalized node budget, then stable source key; one owner is credited per HP removal, never duplicate income. Mana mark state is per tower+recipe node.",
+   "source": "user decision 2026-11-02 + economy_v2 measurements"
+  },
+  "shop": {
+   "rune_price_growth": 1.09,
+   "rune_price_max_mult": 2.5,
+   "rune_price_decay_keep": 0.5,
+   "tower_cost_base": 8,
+   "tower_body_price_mult": 0.85,
+   "tower_cost_growth": 1.5,
+   "tower_sell_refund": 0.5,
+   "note": "Rune base x min(growth^recent_buys,2); cleared waves retain floor(buys*0.5). Tower base x min(growth^owned,5); selling refunds 50% of min(paid,rebuild). 2026-11-05 (user: stones piled up unused, 443 by wave 10 in the blind run): base 4->8, growth 1.15->1.2, cap x3->x5; start stones = two towers (8+10). Before: base 4, growth 1.15, cap x3, start 6.",
+   "source": "user decision 2026-11-05 (stone sink) + proposal values",
+   "tower_price_max_mult": 80.0
+  },
+  "wave_clear_mana": {
+   "base": 50,
+   "per_wave": 5,
+   "regen_equivalent_s": 50,
+   "regen_note": "Gameplay V2 D6 provisional: with passive_mana off, each cleared wave also pays mana_regen_per_s x regen_equivalent_s (the regen a prep + fight used to earn). Re-tuned from the baseline measurement (docs/gameplay_v2/SIMULATION_RESULTS.md)."
+  }
+ },
+ "craft_ui": {
+  "source": "user",
+  "preview": false,
+  "rule": "Etki önceden gösterilmez. Craft sonrası çıktı rünün açıklamasında okunur.",
+  "right_panel_top_to_bottom": [
+   "base rune slot",
+   "graft slots = base rune's open abilities (one per grade)",
+   "output rune + 'Craft et'",
+   "inventory"
+  ]
+ },
+ "statuses": {
+  "burn": {
+   "tr": "yanma",
+   "kind": "dot"
+  },
+  "slow": {
+   "tr": "yavaşlatma",
+   "kind": "control"
+  },
+  "cold": {
+   "tr": "soğuk",
+   "kind": "load",
+   "reapply_immunity_s": 0.4
+  },
+  "frozen": {
+   "tr": "donma",
+   "kind": "control"
+  },
+  "charge": {
+   "tr": "elektrik yükü",
+   "kind": "load"
+  },
+  "static": {
+   "tr": "statik",
+   "kind": "mark"
+  },
+  "stun": {
+   "tr": "sersemleme",
+   "kind": "control"
+  },
+  "poison": {
+   "tr": "zehir",
+   "kind": "dot"
+  },
+  "wet": {
+   "tr": "ıslaklık",
+   "kind": "mark",
+   "head": {
+    "step_s": 0.5,
+    "cap": 5
+   }
+  },
+  "shred": {
+   "tr": "zırh aşınması",
+   "kind": "debuff"
+  },
+  "blind": {
+   "tr": "kamaşma",
+   "kind": "debuff"
+  },
+  "lit": {
+   "tr": "aydınlatılmış",
+   "kind": "debuff"
+  },
+  "bleed": {
+   "tr": "kanama",
+   "kind": "movement"
+  },
+  "ramp": {
+   "tr": "kızışma",
+   "kind": "load"
+  },
+  "mana_mark": {
+   "tr": "mana işareti",
+   "kind": "mark"
+  },
+  "conductive": {
+   "tr": "iletken",
+   "kind": "mark"
+  },
+  "focus": {
+   "tr": "sürü odağı",
+   "kind": "mark"
+  },
+  "harvest": {
+   "tr": "hasat izi",
+   "kind": "mark"
+  },
+  "imprint": {
+   "tr": "iz",
+   "kind": "carrier"
+  },
+  "guard": {
+   "tr": "koruma",
+   "kind": "support"
+  },
+  "held": {
+   "tr": "tutulma",
+   "kind": "control"
+  },
+  "death_watch": {
+   "tr": "ölüm izleme",
+   "kind": "carrier"
+  },
+  "prime": {
+   "tr": "hazırlık",
+   "kind": "mark"
+  }
+ },
+ "runes": {
+  "fire": {
+   "tr": "Ateş",
+   "order": 1,
+   "kind": "projectile",
+   "element": "fire",
+   "buy": "default",
+   "identity_tr": "Doğrudan ısı → yanma → iz → köz sıçraması → hararet dalgası.",
+   "balance": {
+    "role": "dot",
+    "damage_stats": [
+     "hit",
+     "burn_dps"
+    ]
+   },
+   "grades": {
+    "1": {
+     "hit": 8.0
+    },
+    "2": {
+     "hit": 11.0,
+     "burn_dps": 4.6,
+     "burn_dur": 4.0
+    },
+    "3": {
+     "hit": 23.0,
+     "burn_dps": 6.5,
+     "burn_dur": 4.5,
+     "trail_dps": 2.0,
+     "trail_dur": 4.0,
+     "trail_r": 0.6
+    },
+    "4": {
+     "hit": 50.0,
+     "burn_dps": 14.0,
+     "burn_dur": 5.0,
+     "trail_dps": 4.0,
+     "ember_every": 3,
+     "ember_dmg": 14.0
+    },
+    "5": {
+     "hit": 110.0,
+     "burn_dps": 30.0,
+     "burn_dur": 5.5,
+     "trail_dps": 9.0,
+     "ember_dmg": 30.0,
+     "heat_ticks": 5,
+     "heat_r": 0.8,
+     "heat_dmg": 45.0
+    }
+   },
+   "ops": {
+    "hit": {
+     "family": "Damage",
+     "element": "fire",
+     "amount": "$hit"
+    },
+    "burn": {
+     "family": "ApplyStatus",
+     "status": "burn",
+     "element": "fire",
+     "dps": "$burn_dps",
+     "dur": "$burn_dur",
+     "max_stacks": 1,
+     "trail_dps": "$trail_dps",
+     "trail_dur": "$trail_dur",
+     "trail_r": "$trail_r"
+    },
+    "ember": {
+     "family": "Fork",
+     "under": [
+      "burn",
+      "tick"
+     ],
+     "every": "$ember_every",
+     "every_scope": "target",
+     "k": 1,
+     "range": 1.5,
+     "frac": 0.0,
+     "carry_status": true,
+     "native": [
+      {
+       "family": "Damage",
+       "element": "fire",
+       "amount": "$ember_dmg"
+      }
+     ]
+    },
+    "heat": {
+     "family": "AreaImpact",
+     "under": [
+      "burn",
+      "tick"
+     ],
+     "every": "$heat_ticks",
+     "every_scope": "target",
+     "r": "$heat_r",
+     "frac": 0.0,
+     "native": [
+      {
+       "family": "Damage",
+       "element": "fire",
+       "amount": "$heat_dmg"
+      }
+     ]
+    }
+   },
+   "abilities": [
+    {
+     "id": "fire_hit",
+     "grade": 1,
+     "ops": [
+      "hit"
+     ],
+     "slot": "event",
+     "carrier": "projectile_hit",
+     "tr": "Kıvılcım",
+     "desc_tr": "Kıvılcım",
+     "source": "v4",
+     "vnext": {
+      "verb": "hit",
+      "trigger": "projectile_hit",
+      "operation": "hit",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "hit": {
+        "family": "Damage",
+        "element": "fire",
+        "amount": "$hit"
+       }
+      }
+     }
+    },
+    {
+     "id": "burn",
+     "grade": 2,
+     "ops": [
+      "burn"
+     ],
+     "slot": "tick",
+     "carrier": "dot_tick",
+     "tr": "Yanma",
+     "desc_tr": "Yanma",
+     "source": "v4",
+     "vnext": {
+      "verb": "periodic_damage",
+      "trigger": "dot_tick",
+      "operation": "periodic_damage",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "AddPeriodicPayload",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "burn": {
+        "family": "ApplyStatus",
+        "status": "burn",
+        "element": "@element",
+        "dps": "$burn_dps",
+        "dur": "$burn_dur",
+        "max_stacks": 1
+       }
+      }
+     },
+     "trigger_key": "slot_trigger_burn_tick"
+    },
+    {
+     "id": "fire_trail",
+     "grade": 3,
+     "ops": [
+      "burn"
+     ],
+     "slot": "trail",
+     "carrier": "field",
+     "tr": "Ateş İzi",
+     "desc_tr": "Ateş İzi",
+     "source": "v4",
+     "vnext": {
+      "verb": "leave_field",
+      "trigger": "field",
+      "operation": "leave_field",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "CreateField",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "field": {
+        "family": "CreateGroundField",
+        "kind": "fire_field",
+        "r": "$trail_r",
+        "dur": "$trail_dur",
+        "native": [
+         {
+          "family": "Damage",
+          "element": "@element",
+          "amount": "$trail_dps"
+         }
+        ],
+        "delivery": "event_position"
+       }
+      }
+     }
+    },
+    {
+     "id": "ember_splash",
+     "grade": 4,
+     "ops": [
+      "burn",
+      "ember"
+     ],
+     "slot": "ember",
+     "carrier": "retarget",
+     "tr": "Köz Sıçraması",
+     "desc_tr": "Köz Sıçraması",
+     "source": "v4",
+     "vnext": {
+      "verb": "fork",
+      "trigger": "on_tick",
+      "operation": "every_third_tick_fork",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "ShortFork",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "ember": {
+        "family": "Fork",
+        "every": 3,
+        "every_scope": "node",
+        "k": 1,
+        "range": 1.5,
+        "frac": 0.5,
+        "native": [
+         {
+          "family": "Damage",
+          "element": "@element",
+          "amount": "$ember_dmg"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "grade": 5,
+     "ops": [
+      "burn",
+      "heat"
+     ],
+     "slot": "wave",
+     "carrier": "impact_area",
+     "tr": "Hararet Dalgası",
+     "desc_tr": "Hararet Dalgası",
+     "source": "v4",
+     "vnext": {
+      "verb": "area_pulse",
+      "trigger": "threshold",
+      "operation": "threshold_area_pulse",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "ExpandingRing",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "wave": {
+        "family": "ExpandingRing",
+        "every": 5,
+        "every_scope": "target",
+        "r": "$heat_r",
+        "speed": 3.2,
+        "front_width": 0.4,
+        "frac": 0.5,
+        "native": [
+         {
+          "family": "Damage",
+          "element": "@element",
+          "amount": "$heat_dmg"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "ice": {
+   "tr": "Buz",
+   "order": 2,
+   "kind": "projectile",
+   "element": "ice",
+   "buy": "default",
+   "identity_tr": "Buz iğnesi → üşütme → donma eşiği → buz parçaları → kırağı halkası.",
+   "balance": {
+    "role": "control",
+    "damage_stats": [
+     "hit",
+     "shard_dmg"
+    ]
+   },
+   "grades": {
+    "1": {
+     "hit": 8.0
+    },
+    "2": {
+     "hit": 13.0,
+     "slow": 0.3,
+     "slow_dur": 3.0
+    },
+    "3": {
+     "hit": 27.0,
+     "slow": 0.35,
+     "cold_threshold": 2,
+     "freeze": 1.3
+    },
+    "4": {
+     "hit": 58.0,
+     "slow": 0.4,
+     "freeze": 1.7,
+     "shards": 3,
+     "shard_dmg": 16.0
+    },
+    "5": {
+     "hit": 125.0,
+     "slow": 0.5,
+     "cold_threshold": 1,
+     "freeze": 2.2,
+     "shard_dmg": 34.0,
+     "nova_r": 0.8
+    }
+   },
+   "ops": {
+    "hit": {
+     "family": "Damage",
+     "element": "ice",
+     "amount": "$hit"
+    },
+    "slow": {
+     "family": "ApplyStatus",
+     "status": "slow",
+     "pct": "$slow",
+     "dur": "$slow_dur"
+    },
+    "cold": {
+     "family": "ApplyStatus",
+     "status": "cold",
+     "per_hit": 1,
+     "threshold": "$cold_threshold",
+     "freeze": "$freeze",
+     "shards": "$shards",
+     "shard_dmg": "$shard_dmg",
+     "nova_r": "$nova_r"
+    }
+   },
+   "abilities": [
+    {
+     "id": "ice_hit",
+     "grade": 1,
+     "ops": [
+      "hit"
+     ],
+     "slot": "event",
+     "carrier": "projectile_hit",
+     "tr": "Buz İğnesi",
+     "desc_tr": "Buz İğnesi",
+     "source": "v4",
+     "vnext": {
+      "verb": "hit",
+      "trigger": "projectile_hit",
+      "operation": "hit",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "hit": {
+        "family": "Damage",
+        "element": "ice",
+        "amount": "$hit"
+       }
+      }
+     }
+    },
+    {
+     "id": "chill",
+     "grade": 2,
+     "ops": [
+      "slow"
+     ],
+     "slot": "apply",
+     "carrier": "status_apply",
+     "tr": "Üşütme",
+     "desc_tr": "Üşütme",
+     "source": "v4",
+     "vnext": {
+      "verb": "apply_status",
+      "trigger": "status_apply",
+      "operation": "apply_status",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "ApplySlow",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "slow": {
+        "family": "ApplyStatus",
+        "status": "slow",
+        "pct": "$slow",
+        "dur": "$slow_dur"
+       }
+      }
+     }
+    },
+    {
+     "id": "freeze",
+     "grade": 3,
+     "ops": [
+      "cold"
+     ],
+     "slot": "freeze",
+     "carrier": "threshold",
+     "tr": "Donma Eşiği",
+     "desc_tr": "Donma Eşiği",
+     "source": "v4",
+     "vnext": {
+      "verb": "threshold_control",
+      "trigger": "threshold",
+      "operation": "threshold_control",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "CountControl",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "cold": {
+        "family": "ApplyStatus",
+        "status": "cold",
+        "per_hit": 1,
+        "threshold": 3,
+        "freeze": "$freeze"
+       }
+      }
+     },
+     "trigger_key": "slot_trigger_freeze"
+    },
+    {
+     "id": "ice_shards",
+     "grade": 4,
+     "ops": [
+      "cold"
+     ],
+     "slot": "shards",
+     "carrier": "retarget",
+     "tr": "Buz Parçaları",
+     "desc_tr": "Buz Parçaları",
+     "source": "v4",
+     "vnext": {
+      "verb": "fragment",
+      "trigger": "on_death",
+      "operation": "death_fragments",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": "freeze"
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "OnDeathFragments",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "watch": {
+        "family": "OnDeath",
+        "dur": 3.0,
+        "condition": "host",
+        "then": [
+         {
+          "family": "SpawnFragments",
+          "n": "$shards",
+          "frac": 0.0,
+          "native": [
+           {
+            "family": "Damage",
+            "element": "@element",
+            "amount": "$shard_dmg"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "owner": "watch.then.0"
+     },
+     "trigger_key": "slot_trigger_frozen_death"
+    },
+    {
+     "id": "frost_nova",
+     "grade": 5,
+     "ops": [
+      "cold"
+     ],
+     "slot": "nova",
+     "carrier": "impact_area",
+     "tr": "Kırağı Halkası",
+     "desc_tr": "Kırağı Halkası",
+     "source": "v4",
+     "vnext": {
+      "verb": "area_status",
+      "trigger": "on_freeze",
+      "operation": "area_status",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": "freeze"
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "ExpandingRing",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "nova": {
+        "family": "ExpandingRing",
+        "every": 2,
+        "every_scope": "target",
+        "r": "$nova_r",
+        "speed": 1.8,
+        "front_width": 0.18,
+        "center_exclude": 0.15,
+        "frac": 0.5,
+        "carry_status": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  "electric": {
+   "tr": "Elektrik",
+   "order": 3,
+   "kind": "projectile",
+   "element": "electric",
+   "buy": "default",
+   "attack_s": 1.3,
+   "identity_tr": "Ark → sekme → iletken iz → aşırı yük → çatal ark.",
+   "balance": {
+    "role": "damage",
+    "damage_stats": [
+     "hit",
+     "discharge"
+    ]
+   },
+   "grades": {
+    "1": {
+     "hit": 7.0
+    },
+    "2": {
+     "hit": 8.5,
+     "chain": 2,
+     "chain_power": 0.7
+    },
+    "3": {
+     "hit": 20.0,
+     "chain": 3,
+     "chain_power": 0.72,
+     "conduct_dur": 3.0
+    },
+    "4": {
+     "hit": 24.0,
+     "chain": 4,
+     "chain_power": 0.75,
+     "charge_max": 3,
+     "discharge": 22.0,
+     "shock": 0.4
+    },
+    "5": {
+     "hit": 32.0,
+     "chain": 5,
+     "chain_power": 0.78,
+     "discharge": 35.0,
+     "fork_frac": 0.4
+    }
+   },
+   "ops": {
+    "hit": {
+     "family": "Damage",
+     "element": "electric",
+     "amount": "$hit"
+    },
+    "chain": {
+     "family": "ChainTransfer",
+     "hops": "$chain",
+     "power": "$chain_power"
+    },
+    "conduct": {
+     "family": "ApplyStatus",
+     "status": "conductive",
+     "dur": "$conduct_dur"
+    },
+    "charge": {
+     "family": "ApplyStatus",
+     "status": "charge",
+     "max": "$charge_max",
+     "burst": "$discharge",
+     "stun": "$shock",
+     "element": "electric"
+    },
+    "fork": {
+     "family": "Fork",
+     "under": [
+      "chain",
+      "jump"
+     ],
+     "k": 1,
+     "range": 1.5,
+     "frac": "$fork_frac"
+    }
+   },
+   "abilities": [
+    {
+     "id": "electric_hit",
+     "grade": 1,
+     "ops": [
+      "hit"
+     ],
+     "slot": "event",
+     "carrier": "projectile_hit",
+     "tr": "Ark Vuruşu",
+     "desc_tr": "Ark Vuruşu",
+     "source": "v4",
+     "vnext": {
+      "verb": "hit",
+      "trigger": "projectile_hit",
+      "operation": "hit",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "hit": {
+        "family": "Damage",
+        "element": "electric",
+        "amount": "$hit"
+       }
+      }
+     }
+    },
+    {
+     "id": "chain",
+     "grade": 2,
+     "ops": [
+      "chain"
+     ],
+     "slot": "jump",
+     "carrier": "retarget",
+     "tr": "Sekme",
+     "desc_tr": "Sekme",
+     "source": "v4",
+     "vnext": {
+      "verb": "bounce",
+      "trigger": "retarget",
+      "operation": "bounce",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "SerialChain",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "chain": {
+        "family": "ChainTransfer",
+        "hops": "$chain",
+        "power": "$chain_power"
+       }
+      }
+     }
+    },
+    {
+     "id": "conductive",
+     "grade": 3,
+     "ops": [
+      "conduct"
+     ],
+     "slot": "conduct",
+     "carrier": "status_apply",
+     "tr": "İletken İz",
+     "desc_tr": "İletken İz",
+     "source": "v4",
+     "vnext": {
+      "verb": "mark",
+      "trigger": "status_apply",
+      "operation": "mark_target_priority",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "TargetLinkGraph",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "conduct": {
+        "family": "ApplyStatus",
+        "status": "conductive",
+        "dur": 3.0,
+        "link_graph": true,
+        "link_range": 2.5
+       }
+      }
+     }
+    },
+    {
+     "id": "overload",
+     "grade": 4,
+     "ops": [
+      "charge"
+     ],
+     "slot": "discharge",
+     "carrier": "threshold",
+     "tr": "Aşırı Yük",
+     "desc_tr": "Aşırı Yük",
+     "source": "v4",
+     "vnext": {
+      "verb": "threshold_burst",
+      "trigger": "threshold",
+      "operation": "threshold_burst",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "CountDischarge",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "charge": {
+        "family": "ApplyStatus",
+        "status": "charge",
+        "max": "$charge_max",
+        "burst": "$discharge",
+        "stun": "$shock",
+        "element": "@element"
+       }
+      }
+     },
+     "trigger_key": "slot_trigger_discharge"
+    },
+    {
+     "id": "fork_arc",
+     "grade": 5,
+     "ops": [
+      "chain",
+      "fork"
+     ],
+     "slot": "fork",
+     "carrier": "retarget",
+     "tr": "Çatal Ark",
+     "desc_tr": "Çatal Ark",
+     "source": "v4",
+     "vnext": {
+      "verb": "fork",
+      "trigger": "retarget",
+      "operation": "fork",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "DualFork",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "fork": {
+        "family": "Fork",
+        "k": 2,
+        "range": 1.5,
+        "frac": "$fork_frac"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "poison": {
+   "tr": "Zehir",
+   "order": 4,
+   "kind": "projectile",
+   "element": "poison",
+   "buy": "default",
+   "identity_tr": "Zehir tiki → yığılma → iyileşme baskısı → bulaşma → dirençli toksin.",
+   "balance": {
+    "role": "dot",
+    "damage_stats": [
+     "dps"
+    ]
+   },
+   "grades": {
+    "1": {
+     "dps": 2.6,
+     "dur": 4.0,
+     "max_stacks": 2,
+     "accel": 1.0
+    },
+    "2": {
+     "dps": 3.6,
+     "dur": 4.5,
+     "max_stacks": 3,
+     "accel": 0.92
+    },
+    "3": {
+     "dps": 7.0,
+     "dur": 5.0,
+     "max_stacks": 4,
+     "heal_supp": 0.3
+    },
+    "4": {
+     "dps": 14.0,
+     "dur": 5.5,
+     "max_stacks": 5,
+     "contagion": 2
+    },
+    "5": {
+     "dps": 28.0,
+     "dur": 6.0,
+     "max_stacks": 8,
+     "heal_supp": 0.4,
+     "persist": 0.35
+    }
+   },
+   "ops": {
+    "poison": {
+     "family": "ApplyStatus",
+     "status": "poison",
+     "element": "poison",
+     "dps": "$dps",
+     "dur": "$dur",
+     "max_stacks": "$max_stacks",
+     "accel": "$accel",
+     "heal_supp": "$heal_supp",
+     "armor_bypass": 0.5,
+     "contagion_n": "$contagion",
+     "contagion_range": 1.5,
+     "contagion_frac": 0.5,
+     "persist": "$persist"
+    }
+   },
+   "abilities": [
+    {
+     "id": "poison_tick",
+     "grade": 1,
+     "ops": [
+      "poison"
+     ],
+     "slot": "tick",
+     "carrier": "dot_tick",
+     "tr": "Zehir Tiki",
+     "desc_tr": "Zehir Tiki",
+     "source": "v4",
+     "vnext": {
+      "verb": "apply_status",
+      "trigger": "dot_tick",
+      "operation": "add_status_stack",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "poison": {
+        "family": "ApplyStatus",
+        "status": "poison",
+        "element": "poison",
+        "dps": "$dps",
+        "dur": "$dur",
+        "max_stacks": "$max_stacks",
+        "armor_bypass": 0.5
+       }
+      }
+     },
+     "trigger_key": "slot_trigger_poison_tick"
+    },
+    {
+     "id": "toxic_stack",
+     "grade": 2,
+     "ops": [
+      "poison"
+     ],
+     "slot": "threshold",
+     "carrier": "threshold",
+     "tr": "Yığılma",
+     "desc_tr": "Yığılma",
+     "source": "v4",
+     "vnext": {
+      "verb": "stack_count",
+      "trigger": "threshold",
+      "operation": "stack_count+accelerate_tick",
+      "anchor": "host_status",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "StackScaling",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "transform",
+      "patch": {
+       "extra_max_stacks": 2,
+       "accel": 0.85
+      }
+     },
+     "trigger_key": "slot_trigger_poison_cap"
+    },
+    {
+     "id": "heal_suppression",
+     "grade": 3,
+     "ops": [
+      "poison"
+     ],
+     "slot": "heal",
+     "carrier": "heal",
+     "tr": "İyileşme Baskısı",
+     "desc_tr": "İyileşme Baskısı",
+     "source": "v4",
+     "vnext": {
+      "verb": "healing_reduction",
+      "trigger": "heal",
+      "operation": "healing_reduction",
+      "anchor": "host_status",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "HealDebuff",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "transform",
+      "patch": {
+       "heal_supp": "$heal_supp"
+      }
+     }
+    },
+    {
+     "id": "contagion",
+     "grade": 4,
+     "ops": [
+      "poison"
+     ],
+     "slot": "infect",
+     "carrier": "death",
+     "tr": "Bulaşma",
+     "desc_tr": "Bulaşma",
+     "source": "v4",
+     "vnext": {
+      "verb": "spread_on_death",
+      "trigger": "death",
+      "operation": "spread_on_death",
+      "anchor": "host_status",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "DeathStatusTransfer",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "transform",
+      "patch": {
+       "contagion_n": 2,
+       "contagion_range": 1.5,
+       "contagion_frac": 0.5
+      }
+     }
+    },
+    {
+     "id": "resistant_toxin",
+     "grade": 5,
+     "ops": [
+      "poison"
+     ],
+     "slot": "refresh",
+     "carrier": "status_apply",
+     "tr": "Dirençli Toksin",
+     "desc_tr": "Dirençli Toksin",
+     "source": "v4",
+     "vnext": {
+      "verb": "persist_on_refresh",
+      "trigger": "status_apply",
+      "operation": "persist_on_refresh",
+      "anchor": "host_status",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "RefreshPersist",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "transform",
+      "patch": {
+       "persist": "$persist"
+      }
+     }
+    }
+   ]
+  },
+  "water": {
+   "tr": "Su",
+   "order": 5,
+   "kind": "projectile",
+   "element": "water",
+   "buy": "default",
+   "identity_tr": "Su darbesi → ıslatma → hidrostatik baş → basınç boşalması → basınç dalgası.",
+   "balance": {
+    "role": "debuff",
+    "damage_stats": [
+     "hit"
+    ]
+   },
+   "grades": {
+    "1": {
+     "hit": 8.0
+    },
+    "2": {
+     "hit": 14.0,
+     "wet_dur": 3.0
+    },
+    "3": {
+     "hit": 28.0,
+     "wet_dur": 3.5,
+     "head_dmg": 0.05
+    },
+    "4": {
+     "hit": 58.0,
+     "wet_dur": 4.0,
+     "head_dmg": 0.06,
+     "decomp_r": 0.7,
+     "decomp_spread_head": 0
+    },
+    "5": {
+     "hit": 120.0,
+     "head_dmg": 0.07,
+     "decomp_r": 1.2,
+     "decomp_spread_head": 1
+    }
+   },
+   "ops": {
+    "hit": {
+     "family": "Damage",
+     "element": "water",
+     "amount": "$hit"
+    },
+    "wet": {
+     "family": "ApplyStatus",
+     "status": "wet",
+     "dur": "$wet_dur",
+     "control_resist_down": 0.2
+    },
+    "head": {
+     "family": "HeadReader",
+     "head_rate": "$head_dmg"
+    },
+    "decompression": {
+     "family": "Decompression",
+     "head_bonus": 0.35,
+     "splash_frac": 0.35,
+     "r": "$decomp_r",
+     "spread_head": "$decomp_spread_head"
+    }
+   },
+   "abilities": [
+    {
+     "id": "water_hit",
+     "grade": 1,
+     "ops": [
+      "hit"
+     ],
+     "slot": "event",
+     "carrier": "projectile_hit",
+     "tr": "Su Darbesi",
+     "desc_tr": "Su Darbesi",
+     "source": "v4",
+     "vnext": {
+      "verb": "hit",
+      "trigger": "projectile_hit",
+      "operation": "hit",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "hit": {
+        "family": "Damage",
+        "element": "water",
+        "amount": "$hit"
+       }
+      }
+     }
+    },
+    {
+     "id": "wet",
+     "grade": 2,
+     "ops": [
+      "wet"
+     ],
+     "slot": "apply",
+     "carrier": "status_apply",
+     "tr": "Islatma",
+     "desc_tr": "Islatma",
+     "source": "v4",
+     "vnext": {
+      "verb": "apply_status",
+      "trigger": "status_apply",
+      "operation": "apply_status",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "PrimeStatus",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "prime": {
+        "family": "ApplyStatus",
+        "status": "prime",
+        "element": "@element",
+        "prime_bonus": 0.25,
+        "dur": "$wet_dur",
+        "consume_on_hit": true
+       }
+      }
+     }
+    },
+    {
+     "id": "hydrostatic_head",
+     "grade": 3,
+     "ops": [
+      "head"
+     ],
+     "slot": "event",
+     "carrier": "impact_hit",
+     "tr": "Hidrostatik Baş",
+     "desc_tr": "Hidrostatik Baş",
+     "source": "v4",
+     "vnext": {
+      "verb": "hit",
+      "trigger": "impact_hit",
+      "operation": "hit",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "HeadReader",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "head": {
+        "family": "HeadReader",
+        "head_rate": "$head_dmg"
+       }
+      },
+      "inline_grafts": true
+     }
+    },
+    {
+     "id": "decompression",
+     "grade": 4,
+     "ops": [
+      "decompression"
+     ],
+     "slot": "decompression",
+     "carrier": "decompression_splash",
+     "tr": "Basınç Boşalması",
+     "desc_tr": "Basınç Boşalması",
+     "source": "v4",
+     "vnext": {
+      "verb": "area_pulse",
+      "trigger": "impact_hit",
+      "operation": "area_pulse",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "Decompression",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "decompression": {
+        "family": "Decompression",
+        "head_bonus": 0.35,
+        "splash_frac": 0.35,
+        "r": 0.7,
+        "spread_head": 0
+       }
+      }
+     }
+    },
+    {
+     "id": "pressure_wave",
+     "grade": 5,
+     "ops": [
+      "decompression"
+     ],
+     "slot": "pressure_wave",
+     "carrier": "decompression_splash",
+     "tr": "Basınç Dalgası",
+     "desc_tr": "Basınç Dalgası",
+     "source": "v4",
+     "vnext": {
+      "verb": "area_pulse",
+      "trigger": "impact_hit",
+      "operation": "area_pulse",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "Decompression",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "decompression": {
+        "family": "Decompression",
+        "head_bonus": 0.35,
+        "splash_frac": 0.35,
+        "r": 1.2,
+        "spread_head": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "stone": {
+   "tr": "Taş",
+   "order": 6,
+   "kind": "projectile",
+   "element": "physical",
+   "buy": "default",
+   "attack_s": 2.2,
+   "identity_tr": "Ağır darbe → zırh aşındırma → kaya parçaları → çatlak hat → sarsıntı.",
+   "balance": {
+    "role": "damage",
+    "damage_stats": [
+     "hit"
+    ]
+   },
+   "grades": {
+    "1": {
+     "hit": 11.7
+    },
+    "2": {
+     "hit": 21.0,
+     "shred": 0.12
+    },
+    "3": {
+     "hit": 40.0,
+     "shred": 0.18,
+     "frags": 2
+    },
+    "4": {
+     "hit": 64.0,
+     "shred": 0.24,
+     "fracture": 0.4
+    },
+    "5": {
+     "hit": 135.0,
+     "shred": 0.3,
+     "frags": 3,
+     "stagger": 0.4
+    }
+   },
+   "ops": {
+    "hit": {
+     "family": "Damage",
+     "element": "physical",
+     "amount": "$hit"
+    },
+    "shred": {
+     "family": "ApplyStatus",
+     "status": "shred",
+     "pct": "$shred",
+     "dur": 3
+    },
+    "frags": {
+     "family": "SpawnFragments",
+     "n": "$frags",
+     "frac": 0.4
+    },
+    "line": {
+     "family": "Line",
+     "length": 1.0,
+     "width": 0.35,
+     "frac": "$fracture"
+    },
+    "stun": {
+     "family": "ApplyStatus",
+     "status": "stun",
+     "dur": "$stagger"
+    }
+   },
+   "abilities": [
+    {
+     "id": "stone_hit",
+     "grade": 1,
+     "ops": [
+      "hit"
+     ],
+     "slot": "event",
+     "carrier": "projectile_hit",
+     "tr": "Ağır Darbe",
+     "desc_tr": "Ağır Darbe",
+     "source": "v4",
+     "vnext": {
+      "verb": "hit",
+      "trigger": "projectile_hit",
+      "operation": "hit",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "hit": {
+        "family": "Damage",
+        "element": "physical",
+        "amount": "$hit"
+       }
+      }
+     }
+    },
+    {
+     "id": "armor_shred",
+     "grade": 2,
+     "ops": [
+      "shred"
+     ],
+     "slot": "apply",
+     "carrier": "status_apply",
+     "tr": "Zırh Aşındırma",
+     "desc_tr": "Zırh Aşındırma",
+     "source": "v4",
+     "vnext": {
+      "verb": "resistance_shred",
+      "trigger": "status_apply",
+      "operation": "resistance_shred",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "ArmorDebuff",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "shred": {
+        "family": "ApplyStatus",
+        "status": "shred",
+        "pct": "$shred",
+        "dur": 3
+       }
+      }
+     }
+    },
+    {
+     "id": "fragments",
+     "grade": 3,
+     "ops": [
+      "frags"
+     ],
+     "slot": "fragment",
+     "carrier": "retarget",
+     "tr": "Kaya Parçaları",
+     "desc_tr": "Kaya Parçaları",
+     "source": "v4",
+     "vnext": {
+      "verb": "fragment",
+      "trigger": "retarget",
+      "operation": "fragment",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "BallisticFragments",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "frags": {
+        "family": "SpawnFragments",
+        "n": "$frags",
+        "frac": 0.6
+       }
+      }
+     }
+    },
+    {
+     "id": "fracture_line",
+     "grade": 4,
+     "ops": [
+      "line"
+     ],
+     "slot": "line",
+     "carrier": "retarget",
+     "tr": "Çatlak Hat",
+     "desc_tr": "Çatlak Hat",
+     "source": "v4",
+     "vnext": {
+      "verb": "line_fracture",
+      "trigger": "retarget",
+      "operation": "line_fracture",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "LineDelivery",
+      "requires": [
+       "world_position",
+       "direction"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "line": {
+        "family": "Line",
+        "length": 1.4,
+        "width": 0.35,
+        "frac": 0.55
+       }
+      }
+     }
+    },
+    {
+     "id": "concussion",
+     "grade": 5,
+     "ops": [
+      "stun"
+     ],
+     "slot": "stun",
+     "carrier": "status_apply",
+     "tr": "Sarsıntı",
+     "desc_tr": "Sarsıntı",
+     "source": "v4",
+     "vnext": {
+      "verb": "stagger",
+      "trigger": "status_apply",
+      "operation": "stagger",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "Stagger",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "stun": {
+        "family": "ApplyStatus",
+        "status": "stun",
+        "dur": "$stagger"
+       }
+      }
+     },
+     "trigger_key": "slot_trigger_stun"
+    }
+   ]
+  },
+  "light": {
+   "tr": "Işık",
+   "order": 7,
+   "kind": "beam",
+   "element": "light",
+   "buy": "default",
+   "attack_s": 1.2,
+   "identity_tr": "Işın → kamaşma → delme → prizma → aydınlatma.",
+   "balance": {
+    "role": "damage",
+    "damage_stats": [
+     "hit"
+    ]
+   },
+   "grades": {
+    "1": {
+     "hit": 6.4
+    },
+    "2": {
+     "hit": 12.0,
+     "blind_dur": 2.0
+    },
+    "3": {
+     "hit": 22.0,
+     "pierce": 1
+    },
+    "4": {
+     "hit": 33.0,
+     "pierce": 2,
+     "prism": 2
+    },
+    "5": {
+     "hit": 72.0,
+     "lit": 0.15
+    }
+   },
+   "ops": {
+    "hit": {
+     "family": "Damage",
+     "element": "light",
+     "amount": "$hit"
+    },
+    "blind": {
+     "family": "ApplyStatus",
+     "status": "blind",
+     "pct": 0.3,
+     "dur": "$blind_dur",
+     "support_down": 0.15,
+     "control_resist_down": 0.2,
+     "slow_pct": 0.05
+    },
+    "pierce": {
+     "family": "Pierce",
+     "n": "$pierce",
+     "power": 0.6,
+     "directional": true,
+     "range": 2.5,
+     "width": 0.35
+    },
+    "prism": {
+     "family": "Fork",
+     "k": "$prism",
+     "range": 1.8,
+     "frac": 0.35,
+     "angle_split": true,
+     "spread_deg": 35.0
+    },
+    "lit": {
+     "family": "ApplyStatus",
+     "status": "lit",
+     "pct": "$lit",
+     "dur": 3
+    }
+   },
+   "abilities": [
+    {
+     "id": "light_beam",
+     "grade": 1,
+     "ops": [
+      "hit"
+     ],
+     "slot": "event",
+     "carrier": "projectile_hit",
+     "tr": "Işın",
+     "desc_tr": "Işın",
+     "source": "v4",
+     "vnext": {
+      "verb": "hit",
+      "trigger": "projectile_hit",
+      "operation": "hit",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "hit": {
+        "family": "Damage",
+        "element": "light",
+        "amount": "$hit"
+       }
+      }
+     }
+    },
+    {
+     "id": "dazzle",
+     "grade": 2,
+     "ops": [
+      "blind"
+     ],
+     "slot": "apply",
+     "carrier": "status_apply",
+     "tr": "Kamaşma",
+     "desc_tr": "Kamaşma",
+     "source": "v4",
+     "vnext": {
+      "verb": "accuracy_debuff",
+      "trigger": "status_apply",
+      "operation": "accuracy_debuff",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "AccuracyDebuff",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "blind": {
+        "family": "ApplyStatus",
+        "status": "blind",
+        "pct": 0.3,
+        "dur": "$blind_dur",
+        "support_down": 0.15,
+        "control_resist_down": 0.2,
+        "slow_pct": 0.05
+       }
+      }
+     }
+    },
+    {
+     "id": "pierce",
+     "grade": 3,
+     "ops": [
+      "pierce"
+     ],
+     "slot": "pierce",
+     "carrier": "retarget",
+     "tr": "Delme",
+     "desc_tr": "Delme",
+     "source": "v4",
+     "vnext": {
+      "verb": "pierce",
+      "trigger": "retarget",
+      "operation": "pierce",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "DirectionalPierce",
+      "requires": [
+       "target",
+       "direction"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "pierce": {
+        "family": "Pierce",
+        "n": "$pierce",
+        "power": 0.6,
+        "directional": true,
+        "range": 2.5,
+        "width": 0.35
+       }
+      }
+     }
+    },
+    {
+     "id": "prism",
+     "grade": 4,
+     "ops": [
+      "prism"
+     ],
+     "slot": "prism",
+     "carrier": "retarget",
+     "tr": "Prizma",
+     "desc_tr": "Prizma",
+     "source": "v4",
+     "vnext": {
+      "verb": "split_beam",
+      "trigger": "retarget",
+      "operation": "split_beam",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "AngleSplit",
+      "requires": [
+       "target",
+       "direction"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "prism": {
+        "family": "Fork",
+        "k": "$prism",
+        "range": 1.8,
+        "frac": 0.35,
+        "angle_split": true,
+        "spread_deg": 35.0
+       }
+      }
+     }
+    },
+    {
+     "id": "illuminate",
+     "grade": 5,
+     "ops": [
+      "lit"
+     ],
+     "slot": "lit",
+     "carrier": "status_apply",
+     "tr": "Aydınlatma",
+     "desc_tr": "Aydınlatma",
+     "source": "v4",
+     "vnext": {
+      "verb": "team_damage_mark",
+      "trigger": "status_apply",
+      "operation": "team_damage_mark",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "TeamVulnerability",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "lit": {
+        "family": "ApplyStatus",
+        "status": "lit",
+        "pct": "$lit",
+        "dur": 3
+       }
+      }
+     }
+    }
+   ]
+  },
+  "blood": {
+   "tr": "Kan",
+   "order": 8,
+   "kind": "projectile",
+   "element": "blood",
+   "buy": "default",
+   "identity_tr": "Kanama → yoğunluk → açık yara → yırtılma → atardamar bağı.",
+   "balance": {
+    "role": "dot",
+    "damage_stats": [
+     "per_tile",
+     "rupture"
+    ]
+   },
+   "grades": {
+    "1": {
+     "per_tile": 4.5,
+     "dur": 4.0,
+     "max_int": 2
+    },
+    "2": {
+     "per_tile": 9.0,
+     "dur": 4.5,
+     "max_int": 3
+    },
+    "3": {
+     "per_tile": 18.0,
+     "dur": 5.0,
+     "max_int": 4,
+     "wound_ext": 0.4
+    },
+    "4": {
+     "per_tile": 35.0,
+     "max_int": 4,
+     "rupture": 45.0
+    },
+    "5": {
+     "per_tile": 72.0,
+     "dur": 5.5,
+     "max_int": 5,
+     "rupture": 100.0,
+     "link_pct": 0.35
+    }
+   },
+   "ops": {
+    "bleed": {
+     "family": "ApplyStatus",
+     "status": "bleed",
+     "element": "blood",
+     "per_tile": "$per_tile",
+     "dur": "$dur",
+     "max_int": "$max_int",
+     "int_step": 0.25,
+     "wound_ext": "$wound_ext",
+     "rupture": "$rupture",
+     "link_pct": "$link_pct",
+     "link_range": 1.5
+    }
+   },
+   "abilities": [
+    {
+     "id": "bleed",
+     "grade": 1,
+     "ops": [
+      "bleed"
+     ],
+     "slot": "move",
+     "carrier": "movement",
+     "tr": "Kanama",
+     "desc_tr": "Kanama",
+     "source": "v4",
+     "vnext": {
+      "verb": "move_damage",
+      "trigger": "movement",
+      "operation": "move_damage",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "bleed": {
+        "family": "ApplyStatus",
+        "status": "bleed",
+        "element": "blood",
+        "per_tile": "$per_tile",
+        "dur": "$dur"
+       }
+      }
+     }
+    },
+    {
+     "id": "intensity",
+     "grade": 2,
+     "ops": [
+      "bleed"
+     ],
+     "slot": "threshold",
+     "carrier": "threshold",
+     "tr": "Yoğunluk",
+     "desc_tr": "Yoğunluk",
+     "source": "v4",
+     "vnext": {
+      "verb": "intensity",
+      "trigger": "threshold",
+      "operation": "intensity",
+      "anchor": "host_status",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "IntensityScaling",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "transform",
+      "patch": {
+       "max_int": "$max_int",
+       "int_step": 0.2
+      }
+     },
+     "trigger_key": "slot_trigger_bleed_cap"
+    },
+    {
+     "id": "open_wound",
+     "grade": 3,
+     "ops": [
+      "bleed"
+     ],
+     "slot": "wound",
+     "carrier": "movement",
+     "tr": "Açık Yara",
+     "desc_tr": "Açık Yara",
+     "source": "v4",
+     "vnext": {
+      "verb": "wound_extend",
+      "trigger": "movement",
+      "operation": "wound_extend",
+      "anchor": "host_status",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "MovementRefresh",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "transform",
+      "patch": {
+       "wound_ext": "$wound_ext"
+      }
+     }
+    },
+    {
+     "id": "rupture",
+     "grade": 4,
+     "ops": [
+      "bleed"
+     ],
+     "slot": "rupture",
+     "carrier": "impact_hit",
+     "tr": "Yırtılma",
+     "desc_tr": "Yırtılma",
+     "source": "v4",
+     "vnext": {
+      "verb": "threshold_burst",
+      "trigger": "impact_hit",
+      "operation": "threshold_burst",
+      "anchor": "host_status",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "CounterRupture",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "transform",
+      "patch": {
+       "rupture": "$rupture",
+       "rupture_every": 4
+      },
+      "counter_fallback": {
+       "family": "ThresholdCounter",
+       "counter_kind": "rupture",
+       "threshold": 3,
+       "burst": "$rupture",
+       "element": "@element"
+      }
+     }
+    },
+    {
+     "id": "arterial_link",
+     "grade": 5,
+     "ops": [
+      "bleed"
+     ],
+     "slot": "link",
+     "carrier": "retarget",
+     "tr": "Atardamar Bağı",
+     "desc_tr": "Atardamar Bağı",
+     "source": "v4",
+     "vnext": {
+      "verb": "linked_damage",
+      "trigger": "retarget",
+      "operation": "linked_damage",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "LinkedDamage",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "link": {
+        "family": "Link",
+        "pct": "$link_pct",
+        "range": 1.5,
+        "element": "@element"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "meteor": {
+   "tr": "Meteor",
+   "order": 9,
+   "kind": "meteor",
+   "element": "impact",
+   "buy": "summon",
+   "identity_tr": "Meteor düşüşü → krater → gök şarapneli → artçı halka → meteor yağmuru.",
+   "balance": {
+    "role": "area",
+    "damage_stats": [
+     "hit"
+    ]
+   },
+   "grades": {
+    "1": {
+     "hit": 17.0,
+     "period": 3.2,
+     "delay": 0.8
+    },
+    "2": {
+     "hit": 21.0,
+     "period": 3.1,
+     "area_r": 0.45
+    },
+    "3": {
+     "hit": 29.0,
+     "period": 2.0,
+     "area_r": 0.55,
+     "frags": 3
+    },
+    "4": {
+     "hit": 60.0,
+     "period": 1.8,
+     "area_r": 0.65,
+     "ring": 0.35
+    },
+    "5": {
+     "hit": 110.0,
+     "period": 1.6,
+     "area_r": 0.75,
+     "minis": 2
+    }
+   },
+   "ops": {
+    "call": {
+     "family": "MeteorCall",
+     "period": "$period",
+     "delay": "$delay"
+    },
+    "hit": {
+     "family": "Damage",
+     "element": "impact",
+     "amount": "$hit"
+    },
+    "area": {
+     "family": "AreaImpact",
+     "shape": "disc",
+     "r": "$area_r",
+     "frac": 0.6
+    },
+    "frags": {
+     "family": "SpawnFragments",
+     "n": "$frags",
+     "frac": 0.4,
+     "radial": true
+    },
+    "ring": {
+     "family": "ExpandingRing",
+     "delay": 0.7,
+     "r": 1.0,
+     "speed": 3.0,
+     "front_width": 0.35,
+     "frac": "$ring"
+    },
+    "shower": {
+     "family": "MultiImpact",
+     "n": "$minis",
+     "frac": 0.4,
+     "spread": 0.6
+    }
+   },
+   "abilities": [
+    {
+     "id": "meteor_strike",
+     "grade": 1,
+     "ops": [
+      "call",
+      "hit"
+     ],
+     "slot": "event",
+     "carrier": "impact_hit",
+     "tr": "Meteor Düşüşü",
+     "desc_tr": "Meteor Düşüşü",
+     "source": "v4",
+     "vnext": {
+      "verb": "spawn_meteor",
+      "trigger": "impact_hit",
+      "operation": "spawn_meteor",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "meteor": {
+        "family": "MeteorFall",
+        "n": 1,
+        "delay": "$delay",
+        "spread": 0.0,
+        "r": 0.65,
+        "frac": 1.0,
+        "impact": [
+         {
+          "family": "Damage",
+          "element": "impact",
+          "amount": "$hit"
+         }
+        ]
+       }
+      },
+      "owner": "meteor",
+      "owner_slot": "impact"
+     }
+    },
+    {
+     "id": "meteor_area",
+     "grade": 2,
+     "ops": [
+      "area"
+     ],
+     "slot": "area",
+     "carrier": "impact_area",
+     "tr": "Krater Darbesi",
+     "desc_tr": "Krater Darbesi",
+     "source": "v4",
+     "vnext": {
+      "verb": "impact_area",
+      "trigger": "impact_area",
+      "operation": "impact_area",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "PointImpactDisc",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "area": {
+        "family": "AreaImpact",
+        "shape": "disc",
+        "r": "$area_r",
+        "frac": 0.8
+       }
+      }
+     }
+    },
+    {
+     "id": "meteor_fragments",
+     "grade": 3,
+     "ops": [
+      "frags"
+     ],
+     "slot": "fragment",
+     "carrier": "retarget",
+     "tr": "Gök Şarapneli",
+     "desc_tr": "Gök Şarapneli",
+     "source": "v4",
+     "vnext": {
+      "verb": "radial_fragment",
+      "trigger": "retarget",
+      "operation": "radial_fragment",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "ImpactShards",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "frags": {
+        "family": "SpawnFragments",
+        "n": 3,
+        "frac": 1.4,
+        "radial": true
+       }
+      }
+     }
+    },
+    {
+     "id": "aftershock",
+     "grade": 4,
+     "ops": [
+      "ring"
+     ],
+     "slot": "ring",
+     "carrier": "impact_area",
+     "tr": "Artçı Halka",
+     "desc_tr": "Artçı Halka",
+     "source": "v4",
+     "vnext": {
+      "verb": "delay_ring",
+      "trigger": "impact_area",
+      "operation": "delay_ring",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "DelayedRing",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "ring": {
+        "family": "ExpandingRing",
+        "delay": 0.7,
+        "r": 1.25,
+        "speed": 3.0,
+        "front_width": 0.35,
+        "frac": 0.7
+       }
+      }
+     }
+    },
+    {
+     "id": "meteor_shower",
+     "grade": 5,
+     "ops": [
+      "shower"
+     ],
+     "slot": "mini",
+     "carrier": "impact_hit",
+     "tr": "Meteor Yağmuru",
+     "desc_tr": "Meteor Yağmuru",
+     "source": "v4",
+     "vnext": {
+      "verb": "meteor_shower",
+      "trigger": "impact_hit",
+      "operation": "meteor_shower",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "ScatteredImpacts",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "shower": {
+        "family": "ScatteredImpacts",
+        "n": 3,
+        "spread": 0.75,
+        "r": 0.45,
+        "delay": 0.25,
+        "stagger_s": 0.15,
+        "frac": 0.55
+       }
+      }
+     }
+    }
+   ]
+  },
+  "volcano": {
+   "tr": "Volkan",
+   "order": 10,
+   "kind": "volcano",
+   "element": "lava",
+   "buy": "summon",
+   "identity_tr": "Volkan çağrısı → lav sıçraması → çift püskürme → lav birikintisi → kızışan krater.",
+   "balance": {
+    "role": "summon",
+    "damage_stats": [
+     "lava",
+     "pool_dps"
+    ]
+   },
+   "grades": {
+    "1": {
+     "life": 6,
+     "lava": 25.0,
+     "period": 2.5,
+     "blobs": 1
+    },
+    "2": {
+     "life": 7,
+     "lava": 32.0,
+     "period": 2.3,
+     "splash_r": 0.35
+    },
+    "3": {
+     "life": 8,
+     "lava": 33.0,
+     "period": 2.1,
+     "blobs": 2
+    },
+    "4": {
+     "life": 10,
+     "lava": 51.0,
+     "period": 1.9,
+     "pool_dps": 10.0,
+     "pool_dur": 4.0
+    },
+    "5": {
+     "life": 12,
+     "lava": 80.0,
+     "period": 1.7,
+     "pool_dps": 16.0,
+     "ramp": 0.12
+    }
+   },
+   "ops": {
+    "summon": {
+     "family": "SummonVolcano",
+     "life": "$life",
+     "period": "$period",
+     "blobs": "$blobs",
+     "reach": 2.5,
+     "flight": 0.6,
+     "ramp": "$ramp",
+     "ramp_every": 2.0
+    },
+    "lava": {
+     "family": "Damage",
+     "element": "lava",
+     "amount": "$lava"
+    },
+    "splash": {
+     "family": "AreaImpact",
+     "shape": "splash",
+     "r": "$splash_r",
+     "max_targets": 3,
+     "frac": 0.6
+    },
+    "pool": {
+     "family": "CreateGroundField",
+     "kind": "lava_pool",
+     "r": 0.35,
+     "dur": "$pool_dur",
+     "native": [
+      {
+       "family": "Damage",
+       "element": "lava",
+       "amount": "$pool_dps"
+      }
+     ]
+    }
+   },
+   "abilities": [
+    {
+     "id": "lava_blob",
+     "grade": 1,
+     "ops": [
+      "summon",
+      "lava"
+     ],
+     "slot": "event",
+     "carrier": "entity_attack",
+     "tr": "Volkan Çağrısı",
+     "desc_tr": "Volkan Çağrısı",
+     "source": "v4",
+     "vnext": {
+      "verb": "spawn_volcano",
+      "trigger": "entity_attack",
+      "operation": "spawn_volcano",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "summon": {
+        "family": "SummonVolcano",
+        "life": "$life",
+        "period": "$period",
+        "blobs": "$blobs",
+        "reach": 2.5,
+        "flight": 0.6,
+        "attack": [
+         {
+          "family": "Damage",
+          "element": "lava",
+          "amount": "$lava"
+         }
+        ]
+       }
+      },
+      "owner": "summon",
+      "owner_slot": "attack"
+     },
+     "chain_verb": "lav topu düşmandan düşmana zıplayarak"
+    },
+    {
+     "id": "splash",
+     "grade": 2,
+     "ops": [
+      "splash"
+     ],
+     "slot": "area",
+     "carrier": "impact_area",
+     "tr": "Lav Sıçraması",
+     "desc_tr": "Lav Sıçraması",
+     "source": "v4",
+     "vnext": {
+      "verb": "splash",
+      "trigger": "impact_area",
+      "operation": "splash",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "LocalSplash",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "splash": {
+        "family": "AreaImpact",
+        "shape": "splash",
+        "r": "$splash_r",
+        "max_targets": 3,
+        "frac": 0.6
+       }
+      }
+     }
+    },
+    {
+     "id": "wide_eruption",
+     "grade": 3,
+     "ops": [
+      "summon"
+     ],
+     "slot": "extra_blobs",
+     "carrier": "entity_attack",
+     "tr": "Çift Püskürme",
+     "desc_tr": "Çift Püskürme",
+     "source": "v4",
+     "vnext": {
+      "verb": "volley",
+      "trigger": "entity_attack",
+      "operation": "volley",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "ParallelVolley",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "volley": {
+        "family": "Volley",
+        "n": 2,
+        "range": 2.0,
+        "frac": 0.65,
+        "carry_host": true
+       }
+      },
+      "summon_patch": {
+       "family": "SummonVolcano",
+       "params": {
+        "blobs": 2
+       }
+      }
+     },
+     "chain_verb": "ek toplar düşmandan düşmana zıplayarak"
+    },
+    {
+     "id": "lava_pool",
+     "grade": 4,
+     "ops": [
+      "pool"
+     ],
+     "slot": "field",
+     "carrier": "field",
+     "tr": "Lav Birikintisi",
+     "desc_tr": "Lav Birikintisi",
+     "source": "v4",
+     "vnext": {
+      "verb": "leave_field",
+      "trigger": "field",
+      "operation": "leave_field",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "StationaryField",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "pool": {
+        "family": "CreateGroundField",
+        "kind": "lava_pool",
+        "r": 0.45,
+        "dur": "$pool_dur",
+        "native": [
+         {
+          "family": "Damage",
+          "element": "@element",
+          "amount": "$pool_dps"
+         }
+        ],
+        "delivery": "event_position"
+       }
+      }
+     }
+    },
+    {
+     "id": "heating_crater",
+     "grade": 5,
+     "ops": [
+      "summon"
+     ],
+     "slot": "ramp",
+     "carrier": "entity_attack",
+     "tr": "Kızışan Krater",
+     "desc_tr": "Kızışan Krater",
+     "source": "v4",
+     "vnext": {
+      "verb": "ramp_attack_rate",
+      "trigger": "entity_attack",
+      "operation": "ramp_attack_rate",
+      "anchor": "host_status",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "CadenceRamp",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "transform",
+      "patch": {
+       "cadence_ramp": "$ramp",
+       "cadence_step_s": 2.0,
+       "cadence_cap": 0.6
+      },
+      "cadence_fallback": {
+       "family": "CadenceRamp",
+       "ramp": "$ramp",
+       "step_s": 2.0,
+       "cap": 0.6,
+       "dur": 4.0
+      },
+      "summon_patch": {
+       "family": "SummonVolcano",
+       "params": {
+        "ramp": "$ramp",
+        "ramp_every": 2.0
+       }
+      }
+     }
+    }
+   ]
+  },
+  "golem": {
+   "tr": "Golem",
+   "order": 11,
+   "kind": "golem",
+   "element": "physical",
+   "buy": "summon",
+   "identity_tr": "Golem çağrısı → taş deri → zemin darbesi → önleme → deprem adımı.",
+   "balance": {
+    "role": "summon",
+    "damage_stats": [
+     "punch"
+    ]
+   },
+   "grades": {
+    "1": {
+     "hp": 60,
+     "punch": 6.1,
+     "life": 10
+    },
+    "2": {
+     "hp": 75,
+     "punch": 13.6,
+     "life": 11,
+     "armor": 0.1
+    },
+    "3": {
+     "hp": 90,
+     "punch": 23.0,
+     "life": 12,
+     "armor": 0.15,
+     "slam_r": 0.7,
+     "slam_every": 2
+    },
+    "4": {
+     "hp": 110,
+     "punch": 47.0,
+     "life": 14,
+     "armor": 0.2,
+     "intercept": 0.4
+    },
+    "5": {
+     "hp": 135,
+     "punch": 85.0,
+     "life": 15,
+     "armor": 0.25,
+     "quake": 1.0
+    }
+   },
+   "ops": {
+    "summon": {
+     "family": "SummonGolem",
+     "hp": "$hp",
+     "life": "$life",
+     "attack_s": 1.0,
+     "speed": 1.5,
+     "slam_r": "$slam_r",
+     "slam_every": "$slam_every",
+     "slam_grounded_only": true,
+     "slam_stagger_dur": 0.25,
+     "intercept": "$intercept",
+     "quake": "$quake"
+    },
+    "punch": {
+     "family": "Damage",
+     "element": "physical",
+     "amount": "$punch"
+    },
+    "armor": {
+     "family": "ModifyIncomingDamage",
+     "pct": "$armor"
+    }
+   },
+   "abilities": [
+    {
+     "id": "golem_punch",
+     "grade": 1,
+     "ops": [
+      "summon",
+      "punch"
+     ],
+     "slot": "event",
+     "carrier": "entity_attack",
+     "tr": "Golem Çağrısı",
+     "desc_tr": "Golem Çağrısı",
+     "source": "v4",
+     "vnext": {
+      "verb": "spawn_golem",
+      "trigger": "entity_attack",
+      "operation": "spawn_golem",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "summon": {
+        "family": "SummonGolem",
+        "hp": "$hp",
+        "life": "$life",
+        "attack_s": 1.0,
+        "speed": 1.8,
+        "slam_r": "$slam_r",
+        "slam_every": "$slam_every",
+        "slam_grounded_only": true,
+        "slam_stagger_dur": 0.25,
+        "attack": [
+         {
+          "family": "Damage",
+          "element": "physical",
+          "amount": "$punch"
+         }
+        ]
+       }
+      },
+      "owner": "summon",
+      "owner_slot": "attack"
+     },
+     "chain_verb": "yumruk şok dalgası yandakine geçerek"
+    },
+    {
+     "id": "stone_skin",
+     "grade": 2,
+     "ops": [
+      "armor"
+     ],
+     "slot": "defense",
+     "carrier": "defense",
+     "tr": "Taş Deri",
+     "desc_tr": "Taş Deri",
+     "source": "v4",
+     "vnext": {
+      "verb": "guard",
+      "trigger": "defense",
+      "operation": "guard",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "DefensiveGuard",
+      "requires": [
+       "ally_anchor"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "guard": {
+        "family": "Guard",
+        "pct": "$armor",
+        "dur": 3.0,
+        "ally_only": true
+       }
+      },
+      "summon_patch": {
+       "family": "SummonGolem",
+       "incoming": {
+        "family": "ModifyIncomingDamage",
+        "pct": "$armor"
+       }
+      }
+     }
+    },
+    {
+     "id": "ground_slam",
+     "grade": 3,
+     "ops": [
+      "summon"
+     ],
+     "slot": "slam",
+     "carrier": "impact_area",
+     "tr": "Zemin Darbesi",
+     "desc_tr": "Zemin Darbesi",
+     "source": "v4",
+     "vnext": {
+      "verb": "slam",
+      "trigger": "impact_area",
+      "operation": "slam",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "GroundedShockwave",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "slam": {
+        "family": "AreaImpact",
+        "shape": "ground_slam",
+        "grounded_only": true,
+        "every": 2,
+        "every_scope": "node",
+        "r": "$slam_r",
+        "frac": 0.8,
+        "stagger_dur": 0.25
+       }
+      },
+      "summon_patch": {
+       "family": "SummonGolem",
+       "params": {
+        "slam_r": "$slam_r",
+        "slam_every": 2,
+        "slam_grounded_only": true,
+        "slam_stagger_dur": 0.25
+       }
+      }
+     }
+    },
+    {
+     "id": "intercept",
+     "grade": 4,
+     "ops": [
+      "summon"
+     ],
+     "slot": "intercept",
+     "carrier": "field",
+     "tr": "Önleme",
+     "desc_tr": "Önleme",
+     "source": "v4",
+     "vnext": {
+      "verb": "intercept",
+      "trigger": "field",
+      "operation": "intercept",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "AllyIntercept",
+      "requires": [
+       "ally_anchor"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "intercept": {
+        "family": "Intercept",
+        "r": 0.8,
+        "dur": 2.5,
+        "hold_dur": "$intercept",
+        "ally_only": true
+       }
+      },
+      "summon_patch": {
+       "family": "SummonGolem",
+       "params": {
+        "intercept": "$intercept"
+       }
+      }
+     }
+    },
+    {
+     "id": "quake_step",
+     "grade": 5,
+     "ops": [
+      "summon"
+     ],
+     "slot": "quake",
+     "carrier": "impact_area",
+     "tr": "Deprem Adımı",
+     "desc_tr": "Deprem Adımı",
+     "source": "v4",
+     "vnext": {
+      "verb": "traveling_wave",
+      "trigger": "impact_area",
+      "operation": "traveling_wave",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "PropagatingWave",
+      "requires": [
+       "world_position",
+       "direction"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "quake": {
+        "family": "TravelingWave",
+        "shape": "strip",
+        "length": 1.6,
+        "width": 0.45,
+        "speed": 3.2,
+        "front_width": 0.35,
+        "frac": 0.6
+       }
+      }
+     }
+    }
+   ]
+  },
+  "hive": {
+   "tr": "Kovan",
+   "order": 12,
+   "kind": "hive",
+   "element": "physical",
+   "buy": "summon",
+   "identity_tr": "Kovan çağrısı → üreme → sürü odağı → sürü aktarımı → ana kovan.",
+   "balance": {
+    "role": "summon",
+    "damage_stats": [
+     "bite"
+    ]
+   },
+   "grades": {
+    "1": {
+     "life": 10,
+     "bite": 4.2,
+     "beetles": 2
+    },
+    "2": {
+     "life": 11,
+     "bite": 8.2,
+     "brood": 1
+    },
+    "3": {
+     "life": 12,
+     "bite": 11.6,
+     "beetles": 3,
+     "focus": 1
+    },
+    "4": {
+     "life": 14,
+     "bite": 16.5,
+     "beetles": 4,
+     "relay": 1
+    },
+    "5": {
+     "life": 16,
+     "bite": 25.0,
+     "beetles": 5,
+     "mother": 0.85,
+     "mother_speed": 0.15
+    }
+   },
+   "ops": {
+    "summon": {
+     "family": "SummonHive",
+     "life": "$life",
+     "beetles": "$beetles",
+     "spawn_s": 1.5,
+     "bite_s": 1.0,
+     "speed": 2.5,
+     "brood": "$brood",
+     "focus": "$focus",
+     "relay": "$relay",
+     "mother": "$mother"
+    },
+    "bite": {
+     "family": "Damage",
+     "element": "physical",
+     "amount": "$bite"
+    }
+   },
+   "abilities": [
+    {
+     "id": "beetle_bite",
+     "grade": 1,
+     "ops": [
+      "summon",
+      "bite"
+     ],
+     "slot": "event",
+     "carrier": "entity_attack",
+     "tr": "Kovan Çağrısı",
+     "desc_tr": "Kovan Çağrısı",
+     "source": "v4",
+     "vnext": {
+      "verb": "spawn_hive",
+      "trigger": "entity_attack",
+      "operation": "spawn_hive",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "summon": {
+        "family": "SummonHive",
+        "life": "$life",
+        "beetles": "$beetles",
+        "spawn_s": 1.5,
+        "bite_s": 1.0,
+        "speed": 2.5,
+        "attack": [
+         {
+          "family": "Damage",
+          "element": "physical",
+          "amount": "$bite"
+         }
+        ]
+       }
+      },
+      "owner": "summon",
+      "owner_slot": "attack"
+     },
+     "chain_verb": "ısırık yandakine sıçrayarak"
+    },
+    {
+     "id": "brood",
+     "grade": 2,
+     "ops": [
+      "summon"
+     ],
+     "slot": "birth",
+     "carrier": "spawn",
+     "tr": "Üreme",
+     "desc_tr": "Üreme",
+     "source": "v4",
+     "vnext": {
+      "verb": "reproduce",
+      "trigger": "spawn",
+      "operation": "reproduce",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "OnKillOffspringEvent",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "brood": {
+        "family": "OnKill",
+        "child_event": true,
+        "range": 1.5,
+        "frac": 0.8
+       }
+      },
+      "summon_patch": {
+       "family": "SummonHive",
+       "params": {
+        "brood": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "swarm_focus",
+     "grade": 3,
+     "ops": [
+      "summon"
+     ],
+     "slot": "mark",
+     "carrier": "mark",
+     "tr": "Sürü Odağı",
+     "desc_tr": "Sürü Odağı",
+     "source": "v4",
+     "vnext": {
+      "verb": "focus",
+      "trigger": "mark",
+      "operation": "focus",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "FocusTarget",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "focus": {
+        "family": "ApplyStatus",
+        "status": "focus",
+        "dur": 3.0
+       }
+      },
+      "summon_patch": {
+       "family": "SummonHive",
+       "params": {
+        "focus": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "swarm_relay",
+     "grade": 4,
+     "ops": [
+      "summon"
+     ],
+     "slot": "relay",
+     "carrier": "entity_attack",
+     "tr": "Sürü Aktarımı",
+     "desc_tr": "Sürü Aktarımı",
+     "source": "v4",
+     "vnext": {
+      "verb": "relay",
+      "trigger": "entity_attack",
+      "operation": "relay",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "RelayNetwork",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "relay": {
+        "family": "Relay",
+        "range": 2.5,
+        "network_ttl": 4.0,
+        "frac": 0.75
+       }
+      },
+      "summon_patch": {
+       "family": "SummonHive",
+       "params": {
+        "relay": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "mother_hive",
+     "grade": 5,
+     "ops": [
+      "summon"
+     ],
+     "slot": "command",
+     "carrier": "status_apply",
+     "tr": "Ana Kovan",
+     "desc_tr": "Ana Kovan",
+     "source": "v4",
+     "vnext": {
+      "verb": "spawn_support",
+      "trigger": "status_apply",
+      "operation": "spawn_support",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "AllySupportAura",
+      "requires": [
+       "ally_anchor"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "command": {
+        "family": "Aura",
+        "r": 1.5,
+        "dur": 3.0,
+        "mult": "$mother",
+        "ally_only": true,
+        "dedupe_by_uid": true
+       }
+      },
+      "summon_patch": {
+       "family": "SummonHive",
+       "params": {
+        "mother": "$mother"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "mana": {
+   "tr": "Mana",
+   "order": 13,
+   "kind": "projectile",
+   "element": "arcane",
+   "buy": "default",
+   "attack_s": 1.4,
+   "identity_tr": "Mana sifonu → hasat vuruşu → mana işareti → mana yankısı → kristalleşme.",
+   "balance": {
+    "role": "economy",
+    "damage_stats": [
+     "hit"
+    ]
+   },
+   "grades": {
+    "1": {
+     "hit": 5.0,
+     "siphon": 0.2,
+     "income_cap": 3
+    },
+    "2": {
+     "hit": 11.0,
+     "siphon": 0.23,
+     "harvest": 2.0,
+     "income_cap": 5
+    },
+    "3": {
+     "hit": 24.0,
+     "siphon": 0.26,
+     "mark_pct": 0.1,
+     "mark_dur": 4,
+     "income_cap": 10
+    },
+    "4": {
+     "hit": 52.0,
+     "siphon": 0.47,
+     "mark_pct": 0.15,
+     "echo": 2,
+     "income_cap": 21.5
+    },
+    "5": {
+     "hit": 115.0,
+     "siphon": 0.53,
+     "mark_pct": 0.2,
+     "crystal": 0.2,
+     "income_cap": 26
+    }
+   },
+   "ops": {
+    "hit": {
+     "family": "Damage",
+     "element": "arcane",
+     "amount": "$hit"
+    },
+    "siphon": {
+     "family": "ManaSiphon",
+     "siphon": "$siphon"
+    },
+    "harvest": {
+     "family": "ApplyStatus",
+     "status": "harvest",
+     "dur": 3.0,
+     "mana": "$harvest"
+    },
+    "mark": {
+     "family": "ApplyStatus",
+     "status": "mana_mark",
+     "mark_pct": "$mark_pct",
+     "r": 1.0,
+     "dur": "$mark_dur",
+     "echo_n": "$echo",
+     "echo_range": 1.2,
+     "echo_fresh": true,
+     "crystal_chance": "$crystal"
+    }
+   },
+   "abilities": [
+    {
+     "id": "mana_siphon",
+     "grade": 1,
+     "ops": [
+      "hit",
+      "siphon"
+     ],
+     "slot": "event",
+     "carrier": "projectile_hit",
+     "tr": "Mana Sifonu",
+     "desc_tr": "Mana Sifonu",
+     "source": "v4",
+     "vnext": {
+      "verb": "siphon_actual_damage",
+      "trigger": "projectile_hit",
+      "operation": "siphon_actual_damage",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "siphon": {
+        "family": "ManaSiphon",
+        "siphon": "$siphon"
+       }
+      }
+     }
+    },
+    {
+     "id": "harvest",
+     "grade": 2,
+     "ops": [
+      "harvest"
+     ],
+     "slot": "harvest",
+     "carrier": "status_apply",
+     "tr": "Hasat Vuruşu",
+     "desc_tr": "Hasat Vuruşu",
+     "source": "v4",
+     "vnext": {
+      "verb": "mark_on_hit",
+      "trigger": "status_apply",
+      "operation": "mark_on_hit",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "NextRealDamagePayout",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "harvest": {
+        "family": "ApplyStatus",
+        "status": "harvest",
+        "dur": 3.0,
+        "mana": "$harvest"
+       }
+      }
+     }
+    },
+    {
+     "id": "mana_mark",
+     "grade": 3,
+     "ops": [
+      "mark"
+     ],
+     "slot": "mark",
+     "carrier": "status_apply",
+     "tr": "Mana İşareti",
+     "desc_tr": "Mana İşareti",
+     "source": "v4",
+     "vnext": {
+      "verb": "shared_damage_mark",
+      "trigger": "status_apply",
+      "operation": "shared_damage_mark",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "NearbyDamagePayout",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "mark": {
+        "family": "ApplyStatus",
+        "status": "mana_mark",
+        "mark_pct": "$mark_pct",
+        "r": 1.0,
+        "dur": "$mark_dur"
+       }
+      }
+     }
+    },
+    {
+     "id": "mana_echo",
+     "grade": 4,
+     "ops": [
+      "mark"
+     ],
+     "slot": "echo",
+     "carrier": "death",
+     "tr": "Mana Yankısı",
+     "desc_tr": "Mana Yankısı",
+     "source": "v4",
+     "vnext": {
+      "verb": "spread_mark",
+      "trigger": "death",
+      "operation": "spread_mark",
+      "anchor": "host_status",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "DeathMarkEcho",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "transform",
+      "patch": {
+       "echo_n": "$echo",
+       "echo_range": 1.2,
+       "echo_fresh": true
+      },
+      "adapter": "micro_mark"
+     }
+    },
+    {
+     "id": "crystallize",
+     "grade": 5,
+     "ops": [
+      "mark"
+     ],
+     "slot": "crystal",
+     "carrier": "death",
+     "tr": "Kristalleşme",
+     "desc_tr": "Kristalleşme",
+     "source": "v4",
+     "vnext": {
+      "verb": "mana_stone",
+      "trigger": "death",
+      "operation": "mana_stone",
+      "anchor": "host_status",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "DeathResourceContribution",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "transform",
+      "patch": {
+       "crystal_chance": "$crystal"
+      },
+      "adapter": "micro_mark"
+     },
+     "trigger_key": "slot_trigger_crystal_death"
+    }
+   ]
+  },
+  "wind": {
+   "tr": "Rüzgâr",
+   "order": 14,
+   "kind": "projectile",
+   "element": "wind",
+   "buy": "default",
+   "attack_s": 1.5,
+   "identity_tr": "Hava kesiği → kavuşma → ters akım → rüzgâr tüneli → hortum.",
+   "balance": {
+    "role": "control",
+    "damage_stats": [
+     "hit"
+    ],
+    "provisional": true
+   },
+   "grades": {
+    "1": {
+     "hit": 4.8
+    },
+    "2": {
+     "hit": 8.0,
+     "gather_radius": 0.8,
+     "gather_dist": 0.22
+    },
+    "3": {
+     "hit": 16.0,
+     "gather_radius": 0.9,
+     "gather_dist": 0.26,
+     "current_radius": 0.7,
+     "current_dist": 0.1,
+     "current_dur": 1.5,
+     "current_tick_s": 0.5
+    },
+    "4": {
+     "hit": 30.0,
+     "gather_radius": 1.0,
+     "gather_dist": 0.3,
+     "current_radius": 0.8,
+     "current_dist": 0.12,
+     "stream_length": 1.6,
+     "stream_speed": 2.0,
+     "stream_front_width": 0.15,
+     "stream_frac": 0.3
+    },
+    "5": {
+     "hit": 60.0,
+     "gather_radius": 1.1,
+     "gather_dist": 0.34,
+     "current_radius": 0.9,
+     "current_dist": 0.14,
+     "current_dur": 2.0,
+     "stream_length": 2.0,
+     "stream_frac": 0.35,
+     "vortex_radius": 1.1,
+     "vortex_dist": 0.1,
+     "vortex_dur": 2.0,
+     "vortex_tick_s": 0.5,
+     "vortex_frac": 0.15
+    }
+   },
+   "ops": {
+    "hit": {
+     "family": "Damage",
+     "element": "wind",
+     "amount": "$hit"
+    },
+    "gather": {
+     "family": "PathGather",
+     "element": "wind",
+     "route_radius": "$gather_radius",
+     "dist": "$gather_dist",
+     "anchor": "event_progress",
+     "exclude_seed": true,
+     "carry_host": false
+    },
+    "current": {
+     "family": "CreateGroundField",
+     "element": "wind",
+     "kind": "route_current",
+     "shape": "route_band",
+     "r": "$current_radius",
+     "route_radius": "$current_radius",
+     "dur": "$current_dur",
+     "tick_interval": "$current_tick_s",
+     "tick_slot": "current",
+     "route_flow": {
+      "mode": "rewind",
+      "dist": "$current_dist"
+     },
+     "carry_host": false,
+     "native": []
+    },
+    "stream": {
+     "family": "PathStream",
+     "element": "wind",
+     "length": "$stream_length",
+     "speed": "$stream_speed",
+     "front_width": "$stream_front_width",
+     "direction": -1,
+     "frac": "$stream_frac",
+     "carry_host": true
+    },
+    "vortex": {
+     "family": "CreateGroundField",
+     "element": "wind",
+     "kind": "route_vortex",
+     "shape": "route_band",
+     "r": "$vortex_radius",
+     "route_radius": "$vortex_radius",
+     "dur": "$vortex_dur",
+     "tick_interval": "$vortex_tick_s",
+     "tick_slot": "vortex",
+     "route_flow": {
+      "mode": "converge",
+      "dist": "$vortex_dist"
+     },
+     "carry_host": true,
+     "frac": "$vortex_frac",
+     "native": []
+    }
+   },
+   "abilities": [
+    {
+     "id": "wind_hit",
+     "grade": 1,
+     "ops": [
+      "hit"
+     ],
+     "slot": "event",
+     "carrier": "projectile_hit",
+     "tr": "Hava Kesiği",
+     "desc_tr": "Hava Kesiği",
+     "source": "v4",
+     "vnext": {
+      "verb": "hit",
+      "trigger": "projectile_hit",
+      "operation": "hit",
+      "anchor": "event_target",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "native_attack",
+      "operator": "InvokeNativeAttack",
+      "requires": [
+       "target"
+      ]
+     },
+     "graft": {
+      "mode": "native_attack",
+      "ops": {
+       "hit": {
+        "family": "Damage",
+        "element": "wind",
+        "amount": "$hit"
+       }
+      }
+     },
+     "trigger_key": "slot_trigger_wind_hit"
+    },
+    {
+     "id": "confluence",
+     "grade": 2,
+     "ops": [
+      "gather"
+     ],
+     "slot": "gather",
+     "carrier": "forced_move",
+     "tr": "Kavuşma",
+     "desc_tr": "Kavuşma",
+     "source": "v4",
+     "vnext": {
+      "verb": "path_gather",
+      "trigger": "forced_move",
+      "operation": "path_gather",
+      "anchor": "event_progress",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "PathGather",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "gather": {
+        "family": "PathGather",
+        "element": "@element",
+        "route_radius": "$gather_radius",
+        "dist": "$gather_dist",
+        "anchor": "event_progress",
+        "exclude_seed": true,
+        "carry_host": false,
+        "delivery": "event_position"
+       }
+      }
+     },
+     "trigger_key": "slot_trigger_confluence"
+    },
+    {
+     "id": "countercurrent",
+     "grade": 3,
+     "ops": [
+      "current"
+     ],
+     "slot": "current",
+     "carrier": "field",
+     "tr": "Ters Akım",
+     "desc_tr": "Ters Akım",
+     "source": "v4",
+     "vnext": {
+      "verb": "route_current",
+      "trigger": "field",
+      "operation": "route_current",
+      "anchor": "event_progress",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "CreateField",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "current": {
+        "family": "CreateGroundField",
+        "element": "@element",
+        "kind": "route_current",
+        "shape": "route_band",
+        "r": "$current_radius",
+        "route_radius": "$current_radius",
+        "dur": "$current_dur",
+        "tick_interval": "$current_tick_s",
+        "tick_slot": "current",
+        "route_flow": {
+         "mode": "rewind",
+         "dist": "$current_dist"
+        },
+        "carry_host": false,
+        "native": [],
+        "delivery": "event_position"
+       }
+      }
+     },
+     "trigger_key": "slot_trigger_countercurrent"
+    },
+    {
+     "id": "wind_tunnel",
+     "grade": 4,
+     "ops": [
+      "stream"
+     ],
+     "slot": "pass",
+     "carrier": "retarget",
+     "tr": "Rüzgâr Tüneli",
+     "desc_tr": "Rüzgâr Tüneli",
+     "source": "v4",
+     "vnext": {
+      "verb": "path_stream",
+      "trigger": "retarget",
+      "operation": "path_stream",
+      "anchor": "event_progress",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "PathStream",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "stream": {
+        "family": "PathStream",
+        "element": "@element",
+        "length": "$stream_length",
+        "speed": "$stream_speed",
+        "front_width": "$stream_front_width",
+        "direction": -1,
+        "frac": "$stream_frac",
+        "carry_host": true,
+        "delivery": "event_position"
+       }
+      }
+     },
+     "trigger_key": "slot_trigger_wind_tunnel"
+    },
+    {
+     "id": "vortex",
+     "grade": 5,
+     "ops": [
+      "vortex"
+     ],
+     "slot": "vortex",
+     "carrier": "field",
+     "tr": "Hortum",
+     "desc_tr": "Hortum",
+     "source": "v4",
+     "vnext": {
+      "verb": "route_vortex",
+      "trigger": "field",
+      "operation": "route_vortex",
+      "anchor": "event_progress",
+      "inherit": [
+       "element",
+       "target",
+       "position",
+       "owner",
+       "lineage"
+      ],
+      "native_trigger": ""
+     },
+     "v4": {
+      "craft_mode": "mechanic_fusion",
+      "operator": "CreateField",
+      "requires": [
+       "world_position"
+      ]
+     },
+     "graft": {
+      "mode": "add",
+      "ops": {
+       "vortex": {
+        "family": "CreateGroundField",
+        "element": "@element",
+        "kind": "route_vortex",
+        "shape": "route_band",
+        "r": "$vortex_radius",
+        "route_radius": "$vortex_radius",
+        "dur": "$vortex_dur",
+        "tick_interval": "$vortex_tick_s",
+        "tick_slot": "vortex",
+        "route_flow": {
+         "mode": "converge",
+         "dist": "$vortex_dist"
+        },
+        "carry_host": true,
+        "frac": "$vortex_frac",
+        "native": [],
+        "delivery": "event_position"
+       }
+      }
+     },
+     "trigger_key": "slot_trigger_vortex"
+    }
+   ]
+  }
+ },
+ "balance": {
+  "g1_dps": 4.5,
+  "per_grade": 1.5,
+  "roles": {
+   "damage": 1.0,
+   "area": 1.0,
+   "dot": 1.0,
+   "summon": 1.0,
+   "control": 0.6,
+   "economy": 0.5
+  },
+  "method": "AP round 2 candidate: shared grade growth 1.22^5, family hit shape, separately measured ticks/fields/control. Values provisional pending intent checks; no campaign ramp.",
+  "why": "A grade-up costs two runes of the grade below, towers are limited by mana stone, so each grade must feel ~1.5x stronger per tower."
+ },
+ "graft_everywhere": {
+  "note": "V4: every donor mechanic adapts via typed capabilities and universal adapters (vnext.adapters + v4). No pair-specific code.",
+  "attack_families": []
+ },
+ "waves": {
+  "mix_release": {
+   "enabled": true,
+   "at": 0.6,
+   "meet": [
+    0.2,
+    0.95
+   ],
+   "fast_ratio": 1.15,
+   "note": "Quality pass 2026-11-27 (contract §6): fast units (speed >= fast_ratio x normal) are spread evenly through the army order and each is held back so it meets its own place in the normal army at a meeting point of its path — v2 (final polish 2026-11-27): meeting points spread over `meet` [lo, hi] (stratified, seeded shuffle; `at` = the single-point v1 fallback); counts, kinds, HP, rewards unchanged (scripts/game.gd spread_fast / mix_release_plan). Absent or enabled=false = the old burst release."
+  },
+  "note": "AP/AN9: kind totals use the pattern and scale.enemy_count; one camp owns five whole waves, contiguous kind ranks, no pack pauses. packs only supplies maximum release cadence.",
+  "packs": [
+   [
+    1,
+    3,
+    0.22,
+    2.55
+   ],
+   [
+    4,
+    4,
+    0.2,
+    3.4
+   ],
+   [
+    7,
+    6,
+    0.18,
+    5.1
+   ],
+   [
+    11,
+    8,
+    0.15,
+    6.8
+   ]
+  ],
+  "pattern": [
+   "normal",
+   "normal",
+   "normal",
+   "fast",
+   "brute"
+  ],
+  "hp_base": 22.4,
+  "hp_growth": 1.1761,
+  "initial_hp_mult": 1.09,
+  "army": {
+   "camp_patterns": [
+    {
+     "base_count": 1,
+     "per_wave_count": 1,
+     "max_count": 8
+    },
+    {
+     "sequence": [
+      "fast",
+      "fast",
+      "fast",
+      "fast",
+      "normal",
+      "brute"
+     ],
+     "cadence": 0.12,
+     "base_count": 12,
+     "per_wave_count": 2,
+     "max_count": 46
+    },
+    {
+     "sequence": [
+      "brute",
+      "normal",
+      "brute",
+      "fast",
+      "brute",
+      "normal",
+      "brute",
+      "fast",
+      "support"
+     ],
+     "cadence": 0.18,
+     "base_count": 12,
+     "per_wave_count": 3,
+     "max_count": 60,
+     "formation": "sequence"
+    },
+    {
+     "sequence": [
+      "fast",
+      "brute",
+      "normal",
+      "fast",
+      "fast",
+      "brute",
+      "normal",
+      "fast",
+      "support"
+     ],
+     "cadence": 0.15,
+     "formation": "sequence"
+    },
+    {
+     "sequence": [
+      "brute",
+      "brute",
+      "fast",
+      "normal",
+      "brute",
+      "brute",
+      "fast",
+      "normal",
+      "support"
+     ],
+     "cadence": 0.24,
+     "formation": "sequence"
+    },
+    {
+     "sequence": [
+      "normal",
+      "fast",
+      "brute",
+      "fast",
+      "brute",
+      "normal",
+      "fast",
+      "brute",
+      "fast",
+      "brute",
+      "support"
+     ],
+     "cadence": 0.3,
+     "gap_cap": 0.3,
+     "formation": "sequence"
+    }
+   ]
+  },
+  "manual_start": true,
+  "combat_lock": true,
+  "loop_note": "Gameplay V2 D1-D3 (2026-12-01): unlimited preparation, waves start only on the player's command, combat is read-only (game.can_act).",
+  "per_type_scaling": true,
+  "use_camp_templates": true,
+  "enemy_system_v2": true,
+  "camp_templates": [
+   {
+    "camp": 1,
+    "weights": {
+     "normal": 1
+    },
+    "caps": {
+     "mage": 0,
+     "shielded": 0,
+     "support": 0
+    },
+    "threat_per_wave": [
+     1.9,
+     2.85,
+     5,
+     8,
+     24
+    ],
+    "min_wave": {},
+    "wave_overrides": [
+     {
+      "weights": {
+       "normal": 1
+      }
+     },
+     {
+      "weights": {
+       "normal": 1
+      }
+     },
+     {
+      "weights": {
+       "normal": 4,
+       "fast": 1
+      }
+     },
+     {
+      "weights": {
+       "normal": 4,
+       "brute": 1
+      }
+     },
+     {
+      "weights": {
+       "normal": 1
+      }
+     }
+    ]
+   },
+   {
+    "camp": 2,
+    "weights": {
+     "normal": 3,
+     "fast": 6,
+     "brute": 1,
+     "mage": 1
+    },
+    "caps": {
+     "mage": 1,
+     "shielded": 0,
+     "support": 0
+    },
+    "threat_per_wave": [
+     30,
+     35,
+     40,
+     45,
+     68
+    ],
+    "min_wave": {
+     "mage": 9
+    },
+    "minimum": {
+     "mage": 1
+    }
+   },
+   {
+    "camp": 3,
+    "weights": {
+     "normal": 4,
+     "fast": 3,
+     "brute": 2,
+     "shielded": 1
+    },
+    "caps": {
+     "mage": 0,
+     "shielded": 2,
+     "support": 0
+    },
+    "threat_per_wave": [
+     70,
+     77,
+     84,
+     91,
+     120
+    ],
+    "min_wave": {},
+    "minimum": {
+     "shielded": 1
+    }
+   },
+   {
+    "camp": 4,
+    "weights": {
+     "normal": 4,
+     "fast": 3,
+     "brute": 2,
+     "support": 1
+    },
+    "caps": {
+     "mage": 0,
+     "shielded": 0,
+     "support": 2
+    },
+    "threat_per_wave": [
+     94,
+     102,
+     110,
+     118,
+     150
+    ],
+    "min_wave": {},
+    "minimum": {
+     "support": 1
+    }
+   },
+   {
+    "camp": 5,
+    "weights": {
+     "normal": 3,
+     "fast": 3,
+     "brute": 3,
+     "mage": 1,
+     "shielded": 1,
+     "support": 1
+    },
+    "caps": {
+     "mage": 2,
+     "shielded": 2,
+     "support": 2
+    },
+    "threat_per_wave": [
+     140,
+     154,
+     168,
+     182,
+     227
+    ],
+    "min_wave": {},
+    "wave_overrides": [
+     {
+      "caps": {
+       "mage": 2,
+       "shielded": 2,
+       "support": 0
+      },
+      "minimum": {
+       "mage": 1,
+       "shielded": 1
+      }
+     },
+     {
+      "caps": {
+       "mage": 2,
+       "shielded": 2,
+       "support": 0
+      },
+      "minimum": {
+       "mage": 1,
+       "shielded": 1
+      }
+     },
+     {
+      "caps": {
+       "mage": 0,
+       "shielded": 2,
+       "support": 2
+      },
+      "minimum": {
+       "shielded": 1,
+       "support": 1
+      }
+     },
+     {
+      "caps": {
+       "mage": 0,
+       "shielded": 2,
+       "support": 2
+      },
+      "minimum": {
+       "shielded": 1,
+       "support": 1
+      }
+     },
+     {
+      "caps": {
+       "mage": 2,
+       "shielded": 0,
+       "support": 2
+      },
+      "minimum": {
+       "mage": 1,
+       "support": 1
+      }
+     }
+    ]
+   },
+   {
+    "camp": 6,
+    "weights": {
+     "normal": 2,
+     "fast": 3,
+     "brute": 4,
+     "mage": 1,
+     "shielded": 1,
+     "support": 1
+    },
+    "caps": {
+     "mage": 2,
+     "shielded": 3,
+     "support": 2
+    },
+    "threat_per_wave": [
+     216,
+     237,
+     258,
+     279,
+     339
+    ],
+    "min_wave": {},
+    "minimum": {
+     "mage": 1,
+     "shielded": 1,
+     "support": 1
+    }
+   }
+  ],
+  "hp_curve": {
+   "mode": "table",
+   "mult": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.15,
+    1.4,
+    1.19,
+    1.9,
+    2.03,
+    1.94,
+    1.95,
+    1.79,
+    1.89,
+    1.71,
+    1.66,
+    1.62,
+    1.49,
+    1.53,
+    1.44,
+    1.47,
+    1.37,
+    1.18
+   ],
+   "note": "BA18 balance model (docs/research/balance_v1/BALANCE_MODEL.md): multiplier on hp_base*hp_growth^(n-1) per local wave n (all maps). W1-12 unchanged (no early deaths measured); W13-23 a gentle diagonal to novice capacity (dies ~W23-26); W23-30 a wall to log D - 4 log n = 1.65 so finishing map 1 is luck for average/expert bots (capacity lower bound 1.5)."
+  },
+  "hp_growth_note": "vNext (2026-11-09): enemy HP growth per wave = vNext grade budget growth per camp^(1/5); was 1.22 (pre-vNext grade curve x2.7 per camp). Provisional, measured in docs/research/vnext_balance/."
+ },
+ "scale": {
+  "note": "AP round 2 candidate: retain crowd count 2.25 and HP .4466667, attack x2 and hit .25; shared 1.22^5 grade curve with family-shaped hits and DoTs. Python omits runtime scale. No campaign ramp.",
+  "attack_speed": 2,
+  "hit_damage": 0.25,
+  "enemy_count": 2.25,
+  "enemy_hp": 0.446666666666667
+ },
+ "event_phases": {
+  "order": {
+   "pre_tick_damage": 0,
+   "before_force_move": 0,
+   "pre_damage": 1,
+   "damage": 10,
+   "status": 20,
+   "field": 30,
+   "force_move": 40,
+   "after_effect": 50,
+   "setup": -1
+  },
+  "families": {
+   "Damage": "damage",
+   "ApplyStatus": "status",
+   "CreateGroundField": "field",
+   "ForceMove": "force_move",
+   "SummonVolcano": "setup",
+   "SummonGolem": "setup",
+   "SummonHive": "setup",
+   "MeteorCall": "setup"
+  },
+  "statuses": {
+   "wet": {
+    "phase": "pre_damage",
+    "before": [
+     "Damage:electric",
+     "ApplyStatus:cold"
+    ]
+   },
+   "cold": "pre_damage"
+  },
+  "status_priority": {
+   "wet": 0,
+   "cold": 1
+  },
+  "carriers": {
+   "dot_tick": {
+    "ApplyStatus:cold": "pre_tick_damage"
+   },
+   "forced_move": {
+    "ApplyStatus:bleed": "before_force_move"
+   }
+  },
+  "note": "Compiler selects phases and stable order. Only selected enablers precede damage; other statuses retain family order. Early cold threshold reactions settle after payload damage, with that event damage for siphon."
+ },
+ "event_delivery": {
+  "spawn": {
+   "target_policy": "first_contact",
+   "once_per_entity": true,
+   "radius": 0.3
+  }
+ },
+ "field_events": {
+  "exit_reasons": [
+   "walked_out",
+   "pushed_out",
+   "died",
+   "field_expired",
+   "despawned",
+   "leaked",
+   "field_replaced"
+  ],
+  "default_exit_reasons": [
+   "walked_out",
+   "pushed_out",
+   "field_expired"
+  ],
+  "allow_dead": false
+ },
+ "graft_pick_mode": "picked",
+ "summon_defense": {
+  "contact_radius_tiles": 0.5,
+  "note": "D6: normal-enemy HP ratio W/M over W1/M1 scales both summon HP and contact DPS. Strongest incoming reduction wins; frozen/stunned enemies cannot attack; navigation unchanged."
+ },
+ "enemies": {
+  "normal": {
+   "contact_dps": 1.0,
+   "hp": 1.0,
+   "speed": 1.0,
+   "armor": 0.1,
+   "scaling": {
+    "hp": {
+     "camp": 0.12,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.01,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    }
+   }
+  },
+  "fast": {
+   "contact_dps": 0.7,
+   "hp": 0.55,
+   "speed": 1.45,
+   "armor": 0.0,
+   "control_resist": 0.1,
+   "scaling": {
+    "hp": {
+     "camp": 0.06,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0.03,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    }
+   }
+  },
+  "brute": {
+   "contact_dps": 1.8,
+   "hp": 2.6,
+   "speed": 0.84,
+   "armor": 0.25,
+   "control_resist": 0.15,
+   "scaling": {
+    "hp": {
+     "camp": 0.09,
+     "wave": 0.04,
+     "map": 3.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.05,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.03,
+     "cap": 0.75
+    }
+   }
+  },
+  "boss": {
+   "contact_dps": 4.0,
+   "hp": 12.0,
+   "speed": 0.72,
+   "armor": 0.25,
+   "control_resist": 0.3,
+   "scaling": {
+    "hp": {
+     "camp": 0.08,
+     "wave": 0.04,
+     "map": 3.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.03,
+     "cap": 0.75
+    }
+   }
+  },
+  "support": {
+   "contact_dps": 0.5,
+   "hp": 1.1,
+   "speed": 0.9,
+   "armor": 0.05,
+   "stones": 2,
+   "scale": 1.0,
+   "glb": "units/enemy_support.glb",
+   "support": {
+    "type": "blessed",
+    "radius": 2.0,
+    "linger": 0.5,
+    "hp_regen": 0.02,
+    "armor_up": 0.08
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.06,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.01,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    }
+   }
+  },
+  "mage": {
+   "contact_dps": 0.8,
+   "scaling": {
+    "hp": {
+     "camp": 0.08,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.01,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    }
+   },
+   "hp": 1.1,
+   "speed": 0.95,
+   "armor": 0.05,
+   "control_resist": 0.1,
+   "stones": 2,
+   "support": {
+    "type": "marching",
+    "radius": 2.0,
+    "linger": 0.5,
+    "speed_up": 0.15,
+    "control_resist_up": 0.1
+   }
+  },
+  "shielded": {
+   "contact_dps": 1.2,
+   "scaling": {
+    "hp": {
+     "camp": 0.07,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    },
+    "shield": {
+     "camp": 0.1,
+     "wave": 0.04,
+     "map": 3.2,
+     "cap": 1000000
+    }
+   },
+   "hp": 1.2,
+   "speed": 0.88,
+   "armor": 0.15,
+   "control_resist": 0.1,
+   "shield": 1.2
+  },
+  "splitter": {
+   "glb": "units/enemy_splitter.glb",
+   "hp": 1.6,
+   "speed": 0.9,
+   "armor": 0.05,
+   "stones": 2,
+   "scale": 1.0,
+   "on_death_children": {
+    "kind": "mudling",
+    "count": 2,
+    "generation": 1,
+    "hp_mult": 0.45,
+    "speed_mult": 1.15
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.09,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.5
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.6
+    }
+   }
+  },
+  "mudling": {
+   "glb": "units/enemy_mudling.glb",
+   "hp": 0.45,
+   "speed": 1.15,
+   "armor": 0.05,
+   "stones": 0,
+   "scale": 1.0,
+   "on_death_children": {
+    "kind": "mudlet",
+    "count": 2,
+    "generation": 2,
+    "hp_mult": 0.2,
+    "speed_mult": 1.3
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.0,
+     "wave": 0.0,
+     "map": 1.0,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.0,
+     "cap": 0.5
+    },
+    "control_resist": {
+     "camp": 0.0,
+     "cap": 0.6
+    }
+   }
+  },
+  "mudlet": {
+   "glb": "units/enemy_mudlet.glb",
+   "hp": 0.2,
+   "speed": 1.3,
+   "armor": 0.05,
+   "stones": 0,
+   "scale": 1.0,
+   "scaling": {
+    "hp": {
+     "camp": 0.0,
+     "wave": 0.0,
+     "map": 1.0,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.0,
+     "cap": 0.5
+    },
+    "control_resist": {
+     "camp": 0.0,
+     "cap": 0.6
+    }
+   }
+  },
+  "necromancer": {
+   "glb": "units/enemy_necromancer.glb",
+   "hp": 1.4,
+   "speed": 0.8,
+   "armor": 0.1,
+   "stones": 3,
+   "scale": 1.0,
+   "summon": {
+    "kind": "rattle",
+    "count": 2,
+    "every": 6.0,
+    "pause": 1.0,
+    "ahead": 0.3
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.08,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.6
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.7
+    }
+   }
+  },
+  "rattle": {
+   "glb": "units/enemy_rattle.glb",
+   "hp": 0.25,
+   "speed": 1.3,
+   "armor": 0.0,
+   "stones": 0,
+   "scale": 1.0,
+   "scaling": {
+    "hp": {
+     "camp": 0.0,
+     "wave": 0.0,
+     "map": 1.0,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.0,
+     "cap": 0.3
+    },
+    "control_resist": {
+     "camp": 0.0,
+     "cap": 0.6
+    }
+   }
+  },
+  "portal": {
+   "glb": "units/enemy_portal.glb",
+   "hp": 1.2,
+   "speed": 0.95,
+   "armor": 0.05,
+   "stones": 2,
+   "scale": 1.0,
+   "on_death_portal": {
+    "ahead": 4.0,
+    "duration": 5.0
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.08,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.5
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.6
+    }
+   }
+  },
+  "clockwright": {
+   "glb": "units/enemy_clockwright.glb",
+   "hp": 1.5,
+   "speed": 0.8,
+   "armor": 0.15,
+   "stones": 3,
+   "scale": 1.0,
+   "tower_pulse": {
+    "type": "stop",
+    "radius": 2.0,
+    "every": 7.0,
+    "duration": 1.2
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.08,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    }
+   }
+  },
+  "piper": {
+   "glb": "units/enemy_piper.glb",
+   "hp": 1.3,
+   "speed": 0.9,
+   "armor": 0.1,
+   "stones": 2,
+   "scale": 1.0,
+   "tower_aura": {
+    "type": "slow_attack",
+    "radius": 2.0,
+    "value": 0.25
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.07,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.6
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.7
+    }
+   }
+  },
+  "armadillo": {
+   "glb": "units/enemy_armadillo.glb",
+   "hp": 1.8,
+   "speed": 0.85,
+   "armor": 0.3,
+   "stones": 2,
+   "scale": 1.0,
+   "on_first_hit": {
+    "haste": 0.8,
+    "duration": 3.0
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.09,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.03,
+     "cap": 0.75
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.7
+    }
+   }
+  },
+  "oiler": {
+   "glb": "units/enemy_oiler.glb",
+   "hp": 0.9,
+   "speed": 1.15,
+   "armor": 0.05,
+   "stones": 1,
+   "scale": 1.0,
+   "on_death_zone": {
+    "type": "haste",
+    "radius": 1.5,
+    "duration": 4.0,
+    "value": 0.35
+   },
+   "scaling": {
+    "hp": {
+     "camp": 0.05,
+     "wave": 0.0,
+     "map": 1.6,
+     "cap": 100000.0
+    },
+    "speed": {
+     "camp": 0.0,
+     "cap": 2.2
+    },
+    "armor": {
+     "camp": 0.01,
+     "cap": 0.5
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.6
+    }
+   }
+  }
+ },
+ "vnext": {
+  "version": "vnext-1",
+  "date": "2026-11-09",
+  "source": "user spec RUNECRAFT_RUNE_KIT_VNEXT.md (2026-11-09); implementation report docs/RUNE_VNEXT_IMPLEMENTATION_REPORT.md",
+  "grade_budget": [
+   8,
+   18,
+   41,
+   93,
+   210
+  ],
+  "grade_budget_note": "Total native effect budget per reference 1.5 s attack, shared by every native mechanic of the grade (spec §4.1).",
+  "pressure": {
+   "window_s": 6.0,
+   "alpha": 0.3,
+   "economy_alpha": 0.7,
+   "depth_base": 1.35,
+   "economy_depth_base": 1.0,
+   "quality_host_grade": 0.15,
+   "realized_window": true,
+   "crowd_density": 0.6,
+   "route_density": 1.0,
+   "success": 0.8,
+   "kill_share": 0.15,
+   "heal_share": 0.1,
+   "field_targets": 1.2,
+   "move_tiles_s": 1.0,
+   "default_threshold": 3,
+   "note": "R = max(1, N/N0) for one graft node; per-contact damage x R^-alpha x depth_base^(depth-1) x Q; economy uses economy_alpha. N = projected effective contacts in window_s at the receiving slot, N0 = the same mechanic natively. Counts, durations, radii and spawns are never scaled. At runtime the realized contacts of the node in the last window_s replace the projection when larger (scheduled bursts count at scheduling)."
+  },
+  "removed_caps": [
+   "applications_per_root_event",
+   "fields_per_tower",
+   "max_generation / propagation ring cap",
+   "off_carrier ICD and x0.5 power",
+   "mini summon ICD, x0.5 power, x0.5 life, one blob/beetle, no slam",
+   "meteor graft period x2",
+   "extra_beetles_from_brood",
+   "status_tick_only_first_propagates",
+   "stun ICD",
+   "carrier coefficients / width decay / sibling diminishing / depth x0.72"
+  ],
+  "lineage": "A trigger node (propagator, counter, replay, spawn, spread, relay) never runs again inside its own event lineage. Natural later events (status ticks, summon attacks, field ticks, deaths) start a new lineage.",
+  "adapters": {
+   "imprint": {
+    "status": "imprint",
+    "dur": 3.0,
+    "amp_per_level": 0.08,
+    "note": "Host has no status/DoT: a 3 s host-element carrier status receives the transform. No damage of its own; each extra stack/intensity level makes the owning tower's damage on that target +amp_per_level."
+   },
+   "micro_mark": {
+    "status": "mana_mark",
+    "dur": 3.0,
+    "mark_pct": 0.05,
+    "note": "Mana transforms on a host without a status create a small 3 s mana mark."
+   },
+   "virtual_impact": "tick/area events act as an impact at the same target/position",
+   "death_listener": "OnDeath: a host-conditioned watch; the death runs its sub-event",
+   "area_seed": "field mechanics on a host without a field create one at the event position",
+   "summon": "summon mechanics spawn a real unit at the event position (every event, full lifetime)",
+   "support_anchor": "Guard / Aura target the tower's summons, then the castle ward",
+   "actual_damage": "economy only converts damage that removed HP"
+  },
+  "control": {
+   "resist_per_s": 0.25,
+   "resist_max": 0.75,
+   "decay_after_s": 4.0,
+   "boss_base": 0.0,
+   "note": "Repeated freeze/stun/hold on one target builds control_resistance (target-specific); it fades after decay_after_s without control. Applies to duration, never to whether the event happens. Bosses' base resistance is their data trait (enemies.boss.control_resist), so boss_base stays 0 to avoid counting it twice."
+  },
+  "route_control": {
+   "credit_max": 1.0,
+   "regen_per_tile": 0.25,
+   "note": "Provisional route-flow rewind credit, shared by all sources on one target. Only actual natural forward walking regenerates credit; actual backward route movement consumes it. Requests soften by credit/credit_max. Does not change legacy ForceMove."
+  },
+  "statuses_dot": [
+   "burn",
+   "poison",
+   "bleed",
+   "imprint"
+  ],
+  "transform_keys": {
+   "extra_max_stacks": "add",
+   "accel": "min",
+   "heal_supp": "max",
+   "contagion_n": "max",
+   "contagion_range": "max",
+   "contagion_frac": "max",
+   "echo_n": "max",
+   "echo_range": "max",
+   "persist": "max",
+   "max_int": "max",
+   "int_step": "max",
+   "wound_ext": "max",
+   "rupture": "max",
+   "rupture_every": "min",
+   "crystal_chance": "max",
+   "cadence_ramp": "max",
+   "cadence_step_s": "min",
+   "cadence_cap": "min"
+  }
+ },
+ "v4": {
+  "version": "v4-1",
+  "date": "2026-11-22",
+  "decisions": [
+   "K-V4-01",
+   "K-V4-02",
+   "K-V4-03",
+   "K-V4-04",
+   "K-V4-05",
+   "K-V4-06",
+   "K-V4-07",
+   "K-V4-08",
+   "K-V4-09",
+   "K-V4-10"
+  ],
+  "craft_modes": [
+   "mechanic_fusion",
+   "native_attack",
+   "root_replacement",
+   "legacy_bundle"
+  ],
+  "save_version": 13,
+  "field_first_tick_deferred": true
+ },
+ "ability_migrations": {
+  "water": {
+   "push": "hydrostatic_head",
+   "backflow": "decompression",
+   "wave": "pressure_wave"
+  }
+ }
+}

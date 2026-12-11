@@ -127,9 +127,28 @@ func _wait(s: float) -> void:
 func _shot(name: String) -> void:
 	if shots == "":
 		return
+	await _wait(0.5)      # UI motion runs on real time (N4): capture the settled screen, not a mid-tween frame
 	await RenderingServer.frame_post_draw
 	_shot_n += 1
 	check(root.get_texture().get_image().save_png("%s/%02d_%s.png" % [shots, _shot_n, name]) == OK, "capture saved: " + name)
+	# 1:1 audit (user 29 Nov): every scaled / stretched UI texture on this screen, one line each
+	var found: Array[String] = preload("res://tools/ui_scale_audit.gd").audit(root)
+	# Text audit (user 3 Dec): crammed plates, captions out of their panel, overlapping texts — text_audit.txt
+	var text_found: Array[String] = preload("res://tools/ui_text_audit.gd").audit(root)
+	var tf := FileAccess.open("%s/text_audit.txt" % shots, FileAccess.READ_WRITE if FileAccess.file_exists("%s/text_audit.txt" % shots) and _shot_n > 1 else FileAccess.WRITE)
+	if tf != null:
+		tf.seek_end()
+		tf.store_line("## %02d_%s (%d)" % [_shot_n, name, text_found.size()])
+		for line in text_found:
+			tf.store_line(line)
+		tf.close()
+	var f := FileAccess.open("%s/scale_audit.txt" % shots, FileAccess.READ_WRITE if FileAccess.file_exists("%s/scale_audit.txt" % shots) and _shot_n > 1 else FileAccess.WRITE)
+	if f != null:
+		f.seek_end()
+		f.store_line("## %02d_%s (%d)" % [_shot_n, name, found.size()])
+		for line in found:
+			f.store_line(line)
+		f.close()
 
 
 # ------------------------------------------------------------------ synthetic mouse
@@ -252,7 +271,9 @@ func _layout_checks(g, vp: Vector2) -> void:
 			off += 1
 	check(off == 0, "all 24 inventory slots on screen", "%d off-screen" % off)
 	check(hud.table.get_global_rect().end.y <= hud.inv_grid.get_global_rect().position.y, "Craft arena and actions sit above inventory")
-	check(hud.craft_scroll == null and hud.rune_shop_scroll == null, "Craft and merchant use no scroll containers")
+	var craft_scrolls: Array = hud.pages.craft.find_children("*", "ScrollContainer", true, false)
+	check(craft_scrolls.all(func(node): return node == hud.craft_ui.inv_scroll)
+		and hud.merchant_panel.find_children("*", "ScrollContainer", true, false).is_empty(), "only the inventory can scroll inside Craft and Merchant")
 	check(hud.inv_grid.columns == 8, "runes use eight columns")
 	check(hud.pages.craft.get_combined_minimum_size().y <= vp.y - V8.PANEL_TOP - 24.0 - 2.0 * hud.PAD, "Craft content fits inside the side panel", str(hud.pages.craft.get_combined_minimum_size()))
 	check(hud.armory_slots.all(func(slot): return hud.right_panel.get_global_rect().encloses(slot.get_global_rect())), "all armory slots fit unscrolled Craft panel")
@@ -266,14 +287,13 @@ func _layout_checks(g, vp: Vector2) -> void:
 	g.select_tower(t)
 	g.store.invalidate() # fixture writes bypass rune_store operations
 	g.changed.emit()
-	await _wait(0.2)
+	await _wait(0.45)   # N4: the card's open motion runs on real time; leave room for slow GPU frames
 	check(_inside(hud.tower_card.get_global_rect(), screen), "tower card on screen")
 	var tower_rect: Rect2 = hud.tower_card.get_global_rect()
-	var RU := preload("res://ui/rune_ui.gd")
-	check(tower_rect.size.is_equal_approx(Vector2(RU.BL_W, RU.BL_H) * RU.BL_SCALE) and is_equal_approx(tower_rect.position.x, 24.0) and is_equal_approx(tower_rect.end.y, screen.end.y - 24.0), "Rune Language tower card has spacious footer geometry at bottom-left 24", str(tower_rect))
-	var d_end: float = hud.card_ui.details_btn.get_global_rect().end.y + 5.0
-	var s_end: float = hud.card_ui.sell_btn.get_global_rect().end.y + 5.0
-	check(maxf(d_end, s_end) <= tower_rect.end.y - 24.0 * RU.BL_SCALE, "tower card footer buttons sit clear above 24px bottom stone rim", "btn_end=%.1f well_end=%.1f" % [maxf(d_end, s_end), tower_rect.end.y - 24.0 * RU.BL_SCALE])
+	var factory_card := Vector2(preload("res://ui/hud_tower_card.gd").CARD_W, preload("res://ui/hud_tower_card.gd").CARD_H)   # 30 Nov: native 340×256
+	check(tower_rect.size.is_equal_approx(factory_card) and is_equal_approx(tower_rect.position.x, 24.0) and is_equal_approx(tower_rect.end.y, screen.end.y - 24.0), "factory tower card keeps the bottom-left 24px anchor", str(tower_rect))
+	var footer_end := maxf(hud.card_ui.details_btn.get_global_rect().end.y, hud.card_ui.sell_btn.get_global_rect().end.y)
+	check(is_equal_approx(tower_rect.end.y - footer_end, 14.0), "factory tower card keeps 14px clearance below the actions", str(footer_end))
 	check(hud.tower_info.get_global_rect().size.y >= 42.0 and hud.tower_info.text.count("\n") >= 1, "tower card shows its stat rows", str(hud.tower_info.get_global_rect()))
 	check(hud.card_ui.rarity_label.is_visible_in_tree(), "tower card displays colored rarity label (summary_r8_1)")
 	var ovc := _overflow(hud.tower_card)
@@ -292,7 +312,6 @@ func _layout_checks(g, vp: Vector2) -> void:
 	for tab in ["shop", "menu"]:
 		hud.select_tab(tab, false)
 		if tab == "menu":
-			hud.settings_box.visible = true
 			check(hud.menu_open and g.time_mult() == 0, "menu API opens paused center modal")
 		await _wait(0.1)
 		var o := _overflow(hud.pages[tab]) if tab != "menu" else _overflow(hud.menu_modal)
@@ -302,7 +321,6 @@ func _layout_checks(g, vp: Vector2) -> void:
 			var products: Array = hud.tower_shop_slots.values() + hud.merchant_panel.pack_cards() + hud.shop_slots.values()
 			check(products.all(func(product): return product.is_visible_in_tree() and hud.right_panel.get_global_rect().encloses(product.get_global_rect())), "all castle merchant cards fit unscrolled panel")
 		await _shot(tab)
-	hud.settings_box.visible = false
 	hud.close_menu()
 	hud.select_tab("craft", false)
 	g.sell_tower(t)
@@ -424,6 +442,12 @@ func _drag_checks(g) -> void:
 	var tp: Vector2 = _w(g.cam.unproject_position(t.global_position + Vector3(0, 0.3, 0)))
 	await _drag(_c(hud.inv_slots[6]), tp)
 	await _wait(0.2)
+	# the rune is hidden by design while the body is still being built (voxel build, ~1.5 s): this check is about the
+	# drop preview, so let the build finish first (quality pass 2026-11-27: the build grew 1.45 → 1.5 s)
+	var guard := 0
+	while t.is_building() and guard < 240:
+		await process_frame
+		guard += 1
 	check(t.rune != null and t.rune.rune == "ice", "drag inventory → tower in the world sockets the rune")
 	check(t.orbit.visible and t.rune_node != null and t.rune_node.is_visible_in_tree(), "the tower shows its rune after a drop")
 	# click the tower where it is DRAWN (its rune, high above its cell on the diagonal camera): it gets selected and
@@ -748,6 +772,9 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	check(stage.visible and not g.merchants.pending.is_empty(), "buy pack opens paid reveal stage")
 	var counts: Dictionary = preload("res://scripts/packs.gd").data().sizes[offer.pack.size]
 	check(stage.cards.size() == int(counts.shown), "pack stage shows N cards", str(stage.cards.size()))
+	# Loot feel v1 (3 Dec): rare+ cards wait for a click (charge, then flip) or AUTO_REVEAL_S; Space opens them all
+	await _key(KEY_SPACE)
+	await _wait(1.8)
 	check(stage.revealed == int(counts.shown), "pack stage flips every card")
 	var vr: Rect2 = g.hud.ui_rect() if g != null else stage.get_viewport_rect()
 	check(stage.get_global_rect().size.is_equal_approx(vr.size), "pack stage dim covers the viewport", str(stage.get_global_rect()))
@@ -796,7 +823,7 @@ func _panel_checks(g, vp: Vector2) -> void:
 	var hud = g.hud
 	var panel: Control = hud.root.get_node("RightPanel")
 	check(hud.panel_collapsed and not panel.visible, "run starts with the side panel closed")
-	check(hud.panel_handle == null, "collapse handle is removed")
+	check(hud.right_panel.find_child("PanelHandle", true, false) == null, "collapse handle is removed")
 	await _move(vp * 0.5)
 	var camera_transform: Transform3D = g.cam.global_transform
 	var camera_size: float = g.cam.size

@@ -41,6 +41,9 @@ func _can_drop_data(p: Vector2, data: Variant) -> bool:
 		game.hud.set_drag_hint(self, "", false)
 		return false
 	var name: String = game.rl.rune_name(data.node.rune)
+	if game.store.tower_combine_ok(t, data.node):
+		game.hud.set_drag_hint(self, T.t("drop_combine", {"g": int(t.rune.grade) + 1, "n": game.combine_fee(int(t.rune.grade))}), true)
+		return true
 	game.hud.set_drag_hint(self, T.t("drop_tower_socket", {"name": name, "grade": int(data.node.grade)}) if t.rune == null else T.t("drop_tower_swap"), true)
 	return true
 

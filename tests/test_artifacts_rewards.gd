@@ -36,7 +36,7 @@ func run(g, t) -> void:
 	t.check(g.artifacts.remove("C01") and not g.artifacts.has("C01"), "stand-in remove")
 	# Data catalog: 22 ids with rarity.
 	var cat: Dictionary = g.artifacts.catalog()
-	t.check(cat.artifacts.keys().size() == 63, "catalog lists 63 artifacts (27 + 36 tree-v2 X*)")
+	t.check(cat.artifacts.keys().filter(func(k): return not bool(cat.artifacts[k].get("v3_only", false))).size() == 68, "catalog lists 68 artifacts (27 + 36 tree-v2 X* + 5 Gameplay V2)")
 	var rarities := {}
 	for aid in IDs:
 		t.check(cat.artifacts.has(aid) and cat.artifacts[aid].rarity in ["common", "rare", "epic", "legendary"], "catalog " + aid + " has rarity")
@@ -56,7 +56,16 @@ func run(g, t) -> void:
 		T.load_lang(old)
 	# Boss: artifacts off -> nothing changes.
 	_reset_artifacts(g)
+	# 2026-11-27: every camp boss now has a relic source, so "off" means the account has no relics unlocked
+	var u = g.unlocks
+	var was_all: bool = u.all_open
+	var was_on: bool = u.artifacts
+	u.all_open = false
+	u.artifacts = false
 	t.check(not c.after_camp(5) and not c.is_open(), "artifacts off: boss opens nothing")
+	u.all_open = was_all
+	u.artifacts = was_on
+	c.meta().bosses.erase("5")
 	# Boss on: offer 3, decline keeps slots, once per boss even after save/load.
 	var boss_wave: int = 15
 	t.check(c.after_camp(boss_wave), "artifacts on: boss opens artifact offer")
@@ -109,7 +118,7 @@ func run(g, t) -> void:
 	# Structure: the caravan pool always reaches the artifact token (artifacts are permanent).
 	t.check(c.reward_pool("caravan", 0).any(func(e): return e.kind == "artifact_token"), "caravan pool reaches artifact token")
 	_reset_artifacts(g)
-	# Structure: altar blessing also queues an artifact offer.
+	# Structure: the blessing itself is the reward, at the cost of one curse.
 	for poi in g.map.pois:
 		if c.data().kinds.has(str(poi.kind)):
 			p = poi
@@ -126,10 +135,12 @@ func run(g, t) -> void:
 	g.structure_run.curses = []
 	t.check(c.interact(id) and c.choose(0), "altar blessing commits with artifacts on")
 	s = c.state(id)
-	t.check((s.get("artifact_queue", []) as Array).size() == 1, "altar queues artifact offer after blessing")
-	t.check(c.choose(0), "altar receipt continues")
-	t.check(c.meta().decision.mode == "artifact", "altar artifact decision opens after receipt")
-	t.check(c.cancel(), "altar artifact offer can be declined")
+	t.check((s.get("artifact_queue", []) as Array).is_empty(), "altar does not queue an artifact offer after blessing")
+	t.check(c.decision_view().rewards.map(func(reward): return reward.kind) == ["blessed_rune", "curse"], "altar receipt contains the blessing and curse")
+	t.check(c.choose(0) and not c.is_open(), "altar receipt closes with no artifact decision")
+	t.check(g.structure_run.curses.size() == 1 and g.artifacts.ids().is_empty(), "altar pays one curse and grants no relic")
+	g.structure_run.curses.clear()
+	g.artifacts.on_curses_changed()
 	_reset_artifacts(g)
 	# Full slots: ask replace, decline keeps everything.
 	for aid in IDs.slice(0, 8):
@@ -141,7 +152,7 @@ func run(g, t) -> void:
 	d = c.meta().decision
 	t.check(d.mode == "artifact" and d.phase == "pick", "full offer starts with artifact pick")
 	var full_view: Dictionary = c.decision_view()
-	t.check(full_view.title == T.t("artifact_offer_title") and not full_view.line.is_empty(), "full offer uses offer/slots-full texts")
+	t.check(full_view.title == T.t("boss_reward_title_final") and not full_view.line.is_empty(), "full offer uses the final-boss title and slots-full line")
 	t.check(c.choose(0), "picked offered artifact to replace")
 	d = c.meta().decision
 	t.check(d.phase == "replace", "full slots then ask which slot to replace")

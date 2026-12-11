@@ -9,7 +9,17 @@ const GLB := preload("res://scripts/glb.gd")
 const VoxelSnap := preload("res://scripts/voxel_snap.gd")
 const WB := preload("res://scripts/world/grid_coords.gd")
 const MapGen := preload("res://scripts/map_gen.gd")
+const RunV3 := preload("res://scripts/run_v3.gd")
 const CHUNK := 16
+const DrawCache := preload("res://scripts/world/terrain_draw_cache.gd")
+const RoundTiles := preload("res://scripts/world/round_tiles.gd")
+var _draw_cache := DrawCache.new()
+## Diagnostics only: the original rebuild remains available to the equality test/probe.
+static var test_legacy_rebuild := false
+var test_capture_uploads := false
+var _test_uploads: Dictionary = {}
+var test_measure_rebuilds := false
+var test_rebuild_us := PackedInt64Array()
 const Faces := preload("res://scripts/world/terrain_faces.gd")
 ## Tiles draw with one ground shader (natural tone drift instead of the light/dark checker); see the shader header.
 static var GROUND_MAT: ShaderMaterial
@@ -34,6 +44,9 @@ const SETUP_BUDGET_US := 3000
 var setup_slice_max_ms := {}
 
 var ready_for_play: bool = false
+var rebuild_count := 0                    # chunk rebuilds so far (probe / tests)
+var rebuild_requests := 0                 # decor removals that asked for a rebuild (one rebuild each before batching)
+var _pending_rebuild: Dictionary = {}     # chunks whose decor changed this frame, rebuilt once at frame end
 var max_setup_slice_ms: float = 0.0
 var _vis: RefCounted
 var _cells: Dictionary = {}            # cell -> Array of [rel, Transform3D, small: bool]
@@ -45,20 +58,73 @@ var _removed_small: Dictionary = {}    # cell -> true
 var _removed_large: Dictionary = {}    # cell -> true (VN3: structures clear the big decor around them)
 var draw_calls := 0                    # MultiMeshInstances alive (perf reports)
 var instances := 0
+const SHADOW_CULL_MARGIN := 18.0       # world units (~9 tiles; covers max -49 deg sun shadow reach ~5.2u + safety)
+var _cull_cam_pos := Vector3(INF, INF, INF)
+var _cull_cam_basis := Basis.IDENTITY
+var _cull_cam_size := -1.0
+var _cull_dirty := true
+static var _tree_base_ok: Dictionary = {}
+static var _prop_rel_cache: Dictionary = {}
+static var _warmed_biomes: Dictionary = {}
+var biome_id: String = "meadow"
+var _biome_def: Dictionary = {}
+var _biome_tree_ids: Dictionary = {}
+
+
+static func _tile_y(t: Dictionary) -> float:
+	var id := str(t.id)
+	var lvl := int(t.get("level", 0))
+	if id.begins_with("plateau_grass"):
+		return maxf(0.0, float(lvl - 1)) * WB.LEVEL_H
+	if id.begins_with("stairs_stone"):
+		return maxf(0.0, float(lvl)) * WB.LEVEL_H
+	return 0.0
+
+
+static func _canonical_prop(rel: String) -> Array:
+	if rel.begins_with("props/deco_tree_"):
+		var tint := 0.0
+		var base := rel
+		if rel.ends_with("_cool.glb"):
+			tint = -1.0
+			base = rel.trim_suffix("_cool.glb") + ".glb"
+		elif rel.ends_with("_warm.glb"):
+			tint = 1.0
+			base = rel.trim_suffix("_warm.glb") + ".glb"
+		if tint != 0.0:
+			if not _tree_base_ok.has(base):
+				_tree_base_ok[base] = FileAccess.file_exists("res://assets/" + base)
+			if bool(_tree_base_ok[base]):
+				return [base, tint]
+	return [rel, 0.0]
 
 
 func setup(m: Dictionary, vis: RefCounted) -> void:
 	_vis = vis
+	var v3: Variant = m.get("v3")
+	biome_id = RunV3.normalize_biome(str(v3.biome)) if (v3 is Dictionary and v3.has("biome")) else RunV3.default_biome()
+	_biome_def = RunV3.biome_def(biome_id)
+	_biome_tree_ids.clear()
+	var bdecor: Dictionary = _biome_def.get("decor", {})
+	for key in ["trees_small", "trees_medium", "trees_big"]:
+		for tid in bdecor.get(key, []):
+			_biome_tree_ids[str(tid)] = true
 	if GROUND_MAT == null:
 		GROUND_MAT = ShaderMaterial.new()
 		GROUND_MAT.shader = load("res://shaders/ground_tiles.gdshader")
+	_apply_biome_shader(GROUND_MAT, _biome_def)
 	var piers := PackedVector4Array()
 	for b in m.get("bridges", [m.get("bridge")]):
 		if b is Vector2i and piers.size() < 8: piers.append(Vector4(b.x * 2.0, -b.y * 2.0, 0.0, 0.0))
 	piers.resize(8)
 	GROUND_MAT.set_shader_parameter("bridges", piers)
-	GROUND_MAT.set_shader_parameter("bridge_count", mini(8, m.get("bridges", [m.get("bridge")]).filter(func(b): return b is Vector2i).size()))
+	var wm := int(_biome_def.get("shader", {}).get("water_mode", 0))
+	GROUND_MAT.set_shader_parameter("bridge_count", 0 if wm == 2 else mini(8, m.get("bridges", [m.get("bridge")]).filter(func(b): return b is Vector2i).size()))
 	_cells.clear()
+	_draw_cache.clear()
+	_test_uploads.clear()
+	_pending_rebuild.clear()
+	_later.clear()
 	_removed_small.clear()
 	_removed_large.clear()
 	_tile_geometry.clear()
@@ -75,6 +141,9 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 	_chunk_decals.clear()
 	draw_calls = 0
 	instances = 0
+	_cull_dirty = true
+	_cull_cam_pos = Vector3(INF, INF, INF)
+	_cull_cam_size = -1.0
 	ready_for_play = false
 	max_setup_slice_ms = 0.0
 	setup_slice_max_ms.clear()
@@ -83,12 +152,20 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 	if bool(m.get("_staged_terrain", false)):
 		_populate_staged.call_deferred(m)
 		return
+	var tree_cells := _collect_tree_cells(m)
+	var path_cells := _collect_path_cells(m)
+	var castle = m.get("castle", null)
+	var salt := hash(castle) if castle is Vector2i else 0
+	_castle_cell = castle
 	for t in m.tiles + m.get("apron_tiles", []):
-		_add(t.cell, "tiles/%s.glb" % t.id, Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell)), false)
+		_add(t.cell, _tile_rel(str(t.id)), Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell) + Vector3(0.0, _tile_y(t), 0.0)), false)
 	for p in m.props + m.get("apron_props", []):
-		_add(p.cell, "props/%s.glb" % p.id, WB.prop_xform(p), not p.large)
-	_detail(m)
+		_add_prop(p, tree_cells, path_cells, salt)
+	_detail(m, tree_cells)
 	_vis.take_dirty_chunks("terrain")      # register
+	if _geometry_dirty: _prepare_faces()
+	if not test_legacy_rebuild:
+		for k in _vis.chunks(): _draw_cache.prepare(self, k)
 	for k in _vis.chunks():
 		_rebuild(k)
 	ready_for_play = true
@@ -98,25 +175,43 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 func _populate_staged(m: Dictionary) -> void:
 	var started: int = Time.get_ticks_usec()
 	var count: int = 0
+	var tree_cells := _collect_tree_cells(m)
+	var path_cells := _collect_path_cells(m)
+	var castle = m.get("castle", null)
+	var salt := hash(castle) if castle is Vector2i else 0
+	_castle_cell = castle
 	for t in m.tiles + m.get("apron_tiles", []):
-		_add(t.cell, "tiles/%s.glb" % t.id, Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell)), false)
+		_add(t.cell, _tile_rel(str(t.id)), Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell) + Vector3(0.0, _tile_y(t), 0.0)), false)
 		count += 1
 		if count % 8 == 0 and Time.get_ticks_usec() - started >= SETUP_BUDGET_US:
 			_record_setup_slice(started, "tiles")
 			await get_tree().process_frame
 			started = Time.get_ticks_usec()
 	for p in m.props + m.get("apron_props", []):
-		_add(p.cell, "props/%s.glb" % p.id, WB.prop_xform(p), not p.large)
+		_add_prop(p, tree_cells, path_cells, salt)
 		count += 1
 		if count % 8 == 0 and Time.get_ticks_usec() - started >= SETUP_BUDGET_US:
 			_record_setup_slice(started, "props")
 			await get_tree().process_frame
 			started = Time.get_ticks_usec()
-	_detail(m)
+	_detail(m, tree_cells)
 	_record_setup_slice(started, "populate_tail")
 	await get_tree().process_frame
 	# Prepare BEFORE the first chunk, sharing the transition's frame budget.
 	await _prepare_faces_staged()
+	if not test_legacy_rebuild:
+		started = Time.get_ticks_usec()
+		for k in _vis.chunks():
+			var prepared: RefCounted = _draw_cache.begin(self, k)
+			for row in CHUNK:
+				_draw_cache.prepare_row(self, k, prepared, row)
+				if Time.get_ticks_usec() - started >= SETUP_BUDGET_US:
+					_record_setup_slice(started, "draw_cache")
+					await get_tree().process_frame
+					started = Time.get_ticks_usec()
+			_draw_cache.finish(k, prepared)
+		_record_setup_slice(started, "draw_cache")
+		await get_tree().process_frame
 	started = Time.get_ticks_usec()
 	_vis.take_dirty_chunks("terrain")
 	for k in _vis.chunks():
@@ -149,7 +244,7 @@ const POI_DRESSING := {
 const FLORA := ["deco_flower_tiny_yellow", "deco_flower_tiny_white", "deco_flower_clover_white",
 	"deco_flower_clover_red", "deco_flower_clover_blue", "deco_flower_tiny_yellow"]
 
-func _detail(m: Dictionary) -> void:
+func _detail(m: Dictionary, tree_cells: Dictionary = {}) -> void:
 	if OS.get_environment("RC_NO_DETAIL") != "": return     # perf probes: measure the bare terrain
 	var kind := {}
 	var level := {}
@@ -165,6 +260,14 @@ func _detail(m: Dictionary) -> void:
 	for a: Vector2i in anchors:
 		for dy in range(-2, 3):
 			for dx in range(-2, 3): keep_out[a + Vector2i(dx, dy)] = true
+	for road: Dictionary in m.get("road_net", {}).get("roads", []):
+		keep_out.merge(MapGen._cell_set(road.get("approach", [])))
+	var decor: Dictionary = _biome_def.get("decor", {})
+	var flora_list: Array = decor.get("flora", FLORA) if biome_id != "meadow" else FLORA
+	var tuft_id: String = str(decor.get("tuft", "deco_grass_tiny")) if biome_id != "meadow" else "deco_grass_tiny"
+	var reeds_id: String = str(decor.get("reeds", "deco_reeds")) if biome_id != "meadow" else "deco_reeds"
+	var bank_stone_id: String = str(decor.get("bank_stone", "deco_stone_cube")) if biome_id != "meadow" else "deco_stone_cube"
+	var forest_accents: Array = decor.get("forest_accents", ["deco_log_short", "deco_bush_single", "deco_stone_pair"]) if biome_id != "meadow" else ["deco_log_short", "deco_bush_single", "deco_stone_pair"]
 	var scale_of := {}
 	for d: Array in DETAIL_GRASS: scale_of[d[0]] = [float(d[1]), float(d[2])]
 	for c: Vector2i in kind:
@@ -177,41 +280,57 @@ func _detail(m: Dictionary) -> void:
 		rng.seed = hash([c.x, c.y, 5113])
 		var pv := MapGen.patch_value(salt, c)
 		var av := MapGen.patch_value(salt + 1, c, 7.0)
+		var near_forest := _tree_neighbors(c, tree_cells) > 0
+		var near_path := false
+		for nb: Vector2i in N4:
+			if kind.get(c + nb, "") == "path":
+				near_path = true
+				break
 		var items: Array = []
 		var spot := func(lo: float, hi: float) -> Vector2: return Vector2(rng.randf_range(lo, hi), rng.randf_range(lo, hi))
 		if kind[c] == "grass":
+			# 2026-11-26 visual simplicity pass: >75% of open lawn stays calm, clean meadow so towers & roads pop.
+			# Small foliage gathers ONLY in compact intentional wildflower/tuft patches (pv >= 0.72) or hugging forest edges.
 			var n := 0
-			if pv >= 0.62: n = 3 + mini(3, int((pv - 0.62) * 14.0))
-			elif pv >= 0.45: n = rng.randi_range(0, 2)
-			elif rng.randf() < 0.08: n = 1
-			var flower: String = FLORA[posmod(hash([salt, floori(c.x / 6.0), floori(c.y / 6.0)]), FLORA.size())]
-			# a patch huddles toward one point of the cell instead of spreading evenly over it
-			var heart: Vector2 = spot.call(14.0, 36.0)
+			if pv >= 0.74:
+				n = 2 + mini(2, int((pv - 0.74) * 10.0))
+			elif near_forest and pv >= 0.56:
+				n = rng.randi_range(1, 2)
+			var flower: String = str(flora_list[posmod(hash([salt, floori(c.x / 7.0), floori(c.y / 7.0)]), flora_list.size())])
+			var heart: Vector2 = spot.call(15.0, 35.0)
 			for i in n:
-				var id := flower if pv >= 0.62 and rng.randf() < 0.65 else "deco_grass_tiny"
-				var at: Vector2 = (heart + Vector2(rng.randf_range(-11, 11), rng.randf_range(-11, 11))).clamp(Vector2(5, 5), Vector2(45, 45))
-				items.append([id, at, rng.randf_range(scale_of[id][0], scale_of[id][1])])
-			if av > 0.8 and rng.randf() < 0.75:
-				var group := posmod(hash([salt, floori(c.x / 9.0), floori(c.y / 9.0), 3]), 3)
-				var accent: String = ["deco_stone_pair", "deco_bush_single", "deco_bush_single"][group]
-				if rng.randf() < 0.12: accent = "deco_log_short"
-				items.append([accent, spot.call(14.0, 36.0), rng.randf_range(0.55, 0.8)])
+				var id := flower if (not near_path and pv >= 0.79 and rng.randf() < 0.28) else tuft_id
+				var at: Vector2 = (heart + Vector2(rng.randf_range(-9, 9), rng.randf_range(-9, 9))).clamp(Vector2(6, 6), Vector2(44, 44))
+				var sr: Array = scale_of.get(id, [0.8, 1.15])
+				items.append([id, at, rng.randf_range(float(sr[0]), float(sr[1]))])
+			# Natural composition: logs & bushes hug forest borders (never random debris dropped in mid-lawn);
+			# stones appear only near hills/forests, never confetti across open tower land.
+			if near_forest and av > 0.76 and not near_path and rng.randf() < 0.65:
+				var accent: String = str(forest_accents[0]) if rng.randf() < 0.16 else (str(forest_accents[mini(1, forest_accents.size() - 1)]) if rng.randf() < 0.65 else str(forest_accents[forest_accents.size() - 1]))
+				items.append([accent, spot.call(14.0, 36.0), rng.randf_range(0.82, 1.0)])
+			# plateau rim (10 Dec 2026): a grass lip along every edge that drops to lower land, so a plateau reads as
+			# raised ground and not as a lawn behind two grey walls; an odd bank stone gives the crest some weight
+			if int(level[c]) >= 1:
+				for nb: Vector2i in N4:
+					if int(level.get(c + nb, level[c])) >= int(level[c]): continue
+					for k in rng.randi_range(1, 2):
+						items.append([tuft_id, _edge_point(nb, rng, 4.0), rng.randf_range(0.8, 1.1)])
+					if av > 0.7 and rng.randf() < 0.3:
+						items.append([bank_stone_id, _edge_point(nb, rng, 6.0), rng.randf_range(0.75, 0.95)])
 			for nb: Vector2i in N4:
 				if kind.get(c + nb, "") != "river": continue
-				if rng.randf() < (0.75 if pv > 0.55 else 0.06):
-					items.append(["deco_reeds", _edge_point(nb, rng, 6.0), rng.randf_range(0.7, 1.0)])
-				if av > 0.66 and rng.randf() < 0.35:
-					items.append(["deco_stone_pair", _edge_point(nb, rng, 7.0), rng.randf_range(0.45, 0.65)])
+				if pv > 0.56 and rng.randf() < 0.58:
+					items.append([reeds_id, _edge_point(nb, rng, 6.0), rng.randf_range(0.7, 1.05)])
+				elif av > 0.82 and rng.randf() < 0.25:
+					items.append([bank_stone_id, _edge_point(nb, rng, 8.0), rng.randf_range(0.8, 1.0)])
 		else:
-			# path: sparse grass creeping in from the verges, the odd pebble; the dirt stays readable
+			# path: subtle grass blades tucked cleanly along the verges; dirt center stays 100% readable
 			for nb: Vector2i in N4:
-				if kind.get(c + nb, "") == "grass" and rng.randf() < (0.55 if pv > 0.5 else 0.12):
-					items.append(["deco_grass_tiny", _edge_point(nb, rng, 3.0), rng.randf_range(0.7, 1.0)])
-			if rng.randf() < 0.3:
-				items.append(["deco_stone_pair", spot.call(10.0, 40.0), rng.randf_range(0.22, 0.3)])
+				if kind.get(c + nb, "") == "grass" and rng.randf() < (0.35 if pv > 0.55 else 0.08):
+					items.append([tuft_id, _edge_point(nb, rng, 3.0), rng.randf_range(0.65, 0.92)])
 		for it: Array in items:
 			var p := {"cell": c, "anchor": Vector2i.ZERO, "foot": Vector2i.ONE, "center": it[1], "yaw": rng.randi_range(0, 3) * PI * 0.5, "scale": it[2], "level": level[c]}
-			_add(c, "props/%s.glb" % it[0], WB.prop_xform(p), true)
+			_add(c, _prop_rel(str(it[0])), WB.prop_xform(p), true)
 	_poi_dressing(m, kind, level, salt)
 
 
@@ -251,26 +370,210 @@ func _edge_point(n: Vector2i, rng: RandomNumberGenerator, inset: float) -> Vecto
 	return Vector2(along, 50.0 - inset if n.y > 0 else inset)
 
 
+func _collect_tree_cells(m: Dictionary) -> Dictionary:
+	var out := {}
+	for p in m.props + m.get("apron_props", []):
+		var pid := str(p.id)
+		if pid.begins_with("deco_tree_") or _biome_tree_ids.has(pid):
+			out[p.cell] = true
+	return out
+
+
+static func _collect_path_cells(m: Dictionary) -> Dictionary:
+	var out := {}
+	for c in m.get("path", []):
+		out[c] = true
+	return out
+
+
+static func _near_set(c: Vector2i, cells: Dictionary) -> bool:
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			if (dx != 0 or dy != 0) and cells.has(c + Vector2i(dx, dy)):
+				return true
+	return false
+
+
+static func _tree_neighbors(c: Vector2i, tree_cells: Dictionary) -> int:
+	var n := 0
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			if (dx != 0 or dy != 0) and tree_cells.has(c + Vector2i(dx, dy)):
+				n += 1
+	return n
+
+
+## User 2026-11-26: "the trees could be denser; decorations need not sit on the grid; natural look fitting new models."
+## View only (map data and saves unchanged): forest interiors get richer overlapping companion trees and organic
+## off-grid jitter; forest edges get stepping-down understory bushes; lone trees get a rooted bush vignette.
+const COMPANION_TREES := ["deco_tree_box_small", "deco_tree_cubes_b", "deco_tree_box_side"]
+const UNDERSTORY_BUSHES := ["deco_bush_single", "deco_bush_block_a", "deco_bush_block_c"]
+
+## The castle model (with its outer modules, scaled up) covers more than its own cells: no decor is drawn in the
+## ring it stands on (view only; map data unchanged), so trees never grow through its walls (2026-11-26).
+const CASTLE_CLEAR := 3
+var _castle_cell = null
+
+func _add_prop(p: Dictionary, tree_cells: Dictionary = {}, path_cells: Dictionary = {}, salt: int = 0) -> void:
+	if _castle_cell is Vector2i:
+		var dc: Vector2i = (p.cell as Vector2i) - (_castle_cell as Vector2i)
+		if maxi(absi(dc.x), absi(dc.y)) <= CASTLE_CLEAR:
+			return
+	var id := str(p.id)
+	var rel := _prop_rel(id)
+	var xf := WB.prop_xform(p)
+	var decor: Dictionary = _biome_def.get("decor", {})
+	var reeds_id: String = str(decor.get("reeds", "deco_reeds")) if biome_id != "meadow" else "deco_reeds"
+	var is_tree_prop := id.begins_with("deco_tree_") or _biome_tree_ids.has(id)
+	if not is_tree_prop:
+		# View-only lawn simplicity pass (map data & saves unchanged): keep the prime road build corridor and open
+		# lawn calm and free of stray small specks; retain organic clumps in meadow patches (pv >= 0.68) and forest edges.
+		if not p.large and id != reeds_id:
+			if _near_set(p.cell, path_cells):
+				return
+			var deg_f := _tree_neighbors(p.cell, tree_cells)
+			var pv := MapGen.patch_value(salt, p.cell)
+			if deg_f == 0 and pv < 0.68:
+				return
+			if id.begins_with("deco_stone_") and deg_f == 0:
+				return
+		_add(p.cell, rel, xf, not p.large)
+		return
+	var h := absi(hash(p.cell) ^ 0x5bd1e995)
+	var deg := _tree_neighbors(p.cell, tree_cells)
+	var span := 15 if deg >= 2 else 11
+	var off := Vector3(float(h % (2 * span + 1) - span) * 0.04, 0.0, float((h / 31) % (2 * span + 1) - span) * 0.04)
+	var sc := (0.92 + float((h / 841) % 7) * 0.045) if deg >= 2 else (0.86 + float((h / 841) % 6) * 0.045)
+	_add(p.cell, rel, Transform3D(xf.basis.scaled(Vector3.ONE * sc), xf.origin + off), not p.large)
+	var tint := ("_cool" if id.ends_with("_cool") else ("_warm" if id.ends_with("_warm") else "")) if biome_id == "meadow" else ""
+	var comp_list: Array = decor.get("companion_trees", COMPANION_TREES) if biome_id != "meadow" else COMPANION_TREES
+	var bush_list: Array = decor.get("understory_bushes", UNDERSTORY_BUSHES) if biome_id != "meadow" else UNDERSTORY_BUSHES
+	var sx := -signf(off.x if off.x != 0.0 else 1.0)
+	var sz := -signf(off.z if off.z != 0.0 else 1.0)
+	if deg >= 2 and (h / 6727) % 3 != 0 and not comp_list.is_empty():
+		# Dense woodland: 67% of interior forest cells receive a companion tree in varied silhouettes
+		var comp_id: String = str(comp_list[(h / 113) % comp_list.size()]) + tint
+		var comp_sc := 0.72 + float((h / 37) % 5) * 0.05
+		var off2 := Vector3(sx * (0.44 + float((h / 19) % 4) * 0.04), 0.0, sz * (0.44 + float((h / 23) % 4) * 0.04))
+		var b2 := Basis(Vector3.UP, float((h / 7) % 4) * PI * 0.5).scaled(Vector3.ONE * comp_sc)
+		_add(p.cell, _prop_rel(comp_id), Transform3D(b2, WB.cell_to_world(p.cell) + Vector3(0.0, xf.origin.y, 0.0) + off2), not p.large)
+	elif deg == 1 and (h / 6727) % 2 == 0 and not comp_list.is_empty():
+		# Forest fringe: add a smaller sapling on half the edge trees
+		var off2 := Vector3(sx * 0.48, 0.0, sz * 0.44)
+		var b2 := Basis(Vector3.UP, float((h / 7) % 4) * PI * 0.5).scaled(Vector3.ONE * 0.80)
+		var sap_id: String = str(comp_list[0]) + tint if biome_id != "meadow" else ("deco_tree_box_small" + tint)
+		_add(p.cell, _prop_rel(sap_id), Transform3D(b2, WB.cell_to_world(p.cell) + Vector3(0.0, xf.origin.y, 0.0) + off2), not p.large)
+	# Forest-edge understory bush or lone-tree root-foot vignette (smooths scale ladder: lawn -> bush -> sapling -> tree)
+	if not bush_list.is_empty() and ((deg >= 1 and deg <= 4 and (h / 1777) % 5 < 2) or (deg == 0 and (h / 1777) % 2 == 0)):
+		var bush_id: String = str(bush_list[(h / 53) % bush_list.size()])
+		var boff := Vector3(sx * 0.36, 0.0, -sz * 0.32)
+		var bb := Basis(Vector3.UP, float((h / 11) % 4) * PI * 0.5).scaled(Vector3.ONE * (0.85 if deg > 0 else 0.72))
+		_add(p.cell, _prop_rel(bush_id), Transform3D(bb, WB.cell_to_world(p.cell) + Vector3(0.0, xf.origin.y, 0.0) + boff), true)
+
+
 func _add(c: Vector2i, rel: String, xf: Transform3D, small: bool) -> void:
-	if not rel.begins_with("tiles/"): xf = VoxelSnap.xform(_footprint(rel), xf)   # quarter turns, voxel lattice
+	var tint := 0.0
+	if not rel.begins_with("tiles/"):
+		var canon := _canonical_prop(rel)
+		rel = canon[0]
+		tint = float(canon[1])
+		xf = VoxelSnap.xform(_footprint(rel), xf)   # quarter turns, voxel lattice
 	if not _cells.has(c):
 		_cells[c] = []
-	_cells[c].append([rel, xf, small])
+	_cells[c].append([rel, xf, small, tint])
+	_draw_cache.invalidate(Vector2i(floori(c.x / float(CHUNK)), floori(c.y / float(CHUNK))))
 	if rel.begins_with("tiles/"): _geometry_dirty = true
 
 
+## Hide terrain chunks strictly outside the orthographic camera frustum + generous sun-shadow margin.
+## Keeps batch.visible and cast_shadow untouched (preserves all decor/caster invariants) while dropping
+## off-frustum directional shadow cascade draws/triangles across the mostly static world.
+func update_culling(cam: Camera3D) -> void:
+	if _chunk_nodes.is_empty() or _vis == null:
+		return
+	if cam == null or not cam.is_inside_tree() or cam.get_viewport() == null:
+		if _cull_dirty:
+			for n: Node3D in _chunk_nodes.values(): n.visible = true
+			_cull_dirty = false
+		return
+	var vp_sz := cam.get_viewport().get_visible_rect().size
+	if vp_sz.x < 16.0 or vp_sz.y < 16.0:
+		if _cull_dirty:
+			for n: Node3D in _chunk_nodes.values(): n.visible = true
+			_cull_dirty = false
+		return
+	var pos := cam.global_position
+	var bas := cam.global_basis
+	var sz := cam.size
+	if not _cull_dirty and pos.distance_squared_to(_cull_cam_pos) < 0.0625 and absf(sz - _cull_cam_size) < 0.08 \
+			and bas.z.dot(_cull_cam_basis.z) > 0.9999 and bas.x.dot(_cull_cam_basis.x) > 0.9999:
+		return
+	_cull_cam_pos = pos
+	_cull_cam_basis = bas
+	_cull_cam_size = sz
+	_cull_dirty = false
+	var min_x := INF
+	var max_x := -INF
+	var min_z := INF
+	var max_z := -INF
+	var corners := [Vector2(0.0, 0.0), Vector2(vp_sz.x, 0.0), Vector2(0.0, vp_sz.y), Vector2(vp_sz.x, vp_sz.y)]
+	for pt: Vector2 in corners:
+		var ro := cam.project_ray_origin(pt)
+		var rd := cam.project_ray_normal(pt)
+		if absf(rd.y) < 1e-4:
+			for n: Node3D in _chunk_nodes.values(): n.visible = true
+			return
+		for plane_y: float in [0.0, 6.0]:
+			var t: float = (plane_y - ro.y) / rd.y
+			var hit: Vector3 = ro + rd * t
+			min_x = minf(min_x, hit.x); max_x = maxf(max_x, hit.x)
+			min_z = minf(min_z, hit.z); max_z = maxf(max_z, hit.z)
+	min_x -= SHADOW_CULL_MARGIN
+	max_x += SHADOW_CULL_MARGIN
+	min_z -= SHADOW_CULL_MARGIN
+	max_z += SHADOW_CULL_MARGIN
+	for k: Vector2i in _chunk_nodes:
+		var r: Rect2i = _vis.chunk_rect(k)
+		var cx0 := float(r.position.x) * 2.0 - 1.0
+		var cx1 := float(r.end.x - 1) * 2.0 + 1.0
+		var cz0 := -float(r.end.y - 1) * 2.0 - 1.0
+		var cz1 := -float(r.position.y) * 2.0 + 1.0
+		var node: Node3D = _chunk_nodes[k]
+		var vis_now := (cx1 >= min_x and cx0 <= max_x and cz1 >= min_z and cz0 <= max_z)
+		if node.visible != vis_now:
+			node.visible = vis_now
+
+
+var _later: Dictionary = {}           # neighbour chunks waiting for their (border-only) rebuild
+const LATER_BUDGET_US := 2500
+
 func process_terrain() -> void:
 	if not ready_for_play: return
-	if not _vis.has_dirty_chunks("terrain"):
+	# 4 Dec playtest telemetry: one reveal rebuilt the dirty chunk AND its 8 neighbours in one frame (11–13 ms).
+	# The dirty chunks still rebuild at once (the revealed ground shows the same frame); the neighbours — only their
+	# fog-border rows change — go through a small per-frame time budget.
+	if _vis.has_dirty_chunks("terrain"):
+		var now_set := {}
+		for k in _vis.take_dirty_chunks("terrain"):
+			now_set[k] = true
+			for dy in range(-1, 2):            # the fog border (tiles drawn under it) can cross chunk edges
+				for dx in range(-1, 2):
+					var n: Vector2i = k + Vector2i(dx, dy)
+					if n != k and not _later.has(n):
+						_later[n] = true
+		for k in now_set:
+			_later.erase(k)
+			if _vis.chunk_rect(k).has_area():
+				_rebuild(k)
+	if _later.is_empty():
 		return
-	var todo := {}
-	for k in _vis.take_dirty_chunks("terrain"):
-		for dy in range(-1, 2):                # the fog border (tiles drawn under it) can cross chunk edges
-			for dx in range(-1, 2):
-				todo[k + Vector2i(dx, dy)] = true
-	for k in todo:
+	var t0 := Time.get_ticks_usec()
+	for k in _later.keys():
+		_later.erase(k)
 		if _vis.chunk_rect(k).has_area():
 			_rebuild(k)
+		if Time.get_ticks_usec() - t0 > LATER_BUDGET_US:
+			break
 
 
 ## Camera compatibility hook. Decor visibility belongs only to fog and cell occupation.
@@ -285,16 +588,36 @@ func clear_decor(c: Vector2i) -> void:
 		return
 	_removed_large[c] = true
 	_removed_small[c] = true
-	if ready_for_play:
-		_rebuild(Vector2i(floori(c.x / float(CHUNK)), floori(c.y / float(CHUNK))))
+	_queue_rebuild(c)
 
 
 func remove_small(c: Vector2i) -> void:
 	if _removed_small.has(c):
 		return
 	_removed_small[c] = true
-	if ready_for_play:
-		_rebuild(Vector2i(floori(c.x / float(CHUNK)), floori(c.y / float(CHUNK))))
+	_queue_rebuild(c)
+
+
+## Decor removals come in bursts (a camp clears a 3×3 ring around each of its ~14 pieces, a structure one around
+## every footprint cell): each touched chunk is rebuilt ONCE at the end of the frame instead of once per cell
+## (audit 2026-11-26: hundreds of identical 256-cell rebuilds on map entry). Same frame on screen.
+func _queue_rebuild(c: Vector2i) -> void:
+	if not ready_for_play:
+		return
+	rebuild_requests += 1
+	if _pending_rebuild.is_empty():
+		flush_rebuilds.call_deferred()
+	_pending_rebuild[Vector2i(floori(c.x / float(CHUNK)), floori(c.y / float(CHUNK)))] = true
+
+
+## Rebuild the chunks queued by clear_decor / remove_small now (also runs by itself at the end of the frame).
+func flush_rebuilds() -> void:
+	if _pending_rebuild.is_empty():
+		return
+	var todo := _pending_rebuild
+	_pending_rebuild = {}
+	for k in todo:
+		_rebuild(k)
 
 
 func _meshes(rel: String) -> Array:
@@ -305,6 +628,16 @@ func _meshes(rel: String) -> Array:
 	var src := rel
 	if rel.begins_with("tiles/") and rel.ends_with("_b.glb"):
 		src = rel.trim_suffix("_b.glb") + ".glb"
+	# Rounded road corners (user, 10 Dec 2026): elbow / T / cross tiles are rebuilt at voxel level from their own
+	# GLB (scripts/world/round_tiles.gd); same local frame, so placement and rotation stay the source tile's.
+	if not rel.begins_with("raw:") and (src.ends_with("/path_corner.glb") or src.ends_with("/path_t.glb") or src.ends_with("/path_cross.glb")):
+		var rounded := RoundTiles.build(_meshes("raw:" + src))
+		if rounded != null:
+			var rkey := "%d|1|" % rounded.get_instance_id()
+			var out_round: Array = [[rounded, Transform3D.IDENTITY, rkey + "0", rkey + "1"]]
+			_mesh_cache[rel] = out_round
+			return out_round
+	src = src.trim_prefix("raw:")
 	var proto := GLB.instance(src)
 	for mi in proto.find_children("*", "MeshInstance3D", true, false):
 		var xf := Transform3D.IDENTITY
@@ -322,6 +655,24 @@ func _meshes(rel: String) -> Array:
 
 
 func _rebuild(k: Vector2i) -> void:
+	var started: int = Time.get_ticks_usec() if test_measure_rebuilds else 0
+	if test_legacy_rebuild:
+		_rebuild_legacy(k)
+	else:
+		rebuild_count += 1
+		_pending_rebuild.erase(k)
+		if _geometry_dirty: _prepare_faces()
+		if _mask_revision != _vis.revision:
+			_draw_masks.clear()
+			_mask_revision = _vis.revision
+		_draw_cache.rebuild(self, k)
+	if test_measure_rebuilds: test_rebuild_us.append(Time.get_ticks_usec() - started)
+
+
+func _rebuild_legacy(k: Vector2i) -> void:
+	if test_capture_uploads: _test_uploads[k] = {}
+	rebuild_count += 1
+	_pending_rebuild.erase(k)
 	if _geometry_dirty: _prepare_faces()
 	if _mask_revision != _vis.revision:
 		_draw_masks.clear()
@@ -352,7 +703,10 @@ func _rebuild(k: Vector2i) -> void:
 				var is_tile: bool = (e[0] as String).begins_with("tiles/")
 				if not explored and not is_tile:
 					continue                     # fog border: ground tile only, never props
-				if e[2]: shadows.append(_shadow_xform(e[0], e[1]))
+				var rel_s: String = e[0]
+				# Tiny grass blades & wildflowers sit flush in the lawn without dark contact-shadow rings
+				if e[2] and not rel_s.contains("deco_grass_tiny") and not rel_s.contains("deco_flower_"):
+					shadows.append(_shadow_xform(e[0], e[1]))
 				for mx in _meshes(e[0]):
 					# Diagnostic fixtures may inject the original [mesh, transform] pair.
 					if mx.size() == 2:
@@ -360,11 +714,18 @@ func _rebuild(k: Vector2i) -> void:
 						mx.append(prefix + "0")
 						mx.append(prefix + "1")
 					var key: String = mx[3] if e[2] else mx[2]
+					# warm / cool tree tints get their own batch + material (no per-instance custom data: the GL
+					# Compatibility renderer read it as garbage → black / neon trees on Intel iGPUs, 3 Dec)
+					var tint_sign := 0
+					if not is_tile and rel_s.contains("deco_tree") and e.size() > 3:
+						tint_sign = int(signf(float(e[3])))
+						key += "|t%d" % tint_sign
 					if not groups.has(key):
-						groups[key] = [mx[0], [], is_tile, e[2], 31 if is_tile else 0, e[0]]
+						groups[key] = [mx[0], [], is_tile, e[2], 31 if is_tile else 0, e[0], [], tint_sign]
 					# One shared mask for the existing batch: no extra variants/batches per tile.
 					if is_tile: groups[key][4] &= _tile_mask(c)
 					groups[key][1].append((e[1] as Transform3D) * (mx[1] as Transform3D))
+					groups[key][6].append(float(e[3]) if e.size() > 3 else 0.0)
 	if groups.is_empty():
 		for batch: MultiMeshInstance3D in batches.values():
 			batch.multimesh.instance_count = 0
@@ -376,9 +737,11 @@ func _rebuild(k: Vector2i) -> void:
 		add_child(node)
 		_chunk_nodes[k] = node
 		_chunk_batches[k] = batches
+		_cull_dirty = true
 	for key in groups:
 		var g: Array = groups[key]
 		var mmi: MultiMeshInstance3D = batches.get(key)
+		var tint_sign: int = int(g[7]) if g.size() > 7 else 0
 		if mmi == null:
 			mmi = MultiMeshInstance3D.new()
 			mmi.multimesh = MultiMesh.new()
@@ -392,7 +755,7 @@ func _rebuild(k: Vector2i) -> void:
 					GROUND_MAT.shader = load("res://shaders/ground_tiles.gdshader")
 				mmi.material_override = GROUND_MAT
 			else:
-				mmi.material_override = _prop_material(str(g[5]))
+				mmi.material_override = _prop_material(str(g[5]), tint_sign)
 			if g[2] or g[3]:
 				mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if g[3]:
@@ -403,16 +766,23 @@ func _rebuild(k: Vector2i) -> void:
 		var draw_mesh: Mesh = _faces.variant(g[0], g[4]) if g[2] else g[0]
 		if mm.mesh != draw_mesh: mm.mesh = draw_mesh
 		if g[2]: mmi.set_meta("face_mask", g[4])
-		mm.instance_count = g[1].size()
-		var buf := PackedFloat32Array()         # one upload (row-major 3×4 per instance) instead of N calls
-		buf.resize(g[1].size() * 12)
+		var count: int = g[1].size()
+		mm.instance_count = count
+		var stride := 12
+		var buf := PackedFloat32Array()         # one upload (row-major 3×4)
+		buf.resize(count * stride)
 		var j := 0
-		for xf: Transform3D in g[1]:
+		var xfs: Array = g[1]
+		for idx in count:
+			var xf: Transform3D = xfs[idx]
 			var bs := xf.basis
 			buf[j] = bs.x.x; buf[j + 1] = bs.y.x; buf[j + 2] = bs.z.x; buf[j + 3] = xf.origin.x
 			buf[j + 4] = bs.x.y; buf[j + 5] = bs.y.y; buf[j + 6] = bs.z.y; buf[j + 7] = xf.origin.y
 			buf[j + 8] = bs.x.z; buf[j + 9] = bs.y.z; buf[j + 10] = bs.z.z; buf[j + 11] = xf.origin.z
-			j += 12
+			j += stride
+		if test_capture_uploads:
+			if not _test_uploads.has(k): _test_uploads[k] = {}
+			_test_uploads[k][key] = buf
 		mm.buffer = buf
 		mmi.visible = true
 		draw_calls += 1
@@ -424,10 +794,14 @@ func _rebuild(k: Vector2i) -> void:
 
 
 ## Static props, trees (slow, small bend) and soft plants (grass, flowers, reeds, bushes: more bend) share one shader.
-static func _prop_material(rel: String) -> ShaderMaterial:
+static var TREE_TINT_MATS: Dictionary = {}
+
+static func _prop_material(rel: String, tint_sign := 0) -> ShaderMaterial:
 	var kind := "static"
 	if rel.contains("deco_tree"): kind = "tree"
-	elif rel.contains("grass") or rel.contains("flower") or rel.contains("reeds") or rel.contains("bush"): kind = "plant"
+	elif (rel.contains("grass") or rel.contains("flower") or rel.contains("reeds") or rel.contains("bush")) \
+			and not rel.contains("/glacier/") and not rel.contains("/volcanic/"):
+		kind = "plant"
 	if PROP_MAT == null:
 		for k: String in ["static", "tree", "plant"]:
 			var m := ShaderMaterial.new()
@@ -440,6 +814,12 @@ static func _prop_material(rel: String) -> ShaderMaterial:
 				"static": PROP_MAT = m
 				"tree": TREE_MAT = m
 				"plant": PLANT_MAT = m
+	if kind == "tree" and tint_sign != 0:
+		if not TREE_TINT_MATS.has(tint_sign):
+			var tm: ShaderMaterial = TREE_MAT.duplicate()
+			tm.set_shader_parameter("tint", float(tint_sign))
+			TREE_TINT_MATS[tint_sign] = tm
+		return TREE_TINT_MATS[tint_sign]
 	return {"static": PROP_MAT, "tree": TREE_MAT, "plant": PLANT_MAT}[kind]
 
 
@@ -469,10 +849,27 @@ func _shadow_xform(rel: String, xf: Transform3D) -> Transform3D:
 ## Contact shadows live in their own batch per chunk and are not counted in draw_calls/instances (geometry stats).
 func _draw_shadows(k: Vector2i, node: Node3D, shadows: Array[Transform3D]) -> void:
 	var mmi: MultiMeshInstance3D = _chunk_decals.get(k)
+	if test_capture_uploads: _test_uploads[k]["shadows"] = PackedFloat32Array()
 	if shadows.is_empty():
 		if mmi != null: mmi.multimesh.instance_count = 0
 		return
 	if node == null: return
+	mmi = _shadow_batch(k, node)
+	if test_capture_uploads:
+		var submitted := PackedFloat32Array()
+		for xf in shadows:
+			submitted.append_array(PackedFloat32Array([
+				xf.basis.x.x, xf.basis.y.x, xf.basis.z.x, xf.origin.x,
+				xf.basis.x.y, xf.basis.y.y, xf.basis.z.y, xf.origin.y,
+				xf.basis.x.z, xf.basis.y.z, xf.basis.z.z, xf.origin.z]))
+		_test_uploads[k]["shadows"] = submitted
+	mmi.multimesh.instance_count = shadows.size()
+	for i in shadows.size():
+		mmi.multimesh.set_instance_transform(i, shadows[i])
+
+
+func _shadow_batch(k: Vector2i, node: Node3D) -> MultiMeshInstance3D:
+	var mmi: MultiMeshInstance3D = _chunk_decals.get(k)
 	if mmi == null:
 		if SHADOW_MAT == null:
 			SHADOW_MAT = ShaderMaterial.new()
@@ -490,14 +887,13 @@ func _draw_shadows(k: Vector2i, node: Node3D, shadows: Array[Transform3D]) -> vo
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		node.add_child(mmi)
 		_chunk_decals[k] = mmi
-	mmi.multimesh.instance_count = shadows.size()
-	for i in shadows.size():
-		mmi.multimesh.set_instance_transform(i, shadows[i])
+	return mmi
 
 
 ## Certify touching full-width boundary quads once, from mesh data. AABB overlap alone
 ## is insufficient (stairs, bridge posts and river banks can have visible holes).
 func _begin_faces() -> void:
+	_draw_cache.clear()
 	_tile_geometry.clear()
 	_face_masks.clear()
 	_draw_masks.clear()
@@ -544,19 +940,73 @@ func _prepare_faces() -> void:
 ## finite shipped catalog during synchronous boot, so a first GLB decode or face
 ## scan cannot become an indivisible transition slice. No scene instances survive
 ## here beyond the existing GLB prototypes and shared mesh resources.
+func _tile_rel(tile_id: String) -> String:
+	if biome_id == "meadow":
+		return "tiles/%s.glb" % tile_id
+	var prefix := str(_biome_def.get("tiles_prefix", "tiles/"))
+	return "%s%s.glb" % [prefix, tile_id]
+
+
+func _prop_rel(prop_id: String) -> String:
+	if biome_id == "meadow" or prop_id.begins_with("v3_"):
+		return "props/%s.glb" % prop_id
+	var key := "%s|%s" % [biome_id, prop_id]
+	if _prop_rel_cache.has(key):
+		return str(_prop_rel_cache[key])
+	var prefix := str(_biome_def.get("props_prefix", "props/"))
+	var cand := "%s%s.glb" % [prefix, prop_id]
+	var out := cand if FileAccess.file_exists("res://assets/" + cand) else ("props/%s.glb" % prop_id)
+	_prop_rel_cache[key] = out
+	return out
+
+
+static func _vec3(a: Variant, fallback: Vector3) -> Vector3:
+	if a is Array and (a as Array).size() >= 3:
+		return Vector3(float(a[0]), float(a[1]), float(a[2]))
+	return fallback
+
+
+static func _apply_biome_shader(mat: ShaderMaterial, bdef: Dictionary) -> void:
+	var sh: Dictionary = bdef.get("shader", {})
+	mat.set_shader_parameter("water_mode", int(sh.get("water_mode", 0)))
+	mat.set_shader_parameter("water_deep", _vec3(sh.get("water_deep"), Vector3(0.09, 0.34, 0.52)))
+	mat.set_shader_parameter("water_light", _vec3(sh.get("water_light"), Vector3(0.24, 0.56, 0.66)))
+	mat.set_shader_parameter("water_glint", _vec3(sh.get("water_glint"), Vector3(0.82, 0.94, 0.97)))
+	mat.set_shader_parameter("water_roughness", float(sh.get("water_roughness", 0.32)))
+	mat.set_shader_parameter("water_emissive", float(sh.get("water_emissive", 0.0)))
+	mat.set_shader_parameter("side_tint", _vec3(sh.get("side_tint"), Vector3(1.04, 1.01, 0.96)))
+	mat.set_shader_parameter("highland_tint", _vec3(sh.get("highland_tint"), Vector3(1.07, 1.05, 0.94)))
+	mat.set_shader_parameter("saturation", float(sh.get("saturation", 0.92)))
+	mat.set_shader_parameter("value", float(sh.get("value", 0.98)))
+
+
 func _warm_catalog() -> void:
-	if _catalog_prepared: return
-	for folder in ["tiles", "props"]:
-		for file in DirAccess.get_files_at("res://assets/" + folder):
-			if not file.ends_with(".glb"): continue
-			var parts := _meshes(folder + "/" + file)
-			if folder != "tiles" or parts.size() != 1: continue
-			for turn in 4:
-				var xf: Transform3D = Transform3D(Basis(Vector3.UP, turn * PI * 0.5), Vector3.ZERO) * parts[0][1]
-				xf.origin.x = 0.0
-				xf.origin.z = 0.0
-				_faces.profile(parts[0][0], xf)
-	_catalog_prepared = true
+	if not _catalog_prepared:
+		for folder in ["tiles", "props"]:
+			for file in DirAccess.get_files_at("res://assets/" + folder):
+				if not file.ends_with(".glb"): continue
+				var parts := _meshes(folder + "/" + file)
+				if folder != "tiles" or parts.size() != 1: continue
+				for turn in 4:
+					var xf: Transform3D = Transform3D(Basis(Vector3.UP, turn * PI * 0.5), Vector3.ZERO) * parts[0][1]
+					xf.origin.x = 0.0
+					xf.origin.z = 0.0
+					_faces.profile(parts[0][0], xf)
+		_catalog_prepared = true
+	if biome_id != "meadow" and not _warmed_biomes.has(biome_id):
+		var prefix := str(_biome_def.get("tiles_prefix", ""))
+		if prefix != "":
+			var dir_path := ("res://assets/" + prefix).trim_suffix("/")
+			for file in DirAccess.get_files_at(dir_path):
+				if not file.ends_with(".glb"): continue
+				var parts := _meshes(prefix + file)
+				if parts.size() != 1: continue
+				for turn in 4:
+					var xf: Transform3D = Transform3D(Basis(Vector3.UP, turn * PI * 0.5), Vector3.ZERO) * parts[0][1]
+					xf.origin.x = 0.0
+					xf.origin.z = 0.0
+					_faces.profile(parts[0][0], xf)
+		_warmed_biomes[biome_id] = true
 
 
 func _prepare_faces_staged() -> void:

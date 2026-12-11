@@ -50,7 +50,11 @@ func run(g, t) -> void:
 		var picked_tip := plain(picker._tip("fire_trail", false, 3))
 		var field: Dictionary = g.rl.compile_recipe("ice3{freeze:[fire3:fire_trail]}")
 		var field_op: Dictionary = g.rl.walk(field.ops).filter(func(o): return o.family == "CreateGroundField")[0]
-		t.check(picked_tip.find(own) >= 0 and picked_tip.find(own) < picked_tip.find(T.t("graft_conversion")) and picked_tip.contains(g.rl.op_text(field_op)), "%s ring preview shows own effect then actual converted damage" % lang, picked_tip + " ### " + g.rl.op_text(field_op))
+		var conversion_label := T.t("graft_conversion")
+		var converted_text: String = g.rl.op_text(field_op)
+		var conversion_at := picked_tip.find(conversion_label)
+		t.check(conversion_at >= 0 and picked_tip.find(converted_text) > conversion_at and not picked_tip.contains(own),
+			"%s ring preview shows the host conversion and compiled damage without the donor's native effect" % lang, picked_tip + " ### " + converted_text)
 		# V4 (K-V4-02): Mode B G1 lava_blob exports Volcano G3's full native kit (life and native G3 blob count, no cooldown).
 		var c: Dictionary = g.rl.compile_recipe("hive3{beetle_bite:[volcano3:lava_blob]}")
 		var mini: Dictionary = g.rl.walk(c.ops).filter(func(o): return o.family == "SummonVolcano")[0]
@@ -126,16 +130,14 @@ func _state_checks(g, t) -> void:
 	g.paused = false
 	hud.menu_button.pressed.emit()
 	t.check(hud.menu_open and hud.menu_modal.visible and g.time_mult() == 0, "button opens paused modal")
-	g.toggle_pause()
 	g.set_speed(2)
-	t.check(g.time_mult() == 0, "pause/speed cannot resume behind modal")
+	t.check(g.time_mult() == 0, "speed keys cannot resume behind the menu")
 	(hud.pages.menu.get_child(1) as Button).pressed.emit()
 	t.check(not hud.menu_open and not g.paused and g.time_mult() == 2, "Resume restores simulation")
 	g.paused = true
 	hud.open_menu()
-	g.toggle_pause()
 	hud.close_menu()
-	t.check(g.paused, "manual pause survives modal")
+	t.check(g.paused, "a tool freeze survives the menu")
 	g.selected_body = -1
 	g.select_tower(null)
 	var esc := InputEventKey.new()

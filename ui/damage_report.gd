@@ -39,12 +39,15 @@ func setup(h) -> void:
 	add_child(catcher)
 	card = PanelContainer.new()
 	card.name = "DamageReportCard"
-	card.add_theme_stylebox_override("panel", V8.box("hud8_tower"))
+	card.add_theme_stylebox_override("panel", preload("res://ui/hudv3_parts.gd").body_like(V8.box("hud8_tower")))
 	card.custom_minimum_size = Vector2(W, 0)
 	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	card.grow_vertical = Control.GROW_DIRECTION_BOTH
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(card)
+	var V3 := preload("res://ui/hudv3_parts.gd")
+	V3.dress(card)   # HUD v3 modal: rune channel, corner keystones, side pips
+	close_btn = V3.place_close(card, close, T.t("details_close"))
 	var m := MarginContainer.new()
 	for k in ["margin_left", "margin_right"]:
 		m.add_theme_constant_override(k, 34)
@@ -60,10 +63,6 @@ func setup(h) -> void:
 	title = S.label(T.t("dmg_report_title"), 30, S.TRIM_LIGHT, "head")
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
-	close_btn = RU.icon_button("close", Vector2(40, 40), close, T.t("details_close"))
-	close_btn.name = "Close"
-	close_btn.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	head.add_child(close_btn)
 	# column heads for the two bars and the kill count (data labels, not helper text)
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 12)
@@ -133,16 +132,17 @@ func _place() -> void:
 
 static func _n(x) -> String:
 	var f := float(x)
-	if f >= 100000.0: return "%.0fk" % (f / 1000.0)
-	if f >= 10000.0: return "%.1fk" % (f / 1000.0)
+	if f >= 100000.0: return RU.fmt_dec(f / 1000.0, 0) + "k"
+	if f >= 10000.0: return RU.fmt_dec(f / 1000.0, 1) + "k"
 	return str(roundi(f))
 
 
+## D9 (H10): "Delici · Zehir G3" (body name + socketed rune & grade).
 func tower_label(t) -> String:
-	if t.body_id != "" and Bodies.has(t.body_id):
-		var d := Bodies.def(t.body_id)
-		return "%s G%d" % [str(d.get("tr" if T.lang == "tr" else "en", t.body_id)), t.body_grade]
-	return T.t("dmg_tower_n", {"n": t.tid + 1})
+	var bname: String = str(preload("res://ui/hud_towers.gd").body_name(str(t.body_id))) if str(t.get("body_id")) != "" else str(t.display_name())
+	if t.rune != null and t.rune is Dictionary and t.rune.has("rune"):
+		return "%s · %s G%d" % [bname, T.rune_name(str(t.rune.rune)), int(t.rune.get("grade", 1))]
+	return bname
 
 
 func _icon_of(t) -> TextureRect:
@@ -196,6 +196,9 @@ func refresh() -> void:
 		row.add_theme_stylebox_override("hover", hover_sb)
 		row.add_theme_stylebox_override("pressed", hover_sb)
 		row.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		row.mouse_entered.connect(func(): if is_instance_valid(t): t.spotlight(true))
+		row.mouse_exited.connect(func(): if is_instance_valid(t): t.spotlight(false))
+		row.tree_exiting.connect(func(): if is_instance_valid(t): t.spotlight(false))
 		row.pressed.connect(func():
 			close()
 			g.select_tower(t))

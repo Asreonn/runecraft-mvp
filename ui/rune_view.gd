@@ -28,7 +28,8 @@ static func build(game, node: Dictionary, pending := {}) -> Dictionary:
 	return root
 
 
-static func _rune_item(game, n: Dictionary, path: String, depth: int, by_path: Dictionary, rej: Dictionary) -> Dictionary:
+static func _rune_item(game, n: Dictionary, path: String, depth: int, by_path: Dictionary, rej: Dictionary,
+		host_rune := "", host_ability: Dictionary = {}) -> Dictionary:
 	var rl = game.rl
 	var ops := []
 	for o in by_path.get(path, []):
@@ -38,7 +39,7 @@ static func _rune_item(game, n: Dictionary, path: String, depth: int, by_path: D
 	for x in rej.get(path, []):
 		bad.append(T.t("not_carried", {"what": rl.family_name(x.family), "why": x.reason}))
 	return {"kind": "rune", "node": n, "rune": n.rune, "grade": int(n.grade), "path": path, "depth": depth,
-		"story": rl.node_story(n, path, by_path), "by_path": by_path,
+		"story": rl.node_story(n, path, by_path, host_rune, host_ability), "by_path": by_path,
 		"state": "active" if not ops.is_empty() else "off", "ops": ops, "rejected": bad, "kids": [], "pending": false}
 
 
@@ -64,6 +65,9 @@ static func _abilities(game, it: Dictionary, by_path: Dictionary, rej: Dictionar
 	var rl = game.rl
 	var n: Dictionary = it.node
 	var disp := _display_node(rl, n, it.depth)
+	var host: Array = it.get("host", [])
+	var host_rune := str(host[0]) if not host.is_empty() else ""
+	var host_ability: Dictionary = rl.spec.runes[host_rune].ability_by_id[host[1]] if not host.is_empty() else {}
 	for a in game.spec.runes[disp.rune].abilities:
 		if disp.has("pick") and disp.pick != a.id:
 			continue
@@ -76,13 +80,13 @@ static func _abilities(game, it: Dictionary, by_path: Dictionary, rej: Dictionar
 			"trail": it.get("trail", []) + [rl.node_label(n)],
 			"path": it.path, "kids": [], "locked_at": int(a.grade), "node": n, "grade": int(disp.grade),
 			"story": rl._branch_story(disp, a, it.path, by_path),
-			"effect": rl.ability_short(disp.rune, a.id, int(disp.grade)) if it.depth == 0 and not disp.has("pick") else rl.ability_result(a.id, it.path, by_path),
+			"effect": rl.ability_short(disp.rune, a.id, int(disp.grade)) if it.depth == 0 and not disp.has("pick") else rl.ability_result(a.id, it.path, by_path, host_rune, host_ability),
 			"state": "locked" if locked else ("active" if not (kids.is_empty() and pend.is_empty()) else "empty")}
 		for i in kids.size():
 			var kp := "%s.%s%d" % [it.path, a.id, i]
-			var d := _rune_item(game, kids[i], kp, it.depth + 1, by_path, rej)
-			d.trail = ab.trail + [rl.ability_name(n.rune, a.id)]
-			d["host"] = [n.rune, a.id]                # the slot this donor sits in: says WHEN it triggers
+			var d := _rune_item(game, kids[i], kp, it.depth + 1, by_path, rej, disp.rune, a)
+			d.trail = ab.trail + [rl.ability_name(disp.rune, a.id)]
+			d["host"] = [disp.rune, a.id]                # the slot this donor sits in: says WHEN it triggers
 			_abilities(game, d, by_path, rej)
 			ab.kids.append(d)
 		for p in pend:
@@ -140,9 +144,9 @@ static func _describe(game, it, with_trail := false) -> String:
 		t += head + "\n\n"      # no identity sub-line (no helper subtitles, COMMON.md)
 		t += "[color=#C4BEB0]%s[/color]\n\n" % rl.rune_summary(it.node)
 		for ab in it.kids:
-			var an: String = rl.ability_name(it.rune, ab.ability)
+			var an: String = "%s · %s" % [T.t("grade_short", {"g": ab.locked_at}), rl.ability_name(ab.rune, ab.ability)]
 			if ab.state == "locked":
-				t += "[color=#6E6A78]◇ %s — %s[/color]\n" % [an, T.t("grade_short", {"g": ab.locked_at})]
+				t += "[color=#6E6A78]◇ %s[/color]\n" % an
 			elif ab.kids.is_empty():
 				t += "[color=#C4BEB0]◆ %s[/color]\n" % an
 			else:

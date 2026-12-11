@@ -52,12 +52,12 @@ func _run_base(g, t) -> void:
 		var row := Probe.measure(g, n)
 		t.check(row.complete and row.spawned == row.total, "wave %d: all ranks reach castle" % n)
 		t.check(row.mean_fast_speed_ratio >= 0.95, "wave %d: fast troops average >=95%% nominal speed while passing" % n, str(row.mean_fast_speed_ratio))
-		t.check(row.maximum_rank_spread_tiles <= 0.03, "wave %d: rank spread <= 0.03 tile at 60 Hz" % n, str(row.maximum_rank_spread_tiles))
+		# User 2026-11-26: ranks loosen naturally via +-4% per-enemy speed variance + small stagger (no rigid <=0.03 lockstep).
+		t.check(row.maximum_rank_spread_tiles > 0.03 or row.total <= 2, "wave %d: natural walking loosens ranks instead of lockstep" % n, str(row.maximum_rank_spread_tiles))
 		t.check(row.spawned == g.wave_plan_count(n), "wave %d: every troop survives soft body clearance" % n)
 		t.check(row.maximum_spawn_gap_s <= 1.0 and row.groups <= 4, "wave %d: AP larger army: <=4 admission subgroups, no gap above 1s" % n)
 		print("ARMY_RANK_TEST " + JSON.stringify(row))
-	# An intact free rank must retain its membership: spread checks cannot pass
-	# vacuously by dissolving every formation during ordinary marching.
+	# A free healthy group advances at each member's own small speed variance (~ +-4%) without pinning or dissolving.
 	LaneProbe.clear(g)
 	for lane in [-1,0,1]:
 		g._spawn("normal",8.0,lane)
@@ -68,7 +68,7 @@ func _run_base(g, t) -> void:
 		g.lanes.begin_step()
 		for e in g.enemies: g.combat.move(e,e.base_speed/60.0,false)
 		g.lanes.end_step()
-	t.check(g.enemies.all(func(e): return e.get_meta("army_rank",-1)==200000 and is_equal_approx(e.s,8.5)),"free healthy rank retains all members and advances together")
+	t.check(g.enemies.all(func(e): return e.get_meta("army_rank",-1)==200000 and is_equal_approx(e.s, 8.0 + 0.5 * e.base_speed)),"free healthy rank retains all members and advances at each enemy's own natural speed")
 	# A free outer lane still lets fast troops pass; neither actor switches lane.
 	LaneProbe.clear(g)
 	g._spawn("normal", 10.0, 0); var slow = g.enemies.back()

@@ -113,5 +113,7 @@ class FixtureWorld extends RefCounted:
 class FixtureVFX extends RefCounted:
 	func link(_from: Vector3, _to: Vector3, _element: String, _verb: String) -> void:
 		pass
-	func damage_number(_enemy, _amount: float, _element: String) -> void:
+	func damage_number(_enemy, _amount: float, _element: String, _is_crit := false) -> void:
+		pass
+	func shield_break(_enemy) -> void:
 		pass

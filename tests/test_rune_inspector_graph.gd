@@ -114,6 +114,33 @@ func run(g, t) -> void:
 			motion.position = ins.tree.get_global_transform_with_canvas().affine_inverse() * ins.tree.node_center(ab)
 			ins.tree._gui_input(motion)
 			t.check(ins.detail.text == RV.describe(g, ab, true), "locked glyph shows locked detail")
+	# N12: the analysis graph works like a map — wheel zoom around the cursor, drag to pan, double-click/refit resets
+	var tree = ins.tree
+	tree._layout()
+	var z0: float = tree.view_zoom()
+	var wheel := InputEventMouseButton.new()
+	wheel.position = tree.size * 0.5
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	wheel.pressed = true
+	tree._gui_input(wheel)
+	t.check(tree.view_zoom() > z0, "wheel up zooms the analysis graph in")
+	var before_pan: Vector2 = tree._pan
+	var press := InputEventMouseButton.new()
+	press.position = Vector2(4, 4)
+	press.button_index = MOUSE_BUTTON_MIDDLE
+	press.pressed = true
+	tree._gui_input(press)
+	var mv := InputEventMouseMotion.new()
+	mv.position = Vector2(24, 14)
+	mv.relative = Vector2(20, 10)
+	mv.button_mask = MOUSE_BUTTON_MASK_MIDDLE
+	tree._gui_input(mv)
+	t.check(tree._pan != before_pan, "a middle-button drag pans the graph")
+	press.pressed = false
+	tree._gui_input(press)
+	tree.reset_view()
+	tree._layout()
+	t.check(is_equal_approx(tree.view_zoom(), z0), "reset returns to the fitted view")
 	ins.hide_inspector()
 	t.check(not ins.visible and ins.node == null and ins.item == null and ins.picked_item == null, "close clears logical inspector state immediately")
 	# ui_motion: the graph stays as the exit echo's picture until that echo leaves the tree (skip the animation here)

@@ -48,6 +48,7 @@ func _round_trip(t, disk: bool) -> void:
 	var game = await _populate(t)
 	var expected := {"items": t.items(game), "mana": game.mana, "stones": game.stones,
 		"castle_hp": game.castle_hp, "towers": t.tower_rows(game), "prices": t.prices(game)}
+	var names: Array = game.towers.map(func(tower): return tower.display_name())
 	var state: Dictionary = t.snapshot(game)
 	var raw = t.invoke(game, "serialize")
 	if not t.check(raw is Dictionary, "serialize returns Dictionary", str(raw)):
@@ -70,6 +71,7 @@ func _round_trip(t, disk: bool) -> void:
 	# Freeze again in case restore sets pause state. No simulated frame between comparisons.
 	game.set("paused", true)
 	t.check(t.items(game) == expected.items, "round trip all_items multiset")
+	t.check(game.towers.map(func(tower): return tower.display_name()) == names, "round trip preserves tower names")
 	t.check(absf(game.mana - expected.mana) <= 0.01, "round trip mana within 0.01")
 	t.check(game.stones == expected.stones, "round trip stones")
 	t.check(game.castle_hp == expected.castle_hp, "round trip castle_hp")
@@ -78,6 +80,14 @@ func _round_trip(t, disk: bool) -> void:
 	# Arrays/Dictionary locations must also survive; multiset equality alone
 	# would miss pending/output/inventory being silently rearranged.
 	t.check(game.inventory == state.inventory and game.craft == state.craft, "round trip inventory and craft placements")
+	if not disk:
+		for tower: Dictionary in parsed.towers:
+			tower.erase("name_index")
+		game = await t.fresh_game()
+		t.check(game.restore(parsed), "legacy tower save without a name index loads")
+		t.check(game.towers.map(func(tower): return tower.display_name()) == names,
+			"legacy names derive from the seed and saved serials despite a sold tower")
+
 
 func _interrupted_wave(t, phase: String) -> void:
 	t.context = "save/interrupted/" + phase
@@ -90,6 +100,11 @@ func _interrupted_wave(t, phase: String) -> void:
 		game.wave_state = "fighting"
 		game.to_spawn = []
 	var interrupted: int = game.wave
+	var enemy := preload("res://scripts/enemy.gd").new()
+	enemy.push_stacks = 2
+	enemy.push_decay_at = game.now + 1.5
+	game.add_child(enemy)
+	game.enemies.append(enemy)
 	var raw = t.invoke(game, "serialize")
 	if not t.check(raw is Dictionary, "wave serialize returns Dictionary"):
 		return
@@ -101,6 +116,7 @@ func _interrupted_wave(t, phase: String) -> void:
 	t.check(restored is bool and restored == true, "wave restore returns true", str(restored))
 	game.paused = true
 	t.check(game.wave_state == "build", "restored wave returns to build")
+	t.check(game.enemies.is_empty(), "replayed wave restores no actors or transient push resistance")
 	t.check(game.wave == interrupted - 1, "interrupted wave is scheduled again", "interrupted=%d restored=%d" % [interrupted, game.wave])
 	game.call("start_wave")
 	t.check(game.wave == interrupted, "next start replays interrupted wave; no skip")
@@ -214,10 +230,9 @@ func _armory_saves(t) -> void:
 		"passives": [passive.duplicate(true)], "blood_oath": 0, "attacks": 7}]
 	recovery.next_tid = 1
 	game = await t.fresh_game()
-	# Large-world restore recomputes buildable cells from exploration; bypass it
-	# to exercise the no-cell recovery branch deterministically.
-	recovery.world = {"kind": "classic"}
-	game.wb.buildable.clear()
+	# Use the saved exploration to make every cell unavailable on the same large map.
+	var rect: Rect2i = game.world_rt.vis.rect
+	recovery.world.explored.runs = [rect.size.x * rect.size.y]
 	var rec_stones: int = int(recovery.stones)
 	t.check(game.restore(recovery), "unplaceable tower save restores")
 	t.check(game.towers.is_empty(), "no tower placed without buildable cells")
@@ -234,7 +249,6 @@ func _armory_saves(t) -> void:
 	recovery.towers[0]["grade"] = 5
 	recovery.towers[0]["passives"] = []
 	game = await t.fresh_game()
-	game.wb.buildable.clear()
 	t.check(game.restore(recovery) and game.towers.is_empty(), "unplaceable v12 tower enters recovery")
 	t.check(game.armory.count({"tower": "ricochet", "grade": 5, "paid": 43}) == 1
 		and not game.armory.has(recovered_body), "v2 recovery preserves the saved body grade and paid value")

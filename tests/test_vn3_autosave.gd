@@ -61,9 +61,9 @@ func run(g, t) -> void:
 	var mbar: VScrollBar = scroll.get_v_scroll_bar()
 	t.check(mbar.max_value <= mbar.page + 0.5, "ten autosave rows fit the menu without vertical scrolling", "max %.1f page %.1f" % [mbar.max_value, mbar.page])
 	var quit := _find_text(g.hud.pages.menu, T.t("quit"), "Button")
-	var controls_help := _find_text(g.hud.pages.menu, T.t("controls_help"), "Label")
+	var main_menu := _find_text(g.hud.pages.menu, T.t("mm_main_menu"), "Button")
 	t.check(quit != null and modal.get_global_rect().encloses(quit.get_global_rect()), "quit button stays inside the ten-row menu modal")
-	t.check(controls_help != null and modal.get_global_rect().encloses(controls_help.get_global_rect()), "controls help stays inside the ten-row menu modal")
+	t.check(main_menu != null and modal.get_global_rect().encloses(main_menu.get_global_rect()), "main-menu button stays inside the ten-row menu modal")
 	var row_buttons := 0
 	for child in g.hud.autosave_box.get_children():
 		if child is Button:

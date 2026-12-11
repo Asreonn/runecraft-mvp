@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "rules" / "python"))
 import resolver
 import sim
+import legacy_water
 
 
 def test_t01():
@@ -128,13 +129,13 @@ def test_t15():
     w = sim.World([])
     e = sim.Enemy(0, 6.0, 1e9, 1e9, base_speed=0.0)
     w.enemies = [e]
-    w.hit("water4", e)
+    w.run_event(legacy_water.compile_recipe("water4").ops, e, e.x, w.ctx_new(-100))
     assert w.stats.get("replay.scheduled", 0) == 1, f"expected 1 replay scheduled, got {w.stats.get('replay.scheduled', 0)}"
     w.advance(1.0)
     assert w.stats.get("replay.fire", 0) == 1, f"expected 1 replay fire, got {w.stats.get('replay.fire', 0)}"
     assert w.stats.get("lineage.blocked", 0) >= 1, f"expected lineage blocked >= 1, got {w.stats.get('lineage.blocked', 0)}"
     assert w.stats.get("replay.scheduled", 0) == 1, f"replay should not re-schedule itself"
-    w.hit("water4", e)
+    w.run_event(legacy_water.compile_recipe("water4").ops, e, e.x, w.ctx_new(-100))
     assert w.stats.get("replay.scheduled", 0) == 2, f"next natural event should replay again (expected 2, got {w.stats.get('replay.scheduled', 0)})"
     print("PASS: T15 water4 backflow replays once and is blocked by lineage inside the replay")
 

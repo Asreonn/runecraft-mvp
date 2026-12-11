@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "rules" / "python"))
 import resolver
 import sim
+import legacy_water
 
 
 def find_op(ops, *, family=None, status=None, element=None, predicate=None):
@@ -96,7 +97,7 @@ class MechanicsV3Tests(unittest.TestCase):
 
     def test_c19_first_push_applies_bleed_before_forced_motion(self):
         recipe = "water3{push:[blood3]}"
-        compiled = resolver.compile_recipe(recipe)
+        compiled = legacy_water.compile_recipe(recipe)
         push = find_op(compiled.ops, family="ForceMove")
         world = sim.World([recipe], count=1)
         e = target(world, hp=1_000_000.0, x=8.0)
@@ -121,6 +122,7 @@ class MechanicsV3Tests(unittest.TestCase):
         dry = dry_world.stats["damage_capped"]
         self.assertTrue(dry_enemy.has("prime"))
         self.assertFalse(dry_enemy.has("wet"))
+        dry_world.t += 0.05                   # the next attack (2026-11-24: a prime is never consumed in its own instant)
         dry_world.run_event(lead, dry_enemy, dry_enemy.x, dry_world.towers[0].root_ctx())
         self.assertAlmostEqual((dry_world.stats["damage_capped"] - dry) / dry, 1 + prime.params["prime_bonus"])
         wet_world.run_event([wet, electric], wet_enemy, wet_enemy.x, wet_world.towers[0].root_ctx())
@@ -131,6 +133,19 @@ class MechanicsV3Tests(unittest.TestCase):
     def test_shred_is_not_promoted_to_pre_damage(self):
         shred = find_op(resolver.compile_recipe("stone3").ops, family="ApplyStatus", status="shred")
         self.assertNotEqual(shred.params.get("event_phase"), "pre_damage")
+
+    def test_c17_birth_with_nearby_target_delivers_immediately_once(self):
+        recipe = "hive3{brood:[ice3]}"
+        world = sim.World([recipe], count=1)
+        enemy = target(world)
+        hive = find_op(world.towers[0].c.ops, family="SummonHive")
+        pending = world.birth_pending(hive, enemy.x, world.towers[0].root_ctx("birth"))
+        self.assertFalse(pending)
+        self.assertEqual(world.stats["birth.delivered_at_birth"], 1)
+        self.assertEqual(world.stats["statuses"]["cold"], 1)
+        unit = {"pending_birth": pending}
+        world.first_contact(unit, enemy, world.towers[0].root_ctx("birth"))
+        self.assertEqual(world.stats["statuses"]["cold"], 1)
 
     def test_c17_birth_pending_waits_for_first_valid_contact_once(self):
         recipe = "hive3{brood:[ice3]}"
@@ -168,7 +183,8 @@ class MechanicsV3Tests(unittest.TestCase):
         record = world.minis[0]
         record["pending_birth"] = list(pending)
         self.assertTrue(record["pending_birth"])
-        record["left"] = 0.0
+        # Summon wear now ends at zero HP; the old lifetime timer is gone.
+        record["hp"] = 0.0
         world.update_minis(0.01)
         self.assertNotIn(record, world.minis)
         self.assertFalse(record["pending_birth"], "expired mini must discard its pending birth payload")
@@ -216,6 +232,26 @@ class MechanicsV3Tests(unittest.TestCase):
         world.run_event([chains[0]], origin, origin.x, ctx)
         self.assertFalse(world.stats.get("hops"))
         self.assertGreater(world.stats.get("lineage.blocked", 0), 0)
+
+    def test_hive_initial_pair_and_normal_spawn_interval(self):
+        world = sim.World(["hive5"], hp=1_000_000, count=1, tower_xs=[0.0])
+        tower = world.towers[0]
+        tower.timer = 0
+        tower.update_hive(0)
+        self.assertEqual(len(tower.beetles), 2)
+        self.assertEqual(tower.summon.params["initial_beetles"], 2)
+        self.assertEqual(tower.summon.params["bite_s"], .5)
+        self.assertAlmostEqual(tower.summon.params["mother"], .85)
+        target = world.enemies[0]
+        for beetle in tower.beetles:
+            beetle["x"], beetle["t"], beetle["cd"] = target.x, target, 0.0
+        tower.update_hive(0)
+        self.assertAlmostEqual(tower.beetles[0]["cd"], .5 * .85,
+                               msg="native G5 bite cadence applies the mother multiplier")
+        tower.update_hive(.01)
+        self.assertEqual(len(tower.beetles), 2, "remaining beetles wait through the first spawn interval")
+        tower.update_hive(1.5)
+        self.assertEqual(len(tower.beetles), 3, "one later beetle spawns on the normal interval")
 
 
 if __name__ == "__main__":

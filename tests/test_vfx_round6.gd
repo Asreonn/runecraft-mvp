@@ -110,6 +110,9 @@ func run(g, t) -> void:
 			t.check(not Lab.matches_capture(entry, group, group), "free text cannot bypass exact group: " + entry.name)
 	t.context = "vfx_r6/support"
 	var source = lab._enemy("support")
+	# 4 Dec (ENEMIES_V3 §3): live supports are area auras (enemy_fx); these checks cover the legacy pulse visuals
+	source.support = {"period": 4.0, "radius": 2.5, "heal_fraction": 0.025, "heal_flat": 0.0, "status_shorten": 0.2, "buff_duration": 2.5, "armor_up": 0.1, "control_resist_up": 0.12}
+	source.support_next_at = -1.0
 	# Dummy MultiMesh reads return identity; capture the real batch submission
 	# without treating dummy renderer readback as evidence of GPU geometry.
 	var original_batch = kit.ground_soft
@@ -119,6 +122,7 @@ func run(g, t) -> void:
 	kit.ground_soft = submissions
 	for radius in [1.0, 3.0]:
 		_reset(g, lab)
+		source.support = {"period": 4.0, "radius": 2.5, "heal_fraction": 0.025, "heal_flat": 0.0, "status_shorten": 0.2, "buff_duration": 2.5, "armor_up": 0.1, "control_resist_up": 0.12}
 		source.support.radius = radius
 		submissions.calls.clear()
 		source.support_next_at = g.now + 0.1
@@ -137,6 +141,8 @@ func run(g, t) -> void:
 	kit.ground_soft = original_batch
 	submissions.free()
 	_reset(g, lab)
+	source.support = {"period": 4.0, "radius": 2.5, "heal_fraction": 0.025, "heal_flat": 0.0, "status_shorten": 0.2, "buff_duration": 2.5, "armor_up": 0.1, "control_resist_up": 0.12}
+	source.support_next_at = -1.0
 	lab._stage_support(3.0, true)
 	_tick(g, lab, 0.3)
 	t.check(lab._fixture_evidence_valid("support suppressed"), "real support clock triggers suppressed-ally composition")

@@ -4,6 +4,25 @@
  "currency": "hrp",
  "root": "S00",
  "source": "tools/meta/trees_v3.py",
+ "layout": "v7_tree",
+ "boughs": [
+  [
+   "dot",
+   "area",
+   "control"
+  ],
+  [
+   "crit",
+   "towers",
+   "chain"
+  ],
+  [
+   "graft",
+   "mana",
+   "merchant",
+   "artifacts"
+  ]
+ ],
  "branches": [
   "dot",
   "area",
@@ -16,6 +35,7 @@
   "merchant",
   "artifacts"
  ],
+ "wheels": [],
  "nodes": [
   {
    "id": "S00",
@@ -39,7 +59,8 @@
     "pos": [
      0.0,
      0.0
-    ]
+    ],
+    "cat": "core"
    },
    "migration_key": [
     "U00"
@@ -76,9 +97,25 @@
     "name_key": "st3_SD1",
     "icon": "",
     "pos": [
-     447.4,
-     -106.8
-    ]
+     690.8,
+     -257.7
+    ],
+    "leaves": 5,
+    "route": [
+     [
+      0.0,
+      -290.3
+     ],
+     [
+      371.5,
+      -251.7
+     ],
+     [
+      580.3,
+      -216.5
+     ]
+    ],
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -110,9 +147,11 @@
     "name_key": "st3_SD2",
     "icon": "",
     "pos": [
-     632.2,
-     -150.9
-    ]
+     882.4,
+     -329.2
+    ],
+    "leaves": 5,
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -144,9 +183,11 @@
     "name_key": "st3_SD3",
     "icon": "",
     "pos": [
-     823.4,
-     -166.1
-    ]
+     1081.4,
+     -362.2
+    ],
+    "leaves": 4,
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -181,9 +222,11 @@
     "name_key": "st3_SD4",
     "icon": "",
     "pos": [
-     1015.3,
-     -173.5
-    ]
+     1281.3,
+     -387.3
+    ],
+    "leaves": 3,
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -215,9 +258,11 @@
     "name_key": "st3_SD5",
     "icon": "",
     "pos": [
-     1207.5,
-     -174.4
-    ]
+     1481.6,
+     -405.4
+    ],
+    "leaves": 2,
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -257,9 +302,11 @@
     "name_key": "st3_SD6",
     "icon": "",
     "pos": [
-     1402.0,
-     -150.1
-    ]
+     1685.9,
+     -390.2
+    ],
+    "leaves": 1,
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -299,9 +346,11 @@
     "name_key": "st3_SD7",
     "icon": "",
     "pos": [
-     1387.1,
-     -252.9
-    ]
+     1665.4,
+     -526.8
+    ],
+    "leaves": 1,
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -337,9 +386,11 @@
     "name_key": "st3_SDF1",
     "icon": "",
     "pos": [
-     785.1,
-     -298.7
-    ]
+     1037.5,
+     -548.4
+    ],
+    "leaves": 1,
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -375,9 +426,11 @@
     "name_key": "st3_SDF2",
     "icon": "",
     "pos": [
-     962.7,
-     -366.3
-    ]
+     1222.6,
+     -646.2
+    ],
+    "leaves": 1,
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -413,9 +466,11 @@
     "name_key": "st3_SDP1",
     "icon": "",
     "pos": [
-     1184.2,
-     -293.5
-    ]
+     1452.6,
+     -565.2
+    ],
+    "leaves": 1,
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -451,9 +506,11 @@
     "name_key": "st3_SDP2",
     "icon": "",
     "pos": [
-     1368.6,
-     -339.2
-    ]
+     1643.6,
+     -639.6
+    ],
+    "leaves": 1,
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -489,9 +546,11 @@
     "name_key": "st3_SDB1",
     "icon": "",
     "pos": [
-     984.5,
-     -302.9
-    ]
+     1244.7,
+     -564.0
+    ],
+    "leaves": 1,
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -527,9 +586,11 @@
     "name_key": "st3_SDB2",
     "icon": "",
     "pos": [
-     1166.1,
-     -358.8
-    ]
+     1433.2,
+     -649.4
+    ],
+    "leaves": 1,
+    "cat": "dot"
    },
    "migration_key": []
   },
@@ -561,9 +622,25 @@
     "name_key": "st3_SA1",
     "icon": "",
     "pos": [
-     404.5,
-     -219.0
-    ]
+     623.5,
+     -477.1
+    ],
+    "leaves": 3,
+    "route": [
+     [
+      0.0,
+      -290.3
+     ],
+     [
+      371.5,
+      -251.7
+     ],
+     [
+      523.7,
+      -400.8
+     ]
+    ],
+    "cat": "area"
    },
    "migration_key": []
   },
@@ -595,9 +672,11 @@
     "name_key": "st3_SA2",
     "icon": "",
     "pos": [
-     571.6,
-     -309.5
-    ]
+     796.4,
+     -609.5
+    ],
+    "leaves": 3,
+    "cat": "area"
    },
    "migration_key": []
   },
@@ -634,9 +713,11 @@
     "name_key": "st3_SA3",
     "icon": "",
     "pos": [
-     751.6,
-     -375.1
-    ]
+     981.2,
+     -712.6
+    ],
+    "leaves": 2,
+    "cat": "area"
    },
    "migration_key": []
   },
@@ -668,9 +749,11 @@
     "name_key": "st3_SA4",
     "icon": "",
     "pos": [
-     933.8,
-     -434.7
-    ]
+     1167.7,
+     -810.3
+    ],
+    "leaves": 1,
+    "cat": "area"
    },
    "migration_key": []
   },
@@ -702,9 +785,11 @@
     "name_key": "st3_SA5",
     "icon": "",
     "pos": [
-     1106.0,
-     -514.9
-    ]
+     1344.5,
+     -933.0
+    ],
+    "leaves": 1,
+    "cat": "area"
    },
    "migration_key": []
   },
@@ -741,9 +826,11 @@
     "name_key": "st3_SA6",
     "icon": "",
     "pos": [
-     1278.3,
-     -595.1
-    ]
+     1521.3,
+     -1055.6
+    ],
+    "leaves": 1,
+    "cat": "area"
    },
    "migration_key": []
   },
@@ -779,9 +866,11 @@
     "name_key": "st3_SAM1",
     "icon": "",
     "pos": [
-     711.5,
-     -446.5
-    ]
+     941.3,
+     -804.9
+    ],
+    "leaves": 1,
+    "cat": "area"
    },
    "migration_key": []
   },
@@ -817,9 +906,11 @@
     "name_key": "st3_SAV1",
     "icon": "",
     "pos": [
-     904.0,
-     -493.6
-    ]
+     1137.0,
+     -886.5
+    ],
+    "leaves": 1,
+    "cat": "area"
    },
    "migration_key": []
   },
@@ -851,9 +942,25 @@
     "name_key": "st3_SK1",
     "icon": "",
     "pos": [
-     352.2,
-     -295.9
-    ]
+     543.0,
+     -631.5
+    ],
+    "leaves": 3,
+    "route": [
+     [
+      0.0,
+      -290.3
+     ],
+     [
+      371.5,
+      -251.7
+     ],
+     [
+      456.1,
+      -530.5
+     ]
+    ],
+    "cat": "control"
    },
    "migration_key": []
   },
@@ -885,9 +992,11 @@
     "name_key": "st3_SK2",
     "icon": "",
     "pos": [
-     497.6,
-     -418.2
-    ]
+     693.6,
+     -806.6
+    ],
+    "leaves": 3,
+    "cat": "control"
    },
    "migration_key": []
   },
@@ -919,9 +1028,11 @@
     "name_key": "st3_SK3",
     "icon": "",
     "pos": [
-     661.8,
-     -517.4
-    ]
+     863.1,
+     -951.3
+    ],
+    "leaves": 2,
+    "cat": "control"
    },
    "migration_key": []
   },
@@ -953,9 +1064,11 @@
     "name_key": "st3_SK4",
     "icon": "",
     "pos": [
-     828.4,
-     -612.1
-    ]
+     1032.4,
+     -1095.1
+    ],
+    "leaves": 1,
+    "cat": "control"
    },
    "migration_key": []
   },
@@ -992,9 +1105,11 @@
     "name_key": "st3_SK5",
     "icon": "",
     "pos": [
-     981.2,
-     -725.0
-    ]
+     1188.7,
+     -1260.8
+    ],
+    "leaves": 1,
+    "cat": "control"
    },
    "migration_key": []
   },
@@ -1030,9 +1145,11 @@
     "name_key": "st3_SKI1",
     "icon": "",
     "pos": [
-     603.8,
-     -583.9
-    ]
+     804.5,
+     -1040.7
+    ],
+    "leaves": 1,
+    "cat": "control"
    },
    "migration_key": []
   },
@@ -1068,9 +1185,11 @@
     "name_key": "st3_SKI2",
     "icon": "",
     "pos": [
-     740.4,
-     -716.0
-    ]
+     948.0,
+     -1226.3
+    ],
+    "leaves": 1,
+    "cat": "control"
    },
    "migration_key": []
   },
@@ -1106,9 +1225,11 @@
     "name_key": "st3_SKW1",
     "icon": "",
     "pos": [
-     783.7,
-     -668.4
-    ]
+     988.1,
+     -1167.3
+    ],
+    "leaves": 1,
+    "cat": "control"
    },
    "migration_key": []
   },
@@ -1140,9 +1261,25 @@
     "name_key": "st3_SC1",
     "icon": "",
     "pos": [
-     251.8,
-     -384.9
-    ]
+     331.2,
+     -858.0
+    ],
+    "leaves": 4,
+    "route": [
+     [
+      0.0,
+      -290.3
+     ],
+     [
+      77.5,
+      -551.3
+     ],
+     [
+      278.2,
+      -720.7
+     ]
+    ],
+    "cat": "crit"
    },
    "migration_key": []
   },
@@ -1174,9 +1311,11 @@
     "name_key": "st3_SC2",
     "icon": "",
     "pos": [
-     398.1,
-     -513.8
-    ]
+     468.2,
+     -1062.0
+    ],
+    "leaves": 3,
+    "cat": "crit"
    },
    "migration_key": []
   },
@@ -1208,9 +1347,11 @@
     "name_key": "st3_SC3",
     "icon": "",
     "pos": [
-     514.5,
-     -664.0
-    ]
+     569.8,
+     -1292.6
+    ],
+    "leaves": 3,
+    "cat": "crit"
    },
    "migration_key": []
   },
@@ -1242,9 +1383,11 @@
     "name_key": "st3_SC4",
     "icon": "",
     "pos": [
-     659.2,
-     -791.4
-    ]
+     701.0,
+     -1498.7
+    ],
+    "leaves": 2,
+    "cat": "crit"
    },
    "migration_key": []
   },
@@ -1276,9 +1419,11 @@
     "name_key": "st3_SC5",
     "icon": "",
     "pos": [
-     570.3,
-     -857.7
-    ]
+     606.0,
+     -1572.4
+    ],
+    "leaves": 1,
+    "cat": "crit"
    },
    "migration_key": []
   },
@@ -1310,9 +1455,11 @@
     "name_key": "st3_SC6",
     "icon": "",
     "pos": [
-     675.6,
-     -1015.9
-    ]
+     697.7,
+     -1810.5
+    ],
+    "leaves": 1,
+    "cat": "crit"
    },
    "migration_key": []
   },
@@ -1344,9 +1491,11 @@
     "name_key": "st3_SC7",
     "icon": "",
     "pos": [
-     820.0,
-     -903.3
-    ]
+     850.3,
+     -1687.4
+    ],
+    "leaves": 1,
+    "cat": "crit"
    },
    "migration_key": []
   },
@@ -1384,9 +1533,11 @@
     "name_key": "st3_SC8",
     "icon": "",
     "pos": [
-     752.5,
-     -960.3
-    ]
+     777.6,
+     -1750.2
+    ],
+    "leaves": 1,
+    "cat": "crit"
    },
    "migration_key": []
   },
@@ -1423,9 +1574,11 @@
     "name_key": "st3_SC9",
     "icon": "",
     "pos": [
-     295.3,
-     -579.0
-    ]
+     353.9,
+     -1139.8
+    ],
+    "leaves": 1,
+    "cat": "crit"
    },
    "migration_key": []
   },
@@ -1457,9 +1610,25 @@
     "name_key": "st3_ST1",
     "icon": "",
     "pos": [
-     93.3,
-     -450.4
-    ]
+     108.0,
+     -956.5
+    ],
+    "leaves": 5,
+    "route": [
+     [
+      0.0,
+      -290.3
+     ],
+     [
+      77.5,
+      -551.3
+     ],
+     [
+      90.7,
+      -803.5
+     ]
+    ],
+    "cat": "towers"
    },
    "migration_key": []
   },
@@ -1491,9 +1660,11 @@
     "name_key": "st3_ST2",
     "icon": "",
     "pos": [
-     131.8,
-     -636.5
-    ]
+     137.9,
+     -1221.8
+    ],
+    "leaves": 5,
+    "cat": "towers"
    },
    "migration_key": []
   },
@@ -1525,9 +1696,11 @@
     "name_key": "st3_ST3",
     "icon": "",
     "pos": [
-     234.4,
-     -806.6
-    ]
+     230.9,
+     -1471.5
+    ],
+    "leaves": 3,
+    "cat": "towers"
    },
    "migration_key": []
   },
@@ -1560,9 +1733,11 @@
     "name_key": "st3_ST4",
     "icon": "",
     "pos": [
-     322.1,
-     -978.3
-    ]
+     305.9,
+     -1723.7
+    ],
+    "leaves": 2,
+    "cat": "towers"
    },
    "migration_key": [
     "UT06"
@@ -1597,9 +1772,11 @@
     "name_key": "st3_ST5",
     "icon": "",
     "pos": [
-     213.9,
-     -1007.6
-    ]
+     194.1,
+     -1753.0
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "UT10"
@@ -1634,9 +1811,11 @@
     "name_key": "st3_ST6",
     "icon": "",
     "pos": [
-     381.6,
-     -1158.8
-    ]
+     352.2,
+     -1984.7
+    ],
+    "leaves": 2,
+    "cat": "towers"
    },
    "migration_key": []
   },
@@ -1671,9 +1850,11 @@
     "name_key": "st3_ST7",
     "icon": "",
     "pos": [
-     109.4,
-     -832.8
-    ]
+     42.3,
+     -1503.1
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "UT13"
@@ -1707,9 +1888,11 @@
     "name_key": "st3_ST11",
     "icon": "",
     "pos": [
-     43.7,
-     -838.9
-    ]
+     106.3,
+     -1497.3
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": []
   },
@@ -1741,9 +1924,11 @@
     "name_key": "st3_ST12",
     "icon": "",
     "pos": [
-     53.5,
-     -1028.6
-    ]
+     125.3,
+     -1764.4
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": []
   },
@@ -1785,9 +1970,11 @@
     "name_key": "st3_ST9",
     "icon": "",
     "pos": [
-     490.0,
-     -1322.1
-    ]
+     348.1,
+     -2260.8
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": [
     "UT22"
@@ -1826,9 +2013,11 @@
     "name_key": "st3_ST10",
     "icon": "",
     "pos": [
-     391.4,
-     -1354.6
-    ]
+     448.5,
+     -2228.4
+    ],
+    "leaves": 1,
+    "cat": "towers"
    },
    "migration_key": []
   },
@@ -1860,9 +2049,25 @@
     "name_key": "st3_SZ1",
     "icon": "",
     "pos": [
-     -57.3,
-     -456.4
-    ]
+     -101.2,
+     -957.8
+    ],
+    "leaves": 3,
+    "route": [
+     [
+      0.0,
+      -290.3
+     ],
+     [
+      77.5,
+      -551.3
+     ],
+     [
+      -85.0,
+      -804.6
+     ]
+    ],
+    "cat": "chain"
    },
    "migration_key": []
   },
@@ -1894,9 +2099,11 @@
     "name_key": "st3_SZ2",
     "icon": "",
     "pos": [
-     -44.8,
-     -648.5
-    ]
+     -94.9,
+     -1229.2
+    ],
+    "leaves": 2,
+    "cat": "chain"
    },
    "migration_key": []
   },
@@ -1935,9 +2142,11 @@
     "name_key": "st3_SZ3",
     "icon": "",
     "pos": [
-     -135.9,
-     -635.6
-    ]
+     -188.6,
+     -1209.4
+    ],
+    "leaves": 1,
+    "cat": "chain"
    },
    "migration_key": []
   },
@@ -1970,9 +2179,11 @@
     "name_key": "st3_SZ4",
     "icon": "",
     "pos": [
-     -28.3,
-     -839.5
-    ]
+     -86.2,
+     -1499.7
+    ],
+    "leaves": 1,
+    "cat": "chain"
    },
    "migration_key": []
   },
@@ -2009,9 +2220,11 @@
     "name_key": "st3_SZ5",
     "icon": "",
     "pos": [
-     -34.7,
-     -1029.4
-    ]
+     -101.6,
+     -1767.2
+    ],
+    "leaves": 1,
+    "cat": "chain"
    },
    "migration_key": []
   },
@@ -2047,9 +2260,11 @@
     "name_key": "st3_SZE1",
     "icon": "",
     "pos": [
-     -100.1,
-     -834.0
-    ]
+     -159.0,
+     -1488.8
+    ],
+    "leaves": 1,
+    "cat": "chain"
    },
    "migration_key": []
   },
@@ -2085,9 +2300,11 @@
     "name_key": "st3_SZE2",
     "icon": "",
     "pos": [
-     -122.7,
-     -1022.7
-    ]
+     -187.3,
+     -1754.4
+    ],
+    "leaves": 1,
+    "cat": "chain"
    },
    "migration_key": []
   },
@@ -2124,9 +2341,25 @@
     "name_key": "st3_SG1",
     "icon": "",
     "pos": [
-     -159.1,
-     -431.6
-    ]
+     -323.0,
+     -863.7
+    ],
+    "leaves": 2,
+    "route": [
+     [
+      0.0,
+      -290.3
+     ],
+     [
+      -330.3,
+      -340.7
+     ],
+     [
+      -330.1,
+      -679.6
+     ]
+    ],
+    "cat": "graft"
    },
    "migration_key": []
   },
@@ -2163,9 +2396,11 @@
     "name_key": "st3_SG2",
     "icon": "",
     "pos": [
-     -224.8,
-     -609.9
-    ]
+     -412.6,
+     -1103.2
+    ],
+    "leaves": 2,
+    "cat": "graft"
    },
    "migration_key": []
   },
@@ -2200,9 +2435,25 @@
     "name_key": "st3_SG3",
     "icon": "",
     "pos": [
-     -259.5,
-     -379.8
-    ]
+     -429.5,
+     -774.5
+    ],
+    "leaves": 2,
+    "route": [
+     [
+      0.0,
+      -290.3
+     ],
+     [
+      -330.3,
+      -340.7
+     ],
+     [
+      -330.1,
+      -679.6
+     ]
+    ],
+    "cat": "graft"
    },
    "migration_key": []
   },
@@ -2245,9 +2496,11 @@
     "name_key": "st3_SG4",
     "icon": "",
     "pos": [
-     -322.7,
-     -564.2
-    ]
+     -506.4,
+     -1029.5
+    ],
+    "leaves": 1,
+    "cat": "graft"
    },
    "migration_key": []
   },
@@ -2287,9 +2540,11 @@
     "name_key": "st3_SG5",
     "icon": "",
     "pos": [
-     -408.4,
-     -505.7
-    ]
+     -589.1,
+     -946.0
+    ],
+    "leaves": 1,
+    "cat": "graft"
    },
    "migration_key": []
   },
@@ -2327,9 +2582,11 @@
     "name_key": "st3_SGG1",
     "icon": "",
     "pos": [
-     -256.1,
-     -800.0
-    ]
+     -471.0,
+     -1363.2
+    ],
+    "leaves": 1,
+    "cat": "graft"
    },
    "migration_key": []
   },
@@ -2367,9 +2624,11 @@
     "name_key": "st3_SGH1",
     "icon": "",
     "pos": [
-     -324.3,
-     -774.9
-    ]
+     -532.9,
+     -1321.0
+    ],
+    "leaves": 1,
+    "cat": "graft"
    },
    "migration_key": []
   },
@@ -2401,9 +2660,25 @@
     "name_key": "st3_SM1",
     "icon": "",
     "pos": [
-     -398.0,
-     -230.7
-    ]
+     -620.7,
+     -483.7
+    ],
+    "leaves": 4,
+    "route": [
+     [
+      0.0,
+      -290.3
+     ],
+     [
+      -330.3,
+      -340.7
+     ],
+     [
+      -521.4,
+      -406.3
+     ]
+    ],
+    "cat": "merchant"
    },
    "migration_key": [
     "UM01"
@@ -2439,9 +2714,11 @@
     "name_key": "st3_SM2",
     "icon": "",
     "pos": [
-     -538.0,
-     -364.8
-    ]
+     -767.6,
+     -673.4
+    ],
+    "leaves": 2,
+    "cat": "merchant"
    },
    "migration_key": [
     "UM02"
@@ -2477,9 +2754,11 @@
     "name_key": "st3_SM3",
     "icon": "",
     "pos": [
-     -674.2,
-     -501.1
-    ]
+     -914.9,
+     -858.5
+    ],
+    "leaves": 1,
+    "cat": "merchant"
    },
    "migration_key": []
   },
@@ -2514,9 +2793,11 @@
     "name_key": "st3_SM4",
     "icon": "",
     "pos": [
-     -590.4,
-     -271.9
-    ]
+     -823.1,
+     -540.9
+    ],
+    "leaves": 2,
+    "cat": "merchant"
    },
    "migration_key": []
   },
@@ -2551,9 +2832,11 @@
     "name_key": "st3_SM5",
     "icon": "",
     "pos": [
-     -763.0,
-     -351.4
-    ]
+     -1001.8,
+     -658.4
+    ],
+    "leaves": 2,
+    "cat": "merchant"
    },
    "migration_key": []
   },
@@ -2588,9 +2871,11 @@
     "name_key": "st3_SM6",
     "icon": "",
     "pos": [
-     -919.7,
-     -463.7
-    ]
+     -1164.9,
+     -817.6
+    ],
+    "leaves": 1,
+    "cat": "merchant"
    },
    "migration_key": [
     "UM10"
@@ -2628,9 +2913,11 @@
     "name_key": "st3_SM7",
     "icon": "",
     "pos": [
-     -950.1,
-     -397.6
-    ]
+     -1195.3,
+     -733.5
+    ],
+    "leaves": 1,
+    "cat": "merchant"
    },
    "migration_key": [
     "UM14"
@@ -2667,9 +2954,11 @@
     "name_key": "st3_SM8",
     "icon": "",
     "pos": [
-     -718.1,
-     -435.8
-    ]
+     -957.4,
+     -769.4
+    ],
+    "leaves": 1,
+    "cat": "merchant"
    },
    "migration_key": [
     "UM06"
@@ -2709,9 +2998,11 @@
     "name_key": "st3_SM9",
     "icon": "",
     "pos": [
-     -826.6,
-     -614.5
-    ]
+     -1078.1,
+     -1011.7
+    ],
+    "leaves": 1,
+    "cat": "merchant"
    },
    "migration_key": []
   },
@@ -2743,9 +3034,25 @@
     "name_key": "st3_SE1",
     "icon": "",
     "pos": [
-     -449.4,
-     -98.3
-    ]
+     -694.9,
+     -236.9
+    ],
+    "leaves": 3,
+    "route": [
+     [
+      0.0,
+      -290.3
+     ],
+     [
+      -330.3,
+      -340.7
+     ],
+     [
+      -583.7,
+      -199.0
+     ]
+    ],
+    "cat": "artifacts"
    },
    "migration_key": []
   },
@@ -2777,9 +3084,11 @@
     "name_key": "st3_SE2",
     "icon": "",
     "pos": [
-     -618.9,
-     -198.7
-    ]
+     -900.8,
+     -220.0
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": []
   },
@@ -2816,9 +3125,11 @@
     "name_key": "st3_SE3",
     "icon": "",
     "pos": [
-     -799.8,
-     -256.8
-    ]
+     -1096.4,
+     -267.7
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": []
   },
@@ -2854,9 +3165,11 @@
     "name_key": "st3_SE4",
     "icon": "",
     "pos": [
-     -641.2,
-     -106.8
-    ]
+     -878.1,
+     -349.5
+    ],
+    "leaves": 2,
+    "cat": "artifacts"
    },
    "migration_key": [
     "UA05"
@@ -2895,9 +3208,11 @@
     "name_key": "st3_SE5",
     "icon": "",
     "pos": [
-     -980.7,
-     -314.8
-    ]
+     -1292.0,
+     -315.5
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": []
   },
@@ -2933,9 +3248,11 @@
     "name_key": "st3_SE6",
     "icon": "",
     "pos": [
-     -823.5,
-     -165.6
-    ]
+     -1061.5,
+     -457.2
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": []
   },
@@ -2967,9 +3284,11 @@
     "name_key": "st3_SE7",
     "icon": "",
     "pos": [
-     -835.5,
-     -86.5
-    ]
+     -1082.2,
+     -358.1
+    ],
+    "leaves": 1,
+    "cat": "artifacts"
    },
    "migration_key": []
   },
@@ -3001,9 +3320,25 @@
     "name_key": "st3_SN1",
     "icon": "",
     "pos": [
-     -336.4,
-     -313.8
-    ]
+     -533.6,
+     -646.0
+    ],
+    "leaves": 1,
+    "route": [
+     [
+      0.0,
+      -290.3
+     ],
+     [
+      -330.3,
+      -340.7
+     ],
+     [
+      -448.2,
+      -542.6
+     ]
+    ],
+    "cat": "mana"
    },
    "migration_key": []
   },
@@ -3035,9 +3370,11 @@
     "name_key": "st3_SN2",
     "icon": "",
     "pos": [
-     -475.3,
-     -443.3
-    ]
+     -681.5,
+     -825.1
+    ],
+    "leaves": 1,
+    "cat": "mana"
    },
    "migration_key": []
   },
@@ -3069,9 +3406,11 @@
     "name_key": "st3_SN3",
     "icon": "",
     "pos": [
-     -614.3,
-     -572.9
-    ]
+     -829.5,
+     -1004.3
+    ],
+    "leaves": 1,
+    "cat": "mana"
    },
    "migration_key": []
   },
@@ -3113,9 +3452,11 @@
     "name_key": "st3_SN4",
     "icon": "",
     "pos": [
-     -753.2,
-     -702.5
-    ]
+     -977.5,
+     -1183.4
+    ],
+    "leaves": 1,
+    "cat": "mana"
    },
    "migration_key": []
   }

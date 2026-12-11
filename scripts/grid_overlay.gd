@@ -9,6 +9,7 @@ const EDGE := 0.09
 
 var im := ImmediateMesh.new()
 var _key := ""
+var _empty := true
 var pulse := 0.0
 var pulse_amp := 0.0
 var _mat: StandardMaterial3D
@@ -29,14 +30,16 @@ func _init() -> void:
 ## cells: Array[Vector2i]; height_of: Callable(Vector2i) -> float (surface y of that cell)
 ## `sig`: optional caller-side signature of `cells` (skips serialising a large cell list every frame).
 func show_cells(cells: Array, height_of: Callable, fill: Color, edge: Color, sig := 0) -> void:
+	if cells.is_empty():
+		clear()
+		return
+	_empty = false
 	var key := "%s|%s|%s" % [str(sig) if sig != 0 else var_to_str(cells), fill.to_html(), edge.to_html()]
-	visible = not cells.is_empty()
+	visible = true
 	if key == _key:
 		return
 	_key = key
 	im.clear_surfaces()
-	if cells.is_empty():
-		return
 	var set := {}
 	for c in cells:
 		set[c] = true
@@ -69,14 +72,16 @@ const RIM := 0.35          # tiles of soft fade inside the edge line
 const LINE := 0.05         # tiles
 
 func show_circles(circles: Array, height_of: Callable, fill: Color, edge: Color, sig := 0) -> void:
+	if circles.is_empty():
+		clear()
+		return
+	_empty = false
 	var key := "c|%s|%s|%s" % [str(sig) if sig != 0 else var_to_str(circles), fill.to_html(), edge.to_html()]
-	visible = not circles.is_empty()
+	visible = true
 	if key == _key:
 		return
 	_key = key
 	im.clear_surfaces()
-	if circles.is_empty():
-		return
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for entry in circles:
 		var centre: Vector2i = entry[0]
@@ -118,7 +123,12 @@ func _quad4(a: Vector3, b: Vector3, c: Vector3, d: Vector3, ci: Color, co: Color
 
 
 func clear() -> void:
-	show_cells([], func(_c): return 0.0, Color.TRANSPARENT, Color.TRANSPARENT)
+	if _empty:
+		return
+	_empty = true
+	_key = ""
+	visible = false
+	im.clear_surfaces()
 
 
 func _quad(a: Vector3, b: Vector3, c: Color) -> void:

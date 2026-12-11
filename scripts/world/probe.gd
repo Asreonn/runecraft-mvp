@@ -113,7 +113,7 @@ func step(dt: float) -> Array[Vector2i]:
 		tiles_flown += mv
 		if stopped:
 			target = pos
-			game.notify(T.t("probe_no_mana"))
+			game.notify_key("probe_no_mana", T.t("probe_no_mana"))
 		_since_reveal += mv
 		if _since_reveal >= _step or not moving():
 			_since_reveal = 0.0

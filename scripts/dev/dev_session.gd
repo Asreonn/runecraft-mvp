@@ -13,6 +13,7 @@ const PRESETS := {
 static var pending: Variant = null      # preset id requested for the next scene (consumed by game._ready)
 static var parked: Variant = null       # campaign save blob parked while the dev map runs
 static var active_preset := ""
+static var parked_director: Dictionary = {}
 
 
 ## True when the running campaign can be parked right now (saves are only valid between waves).
@@ -23,10 +24,13 @@ static func can_park(game) -> bool:
 static func enter(game, preset := "arena") -> bool:
 	if bool(game.get("dev_map")):
 		return false
-	if game.wave_state in ["spawning", "fighting"]:
+	if game.wave_state in ["spawning", "fighting", "resolve"]:
 		return false
+	parked_director = {}
 	if can_park(game):
 		parked = game.serialize()
+		if game.camps.roads_v1:
+			parked_director = {"completed": game.camps.completed_wave, "schedule": game.camps.schedule.duplicate(true)}
 		var f := FileAccess.open(PARK_PATH, FileAccess.WRITE)
 		if f != null:
 			f.store_string(JSON.stringify(parked))
@@ -46,6 +50,7 @@ static func leave(game) -> bool:
 	active_preset = ""
 	var blob = parked
 	parked = null
+	parked_director = {}
 	if blob == null and FileAccess.file_exists(PARK_PATH):
 		blob = JSON.parse_string(FileAccess.get_file_as_string(PARK_PATH))
 	if FileAccess.file_exists(PARK_PATH):

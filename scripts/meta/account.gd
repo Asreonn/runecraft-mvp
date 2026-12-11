@@ -14,6 +14,7 @@ extends RefCounted
 ## - A memory account (path "") never touches disk: tool/test processes (`--script`) and the Developer Test Map
 ##   (a sandbox copy) use one, so development waivers and test grants can never reach the player's real account.
 
+const SlotMigrations := preload("res://scripts/rune_slot_migrations.gd")
 const VERSION := 2          # ST3 (2026-11-23): Grace v3 + player level + HRP allocation (migration below)
 const DEFAULT_PATH := "user://runecraft_account.json"
 const RULES_PATH := "res://data/meta/meta_rules_v1.json"
@@ -43,13 +44,39 @@ static func shared():
 	if _shared == null:
 		var p := shared_path_override
 		if p == "" and not "--script" in OS.get_cmdline_args():
-			p = DEFAULT_PATH
+			p = preload("res://scripts/meta/slots.gd").at(DEFAULT_PATH)
 		_shared = open(p)
 	return _shared
 
 
 static func reset_shared() -> void:
 	_shared = null
+
+
+## Whole-profile reset (user 4 Dec: "a button that resets the whole game profile"): the account (level, Grace, HRP,
+## profiles, claims, stats), the run save, abandoned saves, autosaves and the last-run record. Settings, game logs and
+## the developer map's lab stay. Returns the number of files removed. Script/test processes never touch the real files
+## (their account is in memory); `root` lets tests point at a project-local folder.
+static func wipe_profile(root := "") -> int:
+	if root == "":
+		root = preload("res://scripts/meta/slots.gd").root()
+	if root == "user://" and "--script" in OS.get_cmdline_args() and shared_path_override == "":
+		return 0
+	var removed := 0
+	var dir := DirAccess.open(root)
+	if dir == null:
+		return 0
+	for f in dir.get_files():
+		if f.begins_with("runecraft_account") or f.begins_with("runecraft_save") or f == "runecraft_last_run.json":
+			if dir.remove(f) == OK:
+				removed += 1
+	var auto := DirAccess.open(root.path_join("autosave"))
+	if auto != null:
+		for f in auto.get_files():
+			if auto.remove(f) == OK:
+				removed += 1
+	_shared = null
+	return removed
 
 
 static func fresh_data() -> Dictionary:
@@ -86,6 +113,11 @@ func sandbox_copy():
 	a.sandbox = true
 	return a
 
+
+var faith_dirty := false
+
+func flush_faith() -> void:
+	if faith_dirty and persistent(): save()
 
 func persistent() -> bool:
 	return path != "" and not sandbox
@@ -131,6 +163,9 @@ func _load() -> void:
 	else:
 		data = _normalize(best)
 	var migrated := _migrate_st3()
+	if best != null:
+		var mechanics: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/rune_mechanics_v1.json"))
+		migrated = SlotMigrations.saved(data, mechanics.get("ability_migrations", {})) or migrated
 	_ensure_profile()
 	_repair_wallet()
 	if migrated or best == null or not damaged.is_empty() or FileAccess.file_exists(path + ".tmp"):
@@ -246,6 +281,7 @@ func save() -> bool:
 	if DirAccess.rename_absolute(g + ".tmp", g) != OK:
 		_note("cannot replace %s" % path)
 		return false
+	faith_dirty = false
 	return true
 
 
@@ -520,5 +556,14 @@ func delete_profile(id: String) -> bool:
 
 # ------------------------------------------------------------------ ids
 
+static var _run_serial := 0
+
+## Unique per run, independent of the global RNG (quality pass 2026-11-27: the test runner seeds the global RNG
+## before every game, so `randi()` repeated and two runs started in the same second got the same id — the
+## meta_run_end "Play again starts a new run id" flake). Own generator + a process serial.
 static func new_run_id() -> String:
-	return "run-%d-%08x" % [Time.get_unix_time_from_system(), randi()]
+	_run_serial += 1
+	randi()                                   # the old id drew one global value: keep the global sequence (fixtures)
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	return "run-%d-%08x" % [Time.get_unix_time_from_system(), hash([rng.randi(), Time.get_ticks_usec(), _run_serial]) & 0xffffffff]

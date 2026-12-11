@@ -228,7 +228,12 @@ func run(g, t) -> void:
 	for camp: Node in g.camps.nodes:
 		keep_casters(camp, t, "camp gate/tents")
 	g._spawn("normal")
-	keep_casters(g.enemies.back().model, t, "enemy")
+	var enemy = g.enemies.back()
+	enemy.visible = true
+	var bodies: MultiMesh = enemy._batch_group.body.instances
+	var body: MultiMeshInstance3D = g.vfx._enemy_batch.get_children().filter(func(node):
+		return node is MultiMeshInstance3D and node.multimesh == bodies)[0]
+	t.check(body.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "enemy batch keeps real-time shadow casting")
 	t.check(terrain._face_masks == exhaustive_masks(terrain), "cached masks retain every exhaustive round-one certificate")
 	var profile_count: int = terrain._faces._profile_count
 	var staged := Terrain.new()
@@ -259,7 +264,7 @@ func run(g, t) -> void:
 		if n is DirectionalLight3D: sun = n
 	t.check((-sun.basis.z).y < 0.0, "sun travels down: soil cannot shadow surface")
 	# Visual v1 can concentrate cascades, but the far edge at maximum zoom must still receive shadows.
-	t.check(sun.shadow_enabled and sun.directional_shadow_max_distance >= g.cam_rig.distance + g.cam_rig.max_size * 0.5 and sun.directional_shadow_max_distance <= 90.0, "sun shadows cover maximum view without extending old distance budget")
+	t.check((sun.shadow_enabled or preload("res://scripts/graphics.gd").baked) and sun.directional_shadow_max_distance >= g.cam_rig.distance + g.cam_rig.max_size * 0.5 and sun.directional_shadow_max_distance <= 90.0, "sun shadows cover maximum view without extending old distance budget")
 	t.check(sun.directional_shadow_mode == DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS, "single sun uses two shadow cascades")
 	t.check(g.world_rt.probe._marker.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "wisp marker never casts")
 	g.vfx.particles(Vector3.ZERO, Color.WHITE, Color.GRAY, 2)

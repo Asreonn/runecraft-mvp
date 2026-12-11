@@ -236,10 +236,10 @@ func _test_curses(t) -> void:
 	g6.craft = {"base": null, "pending": {}, "output": null}
 	g6.castle_hp = int(g6.spec.economy.start.castle_hp)
 	var ids: Array = c.data().curses.keys()
-	t.check(ids.size() == 4, "qa curse registry holds four curses")
+	t.check(ids.size() == 8, "qa curse registry holds eight curses")
 	for cid in ids:
 		c.apply_curse(str(cid))
-	t.check(g6.structure_run.curses.size() == 4, "qa all four curses applied")
+	t.check(g6.structure_run.curses.size() == 8, "qa all eight curses applied")
 	var before: Dictionary = {
 		"locked": c.locked_slots(),
 		"limit": g6.inventory_limit(),
@@ -327,8 +327,8 @@ func _test_modal_wave(t) -> void:
 	var before: float = g8.now
 	g8._process(0.5)
 	t.check(is_equal_approx(g8.now, before), "qa wave time frozen while modal owns pause")
-	g8.toggle_pause()
-	t.check(g8.paused, "qa pause toggle blocked while modal owns pause")
+	g8.set_speed(2.0)
+	t.check(g8.paused, "qa speed keys never resume while the modal owns pause")
 	t.check(c.cancel(), "qa modal cancels during wave")
 	t.check(not g8.paused and g8.wave_state == "spawning", "qa close restores prior running state mid-wave")
 	var g9 = await t.fresh_game()
@@ -439,7 +439,9 @@ func _test_guards(g, t) -> void:
 	for kind in c.data().kinds:
 		t.check(en.has("structure_" + kind) and tr.has("structure_" + kind), "dynamic kind key: " + kind)
 	for curse in c.data().curses:
-		t.check(en.has("structure_curse_" + curse) and tr.has("structure_curse_" + curse), "dynamic curse key: " + curse)
+		for suffix in ["_name", "_effect"]:
+			var key: String = "structure_curse_" + curse + suffix
+			t.check(en.has(key) and tr.has(key), "dynamic curse key: " + key)
 	# Check every hidden ID across observation and action domains, both before and during a reveal.
 	var session = Session.new(g.get_tree())
 	session.start(3)

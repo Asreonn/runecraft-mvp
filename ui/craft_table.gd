@@ -1,4 +1,6 @@
 extends Control
+
+const AudioDirector := preload("res://scripts/audio/audio_director.gd")
 ## Rune Language (Rün Dili) Adaptive Ritual Craft Arena (Compact Right-Panel View).
 ## Preserves the exact approved visual composition for simple & representative recipes (1-2 branches, depth <= 2)
 ## while upgrading to an adaptive hybrid radial-tree layout (via ui/craft_graph_layout.gd) for wide (3-5 branches)
@@ -20,7 +22,7 @@ const GraftRing := preload("res://ui/graft_ring.gd")
 const RuneModes := preload("res://scripts/rune_modes.gd")
 
 const ARENA_W := 426.0
-const HOST_S := 84.0
+const HOST_S := 70.0   # 30 Nov: smaller centre rune (= craft_graph_layout host_d)
 const AB := 46.0
 const AB_LOCKED := 42.0
 const SLOT_R := 118.0
@@ -68,6 +70,7 @@ var _hover_edge_uid := ""
 
 
 func _init(g, h) -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	game = g
 	hud = h
 	custom_minimum_size = Vector2(ARENA_W, 434.0)
@@ -103,8 +106,9 @@ func _init(g, h) -> void:
 	_expand_badge = PanelContainer.new()
 	_expand_badge.name = "ExpandDepthBadge"
 	_expand_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_expand_badge.add_theme_stylebox_override("panel", RU.flat_box(Color("#1A2233", 0.96), RU.RUNE, 5, Vector4(6, 1, 6, 1), 1))
+	_expand_badge.add_theme_stylebox_override("panel", RU.flat_box(Color("#1A2233", 0.96), RU.RUNE, 5, Vector4(7, 3, 7, 3), 1))
 	_expand_badge_lbl = S.label("", 10, RU.RUNE, "bold")
+	_expand_badge_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_expand_badge.add_child(_expand_badge_lbl)
 	_expand_badge.visible = false
 	add_child(_expand_badge)
@@ -244,7 +248,7 @@ func rebuild() -> void:
 			if locked:
 				plate.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 			else:
-				plate.add_theme_stylebox_override("panel", RU.flat_box(RU.FIELD_LIT, Color("#141520"), 5, Vector4(8, 1, 8, 2), 1))
+				plate.add_theme_stylebox_override("panel", RU.flat_box(RU.FIELD_LIT, Color("#141520"), 5, Vector4(9, 3, 9, 3), 1))
 			var l := S.label(txt, 12 if not locked else 13, RU.TEXT_DIM, "head" if locked else "medium")
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -254,6 +258,9 @@ func rebuild() -> void:
 			if not pend.is_empty():
 				satellites.append({"ability": a.id, "slot": s, "node": pend.back()})
 
+	# Keep all ability label plates above all ability sockets so a neighboring hex never occludes a label.
+	for a in ab_slots:
+		move_child(a.label, get_child_count() - 1)
 	move_child(return_root_btn, get_child_count() - 1)
 	move_child(expand_btn, get_child_count() - 1)
 	move_child(_expand_badge, get_child_count() - 1)
@@ -313,6 +320,7 @@ func _ring_visibility() -> void:
 
 
 func ring_grafted(ability_id: String, _at: Vector2) -> void:
+	AudioDirector.emit_at(self, "craft.graft_socket")
 	fresh_links[ability_id] = {"remaining": 1.3, "next": 0.0}
 	for a in ab_slots:
 		if a.ability.id == ability_id:
@@ -361,7 +369,9 @@ func update_cost() -> void:
 	if picker != null and picker.visible:
 		cancel_btn.disabled = false
 		status.text = Keywords.format(picker.status_text())
-		RU.update_cost_button(craft_btn, T.t("craft"), str(fee), fee > 0, true)
+		var p_fee: int = picker.projected_fee() if picker.has_method("projected_fee") else fee
+		var show_fee := maxi(fee, p_fee)
+		RU.update_cost_button(craft_btn, T.t("craft"), RU.fmt_int(show_fee), show_fee > 0, true, show_fee > 0 and game.mana < show_fee)
 		return
 	if game.craft.output != null:
 		why = T.t("status_take_output")
@@ -405,7 +415,7 @@ func update_cost() -> void:
 	if b != null:
 		status.tooltip_text += "\n" + game.rl.rune_summary(game.store.merged())
 	var disabled_now: bool = b == null or not has_input or game.craft.output != null or not fits or game.mana < fee
-	RU.update_cost_button(craft_btn, T.t("craft"), RU.fmt_int(fee), fee > 0, disabled_now)
+	RU.update_cost_button(craft_btn, T.t("craft"), RU.fmt_int(fee), fee > 0, disabled_now, fee > 0 and game.mana < fee)
 	craft_btn.tooltip_text = why if disabled_now else ""
 
 
@@ -539,13 +549,14 @@ func _layout() -> void:
 		legacy_take_btn.position = Vector2(w - cancel_w, ROW_Y - 36)
 		legacy_take_btn.size = Vector2(cancel_w, 32)
 	if status != null:
-		status.position = Vector2(0, ROW_Y - 26)
+		var status_h := 38.0
+		status.position = Vector2(0, ROW_Y - status_h - 4.0)
 		var return_width := 114.0 if game.craft.get("root_replacement") != null and not picker.visible else 0.0
 		var take_width := cancel_w + 6.0 if legacy_take_btn.visible else 0.0
 		if return_width > 0:
 			return_root_btn.size = Vector2(return_width, 24)
 			return_root_btn.position = Vector2(w - take_width - return_width, ROW_Y - return_root_btn.size.y - 8.0)
-		status.size = Vector2(w - take_width - return_width - 4.0, 24)
+		status.size = Vector2(w - take_width - return_width - 4.0, status_h)
 	queue_redraw()
 
 
@@ -556,8 +567,8 @@ func _layout_labels(w: float, arena_h: float) -> void:
 		var fs := 13 if a.locked else 12
 		var font := lbl.get_theme_font("font")
 		var tw := font.get_string_size(lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var pw := ceilf(tw) + (8.0 if a.locked else 18.0)
-		var ph := 20.0
+		var pw := ceilf(tw) + (12.0 if a.locked else 20.0)
+		var ph := 24.0
 		lbl.add_theme_font_size_override("font_size", fs)
 		specs.append({"w": pw, "h": ph})
 	var bounds := Rect2(Vector2(2.0, 2.0), Vector2(w - 4.0, arena_h - 4.0))
@@ -670,7 +681,8 @@ func _rune_col_by_name(rname: String) -> Color:
 	return S.FAMILY_TINT.get(rname, Color(game.rune_colors(rname).glow))
 
 
-func _process(dt: float) -> void:
+func _process(_dt: float) -> void:
+	var dt := preload("res://ui/ui_motion.gd").real_delta(self)
 	if not is_visible_in_tree():
 		return
 	var rm := _reduced_motion()

@@ -19,9 +19,19 @@ static func name_of(id: String) -> String:
 	return T.t("st3_" + id)
 
 
+static func _dec(v: float, decimals := 2, signed := false) -> String:
+	var pattern := ("%+" if signed else "%") + "." + str(decimals) + "f"     # the unsigned form lost its "%" (3 Dec fix)
+	var s := pattern % v
+	return s.replace(".", ",") if T.lang == "tr" else s
+
+
 static func _pct(v: float) -> String:
 	var p := v * 100.0
-	return ("%+d %%" % roundi(p)) if absf(p - roundf(p)) < 0.05 else ("%+.1f %%" % p)
+	var decimals := 0 if absf(p - roundf(p)) < 0.05 else 1
+	if T.lang == "tr":
+		var sign := "+" if p > 0.0 else ("-" if p < 0.0 else "")
+		return sign + "%" + _dec(absf(p), decimals)
+	return _dec(p, decimals, true) + "%"
 
 
 static func _word(k: String, v: Variant) -> String:
@@ -59,9 +69,11 @@ static func effect_line(e: Dictionary) -> String:
 			return T.t("st3_fx_%s_set" % stat, {"v": str(e.value)}) + f
 		"flat":
 			var v := float(e.value)
+			if stat == "threshold_reduce":
+				return T.t("st3_fx_" + stat, {"v": str(int(absf(v)))}) + f
 			if stat in ["crit_chance", "shop_first_discount"]:
 				return T.t("st3_fx_" + stat, {"v": _pct(v)}) + f
-			var n := ("%+d" % roundi(v)) if absf(v - roundf(v)) < 0.001 else ("%+.2f" % v)
+			var n := ("%+d" % roundi(v)) if absf(v - roundf(v)) < 0.001 else _dec(v, 2, true)
 			return T.t("st3_fx_" + stat, {"v": n}) + f
 		"inc", "more":
 			var s := _pct(float(e.value))
@@ -78,6 +90,13 @@ static func lines(tree: String, id: String) -> Array:
 		var l := effect_line(e)
 		if l != "" and not l in out: out.append(l)
 	return out
+
+
+## What an unlock node's prize actually does, in plain words (user 6 Dec notes: "skill tree'de alt taraftakiler
+## anlaşılır değil"; written from the game's own data, tools/desc_rewrite.py tree_explain). "" when the node has none.
+static func explain(id: String) -> String:
+	var key := "st3_x_" + id
+	return T.t(key) if T.has(key) else ""
 
 
 ## Requirement / eligibility lines ("Gerekir: Pazar Yenileme" …).

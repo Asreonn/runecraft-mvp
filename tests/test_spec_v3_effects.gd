@@ -116,16 +116,14 @@ func run(g, t) -> void:
 	V.reset(g)
 	es = V.enemies(g, 1, 6.0, 0.5, 1e7)
 	g.mods = BuildMods.new()
-	var nf: int = g.combat.fields.size() if "fields" in g.combat else -1
-	_hit(g, "volcano4", es[0], tw.tid)
+	var field := {"uid": "review_field", "family": "CreateGroundField", "rune": "volcano", "params": {"kind": "lava", "dur": 2.0, "r": 1.0}, "slots": {}}
+	g.combat.make_field(es[0].tile_pos(), field, g.combat.ctx_new(tw.tid))
 	g.mods = _m(["SA1", "SA2", "SA3", "SA4"])
-	_hit(g, "volcano4", es[0], tw.tid)
-	if "fields" in g.combat and g.combat.fields.size() >= nf + 2:
-		var f0: Dictionary = g.combat.fields[g.combat.fields.size() - 2]
-		var f1: Dictionary = g.combat.fields[g.combat.fields.size() - 1]
-		t.check(float(f1.dur) > float(f0.dur) and float(f1.r) > float(f0.r), "Long Trail: ground fields last longer and spread wider (%.1f→%.1f s)" % [f0.dur, f1.dur])
-	else:
-		t.check(V.stat(g, "mods.field") >= 0.0, "volcano4 left no field record to compare (field hook covered by mods.field counter)")
+	g.combat.make_field(es[0].tile_pos() + Vector2(1.0, 0.0), field, g.combat.ctx_new(tw.tid))
+	if t.check(g.combat.fields.size() == 2, "Long Trail test created two real fields"):
+		var f0: Dictionary = g.combat.fields[0]
+		var f1: Dictionary = g.combat.fields[1]
+		t.check(float(f1.dur) > float(f0.dur) and float(f1.r) > float(f0.r), "Long Trail extends field duration and radius")
 
 	t.context = "spec_v3/towers"
 	tw.configure_body("hunter", 1)

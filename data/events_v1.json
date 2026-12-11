@@ -1,0 +1,2588 @@
+{
+  "version": 2,
+  "doc": "Run v3 castle letters v2 (Claude, 2026-12-09). Written by tools/events_v2_build.py — edit there. docs/design/run_v3/EVENTS_V2.md",
+  "schedule": {
+    "normal": [
+      {
+        "wave": 2,
+        "chance": 1.0
+      },
+      {
+        "wave": 3,
+        "chance": 0.6
+      }
+    ],
+    "boss": [
+      {
+        "wave": 3,
+        "chance": 1.0
+      }
+    ]
+  },
+  "weighting": {
+    "build_fit_mult": 2.0
+  },
+  "groups": {
+    "city": {
+      "start_open": true,
+      "name_key": "ev3_group_city"
+    },
+    "trade": {
+      "start_open": true,
+      "name_key": "ev3_group_trade"
+    },
+    "military": {
+      "start_open": true,
+      "name_key": "ev3_group_military"
+    },
+    "rune": {
+      "start_open": true,
+      "name_key": "ev3_group_rune"
+    },
+    "temple": {
+      "start_open": false,
+      "name_key": "ev3_group_temple"
+    },
+    "mine": {
+      "start_open": false,
+      "name_key": "ev3_group_mine"
+    },
+    "blood": {
+      "start_open": false,
+      "name_key": "ev3_group_blood"
+    },
+    "merchants": {
+      "start_open": true,
+      "name_key": "ev3_group_merchants"
+    }
+  },
+  "curses": {
+    "greed": {
+      "maps": 2,
+      "axis": "shop_price",
+      "mult": 1.2,
+      "name_key": "ev3_curse_greed_name",
+      "effect_key": "ev3_curse_greed_effect"
+    },
+    "heavy_magic": {
+      "maps": 2,
+      "axis": "graft_fee",
+      "mult": 1.25,
+      "name_key": "ev3_curse_heavy_magic_name",
+      "effect_key": "ev3_curse_heavy_magic_effect"
+    },
+    "fragile_throne": {
+      "maps": 2,
+      "axis": "castle_max_hp",
+      "delta": -4,
+      "name_key": "ev3_curse_fragile_throne_name",
+      "effect_key": "ev3_curse_fragile_throne_effect"
+    },
+    "dry_spring": {
+      "maps": 2,
+      "axis": "wave_clear_mana",
+      "mult": 0.8,
+      "name_key": "ev3_curse_dry_spring_name",
+      "effect_key": "ev3_curse_dry_spring_effect"
+    },
+    "hungry_crown": {
+      "maps": 2,
+      "axis": "champion_reward",
+      "mult": 0.5,
+      "name_key": "ev3_curse_hungry_crown_name",
+      "effect_key": "ev3_curse_hungry_crown_effect"
+    },
+    "thin_stock": {
+      "maps": 2,
+      "axis": "catalogue_lines",
+      "delta": -2,
+      "name_key": "ev3_curse_thin_stock_name",
+      "effect_key": "ev3_curse_thin_stock_effect"
+    },
+    "night_blindness": {
+      "maps": 2,
+      "axis": "tower_range",
+      "delta": -0.5,
+      "name_key": "ev3_curse_night_blindness_name",
+      "effect_key": "ev3_curse_night_blindness_effect"
+    },
+    "bloody_road": {
+      "maps": 2,
+      "axis": "champion_leak_base",
+      "delta": 1,
+      "name_key": "ev3_curse_bloody_road_name",
+      "effect_key": "ev3_curse_bloody_road_effect"
+    }
+  },
+  "events": {
+    "market_fire": {
+      "group": "city",
+      "weight": 1.0,
+      "title_key": "ev3_ev_market_fire_title",
+      "story_key": "ev3_ev_market_fire_story",
+      "line_key": "ev3_ev_market_fire_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_market_fire_c0",
+          "cost": {
+            "mana": 40
+          },
+          "effects": [
+            {
+              "type": "merchant_visit"
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_market_fire_c1",
+          "cost": {
+            "stones": 8
+          },
+          "effects": [
+            {
+              "type": "pack",
+              "size": "small",
+              "kind": "body",
+              "count": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_market_fire_c2",
+          "cost": {},
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 6
+            },
+            {
+              "type": "next_map_mult",
+              "axis": "mana_gain",
+              "mult": 0.9
+            }
+          ],
+          "ignore": false
+        }
+      ],
+      "silence": [
+        {
+          "type": "next_map_mult",
+          "axis": "mana_gain",
+          "mult": 0.9
+        }
+      ]
+    },
+    "refugees": {
+      "group": "city",
+      "weight": 1.0,
+      "title_key": "ev3_ev_refugees_title",
+      "story_key": "ev3_ev_refugees_story",
+      "line_key": "ev3_ev_refugees_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "castle"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_refugees_c0",
+          "cost": {
+            "mana": 30
+          },
+          "effects": [
+            {
+              "type": "castle_hp",
+              "amount": 4,
+              "temp_max": true
+            },
+            {
+              "type": "followup",
+              "event": "refugees_gift",
+              "waves": 3,
+              "chance": 1.0,
+              "text_key": "ev3_fu_refugees"
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_refugees_c1",
+          "cost": {
+            "mana": 10
+          },
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 4
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "thief": {
+      "group": "city",
+      "weight": 1.0,
+      "title_key": "ev3_ev_thief_title",
+      "story_key": "ev3_ev_thief_story",
+      "line_key": "ev3_ev_thief_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_thief_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "artifact_offer",
+              "count": 3,
+              "rarities": [
+                "common"
+              ]
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_thief_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "next_map_mult",
+              "axis": "traveling_merchant_price",
+              "mult": 0.75
+            },
+            {
+              "type": "followup",
+              "event": "thief_debt",
+              "waves": 4,
+              "chance": 1.0,
+              "text_key": "ev3_fu_thief"
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "festival": {
+      "group": "city",
+      "weight": 1.0,
+      "title_key": "ev3_ev_festival_title",
+      "story_key": "ev3_ev_festival_story",
+      "line_key": "ev3_ev_festival_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_festival_c0",
+          "cost": {
+            "mana": 50
+          },
+          "effects": [
+            {
+              "type": "map_buff",
+              "axis": "kill_mana",
+              "mult": 1.3,
+              "maps": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_festival_c1",
+          "cost": {
+            "mana": 20
+          },
+          "effects": [
+            {
+              "type": "castle_hp",
+              "amount": 2
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "stonemasons": {
+      "group": "city",
+      "weight": 1.0,
+      "title_key": "ev3_ev_stonemasons_title",
+      "story_key": "ev3_ev_stonemasons_story",
+      "line_key": "ev3_ev_stonemasons_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "castle"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_stonemasons_c0",
+          "cost": {
+            "stones": 8
+          },
+          "effects": [
+            {
+              "type": "castle_max_hp_run",
+              "delta": 3
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_stonemasons_c1",
+          "cost": {
+            "stones": 3
+          },
+          "effects": [
+            {
+              "type": "castle_hp",
+              "amount": 2
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "crowded_square": {
+      "group": "city",
+      "weight": 1.0,
+      "title_key": "ev3_ev_crowded_square_title",
+      "story_key": "ev3_ev_crowded_square_story",
+      "line_key": "ev3_ev_crowded_square_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_crowded_square_c0",
+          "cost": {
+            "mana": 30
+          },
+          "effects": [
+            {
+              "type": "map_buff",
+              "axis": "tower_price_growth",
+              "mult": 0.92,
+              "maps": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_crowded_square_c1",
+          "cost": {
+            "stones": 10
+          },
+          "effects": [
+            {
+              "type": "body",
+              "role": "attacker",
+              "grade": 1,
+              "choices": 3
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "smuggler": {
+      "group": "trade",
+      "weight": 1.0,
+      "title_key": "ev3_ev_smuggler_title",
+      "story_key": "ev3_ev_smuggler_story",
+      "line_key": "ev3_ev_smuggler_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_smuggler_c0",
+          "cost": {
+            "stones": 12
+          },
+          "effects": [
+            {
+              "type": "pack",
+              "size": "mega",
+              "kind": "body",
+              "curse_chance": 0.2,
+              "count": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_smuggler_c1",
+          "cost": {
+            "stones": 6
+          },
+          "effects": [
+            {
+              "type": "pack",
+              "size": "large",
+              "kind": "body",
+              "curse_chance": 0.2,
+              "count": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_smuggler_c2",
+          "cost": {},
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 5
+            },
+            {
+              "type": "followup",
+              "event": "smuggler_raid",
+              "waves": 3,
+              "chance": 0.5,
+              "text_key": "ev3_fu_smuggler"
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "guild_offer": {
+      "group": "trade",
+      "weight": 1.0,
+      "title_key": "ev3_ev_guild_offer_title",
+      "story_key": "ev3_ev_guild_offer_story",
+      "line_key": "ev3_ev_guild_offer_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_guild_offer_c0",
+          "cost": {
+            "stones": 10
+          },
+          "effects": [
+            {
+              "type": "resident_capacity",
+              "delta": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_guild_offer_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "resident_capacity",
+              "delta": 1
+            },
+            {
+              "type": "delayed",
+              "waves": 3,
+              "effects": [
+                {
+                  "type": "mana",
+                  "amount": -60
+                }
+              ]
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "caravan": {
+      "group": "trade",
+      "weight": 1.0,
+      "title_key": "ev3_ev_caravan_title",
+      "story_key": "ev3_ev_caravan_story",
+      "line_key": "ev3_ev_caravan_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_caravan_c0",
+          "cost": {
+            "mana": 30
+          },
+          "effects": [],
+          "ignore": false,
+          "gamble": [
+            {
+              "w": 25,
+              "label_key": "ev3_out_caravan_0_0",
+              "effects": [
+                {
+                  "type": "rune",
+                  "family": "open",
+                  "grade": 3
+                }
+              ]
+            },
+            {
+              "w": 20,
+              "label_key": "ev3_out_caravan_0_1",
+              "effects": [
+                {
+                  "type": "artifact_offer",
+                  "count": 1,
+                  "rarities": [
+                    "rare"
+                  ]
+                }
+              ]
+            },
+            {
+              "w": 35,
+              "label_key": "ev3_out_caravan_0_2",
+              "effects": [
+                {
+                  "type": "stones",
+                  "amount": 15
+                }
+              ]
+            },
+            {
+              "w": 20,
+              "label_key": "ev3_out_caravan_0_3",
+              "effects": []
+            }
+          ]
+        },
+        {
+          "label_key": "ev3_ev_caravan_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "delayed",
+              "waves": 2,
+              "effects": [
+                {
+                  "type": "mana",
+                  "amount": 25
+                }
+              ]
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "tribe_envoy": {
+      "group": "trade",
+      "weight": 1.0,
+      "title_key": "ev3_ev_tribe_envoy_title",
+      "story_key": "ev3_ev_tribe_envoy_story",
+      "line_key": "ev3_ev_tribe_envoy_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "towers"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_tribe_envoy_c0",
+          "cost": {
+            "stones": 5
+          },
+          "effects": [
+            {
+              "type": "body",
+              "role": "any",
+              "grade": 1,
+              "choices": 3,
+              "price_mult": 0.8
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_tribe_envoy_c1",
+          "cost": {
+            "mana": 40
+          },
+          "effects": [
+            {
+              "type": "followup",
+              "event": "tribe_warband",
+              "waves": 2,
+              "chance": 1.0,
+              "text_key": "ev3_fu_tribe"
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "alchemist": {
+      "group": "trade",
+      "weight": 1.0,
+      "title_key": "ev3_ev_alchemist_title",
+      "story_key": "ev3_ev_alchemist_story",
+      "line_key": "ev3_ev_alchemist_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_alchemist_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "map_buff",
+              "axis": "alchemy_exchange",
+              "mult": 1.0,
+              "rate": 10,
+              "two_way": true,
+              "maps": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_alchemist_c1",
+          "cost": {
+            "mana": 30
+          },
+          "effects": [],
+          "ignore": false,
+          "gamble": [
+            {
+              "w": 60,
+              "label_key": "ev3_out_alchemist_1_0",
+              "effects": [
+                {
+                  "type": "stones",
+                  "amount": 8
+                }
+              ]
+            },
+            {
+              "w": 40,
+              "label_key": "ev3_out_alchemist_1_1",
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    "loan": {
+      "group": "trade",
+      "weight": 1.0,
+      "title_key": "ev3_ev_loan_title",
+      "story_key": "ev3_ev_loan_story",
+      "line_key": "ev3_ev_loan_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_loan_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "mana",
+              "amount": 120
+            },
+            {
+              "type": "delayed",
+              "waves": 3,
+              "effects": [
+                {
+                  "type": "mana",
+                  "amount": -150
+                }
+              ]
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_loan_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "mana",
+              "amount": 50
+            },
+            {
+              "type": "delayed",
+              "waves": 2,
+              "effects": [
+                {
+                  "type": "mana",
+                  "amount": -60
+                }
+              ]
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "scout_report": {
+      "group": "military",
+      "weight": 1.0,
+      "title_key": "ev3_ev_scout_report_title",
+      "story_key": "ev3_ev_scout_report_story",
+      "line_key": "ev3_ev_scout_report_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "waves"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_scout_report_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "wave_preview",
+              "waves": 2,
+              "double_wave_bonus_add": 0.1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_scout_report_c1",
+          "cost": {
+            "mana": 20
+          },
+          "effects": [
+            {
+              "type": "map_buff",
+              "axis": "next_champion_hp",
+              "mult": 0.9,
+              "maps": 1
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "deserter": {
+      "group": "military",
+      "weight": 1.0,
+      "title_key": "ev3_ev_deserter_title",
+      "story_key": "ev3_ev_deserter_story",
+      "line_key": "ev3_ev_deserter_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "waves"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_deserter_c0",
+          "cost": {
+            "mana": 20
+          },
+          "effects": [
+            {
+              "type": "map_buff",
+              "axis": "next_champion_hp",
+              "mult": 0.8,
+              "maps": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_deserter_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "followup",
+              "event": "deserter_secret",
+              "waves": 2,
+              "chance": 1.0,
+              "text_key": "ev3_fu_deserter"
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "wall_repair": {
+      "group": "military",
+      "weight": 1.0,
+      "title_key": "ev3_ev_wall_repair_title",
+      "story_key": "ev3_ev_wall_repair_story",
+      "line_key": "ev3_ev_wall_repair_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "castle"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_wall_repair_c0",
+          "cost": {
+            "mana": 25
+          },
+          "effects": [
+            {
+              "type": "castle_hp",
+              "amount": 5,
+              "temp_max": true
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_wall_repair_c1",
+          "cost": {
+            "stones": 4
+          },
+          "effects": [
+            {
+              "type": "castle_hp",
+              "amount": 2
+            }
+          ],
+          "ignore": false
+        }
+      ],
+      "silence": [
+        {
+          "type": "castle_hp",
+          "amount": -2
+        }
+      ]
+    },
+    "armory_cache": {
+      "group": "military",
+      "weight": 1.0,
+      "title_key": "ev3_ev_armory_cache_title",
+      "story_key": "ev3_ev_armory_cache_story",
+      "line_key": "ev3_ev_armory_cache_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "towers"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_armory_cache_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "body",
+              "role": "attacker",
+              "grade": 2,
+              "choices": 3
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_armory_cache_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "mana",
+              "amount": 40
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "offering": {
+      "group": "temple",
+      "weight": 1.0,
+      "title_key": "ev3_ev_offering_title",
+      "story_key": "ev3_ev_offering_story",
+      "line_key": "ev3_ev_offering_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "artifacts"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_offering_c0",
+          "cost": {
+            "artifact_sacrifice": 1
+          },
+          "effects": [
+            {
+              "type": "artifact_offer",
+              "count": 3,
+              "rarities": [
+                "rare",
+                "epic"
+              ]
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_offering_c1",
+          "cost": {
+            "mana": 60
+          },
+          "effects": [
+            {
+              "type": "map_buff",
+              "axis": "rune_power",
+              "mult": 1.1,
+              "maps": 1
+            }
+          ],
+          "ignore": false
+        }
+      ],
+      "silence": [
+        {
+          "type": "castle_hp",
+          "amount": -2
+        }
+      ]
+    },
+    "prophecy": {
+      "group": "temple",
+      "weight": 1.0,
+      "title_key": "ev3_ev_prophecy_title",
+      "story_key": "ev3_ev_prophecy_story",
+      "line_key": "ev3_ev_prophecy_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "faith"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_prophecy_c0",
+          "cost": {
+            "mana": 20
+          },
+          "effects": [
+            {
+              "type": "seal_preview",
+              "extra_choices": 1
+            },
+            {
+              "type": "faith",
+              "axis": "faith_gain",
+              "mult": 1.25,
+              "maps": 2,
+              "starts_next_map": true
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_prophecy_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "faith",
+              "axis": "faith_gain",
+              "mult": 1.15,
+              "maps": 1
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "sacred_flame": {
+      "group": "temple",
+      "weight": 1.0,
+      "title_key": "ev3_ev_sacred_flame_title",
+      "story_key": "ev3_ev_sacred_flame_story",
+      "line_key": "ev3_ev_sacred_flame_story",
+      "conditions": {},
+      "fit": {
+        "families": [
+          "fire"
+        ],
+        "axes": [
+          "burn"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_sacred_flame_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "graft_coupon",
+              "count": 1,
+              "family": "fire",
+              "tag": "burn",
+              "discount": 1.0,
+              "maps": 1
+            }
+          ],
+          "ignore": false,
+          "conditions": {
+            "has_family": "fire"
+          }
+        },
+        {
+          "label_key": "ev3_ev_sacred_flame_c1",
+          "cost": {
+            "mana": 40
+          },
+          "effects": [
+            {
+              "type": "map_buff",
+              "axis": "burn_damage",
+              "mult": 1.2,
+              "maps": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_sacred_flame_c2",
+          "cost": {},
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 5
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "purification": {
+      "group": "temple",
+      "weight": 1.0,
+      "title_key": "ev3_ev_purification_title",
+      "story_key": "ev3_ev_purification_story",
+      "line_key": "ev3_ev_purification_story",
+      "conditions": {
+        "has_curse": true
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "curse"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_purification_c0",
+          "cost": {
+            "mana": 40
+          },
+          "effects": [
+            {
+              "type": "curse_remove",
+              "count": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_purification_c1",
+          "cost": {
+            "castle_hp": 2
+          },
+          "effects": [
+            {
+              "type": "curse_remove",
+              "count": 1
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "prayer": {
+      "group": "temple",
+      "weight": 1.0,
+      "title_key": "ev3_ev_prayer_title",
+      "story_key": "ev3_ev_prayer_story",
+      "line_key": "ev3_ev_prayer_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "faith"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_prayer_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "faith",
+              "axis": "faith_gain",
+              "mult": 1.2,
+              "maps": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_prayer_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "castle_hp",
+              "amount": 2
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "deep_rift": {
+      "group": "mine",
+      "weight": 1.0,
+      "title_key": "ev3_ev_deep_rift_title",
+      "story_key": "ev3_ev_deep_rift_story",
+      "line_key": "ev3_ev_deep_rift_story",
+      "conditions": {},
+      "fit": {
+        "families": [
+          "stone",
+          "meteor",
+          "volcano"
+        ],
+        "axes": [
+          "area",
+          "armor"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_deep_rift_c0",
+          "cost": {},
+          "effects": [],
+          "ignore": false,
+          "gamble": [
+            {
+              "w": 50,
+              "label_key": "ev3_out_deep_rift_0_0",
+              "effects": [
+                {
+                  "type": "stones",
+                  "amount": 10
+                }
+              ]
+            },
+            {
+              "w": 50,
+              "label_key": "ev3_out_deep_rift_0_1",
+              "effects": [
+                {
+                  "type": "stones",
+                  "amount": 10
+                },
+                {
+                  "type": "castle_hp",
+                  "amount": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label_key": "ev3_ev_deep_rift_c1",
+          "cost": {},
+          "effects": [],
+          "ignore": false,
+          "gamble": [
+            {
+              "w": 40,
+              "label_key": "ev3_out_deep_rift_1_0",
+              "effects": [
+                {
+                  "type": "rune",
+                  "family": "open",
+                  "grade": 2
+                }
+              ]
+            },
+            {
+              "w": 60,
+              "label_key": "ev3_out_deep_rift_1_1",
+              "effects": [
+                {
+                  "type": "rune",
+                  "family": "open",
+                  "grade": 2
+                },
+                {
+                  "type": "castle_hp",
+                  "amount": -3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label_key": "ev3_ev_deep_rift_c2",
+          "cost": {},
+          "effects": [],
+          "ignore": false,
+          "gamble": [
+            {
+              "w": 30,
+              "label_key": "ev3_out_deep_rift_2_0",
+              "effects": [
+                {
+                  "type": "artifact_offer",
+                  "count": 3,
+                  "rarities": [
+                    "rare"
+                  ]
+                }
+              ]
+            },
+            {
+              "w": 70,
+              "label_key": "ev3_out_deep_rift_2_1",
+              "effects": [
+                {
+                  "type": "artifact_offer",
+                  "count": 3,
+                  "rarities": [
+                    "rare"
+                  ]
+                },
+                {
+                  "type": "castle_hp",
+                  "amount": -4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "crystal_vein": {
+      "group": "mine",
+      "weight": 1.0,
+      "title_key": "ev3_ev_crystal_vein_title",
+      "story_key": "ev3_ev_crystal_vein_story",
+      "line_key": "ev3_ev_crystal_vein_story",
+      "conditions": {},
+      "fit": {
+        "families": [
+          "mana"
+        ],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_crystal_vein_c0",
+          "cost": {
+            "stones": 5
+          },
+          "effects": [
+            {
+              "type": "map_element",
+              "element": "mana_crystal",
+              "count": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_crystal_vein_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 5
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "cave_in": {
+      "group": "mine",
+      "weight": 1.0,
+      "title_key": "ev3_ev_cave_in_title",
+      "story_key": "ev3_ev_cave_in_story",
+      "line_key": "ev3_ev_cave_in_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_cave_in_c0",
+          "cost": {
+            "mana": 30
+          },
+          "effects": [
+            {
+              "type": "pack",
+              "size": "small",
+              "kind": "body",
+              "count": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_cave_in_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 5
+            },
+            {
+              "type": "next_map_mult",
+              "axis": "stones_gain",
+              "mult": 0.8
+            }
+          ],
+          "ignore": false
+        }
+      ],
+      "silence": [
+        {
+          "type": "next_map_mult",
+          "axis": "stones_gain",
+          "mult": 0.8
+        }
+      ]
+    },
+    "rune_master": {
+      "group": "rune",
+      "weight": 1.0,
+      "title_key": "ev3_ev_rune_master_title",
+      "story_key": "ev3_ev_rune_master_story",
+      "line_key": "ev3_ev_rune_master_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "graft"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_rune_master_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "rune",
+              "family": "curated",
+              "slot_index": 0
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_rune_master_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "rune",
+              "family": "curated",
+              "slot_index": 1
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "forgotten_recipe": {
+      "group": "rune",
+      "weight": 1.0,
+      "title_key": "ev3_ev_forgotten_recipe_title",
+      "story_key": "ev3_ev_forgotten_recipe_story",
+      "line_key": "ev3_ev_forgotten_recipe_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "graft"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_forgotten_recipe_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "graft_coupon",
+              "count": 2,
+              "discount": 1.0,
+              "maps": 2,
+              "starts_next_map": true
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_forgotten_recipe_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "mana",
+              "amount": 40
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "unstable_rune": {
+      "group": "rune",
+      "weight": 1.0,
+      "title_key": "ev3_ev_unstable_rune_title",
+      "story_key": "ev3_ev_unstable_rune_story",
+      "line_key": "ev3_ev_unstable_rune_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "graft"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_unstable_rune_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "rune",
+              "mode": "upgrade",
+              "delta_grade": 1
+            },
+            {
+              "type": "map_buff",
+              "axis": "upgraded_rune_tower_speed",
+              "mult": 0.85,
+              "maps": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_unstable_rune_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "mana",
+              "amount": 35
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "blood_price": {
+      "group": "blood",
+      "weight": 1.0,
+      "title_key": "ev3_ev_blood_price_title",
+      "story_key": "ev3_ev_blood_price_story",
+      "line_key": "ev3_ev_blood_price_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "graft"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_blood_price_c0",
+          "cost": {
+            "castle_hp": 3
+          },
+          "effects": [
+            {
+              "type": "rune",
+              "family": "open",
+              "grade": 3,
+              "selectable": true
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_blood_price_c1",
+          "cost": {
+            "mana": 60
+          },
+          "effects": [
+            {
+              "type": "rune",
+              "family": "open",
+              "grade": 2,
+              "selectable": true
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "cursed_treasure": {
+      "group": "blood",
+      "weight": 1.0,
+      "title_key": "ev3_ev_cursed_treasure_title",
+      "story_key": "ev3_ev_cursed_treasure_story",
+      "line_key": "ev3_ev_cursed_treasure_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "artifacts"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_cursed_treasure_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "artifact_offer",
+              "count": 1,
+              "rarities": [
+                "rare"
+              ]
+            },
+            {
+              "type": "curse",
+              "id": "random",
+              "maps": 2
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_cursed_treasure_c1",
+          "cost": {
+            "mana": 30
+          },
+          "effects": [],
+          "ignore": false,
+          "gamble": [
+            {
+              "w": 50,
+              "label_key": "ev3_out_cursed_treasure_1_0",
+              "effects": [
+                {
+                  "type": "artifact_offer",
+                  "count": 1,
+                  "rarities": [
+                    "rare"
+                  ]
+                }
+              ]
+            },
+            {
+              "w": 50,
+              "label_key": "ev3_out_cursed_treasure_1_1",
+              "effects": [
+                {
+                  "type": "curse",
+                  "id": "random",
+                  "maps": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "blood_rite": {
+      "group": "blood",
+      "weight": 1.0,
+      "title_key": "ev3_ev_blood_rite_title",
+      "story_key": "ev3_ev_blood_rite_story",
+      "line_key": "ev3_ev_blood_rite_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "artifacts"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_blood_rite_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "castle_max_hp_run",
+              "delta": -4
+            },
+            {
+              "type": "artifact_offer",
+              "count": 3,
+              "rarities": [
+                "epic"
+              ]
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_blood_rite_c1",
+          "cost": {
+            "castle_hp": 3
+          },
+          "effects": [
+            {
+              "type": "artifact_offer",
+              "count": 3,
+              "rarities": [
+                "rare"
+              ]
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "refugees_gift": {
+      "group": "city",
+      "weight": 0.0,
+      "title_key": "ev3_ev_refugees_gift_title",
+      "story_key": "ev3_ev_refugees_gift_story",
+      "line_key": "ev3_ev_refugees_gift_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": []
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_refugees_gift_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "mana",
+              "amount": 45
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_refugees_gift_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "rune",
+              "family": "open",
+              "grade": 2
+            }
+          ],
+          "ignore": false
+        }
+      ],
+      "stage": true
+    },
+    "thief_debt": {
+      "group": "city",
+      "weight": 0.0,
+      "title_key": "ev3_ev_thief_debt_title",
+      "story_key": "ev3_ev_thief_debt_story",
+      "line_key": "ev3_ev_thief_debt_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": []
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_thief_debt_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "artifact_offer",
+              "count": 1,
+              "rarities": [
+                "rare"
+              ]
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_thief_debt_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 12
+            }
+          ],
+          "ignore": false
+        }
+      ],
+      "stage": true
+    },
+    "smuggler_raid": {
+      "group": "trade",
+      "weight": 0.0,
+      "title_key": "ev3_ev_smuggler_raid_title",
+      "story_key": "ev3_ev_smuggler_raid_story",
+      "line_key": "ev3_ev_smuggler_raid_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": []
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_smuggler_raid_c0",
+          "cost": {
+            "mana": 30
+          },
+          "effects": [],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_smuggler_raid_c1",
+          "cost": {
+            "castle_hp": 3
+          },
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 6
+            }
+          ],
+          "ignore": false
+        }
+      ],
+      "silence": [
+        {
+          "type": "castle_hp",
+          "amount": -3
+        }
+      ],
+      "stage": true
+    },
+    "tribe_warband": {
+      "group": "trade",
+      "weight": 0.0,
+      "title_key": "ev3_ev_tribe_warband_title",
+      "story_key": "ev3_ev_tribe_warband_story",
+      "line_key": "ev3_ev_tribe_warband_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": []
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_tribe_warband_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "body",
+              "role": "attacker",
+              "grade": 2,
+              "choices": 3
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_tribe_warband_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 10
+            }
+          ],
+          "ignore": false
+        }
+      ],
+      "stage": true
+    },
+    "deserter_secret": {
+      "group": "military",
+      "weight": 0.0,
+      "title_key": "ev3_ev_deserter_secret_title",
+      "story_key": "ev3_ev_deserter_secret_story",
+      "line_key": "ev3_ev_deserter_secret_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": []
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_deserter_secret_c0",
+          "cost": {},
+          "effects": [],
+          "ignore": false,
+          "gamble": [
+            {
+              "w": 70,
+              "label_key": "ev3_out_deserter_secret_0_0",
+              "effects": [
+                {
+                  "type": "body",
+                  "role": "attacker",
+                  "grade": 2,
+                  "choices": 1
+                }
+              ]
+            },
+            {
+              "w": 30,
+              "label_key": "ev3_out_deserter_secret_0_1",
+              "effects": [
+                {
+                  "type": "castle_hp",
+                  "amount": -3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label_key": "ev3_ev_deserter_secret_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "mana",
+              "amount": 15
+            }
+          ],
+          "ignore": false
+        }
+      ],
+      "stage": true
+    },
+    "tm_caravan": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_tm_caravan_title",
+      "story_key": "ev3_ev_tm_caravan_story",
+      "line_key": "ev3_ev_tm_caravan_story",
+      "conditions": {
+        "resident": "tower_merchant"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_tm_caravan_c0",
+          "cost": {
+            "stones": 6
+          },
+          "effects": [
+            {
+              "type": "body",
+              "role": "any",
+              "grade": 2,
+              "choices": 3
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_tm_caravan_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "merchant_visit",
+              "merchant": "tower_merchant"
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "tm_surplus": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_tm_surplus_title",
+      "story_key": "ev3_ev_tm_surplus_story",
+      "line_key": "ev3_ev_tm_surplus_story",
+      "conditions": {
+        "resident": "tower_merchant"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_tm_surplus_c0",
+          "cost": {
+            "mana": 40
+          },
+          "effects": [
+            {
+              "type": "resident_restock"
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_tm_surplus_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 5
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "rm_apprentice": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_rm_apprentice_title",
+      "story_key": "ev3_ev_rm_apprentice_story",
+      "line_key": "ev3_ev_rm_apprentice_story",
+      "conditions": {
+        "resident": "rune_merchant"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_rm_apprentice_c0",
+          "cost": {
+            "mana": 50
+          },
+          "effects": [
+            {
+              "type": "rune",
+              "family": "open",
+              "grade": 2
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_rm_apprentice_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "merchant_visit",
+              "merchant": "rune_merchant"
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "rm_rare_ink": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_rm_rare_ink_title",
+      "story_key": "ev3_ev_rm_rare_ink_story",
+      "line_key": "ev3_ev_rm_rare_ink_story",
+      "conditions": {
+        "resident": "rune_merchant"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_rm_rare_ink_c0",
+          "cost": {
+            "stones": 8
+          },
+          "effects": [
+            {
+              "type": "pack",
+              "size": "large",
+              "kind": "rune",
+              "count": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_rm_rare_ink_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "mana",
+              "amount": 40
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "mc_market_day": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_mc_market_day_title",
+      "story_key": "ev3_ev_mc_market_day_story",
+      "line_key": "ev3_ev_mc_market_day_story",
+      "conditions": {
+        "resident": "money_changer"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_mc_market_day_c0",
+          "cost": {
+            "mana": 30
+          },
+          "effects": [
+            {
+              "type": "exchange_rate",
+              "delta": -2
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_mc_market_day_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 3
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "mc_debt": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_mc_debt_title",
+      "story_key": "ev3_ev_mc_debt_story",
+      "line_key": "ev3_ev_mc_debt_story",
+      "conditions": {
+        "resident": "money_changer"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_mc_debt_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "mana",
+              "amount": 100
+            },
+            {
+              "type": "delayed",
+              "waves": 3,
+              "effects": [
+                {
+                  "type": "stones",
+                  "amount": -6
+                }
+              ]
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_mc_debt_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "exchange_rate",
+              "delta": 1
+            },
+            {
+              "type": "stones",
+              "amount": 5
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "pk_lost_cargo": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_pk_lost_cargo_title",
+      "story_key": "ev3_ev_pk_lost_cargo_story",
+      "line_key": "ev3_ev_pk_lost_cargo_story",
+      "conditions": {
+        "resident": "packer"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_pk_lost_cargo_c0",
+          "cost": {
+            "stones": 6
+          },
+          "effects": [
+            {
+              "type": "merchant_chest",
+              "kind": "artifact",
+              "size": "small"
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_pk_lost_cargo_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "merchant_chest",
+              "kind": "rune",
+              "size": "small"
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "pk_bulk": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_pk_bulk_title",
+      "story_key": "ev3_ev_pk_bulk_story",
+      "line_key": "ev3_ev_pk_bulk_story",
+      "conditions": {
+        "resident": "packer"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_pk_bulk_c0",
+          "cost": {
+            "mana": 40
+          },
+          "effects": [
+            {
+              "type": "resident_restock"
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_pk_bulk_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "pack",
+              "size": "small",
+              "kind": "body",
+              "count": 1
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "gb_double": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_gb_double_title",
+      "story_key": "ev3_ev_gb_double_story",
+      "line_key": "ev3_ev_gb_double_story",
+      "conditions": {
+        "resident": "gambler"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_gb_double_c0",
+          "cost": {
+            "stones": 8
+          },
+          "effects": [
+            {
+              "type": "merchant_chest",
+              "kind": "gamble",
+              "size": "small"
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_gb_double_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "mana",
+              "amount": 30
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "gb_rigged": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_gb_rigged_title",
+      "story_key": "ev3_ev_gb_rigged_story",
+      "line_key": "ev3_ev_gb_rigged_story",
+      "conditions": {
+        "resident": "gambler"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_gb_rigged_c0",
+          "cost": {
+            "mana": 60
+          },
+          "effects": [
+            {
+              "type": "merchant_chest",
+              "kind": "gamble",
+              "size": "small"
+            },
+            {
+              "type": "curse",
+              "id": "random",
+              "maps": 1
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_gb_rigged_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 4
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "pr_pilgrim": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_pr_pilgrim_title",
+      "story_key": "ev3_ev_pr_pilgrim_story",
+      "line_key": "ev3_ev_pr_pilgrim_story",
+      "conditions": {
+        "resident": "priest"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "castle"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_pr_pilgrim_c0",
+          "cost": {
+            "mana": 30
+          },
+          "effects": [
+            {
+              "type": "priest_heal",
+              "amount": 6,
+              "starts_next_map": true
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_pr_pilgrim_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "stones",
+              "amount": 6
+            },
+            {
+              "type": "castle_hp",
+              "amount": -2
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "pr_blessing": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_pr_blessing_title",
+      "story_key": "ev3_ev_pr_blessing_story",
+      "line_key": "ev3_ev_pr_blessing_story",
+      "conditions": {
+        "resident": "priest"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "castle"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_pr_blessing_c0",
+          "cost": {
+            "mana": 50
+          },
+          "effects": [
+            {
+              "type": "castle_max_hp_run",
+              "delta": 2
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_pr_blessing_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "priest_heal",
+              "amount": 3
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "bs_spare_parts": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_bs_spare_parts_title",
+      "story_key": "ev3_ev_bs_spare_parts_story",
+      "line_key": "ev3_ev_bs_spare_parts_story",
+      "conditions": {
+        "resident": "blacksmith"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_bs_spare_parts_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "free_dismantle"
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_bs_spare_parts_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "pack",
+              "size": "small",
+              "kind": "body",
+              "count": 1
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "bs_forge_fire": {
+      "group": "merchants",
+      "weight": 1.4,
+      "title_key": "ev3_ev_bs_forge_fire_title",
+      "story_key": "ev3_ev_bs_forge_fire_story",
+      "line_key": "ev3_ev_bs_forge_fire_story",
+      "conditions": {
+        "resident": "blacksmith"
+      },
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_bs_forge_fire_c0",
+          "cost": {
+            "stones": 6
+          },
+          "effects": [
+            {
+              "type": "body",
+              "role": "any",
+              "grade": 2,
+              "choices": 2
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_bs_forge_fire_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "mana",
+              "amount": 40
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    },
+    "castle_rune_category": {
+      "group": "merchants",
+      "weight": 0.0,
+      "title_key": "ev3_ev_castle_rune_category_title",
+      "story_key": "ev3_ev_castle_rune_category_story",
+      "line_key": "ev3_ev_castle_rune_category_story",
+      "conditions": {},
+      "fit": {
+        "families": [],
+        "axes": [
+          "economy"
+        ]
+      },
+      "cards": [
+        {
+          "label_key": "ev3_ev_castle_rune_category_c0",
+          "cost": {},
+          "effects": [
+            {
+              "type": "rune_category",
+              "category": "elements"
+            }
+          ],
+          "ignore": false
+        },
+        {
+          "label_key": "ev3_ev_castle_rune_category_c1",
+          "cost": {},
+          "effects": [
+            {
+              "type": "rune_category",
+              "category": "summons"
+            }
+          ],
+          "ignore": false
+        }
+      ]
+    }
+  }
+}

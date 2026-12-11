@@ -6,36 +6,37 @@
   "points_per_level": 1,
   "doc": "Player level = f(settled real kill total of the account). Every level +1 Grace point. Max level = 1 + Σ cost of every purchasable Grace node (computed from data/meta/grace_v3.json, so the whole lower tree is always completable).",
   "curve": {
-   "a": 37.63,
-   "p": 1.0,
-   "formula": "xp_to_next(L) = max(1, round(a * L^p))"
+   "a": 35,
+   "p": 0.25,
+   "formula": "xp_to_next(L) = max(1, round(a * L^p))",
+   "note": "Gameplay V2 rescale (Claude 2026-12-03): a 37.63 -> 3.763. V2 runs yield ~130-190 kills (measured, revised bots, tests/artifacts/progression/q1n_persistent20) vs the ~2,000-5,000 the curve was fitted to; at 37.63 accounts stalled at 0-1 Grace point per run from run 3 to 20. 10x keeps 1 XP per kill and the full-tree length in the old 30-70 run range. | Paced by unlocks (user 4 Dec: every level is a Grace point = a new mechanic; 9-10 levels in the first run means 9 new mechanics at once, and the old curve slowed down too much later): a 3.763, p 1.0 -> a 35, p 0.25. Per level 35 kills at L1, 62 at L10, 88 at L40, 106 at L84. With ~160 kills per run: run 1 -> level 4, run 2 -> 7, run 3 -> 10, run 5 -> 15, run 10 -> 26, run 20 -> 44, run 40 -> 77; whole tree 7,165 XP."
   },
   "measured": {
    "source": "tools/meta/level_sim.py",
-   "grace_points": 90,
-   "max_level": 91,
-   "total_xp": 154096,
+   "grace_points": 84,
+   "max_level": 85,
+   "total_xp": 134340,
    "profiles": {
     "novice": {
-     "runs_to_complete_median": 79.0,
-     "runs_to_complete_p10": 79,
-     "runs_to_complete_p90": 79,
+     "runs_to_complete_median": 69.0,
+     "runs_to_complete_p10": 69,
+     "runs_to_complete_p90": 69,
      "levels_after_first_run_median": 9.0,
      "kills_per_run_median": 1965.0
     },
     "average": {
-     "runs_to_complete_median": 35.0,
-     "runs_to_complete_p10": 33,
-     "runs_to_complete_p90": 37,
+     "runs_to_complete_median": 31.0,
+     "runs_to_complete_p10": 29,
+     "runs_to_complete_p90": 33,
      "levels_after_first_run_median": 9.0,
-     "kills_per_run_median": 4959
+     "kills_per_run_median": 4951
     },
     "expert": {
-     "runs_to_complete_median": 30.0,
-     "runs_to_complete_p10": 29,
-     "runs_to_complete_p90": 32,
+     "runs_to_complete_median": 27.0,
+     "runs_to_complete_p10": 25,
+     "runs_to_complete_p90": 28,
      "levels_after_first_run_median": 13.0,
-     "kills_per_run_median": 5472.0
+     "kills_per_run_median": 5418
     }
    },
    "table": [
@@ -80,8 +81,8 @@
      "xp_to_next": 2258
     },
     {
-     "level": 90,
-     "xp_to_next": 3387
+     "level": 84,
+     "xp_to_next": 3161
     }
    ]
   }
@@ -89,6 +90,7 @@
  "settlement": {
   "doc": "Kills count live in the run (campaign.run.kills, saved with the run). The account credits them ONCE per run id when the run ends: castle fell (final), the player abandons it (Start a new run over a saved run, or End Run in the tree screen; final), or a newer run replaces it. Credit = max(0, kills − already credited for that run id); a final run never credits again (loading an older save of a finished run adds nothing). Leaving to the menu or a crash keeps the run open (Continue resumes it, nothing is lost).",
   "final_reasons": [
+   "won",
    "lost",
    "abandoned",
    "replaced"
@@ -209,7 +211,8 @@
  },
  "artifacts": {
   "legendary_capacity": 2,
-  "doc": "Legendary relics a run may carry at once (new runs; older saves unlimited). Specialization legendary_capacity / artifact_slots modify it."
+  "doc": "base_slots: relic slots every run starts with (quality pass 2026-11-27: 6, empty). Grace Relic Slot 7/8 raise it to the real maximum 8; Specialization artifact_slots modifies it. legendary_capacity: legendary relics a run may carry at once (new runs; older saves unlimited); Specialization legendary_capacity modifies it.",
+  "base_slots": 6
  },
  "shop": {
   "reroll_per_merchant": 1,

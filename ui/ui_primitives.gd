@@ -1,4 +1,6 @@
 extends RefCounted
+
+const AudioDirector := preload("res://scripts/audio/audio_director.gd")
 ## Zero-dependency UI drawing & micro-motion primitives shared across low-level StyleBoxes (tex_box.gd),
 ## button skins (style_v8.gd), slots (rune_icon.gd), and composite Rune Language builders (rune_ui.gd).
 ## Keeping this module free of skin/style_v8/rune_ui imports guarantees an acyclic UI dependency graph.
@@ -190,6 +192,8 @@ static func attach_button_fx(b: Button, allow_scale := true) -> void:
 	if b == null or b.has_meta("btn_fx_bound"):
 		return
 	b.set_meta("btn_fx_bound", true)
+	AudioDirector.bind_button(b)
+	allow_scale = allow_scale and Motion.SCALE_MOTION     # 1:1 UI: hover / press tint only
 	var base: Vector2 = Motion.rest_scale(b)
 	var run_fx := func(target_scale: Vector2, target_mod: Color, dur: float) -> void:
 		if not is_instance_valid(b):
@@ -206,7 +210,7 @@ static func attach_button_fx(b: Button, allow_scale := true) -> void:
 			return
 		if allow_scale:
 			b.pivot_offset = b.size * 0.5
-		var tw := b.create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		var tw := b.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		b.set_meta("btn_fx_tween", tw)
 		if allow_scale:
 			tw.tween_property(b, "scale", base * target_scale, dur)
@@ -220,7 +224,8 @@ static func attach_button_fx(b: Button, allow_scale := true) -> void:
 		if not b.disabled:
 			run_fx.call(Vector2(0.97, 0.97), Color(0.95, 0.95, 0.97, 1.0), Motion.PRESS))
 	b.button_up.connect(func():
-		var hovered := b.get_rect().has_point(b.get_parent_control().get_local_mouse_position()) if b.get_parent_control() != null else false
+		# a button released while its panel closes is already out of the tree (no viewport: engine error)
+		var hovered := b.is_inside_tree() and b.get_parent_control() != null and b.get_rect().has_point(b.get_parent_control().get_local_mouse_position())
 		if not b.disabled and hovered:
 			run_fx.call(Vector2(1.02, 1.02), Color(1.07, 1.07, 1.09, 1.0), Motion.HOVER)
 		else:
@@ -240,7 +245,7 @@ static func nudge_invalid(c: Control, amp := 3.5) -> void:
 	if reduced_motion: return
 	var orig := c.position.x
 	c.set_meta("nudge_orig_x", orig)
-	var tw := c.create_tween()
+	var tw := c.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	c.set_meta("nudge_tw", tw)
 	tw.tween_property(c, "position:x", orig - amp, Motion.CLOSE / 3.0)
 	tw.tween_property(c, "position:x", orig + amp, Motion.CLOSE / 3.0)

@@ -36,6 +36,18 @@ static func from_ids(ids: Array) -> RefCounted:
 	return m
 
 
+## Run v3: extra entries (owned v3 artifacts, later the faith tree) on top of a build.
+func add_entries(es: Array) -> void:
+	for e in es:
+		if not (e is Dictionary) or not e.has("stat"): continue
+		if str(e.stat) == "effect_flag":
+			flags[str(e.get("value", ""))] = (e.get("params", {}) as Dictionary).duplicate(true)
+			continue
+		entries.append(e)
+		_stats[str(e.stat)] = true
+	_cache.clear()
+
+
 static func empty() -> RefCounted:
 	return new()
 
@@ -111,6 +123,29 @@ func has_flag(stat: String) -> bool:
 		if str(e.stat) == stat and str(e.kind) == "flag" and (not e.value is bool or bool(e.value)):
 			return true
 	return false
+
+
+## True when any entry for `stat` matches `ctx` (handles faith-tree flags converted to flat=1 and raw flags).
+func has_entry(stat: String, ctx: Dictionary = {}) -> bool:
+	if not _stats.has(stat):
+		return false
+	for e in entries:
+		if str(e.stat) == stat and _matches(e.get("filter", {}), ctx):
+			if str(e.kind) == "flag" and e.value is bool and not bool(e.value):
+				continue
+			return true
+	return false
+
+
+## Params dictionary of the first entry for `stat` matching `ctx` (empty if none).
+func entry_params(stat: String, ctx: Dictionary = {}) -> Dictionary:
+	if not _stats.has(stat):
+		return {}
+	for e in entries:
+		if str(e.stat) == stat and _matches(e.get("filter", {}), ctx):
+			var p = e.get("params", {})
+			return p if p is Dictionary else {}
+	return {}
 
 
 ## Values of a list stat (rune_pool_exclude tags).

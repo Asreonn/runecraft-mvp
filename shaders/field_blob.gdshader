@@ -21,7 +21,7 @@ void fragment() {
 	float r = length(p);
 	float edge = 0.88 - noise(p * 3.0 + seed) * 0.12;
 	// Route UV.x follows arc length through actual bends; UV.y spans its width.
-	float inside = (field_mode == 2 || field_mode == 3) ? (1.0 - smoothstep(0.86, 1.0, abs(p.y))) : 1.0 - smoothstep(edge - 0.015, edge, r);
+	float inside = (field_mode == 2 || field_mode == 3 || field_mode == 5 || field_mode == 6) ? (1.0 - smoothstep(0.86, 1.0, abs(p.y))) : 1.0 - smoothstep(edge - 0.015, edge, r);
 	float t = sim_time;
 	float hot, mask;
 	if (field_mode == 1) {
@@ -81,7 +81,41 @@ void fragment() {
 		hot = ring * step(0.20, r);
 		mask = step(0.12, r);
 		ALBEDO = body_color.rgb * 0.28;
+	} else if (field_mode == 5) {
+		// G2/G6: continuous bubbling poison strip (or poison puddle) — undulating viscous green liquid + popping acid bubbles.
+		float wavy = 0.78 + 0.18 * noise(vec2(UV.x * 5.0 + seed, t * 0.55));
+		inside = 1.0 - smoothstep(wavy - 0.12, wavy, abs(p.y));
+		vec2 g = vec2(UV.x * 3.8, p.y * 2.1);
+		vec2 cid = floor(g);
+		vec2 fuv = fract(g) - 0.5;
+		float bph = fract(t * 0.95 + hash(cid) * 3.7);
+		float brad = bph * 0.34;
+		float b_ring = (1.0 - smoothstep(0.025, 0.075, abs(length(fuv) - brad))) * (1.0 - smoothstep(0.75, 0.96, bph));
+		float b_fill = (1.0 - smoothstep(0.0, max(0.04, brad), length(fuv))) * 0.35 * (1.0 - step(0.85, bph));
+		float sheen = smoothstep(0.52, 0.82, noise(vec2(UV.x * 4.5 - t * 0.35, p.y * 3.2 + seed)));
+		hot = clamp(b_ring * 1.15 + b_fill + sheen * 0.32, 0.0, 1.0);
+		mask = 0.88;
+		ALBEDO = mix(body_color.rgb * 0.42, body_color.rgb * 1.08, sheen * 0.65 + (1.0 - abs(p.y)) * 0.35);
+	} else if (field_mode == 6) {
+		// G2/G6: continuous fire trail strip — scorched dark core + molten ember veins + licking fire edges.
+		float wavy = 0.82 + 0.16 * noise(vec2(UV.x * 6.0 - t * 1.6, seed));
+		inside = 1.0 - smoothstep(wavy - 0.10, wavy, abs(p.y));
+		float rim = smoothstep(0.45, wavy - 0.05, abs(p.y)) * inside;
+		float lick = noise(vec2(UV.x * 7.5 - t * 2.4, abs(p.y) * 4.0 + seed));
+		float vein = smoothstep(0.55, 0.82, noise(vec2(UV.x * 5.0 + t * 0.7, p.y * 4.5 - t * 0.5)));
+		hot = clamp(rim * smoothstep(0.32, 0.72, lick) * 1.25 + vein * 0.8, 0.0, 1.0);
+		mask = 0.92;
+		ALBEDO = mix(vec3(0.11, 0.07, 0.06), body_color.rgb * 0.95, max(rim * 0.85, vein * 0.6));
+	} else if (field_mode == 7) {
+		// G6: rippling water / conductive puddle — translucent deep sheen + concentric ripples + bright glints.
+		float ripple = 0.5 + 0.5 * sin(r * 16.0 - t * 4.8 + noise(p * 3.5 + seed) * 2.5);
+		float ring = smoothstep(0.70, 0.94, ripple) * (1.0 - smoothstep(0.75, 0.95, r));
+		float glint = smoothstep(0.68, 0.88, noise(p * 6.0 + vec2(t * 0.4, -t * 0.35)));
+		hot = clamp(ring * 0.85 + glint * 0.6, 0.0, 1.0);
+		mask = 0.78;
+		ALBEDO = mix(body_color.rgb * 0.45, body_color.rgb * 1.05, 0.45 + 0.55 * (1.0 - r * 0.6));
 	} else {
+		// G6: scorched fire/impact ground disc — dark charred center, glowing magma cracks, and hot pulsing ember rim.
 		vec2 q = p * 3.1, cell = floor(q);
 		float d1 = 10.0, d2 = 10.0;
 		for (int x = -1; x <= 1; x++) {
@@ -92,14 +126,16 @@ void fragment() {
 				if (d < d1) { d2 = d1; d1 = d; } else { d2 = min(d2, d); }
 			}
 		}
-		float crack = 1.0 - smoothstep(0.04, 0.13, d2 - d1);
-		float fuel = noise(p * 5.0 - vec2(t * 0.45, t * 0.8));
-		hot = crack * step(0.32, fuel);
+		float crack = 1.0 - smoothstep(0.04, 0.14, d2 - d1);
+		float fuel = noise(p * 5.0 - vec2(t * 0.55, t * 0.95));
+		float rim_band = smoothstep(0.56, 0.82, r) * (1.0 - smoothstep(edge - 0.04, edge + 0.01, r));
+		float rim_flicker = rim_band * smoothstep(0.30, 0.72, noise(vec2(atan(p.y, p.x) * 4.0 + t * 1.8, r * 4.0 + seed)));
+		hot = clamp(max(crack * step(0.28, fuel), rim_flicker * 1.15), 0.0, 1.0);
 		mask = 1.0;
-		ALBEDO = body_color.rgb * 0.24;
+		ALBEDO = mix(vec3(0.11, 0.08, 0.07), body_color.rgb * 0.65, max(rim_band * 0.85, crack * 0.45));
 	}
 	ALBEDO = mix(ALBEDO, hot_color.rgb, hot);
-	float erosion = step(1.0 - strength, noise(p * 7.0 + seed));
+	float erosion = (field_mode == 5 || field_mode == 6) ? smoothstep(0.0, 0.18, COLOR.a) * COLOR.a : step(1.0 - strength, noise(p * 7.0 + seed));
 	if (field_mode == 0) ALBEDO = mix(vec3(0.16, 0.14, 0.13), ALBEDO, strength);
 	ALPHA = inside * mask * erosion;
 }

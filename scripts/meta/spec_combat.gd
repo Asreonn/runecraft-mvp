@@ -12,11 +12,16 @@ static func spec_of(cb):
 
 static func fx(cb, effect_id: String) -> bool:
 	var s = spec_of(cb)
-	return s != null and s.has(effect_id)
+	var mods = cb.game.get("mods") if cb.game != null else null
+	return (mods != null and mods.flags.has(effect_id)) or (s != null and s.has(effect_id))
 
 
 static func fxp(cb, effect_id: String, key: String, default: float) -> float:
-	return float(spec_of(cb).p(effect_id, key, default))
+	var mods = cb.game.get("mods") if cb.game != null else null
+	if mods != null and mods.flags.has(effect_id):
+		return float(mods.flags[effect_id].get(key, default))
+	var s = spec_of(cb)
+	return float(s.p(effect_id, key, default)) if s != null else default
 
 
 # ------------------------------------------------------------------ F7 fire specializations
@@ -197,7 +202,8 @@ static func graft_gate(cb, ops: Array, target, pos: Vector2, ctx: Dictionary) ->
 			cb.count("graft.repeat_filter.merged")
 			continue
 		if fx(cb, "graft.second_place") and since <= fxp(cb, "graft.second_place", "window_s", 1.0):
-			var other = cb.nearest(target.tile_pos(), {target.eid: true}, 1.5)
+			var radius := fxp(cb, "graft.second_place", "range_tiles", 1.5)
+			var other = cb.nearest(target.tile_pos(), {target.eid: true}, radius)
 			if other != null:
 				cb.count("graft.second_place")
 				_graft_alone(cb, o, target, other.tile_pos(), ctx, 1.0, other)

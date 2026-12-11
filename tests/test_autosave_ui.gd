@@ -24,6 +24,7 @@ func _clear_files() -> void:
 
 
 func run(g: Node, t: SceneTree) -> void:
+	var old_lang: String = T.lang
 	var settings_existed: bool = FileAccess.file_exists(g.SETTINGS_PATH)
 	var settings_before: PackedByteArray = FileAccess.get_file_as_bytes(g.SETTINGS_PATH) if settings_existed else PackedByteArray()
 	var manual_existed: bool = FileAccess.file_exists(g.SAVE_PATH)
@@ -35,7 +36,10 @@ func run(g: Node, t: SceneTree) -> void:
 		previous_files[file] = {"bytes": FileAccess.get_file_as_bytes(path), "time": FileAccess.get_modified_time(path)}
 	_clear_files()
 
-	var selector: OptionButton = g.hud.settings_box.find_child("AutosaveKeep", true, false) as OptionButton
+	g.hud.open_menu()
+	g.hud.show_settings(true)
+	g.hud.settings_modal.select_tab("data")
+	var selector: OptionButton = g.hud.settings_modal.find_child("Set_autosave_keep", true, false) as OptionButton
 	if t.check(selector != null, "autosave selector exists in Settings"):
 		var choices: Array = []
 		for i in selector.item_count:
@@ -52,8 +56,12 @@ func run(g: Node, t: SceneTree) -> void:
 			t.check(int(g.settings.autosave_keep) == expected, "selection %d survives settings reload" % expected)
 	g = await t.fresh_game()
 	t.check(int(g.settings.autosave_keep) == 10, "autosave count survives a new game instance")
-	selector = g.hud.settings_box.find_child("AutosaveKeep", true, false) as OptionButton
+	g.hud.open_menu()
+	g.hud.show_settings(true)
+	g.hud.settings_modal.select_tab("data")
+	selector = g.hud.settings_modal.find_child("Set_autosave_keep", true, false) as OptionButton
 	t.check(selector != null and int(selector.get_selected_metadata()) == 10, "reopened Settings shows the persisted choice")
+	g.hud.close_menu()
 
 	g.hud.open_menu()
 	t.check(not g.hud.autosave_box.visible, "empty load list is hidden")
@@ -147,19 +155,17 @@ func run(g: Node, t: SceneTree) -> void:
 		for lang in ["en", "tr"]:
 			T.load_lang(lang)
 			g.hud.open_menu()
-			g.hud.settings_box.visible = true
 			await t.process_frame
 			await t.process_frame
 			g.hud._layout_menu()
 			await t.process_frame
 			var modal_rect: Rect2 = g.hud.menu_modal.get_global_rect()
-			t.check(g.hud.ui_rect().encloses(modal_rect), "%s ten rows + Settings fit %s" % [lang, str(viewport)], str(modal_rect))
+			t.check(g.hud.ui_rect().encloses(modal_rect), "%s ten rows fit %s" % [lang, str(viewport)], str(modal_rect))
 			var scroll: ScrollContainer = g.hud.menu_modal.get_child(0) as ScrollContainer
-			var last: Control = g.hud.pages.menu.get_child(g.hud.pages.menu.get_child_count() - 2) as Control
+			var last: Control = g.hud.pages.menu.get_child(g.hud.pages.menu.get_child_count() - 1) as Control
 			scroll.ensure_control_visible(last)
 			await t.process_frame
 			t.check(scroll.get_global_rect().intersects(last.get_global_rect()), "%s Quit stays reachable by scrolling at %s" % [lang, str(viewport)])
-			g.hud.settings_box.visible = false
 			g.hud.close_menu()
 	t.root.size = original_size
 	t.root.content_scale_size = original_scale_size
@@ -181,5 +187,5 @@ func run(g: Node, t: SceneTree) -> void:
 		_write(g.SETTINGS_PATH, settings_before)
 	else:
 		DirAccess.remove_absolute(g.SETTINGS_PATH)
-	T.load_lang(str(g.settings.get("lang", "en")))
+	T.load_lang(old_lang if old_lang != "" else "en")    # the suite's language, not the shared settings file
 	t.finish()

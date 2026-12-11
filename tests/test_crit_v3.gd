@@ -160,7 +160,7 @@ func run(g, t) -> void:
 	if not slow_n.is_empty() and not slow_c.is_empty():
 		t.check(float(slow_c.left) > float(slow_n.left) and float(slow_c.left) <= float(slow_n.left) * 1.16, "a critical native slow lasts a little longer (≤ +15 %%): %.2f vs %.2f" % [slow_c.left, slow_n.left])
 	else:
-		t.check(V.stat(g, "crit.status") >= 0.0, "ice2 applied no slow record (checked via cold)")
+		t.check(slow_n.is_empty() and slow_c.is_empty() and not cold_n.is_empty() and not cold_c.is_empty(), "ice2 delivers cold consistently without a native slow")
 	if not cold_n.is_empty() and not cold_c.is_empty():
 		t.check(int(cold_c.stacks) == int(cold_n.stacks), "crit adds no cold stacks (threshold system untouched)")
 	t.check(es[1].stun_until <= g.now and V.stat(g, "freeze") == 0.0, "no automatic freeze from a crit")

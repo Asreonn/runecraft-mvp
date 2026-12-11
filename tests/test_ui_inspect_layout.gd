@@ -74,7 +74,8 @@ func run(g, t) -> void:
 				# at the 1350 px logical canvas) — but a panel taller than the free screen would mean the
 				# hidden-bar fallback engaged, so that regression gate stays.
 				t.check(screen.encloses(panel) and panel.size.y <= screen.size.y - 48.0, "bounded panel inside logical viewport", str(panel))
-				t.check(panel.get_center().distance_to(screen.get_center()) <= 1.5, "centered after container layout", str(panel))
+				# HUD v3 (30 Nov): a panel never rises over the top HUD (y >= 116): a full-height one centres in the free area below it
+				t.check(absf(panel.get_center().x - screen.get_center().x) <= 1.5 and (panel.get_center().distance_to(screen.get_center()) <= 1.5 or panel.position.y <= 116.5), "centered after container layout (below the HUD)", str(panel))
 				t.check(panel.encloses(modal.confirm_button.get_global_rect()) and (not modal.cancel_button.visible or panel.encloses(modal.cancel_button.get_global_rect())), "actions remain visible")
 				t.check(panel.encloses(modal.option_scroll.get_global_rect()), "body clips inside frame")
 				var fit := true
@@ -89,8 +90,8 @@ func run(g, t) -> void:
 				t.check(bar.max_value <= bar.page + 0.5, "the body fits its panel (nothing to scroll)", str([bar.max_value, bar.page]))
 				if mode in ["cave", "caravan", "receipt"]:
 					# the cave shows its depth + bag well (560), the caravan its three chests side by side
-					var wide: float = {"cave": 560.0, "caravan": 640.0}.get(mode, 440.0)
-					t.check(panel.size.y < 420.0 and panel.size.x <= wide + 1.0, "short decision is compact", str(panel.size))     # +1 px: fractional container rounding
+					var wide: float = {"cave": 572.0, "caravan": 640.0}.get(mode, 440.0)   # 30 Nov: v3 buttons are a few px wider
+					t.check(panel.size.y < 480.0 + (190.0 if modal._stage_on else 0.0) and panel.size.x <= wide + 1.0, "short decision is compact (+ its in-panel diorama)", str(panel.size))     # +1 px: fractional container rounding
 					t.check(modal.option_scroll.size.y - modal.body.size.y < 20.0, "short decision has no large blank body")
 				if mode == "receipt":
 					t.check(modal.options.is_empty() and not modal.confirm_button.disabled, "a receipt carries exactly one action (the gold Continue)")

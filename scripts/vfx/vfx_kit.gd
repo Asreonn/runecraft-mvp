@@ -1,6 +1,6 @@
 extends Node3D
 ## RuneCraft VFX kit: the shared, pooled, budgeted machinery under scripts/vfx.gd.
-##   * four stateless GPU particle/decal batches (scripts/vfx/vfx_batch.gd): one draw call each
+##   * five stateless GPU particle/decal batches (scripts/vfx/vfx_batch.gd): one draw call each
 ##   * shared element materials (energy meshes, ribbons, halos) built once from data/vfx_styles_v1.json
 ##   * pooled mesh effects (domes, bands, spikes, debris, projectile heads) with instance-uniform animation
 ##   * a layer interpreter: every effect is a list of layers (flash / burst / soft / decal / soft_decal /
@@ -14,7 +14,9 @@ extends Node3D
 ## Everything here is view-only: no gameplay state is read for decisions or written, no global RNG is used.
 
 const Styles := preload("res://scripts/vfx/vfx_styles.gd")
+const PerfS := preload("res://scripts/perf_sections.gd")
 const Batch := preload("res://scripts/vfx/vfx_batch.gd")
+const UberMeshBatch := preload("res://scripts/vfx/uber_mesh_batch.gd")
 const Lanes := preload("res://scripts/enemy_lanes.gd")
 const EnemyScript := preload("res://scripts/enemy.gd")
 const GLB := preload("res://scripts/glb.gd")
@@ -35,12 +37,36 @@ const FLIP_MIX := preload("res://shaders/vfx/vfx_flipbook_mix.gdshader")
 const Sculpt := preload("res://scripts/vfx/vfx_sculpt.gd")
 const AREA_SCULPT := preload("res://shaders/vfx/vfx_area_sculpt.gdshader")
 const AREA_SURFACE := preload("res://shaders/vfx/vfx_area_surface.gdshader")
+const UBER := preload("res://shaders/vfx/uber_particle.gdshader")
+const UBER_APB := preload("res://shaders/vfx/uber_particle_apb.gdshader")
+const UBER_DEPTH := preload("res://shaders/vfx/uber_particle_depth.gdshader")
+const UBER_APB_DEPTH := preload("res://shaders/vfx/uber_particle_apb_depth.gdshader")
+const UBER_MV := preload("res://shaders/vfx/uber_particle_mv.gdshader")
+const UBER_MV_APB := preload("res://shaders/vfx/uber_particle_mv_apb.gdshader")
+const UBER_MV_DEPTH := preload("res://shaders/vfx/uber_particle_mv_depth.gdshader")
+const UBER_MV_APB_DEPTH := preload("res://shaders/vfx/uber_particle_mv_apb_depth.gdshader")
+const UBER_FB := preload("res://shaders/vfx/uber_particle_fb.gdshader")
+const UBER_FB_APB := preload("res://shaders/vfx/uber_particle_fb_apb.gdshader")
+const DISTORT := preload("res://shaders/vfx/screen_distort_ring.gdshader")
+const UBER_SHADERS := [UBER, UBER_APB, UBER_DEPTH, UBER_APB_DEPTH, UBER_MV, UBER_MV_APB, UBER_MV_DEPTH, UBER_MV_APB_DEPTH, UBER_FB, UBER_FB_APB]
 
 const ADD_SHAPES := {"glow": 0, "spark": 1, "ember": 2, "star": 3, "snow": 4, "bubble": 5, "drop": 6, "glyph": 7, "shard": 8, "crackle": 9, "ring": 10}
 const SOFT_SHAPES := {"smoke": 0, "dust": 1, "goo": 2, "mist": 3}
 const GROUND_ADD := {"shock": 0, "flash": 1, "cracks": 2, "frost": 3, "splash": 4, "ripples": 5, "runes": 6, "telegraph": 7, "wave": 8, "dashes": 9, "hexagram": 10, "footprint": 11, "area_edge": 12}
 const GROUND_SOFT := {"scorch": 0, "dustring": 1, "wet": 2, "shadow": 3}
 const MESH_FILES := ["crystal", "spike", "rock", "dome", "band", "swirl", "crescent", "slash", "impact", "crown", "funnel"]
+const MESH_KIT_FILES := ["shock_ring_band", "thin_ring", "ico_sphere", "cone", "ground_disc", "twisted_curve", "fake_trail_strip"]
+const MESH_KIT_SET := {"shock_ring_band": true, "thin_ring": true, "ico_sphere": true, "cone": true, "ground_disc": true, "twisted_curve": true, "fake_trail_strip": true}
+const GATEKEEPER_MESHES := [
+	"Echo_Pulse_Mesh", "FakeTrail_02", "VFXCircle_03", "VFXCurveCenter02",
+	"VFXCurveSpecial_01", "VFXCurveSpecial_02", "VFXMesh_04", "VFXMesh_05",
+	"VFXMesh_06", "VFXMesh_07v2", "VFXMesh_Meteor_01v2", "VFXOptiCircle_01",
+	"VFXOptiCircle_02", "VFXOptiCircle_03", "VFXOptiCircle_03v4",
+	"VFXOptiCircle_05", "VFXOptiCircle_06", "VFXRing_01",
+	"VFXSphereICO_02", "VFXSphere_04add3",
+]
+const UBER_TEXTURES := ["noise_cellular", "noise_perlin", "noise_smooth", "noise_contrasted", "noise_packed", "mask_radial", "mask_edge", "mask_ring_soft", "mask_slash_arc", "mask_trail", "ember_stretched", "glow_dot", "star_core", "flipbook_sparks_2x2", "flipbook_lightning_4x4"]
+const MAX_DISTORT := 4
 ## Body margin belongs to attached auras; contact VFX have an independent visual unit.
 const MARGIN := 0.03
 const TARGET_UNIT := 0.72
@@ -65,8 +91,10 @@ var add: Batch
 var soft: Batch
 var ground: Batch
 var ground_soft: Batch
+var embers: Batch
 var noise: Texture2D
 var meshes: Dictionary = {}
+var _mesh_radii: Dictionary = {}
 var _energy: Dictionary = {}
 var _ribbon: Dictionary = {}
 var _glow: Dictionary = {}
@@ -76,6 +104,16 @@ var packfx                         # PackFX: the user's BinbunVFX scenes (script
 var _flipm: Dictionary = {}
 var _fliptex: Dictionary = {}
 var _area_materials: Dictionary = {}
+var _uber_tex: Dictionary = {}
+var _uber_ramps: Dictionary = {}
+var _uber_mats: Dictionary = {}
+var _uber_batch_mats: Dictionary = {}
+var _uber_batches: Dictionary = {}
+var _uber_recipe_cache: Dictionary = {}
+var _active_uber_batches: Array = []
+var uber_mesh_batched := true
+var _distort_mats: Dictionary = {}
+var _live_distort := 0
 var _pool: Dictionary = {}
 var anims: Array = []
 ## Largest single-target envelope emitted since reset_extent() (world units, relative to each anchor).
@@ -97,36 +135,43 @@ var cards_emitted := 0          # flip + pack layers played (cumulative)
 var _pending_packs: Array = []  # {delay, L, at, el, lmode, unit, R, lim, o}: staged pack spawns
 
 
-func setup(owner_vfx, g) -> void:
+func setup(owner_vfx, g, shared = null) -> void:
 	vfx = owner_vfx
 	game = g
 	name = "Kit"
 	rng.seed = 1108
 	cosmetics = DisplayServer.get_name() != "headless"
-	noise = _load_texture("res://assets/vfx/vfx_noise.png")
-	for m in MESH_FILES:
-		meshes[m] = _load_mesh(m)
-	var sphere := SphereMesh.new()
-	sphere.radius = 0.5
-	sphere.height = 1.0
-	sphere.radial_segments = 14
-	sphere.rings = 7
-	meshes["sphere"] = sphere
-	var box := BoxMesh.new()
-	meshes["box"] = box
-	var quad := QuadMesh.new()
-	quad.size = Vector2.ONE
-	meshes["quad"] = quad
-	var plane := PlaneMesh.new()
-	plane.size = Vector2.ONE
-	meshes["plane"] = plane
-	meshes["area_sculpt"] = Sculpt.area_mesh()
-	meshes["area_flames"] = Sculpt.flame_mesh()
-	meshes["area_water"] = Sculpt.water_mesh()
-	meshes["area_poison"] = Sculpt.poison_mesh()
-	meshes["area_runes"] = Sculpt.rune_mesh()
-	meshes["area_pillar"] = Sculpt.pillar_mesh()
-	meshes["field_vortex"] = Sculpt.vortex_mesh()
+	if shared != null:
+		noise = shared.noise
+		meshes = shared.meshes
+		_mesh_radii = shared._mesh_radii
+		_uber_tex = shared._uber_tex
+		_uber_ramps = shared._uber_ramps
+	else:
+		noise = _load_texture("res://assets/vfx/vfx_noise.png")
+		for m in MESH_FILES:
+			meshes[m] = _load_mesh(m)
+		var sphere := SphereMesh.new()
+		sphere.radius = 0.5
+		sphere.height = 1.0
+		sphere.radial_segments = 14
+		sphere.rings = 7
+		meshes["sphere"] = sphere
+		var box := BoxMesh.new()
+		meshes["box"] = box
+		var quad := QuadMesh.new()
+		quad.size = Vector2.ONE
+		meshes["quad"] = quad
+		var plane := PlaneMesh.new()
+		plane.size = Vector2.ONE
+		meshes["plane"] = plane
+		meshes["area_sculpt"] = Sculpt.area_mesh()
+		meshes["area_flames"] = Sculpt.flame_mesh()
+		meshes["area_water"] = Sculpt.water_mesh()
+		meshes["area_poison"] = Sculpt.poison_mesh()
+		meshes["area_runes"] = Sculpt.rune_mesh()
+		meshes["area_pillar"] = Sculpt.pillar_mesh()
+		meshes["field_vortex"] = Sculpt.vortex_mesh()
 	q = Styles.quality(quality)
 	_build_batches()
 	packfx = PackFX.new()
@@ -145,10 +190,13 @@ func _load_texture(path: String) -> Texture2D:
 
 
 func _load_mesh(m: String) -> Mesh:
-	var rel := "vfx/meshes/%s.glb" % m
+	return _load_mesh_rel("vfx/meshes/%s.glb" % m)
+
+
+func _load_mesh_rel(rel: String, fallback := true) -> Mesh:
 	if not Assets.exists("res://assets/" + rel):
 		missing.append("res://assets/" + rel)
-		return BoxMesh.new()
+		return BoxMesh.new() if fallback else null
 	var root := GLB.instance(rel)
 	var mesh: Mesh = null
 	for mi in root.find_children("*", "MeshInstance3D", true, false):
@@ -157,15 +205,44 @@ func _load_mesh(m: String) -> Mesh:
 	root.free()
 	if mesh == null:
 		missing.append("res://assets/" + rel)
-		return BoxMesh.new()
+		return BoxMesh.new() if fallback else null
 	# glTF import shares one vertex-colour material; VFX meshes always use their own material.
 	for i in mesh.get_surface_count():
 		mesh.surface_set_material(i, null)
 	return mesh
 
 
+## Load geometry only when a recipe uses it (headless runs normally have cosmetics disabled).
+func uber_mesh(mesh_id: String) -> Mesh:
+	var key := "mk_" + mesh_id
+	if not meshes.has(key):
+		meshes[key] = _load_mesh_rel(Styles.mesh_kit_path(mesh_id), false)
+	return meshes[key]
+
+
+func _load_ramp_texture(path: String) -> Texture2D:
+	var img: Image = Assets.png(path)
+	if img == null:
+		missing.append(path)
+		img = Image.create(4, 1, false, Image.FORMAT_RGBA8)
+		img.fill(Color.WHITE)
+	return ImageTexture.create_from_image(img)
+
+
+func uber_tex(name: String) -> Texture2D:
+	if not _uber_tex.has(name):
+		_uber_tex[name] = _load_texture(Styles.texture_path(name))
+	return _uber_tex[name]
+
+
+func uber_ramp(el: String) -> Texture2D:
+	if not _uber_ramps.has(el):
+		_uber_ramps[el] = _load_ramp_texture(Styles.ramp_path(el))
+	return _uber_ramps[el]
+
+
 func _build_batches() -> void:
-	for b in [add, soft, ground, ground_soft]:
+	for b in [add, soft, ground, ground_soft, embers]:
 		if b != null:
 			remove_child(b)
 			b.free()
@@ -173,10 +250,17 @@ func _build_batches() -> void:
 	soft = Batch.new(); soft.name = "Smoke"; soft.setup(P_SOFT, int(q.get("soft_capacity", 1024)), false, noise); add_child(soft)
 	ground = Batch.new(); ground.name = "Ground"; ground.setup(G_ADD, int(q.get("ground_capacity", 448)), true, noise); add_child(ground)
 	ground_soft = Batch.new(); ground_soft.name = "GroundSoft"; ground_soft.setup(G_SOFT, int(q.get("ground_capacity", 448)) / 2, true, noise); add_child(ground_soft)
+	embers = Batch.new(); embers.name = "Embers"
+	embers.setup_uber(UBER, int(q.get("ember_capacity", 1024)), uber_tex("gk:Embers/BetterEmbers07"), uber_tex("gk:Noises/NoiseCell01_inverted_nomip"), uber_ramp("luminance"))
+	embers.mat.set_shader_parameter("flipbook_cols", 1.0)
+	embers.mat.set_shader_parameter("flipbook_rows", 4.0)
+	embers.mat.set_shader_parameter("flipbook_random_frame", true)
+	add_child(embers)
 	# Soft smoke draws before the additive sparks so embers stay bright on top of it.
 	soft.material_override.render_priority = -1
 	ground_soft.material_override.render_priority = -2
 	ground.material_override.render_priority = -1
+	embers.material_override.render_priority = 1
 
 
 func set_quality(name: String) -> void:
@@ -186,32 +270,69 @@ func set_quality(name: String) -> void:
 	var row := Styles.quality(name)
 	if row.is_empty():
 		return
-	var rebuild: bool = int(row.get("capacity", 0)) != int(q.get("capacity", 0))
+	var rebuild: bool = int(row.get("capacity", 0)) != int(q.get("capacity", 0)) \
+		or int(row.get("ember_capacity", 1024)) != int(q.get("ember_capacity", 1024))
 	quality = name if Styles.data().quality.has(name) else "high"
 	q = row
+	if not bool(q.get("distortion", false)) and _live_distort > 0:
+		for i in range(anims.size() - 1, -1, -1):
+			if anims[i].kind == "distort_ring":
+				release(anims[i].node)
+				anims.remove_at(i)
+		_live_distort = 0
 	if rebuild:
 		_build_batches()
 
 
+var _paused_synced := false
+
 ## Advance the VFX clock (game-speed aware: paused -> frozen) and every pooled animation.
 func step(dt: float) -> void:
+	# zoom LOD first: it follows the camera, also while paused (the pause fast path below returns early)
+	if game != null and game.get("cam") != null and game.cam is Camera3D:
+		var far: float = float(Styles.budget().get("far_zoom", 30.0))
+		lod = float(Styles.budget().get("far_lod", 0.6)) if game.cam.size > far else 1.0
+	if dt <= 0.0:
+		if _paused_synced:
+			return
+		_paused_synced = true
+		if packfx != null:
+			packfx.step(0.0)
+		return
+	_paused_synced = false
+	PerfS.begin("kit_mats")
 	for mat in _flipm.values():
-		mat.set_shader_parameter("sim_time", time + maxf(dt, 0.0))
+		mat.set_shader_parameter("sim_time", time + dt)
 	time += dt
 	frame_emitted = 0
-	for b in [add, soft, ground, ground_soft]:
+	for b in [add, soft, ground, ground_soft, embers]:
 		b.set_time(time)
 	for m in _energy.values():
 		m.set_shader_parameter("vfx_time", time)
 	for m in _ribbon.values():
 		m.set_shader_parameter("vfx_time", time)
-	if game != null and game.get("cam") != null and game.cam is Camera3D:
-		var far: float = float(Styles.budget().get("far_zoom", 30.0))
-		lod = float(Styles.budget().get("far_lod", 0.6)) if game.cam.size > far else 1.0
+	for m in _uber_mats.values():
+		m.set_shader_parameter("vfx_time", time)
+	var ub_live := 0
+	for i in _active_uber_batches.size():
+		var ub: UberMeshBatch = _active_uber_batches[i]
+		if ub.set_time(time):
+			if ub_live != i:
+				_active_uber_batches[ub_live] = ub
+			ub_live += 1
+		else:
+			ub.active = false
+	if ub_live != _active_uber_batches.size():
+		_active_uber_batches.resize(ub_live)
+	PerfS.end("kit_mats")
+	PerfS.begin("kit_anims")
 	_update_anims(dt)
+	PerfS.end("kit_anims")
+	PerfS.begin("kit_packfx")
 	_flush_pending_packs(dt)
 	if packfx != null:
 		packfx.step(dt)
+	PerfS.end("kit_packfx")
 
 
 ## Staged pack spawns fire on the simulation clock once their delay elapses.
@@ -229,7 +350,37 @@ func _flush_pending_packs(dt: float) -> void:
 
 
 func busy() -> bool:
-	return not anims.is_empty() or not _pending_packs.is_empty() or add.alive(time) or soft.alive(time) or ground.alive(time) or ground_soft.alive(time) or (packfx != null and (not packfx._live.is_empty() or packfx.loops_live > 0))
+	return not anims.is_empty() or not _active_uber_batches.is_empty() or not _pending_packs.is_empty() or add.alive(time) or soft.alive(time) or ground.alive(time) or ground_soft.alive(time) or embers.alive(time) or (packfx != null and (not packfx._live.is_empty() or packfx.loops_live > 0))
+
+
+func uber_live_count() -> int:
+	var n := 0
+	for ub in _active_uber_batches:
+		n += (ub as UberMeshBatch).live_count(time)
+	for a in anims:
+		if a.kind == "uber_mesh":
+			n += 1
+	return n
+
+
+func total_live_layers() -> int:
+	var n := anims.size()
+	for ub in _active_uber_batches:
+		n += (ub as UberMeshBatch).live_count(time)
+	return n
+
+
+func has_active_uber_ramp(ramp_name: String) -> bool:
+	var want := uber_ramp(ramp_name)
+	for ub in _active_uber_batches:
+		var b: UberMeshBatch = ub
+		if b.alive(time) and b.mat != null and b.mat.get_shader_parameter("ramp") == want:
+			return true
+	for a in anims:
+		if a.kind == "uber_mesh" and is_instance_valid(a.node) and a.node.material_override != null \
+				and a.node.material_override.get_shader_parameter("ramp") == want:
+			return true
+	return false
 
 
 func reset_extent() -> void:
@@ -239,8 +390,11 @@ func reset_extent() -> void:
 
 # ------------------------------------------------------------------ units
 
-## Drawn body radius of an enemy kind (world units): lane radius (tiles) -> world (x2) -> view scale.
+## Drawn body radius of an enemy kind (world units): measured from the real scaled GLB model AABB.
 static func body(kind: String) -> float:
+	var m := EnemyScript.metrics_for(kind)
+	if not m.is_empty():
+		return float(m.radius_3d)
 	return Lanes.radius(kind) * 2.0 * EnemyScript.VIEW_SCALE
 
 
@@ -301,6 +455,7 @@ func play(layers, at: Vector3, el: String, o: Dictionary = {}) -> void:
 		last_play = {"el": el, "at": at, "mode": o.get("mode", "target")}
 		element_plays[el] = int(element_plays.get(el, 0)) + 1
 	var mode: String = o.get("mode", "target")
+	var grade := clampi(int(o.get("grade", 1)), 1, 5)
 	# AoE overlap optimisation (view only; every area's damage is untouched): an area of the same element landing
 	# on top of one drawn in the last 0.15 s re-uses that picture (no second set of decals / meshes); under a flood
 	# of areas (> 8 per second) secondary layers (scorch, meshes, extra decals) are skipped and bursts thinned.
@@ -316,24 +471,35 @@ func play(layers, at: Vector3, el: String, o: Dictionary = {}) -> void:
 		for a in _areas:
 			if time - float(a.t) < 1.0:
 				keep.append(a)
-				if a.el == el and is_equal_approx(R0, float(a.R)) and time - float(a.t) < 0.15 and Vector2(a.p.x - at.x, a.p.z - at.z).length() <= 0.04:
+				if grade <= int(a.grade) and a.el == el and is_equal_approx(R0, float(a.R)) and time - float(a.t) < 0.15 and Vector2(a.p.x - at.x, a.p.z - at.z).length() <= 0.04:
 					area_merge = true
 		_areas = keep
 		area_heavy = _areas.size() >= 8
 		if area_merge:
 			merged_areas += 1
 		else:
-			_areas.append({"p": at, "R": R0, "el": el, "t": time})
+			_areas.append({"p": at, "R": R0, "el": el, "t": time, "grade": grade})
 		_last_area_merge = area_merge
 	var R: float = float(o.get("R", 1.0))
 	var lim: float = minf(float(o.get("limit", CONTACT_LIMIT)), CONTACT_LIMIT)
 	var inten: float = float(o.get("intensity", 1.0)) * (0.5 if area_merge or area_heavy else 1.0)
+	var qrank := Styles.quality_rank(quality)
 	counts[mode] = int(counts.get(mode, 0)) + 1
 	for L in layers:
 		var lname: String = str(L.get("layer", ""))
-		if area_merge and lname in ["decal", "soft_decal", "mesh", "flash", "arcs", "flip", "pack", "area_surface"]:
+		var min_g: int = int(L.get("min_grade", 1))
+		var max_g: int = int(L.get("max_grade", 5))
+		if grade > max_g:
 			continue
-		if area_heavy and (lname in ["soft_decal", "mesh", "flip", "pack", "area_surface"] or (lname == "decal" and L.get("blend", "") != "mix")):
+		if min_g > grade:
+			var big_ok: bool = lname == "distort_ring" and mode == "area" and L.has("big_radius") and R >= float(L.get("big_radius", 999.0))
+			if not big_ok:
+				continue
+		if L.has("min_quality") and qrank < Styles.quality_rank(str(L.min_quality)):
+			continue
+		if area_merge and lname in ["decal", "soft_decal", "mesh", "flash", "arcs", "flip", "pack", "area_surface", "uber_mesh", "distort_ring"]:
+			continue
+		if area_heavy and (lname in ["soft_decal", "mesh", "flip", "pack", "area_surface", "uber_mesh", "distort_ring"] or (lname == "decal" and L.get("blend", "") != "mix")):
 			continue
 		var lmode := mode
 		if L.get("world", false):
@@ -381,6 +547,14 @@ func play(layers, at: Vector3, el: String, o: Dictionary = {}) -> void:
 				_flip_layer(L, at, el, lmode, unit, R, lim, inten, o)
 			"pack":
 				_pack_layer(L, at, el, lmode, unit, R, lim, o)
+			"uber_mesh":
+				PerfS.begin("kit_uber_emit")
+				_uber_mesh_layer(L, at, el, o, lmode, unit, R, lim, inten)
+				PerfS.end("kit_uber_emit")
+			"uber_embers":
+				_uber_embers_layer(L, at, el, o, lmode, unit, R, lim, inten)
+			"distort_ring":
+				_distort_ring_layer(L, at, el, o, lmode, unit, R, lim, inten)
 			"arcs":
 				if vfx != null and vfx.has_method("add_bolt"):
 					var n := _count(float(L.get("n", 6)), inten)
@@ -815,6 +989,494 @@ func lit_mat(c: Color) -> StandardMaterial3D:
 	return _lit[key]
 
 
+## Cache keyed by the authored recipe and the same quantized power sent to the shader.
+## When `batched` is true, returns a `particle_mode = 2` material with the recipe's GPU motion uniforms wired.
+func uber_mat(el: String, L: Dictionary, inten := 1.0, batched := false) -> ShaderMaterial:
+	var apb: bool = L.get("blend", "add") in ["apb", "mix"]
+	var power := snappedf(float(L.get("power", 1.0 if apb else 2.2)) * (1.0 if apb else clampf(inten, 0.6, 1.4)), 0.1)
+	var key := [el, L, power]
+	var cache: Dictionary = _uber_batch_mats if batched else _uber_mats
+	if not cache.has(key):
+		var depth: float = float(L.get("depth_fade", 0.0))
+		var variant: String = str(L.get("shader", ""))
+		var m := ShaderMaterial.new()
+		if variant == "mv":
+			if depth > 0.0:
+				m.shader = UBER_MV_APB_DEPTH if apb else UBER_MV_DEPTH
+				m.set_shader_parameter("depth_fade_distance", depth)
+				m.set_shader_parameter("depth_fade_flip", bool(L.get("depth_fade_flip", false)))
+			else:
+				m.shader = UBER_MV_APB if apb else UBER_MV
+			m.set_shader_parameter("mv_velocity", uber_tex(str(L.get("mv_vel", "gk:FlamesMV/Flame12_Vel"))))
+			m.set_shader_parameter("mv_distortion", float(L.get("mv_distort", 0.25)))
+			m.set_shader_parameter("mv_srgb_decode", bool(L.get("mv_srgb_decode", true)))
+			m.set_shader_parameter("mv_flip_y", bool(L.get("mv_flip_y", false)))
+		elif variant == "fb":
+			m.shader = UBER_FB_APB if apb else UBER_FB
+		elif depth > 0.0:
+			m.shader = UBER_APB_DEPTH if apb else UBER_DEPTH
+			m.set_shader_parameter("depth_fade_distance", depth)
+			m.set_shader_parameter("depth_fade_flip", bool(L.get("depth_fade_flip", false)))
+		else:
+			m.shader = UBER_APB if apb else UBER
+		var bill_val = L.get("billboard", false)
+		var bill_mode := 0
+		if not bool(L.get("crossed", false)):
+			if bill_val is String:
+				bill_mode = 3 if bill_val == "upright" else (1 if bill_val == "camera" else 0)
+			elif bill_val is int:
+				bill_mode = int(bill_val)
+			elif bool(bill_val):
+				bill_mode = 1
+		m.set_shader_parameter("billboard_mode", bill_mode)
+		m.set_shader_parameter("main_mask", uber_tex(str(L.get("mask", "mask_ring_soft"))))
+		m.set_shader_parameter("dissolve_noise", uber_tex(str(L.get("noise", "noise_cellular"))))
+		m.set_shader_parameter("ramp", uber_ramp(str(L.get("ramp", el))))
+		if L.has("secondary_mask"):
+			m.set_shader_parameter("secondary_mask", uber_tex(str(L.secondary_mask)))
+			m.set_shader_parameter("use_secondary_mask", true)
+		else:
+			m.set_shader_parameter("use_secondary_mask", false)
+		if L.has("offset_noise") or float(L.get("offset_power", 0.0)) > 0.0:
+			m.set_shader_parameter("offset_noise", uber_tex(str(L.get("offset_noise", "gk:Noises/NoiseICO2_02"))))
+			m.set_shader_parameter("vertex_offset_power", float(L.get("offset_power", 0.0)))
+			m.set_shader_parameter("offset_scale", _recipe_vec2(L.get("offset_scale", [1.0, 1.0])))
+			m.set_shader_parameter("offset_scroll", _recipe_vec2(L.get("offset_scroll", [0.0, -0.35])))
+		else:
+			m.set_shader_parameter("vertex_offset_power", 0.0)
+		m.set_shader_parameter("uv_distort_strength", float(L.get("uv_distort", 0.0)))
+		m.set_shader_parameter("rim_mask_exp", float(L.get("rim_exp", 2.0)))
+		m.set_shader_parameter("rim_mask_strength", float(L.get("rim_power", 0.0)))
+		m.set_shader_parameter("rim_invert", bool(L.get("rim_invert", false)))
+		m.set_shader_parameter("loop_life", bool(L.get("loop_life", false)))
+		m.set_shader_parameter("mask_gain", float(L.get("mask_gain", 1.35 if variant == "mv" else 1.0)))
+		var tint := Styles.color(el, str(L.get("color", "dark"))) if apb or L.has("color") else Color.WHITE
+		tint.a = float(L.get("alpha", 0.78 if apb else 1.0))
+		m.set_shader_parameter("final_color", tint)
+		m.set_shader_parameter("final_power", power)
+		m.set_shader_parameter("opacity_power", float(L.get("opacity_power", 1.0)))
+		m.set_shader_parameter("keep_hue", bool(L.get("keep_hue", true)))
+		m.set_shader_parameter("dissolve_softness", float(L.get("dissolve_softness", 0.08)))
+		m.set_shader_parameter("dissolve_exp", float(L.get("dissolve_exp", 1.0)))
+		m.set_shader_parameter("dissolve_reversed", bool(L.get("dissolve_reversed", false)))
+		m.set_shader_parameter("dissolve_amount", float(L.get("dissolve_amount", 1.0)))
+		m.set_shader_parameter("dissolve_noise_weight", float(L.get("noise_weight", 0.85)))
+		m.set_shader_parameter("main_uv_scale", _recipe_vec2(L.get("main_uv_scale", [1.0, 1.0])))
+		m.set_shader_parameter("main_scroll", _recipe_vec2(L.get("main_scroll", [0.0, 0.0])))
+		m.set_shader_parameter("noise_scale", _recipe_vec2(L.get("noise_scale", [1.0, 1.0])))
+		m.set_shader_parameter("noise_scroll", _recipe_vec2(L.get("noise_scroll", [0.0, -0.35])))
+		m.set_shader_parameter("ramp_offset", float(L.get("ramp_offset", -0.25 if apb else 0.0)))
+		m.set_shader_parameter("ramp_offset_exp", float(L.get("ramp_offset_exp", 1.0)))
+		m.set_shader_parameter("ramp_age_shift", float(L.get("ramp_age_shift", 0.35)))
+		m.set_shader_parameter("ramp_affected_by_dynamics", bool(L.get("ramp_affected_by_dynamics", true)))
+		m.set_shader_parameter("toon_band_sharpness", float(L.get("toon_band_sharpness", 0.35)))
+		m.set_shader_parameter("edge_glow", float(L.get("edge_glow", 0.0 if apb else 0.4)))
+		var grid := _recipe_vec2(L.get("flipbook", [8, 8] if variant == "mv" else [1, 1]))
+		m.set_shader_parameter("flipbook_cols", float(clampi(int(grid.x), 1, 16)))
+		m.set_shader_parameter("flipbook_rows", float(clampi(int(grid.y), 1, 16)))
+		m.set_shader_parameter("flipbook_fps", float(L.get("flipbook_fps", 0.0)))
+		m.set_shader_parameter("flipbook_random_frame", bool(L.get("random_frame", variant == "fb")))
+		if batched:
+			var b_start_sc: float = float(L.get("start_scale", 0.35))
+			var b_end_sc: float = float(L.get("end_scale", 1.0))
+			var b_height: float = float(L.get("height", 1.0))
+			var b_end_h: float = float(L.get("end_height", b_height))
+			var b_scale_z: float = float(L.get("scale_z", 1.0))
+			var b_tilt: float = deg_to_rad(float(L.get("tilt_deg", 0.0)))
+			var b_end_tilt: float = deg_to_rad(float(L.get("end_tilt_deg", float(L.get("tilt_deg", 0.0)))))
+			var b_spin: float = float(L.get("spin", 0.0))
+			var b_rise: float = float(L.get("rise", 0.0))
+			var b_ease_s := str(L.get("ease", "out"))
+			var b_ease: float = 1.0 if b_ease_s == "out" else (2.0 if b_ease_s == "in" else 0.0)
+			var b_fade: float = clampf(float(L.get("fade_start", 0.72)), 0.1, 0.95)
+			var b_ospeed: float = float(L.get("orbit_speed", 0.0))
+			var b_mmode := 0
+			if float(L.get("orbit_r", 0.0)) > 0.0:
+				b_mmode = 2
+			elif float(L.get("arc_r", 0.0)) > 0.0 or float(L.get("converge_r", 0.0)) > 0.0 \
+					or absf(float(L.get("fall_h", 0.0))) > 0.001 or absf(float(L.get("travel_len", 0.0))) > 0.001:
+				b_mmode = 1
+			m.set_shader_parameter("particle_mode", 2)
+			m.set_shader_parameter("bm_scale_curve", Vector4(b_start_sc, b_end_sc, b_height, b_end_h))
+			m.set_shader_parameter("bm_rot_params", Vector4(b_scale_z, b_tilt, b_end_tilt, b_spin))
+			m.set_shader_parameter("bm_motion_params", Vector4(b_rise, b_ease, b_fade, b_ospeed))
+			m.set_shader_parameter("bm_motion_mode", b_mmode)
+			m.set_shader_parameter("bm_ramp_shift", float(L.get("ramp_shift", 0.0)))
+		m.render_priority = int(L.get("priority", -1 if apb else 1))
+		cache[key] = m
+	return cache[key]
+
+
+func _uber_batch_for(pool_key: String, mesh: Mesh, mat: ShaderMaterial) -> UberMeshBatch:
+	var bkey := [pool_key, mat]
+	var ub: UberMeshBatch = _uber_batches.get(bkey)
+	if ub == null:
+		ub = UberMeshBatch.new()
+		ub.name = "UberBatch_%d" % _uber_batches.size()
+		ub.setup(mesh, mat, pool_key)
+		add_child(ub)
+		_uber_batches[bkey] = ub
+	return ub
+
+
+func _recipe_vec2(values: Array) -> Vector2:
+	return Vector2(float(values[0]), float(values[1]))
+
+
+func distort_mat(el: String, L: Dictionary) -> ShaderMaterial:
+	var key := [el, L]
+	if not _distort_mats.has(key):
+		var m := ShaderMaterial.new()
+		m.shader = DISTORT
+		m.set_shader_parameter("noise_tex", uber_tex("noise_perlin"))
+		m.set_shader_parameter("rim_tint", Styles.color(el, "core"))
+		m.set_shader_parameter("distort_strength", float(L.get("strength", 0.022)))
+		m.set_shader_parameter("ring_width", float(L.get("ring_width", 0.24)))
+		m.set_shader_parameter("rim_glow", float(L.get("rim_glow", 0.32)))
+		# Screen reads contain the opaque scene. Composite distortion before the transparent impact layers.
+		m.render_priority = -3
+		_distort_mats[key] = m
+	return _distort_mats[key]
+
+
+func _uber_recipe(L: Dictionary) -> Dictionary:
+	var cached = _uber_recipe_cache.get(L)
+	if cached != null:
+		return cached
+	var mesh_id: String = str(L.get("mesh", "shock_ring_band"))
+	var is_kit_or_gk: bool = MESH_KIT_SET.has(mesh_id) or mesh_id.begins_with("gk:")
+	var pool_key := ("mk_" + mesh_id) if is_kit_or_gk else mesh_id
+	var start_sc: float = float(L.get("start_scale", 0.35))
+	var end_sc: float = float(L.get("end_scale", 1.0))
+	var height: float = float(L.get("height", 1.0))
+	var end_height: float = float(L.get("end_height", height))
+	var scale_z: float = float(L.get("scale_z", 1.0))
+	var crossed := bool(L.get("crossed", false))
+	var bill_raw = L.get("billboard", false)
+	var bill: bool = (not crossed) and ((bill_raw is String and bill_raw != "none") or (bill_raw is int and int(bill_raw) != 0) or (bill_raw is bool and bool(bill_raw)))
+	var copies := maxi(1, int(L.get("n", 1)))
+	var size_jitter := bool(L.get("size_jitter", true))
+	var tilt: float = deg_to_rad(float(L.get("tilt_deg", 0.0)))
+	var end_tilt: float = deg_to_rad(float(L.get("end_tilt_deg", float(L.get("tilt_deg", 0.0)))))
+	var ease_str := str(L.get("ease", "out"))
+	var ease_mode: int = 1 if ease_str == "out" else (2 if ease_str == "in" else 0)
+	var spin_v: float = float(L.get("spin", 0.0))
+	var has_sg: bool = L.has("scale_grade") and L.scale_grade is Array and (L.scale_grade as Array).size() >= 2
+	var rec := {
+		"mesh_id": mesh_id, "is_kit_or_gk": is_kit_or_gk, "pool_key": pool_key,
+		"has_sg": has_sg, "sg0": float(L.scale_grade[0]) if has_sg else 1.0, "sg1": float(L.scale_grade[1]) if has_sg else 1.0,
+		"start_sc": start_sc, "end_sc": end_sc, "peak_sc": maxf(start_sc, end_sc),
+		"height": height, "end_height": end_height, "peak_h": maxf(absf(height), absf(end_height)),
+		"scale_z": scale_z, "lift": float(L.get("lift", 0.0)), "crossed": crossed, "bill": bill,
+		"radius": bool(L.get("radius", false)), "size": float(L.get("size", 0.9)), "copies": copies,
+		"ring_r": float(L.get("ring_r", 0.0)), "scatter": float(L.get("scatter", 0.0)),
+		"strip_len": float(L.get("strip_len", 0.0)), "arc_r": float(L.get("arc_r", 0.0)),
+		"arc_h": float(L.get("arc_h", 0.0)), "converge_r": float(L.get("converge_r", 0.0)),
+		"converge_h": float(L.get("converge_h", 0.0)), "orbit_r": float(L.get("orbit_r", 0.0)),
+		"orbit_speed": float(L.get("orbit_speed", 0.0)), "travel_len": float(L.get("travel_len", 0.0)),
+		"fall_h": float(L.get("fall_h", 0.0)), "fall_offset": float(L.get("fall_offset", 0.0)),
+		"size_jitter": size_jitter, "jitter_max": 1.16 if (copies > 1 and size_jitter) else 1.0,
+		"tilt": tilt, "end_tilt": end_tilt, "fade_start": clampf(float(L.get("fade_start", 0.72)), 0.1, 0.95),
+		"delay0": float(L.get("delay", 0.0)), "delay_step": float(L.get("delay_step", 0.0)),
+		"life0": maxf(float(L.get("life", 0.38)), 0.05), "orient_dir": bool(L.get("orient_dir", false)),
+		"fan_rad": deg_to_rad(float(L.get("fan_deg", 0.0))), "on_ground": bool(L.get("ground", false)),
+		"ground_off": float(L.get("ground_offset", 0.035)), "accent": bool(L.get("accent", false)),
+		"ease_mode": ease_mode, "spin_v": spin_v, "rise_v": float(L.get("rise", 0.0)),
+		"has_tilt_anim": not is_equal_approx(tilt, end_tilt),
+		"has_rot_anim": spin_v != 0.0 or not is_equal_approx(tilt, end_tilt),
+		"random_yaw": bool(L.get("random_yaw", true)), "ramp_shift": float(L.get("ramp_shift", 0.0)),
+	}
+	_uber_recipe_cache[L] = rec
+	return rec
+
+
+## "uber_mesh" layer: pooled 3D mesh-particle (Gatekeeper GLBs or mesh_kit) using shaders/vfx/uber_particle*.gdshader.
+## Supports multi-copy radial/strip/orbit/converge/travel/fan layouts, crossed 90-degree upright pairs,
+## parabolic droplet arcs, sky-fall trajectories, 3D tilt/pitch, independent Z stretch, and grade scaling.
+func _uber_mesh_layer(L: Dictionary, at: Vector3, el: String, o: Dictionary, lmode: String, unit: float, R: float, lim: float, inten: float) -> void:
+	var rc := _uber_recipe(L)
+	var pool_key: String = rc.pool_key
+	var mesh: Mesh = uber_mesh(rc.mesh_id) if rc.is_kit_or_gk else meshes.get(pool_key)
+	if mesh == null:
+		return
+	var grade := clampi(int(o.get("grade", 1)), 1, 5)
+	var grade_k: float = lerpf(rc.sg0, rc.sg1, float(grade - 1) / 4.0) if rc.has_sg else 1.0
+	var start_sc: float = rc.start_sc
+	var end_sc: float = rc.end_sc
+	var height: float = rc.height
+	var end_height: float = rc.end_height
+	var scale_z: float = rc.scale_z
+	var lift: float = rc.lift
+	var crossed: bool = rc.crossed
+	var bill: bool = rc.bill
+	var base_unit: float = R if lmode == "area" or rc.radius else (unit if lmode == "target" else 1.0)
+	var unit_g := base_unit * grade_k
+	var size: float = rc.size * unit_g
+	var copies: int = rc.copies
+	var ring_r: float = rc.ring_r * unit_g
+	var scatter: float = rc.scatter * unit_g
+	var strip_len: float = rc.strip_len * unit_g
+	var arc_r: float = rc.arc_r * unit_g
+	var arc_h: float = rc.arc_h * unit_g
+	var converge_r: float = rc.converge_r * unit_g
+	var converge_h: float = rc.converge_h * unit_g
+	var orbit_r: float = rc.orbit_r * unit_g
+	var orbit_speed: float = rc.orbit_speed
+	var travel_len: float = rc.travel_len * unit_g
+	var fall_h: float = rc.fall_h * unit_g
+	var fall_offset: float = rc.fall_offset * unit_g
+	var reach_per_unit: float = rc.peak_sc * rc.jitter_max * maxf(1.0, absf(scale_z)) * _uber_mesh_radius(pool_key, mesh, rc.peak_h, bill)
+	var max_offset := maxf(maxf(ring_r, scatter), maxf(absf(strip_len) * 0.5, arc_r))
+	max_offset = maxf(max_offset, maxf(converge_r, orbit_r))
+	max_offset = maxf(max_offset, maxf(absf(travel_len) * 0.5, absf(fall_offset)))
+	if lmode != "world" and reach_per_unit > 0.0:
+		var bound := R if lmode == "area" else lim
+		var total_reach := size * reach_per_unit + max_offset
+		if total_reach > bound and total_reach > 0.0001:
+			var shrink := bound / total_reach
+			size *= shrink
+			ring_r *= shrink
+			scatter *= shrink
+			strip_len *= shrink
+			arc_r *= shrink
+			converge_r *= shrink
+			orbit_r *= shrink
+			travel_len *= shrink
+			fall_offset *= shrink
+			max_offset *= shrink
+	if size <= 0.0:
+		return
+	var use_batch := uber_mesh_batched
+	var mat := uber_mat(el, L, inten, use_batch)
+	var ubatch: UberMeshBatch = _uber_batch_for(pool_key, mesh, mat) if use_batch else null
+	var tilt: float = rc.tilt
+	var end_tilt: float = rc.end_tilt
+	var fade_start: float = rc.fade_start
+	var delay0: float = rc.delay0
+	var delay_step: float = rc.delay_step
+	var life0: float = rc.life0
+	var phase0: float = rng.randf() * TAU
+	var strip_dir: Vector3 = o.get("dir", Vector3(1.0, 0.0, 0.0))
+	strip_dir.y = 0.0
+	strip_dir = strip_dir.normalized() if strip_dir.length_squared() > 1e-4 else Vector3(1.0, 0.0, 0.0)
+	var strip_side := Vector3(-strip_dir.z, 0.0, strip_dir.x)
+	var dir_yaw: float = atan2(strip_dir.x, strip_dir.z)
+	var orient_dir: bool = rc.orient_dir
+	var fan_rad: float = rc.fan_rad
+	var gy := ground_y(at)
+	var on_ground: bool = rc.on_ground
+	var ground_off: float = rc.ground_off
+	var base_pos := Vector3(at.x, gy + ground_off, at.z) if on_ground else at
+	base_pos += UP * size * lift
+	# Safety net only (user 3 Dec: "no visual loss to meet the 1.5 ms target"): far beyond any real wave — the batching
+	# pass (PHASE C) is what keeps big crowds cheap, never thinning layers.
+	var live_anims := anims.size()
+	if live_anims >= 2000:
+		if live_anims >= 2400 and not rc.accent:
+			return
+		copies = 1
+		crossed = false
+	var cross_count := 2 if crossed else 1
+	var ease_mode: int = rc.ease_mode
+	var spin_v: float = rc.spin_v
+	var rise_v: float = rc.rise_v
+	var has_tilt_anim: bool = rc.has_tilt_anim
+	var has_rot_anim: bool = rc.has_rot_anim
+	var has_orbit := orbit_r > 0.0
+	var size_jitter: bool = rc.size_jitter
+	var random_yaw: bool = rc.random_yaw
+	var ramp_shift: float = rc.ramp_shift
+	var spawned := 0
+	for ci in copies:
+		var angle := phase0 + TAU * float(ci) / float(copies)
+		var off := Vector3.ZERO
+		if strip_len > 0.0 and copies > 1:
+			var f := (float(ci) / float(copies - 1)) - 0.5
+			var lat := rng.randf_range(-0.22, 0.22) * scatter if scatter > 0.0 else (0.16 * (1.0 if ci % 2 == 0 else -1.0) * size)
+			off = strip_dir * (f * strip_len) + strip_side * lat
+		elif orbit_r > 0.0:
+			off = Vector3(cos(angle), 0.0, sin(angle)) * orbit_r
+		elif converge_r > 0.0:
+			off = Vector3(cos(angle), 0.0, sin(angle)) * converge_r + Vector3(0.0, converge_h, 0.0)
+		elif ring_r > 0.0:
+			off = Vector3(cos(angle), 0.0, sin(angle)) * ring_r
+		elif scatter > 0.0:
+			var sa := rng.randf() * TAU
+			off = Vector3(cos(sa), 0.0, sin(sa)) * scatter * sqrt(rng.randf())
+		var pos := base_pos + off
+		if on_ground:
+			pos.y = gy + ground_off + size * lift
+		var yaw0: float
+		if orient_dir:
+			var fan_off := 0.0 if copies <= 1 else lerpf(-fan_rad * 0.5, fan_rad * 0.5, float(ci) / float(copies - 1))
+			yaw0 = dir_yaw + fan_off
+		elif copies > 1 and (tilt != 0.0 or arc_r > 0.0 or ring_r > 0.0 or converge_r > 0.0 or orbit_r > 0.0):
+			yaw0 = angle
+		else:
+			yaw0 = rng.randf() * TAU if random_yaw and not bill else 0.0
+		var delay: float = delay0 + delay_step * float(ci)
+		var ci_size: float = size * (rng.randf_range(0.84, 1.16) if copies > 1 and size_jitter else 1.0)
+		var ci_life: float = life0 * (rng.randf_range(0.88, 1.12) if copies > 1 else 1.0)
+		var s0: float = 0.001 if delay > 0.0 else maxf(ci_size * start_sc, 0.001)
+		var has_arc := arc_r > 0.0
+		var has_move := false
+		var move_start := pos
+		var move_end := pos
+		var move_arc_h := 0.0
+		if has_arc:
+			var ar := arc_r * rng.randf_range(0.65, 1.0)
+			var arc_dir := Vector3(sin(yaw0), 0.0, cos(yaw0)) if orient_dir else Vector3(cos(angle), 0.0, sin(angle))
+			move_end = Vector3(pos.x + arc_dir.x * ar, gy + 0.05, pos.z + arc_dir.z * ar)
+			move_arc_h = arc_h * rng.randf_range(0.75, 1.15)
+			has_move = true
+		elif converge_r > 0.0:
+			move_start = pos
+			move_end = base_pos
+			has_move = true
+		elif absf(fall_h) > 0.001:
+			move_start = pos + Vector3(0.0, fall_h, 0.0) - strip_dir * fall_offset
+			move_end = pos
+			pos = move_start
+			has_move = true
+		elif absf(travel_len) > 0.001:
+			var tdir := Vector3(sin(yaw0), 0.0, cos(yaw0)) if orient_dir else strip_dir
+			move_start = pos - tdir * (travel_len * 0.5)
+			move_end = pos + tdir * (travel_len * 0.5)
+			pos = move_start
+			has_move = true
+		var seed_v := rng.randf()
+		if use_batch:
+			var b_start := base_pos if has_orbit else (move_start if has_move else pos)
+			var b_aux0 := Vector3(orbit_r, angle, 0.0) if has_orbit else (move_end if has_move else Vector3.ZERO)
+			var b_arc_h := move_arc_h if has_move else 0.0
+			var t0_inst := time + delay
+			for xi in cross_count:
+				var plane_yaw := yaw0 + (PI * 0.5 * float(xi))
+				ubatch.emit_instance(time, t0_inst, ci_life, ci_size, b_start, b_aux0, plane_yaw, b_arc_h, fposmod(seed_v + 0.37 * float(xi), 1.0))
+				spawned += 1
+		else:
+			for xi in cross_count:
+				var mi := take(pool_key, mat)
+				var plane_yaw := yaw0 + (PI * 0.5 * float(xi))
+				mi.position = pos
+				mi.rotation = Vector3(tilt, plane_yaw, 0.0)
+				mi.scale = Vector3(s0, maxf(s0 * height, 0.001), maxf(s0 * scale_z, 0.001))
+				mi.set_instance_shader_parameter("progress", 0.0)
+				mi.set_instance_shader_parameter("fade", 0.0 if delay > 0.0 else 1.0)
+				mi.set_instance_shader_parameter("seed_offset", fposmod(seed_v + 0.37 * float(xi), 1.0))
+				mi.set_instance_shader_parameter("ramp_shift", ramp_shift)
+				anims.append({
+					"node": mi, "age": -delay, "life": ci_life, "kind": "uber_mesh",
+					"size": ci_size, "start_sc": start_sc, "end_sc": end_sc, "height": height, "end_height": end_height,
+					"scale_z": scale_z, "yaw0": plane_yaw, "tilt": tilt, "end_tilt": end_tilt,
+					"spin": spin_v, "rise": rise_v, "ease_mode": ease_mode, "fade_start": fade_start,
+					"has_rot_anim": has_rot_anim, "has_tilt_anim": has_tilt_anim,
+					"arc_start": move_start, "arc_end": move_end, "arc_h": move_arc_h,
+					"has_arc": has_move, "has_orbit": has_orbit,
+					"orbit_r": orbit_r, "orbit_speed": orbit_speed, "orbit_angle": angle, "orbit_center": base_pos,
+				})
+				spawned += 1
+	if use_batch and spawned > 0 and not ubatch.active:
+		ubatch.active = true
+		_active_uber_batches.append(ubatch)
+	frame_emitted += spawned
+	cards_emitted += spawned
+	var reach := size * reach_per_unit + max_offset
+	if lmode != "area": extent = maxf(extent, reach)
+	extent_all = maxf(extent_all, reach)
+
+
+## Horizontal extent of the actual yawing mesh, or a camera-independent envelope for billboards.
+func _uber_mesh_radius(key: String, mesh: Mesh, height: float, billboard: bool) -> float:
+	var bounds := mesh.get_aabb()
+	var abs_x := maxf(absf(bounds.position.x), absf(bounds.end.x))
+	var abs_y := maxf(absf(bounds.position.y), absf(bounds.end.y))
+	var abs_z := maxf(absf(bounds.position.z), absf(bounds.end.z))
+	if billboard:
+		return Vector3(abs_x, abs_y * absf(height), abs_z).length()
+	if not _mesh_radii.has(key):
+		var radius := Vector2(abs_x, abs_z).length()
+		if mesh is ArrayMesh:
+			radius = 0.0
+			for surface in mesh.get_surface_count():
+				var vertices: PackedVector3Array = mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
+				for pt in vertices:
+					radius = maxf(radius, Vector2(pt.x, pt.z).length())
+		_mesh_radii[key] = radius
+	return _mesh_radii[key]
+
+
+## "uber_embers" layer: stateless GPU MultiMesh stretched embers on the shared Embers batch.
+func _uber_embers_layer(L: Dictionary, at: Vector3, el: String, o: Dictionary, lmode: String, unit: float, R: float, lim: float, inten: float) -> void:
+	var n := _count(float(L.get("n", 6)), inten)
+	if n <= 0:
+		return
+	var life := maxf(float(L.get("life", 0.36)), 0.001)
+	var size: float = float(L.get("size", 0.14)) * (unit if lmode == "target" else 1.0)
+	var speed_unit: float = R if lmode == "area" else unit
+	var speed: float = float(L.get("speed", 1.3)) * speed_unit
+	var up: float = float(L.get("up", 0.45)) * speed_unit
+	var grav: float = float(L.get("gravity", -2.2)) * (unit / 0.25 if lmode == "target" else 1.0)
+	var drag: float = float(L.get("drag", 2.6))
+	var stretch: float = float(L.get("stretch", 1.4))
+	var spread: float = float(L.get("spread", 0.9))
+	var end_r: float = float(L.get("end", 0.25))
+	var c := _color(el, str(L.get("color", "core")), o)
+	var hdr: float = float(L.get("hdr", 2.0)) * inten
+	var dir: Vector3 = o.get("dir", Vector3.ZERO)
+	# Include the birth variation and both corners of the velocity-stretched billboard.
+	var life_peak := life * 1.101
+	var speed_peak := absf(speed) * (1.0 + 0.4 * dir.length()) + 1.1 * absf(up)
+	var drag_time := (1.0 - exp(-drag * life_peak)) / drag if drag > 0.001 else life_peak
+	var reach_motion := speed_peak * drag_time + 0.5 * absf(grav) * life_peak * life_peak
+	reach_motion += (speed_peak + absf(grav) * life_peak) * 0.02 * maxf(stretch, 0.25)
+	var reach_per_size := 1.151 * maxf(1.0, end_r) * 0.5 * maxf(sqrt(2.0), Vector2(1.0 + stretch, 0.55).length())
+	var limit := R if lmode == "area" else (lim if lmode == "target" else INF)
+	if limit <= 0.0 or size <= 0.0:
+		return
+	size = minf(size, limit / reach_per_size)
+	var reach_size := size * reach_per_size
+	var scale_k := minf(1.0, maxf(0.0, limit - reach_size) / reach_motion) if reach_motion > 0.0 else 1.0
+	var reach := reach_size + reach_motion * scale_k
+	if lmode != "area": extent = maxf(extent, reach)
+	extent_all = maxf(extent_all, reach)
+	for i in n:
+		var v := _rand_dir(spread) * speed * rng.randf_range(0.5, 1.0) + Vector3(0.0, up * rng.randf_range(0.6, 1.1), 0.0)
+		if dir != Vector3.ZERO:
+			v += dir * speed * 0.4
+		var tint := Color(c.r * rng.randf_range(0.9, 1.1), c.g * rng.randf_range(0.9, 1.1), c.b)
+		embers.emit_uber(time, at, v * scale_k, grav * scale_k, drag, stretch, end_r,
+			life * rng.randf_range(0.75, 1.1), size * rng.randf_range(0.75, 1.15), rng.randf(), tint, hdr)
+	frame_emitted += n
+
+
+## "distort_ring" layer: quality-gated, GL Compatibility-safe screen distortion shockwave ring.
+func _distort_ring_layer(L: Dictionary, at: Vector3, el: String, _o: Dictionary, lmode: String, unit: float, R: float, lim: float, _inten: float) -> void:
+	if not bool(q.get("distortion", false)) or _live_distort >= MAX_DISTORT:
+		return
+	if uber_mesh("ground_disc") == null:
+		return
+	var size: float = float(L.get("size", 1.0)) * (R if lmode == "area" or L.get("radius", false) else (unit if lmode == "target" else 1.0))
+	if lmode == "area":
+		size = minf(size, R)
+	elif lmode == "target":
+		size = minf(size, lim)
+	if size <= 0.0:
+		return
+	var mat := distort_mat(el, L)
+	var mi := take("mk_ground_disc", mat)
+	mi.position = Vector3(at.x, ground_y(at) + 0.06, at.z) if bool(L.get("ground", true)) else at
+	mi.scale = Vector3(size, 1.0, size)
+	mi.set_instance_shader_parameter("progress", 0.0)
+	mi.set_instance_shader_parameter("fade", 1.0)
+	_live_distort += 1
+	anims.append({"node": mi, "age": 0.0, "life": maxf(float(L.get("life", 0.36)), 0.08), "kind": "distort_ring", "size": size})
+	frame_emitted += 1
+	cards_emitted += 1
+	if lmode != "area": extent = maxf(extent, size)
+	extent_all = maxf(extent_all, size)
+
+
 # ------------------------------------------------------------------ pooled mesh nodes
 
 func take(mesh_name: String, mat: Material) -> MeshInstance3D:
@@ -854,6 +1516,13 @@ func take(mesh_name: String, mat: Material) -> MeshInstance3D:
 			mi.set_instance_shader_parameter("fade", 1.0)
 			mi.set_instance_shader_parameter("roll", 0.0)
 			mi.set_instance_shader_parameter("mirror", 1.0)
+		if sh in UBER_SHADERS or sh == DISTORT:
+			mi.set_instance_shader_parameter("progress", 0.0)
+			mi.set_instance_shader_parameter("fade", 1.0)
+			mat.set_shader_parameter("vfx_time", time)
+		if sh in UBER_SHADERS:
+			mi.set_instance_shader_parameter("seed_offset", 0.0)
+			mi.set_instance_shader_parameter("ramp_shift", 0.0)
 	counts["pooled_take"] = int(counts.get("pooled_take", 0)) + 1
 	return mi
 
@@ -879,9 +1548,9 @@ func release(mi) -> void:
 	_pool[key] = pool
 
 
-## Everything the kit has drawn so far (particles, decals, flipbook cards, pack scenes) — for tests.
+## Everything the kit has drawn so far (particles, decals, flipbook cards, pack scenes, embers) — for tests.
 func total_emits() -> int:
-	return add.emitted + soft.emitted + ground.emitted + ground_soft.emitted + cards_emitted
+	return add.emitted + soft.emitted + ground.emitted + ground_soft.emitted + embers.emitted + cards_emitted
 
 
 func pooled_count() -> int:
@@ -1018,18 +1687,60 @@ func _facing(at: Vector3, roll: float) -> Basis:
 
 
 func _update_anims(dt: float) -> void:
-	for a in anims.duplicate():
+	var synced: Dictionary = {}
+	# Compact in emission order. Removing each expired record by value rescans the busy pool.
+	var live := 0
+	for i in anims.size():
+		var a: Dictionary = anims[i]
 		a.age += dt
+		var kind: String = a.kind
 		var n: MeshInstance3D = a.node
 		if not is_instance_valid(n):
-			anims.erase(a)
+			if kind == "distort_ring":
+				_live_distort = maxi(0, _live_distort - 1)
 			continue
+		if kind == "uber_mesh" or kind == "distort_ring":
+			var mat := n.material_override as ShaderMaterial
+			if not synced.has(mat):
+				mat.set_shader_parameter("vfx_time", time)
+				synced[mat] = true
 		var k: float = clampf(a.age / a.life, 0.0, 1.0)
-		match a.kind:
+		match kind:
 			"flow":
 				_update_flow(a, k)
 			"area_surface", "area_sculpt":
 				n.set_instance_shader_parameter("progress", k)
+			"uber_mesh":
+				if a.age < 0.0:
+					n.scale = Vector3.ONE * 0.001
+					n.set_instance_shader_parameter("fade", 0.0)
+				else:
+					var em: int = a.ease_mode
+					if a.has_orbit:
+						var oa: float = a.orbit_angle + a.orbit_speed * a.age
+						var oc: Vector3 = a.orbit_center
+						n.position = Vector3(oc.x + cos(oa) * a.orbit_r, oc.y + a.rise * a.age, oc.z + sin(oa) * a.orbit_r)
+					elif a.has_arc:
+						var mk: float = (k * k) if em == 2 else k
+						var p_arc: Vector3 = (a.arc_start as Vector3).lerp(a.arc_end as Vector3, mk)
+						if a.arc_h != 0.0:
+							p_arc.y += sin(k * PI) * a.arc_h
+						n.position = p_arc
+					elif a.rise != 0.0:
+						var active_dt2: float = clampf(a.age, 0.0, a.life) - clampf(a.age - dt, 0.0, a.life)
+						n.position.y += a.rise * active_dt2
+					var ek: float = (1.0 - pow(1.0 - k, 2.5)) if em == 1 else ((k * k) if em == 2 else k)
+					var sc: float = maxf(a.size * lerpf(a.start_sc, a.end_sc, ek), 0.001)
+					var cur_h: float = lerpf(a.height, a.end_height, ek)
+					n.scale = Vector3(sc, maxf(sc * cur_h, 0.001), maxf(sc * a.scale_z, 0.001))
+					if a.has_rot_anim:
+						var cur_tilt: float = lerpf(a.tilt, a.end_tilt, ek) if a.has_tilt_anim else a.tilt
+						n.rotation = Vector3(cur_tilt, a.yaw0 + a.spin * a.age, 0.0)
+					n.set_instance_shader_parameter("progress", k)
+					n.set_instance_shader_parameter("fade", 1.0 - smoothstep(a.fade_start, 1.0, k))
+			"distort_ring":
+				n.set_instance_shader_parameter("progress", k)
+				n.set_instance_shader_parameter("fade", 1.0 - smoothstep(0.65, 1.0, k))
 			"dome":
 				var s: float = a.size * (0.35 + 0.65 * (1.0 - pow(1.0 - k, 3.0)))
 				n.scale = Vector3(s, s * a.h * 2.0, s)
@@ -1085,16 +1796,20 @@ func _update_anims(dt: float) -> void:
 					n.set_instance_shader_parameter("fade", 1.0 - sink)
 			"flip":
 				# Delayed layers spend only their active part of this step moving.
-				var active_dt: float = clampf(a.age, 0.0, a.life) - clampf(a.age - dt, 0.0, a.life)
-				n.position += a.get("motion", Vector3.ZERO) * active_dt
+				var mot: Vector3 = a.motion
+				if mot != Vector3.ZERO:
+					var active_dt: float = clampf(a.age, 0.0, a.life) - clampf(a.age - dt, 0.0, a.life)
+					if active_dt != 0.0:
+						n.position += mot * active_dt
 				if a.spin != 0.0:
 					n.set_instance_shader_parameter("roll", a.roll0 + a.spin * maxf(a.age, 0.0))
 				if a.grow > 0.0:
 					n.transform.basis = a.basis.scaled(Vector3.ONE * a.size * 2.0 * (1.0 - a.grow * pow(1.0 - k, 3.0)))
 				elif a.grow < 0.0:
 					n.transform.basis = a.basis.scaled(Vector3.ONE * a.size * 2.0 * maxf(0.03, 1.0 + a.grow * k))
-				n.set_instance_shader_parameter("progress", maxf(k, 0.0))
-				n.set_instance_shader_parameter("fade", 0.0 if a.age < 0.0 else 1.0 - smoothstep(0.88, 1.0, k))
+				if a.age >= 0.0:
+					n.set_instance_shader_parameter("progress", k)
+					n.set_instance_shader_parameter("fade", 1.0 - smoothstep(0.88, 1.0, k))
 			"action_stone":
 				var ease := smoothstep(0.0, 0.8, k)
 				n.position = a.origin + a.start.lerp(a.end, ease)
@@ -1110,8 +1825,14 @@ func _update_anims(dt: float) -> void:
 					a.v = Vector3(a.v.x * 0.35, absf(a.v.y) * 0.25, a.v.z * 0.35)
 				n.scale = Vector3.ONE * a.size * (1.0 - smoothstep(0.7, 1.0, k))
 		if a.age >= a.life:
-			anims.erase(a)
+			if kind == "distort_ring":
+				_live_distort = maxi(0, _live_distort - 1)
 			release(n)
+		else:
+			if live != i:
+				anims[live] = a
+			live += 1
+	anims.resize(live)
 
 
 func clear_all() -> void:
@@ -1119,17 +1840,25 @@ func clear_all() -> void:
 	for a in anims:
 		release(a.node)
 	anims.clear()
+	_live_distort = 0
+	frame_emitted = 0
+	_areas.clear()
+	_last_area_merge = false
 	_pending_packs.clear()
-	for b in [add, soft, ground, ground_soft]:
+	for b in [add, soft, ground, ground_soft, embers]:
 		b.clear_all()
+	for ub in _uber_batches.values():
+		(ub as UberMeshBatch).clear_all()
+	_active_uber_batches.clear()
 	if packfx != null:
 		packfx.clear_all()
 
 
 func stats() -> Dictionary:
 	return {"quality": quality, "cosmetics": cosmetics, "time": snappedf(time, 0.01), "lod": lod,
-		"emitted": {"sparks": add.emitted, "smoke": soft.emitted, "ground": ground.emitted, "ground_soft": ground_soft.emitted},
-		"capacity": {"sparks": add.capacity, "smoke": soft.capacity, "ground": ground.capacity, "ground_soft": ground_soft.capacity},
-		"anims": anims.size(), "pooled": pooled_count(), "plays": counts.duplicate(), "missing": missing.duplicate(),
+		"emitted": {"sparks": add.emitted, "smoke": soft.emitted, "ground": ground.emitted, "ground_soft": ground_soft.emitted, "embers": embers.emitted},
+		"capacity": {"sparks": add.capacity, "smoke": soft.capacity, "ground": ground.capacity, "ground_soft": ground_soft.capacity, "embers": embers.capacity},
+		"anims": anims.size(), "uber_batches": _uber_batches.size(), "uber_batches_active": _active_uber_batches.size(), "uber_live": uber_live_count(),
+		"pooled": pooled_count(), "plays": counts.duplicate(), "missing": missing.duplicate(),
 		"merged_areas": merged_areas, "dropped_motes": dropped_motes, "pending_packs": _pending_packs.size(),
-		"packfx": packfx.stats() if packfx != null else {}}
+		"live_distort": _live_distort, "packfx": packfx.stats() if packfx != null else {}}

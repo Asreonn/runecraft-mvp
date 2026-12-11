@@ -164,8 +164,12 @@ func _bolts(t) -> void:
 	g.paused = false                              # bolts only fly while the game runs (frames are stepped by hand below)
 	var es: Array = V.enemies(g, 3, _near_s(g, tower) - 0.5, 0.5)
 	var hp0: Array = es.map(func(e): return e.hp)
+	# L4 (30 Nov): bolts land from the combat scheduler in simulation time; the VFX bolt is display only.
 	var fly := func():
-		for i in 40: g.vfx._process(0.05)
+		for i in 40:
+			g.now += 0.05
+			g.combat.step_scheduled(0.05)
+			g.vfx._process(0.05)
 	g.spec_fx = SpecEffects.new()
 	tower._fire(es[2]); es[2].alive = false
 	fly.call()

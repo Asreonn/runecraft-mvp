@@ -12,13 +12,17 @@ func run(g, t) -> void:
 	var start: Array = ["fire", "water", "electric", "ice"]
 	t.check(g.spec.runes.keys().filter(func(r): return u.rune_open(r)) == g.spec.runes.keys().filter(func(r): return r in start),
 		"only Fire, Water, Electric and Ice are open", str(u.rune_families))
-	t.check(u.graft_depth_limit() == 1 and not u.artifacts_open(), "one graft layer, relics locked")
+	# final polish 2026-11-27: First Holy Relic is open from the start (common relics); rarer ones stay Grace nodes
+	t.check(u.graft_depth_limit() == 1 and u.artifacts_open() and not u.artifact_rarity_open("rare"), "one graft layer, common relics open, rare locked")
 	t.check(not u.body_open("executioner", "legendary"), "the Legendary body is locked")
 	t.check(u.filter("rune", ["fire", "volcano", "ice", "mana"]) == ["fire", "ice"], "filter keeps order and drops locked")
 
 	# no content source produces a locked rune family / relic
 	t.check(not g.buy_rune("volcano") and g.buy_rune("fire"), "the castle sells open families only")
+	var was_open: bool = u.artifacts
+	u.artifacts = false                       # the acquisition gate itself still empties every roll
 	t.check(g.artifacts.roll("caravan", 3, 0).is_empty(), "relic rolls are empty while relics are locked")
+	u.artifacts = was_open
 	var leaked: Array = []
 	var runes_seen := 0
 	for i in 60:

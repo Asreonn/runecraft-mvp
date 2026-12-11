@@ -279,7 +279,15 @@ def exercise(row):
         enemy.base_speed = 0.05
         if index % 3 == 0:
             enemy.hp = 12.0
+    if row.get("seed_wet_head"):
+        wet = next(o for o in resolver.compile_recipe("water2").ops if o.family == "ApplyStatus")
+        for enemy in world.enemies:
+            world.run_event([wet], enemy, enemy.x, world.ctx_new(-100))
+            world.tick_statuses(enemy, 2.0)
     world.run()
+    mechanic = {"HeadReader": "water.head_amp", "Decompression": "water.decompression"}.get(row["expected_v4_family"])
+    if mechanic:
+        expect(stat(world, mechanic) > 0, f"{row['id']}: Water donor did not trigger")
     expect(finite([world.t, world.stats, [(e.x, e.hp) for e in world.enemies]]),
            f"{row['id']}: non-finite simulation")
     expect(stat(world, "damage") > 0, f"{row['id']}: simulation never dealt damage")

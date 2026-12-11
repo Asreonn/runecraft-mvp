@@ -68,13 +68,13 @@ static func pulse(source, allies: Array, now: float, stats: Dictionary = {}) -> 
 static func heal_suppression(ally, now := -1.0) -> float:
 	var suppression := 0.0
 	for key in ally.st:
-		if not str(key).begins_with("poison|"):
+		if not str(key).get_slice("|", 0) in ["poison", "burn", "bleed", "imprint"]:
 			continue
 		var status: Dictionary = ally.st[key]
 		if float(status.get("left", 0.0)) <= 0.0:
 			continue
 		var params: Dictionary = status.get("op", {}).get("params", {})
-		suppression = maxf(suppression, float(params.get("heal_supp", 0.0)))
+		suppression = maxf(suppression, float(status.get("support_params", {}).get("heal_supp", params.get("heal_supp", 0.0))))
 	if now >= 0.0 and ally.has_meta("body_heal_cut"):          # VN3 Disruptor body (strongest wins, no stacking)
 		suppression = maxf(suppression, preload("res://scripts/bodies.gd").heal_cut(ally, now))
 	if "sup_heal" in ally:

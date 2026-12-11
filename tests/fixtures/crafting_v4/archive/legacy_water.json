@@ -1,0 +1,384 @@
+{
+  "rune": {
+    "tr": "Su",
+    "order": 5,
+    "kind": "projectile",
+    "element": "water",
+    "buy": "default",
+    "identity_tr": "Su darbesi → ıslatma → hidrostatik baş → basınç boşalması → basınç dalgası.",
+    "balance": {
+      "role": "control",
+      "damage_stats": [
+        "hit"
+      ]
+    },
+    "grades": {
+      "1": {
+        "hit": 8.0
+      },
+      "2": {
+        "hit": 14.0,
+        "wet_dur": 3.0
+      },
+      "3": {
+        "hit": 28.0,
+        "wet_dur": 3.5,
+        "push": 0.35,
+        "head_dmg": 0.05
+      },
+      "4": {
+        "hit": 58.0,
+        "wet_dur": 4.0,
+        "push": 0.45,
+        "backflow": 0.35,
+        "head_dmg": 0.06,
+        "decomp_bonus": 0.35,
+        "decomp_r": 0.7,
+        "decomp_frac": 0.35
+      },
+      "5": {
+        "hit": 120.0,
+        "push": 0.55,
+        "tide_r": 0.8,
+        "head_dmg": 0.07,
+        "decomp_bonus": 0.35,
+        "decomp_r": 1.2,
+        "decomp_frac": 0.35,
+        "decomp_spread_head": 1
+      }
+    },
+    "ops": {
+      "hit": {
+        "family": "Damage",
+        "element": "water",
+        "amount": "$hit"
+      },
+      "wet": {
+        "family": "ApplyStatus",
+        "status": "wet",
+        "dur": "$wet_dur",
+        "control_resist_down": 0.2,
+        "head_step_s": 0.5,
+        "head_cap": 5,
+        "head_dmg": "$head_dmg",
+        "decomp_bonus": "$decomp_bonus",
+        "decomp_r": "$decomp_r",
+        "decomp_frac": "$decomp_frac",
+        "decomp_spread_head": "$decomp_spread_head"
+      },
+      "push": {
+        "family": "ForceMove",
+        "dist": "$push"
+      },
+      "replay": {
+        "family": "Replay",
+        "delay": 0.8,
+        "frac": "$backflow"
+      },
+      "wave": {
+        "family": "AreaImpact",
+        "r": "$tide_r",
+        "frac": 0.4
+      }
+    },
+    "abilities": [
+      {
+        "id": "water_hit",
+        "grade": 1,
+        "ops": [
+          "hit"
+        ],
+        "slot": "event",
+        "carrier": "projectile_hit",
+        "tr": "Su Darbesi",
+        "desc_tr": "Su Darbesi",
+        "source": "v4",
+        "vnext": {
+          "verb": "hit",
+          "trigger": "projectile_hit",
+          "operation": "hit",
+          "anchor": "event_target",
+          "inherit": [
+            "element",
+            "target",
+            "position",
+            "owner",
+            "lineage"
+          ],
+          "native_trigger": ""
+        },
+        "v4": {
+          "craft_mode": "native_attack",
+          "operator": "InvokeNativeAttack",
+          "requires": [
+            "target"
+          ]
+        },
+        "graft": {
+          "mode": "native_attack",
+          "ops": {
+            "hit": {
+              "family": "Damage",
+              "element": "water",
+              "amount": "$hit"
+            }
+          }
+        }
+      },
+      {
+        "id": "wet",
+        "grade": 2,
+        "ops": [
+          "wet"
+        ],
+        "slot": "apply",
+        "carrier": "status_apply",
+        "tr": "Islatma",
+        "desc_tr": "Islatma",
+        "source": "v4",
+        "vnext": {
+          "verb": "apply_status",
+          "trigger": "status_apply",
+          "operation": "apply_status",
+          "anchor": "event_target",
+          "inherit": [
+            "element",
+            "target",
+            "position",
+            "owner",
+            "lineage"
+          ],
+          "native_trigger": ""
+        },
+        "v4": {
+          "craft_mode": "mechanic_fusion",
+          "operator": "PrimeStatus",
+          "requires": [
+            "target"
+          ]
+        },
+        "graft": {
+          "mode": "add",
+          "ops": {
+            "prime": {
+              "family": "ApplyStatus",
+              "status": "prime",
+              "element": "@element",
+              "prime_bonus": 0.25,
+              "dur": "$wet_dur",
+              "consume_on_hit": true
+            }
+          }
+        }
+      },
+      {
+        "id": "push",
+        "grade": 3,
+        "ops": [
+          "push"
+        ],
+        "slot": "push",
+        "carrier": "forced_move",
+        "tr": "Geri İtiş",
+        "desc_tr": "Geri İtiş",
+        "source": "v4",
+        "vnext": {
+          "verb": "force_move",
+          "trigger": "forced_move",
+          "operation": "force_move",
+          "anchor": "event_target",
+          "inherit": [
+            "element",
+            "target",
+            "position",
+            "owner",
+            "lineage"
+          ],
+          "native_trigger": ""
+        },
+        "v4": {
+          "craft_mode": "mechanic_fusion",
+          "operator": "ForceMove",
+          "requires": [
+            "target"
+          ]
+        },
+        "graft": {
+          "mode": "add",
+          "ops": {
+            "push": {
+              "family": "ForceMove",
+              "dist": "$push"
+            }
+          }
+        }
+      },
+      {
+        "id": "backflow",
+        "grade": 4,
+        "ops": [
+          "replay"
+        ],
+        "slot": "replay",
+        "carrier": "impact_hit",
+        "tr": "Geri Akış",
+        "desc_tr": "Geri Akış",
+        "source": "v4",
+        "vnext": {
+          "verb": "delay_replay",
+          "trigger": "impact_hit",
+          "operation": "delay_replay",
+          "anchor": "event_target",
+          "inherit": [
+            "element",
+            "target",
+            "position",
+            "owner",
+            "lineage"
+          ],
+          "native_trigger": ""
+        },
+        "v4": {
+          "craft_mode": "mechanic_fusion",
+          "operator": "DelayedExactReplay",
+          "requires": [
+            "target",
+            "repeatable"
+          ]
+        },
+        "graft": {
+          "mode": "add",
+          "ops": {
+            "replay": {
+              "family": "Replay",
+              "delay": 0.8,
+              "frac": "$backflow"
+            }
+          }
+        }
+      },
+      {
+        "id": "wave",
+        "grade": 5,
+        "ops": [
+          "wave"
+        ],
+        "slot": "area",
+        "carrier": "impact_area",
+        "tr": "Gelgit",
+        "desc_tr": "Gelgit",
+        "source": "v4",
+        "vnext": {
+          "verb": "area_pulse",
+          "trigger": "impact_area",
+          "operation": "area_pulse",
+          "anchor": "event_target",
+          "inherit": [
+            "element",
+            "target",
+            "position",
+            "owner",
+            "lineage"
+          ],
+          "native_trigger": ""
+        },
+        "v4": {
+          "craft_mode": "mechanic_fusion",
+          "operator": "TravelingFanWave",
+          "requires": [
+            "world_position",
+            "direction"
+          ]
+        },
+        "graft": {
+          "mode": "add",
+          "ops": {
+            "wave": {
+              "family": "TravelingWave",
+              "shape": "fan",
+              "length": 1.8,
+              "fan_deg": 75.0,
+              "speed": 3.0,
+              "front_width": 0.35,
+              "frac": 0.55
+            }
+          }
+        }
+      }
+    ]
+  },
+  "locale": {
+    "en": {
+      "name": "Water",
+      "identity": "Soak enemies to weaken their control resistance, then push them back and repeat hits.",
+      "abilities": {
+        "water_hit": {
+          "name": "Water Strike",
+          "desc": "A water blast hits one enemy for {hit} Water damage.",
+          "short": "{hit} Water damage on hit",
+          "effect": "{el} Splash"
+        },
+        "wet": {
+          "name": "Soak",
+          "desc": "Hits apply Wet for {wet_dur} s, lowering control resistance, letting Chain jump farther from the target and making it freeze with fewer Cold stacks. The next Burn starts shorter and consumes Wet.",
+          "short": "Wets the enemy for {wet_dur} s",
+          "effect": "Soaking Touch"
+        },
+        "push": {
+          "name": "Push Back",
+          "desc": "A hit pushes its target back up to {push} path tiles before control resistance.",
+          "short": "Pushes up to {push} tiles back along the path",
+          "effect": "Push Back"
+        },
+        "backflow": {
+          "name": "Backflow",
+          "desc": "The hit’s effects repeat at the same location after {op_replay_delay} s at {backflow_pct}% power.",
+          "short": "A delayed repeat at {backflow_pct}% power",
+          "effect": "{el} Backflow"
+        },
+        "wave": {
+          "name": "Tide",
+          "desc": "The hit splashes nearby enemies within {tide_r} tiles for {wave_frac_pct}% of its damage.",
+          "short": "{wave_frac_pct}% hit damage within {tide_r} tiles",
+          "effect": "{el} Tide"
+        }
+      }
+    },
+    "tr": {
+      "name": "Su",
+      "identity": "Düşmanı ıslatıp kontrol direncini düşürür, geri iter ve isabeti tekrarlar.",
+      "abilities": {
+        "water_hit": {
+          "name": "Su Vuruşu",
+          "desc": "Su darbesi tek düşmana {hit} Su hasarı verir.",
+          "short": "İsabette {hit} Su hasarı",
+          "effect": "{el} Sıçraması"
+        },
+        "wet": {
+          "name": "Islatma",
+          "desc": "Islaklık {wet_dur} sn sürer, kontrol direncini düşürür, Zincirin hedeften daha uzağa sekmesini sağlar ve Donma için gereken Soğuk sayısını azaltır. Sonraki Yanma daha kısa sürer ve Islaklık sona erer.",
+          "short": "Hedefi {wet_dur} sn ıslatır",
+          "effect": "Islatan Dokunuş"
+        },
+        "push": {
+          "name": "Geri İtiş",
+          "desc": "İsabet, kontrol direnci hesaba katılmadan hedefi yol boyunca en çok {push} karo geri iter.",
+          "short": "Yol boyunca en çok {push} karo geri iter",
+          "effect": "Geri İtiş"
+        },
+        "backflow": {
+          "name": "Geri Akış",
+          "desc": "İsabetin etkileri {op_replay_delay} sn sonra aynı yerde %{backflow_pct} güçle tekrarlanır.",
+          "short": "Kısa gecikmeyle %{backflow_pct} güçte tekrar",
+          "effect": "{el} Geri Akışı"
+        },
+        "wave": {
+          "name": "Gelgit",
+          "desc": "İsabet, {tide_r} karo içindeki diğer düşmanlara hasarının %{wave_frac_pct} kadarıyla sıçrar.",
+          "short": "{tide_r} karo içinde isabet hasarının %{wave_frac_pct} kadarı",
+          "effect": "{el} Gelgiti"
+        }
+      }
+    }
+  }
+}

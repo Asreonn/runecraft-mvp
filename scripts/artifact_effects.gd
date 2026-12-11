@@ -35,6 +35,9 @@ static func param(game, id: String, key: String, fallback = null):
 	if not has(game, id):
 		return fallback
 	var v = data().artifacts.get(id, {}).get("params", {}).get(key, fallback)
+	if preload("res://scripts/run_v3.gd").active(game):
+		var o = preload("res://scripts/v3_artifacts.gd").param_override(id, key)
+		if o != null: v = o                                              # run v3 numbers of a kept artifact
 	return preload("res://scripts/meta/spec_artifacts.gd").scale(game, owned(game), id, key, v)       # F7 UA05
 
 func duration(value: float) -> float:
@@ -126,7 +129,6 @@ func hit_bonus(e, ctx: Dictionary) -> float:
 
 func graft(o: Dictionary, target, ctx: Dictionary) -> void:
 	if not has(game,"E02") or not o.has("family") or not o.has("params"): return
-	if o.family == "ApplyStatus" and target != null and o.params.status == "stun" and game.now < float(target.stun_icd.get(o.uid, -1.0)): return
 	if o.params.get("mini", 0) and not combat.minis.can_spawn(int(ctx.tower)): return
 	if not has(game, "E02") or ctx.get("artifact_repeat", false) or ctx.budget.get("artifact_repeating", false) or int(ctx.budget.left) < 0 or int(ctx.gen) >= int(combat.BUD.max_generation_hard): return
 	if not ctx.has("artifact_grafts"):
@@ -283,3 +285,13 @@ func summon_damage() -> float:
 
 func summon_scale() -> float:
 	return float(param(game, "L03", "summon_scale_mult", 1.0))
+
+func tower_damage_mult(ctx: Dictionary) -> float:
+	if game == null or game.get("artifacts") == null: return 1.0
+	var mult: float = 1.0
+	var tid := int(ctx.get("tower", -1))
+	if tid >= 0 and has(game, "N25"):
+		var owner = combat.tower_owner(tid)
+		if owner != null:
+			mult *= float(game.artifacts.covenant_damage_mult(owner))
+	return mult

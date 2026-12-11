@@ -7,6 +7,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'rules/python'))
 import resolver
 import sim
+import sim_geometry
 
 
 def mini(recipe):
@@ -14,6 +15,58 @@ def mini(recipe):
 
 
 class MeteorGraft(unittest.TestCase):
+    def test_impact_group_deduplicates_each_target_per_branch(self):
+        for recipe, family in [('meteor3', 'SpawnFragments'),
+                               ('meteor4', 'ExpandingRing'),
+                               ('meteor5', 'MultiImpact'),
+                               ('electric5{chain:[meteor5:meteor_shower]}', 'ScatteredImpacts')]:
+            ops = [o for o in resolver._walk(resolver.compile_recipe(recipe).ops) if o.family == family]
+            self.assertTrue(ops and all(o.params.get('impact_group') for o in ops), recipe)
+
+        w = sim.World([], count=2, hp=1_000_000)
+        payload = [sim._dmg_op(10, 'impact', 'test')]
+        first, second = w.enemies
+        first.x, second.x = 0, 1
+        ctx = sim.Ctx(impact_group_uid='meteor.shrapnel', impact_group_seen=set())
+        op = resolver.Op('rain', 'ScatteredImpacts', {}, 'meteor', 5, 0, [])
+        deferred = []
+        def land(target, group, carry=payload, native=()):
+            sim_geometry._deliver_hit(w, deferred, op, 'scatter', carry, [], list(native), target, group, group)
+        land(first, ctx)
+        first_damage = w.stats['damage_capped']
+        child = w.child_ctx(ctx, 1, 1.0)
+        land(first, child)
+        self.assertEqual(w.stats['damage_capped'], first_damage)
+        land(second, child)
+        self.assertEqual(w.stats['impact_group.delivery'], 2)
+        self.assertEqual(w.stats['impact_group.duplicate'], 1)
+        next_branch = sim.Ctx(impact_group_uid='meteor.after_ring', impact_group_seen=set())
+        land(first, next_branch)
+        self.assertEqual(w.stats['impact_group.delivery'], 3)
+        slow = next(o for o in resolver.compile_recipe('ice2').ops if o.family == 'ApplyStatus')
+        slow.slots['apply'] = payload
+        nested_group = sim.Ctx(impact_group_uid='meteor.nested', impact_group_seen=set())
+        before = w.stats['damage_capped']
+        land(first, nested_group, [slow], payload)
+        once = w.stats['damage_capped']
+        land(first, nested_group, [slow], payload)
+        self.assertAlmostEqual(once - before, first_damage * 2)
+        self.assertEqual(w.stats['damage_capped'], once)
+
+    def test_scheduled_rain_rejects_overlap_before_damage(self):
+        w = sim.World([], count=1, hp=1_000_000)
+        e = w.enemies[0]
+        e.x = 0
+        e.armor = 0
+        rain = resolver.Op('rain', 'ScatteredImpacts', dict(n=3, spread=0, r=.5, delay=.1,
+                           stagger_s=.1, frac=1, impact_group=True), 'meteor', 5, 0, [])
+        w.propagate(rain, [sim._dmg_op(10, 'impact', 'raincarry')], e, e.x, sim.Ctx())
+        for _, _, callback in sorted(w.timers):
+            callback()
+        self.assertAlmostEqual(w.stats['damage_capped'], 10)
+        self.assertEqual(w.stats['impact_group.delivery'], 1)
+        self.assertEqual(w.stats['impact_group.duplicate'], 2)
+
     def test_base_ops_unchanged_for_every_rune_and_grade(self):
         historical = copy.deepcopy(resolver.SPEC)
         historical['coefficients']['graft_event_power']['mode'] = 'instant_damage'

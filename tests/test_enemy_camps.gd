@@ -39,7 +39,7 @@ func run(g, t) -> void:
 	for i in g.wave_plan_count(5): camps.sent()
 	camps.champion_killed(); camps.finish_wave()
 	t.check(g.vfx.fx.size() == effects + 1 and camps.nodes[0].has_meta("collapse"), "explored camp emits dust and starts collapse")
-	await t.create_timer(0.7).timeout
+	await t.wait_until(func(): return not camps.nodes[0].get_child(0).visible, 2000)
 	t.check(is_equal_approx(camps.nodes[0].scale.y, 0.03) and not camps.nodes[0].get_child(0).visible and camps.at_cell(camps.camps[0].cell) == 0, "real collapse removes props; destroyed inspector stays selectable")
 	# Inspector status, reserve, next camp and kind counts in both languages.
 	var language: String = T.lang
@@ -56,7 +56,7 @@ func run(g, t) -> void:
 			var panel = g.hud.camp_inspector
 			var content: bool = panel.visible and panel.title.text == row.name
 			for kind in row.counts:
-				if int(row.counts[kind]) > 0: content = content and panel.text().contains(T.t("camp_kind_" + kind)) and panel.text().contains("×%d" % int(row.counts[kind]))
+				if int(row.counts[kind]) > 0: content = content and panel.text().contains(T.t("enemy_%s_name" % kind)) and panel.text().contains("×%d" % int(row.counts[kind]))   # names, not jobs (ENEMIES_V3 §2)
 			content = content and panel.text().contains(T.t("camp_" + mode))
 			t.check(content and panel.text().contains(T.t("camp_waves_n", {"n": row.waves_left})), lang + " inspector: " + mode)
 	T.load_lang(language)

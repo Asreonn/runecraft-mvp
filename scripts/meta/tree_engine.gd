@@ -198,6 +198,11 @@ static func grace_features(account) -> Dictionary:
 	return grace_payload(account).features
 
 
+## Relic slots every run has before any Grace slot node (data/meta/progression_v1.json artifacts.base_slots).
+static func base_slots() -> int:
+	return clampi(int(rules().get("artifacts", {}).get("base_slots", 0)), 0, MAX_ARTIFACT_SLOTS)
+
+
 static func grace_slots(account) -> int:
 	var s := 0
 	for u in grace_payload(account).unlocks:
@@ -250,7 +255,9 @@ static func derived(account, ids: Array) -> Dictionary:
 	for r in runes:
 		var tags := rune_tags(str(r))
 		if not excluded.any(func(t): return t in tags): allowed.append(r)
-	var g_slots := grace_slots(account)
+	# Quality pass 2026-11-27: every run starts with base_slots (6) open relic slots; Grace Relic Slot 7/8 raise the base
+	# to their value, Specialization adds or removes on top (still clamped to the real maximum).
+	var g_slots := maxi(base_slots(), grace_slots(account))
 	return {"artifact_slots": clampi(g_slots + slot_delta, 0, MAX_ARTIFACT_SLOTS), "artifact_slots_grace": g_slots,
 		"legendary_capacity": maxi(0, int(rules().artifacts.legendary_capacity) + leg_delta), "tower_limit": tower_limit,
 		"excluded_tags": excluded, "allowed_runes": allowed, "used": spec_used(ids), "budget": spec_budget(account),

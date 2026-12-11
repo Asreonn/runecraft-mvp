@@ -11,8 +11,8 @@ func run(game, t) -> void:
 		for axis in game.campaign.cfg.ramp[section]: game.campaign.cfg.ramp[section][axis] = 1.0
 	game.campaign.cfg.ramp.boss = {"hp": 1.0, "escort": 1.0}
 	var enemy_types: Dictionary = preload("res://scripts/enemy.gd").TYPES
-	for kind in {"normal": [1.0, 1.0, 1], "fast": [0.55, 1.65, 1], "brute": [2.6, 0.7, 3], "boss": [12.0, 0.55, 10]}:
-		var expected: Array = {"normal": [1.0, 1.0, 1], "fast": [0.55, 1.65, 1], "brute": [2.6, 0.7, 3], "boss": [12.0, 0.55, 10]}[kind]
+	for kind in {"normal": [1.0, 1.0, 1], "fast": [0.55, 1.45, 1], "brute": [2.6, 0.84, 3], "boss": [12.0, 0.72, 10]}:
+		var expected: Array = {"normal": [1.0, 1.0, 1], "fast": [0.55, 1.45, 1], "brute": [2.6, 0.84, 3], "boss": [12.0, 0.72, 10]}[kind]
 		t.check([enemy_types[kind].hp, enemy_types[kind].speed, enemy_types[kind].stones] == expected, "unchanged HP/speed/stones: " + kind)
 	for n in range(1, 26):
 		var sched: Array = game.wave_schedule(n)

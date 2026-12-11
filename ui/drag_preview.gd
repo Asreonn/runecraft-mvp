@@ -14,6 +14,7 @@ var last := Vector2.ZERO
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pivot_offset = size * 0.5
 	last = get_global_mouse_position()
@@ -21,7 +22,8 @@ func _ready() -> void:
 		game.hud.show_tip(game.hud.tip_for(node), self)
 
 
-func _process(dt: float) -> void:
+func _process(_dt: float) -> void:
+	var dt := preload("res://ui/ui_motion.gd").real_delta(self)
 	t += dt
 	var m := get_global_mouse_position()
 	var vx := (m.x - last.x) / maxf(dt, 0.001)
@@ -37,16 +39,6 @@ func _draw() -> void:
 	var r := Rect2(Vector2.ZERO, size)
 	draw_circle(r.get_center() + Vector2(4, 10), size.x * 0.34, Color(0, 0, 0, 0.28))
 	Icon.draw(self, r, node, game)
-	var hint: String = game.hud.drag_hint if game and game.hud else ""
-	if hint == "":
-		return
-	var f := S.font("bold")
-	var fs := 13
-	var tw := f.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	var chip := Rect2(Vector2(roundf(size.x * 0.5 - tw * 0.5 - 9), size.y + 4), Vector2(roundf(tw + 18), 22))
-	var ok: bool = game.hud.drag_hint_ok
-	draw_style_box(UISkin.box("chip_rune" if ok else "chip_bad"), chip)
-	draw_string(f, chip.position + Vector2(9, 16), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, S.RUNE.lightened(0.4) if ok else S.BAD)
 
 func _exit_tree() -> void:
 	if is_instance_valid(game) and is_instance_valid(game.hud):

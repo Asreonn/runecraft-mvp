@@ -58,7 +58,8 @@ func run(g, t) -> void:
 		t.check(valid, "seed %d footprints free, flat, reserved, unique" % seed_value)
 		t.check(no_decor, "seed %d every footprint cell clears small decor" % seed_value)
 	t.check(seraph_found, "Seraph variants generate only through the run modifier hook")
-	t.check(found.size() == Dressing.LAYOUTS.size(), "all five data kinds generated across seeds")
+	var classic_kinds: int = g.structures.data().kinds.keys().filter(func(k): return not bool(g.structures.data().kinds[k].get("roads_only", false))).size()
+	t.check(found.size() == classic_kinds, "all five classic data kinds generated across legacy seeds")
 	# Rendering is a host gate; headless verifies approved meshes, occupancy and fog state only.
 	g.world_kind = "large"
 	g.rebuild_map(Gen.generate(3))

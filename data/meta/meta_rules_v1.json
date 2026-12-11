@@ -1,31 +1,10 @@
 {
   "version": 1,
-  "doc": "Meta progression rules (F2/F3, 2026-11-20): one central prerequisite policy, the account stats the grade gates read, the Specialization capacity purchase and the Holy Rune Piece (hrp) reward tables. Read by scripts/meta/*.gd and validated by tests/python/test_meta_trees.py. Numbers are provisional until the F8 measurement; drop rates are not changed without measuring.",
+  "doc": "Meta progression rules (F2/F3, 2026-11-20): the account stats the grade gates read, the Specialization capacity purchase and the Holy Rune Piece (hrp) reward tables. Read by scripts/meta/*.gd and validated by tests/python/test_meta_trees.py. Numbers are provisional until the F8 measurement; drop rates are not changed without measuring.",
   "currency": {
     "id": "hrp",
     "name_tr": "Kutsal Rün Parçası (KRP)",
     "name_en": "Holy Rune Piece (HRP)"
-  },
-  "policy": {
-    "channel": "development",
-    "doc": "Central prerequisite rule. A parent node whose implementation_status is not playable (planned, or scheduled and not yet released) is waived while channel = development, so ready content behind unfinished nodes stays reachable and testable. The waiver is evaluated live, logged with its reason, never stored as owning the parent and never makes a purchase free. channel = release checks every parent strictly. Parents that are available/start_open are always checked. Experience requirements are always checked in normal play; only the developer test overlay (Developer Mode / tests) may waive them, and that overlay never writes to the player account.",
-    "playable_statuses": [
-      "available",
-      "start_open"
-    ],
-    "purchasable_statuses": [
-      "available"
-    ],
-    "waive_unready_parents": {
-      "development": true,
-      "release": false
-    },
-    "dev_overlay_waives": [
-      "unready_parent",
-      "requirement",
-      "cost",
-      "parent"
-    ]
   },
   "stats": {
     "doc": "Account-wide experience counters (accumulate over runs). measurable = the running game records it today; a gate on an unmeasurable stat stays in the data and is only reachable through the dev overlay until it is recorded.",
@@ -213,6 +192,16 @@
           "min_depth": 2
         },
         "runestone": {
+          "chance": 0.06,
+          "mode": "append",
+          "pays": "right"
+        },
+        "watchtower": {
+          "chance": 0.06,
+          "mode": "append",
+          "pays": "right"
+        },
+        "forge": {
           "chance": 0.06,
           "mode": "append",
           "pays": "right"

@@ -39,9 +39,10 @@ func setup(g) -> void:
 
 	panel = PanelContainer.new()
 	panel.name = "RunEndPanel"
-	panel.add_theme_stylebox_override("panel", UISkin.box("hud8_meta_panel", Vector4(30, 30, 30, 38), Vector4(24, 40, 24, 36)))
+	panel.add_theme_stylebox_override("panel", preload("res://ui/hudv3_parts.gd").body_like(UISkin.box("hud8_meta_panel", Vector4(30, 30, 30, 38), Vector4(24, 40, 24, 36))))
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(panel)
+	preload("res://ui/hudv3_parts.gd").dress(panel)   # HUD v3 modal: rune channel, corner keystones, side pips
 
 	body = VBoxContainer.new()
 	body.add_theme_constant_override("separation", 14)
@@ -67,7 +68,7 @@ func show_end(victory := false) -> void:
 		for tk in h.tabs:
 			if is_instance_valid(h.tabs[tk]): h.tabs[tk].visible = false
 		if is_instance_valid(h.root):
-			for nm in ["ResourcesPlaqueV8", "WavePlaque"]:
+			for nm in ["ResourcesPlaqueV8", "WavePlaque", "WaveMedallion", "RunMetaPlaque", "TopKeys", "BossBanner", "DamageKey"]:
 				var n = h.root.get_node_or_null(nm)
 				if n != null: n.visible = false
 	_build(victory)
@@ -86,8 +87,8 @@ func _build(victory := false) -> void:
 		"hrp": 0, "hrp_boss": 0, "hrp_poi": 0, "bosses": 0, "boss_camps": [],
 		"maps": int(game.campaign.run.map_index), "wave": int(game.wave), "exp_deltas": []}
 
-	var banner_title := T.t("run_end_victory") if victory else T.t("castle_fell")
-	_banner_holder.add_child(RU.title_banner(banner_title, "victory" if victory else "defeat", 520.0, 60.0))
+	var banner_title := T.t("tut_complete" if game.is_tutorial() else "run_end_victory") if victory else T.t("castle_fell")
+	_banner_holder.add_child(RU.title_banner(banner_title, "victory" if victory else "defeat", 520.0, RU.BANNER_H))
 
 	# Map · Wave centered carved pill (340×44, kit_v1.py:4084)
 	var pill_wrap := HBoxContainer.new()
@@ -104,6 +105,13 @@ func _build(victory := false) -> void:
 	wave_pill.add_child(wh)
 	pill_wrap.add_child(wave_pill)
 	body.add_child(pill_wrap)
+	if game.is_tutorial():
+		_add_buttons(false)
+		return
+	if preload("res://scripts/run_v3.gd").active(game):
+		_v3_faith_section()
+		_add_buttons(true)
+		return
 
 	# Section 1: KUTSAL RÜN PARÇASI
 	body.add_child(RU.section_head(T.t("acc_hrp_title"), "", "sentinel", 16))
@@ -271,19 +279,27 @@ func _build(victory := false) -> void:
 		exp_box.add_child(zp)
 	body.add_child(exp_box)
 
-	# Bottom 3 action buttons (3 × 168×40, sep=16, kit_v1.py:4133-4137)
+	var belt: Array = game.artifacts.belt_ids()
+	if not belt.is_empty():
+		body.add_child(RU.section_head(T.t("v8_artifacts"), str(belt.size()), "harvest", 16))
+		body.add_child(preload("res://ui/hud_armory.gd").belt_summary(game.hud, belt))
+
+	_add_buttons(true)
+
+func _add_buttons(replay: bool) -> void:
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 16)
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
-	var b_menu := HW.btn(RU.upper_tr(T.t("mm_main_menu")), "btn", Vector2(168, 40), "", func(): game.end_run("menu"))
-	var b_new := HW.btn(RU.upper_tr(T.t("mm_new_run")), "btn", Vector2(168, 40), "", func(): game.end_run("new"))
-	var b_replay := HW.btn(RU.upper_tr(T.t("run_end_replay")), "btn_gold", Vector2(168, 40), "", func(): game.end_run("replay"))
+	var b_menu := HW.btn(T.t("mm_main_menu"), "btn", Vector2(168, 44), "", func(): game.end_run("menu"))
+	var b_new := HW.btn(T.t("mm_new_run"), "btn", Vector2(168, 44), "", func(): game.end_run("new"))
+	var b_replay := HW.btn(T.t("run_end_replay"), "btn_gold", Vector2(168, 44), "", func(): game.end_run("replay"))
 	for b in [b_menu, b_new, b_replay]:
 		b.add_theme_font_override("font", S.font("head"))
 		b.add_theme_font_size_override("font_size", 14)
 	buttons.add_child(b_menu)
 	buttons.add_child(b_new)
-	buttons.add_child(b_replay)
+	if replay: buttons.add_child(b_replay)
+	else: b_replay.free()
 	body.add_child(buttons)
 
 
@@ -316,6 +332,22 @@ func _layout() -> void:
 	panel.position = Vector2(floorf((size.x - w) * 0.5), floorf((size.y - h) * 0.5 + 10.0))
 	if _banner_holder != null and _banner_holder.get_child_count() > 0:
 		var b: Control = _banner_holder.get_child(0)
-		var bw := minf(520.0, w - 40.0)
-		b.size = Vector2(bw, 60.0)
-		_banner_holder.position = Vector2(floorf(panel.position.x + (w - bw) * 0.5), floorf(panel.position.y - 34.0))
+		var bw := minf(b.custom_minimum_size.x, w - 40.0)   # the title hugs its text, inside the top channel's gap
+		b.size = Vector2(bw, RU.BANNER_H)
+		_banner_holder.position = Vector2(floorf(panel.position.x + (w - bw) * 0.5), floorf(panel.position.y - 4.0))
+		preload("res://ui/hudv3_parts.gd").set_title_gap(panel, bw + 16.0)
+
+
+## Run v3 (K4): the faith this run earned, the faith level and the open mechanic rights (spent in the faith tree).
+func _v3_faith_section() -> void:
+	var RunV3 := preload("res://scripts/run_v3.gd")
+	var f: Dictionary = RunV3.faith_store(game.account)
+	body.add_child(RU.section_head(T.t("v3_end_faith"), "", "sentinel", 16))
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 28)
+	var run_faith := roundi(float(game.v3_state().get("faith_run", 0.0)))
+	row.add_child(S.label("+%d" % run_faith, 34, RU.GOLD, "head"))
+	row.add_child(S.label(T.t("ft_level", {"n": RunV3.faith_level(float(f.get("total", 0.0)))}), 20, RU.INK, "head"))
+	row.add_child(S.label(T.t("ft_rights", {"n": RunV3.mechanic_rights(game.account)}), 18, RU.INK))
+	body.add_child(row)

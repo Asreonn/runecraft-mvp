@@ -1,0 +1,20 @@
+{
+  "version": 9,
+  "seed": 3,
+  "wave": 0,
+  "mana": 132.5,
+  "stones": 41,
+  "castle_hp": 7,
+  "countdown": 8.25,
+  "inventory": [{"rune": "fire", "grade": 1, "grafts": {}}],
+  "armory": [],
+  "towers": [],
+  "next_tid": 0,
+  "base_tower_serial": 0,
+  "passive_pack_serial": 0,
+  "chosen_class": "sharpshooter",
+  "merchants": {"castle": {"id": "castle", "wave": 0, "offers": []}, "serial": 0, "traveling": {}, "pending": {}},
+  "run": {"seed": 3, "map_index": 1, "modifiers": {}, "carry": {"mana": 132.5, "stones": 41, "artifacts": []}},
+  "world": {"kind": "classic"},
+  "structure_run": {"curses": ["fragile_throne"], "artifact_tokens": []}
+}

@@ -107,7 +107,8 @@ func run(_g, t) -> void:
 	t.context = "meta_fire/UF09"
 	es = await _setup(t, ["fire3"], ["burn.flame_wave"], 5)
 	for i in 4: _hit(es[i])
-	t.check(_st("burn.flame_wave") == 1 and bool(g.combat.wide_trail.get(towers[0].tid, false)), "UF09: four ignitions in 3 s → the next trail piece is wide")
+	# 2026-11-24: trails start at ignition, so the wide piece may already be laid (flag consumed at once)
+	t.check(_st("burn.flame_wave") == 1 and (bool(g.combat.wide_trail.get(towers[0].tid, false)) or _st("burn.flame_wave.trail") >= 1), "UF09: four ignitions in 3 s → the next trail piece is wide")
 	_hit(es[4])
 	t.check(_st("burn.flame_wave") == 1, "UF09: 6 s cooldown")
 

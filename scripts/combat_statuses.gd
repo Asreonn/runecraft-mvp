@@ -5,6 +5,7 @@ extends RefCounted
 
 const SpecCombat := preload("res://scripts/meta/spec_combat.gd")
 const Artifact := preload("res://scripts/artifact_effects.gd")
+const V3Artifacts := preload("res://scripts/v3_artifacts.gd")
 const SummonRuntime := preload("res://scripts/summon_runtime.gd")
 const Crit := preload("res://scripts/crit.gd")
 
@@ -19,7 +20,7 @@ static func apply_status(cb, e, o: Dictionary, ctx: Dictionary, stacks := 1) -> 
 		cb.count("shield.blocked_status")
 		return
 	o = cb.effects.status_op(o, ctx)
-	var p: Dictionary = cb.mods_status_params(o, cb.effects.status_params(o), ctx)     # ST3 build modifiers + crit duration
+	var p: Dictionary = cb.mods_status_params(o, cb.effects.status_params(o), ctx, e)     # ST3 build modifiers + crit duration
 	for row in cb.INTER.values():
 		if row.on == "ApplyStatus:" + str(p.status) and row.effect.has("pct_mult") and cb._interaction_target(e, row.if_target):
 			p = p.duplicate(true)
@@ -55,12 +56,19 @@ static func apply_status(cb, e, o: Dictionary, ctx: Dictionary, stacks := 1) -> 
 				"consume_on_hit": bool(p.get("consume_on_hit", true)),
 				"element": str(p.get("element", "")),
 				"tower": int(ctx.tower),
+				"t": float(now),                           # never consumed in the instant that applied it
 			}
 			var ps: Array = o.slots.get("apply", [])
 			if not ps.is_empty():
 				cb.run_event(ps, e, e.tile_pos(), cb.host_ctx(ctx, o))
 		"slow", "wet", "shred", "blind", "lit", "conductive":
-			e.st[key] = {
+			if s == "blind":
+				var bm_bl = cb.game.get("mods") if cb.game != null else null
+				if bm_bl != null and bm_bl.has_entry("v3_light_infinite_pierce", {"rune": str(o.get("rune", ""))}):
+					if bool(bm_bl.entry_params("v3_light_infinite_pierce", {"rune": str(o.get("rune", ""))}).get("disable_blind", true)):
+						cb.count("v3.light_blind_disabled")
+						return
+			var rec: Dictionary = {
 				"op": o,
 				"pct": float(p.get("pct", 0.0)),
 				"left": float(p.dur),
@@ -69,6 +77,10 @@ static func apply_status(cb, e, o: Dictionary, ctx: Dictionary, stacks := 1) -> 
 				"support_down": float(p.get("support_down", 0.0)),
 				"tower": int(ctx.tower), "element": cb.visual_element(o, ctx),
 			}
+			if s == "wet" and float(rec.left) > 0.0 and (int(e.wet_head) == 0 or not wet_active(e)):
+				e.wet_head = 1
+				e.wet_head_acc = 0.0
+			e.st[key] = rec
 			if s == "conductive" and bool(p.get("link_graph", false)):
 				register_link_node(cb, int(ctx.tower), e, str(o.uid), float(p.dur), float(p.get("link_range", 2.5)))
 			var subs: Array = o.slots.get("apply", []) + o.slots.get("lit", []) + o.slots.get("conduct", [])
@@ -95,6 +107,7 @@ static func apply_status(cb, e, o: Dictionary, ctx: Dictionary, stacks := 1) -> 
 				cb.run_event(ms, e, e.tile_pos(), cb.host_ctx(ctx, o))
 		"stun":
 			var sd := control_dur(cb, e, float(p.dur) * e.control_factor())
+			app_dur = sd
 			if sd > 0.0:
 				e.stun_until = maxf(e.stun_until, now + sd)
 				cb.game.vfx.stun(e)
@@ -112,14 +125,15 @@ static func apply_status(cb, e, o: Dictionary, ctx: Dictionary, stacks := 1) -> 
 			var thr := int(p.threshold) - (int(cb.INTER.wet_freezes_faster.effect.threshold_minus) if e.has("wet") else 0)
 			if float(p.get("freeze", 0)) > 0 and cb.effects.effective(e, int(cur.stacks)) >= maxi(1, thr):
 				cur.stacks = 0
-				freeze(cb, e, o, float(p.freeze), ctx, false)
-				if float(p.get("nova_r", 0)) > 0:
-					cb.game.vfx.area(e.global_position, float(p.nova_r), "ice")
+				var admitted: bool = freeze(cb, e, o, float(p.freeze), ctx, false)
+				if admitted and float(p.get("nova_r", 0)) > 0:
+					cb.ability_sound(o, e, e.tile_pos(), ctx, "nova")
+					cb.game.vfx.area(e.global_position, float(p.nova_r), "ice", int(o.get("grade", 1)))
 					for n in cb.alive():
 						if n != e and cb.dist_t(n, e) <= float(p.nova_r):
-							freeze(cb, n, o, float(p.freeze) * 0.5, ctx, true)
+							var neighbor_admitted: bool = freeze(cb, n, o, float(p.freeze) * 0.5, ctx, true)
 							var ns: Array = o.slots.get("nova", [])
-							if not ns.is_empty():
+							if neighbor_admitted and not ns.is_empty():
 								cb.run_event(ns, n, n.tile_pos(), cb.child_ctx(ctx, ctx.gen, 1.0))
 		"charge":
 			if not cur:
@@ -129,10 +143,13 @@ static func apply_status(cb, e, o: Dictionary, ctx: Dictionary, stacks := 1) -> 
 			cur.left = cb.effects.duration(4.0)
 			if cb.effects.effective(e, int(cur.stacks)) >= int(p.max):
 				cb.count("threshold.charge")
+				cb.ability_sound(o, e, e.tile_pos(), ctx, "discharge")
 				cur.stacks = 0
 				var el := str(p.get("element", "electric"))
-				cb.game.vfx.burst(e.global_position, el, 1.4)
-				cb.deal(e, float(p.burst) * cb.pressure_hit(o, ctx) * Crit.hit_mult(cb.game, o, ctx) * cb.mods_damage(o, ctx, false), el, ctx)
+				cb.game.vfx.burst(e.global_position, el, 1.4, cb.game.vfx.hit_height(e))
+				var hit_amount: float = float(p.burst) * cb.pressure_hit(o, ctx)
+				var crit_mult := Crit.hit_mult(cb.game, o, ctx)
+				cb.deal(e, hit_amount * crit_mult * cb.mods_damage(o, ctx, false), el, ctx, 0.0, crit_mult > 1.0)
 				if e.alive and float(p.get("stun", 0)) > 0:
 					var dsd := control_dur(cb, e, cb.effects.duration(float(p.stun)) * e.control_factor())
 					if dsd > 0.0:
@@ -144,6 +161,8 @@ static func apply_status(cb, e, o: Dictionary, ctx: Dictionary, stacks := 1) -> 
 					cb.run_event(ds, e, e.tile_pos(), cb.host_ctx(ctx, o))
 	if cb.intent_measure and s == "poison" and e.st.has(key) and int(e.st[key].stacks) >= int(p.get("max_stacks", 1)):
 		cb.intent_actor(e).poison_cap = true
+	if app_dur > 0.0:
+		cb.ability_sound(o, e, e.tile_pos(), ctx)
 	cb.effects.applied(e, o, ctx, artifact_before)
 
 
@@ -156,7 +175,9 @@ static func consume_prime(cb, e, element: String, tower: int) -> float:
 		if not str(k).begins_with("prime|"):
 			continue
 		var v: Dictionary = e.st[k]
-		if float(v.get("left", 0.0)) <= 0.0 or v.element != element or int(v.tower) != tower:
+		# User 2026-11-24: a grafted wet keeps its own (water) element, so the owner's next hit of ANY element
+		# consumes it (owner-matched only; was owner + element).
+		if float(v.get("left", 0.0)) <= 0.0 or int(v.tower) != tower or float(v.get("t", -INF)) >= float(cb.game.now):
 			continue
 		var b := float(v.get("prime_bonus", 0.25))
 		if b > best_bonus or (b == best_bonus and str(k) > best_key):
@@ -197,17 +218,24 @@ static func threshold_counter(cb, e, o: Dictionary, ctx: Dictionary) -> void:
 	rec["count"] = int(rec.get("count", 0)) + 1
 	var thr := maxi(1, int(p.get("threshold", 3)))
 	thr = cb.mods_threshold(thr, "counter", o, ctx)          # ST3 Threshold Master (never below 2)
+	var bm_tc = cb.game.get("mods") if cb.game != null else null
+	if str(p.get("counter_kind", "")) == "rupture" and bm_tc != null and bm_tc.any("v3_rupture_threshold_mult"):
+		var rmult: float = float(bm_tc.value("v3_rupture_threshold_mult", 1.0, {"rune": str(o.get("rune", "blood"))}))
+		thr = maxi(2, floori(float(thr) * rmult + 1e-6))
 	if int(rec.count) >= thr:
 		rec.count = 0
 		cb.threshold_counters[key] = rec
+		cb.ability_sound(o, e, e.tile_pos(), ctx)
 		cb.count("threshold.counter")
 		if str(p.get("counter_kind", "")) == "rupture":
 			cb.count("rupture")
 			if cb.intent_measure:
 				cb.count("intent.rupture")
 		var el := str(p.get("element", "arcane"))
-		cb.game.vfx.burst(e.global_position, el, 1.2)
-		cb.deal(e, float(p.get("burst", 0.0)) * cb.pressure_hit(o, ctx) * Crit.hit_mult(cb.game, o, ctx) * cb.mods_damage(o, ctx, false), el, ctx)
+		cb.game.vfx.burst(e.global_position, el, 1.2, cb.game.vfx.hit_height(e))
+		var hit_amount: float = float(p.get("burst", 0.0)) * cb.pressure_hit(o, ctx)
+		var crit_mult := Crit.hit_mult(cb.game, o, ctx)
+		cb.deal(e, hit_amount * crit_mult * cb.mods_damage(o, ctx, false), el, ctx, 0.0, crit_mult > 1.0)
 		var rs: Array = o.slots.get("rupture", [])
 		if not rs.is_empty() and e.alive:
 			cb.run_event(rs, e, e.tile_pos(), cb.child_ctx(ctx, ctx.gen, 1.0))
@@ -216,6 +244,15 @@ static func threshold_counter(cb, e, o: Dictionary, ctx: Dictionary) -> void:
 
 
 # ------------------------------------------------------------------ generic DoT records
+
+## Armor removed per DoT stack: the Corrosion transform (op param `acid_shred`, any DoT host) or, on poison, the run-v3
+## acid modifier — whichever is stronger (rules/python/sim_statuses.py does the same).
+static func _dot_acid(s: String, p: Dictionary, bm_dot) -> float:
+	var acid := float(p.get("acid_shred", 0.0))
+	if s == "poison" and bm_dot != null and bm_dot.any("v3_poison_acid_shred"):
+		acid = maxf(acid, float(bm_dot.flat("v3_poison_acid_shred", {"status": "poison"})))
+	return acid
+
 
 static func apply_dot(cb, e, key: String, cur, o: Dictionary, p: Dictionary, ctx: Dictionary, stacks: int) -> float:
 	# A DoT tick's propagated carry must never self-refresh/resurrect its own origin or ping-pong refresh an existing copy of the same DoT.
@@ -230,11 +267,24 @@ static func apply_dot(cb, e, key: String, cur, o: Dictionary, p: Dictionary, ctx
 		dur = fire
 	if s == "burn" and e.has("wet"):
 		dur *= float(cb.INTER.wet_douses_burn.effect.duration_mult)
+		if e.wet_head > 0:
+			cb.count("water.head_douse_reset")
+		e.wet_head = 0
+		e.wet_head_acc = 0.0
 		for k in e.st.keys():
 			if k.begins_with("wet|"):
 				e.st.erase(k)
-		cb.game.vfx.puff(e.global_position, Color(0.9, 0.95, 1.0))
+		cb.game.vfx.puff(e.global_position, Color(0.9, 0.95, 1.0), cb.game.vfx.hit_height(e))
+	# Persist the application-time support riders on the DoT record. Keep the base op for copies and reapplications.
+	var riders := {}
+	for param in ["heal_supp", "contagion_n", "persist", "max_int", "wound_ext", "rupture", "echo_n", "crystal_chance"]:
+		if p.has(param) and p[param] != o.params.get(param):
+			riders[param] = p[param]
 	var max_st := dot_max_stacks(p)
+	var bm_dot = cb.game.get("mods") if cb.game != null else null
+	if s == "burn" and bm_dot != null and bm_dot.has_entry("v3_burn_single_stack", {"status": "burn"}):
+		var sp_max := maxi(1, int(bm_dot.entry_params("v3_burn_single_stack", {"status": "burn"}).get("max_stacks", 1)))
+		max_st = mini(max_st, sp_max)
 	var add := maxi(1, stacks)
 	var sm: float = Crit.stack_mult(cb.game, o, ctx) if Crit.enabled(cb.game) else 1.0     # ST3: this application's crit
 	if cur == null:
@@ -250,7 +300,11 @@ static func apply_dot(cb, e, key: String, cur, o: Dictionary, p: Dictionary, ctx
 			"spread": false, "ticks": 0, "acc": 0.0, "wacc": 0.0, "age": 0.0, "last_drop_pos": e.tile_pos(), "last_drop_t": cb.game.now,
 			"element": dot_element(p), "power": 1.0,
 			"propagation_lineage": ctx.get("propagation_lineage", {}).duplicate(),
+			"non_decompressive": ctx.get("non_decompressive", false),
 		}
+		if not riders.is_empty(): cur["support_params"] = riders
+		var acid := _dot_acid(s, p, bm_dot)
+		if acid > 0.0: cur["acid_shred"] = acid           # Corrosion (poison G3, any DoT host) and/or the v3 acid modifier
 		# ST3 fields only when they matter: records of crit-free / modifier-free runs stay byte-identical to before
 		if sm != 1.0: cur["stack_mult"] = mults
 		if max_st != dot_max_stacks(o.params): cur["max_st"] = max_st
@@ -258,16 +312,35 @@ static func apply_dot(cb, e, key: String, cur, o: Dictionary, p: Dictionary, ctx
 			cur["via"] = str(ctx.intent_via)
 		cur["next"] = dot_interval(cur)
 		e.st[key] = cur
+		if s == "burn" and float(p.get("trail_dps", 0)) > 0:
+			cb._burn_drop_trail(e, cur, p)           # user 2026-11-24: the trail starts at ignition, no walk needed
+		if s == "poison" and not bool(p.get("v3_trail_child", false)) and V3Artifacts.has(cb.game, "V3_POISON_TRAIL"):
+			V3Artifacts.drop_poison_trail(cb, e, cur)
 		var th0 := max_st
 		if max_st > 1 and ((th0 > 1 and cb.effects.effective(e, n) >= th0) or (Artifact.has(cb.game, "L04") and cb.effects.effective(e, n) >= th0)):
 			dot_threshold(cb, e, cur, ctx)
 		if s == "poison" and cb._fx("poison.threshold_mark"):
 			cb._poison_mark(e, cur, max_st)
 		return dur
+	if s == "poison" and not bool(p.get("v3_trail_child", false)) and bool(cur.op.params.get("v3_trail_child", false)):
+		cur.op = o
+		if V3Artifacts.has(cb.game, "V3_POISON_TRAIL"):
+			V3Artifacts.drop_poison_trail(cb, e, cur)
+	if not riders.is_empty():
+		var stored: Dictionary = cur.get_or_add("support_params", {})
+		for param in riders: stored[param] = maxf(float(stored.get(param, 0.0)), float(riders[param]))
+	var acid_r := _dot_acid(s, p, bm_dot)
+	if acid_r > float(cur.get("acid_shred", 0.0)): cur["acid_shred"] = acid_r
 	var was: int = cur.stack_left.size()
 	var track: bool = cur.has("stack_mult") or sm != 1.0
 	var mults: Array = stack_mults(cur) if track else []
-	if max_st != dot_max_stacks(o.params) or cur.has("max_st"): cur["max_st"] = maxi(int(cur.get("max_st", 1)), max_st)
+	if s == "burn" and bm_dot != null and bm_dot.has_entry("v3_burn_single_stack", {"status": "burn"}):
+		cur["max_st"] = max_st
+		if cur.stack_left.size() > max_st:
+			cur.stack_left = cur.stack_left.slice(0, max_st)
+			if track: mults = mults.slice(0, max_st)
+	elif max_st != dot_max_stacks(o.params) or cur.has("max_st"):
+		cur["max_st"] = maxi(int(cur.get("max_st", 1)), max_st)
 	for i in add:
 		if cur.stack_left.size() < max_st:
 			cur.stack_left.append(dur)
@@ -354,7 +427,7 @@ static func dot_element(p: Dictionary) -> String:
 
 
 static func dot_interval(v: Dictionary) -> float:
-	var p: Dictionary = v.op.params
+	var p: Dictionary = v.op.params.merged(v.support_params, true) if v.has("support_params") else v.op.params
 	var accel := float(p.get("accel", 1.0))
 	if accel <= 0.0:
 		accel = 1.0
@@ -376,37 +449,56 @@ static func max_left(v: Dictionary) -> float:
 
 static func dot_threshold(cb, e, v: Dictionary, ctx: Dictionary) -> void:
 	cb.count("threshold." + str(v.op.params.status))
+	cb.ability_sound(v.op, e, e.tile_pos(), ctx, "threshold")
 	var ts: Array = v.op.slots.get("threshold", [])
 	if not ts.is_empty():
 		cb.run_event(ts, e, e.tile_pos(), cb.child_ctx(ctx, ctx.gen, 1.0))
 
 
-static func dot_intensify(cb, e, v: Dictionary, ctx: Dictionary) -> void:
-	var p: Dictionary = v.op.params
+static func bleed_max_int(cb, v: Dictionary) -> int:
+	var p: Dictionary = v.op.params.merged(v.support_params, true) if v.has("support_params") else v.op.params
 	var mi := int(p.get("max_int", 1))
+	if str(p.get("status", "")) == "bleed":
+		var bm = cb.game.get("mods") if cb.game != null else null
+		if bm != null and bm.any("v3_bleed_intensity_add"):
+			mi += int(bm.flat("v3_bleed_intensity_add", {"status": "bleed"}))
+	return mi
+
+
+static func dot_intensify(cb, e, v: Dictionary, ctx: Dictionary) -> void:
+	var p: Dictionary = v.op.params.merged(v.support_params, true) if v.has("support_params") else v.op.params
+	var mi := bleed_max_int(cb, v)
+	var bm = cb.game.get("mods") if cb.game != null else null
+	var rmult := 1.0
+	if bm != null and bm.any("v3_rupture_threshold_mult"):
+		rmult = bm.value("v3_rupture_threshold_mult", 1.0, {"rune": str(v.op.get("rune", "blood"))})
 	if mi > 1:
+		var rthr := mi if is_equal_approx(rmult, 1.0) else maxi(2, floori(float(mi) * rmult + 1e-6))
 		var was := int(v.int)
 		v.int = mini(mi, int(v.int) + 1)
-		if was < mi and cb.effects.effective(e, int(v.int)) >= mi:
+		if was < rthr and cb.effects.effective(e, int(v.int)) >= rthr:
 			cb.count("threshold.intensity")
+			cb.ability_sound(v.op, e, e.tile_pos(), ctx, "threshold")
 			var bs: Array = v.op.slots.get("threshold", []) if str(p.status) == "bleed" else []
 			if not bs.is_empty():
 				cb.run_event(bs, e, e.tile_pos(), cb.child_ctx(ctx, ctx.gen, 1.0))
 			if float(p.get("rupture", 0)) > 0:
 				rupture(cb, e, v, ctx)
 	elif float(p.get("rupture", 0)) > 0 and int(p.get("rupture_every", 0)) > 0:
+		var re := maxi(1, floori(float(p.rupture_every) * rmult + 1e-6))
 		v["rcount"] = int(v.get("rcount", 0)) + 1
-		if int(v.rcount) % int(p.rupture_every) == 0:
+		if int(v.rcount) % re == 0:
 			rupture(cb, e, v, ctx)
 
 
 static func rupture(cb, e, v: Dictionary, ctx: Dictionary) -> void:
-	var p: Dictionary = v.op.params
+	var p: Dictionary = v.op.params.merged(v.support_params, true) if v.has("support_params") else v.op.params
 	v.int = 1
+	cb.ability_sound(v.op, e, e.tile_pos(), ctx, "rupture")
 	cb.count("rupture")
 	if cb.intent_measure:
 		cb.count("intent.rupture")
-	cb.game.vfx.burst(e.global_position, str(v.get("element", "blood")), 1.2)
+	cb.game.vfx.burst(e.global_position, str(v.get("element", "blood")), 1.2, cb.game.vfx.hit_height(e))
 	cb.deal(e, float(p.rupture) * cb.pressure_hit(v.op, ctx), str(v.get("element", "blood")), ctx)
 	var rs: Array = v.op.slots.get("rupture", [])
 	if not rs.is_empty() and e.alive:
@@ -415,17 +507,23 @@ static func rupture(cb, e, v: Dictionary, ctx: Dictionary) -> void:
 
 # ------------------------------------------------------------------ freeze / CC resistance
 
-static func freeze(cb, e, o: Dictionary, dur: float, ctx: Dictionary, nova: bool) -> void:
+static func freeze(cb, e, o: Dictionary, dur: float, ctx: Dictionary, nova: bool) -> bool:
 	if cb._shield_delivery(e, ctx):
 		cb.count("shield.blocked_freeze")
-		return
+		return false
+	var bm_fr = cb.game.get("mods") if cb.game != null else null
+	if bm_fr != null and bm_fr.any("v3_freeze_duration"):
+		var fel := str(o.get("params", {}).get("element", ""))
+		if fel == "":
+			fel = "ice" if str(o.get("rune", "")) == "ice" or str(o.get("params", {}).get("status", "")) == "cold" else cb.visual_element(o, ctx, "ice")
+		dur = bm_fr.value("v3_freeze_duration", dur, {"element": fel, "rune": str(o.get("rune", "")), "status": "frozen"})
 	dur = cb.effects.duration(dur) * e.control_factor()
 	if cb.freeze_reapply_immunity_s > 0.0 and e.frozen_by != null and cb.game.now < e.frozen_until + cb.freeze_reapply_immunity_s:
 		cb.count("freeze.reapply_denied")
-		return
+		return false
 	dur = control_dur(cb, e, dur)
 	if dur <= 0.0:
-		return
+		return false
 	cb.count("freeze_nova" if nova else "freeze")
 	cb.ledger.cc(int(ctx.tower), "freeze", dur, str(o.get("uid", "")))
 	if cb.intent_measure:
@@ -436,6 +534,8 @@ static func freeze(cb, e, o: Dictionary, dur: float, ctx: Dictionary, nova: bool
 	e.frozen_by = o
 	e.frozen_tower = int(ctx.tower)
 	cb.game.vfx.freeze(e, dur)
+	if not nova:
+		cb.ability_sound(o, e, e.tile_pos(), ctx, "freeze")
 	var subs: Array = o.slots.get("freeze", [])
 	if not subs.is_empty() and not nova:
 		var fields_before := float(cb.stats.get("field.created.fire_field", 0))
@@ -443,8 +543,11 @@ static func freeze(cb, e, o: Dictionary, dur: float, ctx: Dictionary, nova: bool
 		if cb.intent_measure:
 			cb.count("intent.freeze_trail_fields", float(cb.stats.get("field.created.fire_field", 0)) - fields_before)
 
+	return true
 
 static func control_dur(cb, e, d: float) -> float:
+	if "sup_control" in e and float(e.sup_control) > 0.0 and d > 0.0:
+		d *= 1.0 + float(e.sup_control)
 	var c: Dictionary = cb.vnext.get("control", {})
 	if c.is_empty() or d <= 0.0:
 		return d
@@ -469,9 +572,34 @@ static func control_dur(cb, e, d: float) -> float:
 	return eff
 
 
+static func wet_active(e, remaining := 0.0) -> bool:
+	for key: String in e.st:
+		if key.begins_with("wet|") and float(e.st[key].left) > remaining:
+			return true
+	return false
+
+
+static func spread_wet_head(e, amount: int, cap: int) -> bool:
+	if e.wet_head <= 0 or e.wet_head >= cap or not wet_active(e):
+		return false
+	e.wet_head = mini(cap, e.wet_head + amount)
+	return true
+
+
 # ------------------------------------------------------------------ ticking
 
 static func tick_statuses(cb, e, dt: float) -> void:
+	if e.wet_head > 0:
+		if not wet_active(e, dt):
+			e.wet_head = 0
+			e.wet_head_acc = 0.0
+		elif e.wet_head < cb.wet_head_cap:
+			e.wet_head_acc += dt
+			var steps := floori((float(e.wet_head_acc) + 1e-10) / cb.wet_head_step)
+			e.wet_head_acc = maxf(0.0, float(e.wet_head_acc) - steps * cb.wet_head_step)
+			e.wet_head = mini(cb.wet_head_cap, e.wet_head + steps)
+	if e.st.is_empty():
+		return
 	for key in e.st.keys():
 		if not e.st.has(key):
 			continue
@@ -479,15 +607,20 @@ static func tick_statuses(cb, e, dt: float) -> void:
 		var s: String = key.get_slice("|", 0)
 		if not s in DOTS:
 			v.left -= dt
+
 		else:
 			v["age"] = float(v.get("age", 0.0)) + dt
 		if s == "burn":
 			var bp: Dictionary = v.op.params
 			if float(bp.get("trail_dps", 0)) > 0 and v.get("last_drop_t", null) != null and v.left > 0.0 \
-					and cb.game.now - float(v.last_drop_t) >= float(bp.trail_dur) * 0.5:
+					and cb.game.now - float(v.last_drop_t) >= minf(0.35, float(bp.trail_dur) * 0.25):
 				cb._burn_drop_trail(e, v, bp)
-		elif s == "trailing":
-			if cb.game.now - float(v.last_drop_t) >= float(v.op.params.get("dur", 1.0)) * 0.5:
+		elif s == "poison" and v.left > 0.0 and not bool(v.op.params.get("v3_trail_child", false)) and V3Artifacts.has(cb.game, "V3_POISON_TRAIL"):
+			var p_step := minf(0.35, V3Artifacts.param("V3_POISON_TRAIL", "trail_s", 2.0) * 0.25)
+			if cb.game.now - float(v.get("v3_poison_drop_t", -1e9)) >= p_step:
+				V3Artifacts.drop_poison_trail(cb, e, v)
+		elif s == "trailing" and v.left > 0.0:
+			if cb.game.now - float(v.last_drop_t) >= minf(0.35, float(v.op.params.get("dur", 1.0)) * 0.25):
 				cb._trailing_drop(e, v)
 		if s in TIME_DOTS and int(v.stacks) > 0:
 			var rate: float = cb.tick_rate(int(v.tower), v.op)
@@ -504,22 +637,37 @@ static func tick_statuses(cb, e, dt: float) -> void:
 				if dot_interval(v) >= 1.0 - 1e-9 and rate == 1.0:
 					break
 		if s in DOTS and e.st.has(key):
-			var kept: Array = []
-			var kept_m: Array = []
-			var track: bool = v.get("stack_mult") is Array
-			var ms: Array = stack_mults(v) if track else []
-			for i in v.stack_left.size():
-				var x = v.stack_left[i]
-				if float(x) - dt > 1e-6:
-					kept.append(float(x) - dt)
-					if track: kept_m.append(ms[i])
-			if kept.is_empty():
-				v.left = 0.0
+			var sl: Array = v.stack_left
+			var n_sl := sl.size()
+			var expired := false
+			var max_l := 0.0
+			for i in n_sl:
+				var rem: float = float(sl[i]) - dt
+				sl[i] = rem
+				if rem <= 1e-6:
+					expired = true
+				elif rem > max_l:
+					max_l = rem
+			if not expired:
+				v.stacks = n_sl
+				v.left = max_l if n_sl > 0 else 0.0
 			else:
-				v.stack_left = kept
-				if track: v["stack_mult"] = kept_m
-				v.stacks = kept.size()
-				v.left = max_left(v)
+				var kept: Array = []
+				var kept_m: Array = []
+				var track: bool = v.get("stack_mult") is Array
+				var ms: Array = stack_mults(v) if track else []
+				for i in n_sl:
+					var rem: float = float(sl[i])
+					if rem > 1e-6:
+						kept.append(rem)
+						if track: kept_m.append(ms[i])
+				if kept.is_empty():
+					v.left = 0.0
+				else:
+					v.stack_left = kept
+					if track: v["stack_mult"] = kept_m
+					v.stacks = kept.size()
+					v.left = max_l
 		if (v.left <= 0.0 or (s in DOTS and int(v.stacks) <= 0)) and e.st.has(key):
 			if key.begins_with("mana_mark|"):
 				cb.marks_live -= 1
@@ -542,6 +690,7 @@ static func dot_tick(cb, e, key: String, v: Dictionary) -> void:
 	var p: Dictionary = op.params
 	var root: Dictionary = cb.ctx_new(int(v.tower), int(v.gen), null, cb.event_power(int(v.tower)), str(v.get("element", "")))
 	root.carried = [op]
+	root["non_decompressive"] = v.get("non_decompressive", false)
 	root["hit_uid"] = cb.next_hit_uid("tick", int(e.eid))
 	root["valid_hit_uid"] = root.hit_uid
 	root["source_effect"] = key
@@ -550,7 +699,8 @@ static func dot_tick(cb, e, key: String, v: Dictionary) -> void:
 	root["propagation_lineage"] = plin
 	for pk in plin:
 		root.lineage[pk] = true
-	root["intent_uid"] = str(op.uid)
+	var op_uid := str(op.uid)
+	root["intent_uid"] = (op_uid + ".v3_trail") if (bool(p.get("v3_trail_child", false)) and not op_uid.ends_with(".v3_trail")) else op_uid
 	root["intent_via"] = str(v.get("via", ""))
 	if cb.intent_measure:
 		root["intent_origin"] = "dot"
@@ -573,6 +723,9 @@ static func dot_tick(cb, e, key: String, v: Dictionary) -> void:
 		cb.count("phase.pre_tick_damage", pre.size())
 		cb.run_event(pre, e, e.tile_pos(), root)
 	var cap_st: int = maxi(dot_max_stacks(p), int(v.get("max_st", 0)))     # ST3: build extra stacks live in the record
+	var bm_dt = cb.game.get("mods") if cb.game != null else null
+	if s == "burn" and bm_dt != null and bm_dt.has_entry("v3_burn_single_stack", {"status": "burn"}):
+		cap_st = mini(cap_st, maxi(1, int(bm_dt.entry_params("v3_burn_single_stack", {"status": "burn"}).get("max_stacks", 1))))
 	var stacks: int = cb.effects.effective(e, int(v.stacks), cap_st + (int(Artifact.param(cb.game, "L01", "poison_cap_bonus", 0)) if s == "poison" else 0))
 	var dmg: float = float(v.dps) * float(stacks) * (1.0 + float(p.get("int_step", 0.25)) * (int(v.int) - 1))
 	var cm := stack_crit_mean(v)
@@ -590,12 +743,14 @@ static func dot_tick(cb, e, key: String, v: Dictionary) -> void:
 			"family": "Damage", "uid": str(op.uid) + ".native.tick", "slots": {},
 			"params": {"amount": amount / maxf(1e-9, float(root.power)), "element": v.element, "armor_bypass": bypass},
 		}]
+		root["is_dot"] = true
 		cb.deal(e, amount, str(v.element), root, bypass)
 	if tick_alive and not e.alive:
 		root["killed_target"] = int(e.eid)
 	root["link_damage"] = cb.damage_real - real0
 	cb._log("tick", op, root, e)
-	cb.game.vfx.tick(e, str(v.element))
+	var tick_ab := str(op.abilities[0]) if not op.get("abilities", []).is_empty() else ""
+	cb.game.vfx.tick(e, str(v.element), tick_ab, int(op.get("grade", 1)))
 	if not post.is_empty() and (e.alive or tick_alive):
 		cb.run_event(post, e, e.tile_pos(), root)
 	cb.settle_reactions(root, cb.damage_real - real0, maxf(0.0, cb.damage_real - real0 - float(root.conv.real)))
@@ -607,7 +762,7 @@ static func dot_tick(cb, e, key: String, v: Dictionary) -> void:
 
 ## Poison G4 Contagion: transfers remaining stacks and remaining duration directly to nearby targets.
 static func spread_on_death(cb, e, key: String, v: Dictionary) -> void:
-	var p: Dictionary = v.op.params
+	var p: Dictionary = v.op.params.merged(v.support_params, true) if v.has("support_params") else v.op.params
 	var n := int(p.get("contagion_n", 0))
 	var rng := float(p.get("contagion_range", 1.5))
 	var hit := {e.eid: true}
@@ -623,6 +778,7 @@ static func spread_on_death(cb, e, key: String, v: Dictionary) -> void:
 			cb.count("intent.contagion_spread")
 		cb.game.vfx.link(e.global_position, tgt.global_position, str(v.get("element", "poison")), "bulaşma")
 		var cctx: Dictionary = cb.ctx_new(int(v.tower), 0, null, 1.0, str(v.get("element", "")))
+		cb.ability_sound(v.op, e, e.tile_pos(), cctx, "infect")
 		copy_death_status(cb, tgt, key, v, false)
 		var inf_subs: Array = v.op.slots.get("infect", [])
 		if not inf_subs.is_empty() and tgt.alive:
@@ -631,7 +787,7 @@ static func spread_on_death(cb, e, key: String, v: Dictionary) -> void:
 
 ## Mana G4 Mana Echo: applies a FRESH 1-stack, FULL-duration host status/mark to nearby targets.
 static func echo_on_death(cb, e, key: String, v: Dictionary) -> void:
-	var p: Dictionary = v.op.params
+	var p: Dictionary = v.op.params.merged(v.support_params, true) if v.has("support_params") else v.op.params
 	var n := int(p.get("echo_n", 0))
 	var rng := float(p.get("echo_range", 1.2))
 	var hit := {e.eid: true}
@@ -646,6 +802,7 @@ static func echo_on_death(cb, e, key: String, v: Dictionary) -> void:
 		cb.count("contagion.spread." + s)
 		cb.game.vfx.link(e.global_position, tgt.global_position, str(v.get("element", "arcane")), "yankı")
 		var cctx: Dictionary = cb.ctx_new(int(v.tower), 0, null, 1.0, str(v.get("element", "")))
+		cb.ability_sound(v.op, e, e.tile_pos(), cctx, "echo")
 		copy_death_status(cb, tgt, key, v, true)
 		var echo_subs: Array = v.op.slots.get("echo", [])
 		if not echo_subs.is_empty() and tgt.alive:
@@ -857,7 +1014,7 @@ static func apply_aura(cb, o: Dictionary, pos: Vector2, ctx: Dictionary) -> void
 	var r := float(p.get("r", 1.0))
 	var anchor := ally_anchor(cb, int(ctx.tower), pos, r) if p.get("ally_only", false) else {"pos": pos}
 	var record := {
-		"pos": anchor_pos(anchor), "r": r, "left": float(p.get("dur", 3.0)),
+		"pos": anchor_pos(anchor), "anchor": anchor, "r": r, "left": float(p.get("dur", 3.0)),
 		"tower": int(ctx.tower), "mult": float(p.get("mult", 1.0)), "uid": str(o.uid),
 		"tower_fallback": bool(p.get("ally_only", false)) and not anchor.has("unit"),
 	}
@@ -951,41 +1108,47 @@ static func step(cb, dt: float) -> void:
 				net.erase(eid)
 		if net.is_empty():
 			cb.relay_targets.erase(tw)
-	for key in cb.tower_wards.keys():
-		if float(cb.tower_wards[key].until) <= cb.game.now:
-			cb.tower_wards.erase(key)
-	for key in cb.cadence_ramps.keys():
-		var rec: Dictionary = cb.cadence_ramps[key]
-		var before := cadence_bonus(rec)
-		rec.left = float(rec.left) - dt
-		rec.age = float(rec.age) + dt
-		if float(rec.left) <= 1e-9:
-			cb.cadence_ramps.erase(key)
-		elif cadence_bonus(rec) > before:
-			var children: Array = rec.op.slots.get("ramp", [])
-			if not children.is_empty():
-				var target = rec.target.get_ref() if rec.target != null else null
-				if target != null and (not target.alive or target.leaked):
-					target = null
-				cb.run_event(children, target, rec.pos, cb.ctx_new(int(rec.tower), 0, null, 1.0, str(rec.get("element", ""))))
-	for ward in cb.intercept_wards.duplicate():
-		ward.left = float(ward.left) - dt
-		var pos = anchor_pos(ward.anchor)
-		if float(ward.left) <= 0.0 or pos == null:
-			ward.held_eids.clear()
-			cb.intercept_wards.erase(ward)
-			continue
-		for e in cb.alive():
-			if (e.tile_pos() - pos).length() > float(ward.r):
-				ward.held_eids.erase(e.eid)
+	if not cb.tower_wards.is_empty():
+		for key in cb.tower_wards.keys():
+			if float(cb.tower_wards[key].until) <= cb.game.now:
+				cb.tower_wards.erase(key)
+	if not cb.cadence_ramps.is_empty():
+		for key in cb.cadence_ramps.keys():
+			var rec: Dictionary = cb.cadence_ramps[key]
+			var before := cadence_bonus(rec)
+			rec.left = float(rec.left) - dt
+			rec.age = float(rec.age) + dt
+			if float(rec.left) <= 1e-9:
+				cb.cadence_ramps.erase(key)
+			elif cadence_bonus(rec) > before:
+				var children: Array = rec.op.slots.get("ramp", [])
+				if not children.is_empty():
+					var target = rec.target.get_ref() if rec.target != null else null
+					if target != null and (not target.alive or target.leaked):
+						target = null
+					cb.run_event(children, target, rec.pos, cb.ctx_new(int(rec.tower), 0, null, 1.0, str(rec.get("element", ""))))
+	if not cb.intercept_wards.is_empty():
+		for ward in cb.intercept_wards.duplicate():
+			ward.left = float(ward.left) - dt
+			var pos = anchor_pos(ward.anchor)
+			if float(ward.left) <= 0.0 or pos == null:
+				ward.held_eids.clear()
+				cb.intercept_wards.erase(ward)
 				continue
-			if ward.held_eids.has(e.eid):
-				continue
-			ward.held_eids[e.eid] = true
-			var duration := control_dur(cb, e, float(ward.hold_dur) * e.control_factor())
-			if duration > 0.0:
-				e.stun_until = maxf(e.stun_until, cb.game.now + duration)
-				cb.count("intercept.hold")
-				cb.ledger.cc(int(ward.tower), "stun", duration, str(ward.uid))
-				if not ward.subs.is_empty():
-					cb.run_event(ward.subs, e, e.tile_pos(), cb.ctx_new(int(ward.tower), 1, null, 1.0, str(ward.get("element", ""))))
+			var r_sq := float(ward.r) * float(ward.r)
+			for e in cb.game.enemies:
+				if not e.alive or e.leaked:
+					continue
+				if e.tile_pos().distance_squared_to(pos) > r_sq:
+					ward.held_eids.erase(e.eid)
+					continue
+				if ward.held_eids.has(e.eid):
+					continue
+				ward.held_eids[e.eid] = true
+				var duration := control_dur(cb, e, float(ward.hold_dur) * e.control_factor())
+				if duration > 0.0:
+					e.stun_until = maxf(e.stun_until, cb.game.now + duration)
+					cb.count("intercept.hold")
+					cb.ledger.cc(int(ward.tower), "stun", duration, str(ward.uid))
+					if not ward.subs.is_empty():
+						cb.run_event(ward.subs, e, e.tile_pos(), cb.ctx_new(int(ward.tower), 1, null, 1.0, str(ward.get("element", ""))))

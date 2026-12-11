@@ -31,14 +31,14 @@
     "heat": {
       "en": {
         "name": "Heat",
-        "definition": "Heat is the fire concept; Burn is the damage-over-time status.",
+        "definition": "Heat is fire damage; Burn is its damage-over-time status.",
         "aliases": [
           "Heat"
         ]
       },
       "tr": {
         "name": "Isı",
-        "definition": "Isı, ateşle ilgili kavramdır; Yanma ise zamanla hasar durumudur.",
+        "definition": "Isı ateş hasarıdır; Yanma onun zamanla hasar durumudur.",
         "aliases": [
           "Isı"
         ]
@@ -102,8 +102,8 @@
     },
     "slow": {
       "en": {
-        "name": "Chill / Slow",
-        "definition": "Chill / Slow reduces movement speed for its duration.",
+        "name": "Slow",
+        "definition": "Slow reduces movement speed for its duration.",
         "aliases": [
           "Chill / Slow",
           "chill",
@@ -116,10 +116,11 @@
         ]
       },
       "tr": {
-        "name": "Üşüme / Yavaşlatma",
-        "definition": "Üşüme / Yavaşlatma süresi boyunca hareket hızını azaltır.",
+        "name": "Yavaşlatma",
+        "definition": "Yavaşlatma süresi boyunca hareket hızını azaltır.",
         "aliases": [
           "Üşüme / Yavaşlatma",
+          "Yavaşlatma",
           "chill",
           "slow",
           "slows",
@@ -135,7 +136,7 @@
     "wet": {
       "en": {
         "name": "Wet",
-        "definition": "Wet is a water status that increases electric damage, hastens Freeze, and shortens Burn.",
+        "definition": "Wet conducts electricity, hastens Freeze, shortens Burn and reduces control resistance.",
         "aliases": [
           "Wet",
           "wets",
@@ -145,7 +146,7 @@
       },
       "tr": {
         "name": "Islaklık",
-        "definition": "Islaklık, elektrik hasarını artıran, Donmayı hızlandıran ve Yanmayı kısaltan bir su durumudur.",
+        "definition": "Islaklık elektriği iletir, Donmayı hızlandırır, Yanmayı kısaltır ve kontrol direncini azaltır.",
         "aliases": [
           "Islaklık",
           "wets",
@@ -231,7 +232,7 @@
     "blind": {
       "en": {
         "name": "Blind",
-        "definition": "Blind lowers enemy attack accuracy for its duration.",
+        "definition": "Blind lowers accuracy, support power and control resistance, and also applies a small Slow.",
         "aliases": [
           "Blind",
           "blinds",
@@ -241,7 +242,7 @@
       },
       "tr": {
         "name": "Körlük",
-        "definition": "Körlük süresi boyunca düşman saldırılarının isabet oranını düşürür.",
+        "definition": "Körlük isabeti, destek gücünü ve kontrol direncini düşürür; ayrıca küçük bir Yavaşlatma uygular.",
         "aliases": [
           "Körlük",
           "blinds",
@@ -255,7 +256,7 @@
     "stun": {
       "en": {
         "name": "Stun",
-        "definition": "Stun temporarily prevents movement. An ICD can limit repeat applications.",
+        "definition": "Stun temporarily prevents movement. Repeated control builds resistance and can shorten later Stuns.",
         "aliases": [
           "Stun",
           "stuns",
@@ -267,7 +268,7 @@
       },
       "tr": {
         "name": "Sersemletme",
-        "definition": "Sersemletme hareketi geçici olarak durdurur. ICD tekrar uygulamaları sınırlayabilir.",
+        "definition": "Sersemletme hareketi geçici olarak durdurur. Tekrarlanan kontrol direnç biriktirir ve sonraki Sersemletmeleri kısaltabilir.",
         "aliases": [
           "Sersemletme",
           "stuns",
@@ -333,7 +334,7 @@
     "graft": {
       "en": {
         "name": "Graft",
-        "definition": "A Graft connects a picked Donor ability and the donor’s element hit, if it has one, to a Host ability. The Host event delivers their converted effects.",
+        "definition": "A Graft carries one picked Donor ability and its branch into a Host ability. G1 picks trigger the Donor’s full native attack; G2–G5 picks carry only the picked mechanic.",
         "aliases": [
           "Graft",
           "grafts",
@@ -346,7 +347,7 @@
       },
       "tr": {
         "name": "Aşı",
-        "definition": "Aşı, Donörün seçilen yeteneğiyle varsa element vuruşunu Taşıyıcı yeteneğe bağlar. Taşıyıcı olay dönüştürülmüş etkileri uygular.",
+        "definition": "Aşı, seçilen bir Donör yeteneğini ve dalını Taşıyıcı yeteneğe taşır. G1 seçimleri Donörün tam doğal saldırısını tetikler; G2–G5 seçimleri yalnızca seçilen mekaniği taşır.",
         "aliases": [
           "Aşı",
           "grafts",
@@ -363,7 +364,7 @@
     "donor": {
       "en": {
         "name": "Donor",
-        "definition": "A Donor contributes its picked ability, that ability’s branch, and its own grade’s element hit if it has one. Other ability branches return to inventory.",
+        "definition": "A Donor contributes its picked ability and that ability’s branch. A G1 pick also triggers its full natural attack; other branches return to inventory.",
         "aliases": [
           "Donor",
           "donor’s",
@@ -373,7 +374,7 @@
       },
       "tr": {
         "name": "Donör",
-        "definition": "Donör seçilen yeteneğini, o yeteneğin dalını ve varsa kendi kademesindeki element vuruşunu taşır. Diğer yetenek dalları envantere döner.",
+        "definition": "Donör seçilen yeteneğini ve o yeteneğin dalını taşır. G1 seçimi ayrıca tam doğal saldırısını tetikler; diğer dallar envantere döner.",
         "aliases": [
           "Donör",
           "donor’s",
@@ -407,7 +408,7 @@
     "pick": {
       "en": {
         "name": "Pick",
-        "definition": "A Pick chooses one Donor ability for a Graft. The donor’s element hit also travels if present; unpicked branches return to inventory.",
+        "definition": "A Pick chooses one Donor ability. G1 picks carry the full native attack; G2–G5 picks carry only that mechanic. Unpicked branches return to inventory.",
         "aliases": [
           "Pick",
           "picked",
@@ -418,7 +419,7 @@
       },
       "tr": {
         "name": "Seçim",
-        "definition": "Seçim, Aşı için bir Donör yeteneği belirler. Varsa donörün element vuruşu da taşınır; seçilmeyen dallar envantere döner.",
+        "definition": "Seçim bir Donör yeteneği belirler. G1 seçimleri tam doğal saldırıyı taşır; G2–G5 seçimleri yalnızca o mekaniği taşır. Seçilmeyen dallar envantere döner.",
         "aliases": [
           "Seçim",
           "picked",
@@ -461,7 +462,7 @@
     "tier": {
       "en": {
         "name": "Tier",
-        "definition": "Tier is a Passive’s strength level and is separate from rune Grade.",
+        "definition": "Tier is a skill-tree node’s size; it is separate from rune Grade.",
         "aliases": [
           "Tier",
           "T1",
@@ -473,7 +474,7 @@
       },
       "tr": {
         "name": "Kademe",
-        "definition": "Kademe, Pasifin güç seviyesidir ve rün Derecesinden ayrıdır.",
+        "definition": "Kademe, beceri ağacı düğümünün boyutudur; rün Derecesinden ayrıdır.",
         "aliases": [
           "Kademe",
           "T1",
@@ -489,14 +490,14 @@
     "rarity": {
       "en": {
         "name": "Rarity",
-        "definition": "Tower body Rarity determines its rolled attributes and passive slots.",
+        "definition": "Tower body Rarity is fixed for each body; Grade increases its numbers.",
         "aliases": [
           "Rarity"
         ]
       },
       "tr": {
         "name": "Nadirlik",
-        "definition": "Kule gövdesinin Nadirliği, rastgele belirlenen özelliklerini ve pasif yuvalarını belirler.",
+        "definition": "Kule gövdesinin Nadirliği gövdeye göre sabittir; Derece sayılarını artırır.",
         "aliases": [
           "Nadirlik"
         ]
@@ -534,7 +535,7 @@
     },
     "trail": {
       "en": {
-        "name": "Trail",
+        "name": "Fire Trail",
         "definition": "A Trail is a continuous burning strip left as a burning enemy walks. A grafted Trail makes its target leave the same strip while walking. Fire refreshes beneath standing or frozen targets and damages enemies on it.",
         "aliases": [
           "Trail",
@@ -547,7 +548,7 @@
         ]
       },
       "tr": {
-        "name": "İz",
+        "name": "Ateş İzi",
         "definition": "İz, yanan düşman yürüdükçe geride kalan kesintisiz yanan şerittir. Aşılı İz de hedefin yürürken aynı şeridi bırakmasını sağlar. Duran veya donmuş hedefin altındaki ateş yenilenir ve üzerindekilere hasar verir.",
         "aliases": [
           "İz",
@@ -565,7 +566,7 @@
     "summon": {
       "en": {
         "name": "Summon",
-        "definition": "A Summon is a temporary allied entity. A grafted Summon has its own lifetime and per-tower, per-graft ICD.",
+        "definition": "A Summon is a temporary allied entity. A grafted Summon has its own lifetime and appears on each triggering event.",
         "aliases": [
           "Summon",
           "summons",
@@ -575,9 +576,10 @@
         ]
       },
       "tr": {
-        "name": "Çağırma",
-        "definition": "Çağırma geçici bir dost varlık oluşturur. Aşıdan doğan varlığın kendi ömrü ve kule/aşı başına ICD sınırı vardır.",
+        "name": "Çağrı",
+        "definition": "Çağrı geçici bir dost varlıktır. Aşıdan doğan Çağrının kendi ömrü vardır ve her tetikleyen olayda görünür.",
         "aliases": [
+          "Çağrı",
           "Çağırma",
           "summons",
           "summoned",
@@ -643,7 +645,7 @@
     "fragments": {
       "en": {
         "name": "Fragments",
-        "definition": "Fragments are extra hits created by impact-fragment effects, separate from chain bounces and frozen-death shards. Bloom increases each existing propagation count.",
+        "definition": "Fragments are extra hits from impact-fragment effects, separate from chain bounces and frozen-death shards.",
         "aliases": [
           "Fragments",
           "fragment",
@@ -656,7 +658,7 @@
       },
       "tr": {
         "name": "Parçalar",
-        "definition": "Parçalar, Çarpma kaynaklı parça etkilerinin oluşturduğu ek isabetlerdir; sekmelerden ve donmuş ölüm parçalarından ayrıdır. Yayılma, var olan her yayılma sayısını artırır.",
+        "definition": "Parçalar, çarpma parça etkilerinin oluşturduğu ek isabetlerdir; sekmelerden ve donmuş ölüm parçalarından ayrıdır.",
         "aliases": [
           "Parçalar",
           "fragment",
@@ -676,12 +678,10 @@
         "definition": "Threshold is the required amount of a status before its threshold event triggers.",
         "aliases": [
           "Threshold",
-          "cap",
           "maximum intensity",
           "eşiğine",
           "eşikte",
-          "eşiğe",
-          "tavana"
+          "eşiğe"
         ]
       },
       "tr": {
@@ -689,12 +689,10 @@
         "definition": "Eşik, eşik olayının tetiklenmesi için birikmesi gereken durum miktarıdır.",
         "aliases": [
           "Eşik",
-          "cap",
           "maximum intensity",
           "eşiğine",
           "eşikte",
-          "eşiğe",
-          "tavana"
+          "eşiğe"
         ]
       },
       "color": "#F2C14E",
@@ -703,7 +701,7 @@
     "cooldown": {
       "en": {
         "name": "Cooldown (ICD)",
-        "definition": "Cooldown is the minimum time between activations. Graft ICD is shared by that graft node on one tower, across all enemies.",
+        "definition": "Cooldown is the minimum time between activations of the same effect.",
         "aliases": [
           "Cooldown (ICD)",
           "cooldown",
@@ -713,7 +711,7 @@
       },
       "tr": {
         "name": "Bekleme süresi (ICD)",
-        "definition": "Bekleme süresi, tetiklemeler arasındaki en kısa süredir. Aşı ICD sınırı, bir kuledeki aynı aşı düğümü için tüm düşmanlar arasında ortaktır.",
+        "definition": "Bekleme süresi, aynı etkinin tetiklemeleri arasındaki en kısa süredir.",
         "aliases": [
           "Bekleme süresi (ICD)",
           "cooldown",
@@ -767,7 +765,7 @@
     "mana_stone": {
       "en": {
         "name": "Mana stone",
-        "definition": "Mana stone is the currency the merchant accepts for tower bodies, passives, and packs.",
+        "definition": "Mana Stone is the currency used for tower bodies and packs.",
         "aliases": [
           "Mana stone",
           "mana stones",
@@ -777,7 +775,7 @@
       },
       "tr": {
         "name": "Mana taşı",
-        "definition": "Mana taşı, tüccarın kule gövdesi, pasif ve paketler karşılığında kabul ettiği kaynaktır.",
+        "definition": "Mana Taşı, kule gövdeleri ve paketler için kullanılan kaynaktır.",
         "aliases": [
           "Mana taşı",
           "mana stones",
@@ -791,7 +789,7 @@
     "passive": {
       "en": {
         "name": "Passive",
-        "definition": "A Passive is a modifier equipped in a tower passive slot. It changes that tower’s compiled rune program.",
+        "definition": "Passive is a legacy tower modifier; current runs use tower bodies and artifacts.",
         "aliases": [
           "Passive",
           "passives",
@@ -801,7 +799,7 @@
       },
       "tr": {
         "name": "Pasif",
-        "definition": "Pasif, kule pasif yuvasına takılan bir değiştiricidir. Kulenin derlenmiş rün programını etkiler.",
+        "definition": "Pasif, eski bir kule değiştiricisidir; güncel koşularda kule gövdeleri ve eserler kullanılır.",
         "aliases": [
           "Pasif",
           "passives",

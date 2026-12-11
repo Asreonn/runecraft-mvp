@@ -37,6 +37,20 @@ func setup(item: Dictionary, cost: int) -> void:
 func _sync() -> void:
 	if visual == null or hud == null:
 		return
-	var reason: String = "merchant_full" if hud.game.inv_free_slots() < 1 else ("merchant_mana" if hud.game.mana < hud.game.rune_cost(str(node.rune)) else "")
-	var text: String = preload("res://ui/i18n.gd").t("v8_need_more", {"n": ceili(hud.game.rune_cost(str(node.rune)) - hud.game.mana)}) if reason == "merchant_mana" else (preload("res://ui/i18n.gd").t("v8_bag_full") if reason == "merchant_full" else "")
+	var cost: int = hud.game.castle_rune_price(str(node.rune), int(node.get("grade", 1)))
+	var reason: String = "merchant_full" if hud.game.inv_free_slots() < 1 else ("merchant_mana" if hud.game.mana < cost else "")
+	var text: String = preload("res://ui/i18n.gd").t("v8_need_more", {"n": ceili(cost - hud.game.mana)}) if reason == "merchant_mana" else (preload("res://ui/i18n.gd").t("v8_bag_full") if reason == "merchant_full" else "")
 	visual.set_offer_state(false, text)
+
+## D21: show this family at another grade (the card is rebuilt; the price label follows).
+func set_grade(grade: int, cost: int) -> void:
+	if visual != null:
+		remove_child(visual)
+		visual.queue_free()
+	node = {"rune": node.rune, "grade": grade, "grafts": {}}
+	visual = Card.new()
+	visual.setup(node, cost, "mana", true)
+	add_child(visual)
+	visual.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	price_label = visual.price_label
+	_sync()

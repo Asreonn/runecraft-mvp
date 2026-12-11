@@ -52,7 +52,7 @@ func run(g, t) -> void:
 	var stones: int = g.stones
 	var expected: Array = Packs.generate(g, g.seed_value, g.merchants.serial, offer.pack)
 	t.check(g.merchants.buy_offer("castle", "bot_pack") and stones - g.stones == 4, "bot pack pays its offer price")
-	t.check(g.merchants.confirm_pack([0]) and Towers.v2_body_ok(g.armory[0]) and g.armory[0] == expected[0], "escrow delivers the deterministic first option")
+	t.check(g.merchants.confirm_pack([0]) and Towers.v2_body_ok(g.armory[0]) and g.armory[0] == expected[0].merged({"paid": 4}), "escrow delivers the deterministic first option and its cost")
 	t.fill_armory(g, true)
 	var again := {"id": "bot_pack2", "type": "pack", "pack": _pack("tower_any", "small", "common"), "price": 4, "currency": "stones", "sold": false}
 	g.merchants.castle.offers = [again]

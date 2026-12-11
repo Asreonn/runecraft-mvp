@@ -102,7 +102,9 @@
    "clear all",
    "prime",
    "trailing",
-   "haste"
+   "haste",
+   "blessed",
+   "marching"
   ],
   "death": [
    "poof",
@@ -160,7 +162,8 @@
    "bleed tick",
    "charge tick",
    "burn + poison tick",
-   "stun + bleed tick"
+   "stun + bleed tick",
+   "four badges + poison tick"
   ]
  },
  "required_events": {

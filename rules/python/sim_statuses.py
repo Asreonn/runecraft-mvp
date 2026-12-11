@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from resolver import SPEC
+from resolver import ALLY_PAYLOAD, SPEC
 from sim_geometry import focus_prioritize
 import crit  # ST3 critical hits (rules/python/crit.py)
 
@@ -14,13 +14,23 @@ if TYPE_CHECKING:
 INTER = {row["id"]: row for row in SPEC["interactions"]}
 TIME_DOTS = ["burn", "poison", "imprint"]
 DOTS = ["burn", "poison", "bleed", "imprint"]
-ALLY_PAYLOAD = {"Guard", "Intercept", "CadenceRamp"}
 
 
 class CombatStatuses:
     """CombatWorld mixin sharing the world's clock, attribution and event dispatcher."""
 
     HOST_CARRY_PAYLOAD = {"Damage", "ApplyStatus", "ManaSiphon", "ForceMove"}
+
+    @staticmethod
+    def wet_active(e: Enemy, remaining: float = 0.0) -> bool:
+        return any((key[0] == "wet" if isinstance(key, tuple) else key.startswith("wet|"))
+                   and record["left"] > remaining for key, record in e.st.items())
+
+    def spread_wet_head(self, e: Enemy, amount: int) -> bool:
+        if not 0 < e.wet_head < self.wet_head_cap or not self.wet_active(e):
+            return False
+        e.wet_head = min(self.wet_head_cap, e.wet_head + amount)
+        return True
 
     def _watch_death(self, e: Enemy, o, ctx: Ctx):
         key = f"death_watch|t{ctx.tower}|{o.uid}"
@@ -148,9 +158,17 @@ class CombatStatuses:
         if ts:
             self.run_event(ts, e, e.x, self.child_ctx(ctx, ctx.gen, 1.0))
 
-    def _dot_intensify(self, e: Enemy, v: dict, ctx: Ctx):
+    def bleed_max_int(self, v: dict) -> int:
         p = v["op"].params
         mi = int(p.get("max_int", 1))
+        bm = getattr(self, "mods", None)
+        if str(p.get("status", "")) == "bleed" and bm is not None and bm.any("v3_bleed_intensity_add"):
+            mi += int(bm.flat("v3_bleed_intensity_add", {"status": "bleed", "rune": str(getattr(v["op"], "rune", "blood"))}))
+        return max(1, mi)
+
+    def _dot_intensify(self, e: Enemy, v: dict, ctx: Ctx):
+        p = v["op"].params
+        mi = self.bleed_max_int(v)
         if mi > 1:
             was = int(v["int"])
             v["int"] = min(mi, int(v["int"]) + 1)
@@ -163,7 +181,11 @@ class CombatStatuses:
                     self._rupture(e, v, ctx)
         elif float(p.get("rupture", 0)) > 0 and int(p.get("rupture_every", 0)) > 0:
             v["rcount"] = int(v.get("rcount", 0)) + 1
-            if int(v["rcount"]) % int(p["rupture_every"]) == 0:
+            req = int(p["rupture_every"])
+            bm = getattr(self, "mods", None)
+            if bm is not None and bm.any("v3_rupture_threshold_mult"):
+                req = max(1, int(round(bm.value("v3_rupture_threshold_mult", float(req), {"rune": str(getattr(v["op"], "rune", "blood"))}))))
+            if int(v["rcount"]) % req == 0:
                 self._rupture(e, v, ctx)
 
     def _rupture(self, e: Enemy, v: dict, ctx: Ctx):
@@ -188,11 +210,22 @@ class CombatStatuses:
             dur = fire
         if s == "burn" and e.has("wet"):
             dur *= float(INTER["wet_douses_burn"]["effect"]["duration_mult"])
+            if e.wet_head > 0:
+                self.stats["water.head_douse_reset"] = self.stats.get("water.head_douse_reset", 0) + 1
+            e.wet_head = 0
+            e.wet_head_acc = 0.0
             for k in list(e.st.keys()):
                 k_str = k if isinstance(k, str) else "|".join(str(x) for x in k)
                 if k_str.startswith("wet|"):
                     del e.st[k]
         max_st = self.dot_max_stacks(p)
+        bm = getattr(self, "mods", None)
+        if s == "burn" and bm is not None and bm.has_entry("v3_burn_single_stack", {"status": "burn"}):
+            max_st = 1
+        acid_shred = 0.0
+        if s == "poison" and bm is not None and bm.any("v3_poison_acid_shred"):
+            acid_shred = float(bm.flat("v3_poison_acid_shred", {"status": "poison"}))
+        acid_shred = max(acid_shred, float(p.get("acid_shred", 0.0) or 0.0))   # Corrosion (poison G3) on any DoT host
         add = max(1, stacks)
         sm = crit.stack_mult(self, o, ctx) if getattr(self, "crit_on", False) else 1.0      # ST3 this application's crit
         if cur is None:
@@ -202,16 +235,30 @@ class CombatStatuses:
                 "op": canon, "dps": float(p.get("dps", 0.0)), "per_tile": float(p.get("per_tile", 0.0)),
                 "stack_left": timers, "stack_mult": [sm] * n, "stacks": n, "left": dur, "int": 1, "rate": self.tick_rate(ctx.tower, o),
                 "gen": ctx.gen, "tower": ctx.tower, "spread": False, "ticks": 0, "acc": 0.0, "wacc": 0.0,
+                "non_decompressive": ctx.non_decompressive,
                 "last_drop": e.x, "last_drop_t": self.t, "element": self.dot_element(p), "power": 1.0,
                 "propagation_lineage": ctx.propagation_lineage,
+                "acid_shred": acid_shred,
             }
             cur["next"] = self.dot_interval(cur)
             e.st[key] = cur
+            if s == "burn" and float(p.get("trail_dps", 0)) > 0:
+                self.burn_trail_piece(e, cur)        # user 2026-11-24: the trail starts at ignition, no walk needed
+            if s == "poison" and not p.get("v3_trail_child", False) and "V3_POISON_TRAIL" in getattr(self, "artifacts", ()):
+                self.drop_poison_trail(e, cur)
             if (max_st > 1 and self.effects.effective(e, n) >= max_st) or (max_st == 1 and p.get("threshold_modified", False)) or (self.effects.has("L04") and self.effects.effective(e, n) >= max_st and max_st > 1):
                 self._dot_threshold(e, cur, ctx)
             if s == "poison" and "poison.threshold_mark" in self.spec_fx:
                 self.poison_mark(e, cur, max_st)
             return dur
+        if s == "poison" and not p.get("v3_trail_child", False) and cur["op"].params.get("v3_trail_child", False):
+            cur["op"] = canon
+            if "V3_POISON_TRAIL" in getattr(self, "artifacts", ()):
+                self.drop_poison_trail(e, cur)
+        cur["acid_shred"] = max(float(cur.get("acid_shred", 0.0)), acid_shred)
+        if len(cur["stack_left"]) > max_st:
+            cur["stack_left"] = cur["stack_left"][:max_st]
+            cur["stack_mult"] = crit.stack_mults(cur)[:max_st]
         was = len(cur["stack_left"])
         mults = crit.stack_mults(cur)
         for _ in range(add):
@@ -251,14 +298,63 @@ class CombatStatuses:
             self.poison_mark(e, cur, max_st)
         return dur
 
+    def mods_status_params(self, o, p: dict, ctx: Ctx) -> dict:
+        import v3_mods
+        bm = getattr(self, "mods", None)
+        s = str(p.get("status", ""))
+        dock_wet = s == "wet" and v3_mods.has_art(self, "V3_DOCK_MASTER")
+        if (bm is None or not bm.entries) and not dock_wet and not (getattr(self, "crit_on", False) and getattr(ctx, "crit", None) and ctx.crit.get("crit")):
+            return p
+        out = dict(p)
+        c = v3_mods.op_ctx(o, ctx, s in DOTS)
+        c["status"] = s
+        if not c["element"]:
+            c["element"] = self.dot_element(out) if s in DOTS else (
+                "ice" if s in ("cold", "slow") else ("water" if s == "wet" else (
+                "electric" if s in ("charge", "conductive") else ("light" if s in ("blind", "lit") else c["element"])))
+            )
+        if s in DOTS:
+            if bm is not None and bm.any("dot_duration") and "dur" in out:
+                out["dur"] = bm.value("dot_duration", float(out["dur"]), c)
+            if bm is not None and bm.any("dot_max_stacks") and "max_stacks" in out:
+                out["max_stacks"] = max(1, int(round(bm.value("dot_max_stacks", float(out["max_stacks"]), c))))
+        else:
+            if bm is not None and bm.any("status_duration") and "dur" in out:
+                out["dur"] = bm.value("status_duration", float(out["dur"]), c)
+            if "dur" in out and getattr(self, "crit_on", False):
+                out["dur"] *= crit.status_dur_mult(self, o, ctx, s)
+            if dock_wet and "dur" in out:
+                out["dur"] = float(out["dur"]) * v3_mods.v3_artifact_param("V3_DOCK_MASTER", "wet_mult", 2.0)
+        if "pct" in out and bm is not None:
+            pct = float(out["pct"])
+            if bm.any("status_power"):
+                pct = bm.value("status_power", pct, c)
+            if s == "slow" and bm.any("v3_slow_potency"):
+                pct = bm.value("v3_slow_potency", pct, c)
+            elif s == "shred" and bm.any("v3_shred_potency"):
+                pct = bm.value("v3_shred_potency", pct, c)
+            out["pct"] = min(0.85 if s == "slow" else 1.0, max(0.0, pct))
+        if s == "cold" and bm is not None:
+            if bm.any("threshold_reduce") and "threshold" in out:
+                out["threshold"] = max(1, int(out["threshold"]) - int(round(bm.flat("threshold_reduce", c))))
+            if bm.any("v3_cold_stacks_per_hit"):
+                out["per_hit"] = max(1, int(round(bm.value("v3_cold_stacks_per_hit", float(out.get("per_hit", 1)), c))))
+        elif s == "charge" and bm is not None and bm.any("threshold_reduce") and "max" in out:
+            out["max"] = max(1, int(out["max"]) - int(round(bm.flat("threshold_reduce", c))))
+        return out
+
     def apply_status(self, e: Enemy, o, ctx: Ctx, stacks=1):
         if self.shield_delivery(e, ctx):
             self.stats["shield.blocked_status"] = self.stats.get("shield.blocked_status", 0) + 1
             self.stats["shield_blocked_statuses"] = self.stats.get("shield_blocked_statuses", 0) + 1
             return
         o = self.effects.status_op(o, ctx)
-        p = self.effects.status_params(o)
+        p = self.mods_status_params(o, self.effects.status_params(o), ctx)
         s = p["status"]
+        bm = getattr(self, "mods", None)
+        if s == "blind" and bm is not None and bm.has_entry("v3_light_infinite_pierce", {"rune": "light"}):
+            if bm.entry_params("v3_light_infinite_pierce", {"rune": "light"}).get("disable_blind", False):
+                return
         for row in INTER.values():
             if row["on"] == "ApplyStatus:" + s and "pct_mult" in row.get("effect", {}) and self.interaction_target(e, row.get("if_target", "")):
                 p = dict(p, pct=float(p.get("pct", 0.0)) * float(row["effect"]["pct_mult"]))
@@ -293,17 +389,21 @@ class CombatStatuses:
             e.st[key] = {
                 "op": o, "left": app_dur, "prime_bonus": float(p.get("prime_bonus", 0.25)),
                 "consume_on_hit": bool(p.get("consume_on_hit", True)),
-                "element": str(p.get("element", "")), "tower": int(ctx.tower),
+                "element": str(p.get("element", "")), "tower": int(ctx.tower), "t": self.t,
             }
             if o.slots.get("apply"):
                 self.run_event(o.slots["apply"], e, e.x, self.host_ctx(ctx, o))
         elif s in ("slow", "wet", "shred", "blind", "lit", "conductive"):
-            e.st[key] = {
+            rec = {
                 "op": o, "pct": float(p.get("pct", 0.0)), "left": float(p.get("dur", 0.0)),
                 "control_resist_down": float(p.get("control_resist_down", 0.0)),
                 "slow_pct": float(p.get("slow_pct", 0.0)),
                 "support_down": float(p.get("support_down", 0.0)), "tower": ctx.tower
             }
+            if s == "wet" and rec["left"] > 0 and (not e.wet_head or not self.wet_active(e)):
+                e.wet_head = 1
+                e.wet_head_acc = 0.0
+            e.st[key] = rec
             if s == "conductive" and p.get("link_graph", False):
                 graph = self.link_graph.setdefault(ctx.tower, TargetLinkGraph())
                 graph.mark(e, o.uid, self.t + app_dur, float(p.get("link_range", 2.5)))
@@ -384,7 +484,16 @@ class CombatStatuses:
             return
         p = o.params
         rec["count"] += 1
-        if rec["count"] < int(p.get("threshold", 3)):
+        req = max(1, int(p.get("threshold", 3)))
+        bm = getattr(self, "mods", None)
+        if bm is not None and bm.any("threshold_reduce"):
+            reduction = int(bm.flat("threshold_reduce", {"status": "counter", "rune": str(getattr(o, "rune", "")), "element": str(p.get("element", ""))}))
+            if reduction > 0:
+                req = min(req, max(req - reduction, 2))
+        if str(p.get("counter_kind", "")) == "rupture" and bm is not None and bm.any("v3_rupture_threshold_mult"):
+            import math
+            req = max(2, math.floor(req * bm.value("v3_rupture_threshold_mult", 1.0, {"rune": str(getattr(o, "rune", "blood"))}) + 1e-6))
+        if rec["count"] < req:
             return
         rec["count"] = 0
         self.stats["rupture"] = self.stats.get("rupture", 0) + 1
@@ -397,7 +506,7 @@ class CombatStatuses:
     def consume_prime(self, e, element, tower):
         active = [(key, v) for key, v in e.st.items()
                   if isinstance(key, str) and key.startswith("prime|") and v["left"] > 0
-                  and v["element"] == element and v["tower"] == tower]
+                  and v["tower"] == tower and v.get("t", -1e18) < self.t]   # user 2026-11-24: owner only; never in the applying instant
         if not active:
             return 1.0
         key, prime = max(active, key=lambda item: (item[1]["prime_bonus"], item[0]))
@@ -554,6 +663,7 @@ class CombatStatuses:
         child = self.child_ctx(ctx, ctx.gen + 1, float(ctx.power))
         if unit is not None:
             self.stats["relay.unit"] = self.stats.get("relay.unit", 0) + 1
+            pos = unit.get("unit", unit)["x"]
             self.relay_attack(unit, target, ctx)
         elif "network_ttl" in p:
             network = self.relay_targets.setdefault(ctx.tower, {})
@@ -571,7 +681,7 @@ class CombatStatuses:
             self.stats["relay.helper"] = self.stats.get("relay.helper", 0) + 1
             self._deliver_natives(natives, target, ctx)
         if subs and target.alive:
-            self.run_event(subs, target, target.x, child)
+            self.run_event(subs, target, pos, child)
 
     @staticmethod
     def _tick_lifetime(record, dt):

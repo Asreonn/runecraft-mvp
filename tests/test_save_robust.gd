@@ -23,6 +23,23 @@ func run(game, t) -> void:
 	t.check(game.saves.save(path), "save succeeds")
 	t.check(FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".tmp"), "atomic save leaves no .tmp")
 	t.check(game.saves.read(path) != null, "saved file reads back")
+	# S1 (30 Nov): a failed save never replaces the good bytes; a candidate the loader rejects is kept for diagnosis.
+	var good_bytes := FileAccess.get_file_as_bytes(path)
+	for fault in ["encode", "write", "rename"]:
+		game.saves.test_fault = fault
+		game.mana += 1                       # the candidate differs from the file on disk
+		t.check(not game.saves.save(path, true), "save fails on injected %s fault" % fault)
+		t.check(FileAccess.get_file_as_bytes(path) == good_bytes and not FileAccess.file_exists(path + ".tmp"),
+			"%s fault leaves the previous save byte-identical and no .tmp" % fault)
+	game.saves.test_fault = ""
+	t.check(FileAccess.file_exists(path + ".rejected.json"), "the rejected candidate is kept as .rejected.json")
+	t.check(game.saves.read(path) != null, "the previous save still loads after three failed saves")
+	t.check(game.saves.save(path, true) and FileAccess.get_file_as_bytes(path) != good_bytes, "a clean save replaces it again")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path + ".rejected.json"))
+	# autosave rotation only runs after a successful publish: a failing autosave deletes no older snapshot
+	game.saves.test_fault = "rename"
+	t.check(not game.saves.publish(path, game.serialize()), "publish reports the failure to autosave")
+	game.saves.test_fault = ""
 	# no free cell + full inventory + full craft slots: the tower's rune is still kept
 	var d2: Dictionary = good.duplicate(true)
 	d2.towers = [{"cell": [-999, -999], "rune": {"rune": "fire", "grade": 2, "grafts": {}}, "paid": 4}]

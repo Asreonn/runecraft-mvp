@@ -177,3 +177,24 @@ func begin_step() -> void:
 	pass
 func end_step() -> void:
 	pass
+
+# Current soft-core contract layered on the frozen route/clearance scanner.
+# Scan all live bodies. Saturated index cells are a separate conservative policy
+# and are exercised by dedicated fixtures rather than this geometric oracle.
+func swept_clear(e, start: Vector3, finish: Vector3) -> bool:
+	var a := Vector2(start.x, start.z)
+	var b := Vector2(finish.x, finish.z)
+	var movement := b - a
+	for other in game.enemies:
+		if other == e or not other.alive or other.leaked or other.navigation == null:
+			continue
+		var center := Vector2(other.position.x, other.position.z)
+		var core := (radius(e.kind) + radius(other.kind)) * 1.3 - 0.00001
+		if movement.length_squared() > 1e-12 and a.distance_to(center) < core:
+			if movement.dot(center - a) > 0.00001 * movement.length_squared():
+				return false
+		else:
+			var nearest := Geometry2D.get_closest_point_to_segment(center, a, b) if movement.length_squared() > 1e-12 else a
+			if nearest.distance_to(center) < core:
+				return false
+	return true

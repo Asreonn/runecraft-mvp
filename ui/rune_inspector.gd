@@ -4,7 +4,7 @@ extends Control
 ## Craft tab shows abilities + direct donors; this read-only graph shows the whole recipe.
 ## Open: right-click any rune, "Inspect" on the tower card, "Details" in the Craft tab.
 ## Close: ✕, Esc, or a click outside the panel. While open, an invisible catcher blocks the world (no accidental
-## building or selecting) and hotkeys are swallowed except pause / speed; the game is NOT paused (Space pauses as usual).
+## building or selecting) and hotkeys are swallowed except the speed keys; the game is NOT paused (no tactical pause, Model A).
 ## 2026-11-22 (user: "the inspector's rune detail screen was never updated"): Rune Language look — no screen dim, no
 ## moss, no identity sub-line, a dark carved well for the description, and a panel that hugs its content.
 ## The shown rune is re-validated on every game change: if its tower now holds another rune the view follows it;
@@ -47,9 +47,11 @@ func _init(g, h) -> void:
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(veil)
 	panel = Panel.new()
-	panel.add_theme_stylebox_override("panel", UISkin.box("hud8_inspector"))   # thin calm frame like every HUD panel (AN17)
+	panel.add_theme_stylebox_override("panel", preload("res://ui/f2d.gd").box("hudv3.band"))   # HUD v3 granite body (30 Nov: softer, less dense speckle)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(panel)
+	var V3 := preload("res://ui/hudv3_parts.gd")
+	V3.dress(panel, true, 42.0)   # channel stops short of the close key
 	# header: rune on its grade light, name, one line of identity
 	icon_rect = Control.new()
 	icon_rect.custom_minimum_size = Vector2(76, 76)
@@ -62,8 +64,7 @@ func _init(g, h) -> void:
 	subtitle.clip_text = true
 	subtitle.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	panel.add_child(subtitle)
-	close_btn = RU.icon_button("close", Vector2(44, 44), hide_inspector, T.t("close_hint"))
-	panel.add_child(close_btn)
+	close_btn = V3.place_close(panel, hide_inspector, T.t("close_hint"))
 	tree = InspectorGraph.new(game)
 	tree.compact = false
 	tree.picked.connect(func(it): picked_item = it; _show_detail(it))
@@ -71,7 +72,7 @@ func _init(g, h) -> void:
 	panel.add_child(tree)
 	var plaque := PanelContainer.new()
 	plaque.name = "Plaque"
-	plaque.add_theme_stylebox_override("panel", RU.flat_box(RU.WELL, RU.RULE_HI, 4, Vector4(18, 16, 18, 16), 1))   # carved Rune Language well
+	plaque.add_theme_stylebox_override("panel", RU.flat_box(RU.WELL, RU.RULE_HI, 4, Vector4(22, 20, 22, 20), 1))   # carved Rune Language well (30 Nov: more air)
 	panel.add_child(plaque)
 	detail = RichTextLabel.new()
 	detail.bbcode_enabled = true
@@ -86,9 +87,12 @@ func _init(g, h) -> void:
 	detail.theme = no_bar
 	detail.add_theme_font_override("normal_font", S.font("body"))
 	detail.add_theme_font_override("bold_font", S.font("bold"))
-	detail.add_theme_font_size_override("normal_font_size", 15)
-	detail.add_theme_font_size_override("bold_font_size", 16)
-	detail.add_theme_color_override("default_color", S.TEXT_DIM)
+	detail.add_theme_font_size_override("normal_font_size", 16)
+	detail.add_theme_font_size_override("bold_font_size", 17)
+	# 30 Nov (user: "the tip panel's lower part could read better"): open line + paragraph spacing, brighter body
+	detail.add_theme_constant_override("line_separation", 4)
+	detail.add_theme_constant_override("paragraph_separation", 10)
+	detail.add_theme_color_override("default_color", Color("#D9D3C4"))
 	detail.add_theme_constant_override("line_separation", 3)
 	plaque.add_child(detail)
 	hud.tips.bind_keywords(detail)
@@ -107,8 +111,6 @@ func _layout() -> void:
 	title.size = Vector2(w - 220, 40)
 	subtitle.position = Vector2(130, 76)
 	subtitle.size = Vector2(w - 220, 22)
-	close_btn.position = Vector2(w - 82, 32)
-	close_btn.size = Vector2(44, 44)
 	var pw := clampf(w * 0.34, 300.0, 380.0)
 	tree.position = Vector2(30, 120)
 	tree.size = Vector2(w - pw - 64, h - 150)
@@ -141,6 +143,7 @@ func show_rune(n, src := {}) -> void:
 	subtitle.text = game.rl.rune_identity(n.rune)
 	_show_detail(item)
 	icon_rect.queue_redraw()
+	move_to_front()          # user 3 Dec: the inspector must never open under the craft view / tower details
 	if not visible:
 		Motion.restore(self)
 		visible = true
@@ -207,6 +210,6 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if ev is InputEventKey and ev.pressed:
 		if ev.keycode == KEY_ESCAPE:
 			hide_inspector()
-		elif ev.keycode in [KEY_SPACE, KEY_1, KEY_2, KEY_3]:
-			return                             # pause / speed stay available
+		elif ev.keycode in [KEY_1, KEY_2, KEY_3]:
+			return                             # speed keys stay available
 		get_viewport().set_input_as_handled()

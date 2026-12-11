@@ -30,20 +30,26 @@ func _unique(items: Array) -> Array:
 func run(g, t) -> void:
 	t.context = "structures"
 	var c = g.structures
-	t.check(c.data().placeholder and c.data().kinds.size() == 5, "one placeholder data registry holds five structures")
-	var normalized: Dictionary = g.saves.ints(JSON.parse_string('{"paid":true,"item":{"paid":8},"rights":2,"depth":1}'))
-	t.check(normalized.paid is bool and normalized.paid and normalized.item.paid is int and normalized.item.paid == 8 and normalized.rights is int and normalized.depth is int, "JSON normalization preserves structure payment flags and integer item prices/counters")
+	t.check(c.data().placeholder and c.data().kinds.size() == 7, "one placeholder data registry holds seven structures (5 classic + watchtower + forge)")
+	# The save codec normalizes by schema path (REFACTOR-LOAD): a structure state lives at world.content.<id>.
+	var normalized: Dictionary = g.saves.ints(JSON.parse_string('{"world":{"content":{"s1":{"seraph_result":0,"paid":true,"rights":2,"depth":1,"pending":[{"amount":3,"item":{"paid":8,"grade":2}}]}}}}'))
+	var ns: Dictionary = normalized.world.content.s1
+	t.check(ns.paid is bool and ns.paid and ns.pending[0].item.paid is int and ns.pending[0].item.paid == 8 and ns.rights is int and ns.depth is int and ns.pending[0].amount is int, "JSON normalization preserves structure payment flags and integer item prices/counters")
 	var original_chance: float = c.data().seraph.win_chance
 	c.data().seraph.win_chance = 0.25
 	for language in ["en", "tr"]:
 		Session.T.load_lang(language)
-		t.check(c.seraph_text() == Session.T.t("structure_seraph", {"win": 25, "loss": 75}) and not c.seraph_text().contains("{"), "Seraph risk text reads both shares from data: " + language)
+		t.check(c.seraph_text() == Session.T.t("structure_seraph") and not c.seraph_text().contains("%") and not c.seraph_text().contains("{"), "Seraph risk text hides odds: " + language)
 	c.data().seraph.win_chance = original_chance
 	Session.T.load_lang(str(g.settings.lang))
 	t.check(not c.feature_enabled("seraph") and not c.feature_enabled("boss_reveal"), "artifact features are off by default")
 	t.check(g.map.pois.all(func(p): return not p.get("seraph", false)), "default map has no Seraph variants")
-	t.check(not c.after_camp(5) and not c.is_open() and c.meta().bosses.is_empty(), "default boss never opens or consumes reveal cards")
-	t.check(c.data().altar.options == ["blessing"], "altar option list offers only blessing plus curse")
+	# 2026-11-27: the boss may open its relic offer (every camp warlord has one), never reveal cards
+	c.after_camp(5)
+	t.check(not (c.is_open() and str(c.meta().decision.get("mode", "")) == "reveal") and (c.meta().bosses.get("5", {}).get("offers", []) as Array).is_empty(), "default boss never opens or consumes reveal cards")
+	if c.is_open(): c.cancel()
+	c.meta().bosses.clear()
+	t.check(c.data().altar.options == ["blessing", "cleanse"], "altar registry offers blessing and cleansing")
 	t.check(c.data().cave.depth_costs.size() == 10, "cave has ten data depths")
 	for i in range(1, 10): t.check(c.data().cave.depth_costs[i] > c.data().cave.depth_costs[i - 1], "cave price rises at depth %d" % (i + 1))
 	g.campaign.run.modifiers = {"seraph": true, "boss_reveal": true}
@@ -71,6 +77,7 @@ func run(g, t) -> void:
 	t.check(c.meta().decision.offers == offered and g.paused, "pending boss cards survive load without reroll")
 	var target: Dictionary = c.poi(str(offered[0]))
 	t.check(c.choose(0) and g.cell_visible(target.cell), "selected real structure and surroundings reveal")
+	if c.is_open() and str(c.meta().decision.get("mode", "")) == "artifact": c.cancel()     # the camp relic offer follows
 	t.check(not c.after_camp(5), "same boss cannot create another choice")
 	for p in c.hidden_candidates():
 		t.check(str(p.id) not in offered, "previously shown POIs never return to information pool")
@@ -102,7 +109,9 @@ func run(g, t) -> void:
 		if mode == "normal":
 			tribe_game.campaign.run.modifiers.boss_reveal = true
 			for hidden_poi in tribe_c.hidden_candidates(): tribe_game.world_rt.vis.explore(hidden_poi.cell)
-			t.check(not tribe_c.after_camp(10) and not tribe_c.is_open(), "empty real candidate pool opens no boss reveal screen")
+			tribe_c.after_camp(10)
+			t.check(not (tribe_c.is_open() and str(tribe_c.meta().decision.get("mode", "")) == "reveal"), "empty real candidate pool opens no boss reveal screen")
+			if tribe_c.is_open(): tribe_c.cancel()
 		tribe_session.close()
 	# A winning Seraph caravan commits two independent results and survives a reload.
 	var p := _fixture(g, "caravan", true)
@@ -162,6 +171,9 @@ func run(g, t) -> void:
 		var floor: bool = depth + 1 >= c.data().cave.depth_costs.size()
 		c.interact(id)
 		t.check(c.choose(0), "cave depth %d pays" % depth)
+		if floor:
+			var receipt: Array = c.decision_view().get("rewards", [])
+			t.check(receipt.map(func(r): return r.amount) == [5, 17], "last-floor flight receipt contains earlier carried loot")
 		t.check(is_equal_approx(g.mana, mana - cost + (22.0 if floor else 0.0)) and s.depth == depth + 1, "cave depth cost charged once; loot waits in the bag until leaving")
 		c.choose(0)
 		if c.is_open(): t.check(c.cancel(), "cave may leave at depth %d" % (depth + 1))
@@ -225,7 +237,6 @@ func run(g, t) -> void:
 		t.check(c.choose(0), "Seraph altar blessing %d commits" % n)
 		t.check(g.structure_run.curses.size() == n + 1, "each blessing retains its own curse cost")
 		c.choose(0)
-		while c.is_open() and str(c.meta().decision.get("mode", "")) == "artifact": c.cancel()   # blessing earns an artifact offer
 	t.check(g.inventory[0].blessed and g.inventory[1].blessed and g.mana == 1234.0 and g.stones == 123, "altar preserves items/currency and blesses separate runes once")
 	# Restrict inventory curse before any operation could become invalid.
 	g.structure_run.curses = []

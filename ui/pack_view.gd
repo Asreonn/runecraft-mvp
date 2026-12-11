@@ -23,7 +23,7 @@ var card_face: Control
 
 func setup(value: Dictionary, cost: int, counts: Dictionary) -> void:
 	preload("res://ui/rune_ui.gd").attach_button_fx(self)
-	focus_mode = Control.FOCUS_NONE   # mouse cards: never keep keyboard focus (Space must pause, AO8)
+	focus_mode = Control.FOCUS_NONE   # mouse cards: never keep keyboard focus (keys must reach the game, AO8)
 	pack = value.duplicate(true)
 	price = cost
 	shown = int(counts.get("shown", 2))

@@ -180,7 +180,7 @@ static func host_capabilities(spec: Dictionary, host: Dictionary) -> Dictionary:
 		"summon_family": str(sm.family) if sm != null else "",
 		"has_ally_anchor": true,
 		"ally_anchor_kind": "summon" if sm != null else "tower_or_castle",
-		"has_damage": carrier in ["projectile_hit", "impact_hit", "entity_attack", "dot_tick", "impact_area", "field", "retarget", "movement", "threshold", "event"],
+		"has_damage": carrier in ["projectile_hit", "impact_hit", "entity_attack", "dot_tick", "impact_area", "decompression_splash", "field", "retarget", "movement", "threshold", "event"],
 		"has_link_graph": true,
 		"is_repeatable": carrier != "death",
 	}

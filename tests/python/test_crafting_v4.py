@@ -22,6 +22,7 @@ from test_crafting_v4_130_matrix import (
 import resolver
 import rune_modes
 import sim
+import legacy_water
 import sim_geometry
 
 
@@ -48,6 +49,17 @@ class CraftingV4(unittest.TestCase):
         rows, cls.programs = read_matrix()
         cls.rows = {row["id"]: row for row in rows}
 
+    def test_catalog_rejects_unknown_nested_family_and_support_operator(self):
+        spec = deepcopy(resolver.SPEC)
+        watch = spec["runes"]["ice"]["abilities"][3]["graft"]["ops"]["watch"]
+        watch["then"][0]["family"] = "SpawnFragment"
+        with self.assertRaisesRegex(resolver.RecipeError, r"catalog: ice\.ice_shards\.graft\.ops\.watch\.then\[0\].*SpawnFragment"):
+            resolver.compile_recipe("ice5", spec)
+        spec = deepcopy(resolver.SPEC)
+        spec["runes"]["ice"]["abilities"][0]["v4"]["operator"] = "InvokeNativeAtack"
+        with self.assertRaisesRegex(resolver.RecipeError, r"UNRESOLVED_SUPPORT_PROJECTION ice\.ice_hit.*InvokeNativeAtack"):
+            resolver.compile_recipe("fire2{fire_hit:[ice1:ice_hit]}", spec)
+
     def test_t01_fusion_has_no_donor_attack_or_element(self):
         world = controlled_world([6.0, 6.4, 6.82])
         cast(world, self.programs["F083"])
@@ -65,6 +77,7 @@ class CraftingV4(unittest.TestCase):
         program = resolver.compile_recipe("electric1{electric_hit:[water2:wet]}")
         cast(world, program)
         first_hit = world.damage_real
+        world.t += 0.05                       # the next attack (a prime is never consumed in its own instant)
         cast(world, program)
         self.assertAlmostEqual(world.damage_real - first_hit, first_hit * 1.25)
         self.assertEqual(stat(world, "prime.consume"), 1)
@@ -509,13 +522,13 @@ class CombatParityRegressions(unittest.TestCase):
 
     def test_backflow_replays_damage_once_on_hit_and_on_tick(self):
         direct = controlled_world([6.0])
-        cast(direct, resolver.compile_recipe("fire1{fire_hit:[water4:backflow]}"))
+        cast(direct, legacy_water.compile_recipe("fire1{fire_hit:[water4:backflow]}"))
         self.assertAlmostEqual(direct.damage_real, 8.0)
         direct.advance(0.95, dt=0.05)
         self.assertAlmostEqual(direct.damage_real, 10.8)
         self.assertEqual(stat(direct, "replay.fire"), 1)
         plain, replay = (controlled_world([6.0]) for _ in range(2))
-        replay_prog = resolver.compile_recipe("poison1{poison_tick:[water4:backflow]}")
+        replay_prog = legacy_water.compile_recipe("poison1{poison_tick:[water4:backflow]}")
         replay_op = next(o for o in resolver._walk(replay_prog.ops) if o.family == "Replay")
         replay_mult = float(replay_op.params["frac"]) * float(replay_op.params.get("scale", 1.0))
         cast(plain, resolver.compile_recipe("poison1"))
@@ -582,6 +595,7 @@ class CombatParityRegressions(unittest.TestCase):
         self.assertAlmostEqual(world.control_dur(target, 0.2), 0.2)
 
     def test_prime_matches_owner_and_element_and_dispatches_apply_slot(self):
+        # 2026-11-24: a grafted wet keeps its own element; the prime is owner-matched only (any element of the owner).
         world = controlled_world([6.0])
         program = resolver.compile_recipe(
             "electric1{electric_hit:[water2:wet{wet:[fire1:fire_hit]}]}"
@@ -591,13 +605,15 @@ class CombatParityRegressions(unittest.TestCase):
         self.assertGreater(stat(world, "native_attack.invoke"), 0)
         self.assertTrue(target.has("prime"))
 
-        for tower, element in ((1, "electric"), (-100, "physical"), (1, "physical")):
+        self.assertEqual(next(v for k, v in target.st.items() if isinstance(k, str) and k.startswith("prime|"))["element"], "water")
+        for tower, element in ((1, "electric"), (1, "physical"), (1, "water")):
             before = world.damage_real
             send(world, [op("probe", "Damage", amount=4, element=element)], tower=tower)
             self.assertAlmostEqual(world.damage_real - before, 4.0)
             self.assertTrue(target.has("prime"))
         before = world.damage_real
-        send(world, [op("probe", "Damage", amount=4, element="electric")])
+        world.t += 0.05
+        send(world, [op("probe", "Damage", amount=4, element="physical")])
         self.assertAlmostEqual(world.damage_real - before, 5.0)
         self.assertFalse(target.has("prime"))
 

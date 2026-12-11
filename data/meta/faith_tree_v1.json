@@ -1,0 +1,4746 @@
+{
+ "version": 2,
+ "doc": "Run v3 Faith Tree (docs/design/run_v3/TREE.md, BALANCE.md §7, SKILL_TREE_V4.md §2).",
+ "root": "ROOT",
+ "layout": {
+  "style": "world_tree",
+  "node_radius": 22,
+  "label_size": [
+   120,
+   18
+  ],
+  "label_gap": 4,
+  "doc": "tools/faith_tree_build.py (Claude 2026-12-08, roots v3 2026-12-09)"
+ },
+ "nodes": [
+  {
+   "id": "ROOT",
+   "kind": "root",
+   "ranks": 1,
+   "cost": 0,
+   "edges": [],
+   "pos": [
+    0,
+    0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "cap",
+    "value": {
+     "max_rune_grade": 3,
+     "max_graft_depth": 1
+    }
+   },
+   "start_open": true,
+   "name_key": "ft_ROOT",
+   "region": "root",
+   "arm": "core",
+   "icon": "ui:hammer"
+  },
+  {
+   "id": "CRAFT_L1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "ROOT"
+   ],
+   "pos": [
+    -300.0,
+    0.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_combine_fee",
+     "kind": "inc",
+     "per_rank": -0.04
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_CRAFT_L1",
+   "region": "craft",
+   "arm": "craft_left",
+   "icon": "ui:hammer"
+  },
+  {
+   "id": "CRAFT_L2",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "CRAFT_L1"
+   ],
+   "pos": [
+    -510.0,
+    0.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "cap",
+    "value": {
+     "max_rune_grade": 4
+    }
+   },
+   "start_open": false,
+   "name_key": "ft_CRAFT_L2",
+   "region": "craft",
+   "arm": "craft_left",
+   "mechanic_cost": 1,
+   "icon": "ui:hammer"
+  },
+  {
+   "id": "CRAFT_L3",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "CRAFT_L2"
+   ],
+   "pos": [
+    -720.0,
+    0.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_graft_fee",
+     "kind": "inc",
+     "per_rank": -0.03
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_CRAFT_L3",
+   "region": "craft",
+   "arm": "craft_left",
+   "icon": "ui:hammer"
+  },
+  {
+   "id": "CRAFT_L4",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "CRAFT_L3"
+   ],
+   "pos": [
+    -930.0,
+    0.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "cap",
+    "value": {
+     "max_rune_grade": 5
+    }
+   },
+   "start_open": false,
+   "name_key": "ft_CRAFT_L4",
+   "region": "craft",
+   "arm": "craft_left",
+   "mechanic_cost": 1,
+   "icon": "ui:hammer"
+  },
+  {
+   "id": "CRAFT_R1",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "ROOT"
+   ],
+   "pos": [
+    300.0,
+    0.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "cap",
+    "value": {
+     "max_graft_depth": 2
+    }
+   },
+   "start_open": false,
+   "name_key": "ft_CRAFT_R1",
+   "region": "craft",
+   "arm": "craft_right",
+   "mechanic_cost": 1,
+   "icon": "ui:hammer"
+  },
+  {
+   "id": "CRAFT_R2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "CRAFT_R1"
+   ],
+   "pos": [
+    510.0,
+    0.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_body_combine_fee",
+     "kind": "inc",
+     "per_rank": -0.04
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_CRAFT_R2",
+   "region": "craft",
+   "arm": "craft_right",
+   "icon": "ui:hammer"
+  },
+  {
+   "id": "CRAFT_R3",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "CRAFT_R2"
+   ],
+   "pos": [
+    720.0,
+    0.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "cap",
+    "value": {
+     "max_body_grade": 3
+    }
+   },
+   "start_open": false,
+   "name_key": "ft_CRAFT_R3",
+   "region": "craft",
+   "arm": "craft_right",
+   "mechanic_cost": 1,
+   "icon": "ui:hammer"
+  },
+  {
+   "id": "CRAFT_R4",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "CRAFT_R3"
+   ],
+   "pos": [
+    930.0,
+    0.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "cap",
+    "value": {
+     "max_graft_depth": 3
+    }
+   },
+   "start_open": false,
+   "name_key": "ft_CRAFT_R4",
+   "region": "craft",
+   "arm": "craft_right",
+   "mechanic_cost": 1,
+   "icon": "ui:hammer"
+  },
+  {
+   "id": "FIRE_ROOT",
+   "kind": "root",
+   "ranks": 1,
+   "cost": 0,
+   "edges": [
+    "ROOT"
+   ],
+   "pos": [
+    -1440.0,
+    -495.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "fire"
+   },
+   "start_open": true,
+   "name_key": "ft_FIRE_ROOT",
+   "region": "rune_inner",
+   "arm": "fire",
+   "icon": "rune:fire"
+  },
+  {
+   "id": "FIRE_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "FIRE_ROOT"
+   ],
+   "pos": [
+    -1267.5,
+    -720.0
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "dot": true,
+      "status": "burn"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_FIRE_K1",
+   "region": "rune_inner",
+   "arm": "fire",
+   "icon": "ability:fire_hit"
+  },
+  {
+   "id": "FIRE_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "FIRE_ROOT"
+   ],
+   "pos": [
+    -1612.5,
+    -720.0
+   ],
+   "effects": [
+    {
+     "stat": "dot_duration",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "status": "burn"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_FIRE_K2",
+   "region": "rune_inner",
+   "arm": "fire",
+   "icon": "ability:burn"
+  },
+  {
+   "id": "FIRE_K3",
+   "kind": "small",
+   "ranks": 2,
+   "cost": [
+    25,
+    35
+   ],
+   "edges": [
+    "FIRE_K2"
+   ],
+   "pos": [
+    -1680.0,
+    -945.0
+   ],
+   "effects": [
+    {
+     "stat": "dot_max_stacks",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "status": "burn"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_FIRE_K3",
+   "region": "rune_inner",
+   "arm": "fire",
+   "icon": "ability:intensity"
+  },
+  {
+   "id": "FIRE_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "FIRE_K1"
+   ],
+   "pos": [
+    -1200.0,
+    -945.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_burn_death_splash",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "status": "burn"
+     },
+     "params": {
+      "radius_tiles": 1.0,
+      "stacks": 2
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_FIRE_N1",
+   "region": "rune_inner",
+   "arm": "fire",
+   "icon": "ability:ember_splash"
+  },
+  {
+   "id": "FIRE_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "FIRE_K3"
+   ],
+   "pos": [
+    -1702.5,
+    -1170.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_burn_single_stack",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "status": "burn"
+     },
+     "params": {
+      "max_stacks": 1
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": 1.5,
+     "filter": {
+      "dot": true,
+      "status": "burn"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_FIRE_KEY",
+   "region": "rune_inner",
+   "arm": "fire",
+   "icon": "ability:heat_wave"
+  },
+  {
+   "id": "ICE_ROOT",
+   "kind": "root",
+   "ranks": 1,
+   "cost": 0,
+   "edges": [
+    "ROOT"
+   ],
+   "pos": [
+    -480.0,
+    -495.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "ice"
+   },
+   "start_open": true,
+   "name_key": "ft_ICE_ROOT",
+   "region": "rune_inner",
+   "arm": "ice",
+   "icon": "rune:ice"
+  },
+  {
+   "id": "ICE_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "ICE_ROOT"
+   ],
+   "pos": [
+    -652.5,
+    -720.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_slow_potency",
+     "kind": "inc",
+     "per_rank": 0.03,
+     "filter": {
+      "status": "slow"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_ICE_K1",
+   "region": "rune_inner",
+   "arm": "ice",
+   "icon": "ability:chill"
+  },
+  {
+   "id": "ICE_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "ICE_ROOT"
+   ],
+   "pos": [
+    -307.5,
+    -720.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_freeze_duration",
+     "kind": "inc",
+     "per_rank": 0.08,
+     "filter": {
+      "element": "ice"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_ICE_K2",
+   "region": "rune_inner",
+   "arm": "ice",
+   "icon": "ability:freeze"
+  },
+  {
+   "id": "ICE_K3",
+   "kind": "small",
+   "ranks": 1,
+   "cost": [
+    25
+   ],
+   "edges": [
+    "ICE_K2"
+   ],
+   "pos": [
+    -240.0,
+    -945.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_cold_stacks_per_hit",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "status": "cold"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_ICE_K3",
+   "region": "rune_inner",
+   "arm": "ice",
+   "icon": "ability:crystallize"
+  },
+  {
+   "id": "ICE_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "ICE_K1"
+   ],
+   "pos": [
+    -720.0,
+    -945.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_frozen_death_shards",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "element": "ice"
+     },
+     "params": {
+      "count": 3,
+      "hit_mult": 0.5
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_ICE_N1",
+   "region": "rune_inner",
+   "arm": "ice",
+   "icon": "ability:ice_shards"
+  },
+  {
+   "id": "ICE_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "ICE_K3"
+   ],
+   "pos": [
+    -217.5,
+    -1170.0
+   ],
+   "effects": [
+    {
+     "stat": "threshold_reduce",
+     "kind": "flat",
+     "per_rank": 3,
+     "filter": {
+      "status": "cold"
+     }
+    },
+    {
+     "stat": "v3_freeze_duration",
+     "kind": "more",
+     "per_rank": -0.5,
+     "filter": {
+      "element": "ice"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_ICE_KEY",
+   "region": "rune_inner",
+   "arm": "ice",
+   "icon": "ability:frost_nova"
+  },
+  {
+   "id": "WATER_ROOT",
+   "kind": "root",
+   "ranks": 1,
+   "cost": 0,
+   "edges": [
+    "ROOT"
+   ],
+   "pos": [
+    480.0,
+    -495.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "water"
+   },
+   "start_open": true,
+   "name_key": "ft_WATER_ROOT",
+   "region": "rune_inner",
+   "arm": "water",
+   "icon": "rune:water"
+  },
+  {
+   "id": "WATER_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "WATER_ROOT"
+   ],
+   "pos": [
+    307.5,
+    -720.0
+   ],
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "per_rank": 0.08,
+     "filter": {
+      "status": "wet"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_WATER_K1",
+   "region": "rune_inner",
+   "arm": "water",
+   "icon": "ability:wet"
+  },
+  {
+   "id": "WATER_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "WATER_ROOT"
+   ],
+   "pos": [
+    652.5,
+    -720.0
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "water",
+      "dot": false
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_WATER_K2",
+   "region": "rune_inner",
+   "arm": "water",
+   "icon": "ability:water_hit"
+  },
+  {
+   "id": "WATER_K3",
+   "kind": "small",
+   "ranks": 2,
+   "cost": [
+    25,
+    35
+   ],
+   "edges": [
+    "WATER_K1"
+   ],
+   "pos": [
+    240.0,
+    -945.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_hydrostatic_head_damage",
+     "kind": "inc",
+     "per_rank": 0.15,
+     "filter": {
+      "rune": "water"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_WATER_K3",
+   "region": "rune_inner",
+   "arm": "water",
+   "icon": "ability:hydrostatic_head"
+  },
+  {
+   "id": "WATER_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "WATER_K2"
+   ],
+   "pos": [
+    720.0,
+    -945.0
+   ],
+   "effects": [
+    {
+     "stat": "area_radius",
+     "kind": "more",
+     "per_rank": 0.4,
+     "filter": {
+      "rune": "water"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_WATER_N1",
+   "region": "rune_inner",
+   "arm": "water",
+   "icon": "ability:splash"
+  },
+  {
+   "id": "WATER_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "WATER_K3"
+   ],
+   "pos": [
+    217.5,
+    -1170.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_water_flood_trail",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "water"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": -0.4,
+     "filter": {
+      "rune": "water"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_WATER_KEY",
+   "region": "rune_inner",
+   "arm": "water",
+   "icon": "ability:countercurrent"
+  },
+  {
+   "id": "ELECTRIC_ROOT",
+   "kind": "root",
+   "ranks": 1,
+   "cost": 0,
+   "edges": [
+    "ROOT"
+   ],
+   "pos": [
+    1440.0,
+    -495.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "electric"
+   },
+   "start_open": true,
+   "name_key": "ft_ELECTRIC_ROOT",
+   "region": "rune_inner",
+   "arm": "electric",
+   "icon": "rune:electric"
+  },
+  {
+   "id": "ELECTRIC_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "ELECTRIC_ROOT"
+   ],
+   "pos": [
+    1267.5,
+    -720.0
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "element": "electric",
+      "dot": false
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_ELECTRIC_K1",
+   "region": "rune_inner",
+   "arm": "electric",
+   "icon": "ability:electric_hit"
+  },
+  {
+   "id": "ELECTRIC_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "ELECTRIC_ROOT"
+   ],
+   "pos": [
+    1612.5,
+    -720.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_chain_hop_power",
+     "kind": "inc",
+     "per_rank": 0.04,
+     "filter": {
+      "element": "electric"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_ELECTRIC_K2",
+   "region": "rune_inner",
+   "arm": "electric",
+   "icon": "ability:chain"
+  },
+  {
+   "id": "ELECTRIC_K3",
+   "kind": "small",
+   "ranks": 2,
+   "cost": [
+    25,
+    35
+   ],
+   "edges": [
+    "ELECTRIC_K2"
+   ],
+   "pos": [
+    1680.0,
+    -945.0
+   ],
+   "effects": [
+    {
+     "stat": "chain_bounces",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_ELECTRIC_K3",
+   "region": "rune_inner",
+   "arm": "electric",
+   "icon": "ability:fork_arc"
+  },
+  {
+   "id": "ELECTRIC_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "ELECTRIC_K1"
+   ],
+   "pos": [
+    1200.0,
+    -945.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_chain_first_fork",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "element": "electric"
+     },
+     "params": {
+      "targets": 2
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_ELECTRIC_N1",
+   "region": "rune_inner",
+   "arm": "electric",
+   "icon": "ability:confluence"
+  },
+  {
+   "id": "ELECTRIC_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "ELECTRIC_K3"
+   ],
+   "pos": [
+    1702.5,
+    -1170.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_chain_bounces_mult",
+     "kind": "more",
+     "per_rank": 1.0
+    },
+    {
+     "stat": "v3_chain_hop_power",
+     "kind": "more",
+     "per_rank": -0.3
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_ELECTRIC_KEY",
+   "region": "rune_inner",
+   "arm": "electric",
+   "icon": "ability:overload"
+  },
+  {
+   "id": "AXIS_TICK_E1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "FIRE_K2"
+   ],
+   "pos": [
+    -1920.0,
+    -780.0
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.04,
+     "filter": {
+      "dot": true
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_AXIS_TICK_E1",
+   "region": "rune_axis",
+   "arm": "axis_tick",
+   "icon": "ability:poison_tick"
+  },
+  {
+   "id": "AXIS_TICK_E2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "AXIS_TICK_E1"
+   ],
+   "pos": [
+    -1920.0,
+    -1035.0
+   ],
+   "effects": [
+    {
+     "stat": "dot_duration",
+     "kind": "inc",
+     "per_rank": 0.05
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_AXIS_TICK_E2",
+   "region": "rune_axis",
+   "arm": "axis_tick",
+   "icon": "ability:toxic_stack"
+  },
+  {
+   "id": "AXIS_AREA_E1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "FIRE_K1",
+    "ICE_K1"
+   ],
+   "pos": [
+    -960.0,
+    -780.0
+   ],
+   "effects": [
+    {
+     "stat": "area_radius",
+     "kind": "inc",
+     "per_rank": 0.04
+    },
+    {
+     "stat": "field_radius",
+     "kind": "inc",
+     "per_rank": 0.04
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_AXIS_AREA_E1",
+   "region": "rune_axis",
+   "arm": "axis_area",
+   "icon": "ability:pressure_wave"
+  },
+  {
+   "id": "AXIS_AREA_E2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "AXIS_AREA_E1"
+   ],
+   "pos": [
+    -960.0,
+    -1035.0
+   ],
+   "effects": [
+    {
+     "stat": "field_duration",
+     "kind": "inc",
+     "per_rank": 0.05
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_AXIS_AREA_E2",
+   "region": "rune_axis",
+   "arm": "axis_area",
+   "icon": "ability:meteor_area"
+  },
+  {
+   "id": "AXIS_CONTROL_E1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "ICE_K2",
+    "WATER_K1"
+   ],
+   "pos": [
+    0.0,
+    -780.0
+   ],
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "per_rank": 0.04
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_AXIS_CONTROL_E1",
+   "region": "rune_axis",
+   "arm": "axis_control",
+   "icon": "ability:concussion"
+  },
+  {
+   "id": "AXIS_CONTROL_E2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "AXIS_CONTROL_E1"
+   ],
+   "pos": [
+    0.0,
+    -1035.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_slow_potency",
+     "kind": "inc",
+     "per_rank": 0.03,
+     "filter": {
+      "status": "slow"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_AXIS_CONTROL_E2",
+   "region": "rune_axis",
+   "arm": "axis_control",
+   "icon": "ability:chill"
+  },
+  {
+   "id": "AXIS_CONDUCT_E1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "WATER_K2",
+    "ELECTRIC_K1"
+   ],
+   "pos": [
+    960.0,
+    -780.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_electric_vs_wet_damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "element": "electric"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_AXIS_CONDUCT_E1",
+   "region": "rune_axis",
+   "arm": "axis_conduct",
+   "icon": "ability:conductive"
+  },
+  {
+   "id": "AXIS_CONDUCT_E2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "AXIS_CONDUCT_E1"
+   ],
+   "pos": [
+    960.0,
+    -1035.0
+   ],
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "per_rank": 0.08,
+     "filter": {
+      "status": "conductive"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_AXIS_CONDUCT_E2",
+   "region": "rune_axis",
+   "arm": "axis_conduct",
+   "icon": "ability:wet"
+  },
+  {
+   "id": "AXIS_CHAIN_E1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "ELECTRIC_K2"
+   ],
+   "pos": [
+    1920.0,
+    -780.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_chain_pierce_power",
+     "kind": "inc",
+     "per_rank": 0.04
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_AXIS_CHAIN_E1",
+   "region": "rune_axis",
+   "arm": "axis_chain",
+   "icon": "ability:pierce"
+  },
+  {
+   "id": "AXIS_CHAIN_E2",
+   "kind": "small",
+   "ranks": 2,
+   "cost": [
+    25,
+    35
+   ],
+   "edges": [
+    "AXIS_CHAIN_E1"
+   ],
+   "pos": [
+    1920.0,
+    -1035.0
+   ],
+   "effects": [
+    {
+     "stat": "body_targets",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "mechanic": [
+       "pierce"
+      ]
+     }
+    },
+    {
+     "stat": "v3_rune_pierce_targets",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_AXIS_CHAIN_E2",
+   "region": "rune_axis",
+   "arm": "axis_chain",
+   "icon": "ability:fork_arc"
+  },
+  {
+   "id": "BLOOD_M",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "AXIS_TICK_E2"
+   ],
+   "pos": [
+    -2160.0,
+    -1425.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "blood"
+   },
+   "start_open": false,
+   "name_key": "ft_BLOOD_M",
+   "region": "rune_outer",
+   "arm": "blood",
+   "mechanic_cost": 1,
+   "icon": "rune:blood"
+  },
+  {
+   "id": "BLOOD_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "BLOOD_M"
+   ],
+   "pos": [
+    -2265.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "dot": true,
+      "status": "bleed"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_BLOOD_K1",
+   "region": "rune_outer",
+   "arm": "blood",
+   "icon": "ability:bleed"
+  },
+  {
+   "id": "BLOOD_K2",
+   "kind": "small",
+   "ranks": 2,
+   "cost": [
+    25,
+    35
+   ],
+   "edges": [
+    "BLOOD_M"
+   ],
+   "pos": [
+    -2055.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_bleed_intensity_add",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "status": "bleed"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_BLOOD_K2",
+   "region": "rune_outer",
+   "arm": "blood",
+   "icon": "ability:open_wound"
+  },
+  {
+   "id": "BLOOD_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "BLOOD_K1"
+   ],
+   "pos": [
+    -2280.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_rupture_threshold_mult",
+     "kind": "more",
+     "per_rank": -0.25,
+     "filter": {
+      "rune": "blood"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_BLOOD_N1",
+   "region": "rune_outer",
+   "arm": "blood",
+   "icon": "ability:rupture"
+  },
+  {
+   "id": "BLOOD_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "BLOOD_K2"
+   ],
+   "pos": [
+    -2040.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_bleed_move_only",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "status": "bleed"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": 1.0,
+     "filter": {
+      "dot": true,
+      "status": "bleed"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_BLOOD_KEY",
+   "region": "rune_outer",
+   "arm": "blood",
+   "icon": "ability:arterial_link"
+  },
+  {
+   "id": "POISON_M",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "AXIS_TICK_E2"
+   ],
+   "pos": [
+    -1680.0,
+    -1425.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "poison"
+   },
+   "start_open": false,
+   "name_key": "ft_POISON_M",
+   "region": "rune_outer",
+   "arm": "poison",
+   "mechanic_cost": 1,
+   "icon": "rune:poison"
+  },
+  {
+   "id": "POISON_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "POISON_M"
+   ],
+   "pos": [
+    -1785.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "dot": true,
+      "status": "poison"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_POISON_K1",
+   "region": "rune_outer",
+   "arm": "poison",
+   "icon": "ability:poison_tick"
+  },
+  {
+   "id": "POISON_K2",
+   "kind": "small",
+   "ranks": 2,
+   "cost": [
+    25,
+    35
+   ],
+   "edges": [
+    "POISON_M"
+   ],
+   "pos": [
+    -1575.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "dot_max_stacks",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "status": "poison"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_POISON_K2",
+   "region": "rune_outer",
+   "arm": "poison",
+   "icon": "ability:toxic_stack"
+  },
+  {
+   "id": "POISON_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "POISON_K1"
+   ],
+   "pos": [
+    -1800.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "effect_flag",
+     "kind": "flag",
+     "value": "poison.plague",
+     "per_rank": 1,
+     "params": {
+      "targets": 2
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_POISON_N1",
+   "region": "rune_outer",
+   "arm": "poison",
+   "icon": "ability:contagion"
+  },
+  {
+   "id": "POISON_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "POISON_K2"
+   ],
+   "pos": [
+    -1560.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_poison_acid_shred",
+     "kind": "flat",
+     "per_rank": 0.02,
+     "filter": {
+      "status": "poison"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": -0.3,
+     "filter": {
+      "dot": true,
+      "status": "poison"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_POISON_KEY",
+   "region": "rune_outer",
+   "arm": "poison",
+   "icon": "ability:resistant_toxin"
+  },
+  {
+   "id": "VOLCANO_M",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "AXIS_AREA_E2"
+   ],
+   "pos": [
+    -1200.0,
+    -1425.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "volcano"
+   },
+   "start_open": false,
+   "name_key": "ft_VOLCANO_M",
+   "region": "rune_outer",
+   "arm": "volcano",
+   "mechanic_cost": 1,
+   "icon": "rune:volcano"
+  },
+  {
+   "id": "VOLCANO_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "VOLCANO_M"
+   ],
+   "pos": [
+    -1305.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "field_duration",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "volcano"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_VOLCANO_K1",
+   "region": "rune_outer",
+   "arm": "volcano",
+   "icon": "ability:lava_pool"
+  },
+  {
+   "id": "VOLCANO_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "VOLCANO_M"
+   ],
+   "pos": [
+    -1095.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "volcano"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_VOLCANO_K2",
+   "region": "rune_outer",
+   "arm": "volcano",
+   "icon": "ability:lava_blob"
+  },
+  {
+   "id": "VOLCANO_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "VOLCANO_K1"
+   ],
+   "pos": [
+    -1320.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_volcano_extra_splash",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "rune": "volcano"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_VOLCANO_N1",
+   "region": "rune_outer",
+   "arm": "volcano",
+   "icon": "ability:wide_eruption"
+  },
+  {
+   "id": "VOLCANO_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "VOLCANO_K2"
+   ],
+   "pos": [
+    -1080.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_volcano_permanent",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "volcano"
+     },
+     "params": {
+      "period_mult": 2.0
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_VOLCANO_KEY",
+   "region": "rune_outer",
+   "arm": "volcano",
+   "icon": "ability:heating_crater"
+  },
+  {
+   "id": "METEOR_M",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "AXIS_AREA_E2"
+   ],
+   "pos": [
+    -720.0,
+    -1425.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "meteor"
+   },
+   "start_open": false,
+   "name_key": "ft_METEOR_M",
+   "region": "rune_outer",
+   "arm": "meteor",
+   "mechanic_cost": 1,
+   "icon": "rune:meteor"
+  },
+  {
+   "id": "METEOR_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "METEOR_M"
+   ],
+   "pos": [
+    -825.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_summon_period",
+     "kind": "inc",
+     "per_rank": -0.04,
+     "filter": {
+      "rune": "meteor"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_METEOR_K1",
+   "region": "rune_outer",
+   "arm": "meteor",
+   "icon": "ability:meteor_shower"
+  },
+  {
+   "id": "METEOR_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "METEOR_M"
+   ],
+   "pos": [
+    -615.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "area_radius",
+     "kind": "inc",
+     "per_rank": 0.05,
+     "filter": {
+      "rune": "meteor"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_METEOR_K2",
+   "region": "rune_outer",
+   "arm": "meteor",
+   "icon": "ability:meteor_area"
+  },
+  {
+   "id": "METEOR_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "METEOR_K1"
+   ],
+   "pos": [
+    -840.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_meteor_aftershock_ring",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "meteor"
+     },
+     "params": {
+      "delay_s": 1.0,
+      "dmg_mult": 0.5
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_METEOR_N1",
+   "region": "rune_outer",
+   "arm": "meteor",
+   "icon": "ability:aftershock"
+  },
+  {
+   "id": "METEOR_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "METEOR_K2"
+   ],
+   "pos": [
+    -600.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_meteor_densest_target",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "meteor"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": 0.6,
+     "filter": {
+      "rune": "meteor"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_METEOR_KEY",
+   "region": "rune_outer",
+   "arm": "meteor",
+   "icon": "ability:meteor_strike"
+  },
+  {
+   "id": "GOLEM_M",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "AXIS_CONTROL_E2"
+   ],
+   "pos": [
+    -240.0,
+    -1425.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "golem"
+   },
+   "start_open": false,
+   "name_key": "ft_GOLEM_M",
+   "region": "rune_outer",
+   "arm": "golem",
+   "mechanic_cost": 1,
+   "icon": "rune:golem"
+  },
+  {
+   "id": "GOLEM_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "GOLEM_M"
+   ],
+   "pos": [
+    -345.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_golem_hp",
+     "kind": "inc",
+     "per_rank": 0.1,
+     "filter": {
+      "rune": "golem"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_GOLEM_K1",
+   "region": "rune_outer",
+   "arm": "golem",
+   "icon": "ability:stone_skin"
+  },
+  {
+   "id": "GOLEM_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "GOLEM_M"
+   ],
+   "pos": [
+    -135.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "golem"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_GOLEM_K2",
+   "region": "rune_outer",
+   "arm": "golem",
+   "icon": "ability:golem_punch"
+  },
+  {
+   "id": "GOLEM_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "GOLEM_K1"
+   ],
+   "pos": [
+    -360.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_golem_quake_step",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "golem"
+     },
+     "params": {
+      "every_steps": 3,
+      "radius_tiles": 1.2
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_GOLEM_N1",
+   "region": "rune_outer",
+   "arm": "golem",
+   "icon": "ability:quake_step"
+  },
+  {
+   "id": "GOLEM_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "GOLEM_K2"
+   ],
+   "pos": [
+    -120.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_golem_block_path",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "golem"
+     }
+    },
+    {
+     "stat": "v3_golem_hp",
+     "kind": "more",
+     "per_rank": 2.0,
+     "filter": {
+      "rune": "golem"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": -0.6,
+     "filter": {
+      "rune": "golem"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_GOLEM_KEY",
+   "region": "rune_outer",
+   "arm": "golem",
+   "icon": "ability:ground_slam"
+  },
+  {
+   "id": "STONE_M",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "AXIS_CONTROL_E2"
+   ],
+   "pos": [
+    240.0,
+    -1425.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "stone"
+   },
+   "start_open": false,
+   "name_key": "ft_STONE_M",
+   "region": "rune_outer",
+   "arm": "stone",
+   "mechanic_cost": 1,
+   "icon": "rune:stone"
+  },
+  {
+   "id": "STONE_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "STONE_M"
+   ],
+   "pos": [
+    135.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_shred_potency",
+     "kind": "inc",
+     "per_rank": 0.08,
+     "filter": {
+      "status": "shred"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_STONE_K1",
+   "region": "rune_outer",
+   "arm": "stone",
+   "icon": "ability:armor_shred"
+  },
+  {
+   "id": "STONE_K2",
+   "kind": "small",
+   "ranks": 2,
+   "cost": [
+    25,
+    35
+   ],
+   "edges": [
+    "STONE_M"
+   ],
+   "pos": [
+    345.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_stone_fragments_add",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "rune": "stone"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_STONE_K2",
+   "region": "rune_outer",
+   "arm": "stone",
+   "icon": "ability:fragments"
+  },
+  {
+   "id": "STONE_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "STONE_K1"
+   ],
+   "pos": [
+    120.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_stone_fracture_arc",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "stone"
+     },
+     "params": {
+      "hit_mult": 0.5
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_STONE_N1",
+   "region": "rune_outer",
+   "arm": "stone",
+   "icon": "ability:fracture_line"
+  },
+  {
+   "id": "STONE_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "STONE_K2"
+   ],
+   "pos": [
+    360.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_stone_hit_stun",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "stone"
+     },
+     "params": {
+      "stun_s": 0.4
+     }
+    },
+    {
+     "stat": "attack_speed",
+     "kind": "more",
+     "per_rank": -0.3,
+     "filter": {
+      "rune": "stone"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_STONE_KEY",
+   "region": "rune_outer",
+   "arm": "stone",
+   "icon": "ability:stone_hit"
+  },
+  {
+   "id": "HIVE_M",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "AXIS_CONDUCT_E2"
+   ],
+   "pos": [
+    720.0,
+    -1425.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "hive"
+   },
+   "start_open": false,
+   "name_key": "ft_HIVE_M",
+   "region": "rune_outer",
+   "arm": "hive",
+   "mechanic_cost": 1,
+   "icon": "rune:hive"
+  },
+  {
+   "id": "HIVE_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "HIVE_M"
+   ],
+   "pos": [
+    615.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "hive"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_HIVE_K1",
+   "region": "rune_outer",
+   "arm": "hive",
+   "icon": "ability:beetle_bite"
+  },
+  {
+   "id": "HIVE_K2",
+   "kind": "small",
+   "ranks": 2,
+   "cost": [
+    25,
+    35
+   ],
+   "edges": [
+    "HIVE_M"
+   ],
+   "pos": [
+    825.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_hive_beetles_add",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "rune": "hive"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_HIVE_K2",
+   "region": "rune_outer",
+   "arm": "hive",
+   "icon": "ability:brood"
+  },
+  {
+   "id": "HIVE_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "HIVE_K1"
+   ],
+   "pos": [
+    600.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_hive_swarm_focus",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "hive"
+     },
+     "params": {
+      "dmg_mult": 1.3
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_HIVE_N1",
+   "region": "rune_outer",
+   "arm": "hive",
+   "icon": "ability:swarm_focus"
+  },
+  {
+   "id": "HIVE_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "HIVE_K2"
+   ],
+   "pos": [
+    840.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_hive_giant_beetle",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "hive"
+     },
+     "params": {
+      "count": 1,
+      "hp_mult": 4.0,
+      "dmg_mult": 4.0,
+      "scale": 1.6
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_HIVE_KEY",
+   "region": "rune_outer",
+   "arm": "hive",
+   "icon": "ability:mother_hive"
+  },
+  {
+   "id": "WIND_M",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "AXIS_CONDUCT_E2"
+   ],
+   "pos": [
+    1200.0,
+    -1425.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "wind"
+   },
+   "start_open": false,
+   "name_key": "ft_WIND_M",
+   "region": "rune_outer",
+   "arm": "wind",
+   "mechanic_cost": 1,
+   "icon": "rune:wind"
+  },
+  {
+   "id": "WIND_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "WIND_M"
+   ],
+   "pos": [
+    1095.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_wind_gather_radius",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "wind"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_WIND_K1",
+   "region": "rune_outer",
+   "arm": "wind",
+   "icon": "ability:vortex"
+  },
+  {
+   "id": "WIND_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "WIND_M"
+   ],
+   "pos": [
+    1305.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "wind"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_WIND_K2",
+   "region": "rune_outer",
+   "arm": "wind",
+   "icon": "ability:wind_hit"
+  },
+  {
+   "id": "WIND_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "WIND_K1"
+   ],
+   "pos": [
+    1080.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_wind_gather_wet",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "wind"
+     },
+     "params": {
+      "wet_s": 1.0
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_WIND_N1",
+   "region": "rune_outer",
+   "arm": "wind",
+   "icon": "ability:wind_tunnel"
+  },
+  {
+   "id": "WIND_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "WIND_K2"
+   ],
+   "pos": [
+    1320.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_wind_gather_strength",
+     "kind": "more",
+     "per_rank": 1.0,
+     "filter": {
+      "rune": "wind"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": -0.5,
+     "filter": {
+      "rune": "wind"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_WIND_KEY",
+   "region": "rune_outer",
+   "arm": "wind",
+   "icon": "ability:decompression"
+  },
+  {
+   "id": "MANA_M",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "AXIS_CHAIN_E2"
+   ],
+   "pos": [
+    1680.0,
+    -1425.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "mana"
+   },
+   "start_open": false,
+   "name_key": "ft_MANA_M",
+   "region": "rune_outer",
+   "arm": "mana",
+   "mechanic_cost": 1,
+   "icon": "rune:mana"
+  },
+  {
+   "id": "MANA_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "MANA_M"
+   ],
+   "pos": [
+    1575.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "mana_income",
+     "kind": "inc",
+     "per_rank": 0.08
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_MANA_K1",
+   "region": "rune_outer",
+   "arm": "mana",
+   "icon": "ability:mana_siphon"
+  },
+  {
+   "id": "MANA_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "MANA_M"
+   ],
+   "pos": [
+    1785.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "mana"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_MANA_K2",
+   "region": "rune_outer",
+   "arm": "mana",
+   "icon": "ability:mana_echo"
+  },
+  {
+   "id": "MANA_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "MANA_K1"
+   ],
+   "pos": [
+    1560.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_mana_mark_kill_bonus",
+     "kind": "flat",
+     "per_rank": 3,
+     "filter": {
+      "status": "mana_mark"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_MANA_N1",
+   "region": "rune_outer",
+   "arm": "mana",
+   "icon": "ability:mana_mark"
+  },
+  {
+   "id": "MANA_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "MANA_K2"
+   ],
+   "pos": [
+    1800.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_mana_storm_spend",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "mana"
+     },
+     "params": {
+      "mana_per_hit": 5
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": 1.0,
+     "filter": {
+      "rune": "mana"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_MANA_KEY",
+   "region": "rune_outer",
+   "arm": "mana",
+   "icon": "ability:overload"
+  },
+  {
+   "id": "LIGHT_M",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "AXIS_CHAIN_E2"
+   ],
+   "pos": [
+    2160.0,
+    -1425.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "light"
+   },
+   "start_open": false,
+   "name_key": "ft_LIGHT_M",
+   "region": "rune_outer",
+   "arm": "light",
+   "mechanic_cost": 1,
+   "icon": "rune:light"
+  },
+  {
+   "id": "LIGHT_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "LIGHT_M"
+   ],
+   "pos": [
+    2055.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "light"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_LIGHT_K1",
+   "region": "rune_outer",
+   "arm": "light",
+   "icon": "ability:light_beam"
+  },
+  {
+   "id": "LIGHT_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "LIGHT_M"
+   ],
+   "pos": [
+    2265.0,
+    -1650.0
+   ],
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "per_rank": 0.1,
+     "filter": {
+      "status": "blind"
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_LIGHT_K2",
+   "region": "rune_outer",
+   "arm": "light",
+   "icon": "ability:dazzle"
+  },
+  {
+   "id": "LIGHT_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "LIGHT_K1"
+   ],
+   "pos": [
+    2040.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_light_prism_split",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "light"
+     },
+     "params": {
+      "every": 4,
+      "beams": 3
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_LIGHT_N1",
+   "region": "rune_outer",
+   "arm": "light",
+   "icon": "ability:prism"
+  },
+  {
+   "id": "LIGHT_KEY",
+   "kind": "keystone",
+   "ranks": 1,
+   "cost": 250,
+   "edges": [
+    "LIGHT_K2"
+   ],
+   "pos": [
+    2280.0,
+    -1875.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_light_infinite_pierce",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "light"
+     },
+     "params": {
+      "disable_blind": true
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_LIGHT_KEY",
+   "region": "rune_outer",
+   "arm": "light",
+   "icon": "ability:illuminate"
+  },
+  {
+   "id": "MERCHANT_ROOT",
+   "kind": "root",
+   "ranks": 1,
+   "cost": 0,
+   "edges": [
+    "ROOT"
+   ],
+   "pos": [
+    -1640.0,
+    360.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "tower_merchant"
+   },
+   "start_open": true,
+   "name_key": "ft_MERCHANT_ROOT",
+   "region": "merchant",
+   "arm": "merchant",
+   "icon": "ui:scales"
+  },
+  {
+   "id": "MERCH_K1",
+   "kind": "small",
+   "ranks": 1,
+   "cost": [
+    25
+   ],
+   "edges": [
+    "MERCHANT_ROOT"
+   ],
+   "pos": [
+    -1201.0,
+    560.0
+   ],
+   "effects": [
+    {
+     "stat": "resident_capacity",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_MERCH_K1",
+   "region": "merchant",
+   "arm": "merchant",
+   "icon": "ui:scales"
+  },
+  {
+   "id": "MERCH_M1",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "MERCHANT_ROOT"
+   ],
+   "pos": [
+    -1471.0,
+    560.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "rune_merchant"
+   },
+   "start_open": false,
+   "name_key": "ft_MERCH_M1",
+   "region": "merchant",
+   "arm": "merchant",
+   "mechanic_cost": 1,
+   "icon": "ui:scales"
+  },
+  {
+   "id": "MERCH_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "MERCHANT_ROOT"
+   ],
+   "pos": [
+    -2011.0,
+    560.0
+   ],
+   "effects": [
+    {
+     "stat": "trade_open_price",
+     "kind": "inc",
+     "per_rank": -0.05
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_MERCH_K2",
+   "region": "merchant",
+   "arm": "merchant",
+   "icon": "ui:scales"
+  },
+  {
+   "id": "MERCH_M2",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "MERCH_M1"
+   ],
+   "pos": [
+    -1539.0,
+    755.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "packer"
+   },
+   "start_open": false,
+   "name_key": "ft_MERCH_M2",
+   "region": "merchant",
+   "arm": "merchant",
+   "mechanic_cost": 1,
+   "icon": "ui:scales"
+  },
+  {
+   "id": "MERCH_K3",
+   "kind": "small",
+   "ranks": 1,
+   "cost": [
+    25
+   ],
+   "edges": [
+    "MERCH_M2"
+   ],
+   "pos": [
+    -1471.0,
+    950.0
+   ],
+   "effects": [
+    {
+     "stat": "showcase_extra",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_MERCH_K3",
+   "region": "merchant",
+   "arm": "merchant",
+   "icon": "ui:scales"
+  },
+  {
+   "id": "MERCH_K4",
+   "kind": "small",
+   "ranks": 1,
+   "cost": [
+    25
+   ],
+   "edges": [
+    "MERCH_K1"
+   ],
+   "pos": [
+    -1269.0,
+    755.0
+   ],
+   "effects": [
+    {
+     "stat": "resident_capacity",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_MERCH_K4",
+   "region": "merchant",
+   "arm": "merchant",
+   "icon": "ui:scales"
+  },
+  {
+   "id": "MERCH_M3",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "MERCHANT_ROOT"
+   ],
+   "pos": [
+    -1741.0,
+    560.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "money_changer"
+   },
+   "start_open": false,
+   "name_key": "ft_MERCH_M3",
+   "region": "merchant",
+   "arm": "merchant",
+   "mechanic_cost": 1,
+   "icon": "ui:scales"
+  },
+  {
+   "id": "MERCH_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "MERCH_M3"
+   ],
+   "pos": [
+    -1809.0,
+    755.0
+   ],
+   "effects": [
+    {
+     "stat": "extra_merchant",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_MERCH_N1",
+   "region": "merchant",
+   "arm": "merchant",
+   "icon": "ui:scales"
+  },
+  {
+   "id": "MERCH_K5",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "MERCH_K2"
+   ],
+   "pos": [
+    -2079.0,
+    755.0
+   ],
+   "effects": [
+    {
+     "stat": "shop_price",
+     "kind": "inc",
+     "per_rank": -0.02
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_MERCH_K5",
+   "region": "merchant",
+   "arm": "merchant",
+   "icon": "ui:scales"
+  },
+  {
+   "id": "MERCH_K6",
+   "kind": "small",
+   "ranks": 1,
+   "cost": [
+    25
+   ],
+   "edges": [
+    "MERCH_K4"
+   ],
+   "pos": [
+    -1201.0,
+    950.0
+   ],
+   "effects": [
+    {
+     "stat": "resident_capacity",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_MERCH_K6",
+   "region": "merchant",
+   "arm": "merchant",
+   "icon": "ui:scales"
+  },
+  {
+   "id": "TOWER_ROOT",
+   "kind": "root",
+   "ranks": 1,
+   "cost": 0,
+   "edges": [
+    "ROOT"
+   ],
+   "pos": [
+    0,
+    330
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body_group",
+    "value": [
+     "sentinel",
+     "hunter"
+    ]
+   },
+   "start_open": true,
+   "name_key": "ft_TOWER_ROOT",
+   "region": "tower",
+   "arm": "tower_root",
+   "icon": "ui:gear"
+  },
+  {
+   "id": "TW_MARK_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "TOWER_ROOT"
+   ],
+   "pos": [
+    -886.0,
+    540.0
+   ],
+   "effects": [
+    {
+     "stat": "crit_chance",
+     "kind": "flat",
+     "per_rank": 0.01,
+     "filter": {
+      "body": [
+       "hunter",
+       "piercer",
+       "executioner"
+      ]
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_MARK_K1",
+   "region": "tower",
+   "arm": "tw_marksman",
+   "icon": "ability:pierce"
+  },
+  {
+   "id": "TW_MARK_M1",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_MARK_K1"
+   ],
+   "pos": [
+    -824.0,
+    735.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "piercer"
+   },
+   "start_open": false,
+   "name_key": "ft_TW_MARK_M1",
+   "region": "tower",
+   "arm": "tw_marksman",
+   "mechanic_cost": 1,
+   "icon": "body:piercer"
+  },
+  {
+   "id": "TW_MARK_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "TW_MARK_M1"
+   ],
+   "pos": [
+    -946.0,
+    930.0
+   ],
+   "effects": [
+    {
+     "stat": "crit_mult",
+     "kind": "flat",
+     "per_rank": 0.05,
+     "filter": {
+      "body": [
+       "hunter",
+       "piercer",
+       "executioner"
+      ]
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_MARK_K2",
+   "region": "tower",
+   "arm": "tw_marksman",
+   "icon": "ability:intercept"
+  },
+  {
+   "id": "TW_MARK_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "TW_MARK_K2"
+   ],
+   "pos": [
+    -884.0,
+    1125.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_crit_hunt_mark",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "body": [
+       "hunter",
+       "piercer",
+       "executioner"
+      ]
+     },
+     "params": {
+      "dur_s": 2.0,
+      "dmg_mult": 1.15
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_MARK_N1",
+   "region": "tower",
+   "arm": "tw_marksman",
+   "icon": "ability:intercept"
+  },
+  {
+   "id": "TW_MARK_M2",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_MARK_N1"
+   ],
+   "pos": [
+    -1006.0,
+    1320.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "executioner"
+   },
+   "start_open": false,
+   "name_key": "ft_TW_MARK_M2",
+   "region": "tower",
+   "arm": "tw_marksman",
+   "mechanic_cost": 1,
+   "icon": "body:executioner"
+  },
+  {
+   "id": "TW_MULTI_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "TOWER_ROOT"
+   ],
+   "pos": [
+    -466.0,
+    540.0
+   ],
+   "effects": [
+    {
+     "stat": "attack_speed",
+     "kind": "inc",
+     "per_rank": 0.016,
+     "filter": {
+      "body": [
+       "ricochet",
+       "prism",
+       "current"
+      ]
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_MULTI_K1",
+   "region": "tower",
+   "arm": "tw_multi",
+   "icon": "ability:overload"
+  },
+  {
+   "id": "TW_MULTI_M1",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_MULTI_K1"
+   ],
+   "pos": [
+    -389.0,
+    735.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "ricochet"
+   },
+   "start_open": false,
+   "name_key": "ft_TW_MULTI_M1",
+   "region": "tower",
+   "arm": "tw_multi",
+   "mechanic_cost": 1,
+   "icon": "body:ricochet"
+  },
+  {
+   "id": "TW_MULTI_M2",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_MULTI_M1"
+   ],
+   "pos": [
+    -496.0,
+    930.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "prism"
+   },
+   "start_open": false,
+   "name_key": "ft_TW_MULTI_M2",
+   "region": "tower",
+   "arm": "tw_multi",
+   "mechanic_cost": 1,
+   "icon": "body:prism"
+  },
+  {
+   "id": "TW_MULTI_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "TW_MULTI_M2"
+   ],
+   "pos": [
+    -419.0,
+    1125.0
+   ],
+   "effects": [
+    {
+     "stat": "attack_speed",
+     "kind": "inc",
+     "per_rank": 0.016,
+     "filter": {
+      "body": [
+       "ricochet",
+       "prism",
+       "current"
+      ]
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_MULTI_K2",
+   "region": "tower",
+   "arm": "tw_multi",
+   "icon": "ability:overload"
+  },
+  {
+   "id": "TW_MULTI_M3",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_MULTI_K2"
+   ],
+   "pos": [
+    -526.0,
+    1320.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "current"
+   },
+   "start_open": false,
+   "name_key": "ft_TW_MULTI_M3",
+   "region": "tower",
+   "arm": "tw_multi",
+   "mechanic_cost": 1,
+   "icon": "body:current"
+  },
+  {
+   "id": "TW_MULTI_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "TW_MULTI_M3"
+   ],
+   "pos": [
+    -449.0,
+    1515.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_multi_flow_haste",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "body": [
+       "ricochet",
+       "prism",
+       "current"
+      ]
+     },
+     "params": {
+      "per_stack": 0.05,
+      "max_stacks": 5
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_MULTI_N1",
+   "region": "tower",
+   "arm": "tw_multi",
+   "icon": "ability:fork_arc"
+  },
+  {
+   "id": "TW_SIEGE_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "TOWER_ROOT"
+   ],
+   "pos": [
+    794.0,
+    540.0
+   ],
+   "effects": [
+    {
+     "stat": "rune_power",
+     "kind": "inc",
+     "per_rank": 0.02,
+     "filter": {
+      "body": [
+       "sentinel",
+       "bell",
+       "trapper",
+       "resonance"
+      ]
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_SIEGE_K1",
+   "region": "tower",
+   "arm": "tw_siege",
+   "icon": "ability:intensity"
+  },
+  {
+   "id": "TW_SIEGE_M1",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_SIEGE_K1"
+   ],
+   "pos": [
+    916.0,
+    735.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "bell"
+   },
+   "start_open": false,
+   "name_key": "ft_TW_SIEGE_M1",
+   "region": "tower",
+   "arm": "tw_siege",
+   "mechanic_cost": 1,
+   "icon": "body:bell"
+  },
+  {
+   "id": "TW_SIEGE_M2",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_SIEGE_M1"
+   ],
+   "pos": [
+    854.0,
+    930.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "trapper"
+   },
+   "start_open": false,
+   "name_key": "ft_TW_SIEGE_M2",
+   "region": "tower",
+   "arm": "tw_siege",
+   "mechanic_cost": 1,
+   "icon": "body:trapper"
+  },
+  {
+   "id": "TW_SIEGE_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "TW_SIEGE_M2"
+   ],
+   "pos": [
+    976.0,
+    1125.0
+   ],
+   "effects": [
+    {
+     "stat": "rune_power",
+     "kind": "inc",
+     "per_rank": 0.02,
+     "filter": {
+      "body": [
+       "sentinel",
+       "bell",
+       "trapper",
+       "resonance"
+      ]
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_SIEGE_K2",
+   "region": "tower",
+   "arm": "tw_siege",
+   "icon": "ability:intensity"
+  },
+  {
+   "id": "TW_SIEGE_M3",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_SIEGE_K2"
+   ],
+   "pos": [
+    914.0,
+    1320.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "resonance"
+   },
+   "start_open": false,
+   "name_key": "ft_TW_SIEGE_M3",
+   "region": "tower",
+   "arm": "tw_siege",
+   "mechanic_cost": 1,
+   "icon": "body:resonance"
+  },
+  {
+   "id": "TW_SIEGE_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "TW_SIEGE_M3"
+   ],
+   "pos": [
+    1036.0,
+    1515.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_siege_tremor_slow",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "body": [
+       "sentinel",
+       "bell",
+       "trapper",
+       "resonance"
+      ]
+     },
+     "params": {
+      "dur_s": 0.3
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_SIEGE_N1",
+   "region": "tower",
+   "arm": "tw_siege",
+   "icon": "ability:quake_step"
+  },
+  {
+   "id": "TW_SPEC_K1",
+   "kind": "small",
+   "ranks": 1,
+   "cost": [
+    25
+   ],
+   "edges": [
+    "TOWER_ROOT"
+   ],
+   "pos": [
+    -46.0,
+    540.0
+   ],
+   "effects": [
+    {
+     "stat": "range",
+     "kind": "flat",
+     "per_rank": 0.5,
+     "filter": {
+      "body": [
+       "marker",
+       "rhythm",
+       "harvest",
+       "disruptor"
+      ]
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_SPEC_K1",
+   "region": "tower",
+   "arm": "tw_special",
+   "icon": "ability:illuminate"
+  },
+  {
+   "id": "TW_SPEC_M1",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_SPEC_K1"
+   ],
+   "pos": [
+    46.0,
+    735.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "marker"
+   },
+   "start_open": false,
+   "name_key": "ft_TW_SPEC_M1",
+   "region": "tower",
+   "arm": "tw_special",
+   "mechanic_cost": 1,
+   "icon": "body:marker"
+  },
+  {
+   "id": "TW_SPEC_M2",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_SPEC_M1"
+   ],
+   "pos": [
+    -46.0,
+    930.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "rhythm"
+   },
+   "start_open": false,
+   "name_key": "ft_TW_SPEC_M2",
+   "region": "tower",
+   "arm": "tw_special",
+   "mechanic_cost": 1,
+   "icon": "body:rhythm"
+  },
+  {
+   "id": "TW_SPEC_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "TW_SPEC_M2"
+   ],
+   "pos": [
+    46.0,
+    1125.0
+   ],
+   "effects": [
+    {
+     "stat": "rune_power",
+     "kind": "inc",
+     "per_rank": 0.02,
+     "filter": {
+      "body": [
+       "marker",
+       "rhythm",
+       "harvest",
+       "disruptor"
+      ]
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_SPEC_K2",
+   "region": "tower",
+   "arm": "tw_special",
+   "icon": "ability:intensity"
+  },
+  {
+   "id": "TW_SPEC_M3",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_SPEC_K2"
+   ],
+   "pos": [
+    -46.0,
+    1320.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "harvest"
+   },
+   "start_open": false,
+   "name_key": "ft_TW_SPEC_M3",
+   "region": "tower",
+   "arm": "tw_special",
+   "mechanic_cost": 1,
+   "icon": "body:harvest"
+  },
+  {
+   "id": "TW_SPEC_M4",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_SPEC_M3"
+   ],
+   "pos": [
+    46.0,
+    1515.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "disruptor"
+   },
+   "start_open": false,
+   "name_key": "ft_TW_SPEC_M4",
+   "region": "tower",
+   "arm": "tw_special",
+   "mechanic_cost": 1,
+   "icon": "body:disruptor"
+  },
+  {
+   "id": "TW_SUP_M1",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TOWER_ROOT"
+   ],
+   "pos": [
+    374.0,
+    540.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body_group",
+    "value": [
+     "support_core",
+     "support_pulse"
+    ]
+   },
+   "start_open": false,
+   "name_key": "ft_TW_SUP_M1",
+   "region": "tower",
+   "arm": "tw_support",
+   "mechanic_cost": 1,
+   "icon": "ui:gear"
+  },
+  {
+   "id": "TW_SUP_K1",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "TW_SUP_M1"
+   ],
+   "pos": [
+    481.0,
+    735.0
+   ],
+   "effects": [
+    {
+     "stat": "support_potency",
+     "kind": "inc",
+     "per_rank": 0.02
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_SUP_K1",
+   "region": "tower",
+   "arm": "tw_support",
+   "icon": "ability:swarm_relay"
+  },
+  {
+   "id": "TW_SUP_M2",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_SUP_K1"
+   ],
+   "pos": [
+    404.0,
+    930.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body_group",
+    "value": [
+     "support_horizon",
+     "support_director",
+     "support_annulus"
+    ]
+   },
+   "start_open": false,
+   "name_key": "ft_TW_SUP_M2",
+   "region": "tower",
+   "arm": "tw_support",
+   "mechanic_cost": 1,
+   "icon": "ui:gear"
+  },
+  {
+   "id": "TW_SUP_K2",
+   "kind": "small",
+   "ranks": 5,
+   "cost": [
+    25,
+    35,
+    45,
+    55,
+    65
+   ],
+   "edges": [
+    "TW_SUP_M2"
+   ],
+   "pos": [
+    511.0,
+    1125.0
+   ],
+   "effects": [
+    {
+     "stat": "support_potency",
+     "kind": "inc",
+     "per_rank": 0.02
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_SUP_K2",
+   "region": "tower",
+   "arm": "tw_support",
+   "icon": "ability:swarm_relay"
+  },
+  {
+   "id": "TW_SUP_M3",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_SUP_K2"
+   ],
+   "pos": [
+    434.0,
+    1320.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body_group",
+    "value": [
+     "support_accumulator",
+     "support_resonator",
+     "support_twins"
+    ]
+   },
+   "start_open": false,
+   "name_key": "ft_TW_SUP_M3",
+   "region": "tower",
+   "arm": "tw_support",
+   "mechanic_cost": 1,
+   "icon": "ui:gear"
+  },
+  {
+   "id": "TW_SUP_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "TW_SUP_M3"
+   ],
+   "pos": [
+    541.0,
+    1515.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_support_dual_bond",
+     "kind": "flag",
+     "per_rank": 1,
+     "params": {
+      "dmg_mult": 1.15
+     }
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_TW_SUP_N1",
+   "region": "tower",
+   "arm": "tw_support",
+   "icon": "ability:arterial_link"
+  },
+  {
+   "id": "TW_SUP_M4",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_SUP_N1"
+   ],
+   "pos": [
+    464.0,
+    1710.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body_group",
+    "value": [
+     "support_crossing",
+     "support_tracker",
+     "support_weaver"
+    ]
+   },
+   "start_open": false,
+   "name_key": "ft_TW_SUP_M4",
+   "region": "tower",
+   "arm": "tw_support",
+   "mechanic_cost": 1,
+   "icon": "ui:gear"
+  },
+  {
+   "id": "TW_SUP_M5",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "TW_SUP_M4"
+   ],
+   "pos": [
+    571.0,
+    1905.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "body_group",
+    "value": [
+     "support_threshold",
+     "support_sacrifice",
+     "support_constellation"
+    ]
+   },
+   "start_open": false,
+   "name_key": "ft_TW_SUP_M5",
+   "region": "tower",
+   "arm": "tw_support",
+   "mechanic_cost": 1,
+   "icon": "ui:gear"
+  },
+  {
+   "id": "EVENT_ROOT",
+   "kind": "root",
+   "ranks": 1,
+   "cost": 0,
+   "edges": [
+    "ROOT"
+   ],
+   "pos": [
+    1640.0,
+    360.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "map_element",
+    "value": [
+     "rune_spring",
+     "mana_crystal"
+    ]
+   },
+   "start_open": true,
+   "name_key": "ft_EVENT_ROOT",
+   "region": "event",
+   "arm": "event",
+   "icon": "ui:up"
+  },
+  {
+   "id": "EV_K1",
+   "kind": "small",
+   "ranks": 1,
+   "cost": [
+    25
+   ],
+   "edges": [
+    "EVENT_ROOT"
+   ],
+   "pos": [
+    1201.0,
+    560.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_start_mana",
+     "kind": "flat",
+     "per_rank": 25
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_EV_K1",
+   "region": "event",
+   "arm": "event",
+   "icon": "ui:mana"
+  },
+  {
+   "id": "EV_K2",
+   "kind": "small",
+   "ranks": 2,
+   "cost": [
+    25,
+    35
+   ],
+   "edges": [
+    "EVENT_ROOT"
+   ],
+   "pos": [
+    1471.0,
+    560.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_castle_max_hp",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_EV_K2",
+   "region": "event",
+   "arm": "event",
+   "icon": "ui:castle"
+  },
+  {
+   "id": "EV_M1",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "EVENT_ROOT"
+   ],
+   "pos": [
+    2011.0,
+    560.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "map_element",
+    "value": [
+     "old_foundation",
+     "rock_ridge"
+    ]
+   },
+   "start_open": false,
+   "name_key": "ft_EV_M1",
+   "region": "event",
+   "arm": "event",
+   "mechanic_cost": 1,
+   "icon": "ui:up"
+  },
+  {
+   "id": "EV_K3",
+   "kind": "small",
+   "ranks": 2,
+   "cost": [
+    25,
+    35
+   ],
+   "edges": [
+    "EV_K1"
+   ],
+   "pos": [
+    1269.0,
+    755.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_start_stones",
+     "kind": "flat",
+     "per_rank": 2
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_EV_K3",
+   "region": "event",
+   "arm": "event",
+   "icon": "ui:gain"
+  },
+  {
+   "id": "EV_M2",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "EVENT_ROOT"
+   ],
+   "pos": [
+    1741.0,
+    560.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "event_group",
+    "value": "temple"
+   },
+   "start_open": false,
+   "name_key": "ft_EV_M2",
+   "region": "event",
+   "arm": "event",
+   "mechanic_cost": 1,
+   "icon": "ui:castle"
+  },
+  {
+   "id": "EV_K4",
+   "kind": "small",
+   "ranks": 1,
+   "cost": [
+    25
+   ],
+   "edges": [
+    "EV_M2"
+   ],
+   "pos": [
+    1809.0,
+    755.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_event_extra_choice",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_EV_K4",
+   "region": "event",
+   "arm": "event",
+   "icon": "ui:plus"
+  },
+  {
+   "id": "EV_M3",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "EV_M1"
+   ],
+   "pos": [
+    2079.0,
+    755.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "map_element",
+    "value": [
+     "gate",
+     "current_stone"
+    ]
+   },
+   "start_open": false,
+   "name_key": "ft_EV_M3",
+   "region": "event",
+   "arm": "event",
+   "mechanic_cost": 1,
+   "icon": "ui:up"
+  },
+  {
+   "id": "EV_K5",
+   "kind": "small",
+   "ranks": 1,
+   "cost": [
+    25
+   ],
+   "edges": [
+    "EV_K3"
+   ],
+   "pos": [
+    1201.0,
+    950.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_start_mana",
+     "kind": "flat",
+     "per_rank": 25
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_EV_K5",
+   "region": "event",
+   "arm": "event",
+   "icon": "ui:mana"
+  },
+  {
+   "id": "EV_M4",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "EV_K4"
+   ],
+   "pos": [
+    1741.0,
+    950.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "event_group",
+    "value": [
+     "mine",
+     "blood"
+    ]
+   },
+   "start_open": false,
+   "name_key": "ft_EV_M4",
+   "region": "event",
+   "arm": "event",
+   "mechanic_cost": 1,
+   "icon": "ui:castle"
+  },
+  {
+   "id": "EV_N1",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "EV_M4"
+   ],
+   "pos": [
+    1809.0,
+    1145.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_champion_artifact_choices",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_EV_N1",
+   "region": "event",
+   "arm": "event",
+   "icon": "ui:skull_badge"
+  },
+  {
+   "id": "EV_M5",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "EV_M3"
+   ],
+   "pos": [
+    2011.0,
+    950.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "map_element",
+    "value": [
+     "ash_ground",
+     "elemental_terrain"
+    ]
+   },
+   "start_open": false,
+   "name_key": "ft_EV_M5",
+   "region": "event",
+   "arm": "event",
+   "mechanic_cost": 1,
+   "icon": "ui:up"
+  },
+  {
+   "id": "EV_K6",
+   "kind": "small",
+   "ranks": 2,
+   "cost": [
+    25,
+    35
+   ],
+   "edges": [
+    "EV_K2"
+   ],
+   "pos": [
+    1539.0,
+    755.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_castle_max_hp",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_EV_K6",
+   "region": "event",
+   "arm": "event",
+   "icon": "ui:castle"
+  },
+  {
+   "id": "EV_K7",
+   "kind": "small",
+   "ranks": 1,
+   "cost": [
+    25
+   ],
+   "edges": [
+    "EV_K5"
+   ],
+   "pos": [
+    1269.0,
+    1145.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_start_artifact_rerolls",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_EV_K7",
+   "region": "event",
+   "arm": "event",
+   "icon": "ui:refresh"
+  },
+  {
+   "id": "EV_N2",
+   "kind": "notable",
+   "ranks": 1,
+   "cost": 150,
+   "edges": [
+    "EV_M5"
+   ],
+   "pos": [
+    2079.0,
+    1145.0
+   ],
+   "effects": [
+    {
+     "stat": "v3_high_ground_range",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "unlock": null,
+   "start_open": false,
+   "name_key": "ft_EV_N2",
+   "region": "event",
+   "arm": "event",
+   "icon": "ui:up"
+  },
+  {
+   "id": "MERCH_M4",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "MERCH_K3"
+   ],
+   "pos": [
+    -1539.0,
+    1145.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "gambler"
+   },
+   "start_open": false,
+   "name_key": "ft_MERCH_M4",
+   "region": "merchant",
+   "arm": "merchant",
+   "mechanic_cost": 1,
+   "icon": "ui:scales"
+  },
+  {
+   "id": "MERCH_M5",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "MERCH_N1"
+   ],
+   "pos": [
+    -1741.0,
+    950.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "priest"
+   },
+   "start_open": false,
+   "name_key": "ft_MERCH_M5",
+   "region": "merchant",
+   "arm": "merchant",
+   "mechanic_cost": 1,
+   "icon": "ui:scales"
+  },
+  {
+   "id": "MERCH_M6",
+   "kind": "mechanic",
+   "ranks": 1,
+   "cost": 300,
+   "edges": [
+    "MERCH_K5"
+   ],
+   "pos": [
+    -2011.0,
+    950.0
+   ],
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "blacksmith"
+   },
+   "start_open": false,
+   "name_key": "ft_MERCH_M6",
+   "region": "merchant",
+   "arm": "merchant",
+   "mechanic_cost": 1,
+   "icon": "ui:scales"
+  }
+ ]
+}

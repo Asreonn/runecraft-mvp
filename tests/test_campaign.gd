@@ -52,15 +52,18 @@ func run(g, t) -> void:
 		curves.append(curve)
 	t.check(float(curves[1][0].hp) > float(curves[0][0].hp) and float(curves[1][0].hp) < float(curves[0].back().hp), "next map starts harder than previous start and easier than previous end")
 	g.campaign.run.map_index = 1
-	var original_plaque_width: float = g.hud.wave_lbl.get_parent().get_parent().size.x
+	# HUD v3 (29 Nov): the wave number sits in the fixed 96 px crest medallion; the map · wave · boss text is the
+	# medallion's tooltip (hud.wave_plaque_text) and the boss wave shows as a lit pip (no countdown number).
 	for lang in ["en", "tr"]:
 		T.load_lang(lang)
 		g.wave = 29 # build phase previews the upcoming champion wave 30
 		g.hud._update_live(0.0)
 		await t.process_frame
-		var plaque: Control = g.hud.wave_lbl.get_parent().get_parent()
+		var medal: Control = g.hud.status.wave_medal
 		var width: float = g.hud.wave_lbl.get_theme_font("font").get_string_size(g.hud.wave_lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, g.hud.wave_lbl.get_theme_font_size("font_size")).x
-		t.check(plaque.size.x <= maxf(544.0, original_plaque_width) + 0.01 and width <= 170.0 and g.hud.wave_lbl.text.contains(T.t("campaign_boss")), lang + " map and boss text fit existing plaque without stretching artwork", "plaque=%s original=%s text_width=%s" % [plaque.size.x, original_plaque_width, width])
+		t.check(medal.size.x <= 96.01 and width <= 70.0 and g.hud.wave_lbl.text == "30" and g.hud.wave_plaque_text.contains(T.t("campaign_boss"))
+			and g.hud.status.boss_lbl.text == "", lang + " boss wave: number fits the crest medallion, boss text in its tooltip, lit pip",
+			"medal=%s text_width=%s text=%s" % [medal.size.x, width, g.hud.wave_lbl.text])
 	T.load_lang("en")
 	# Migration preserves all old inventory and money, including historical endless-wave saves.
 	g.wave = 33; g.wave_state = "build"; g.mana = 1234.5; g.stones = 123
@@ -81,9 +84,7 @@ func run(g, t) -> void:
 	t.check(g.structures.cancel(), "declining the final artifact offer closes the choice")
 	t.check(g.wave_state == "travel" and g.message == T.t("campaign_won", {"n": 1}), "last camp victory enters short transition")
 	var wallet: Array = [g.mana, g.stones]
-	for frame in 600:
-		if g.wave_state != "travel": break
-		await t.create_timer(0.01).timeout
+	await t.wait_until(func(): return g.wave_state != "travel", 6000)
 	t.check(int(g.campaign.run.map_index) == 2 and g.wave == 0 and g.wave_state == "build" and g.seed_value != old_seed, "victory continues directly on a new deterministic map")
 	t.check([g.mana, g.stones] == wallet and g.campaign.run.carry.artifacts == [], "only currencies and empty artifact hook carry")
 	t.check(g.inventory.count(null) == g.INV_SIZE and g.armory.count(null) == g.ARMORY_SIZE and g.towers.is_empty() and g.merchants.traveling.is_empty() and int(g.merchants.castle.wave) == 0, "runes, armory, towers, merchants reset; fresh castle stock starts at wave zero")

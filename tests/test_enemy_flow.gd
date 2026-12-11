@@ -140,4 +140,20 @@ func run(g, t) -> void:
 	t.check(spawned_clear,"frozen gate releases ranks at distinct soft-core positions")
 	Clear.clear(g); Legacy.restore(g, saved)
 	g.to_spawn.clear(); g.spawn_gaps.clear(); g.wave_state = "build"
+	# Tangent-core contact with an inward flow_target must not freeze the leader (v3 seed 3 boss/brute deadlock).
+	Clear.clear(g)
+	g._spawn("boss", 6.0, 1); var rear_boss = g.enemies.back()
+	rear_boss.spawn_s = 0.0; rear_boss.lateral_offset = 0.267; rear_boss.set_meta("flow_target", -0.178); rear_boss.sync_position()
+	g._spawn("brute", 6.0848, 1); var lead_brute = g.enemies.back()
+	var rr_pair: float = g.lanes._flow_core(rear_boss) + g.lanes._flow_core(lead_brute)
+	var ds_pair: float = lead_brute.s - rear_boss.s
+	var dlat_pair: float = sqrt(maxf(rr_pair * rr_pair - ds_pair * ds_pair, 0.0)) - 1e-6
+	lead_brute.spawn_s = 0.0; lead_brute.lateral_offset = rear_boss.lateral_offset - dlat_pair
+	lead_brute.set_meta("flow_target", rear_boss.lateral_offset); lead_brute.sync_position()
+	var tangent_min := INF
+	for frame in 60: tangent_min = minf(tangent_min, _step(g, 1.0 / 60.0, true))
+	t.check(lead_brute.s > 6.5 and rear_boss.s > 6.3, "tangent core contact with inward flow_target advances without deadlock",
+		"brute=%.3f boss=%.3f" % [lead_brute.s, rear_boss.s])
+	t.check(tangent_min >= g.lanes.CORE_RATIO - 0.0005, "tangent core recovery preserves solid core separation", str(tangent_min))
+	Clear.clear(g)
 	t.finish()

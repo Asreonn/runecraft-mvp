@@ -55,13 +55,20 @@ func invoke(obj: Object, method: String, args: Array = []) -> Variant:
 		return null
 	return obj.callv(method, args)
 
+var fresh_run_v3 := false
 var fresh_structure_spread := false
 var fresh_layout_v2 := false
+var fresh_layout_v3 := false
+var fresh_roads := false
+var fresh_layout_v5 := false
+var fresh_layout_v4 := false       # final polish: v4 world only where a test asks for it (fixtures stay v1)
 var fresh_merchants_v2 := false     # VN3-4: V2 merchants only where a test asks for them
 var fresh_all_unlocked := true      # VN3-1b: frozen fixtures buy any rune family; VN3 tests set false
 var fresh_supporters := false      # Supporter v1: supporter bodies in random pools change frozen offer fixtures
+var fresh_compact_world := false   # Compact 52x52 world: frozen fixtures stay on 64x64; compact world tests set true
 var fresh_crit := false            # ST3: crits change exact damage of frozen fixtures; crit tests set true
 var fresh_meta_rewards := false     # F3: hrp cards change structure option counts of frozen fixtures; meta tests set true
+var fresh_loop_v2 := false          # Gameplay V2 D1-D6: frozen fixtures keep the countdown loop; loop tests set true
 
 func fresh_game(freeze_simulation: bool = false) -> Node:
 	if is_instance_valid(scene):
@@ -70,10 +77,16 @@ func fresh_game(freeze_simulation: bool = false) -> Node:
 	await process_frame
 	seed(3) # The game may choose its map seed in _ready; no user CLI flags needed.
 	# Frozen fixtures/baselines are v1 maps; layout v2 has its own checks (test_layout_v2.gd, validate_worlds --layout 2).
+	load("res://scripts/game.gd").new_runs_v3 = fresh_run_v3
 	load("res://scripts/game.gd").new_runs_structure_spread = fresh_structure_spread
 	load("res://scripts/game.gd").new_runs_layout_v2 = fresh_layout_v2
+	load("res://scripts/game.gd").new_runs_layout_v3 = fresh_layout_v3
+	load("res://scripts/game.gd").new_runs_layout_v4 = fresh_layout_v4
+	load("res://scripts/game.gd").new_runs_layout_v5 = fresh_layout_v5
+	load("res://scripts/game.gd").new_runs_roads = fresh_roads
 	load("res://scripts/game.gd").new_runs_crit = fresh_crit
 	load("res://scripts/game.gd").new_runs_supporters = fresh_supporters
+	load("res://scripts/game.gd").new_runs_compact_world = fresh_compact_world
 	load("res://scripts/game.gd").new_runs_merchants_v2 = fresh_merchants_v2
 	load("res://scripts/game.gd").new_runs_all_unlocked = fresh_all_unlocked
 	load("res://scripts/game.gd").new_runs_meta_rewards = fresh_meta_rewards
@@ -97,11 +110,35 @@ func fresh_game(freeze_simulation: bool = false) -> Node:
 			break
 	if not check(game != null, "fresh scene ready", "missing game root child with res://scripts/game.gd"):
 		return null
+	# Gameplay V2 loop flags live in the spec (shared): set them both ways for every fresh game.
+	game.spec.waves["manual_start"] = fresh_loop_v2
+	game.spec.waves["combat_lock"] = fresh_loop_v2
+	game.spec.economy["passive_mana"] = not fresh_loop_v2
 	# Freeze simulation so real frame time cannot affect item/economy assertions.
+	# A tutorial run keeps its own scripted wallet and drives its simulation itself (tests/test_tutorial_v1.gd).
+	if game.has_method("is_tutorial") and game.is_tutorial():
+		return game
 	game.set("paused", true)
 	game.set("mana", 99999.0)
 	game.set("stones", 99999)
 	return game
+
+func fresh_director() -> Node:
+	var prev_roads := fresh_roads
+	var prev_layout_v4 := fresh_layout_v4
+	var prev_loop_v2 := fresh_loop_v2
+	var prev_all_unlocked := fresh_all_unlocked
+	fresh_roads = true
+	fresh_layout_v4 = true
+	fresh_loop_v2 = true
+	fresh_all_unlocked = true
+	var director_game := await fresh_game(true)
+	fresh_roads = prev_roads
+	fresh_layout_v4 = prev_layout_v4
+	fresh_loop_v2 = prev_loop_v2
+	fresh_all_unlocked = prev_all_unlocked
+	return director_game
+
 
 func node(rid: String = "fire", grade: int = 1, grafts: Dictionary = {}) -> Dictionary:
 	return {"rune": rid, "grade": grade, "grafts": grafts.duplicate(true)}
@@ -277,6 +314,11 @@ func expected_items(g: Object, removed: Array, added: Array, before: Array) -> A
 func wallet_same(g: Object, before: Dictionary, label: String = "wallet unchanged") -> void:
 	check(g.get("mana") == before.mana and g.get("stones") == before.stones, label)
 
+func wait_until(condition: Callable, timeout_ms: int) -> void:
+	var deadline := Time.get_ticks_msec() + timeout_ms
+	while not condition.call() and Time.get_ticks_msec() < deadline:
+		await process_frame
+
 func flush_summons() -> void:
 	await process_frame
 	await process_frame
@@ -293,11 +335,6 @@ func write_fixture(name: String, content: String) -> String:
 	return path
 
 func _run() -> void:
-	create_timer(180.0).timeout.connect(func():
-		check(false, "watchdog", "test did not finish within 180 seconds: " + active_test)
-		print("%d/%d checks passed" % [passed, checks])
-		quit(1)
-	)
 	# Persistent and self-contained fixtures; never touch a player's user:// save.
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(fixture_dir))
 	var files: Array[String] = []
@@ -308,13 +345,24 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()          # `-- --only passive_v2` runs the matching test files only
 	var only := args.find("--only")
 	if only >= 0 and only + 1 < args.size():
-		files = files.filter(func(f): return f.contains(args[only + 1]))
+		var parts: Array = Array(args[only + 1].split(","))          # several substrings: --only a,b,c
+		files = files.filter(func(f): return parts.any(func(p): return f.contains(str(p))))
 	check(not files.is_empty(), "test discovery")
 	for file in files:
+		var started_usec := Time.get_ticks_usec()
 		var start_checks := checks
 		var start_passed := passed
 		context = file
 		active_test = file
+		# The watchdog belongs to one file, not the cumulative duration of the whole suite.
+		# Completed files' timers are harmless even if a later file is still running.
+		var watched_file: String = file
+		create_timer(180.0).timeout.connect(func():
+			if active_test != watched_file: return
+			check(false, "watchdog", "test did not finish within 180 seconds: " + watched_file)
+			print("%d/%d checks passed" % [passed, checks])
+			quit(1)
+		)
 		var script = load("res://tests/" + file)
 		if not check(script != null and script.can_instantiate(), "load test", "parse error or invalid test script"):
 			continue
@@ -330,11 +378,14 @@ func _run() -> void:
 		await test.run(fresh, self)
 		check(completed, "test completed", "test aborted before t.finish(); inspect engine errors in log")
 		print("FILE_RESULT %s %d/%d" % [file, passed - start_passed, checks - start_checks])
+		print("FILE_TIME %s %.3f" % [file, (Time.get_ticks_usec() - started_usec) / 1000000.0])
 	context = "runner"
+	active_test = ""
 	if is_instance_valid(scene):
 		root.remove_child(scene)
 		scene.free()
 	await process_frame
+	preload("res://scripts/glb.gd").clear_cache()
 	print("%d/%d checks passed" % [passed, checks])
 	print("SUITE_EXIT_CODE=%d" % (0 if passed == checks else 1))
 	quit(0 if passed == checks else 1)

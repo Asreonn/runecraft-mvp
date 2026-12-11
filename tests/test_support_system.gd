@@ -1,6 +1,6 @@
 extends RefCounted
 ## Supporter system (2026-11-24, docs/design/supporter/…Uygulama_Plani.md §9 QA scenarios): roles, 14 bodies, the
-## damage-free invariant, data-driven projections for all 65 abilities in both modes (and a fake new rune), ally amp /
+## damage-free invariant, data-driven projections for all 70 abilities in both modes (and a fake new rune), ally amp /
 ## Bounce 0→1 and 3→4 / Crater transform, enemy vulnerability without history, Bounce 2 in → 2 out on a poisoned enemy
 ## only, Crater → Sarsıntı on that hop, Jolt recovery + merge + resistance, automatic selection (Twins, Constellation,
 ## cone, annulus, pulse, dwell, threshold, tracker, weaver, crossing, resonator), stacking C and saves.
@@ -9,6 +9,8 @@ const V := preload("res://scripts/dev/vnext_validation.gd")
 const Bodies := preload("res://scripts/bodies.gd")
 const SD := preload("res://scripts/support/support_data.gd")
 const Cov := preload("res://scripts/support/support_coverage.gd")
+const T := preload("res://ui/i18n.gd")
+const MerchantSkin := preload("res://ui/merchant_skin.gd")
 
 var _taken: Dictionary = {}
 
@@ -61,6 +63,76 @@ func _hits(g, key: String) -> float:
 	return V.stat(g, key)
 
 
+func _lifecycle(g, t) -> void:
+	t.context = "support/lifecycle"
+	V.reset(g)
+	var es := V.enemies(g, 2, 6.0, 0.3, 1000.0)
+	var center = _cell_near(g, Cov.enemy_pos(es[0]), 0.9, 2.0)
+	var supporter = _tower(g, center, "support_tracker", 1, "fire3")
+	var a = _tower(g, _cell_near(g, Vector2(center), 0.9, 2.4), "ricochet", 2, "fire1")
+	var b = _tower(g, _cell_near(g, Vector2(center), 0.9, 2.4), "sentinel", 2, "fire1")
+	if not t.check(supporter != null and a != null and b != null, "found three covered fixture cells"):
+		_clear_towers(g)
+		return
+	var runtime = g.combat.support
+	t.check("bounce" in runtime.produced(a) and not "bounce" in runtime.produced(b), "body tags match same-grade Ricochet and Sentinel")
+	a.configure_body("sentinel", 2)
+	t.check(not "bounce" in runtime.produced(a), "same-grade body change discards old bounce tags")
+	a.configure_body("ricochet", 2)
+	t.check("bounce" in runtime.produced(a), "returning to Ricochet restores bounce tags")
+	var before_program: Array = runtime.produced(a).duplicate()
+	var hit: Dictionary = g.rl.spec.runes.fire.ops.hit
+	var old_status = hit.get("status")
+	hit["status"] = "fixture_tag"
+	a.refresh_program()
+	t.check(not "fixture_tag" in before_program and "fixture_tag" in runtime.produced(a),
+		"recompiling the same rune refreshes its produced tags")
+	if old_status == null:
+		hit.erase("status")
+	else:
+		hit["status"] = old_status
+	a.refresh_program()
+	t.check(not "fixture_tag" in runtime.produced(a), "reverting compiled inputs restores the original tags")
+
+	es[0].eid = a.tid
+	es[1].eid = b.tid
+	es[0].global_position = g.cell_world(a.cell)
+	es[1].global_position = g.cell_world(b.cell)
+	a.attacks = 5
+	b.attacks = 1
+	var sid: int = supporter.tid
+	runtime.step(0.04)
+	t.check(runtime.view[sid].targets == [a.tid] and runtime.enemy.is_empty(), "Tracker locks the highest-threat ally")
+	g.set_support_mode(supporter, "enemy")
+	runtime.step(0.04)
+	t.check(runtime.view[sid].targets == [es[1].eid] and runtime.ally.is_empty(),
+		"Tracker acquires the furthest enemy immediately despite colliding tower/enemy IDs")
+	a.attacks = 1
+	b.attacks = 5
+	g.set_support_mode(supporter, "ally")
+	runtime.step(0.04)
+	t.check(runtime.view[sid].targets == [b.tid] and runtime.enemy.is_empty(),
+		"return to Ally reacquires on ally threat without an enemy lock or switch gap")
+
+	supporter.configure_body("support_accumulator", 1)
+	runtime.step(0.04)
+	runtime.step(0.12) # sub-refresh debt from the old runtime
+	runtime.reset()
+	runtime.step(0.04)
+	var dwell: Dictionary = runtime.state[sid].get("selection", {}).get("dwell", {})
+	t.check(is_equal_approx(float(dwell.get(a.tid, -1.0)), 0.04), "reset first refresh accrues only its own dt", str(dwell))
+	g.set_support_mode(supporter, "enemy")
+	runtime.step(0.02)
+	dwell = runtime.state[sid].get("selection", {}).get("dwell", {})
+	t.check(is_equal_approx(float(dwell.get(es[0].eid, -1.0)), 0.02), "dwell starts fresh for a same-ID enemy", str(dwell))
+	g.set_support_mode(supporter, "ally")
+	runtime.step(0.03)
+	dwell = runtime.state[sid].get("selection", {}).get("dwell", {})
+	t.check(is_equal_approx(float(dwell.get(a.tid, -1.0)), 0.03), "dwell starts fresh on return to Ally", str(dwell))
+	_clear_towers(g)
+	V.reset(g)
+
+
 func run(g, t) -> void:
 	t.context = "support/data"
 	g = await t.fresh_game(true)
@@ -76,8 +148,19 @@ func run(g, t) -> void:
 		rc[Bodies.rarity(id)] = int(rc.get(Bodies.rarity(id), 0)) + 1
 	t.check(rc == {"common": 4, "uncommon": 4, "rare": 3, "epic": 2, "legendary": 1}, "supporter rarities 4/4/3/2/1", str(rc))
 	t.check(sup.all(func(id): return SD.bodies()[id].get("en", "") != "" and SD.bodies()[id].get("tr", "") != ""), "every supporter has EN + TR names")
+	var old_lang: String = T.lang
+	for lang in ["en", "tr"]:
+		T.load_lang(lang)
+		for id in sup:
+			var item := {"tower": id, "grade": 3}
+			var stats: String = MerchantSkin.body_stats(item)
+			var tip: String = MerchantSkin.body_tip(item)
+			var expected_power := MerchantSkin.exact_number(float(Bodies.def(id).get("potency", 1.0)) * SD.grade_potency(3))
+			t.check(stats.contains(expected_power) and not stats.contains("Attacks") and not stats.contains("Saldırı") and not tip.contains("body_mechanic_") and not tip.contains("{"),
+				"%s %s card text uses potency/coverage, not fake attack stats" % [lang, id], stats + " ### " + tip)
+	T.load_lang(old_lang if old_lang != "" else "en")
 	var errs: Array = SD.validate(g.spec)
-	t.check(errs.is_empty(), "all 65 abilities resolve to an ally AND enemy projection (no UNRESOLVED_SUPPORT_PROJECTION)", str(errs.slice(0, 4)))
+	t.check(errs.is_empty(), "all 70 abilities resolve to an ally AND enemy projection (no UNRESOLVED_SUPPORT_PROJECTION)", str(errs.slice(0, 4)))
 	var n_ab := 0
 	var both := 0
 	for rid in g.spec.runes:
@@ -430,6 +513,8 @@ func run(g, t) -> void:
 	g.seed_value = seed_was
 	g.unlocks = u_was
 	g.campaign.run.modifiers["supporters_v1"] = mod_was
+
+	_lifecycle(g, t)
 
 	# ------------------------------------------------------------ save
 	t.context = "support/save"

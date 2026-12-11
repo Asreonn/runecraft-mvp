@@ -1,5 +1,7 @@
 extends RefCounted
 
+const SummonRuntime := preload("res://scripts/summon_runtime.gd")
+
 func run(game, t) -> void:
 	for rid in ["volcano", "golem", "hive"]:
 		for action in ["replace", "clear", "sell"]:
@@ -52,7 +54,9 @@ func run(game, t) -> void:
 			# For sale inspect state before queue_free destroys the tower.
 			var entity_cleared: bool = tower.get("entity") == null
 			var beetles_cleared: bool = tower.get("beetles").is_empty()
-			await t.flush_summons()
+			await t.wait_until(func():
+				return tracked.all(func(reference): return reference.get_ref() == null) \
+					and (action != "sell" or tower_ref.get_ref() == null), 1000)
 			t.check(entity_cleared, "cleanup sets entity null")
 			t.check(beetles_cleared, "cleanup clears beetles")
 			var owned_left := 0
@@ -70,4 +74,46 @@ func run(game, t) -> void:
 				var live_tower = tower_ref.get_ref()
 				if t.check(live_tower != null, "tower survives rune change"):
 					t.check(live_tower.get("entity") == null and live_tower.get("beetles").is_empty(), "cleared state persists after frames")
+	game = await t.fresh_game()
+	t.fill(game, false)
+	var hive_tower = t.build(game)
+	hive_tower.set_rune(t.node("hive", 5))
+	game.start_wave()
+	game._spawn("normal")
+	var target = game.enemies.back()
+	target.global_position = hive_tower.global_position + Vector3(0, 0, 2)
+	target.hp = 1000000.0
+	target.max_hp = target.hp
+	hive_tower.timer = 0.0
+	hive_tower._hive(0.01)
+	var hive_op: Dictionary = hive_tower.compiled.ops.filter(func(o): return o.family == "SummonHive" and int(o.depth) == 0)[0]
+	t.check(hive_tower.beetles.size() == 2 and int(hive_op.params.initial_beetles) == 2,
+		"Hive G5 releases its first two native beetles together")
+	t.check(is_equal_approx(float(hive_op.params.bite_s), 0.5), "Hive G5 native bite cadence is raised to the approved value")
+	var expected_bite_s: float = float(hive_op.params.bite_s) * float(hive_op.params.mother)
+	for beetle in hive_tower.beetles:
+		beetle.pos = target.global_position
+		beetle.t = target
+		beetle.cd = 0.0
+	hive_tower._hive(0.0)
+	t.check(is_equal_approx(float(hive_tower.beetles[0].cd), expected_bite_s / (game.pace("attack_speed") * hive_tower.attack_speed()) * game.combat.aura_interval(hive_tower.tid, hive_tower.beetles[0].pos)),
+		"Hive G5 native bite interval applies the mother multiplier")
+	for lang in ["en", "tr"]:
+		game.rl.set_locale("res://scripts/locale/%s.json" % lang)
+		var hive_text: String = game.rl.op_text(hive_op)
+		t.check(hive_text.contains(game.rl._f(hive_op.params.initial_beetles)) and hive_text.contains(game.rl._f(expected_bite_s)),
+			"Hive opening and bite cadence are described in " + lang)
+	game.rl.set_locale("res://scripts/locale/en.json")
+	hive_tower._hive(0.01)
+	t.check(hive_tower.beetles.size() == 2, "remaining Hive beetles wait for their normal spawn interval")
+	hive_tower._hive(1.5)
+	t.check(hive_tower.beetles.size() == 3, "the third Hive beetle leaves after the normal interval")
+	var quake_program: Dictionary = game.rl.compile_recipe("golem5{quake_step:[poison1:poison_tick]}")
+	var quake_summon: Dictionary = quake_program.ops.filter(func(op): return op.family == "SummonGolem")[0]
+	var quake_damage: Array = quake_program.ops.filter(func(op): return op.family == "Damage" and int(op.depth) == 0)
+	var quake_unit := {"pos": target.global_position, "n": 2}
+	var quake_contacts_before: float = game.combat.stats.get("status.poison", 0)
+	SummonRuntime.ground_slam(game.combat, quake_unit, quake_summon, quake_damage, target, game.combat.ctx_new(hive_tower.tid))
+	t.check(target.has("poison") and game.combat.stats.get("status.poison", 0) > quake_contacts_before,
+		"Golem Quake delivers its own graft from the living body")
 	t.finish()

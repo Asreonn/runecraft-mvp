@@ -28,6 +28,18 @@ var _ability_positions := {}
 var _dirty := true
 var _zoom := 1.0
 var _pan := Vector2.ZERO
+## N12 (user 29 Nov: "the rune analysis screen should work like a map: zoom in/out, drag to move"): the fitted view is
+## the start; the wheel / pinch zooms around the cursor, a drag (left past a few pixels, or middle/right) pans,
+## double-click on empty space returns to the fitted view. A new rune or a resize refits.
+const ZOOM_MIN_OF_FIT := 0.6
+const ZOOM_MAX := 2.5
+const DRAG_START_PX := 5.0
+var _fit_zoom := 1.0
+var _content := Rect2()
+var _user_view := false
+var _press_at := Vector2.ZERO
+var _dragging := false
+var _drag_button := 0
 
 
 func _init(g = null) -> void:
@@ -37,6 +49,8 @@ func _init(g = null) -> void:
 
 
 func set_item(it) -> void:
+	if not is_same(it, root_item):
+		_user_view = false
 	root_item = it
 	selected = it
 	hover_item = null
@@ -48,6 +62,7 @@ func set_item(it) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
 		_dirty = true
+		_user_view = false
 		queue_redraw()
 	elif what == NOTIFICATION_MOUSE_EXIT and hover_item != null:
 		hover_item = null
@@ -111,8 +126,13 @@ func _layout() -> void:
 		content = content.merge(_rect(n))
 	var track_half := Vector2(float(graph_layout.slot_r) * float(graph_layout.x_aspect) + 12.0, float(graph_layout.slot_r) + 12.0)
 	content = content.merge(Rect2(graph_layout.center - track_half, track_half * 2.0)).grow(12.0)
-	_zoom = minf(1.0, minf(maxf(1.0, size.x - 8.0) / content.size.x, maxf(1.0, size.y - 8.0) / content.size.y))
-	_pan = size * 0.5 - content.get_center() * _zoom
+	_fit_zoom = minf(1.0, minf(maxf(1.0, size.x - 8.0) / content.size.x, maxf(1.0, size.y - 8.0) / content.size.y))
+	_content = content
+	if not _user_view:
+		_zoom = _fit_zoom
+		_pan = size * 0.5 - content.get_center() * _zoom
+	else:
+		_clamp_pan()
 
 
 func _add_rune(it: Dictionary, parent) -> Dictionary:
@@ -195,7 +215,97 @@ func _hit(p: Vector2):
 	return null
 
 
+## Zoom by `factor` keeping the graph point under `at` (local) fixed.
+func zoom_at(at: Vector2, factor: float) -> void:
+	if _dirty:
+		_layout()
+	var z := clampf(_zoom * factor, _fit_zoom * ZOOM_MIN_OF_FIT, maxf(ZOOM_MAX, _fit_zoom))
+	if is_equal_approx(z, _zoom):
+		return
+	var world := (at - _pan) / _zoom
+	_zoom = z
+	_pan = at - world * _zoom
+	_user_view = true
+	_clamp_pan()
+	queue_redraw()
+
+
+func pan_by(delta: Vector2) -> void:
+	_pan += delta
+	_user_view = true
+	_clamp_pan()
+	queue_redraw()
+
+
+func reset_view() -> void:
+	_user_view = false
+	_dirty = true
+	queue_redraw()
+
+
+## Keep at least a quarter of the content (or of the panel) on screen, so the graph can never be lost.
+func _clamp_pan() -> void:
+	if _content.size == Vector2.ZERO:
+		return
+	var r := Rect2(_pan + _content.position * _zoom, _content.size * _zoom)
+	var keep := Vector2(minf(r.size.x, size.x), minf(r.size.y, size.y)) * 0.25
+	_pan.x += maxf(0.0, keep.x - r.end.x) - maxf(0.0, r.position.x - (size.x - keep.x))
+	_pan.y += maxf(0.0, keep.y - r.end.y) - maxf(0.0, r.position.y - (size.y - keep.y))
+
+
+func view_zoom() -> float:
+	return _zoom
+
+
 func _gui_input(ev: InputEvent) -> void:
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		zoom_at(ev.position, 1.15 if ev.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.15)
+		accept_event()
+		return
+	if ev is InputEventMagnifyGesture:
+		zoom_at(ev.position, ev.factor)
+		accept_event()
+		return
+	if ev is InputEventPanGesture:
+		pan_by(-ev.delta * 12.0)
+		accept_event()
+		return
+	if ev is InputEventMouseButton and ev.button_index in [MOUSE_BUTTON_MIDDLE, MOUSE_BUTTON_RIGHT]:
+		_dragging = ev.pressed
+		_drag_button = ev.button_index if ev.pressed else 0
+		mouse_default_cursor_shape = Control.CURSOR_DRAG if ev.pressed else Control.CURSOR_ARROW
+		accept_event()
+		return
+	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+		if ev.pressed:
+			_press_at = ev.position
+			_drag_button = MOUSE_BUTTON_LEFT
+			var picked_it = _hit(ev.position)
+			if picked_it != null:
+				selected = picked_it
+				picked.emit(picked_it)
+				queue_redraw()
+			elif ev.double_click:
+				reset_view()
+			accept_event()
+		else:
+			_dragging = false
+			_drag_button = 0
+			mouse_default_cursor_shape = Control.CURSOR_ARROW
+			accept_event()
+		return
+	if ev is InputEventMouseMotion and _drag_button != 0 and (ev.button_mask & (1 << (_drag_button - 1))) == 0:
+		_dragging = false                     # the release happened outside this control
+		_drag_button = 0
+		mouse_default_cursor_shape = Control.CURSOR_ARROW
+	if ev is InputEventMouseMotion and _drag_button != 0:
+		if not _dragging and _drag_button == MOUSE_BUTTON_LEFT and ev.position.distance_to(_press_at) >= DRAG_START_PX:
+			_dragging = true
+			mouse_default_cursor_shape = Control.CURSOR_DRAG
+		if _dragging:
+			pan_by(ev.relative)
+			accept_event()
+			return
 	if ev is InputEventMouseMotion:
 		var it = _hit(ev.position)
 		if not is_same(it, hover_item):
@@ -203,13 +313,6 @@ func _gui_input(ev: InputEvent) -> void:
 			hovered.emit(it)
 			mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if it != null else Control.CURSOR_ARROW
 			queue_redraw()
-	elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-		var it = _hit(ev.position)
-		if it != null:
-			selected = it
-			picked.emit(it)
-			queue_redraw()
-			accept_event()
 
 
 func _family(it: Dictionary) -> Color:
@@ -227,18 +330,89 @@ func _draw() -> void:
 	var c: Vector2 = graph_layout.center
 	var xa := float(graph_layout.x_aspect)
 	draw_texture_rect(UISkin.tex("craft_circle"), Rect2(c - Vector2(r * xa, r), Vector2(r * xa, r) * 2.0), false, Color(1, 1, 1, 0.68))
+	# 30 Nov (user: "like the craft table — the arcs"): the craft arena's orbital branch arcs, drawn the same way
+	for arc in graph_layout.get("arcs", []):
+		var col: Color = S.FAMILY_TINT.get(str(arc.get("rune", "")), RU.RUNE)
+		if bool(arc.get("concentric", false)):
+			_elliptic_arc(arc.center, float(arc.radius), float(arc.get("x_aspect", 1.0)), float(arc.a0), float(arc.a1), col)
+		else:
+			var a0 := float(arc.base_ang) - float(arc.arc_half)
+			var a1 := float(arc.base_ang) + float(arc.arc_half)
+			draw_arc(arc.center, float(arc.radius), a0, a1, 32, Color("#141520"), 9.0, true)
+			draw_arc(arc.center, float(arc.radius), a0, a1, 32, Color("#1B1D2A"), 5.0, true)
+			draw_arc(arc.center, float(arc.radius), a0, a1, 32, Color(col, 0.58), 2.0, true)
+	# 30 Nov (user: "the first layer is good — make every layer these arcs"): an ability's nested runes hang from an
+	# orbital arc at their own radius around the host — a radial drop from the ability, the arc across their angles,
+	# a radial tick into each rune — the craft arena's language for every depth.
+	var by_parent := {}
+	for edge in _edges:
+		var pa: Dictionary = edge.a
+		if pa != _nodes[0] and str(pa.item.get("kind", "")) != "rune" and str(edge.b.item.get("kind", "")) == "rune":
+			if not by_parent.has(pa): by_parent[pa] = []
+			by_parent[pa].append(edge.b)
+	for pa in by_parent:
+		var kids: Array = by_parent[pa]
+		var rk := 0.0
+		for kd in kids: rk += (Vector2(kd.c) - c).length()
+		rk = rk / float(kids.size()) - float(kids[0].half) - 4.0
+		var pang := (Vector2(pa.c) - c).angle()
+		var lo := pang
+		var hi := pang
+		for kd in kids:
+			var ka := _unwrap((Vector2(kd.c) - c).angle(), pang)
+			lo = minf(lo, ka); hi = maxf(hi, ka)
+		var col: Color = _family(kids[0].item)
+		var pr := (Vector2(pa.c) - c).length() + float(pa.half)
+		if rk > pr + 2.0:
+			var p0 := c + Vector2.from_angle(pang) * pr
+			var p1 := c + Vector2.from_angle(pang) * rk
+			draw_line(p0, p1, Color("#141520"), 6.0, true)
+			draw_line(p0, p1, Color(col, 0.75), 2.0, true)
+		if hi - lo > 0.01:
+			_elliptic_arc(c, rk, 1.0, lo, hi, col)
+		for kd in kids:
+			var ka2 := (Vector2(kd.c) - c).angle()
+			var q0 := c + Vector2.from_angle(ka2) * rk
+			var q1 := Vector2(kd.c) - (Vector2(kd.c) - q0).normalized() * float(kd.half)
+			if q0.distance_to(q1) > 1.0:
+				draw_line(q0, q1, Color("#141520"), 6.0, true)
+				draw_line(q0, q1, Color(_family(kd.item), 0.85), 2.0, true)
 	for edge in _edges:
 		var a: Dictionary = edge.a
 		var b: Dictionary = edge.b
+		if by_parent.has(a) and str(b.item.get("kind", "")) == "rune":
+			continue     # drawn as an orbital arc above
 		var dir: Vector2 = (b.c - a.c).normalized()
 		var start: Vector2 = a.c + dir * float(a.half)
 		var end: Vector2 = b.c - dir * float(b.half)
+		if a == _nodes[0]:
+			# host -> root ability: the craft table's straight spoke
+			draw_line(start, end, Color("#141520"), 7.0, true)
+			draw_line(start, end, _family(b.item), 2.4, true)
+			continue
 		var mid := (start + end) * 0.5
 		var ctrl := mid.lerp((a.c + c) * 0.5, 0.12)
 		GraphDraw.draw_curve(self, start, ctrl, end, Color("#141520"), 6.0, _family(b.item), 2.0, 12)
 	for n in _nodes:
 		_draw_node(n)
 	draw_set_transform(Vector2.ZERO)
+
+
+static func _unwrap(ang: float, ref: float) -> float:
+	while ang - ref > PI: ang -= TAU
+	while ang - ref < -PI: ang += TAU
+	return ang
+
+
+func _elliptic_arc(cc: Vector2, rad: float, xa: float, a0: float, a1: float, col: Color) -> void:
+	var steps := maxi(16, int(ceil(absf(a1 - a0) * 18.0)))
+	var pts := PackedVector2Array()
+	for k in steps + 1:
+		var ang := lerpf(a0, a1, float(k) / float(steps))
+		pts.append(cc + Vector2(cos(ang) * rad * xa, sin(ang) * rad))
+	draw_polyline(pts, Color("#141520"), 7.0, true)
+	draw_polyline(pts, Color("#1B1D2A"), 4.0, true)
+	draw_polyline(pts, Color(col, 0.50), 1.8, true)
 
 
 func _draw_node(n: Dictionary) -> void:

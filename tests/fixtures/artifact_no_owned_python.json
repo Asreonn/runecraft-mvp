@@ -1,6 +1,6 @@
 [
   {
-    "applications": 22,
+    "applications": 23,
     "birth.delivered_at_birth": 0,
     "birth.delivered_first_contact": 0,
     "birth.pending": 0,
@@ -10,32 +10,32 @@
       "burn_tick": 19.082745110338266,
       "hit": 62.099999999999994,
       "poison_tick": 33.25,
-      "trail": 28.800000000000008
+      "trail": 30.60000000000001
     },
     "by_element": {
-      "fire": 109.98274511033824,
+      "fire": 111.78274511033824,
       "poison": 33.25
     },
     "by_tower": {
-      "0": 143.23274511033827
+      "0": 145.0327451103383
     },
     "clear_time": null,
     "contagion": 0,
-    "damage": 143.23274511033827,
-    "damage_capped": 141.60000000000002,
+    "damage": 145.0327451103383,
+    "damage_capped": 143.40000000000003,
     "discharges": 0,
-    "dmg.fire": 109.98274511033824,
+    "dmg.fire": 111.78274511033824,
     "dmg.poison": 33.25,
     "fields": {
-      "fire_trail": 4
+      "fire_trail": 1
     },
     "fields_from": {
-      "burn": 4
+      "burn": 1
     },
-    "first_kill": 5.55,
+    "first_kill": 5.85,
     "frozen": 0,
     "hops": {},
-    "hp_hits": 24,
+    "hp_hits": 25,
     "kills": 1,
     "leaked": 0,
     "mana": 6.0,
@@ -57,14 +57,15 @@
     "ruptures": 0,
     "shards": 0,
     "spread_status": 0,
-    "status.burn": 2,
+    "status.burn": 3,
     "status.poison": 3,
     "statuses": {
-      "burn": 2,
+      "burn": 3,
       "poison": 3
     },
     "stones": 1,
     "summons": {},
+    "threshold.burn": 1,
     "tick.burn": 3,
     "tick.poison": 2
   },
@@ -187,33 +188,33 @@
     "unit.golem.slam": 1
   },
   {
-    "applications": 6,
+    "applications": 10,
     "birth.delivered_at_birth": 0,
     "birth.delivered_first_contact": 0,
     "birth.pending": 0,
     "bleed_forced": 0.0,
     "bleed_walk": 0.0,
     "by_cause": {
-      "bite": 62.63999999999999
+      "bite": 104.39999999999999
     },
     "by_element": {
-      "physical": 62.63999999999999
+      "physical": 104.39999999999999
     },
     "by_tower": {
-      "0": 62.63999999999999
+      "0": 104.39999999999999
     },
     "clear_time": null,
     "contagion": 0,
-    "damage": 62.63999999999999,
-    "damage_capped": 62.63999999999999,
+    "damage": 104.39999999999999,
+    "damage_capped": 104.39999999999999,
     "discharges": 0,
-    "dmg.physical": 62.63999999999999,
+    "dmg.physical": 104.39999999999999,
     "fields": {},
     "fields_from": {},
     "first_kill": null,
     "frozen": 0,
     "hops": {},
-    "hp_hits": 6,
+    "hp_hits": 10,
     "kills": 0,
     "leaked": 0,
     "mana": 0.0,

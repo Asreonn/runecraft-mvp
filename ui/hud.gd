@@ -1,4 +1,7 @@
 extends CanvasLayer
+const PerfS := preload("res://scripts/perf_sections.gd")
+
+const AudioDirector := preload("res://scripts/audio/audio_director.gd")
 ## RuneCraft HUD v8 — Penpot floating plaques and one closed-by-default side panel.
 ## Craft owns the workbench and both inventories; Merchant shares the same shell.
 ## The camera always uses the full viewport. Menu and paid-pack ritual are independent modals.
@@ -14,6 +17,8 @@ const RuneInspector := preload("res://ui/rune_inspector.gd")
 const RuneTree := preload("res://ui/rune_tree.gd")
 const RV := preload("res://ui/rune_view.gd")
 const T := preload("res://ui/i18n.gd")
+const Kit := preload("res://ui/f2d.gd")
+const Tokens := preload("res://ui/tokens.gd")
 const HW := preload("res://ui/hud_widgets.gd")
 
 const V8 := preload("res://ui/style_v8.gd")
@@ -44,6 +49,7 @@ var next_lbl: Label
 var start_btn: Button
 var next_mix: HBoxContainer          # VN3-7a: next wave preview under the start button (build phase, icon + count)
 var _next_mix_wave := -1
+var wave_plaque_text := ""        # HUD v3: map · wave · boss text (the medallion's tooltip; tests read it)
 var banner: Label
 var _last_wave_state := ""
 # right panel
@@ -51,11 +57,7 @@ var tabs := {}
 var pages := {}
 var current_tab := "craft"
 var right_panel: Control
-var panel_handle: Button
 var panel_collapsed := true
-var craft_scroll: ScrollContainer
-var rune_shop_scroll: ScrollContainer
-var _panel_slide: Tween
 var tip_layer: CanvasLayer
 var fx_canvas: CanvasLayer
 var table
@@ -82,14 +84,16 @@ var tower_shop_prices := {}
 var armory_count: Label
 var shop_count: Label
 var shop_slots := {}
+var shop_grade := 1                    # D21: grade the castle shop's rune cards show and sell
 var shop_prices := {}                   # rune id -> Label (live price)
 var save_btn: Button
 var inspector
-var settings_box: VBoxContainer
 var autosave_box: VBoxContainer             # menu's rolling-autosave load list (hud_pages.refresh_autosaves)
 var veil: ColorRect
 var menu_button: Button
 var menu_modal: PanelContainer
+var settings_modal: Control                # ui/settings_view.gd (shared with the main menu)
+var settings_open := false
 var menu_layer: CanvasLayer
 var run_end                              # ui/run_end.gd
 var menu_open := false
@@ -113,7 +117,7 @@ var tower_mana: Label
 var _toast_message := ""
 var _toast_time := 0.0
 var _card_motion_key := ""
-var toast: Label
+var toast: RichTextLabel
 var tip: PanelContainer
 var tip_text: RichTextLabel
 var tip_owner = null
@@ -121,14 +125,22 @@ var ui_sparks: Array = []
 var drag_hint := ""
 var drag_hint_ok := true
 var drag_hint_owner = null
+var drag_hint_cost := 0
+var drag_hint_currency := ""
+var _drag_hint_from_drag := false
+var drag_hint_panel: PanelContainer
+var _drag_hint_lbl: Label
+var _drag_hint_pill: PanelContainer
 var _dirty := false
 var merchant_panel
 var pack_stage
 var structure_decision
+var reward_fly
 var refresh_ui = preload("res://ui/hud_refresh.gd").new(self)
 
 # parts of the HUD (code split out of this file; the members above stay here)
 var status = preload("res://ui/hud_status.gd").new(self)
+var run_meta = preload("res://ui/hud_run_meta.gd").new(self)   # run XP / HRP strip + centre gain beat (2026-11-24)
 var pages_ui = preload("res://ui/hud_pages.gd").new(self)
 var card_ui = preload("res://ui/hud_tower_card.gd").new(self)
 var tips = preload("res://ui/hud_tooltip.gd").new(self)
@@ -137,6 +149,7 @@ var craft_ui = preload("res://ui/hud_craft_page.gd").new(self)
 
 func setup(g) -> void:
 	game = g
+	process_mode = Node.PROCESS_MODE_ALWAYS   # N4: the HUD keeps animating while the game is paused
 	layer = 10
 	root = Control.new()
 	var th := Theme.new()
@@ -151,11 +164,13 @@ func setup(g) -> void:
 	_veil()
 	status._top_left()
 	status._top_center()
+	run_meta.build()
 	_right_panel()
 	card_ui._tower_card()
 	damage_panel = preload("res://ui/damage_panel.gd").new()
 	root.add_child(damage_panel)
 	damage_panel.setup(self)
+	_build_damage_key()
 	camp_inspector = preload("res://ui/camp_inspector.gd").new()
 	card_ui.margin.add_child(camp_inspector)
 	camp_inspector.setup(game)
@@ -173,6 +188,7 @@ func setup(g) -> void:
 	root.add_child(damage_report)
 	damage_report.setup(self)
 	tips._tooltip()
+	_build_drag_hint()
 	_build_menu()
 	get_window().focus_exited.connect(func(): tips.set_alt(false))
 	fx_layer = Control.new()
@@ -184,6 +200,9 @@ func setup(g) -> void:
 	fx_canvas.layer = 90
 	add_child(fx_canvas)
 	fx_canvas.add_child(fx_layer)
+	reward_fly = preload("res://ui/reward_fly.gd").new()
+	fx_canvas.add_child(reward_fly)
+	reward_fly.setup(game)
 	shown_mana = game.mana
 	shown_stones = game.stones
 	game.changed.connect(func(): _dirty = true)     # coalesced: at most one refresh per frame
@@ -201,10 +220,14 @@ func setup(g) -> void:
 	run_end.setup(game)
 	refresh()
 	_intro()
-	select_tab("craft", false)
+	select_tab("craft", false, true)
 	game.settings["panel_collapsed"] = true
 	set_panel_collapsed(true, false, false)
 	get_viewport().size_changed.connect(_resize_ui)
+	var win := get_window()
+	if win != null and not win.size_changed.is_connected(_one_to_one):
+		win.size_changed.connect(_one_to_one)
+	_one_to_one()
 	_apply_design_scale()
 
 
@@ -216,6 +239,39 @@ func ui_rect() -> Rect2:
 
 func viewport_to_ui(point: Vector2) -> Vector2:
 	return point / ui_scale_factor
+
+## UI 1:1 (user 30 Nov: "scale always 1:1" + "the HUD is too big" on a 2560×1440 screen): the project's
+## canvas_items stretch scaled the 1920×1080 layout UP with the window (×1.33 at 1440p). The logical canvas now
+## follows the window: 1 UI px = 1 screen px at 1080p and above (more room on big screens); only a window shorter
+## than 1080 shrinks the canvas so the layout still fits.
+func anchor_rect(id: String) -> Rect2:
+	return preload("res://ui/tutorial/hud_anchors.gd").rect(self, id)
+
+func close_intro_panels() -> void:
+	set_panel_collapsed(true, false, false)
+	if table.picker.visible: table.picker.cancel()
+	inspector.hide_inspector()
+	craft_expanded.close()
+	tower_details.close()
+	damage_report.close()
+	tips.close_all()
+	if structure_decision != null:
+		Motion.restore(structure_decision)
+
+func set_intro_opacity(value: float) -> void:
+	root.modulate.a = value
+	fx_layer.modulate.a = value
+	reward_fly.modulate.a = value
+
+func _one_to_one() -> void:
+	var win := get_window()
+	if win == null or win.size.y <= 0:
+		return
+	var f := minf(1.0, float(win.size.y) / 1080.0)
+	var logical := Vector2i(roundi(win.size.x / f), roundi(win.size.y / f))
+	if win.content_scale_size != logical:
+		win.content_scale_size = logical
+
 
 func _apply_design_scale() -> void:
 	ui_scale_factor = DESIGN_SCALE
@@ -229,9 +285,14 @@ func _resize_ui() -> void:
 	if root == null: return
 	root.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	root.size = ui_rect().size
+	if status != null and status.has_method("center_top"):
+		status.center_top(root.size.x)
 	if fx_layer != null:
 		fx_layer.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 		fx_layer.size = root.size
+	if reward_fly != null:
+		reward_fly.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		reward_fly.size = root.size
 	if veil != null:
 		veil.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 		veil.size = root.size
@@ -266,9 +327,61 @@ func _veil() -> void:
 	root.add_child(veil)
 
 
+var _top_keys_band: Control
+var damage_key: Control
+var damage_open := false
+
+
+## HUD v3: the bottom-left damage key (granite collar + carved key with the bars glyph) opens the compact damage panel;
+## the choice is remembered in the settings.
+func _build_damage_key() -> void:
+	var V3 := preload("res://ui/hudv3_parts.gd")
+	damage_key = V3.band("DamageKey", Rect2(0, 0, 60, 60))
+	damage_key.anchor_top = 1.0
+	damage_key.anchor_bottom = 1.0
+	damage_key.offset_left = RU.EDGE
+	damage_key.offset_right = RU.EDGE + 60
+	damage_key.offset_top = -RU.EDGE - 60
+	damage_key.offset_bottom = -RU.EDGE
+	root.add_child(damage_key)
+	var key := V3.key(Rect2(8, 8, 44, 44), "", "bars")
+	key.name = "DamageKeyButton"
+	key.tooltip_text = T.t("dmg_panel_title_wave")
+	key.pressed.connect(func(): set_damage_open(true))
+	damage_key.add_child(key)
+	damage_open = bool(game.settings.get("damage_panel_open", false)) if game != null and game.get("settings") is Dictionary else false
+
+
+func set_damage_open(on: bool) -> void:
+	if not game.guide_gate("damage_panel"): return
+	damage_open = on
+	if game != null and game.get("settings") is Dictionary:
+		game.settings["damage_panel_open"] = on
+	if on and damage_panel != null:
+		damage_panel.refresh(true)
+
+
+
+
+## HUD v3 top-right granite band (472 = the right panel's width), anchored to the top-right corner.
+func _top_keys() -> Control:
+	if _top_keys_band == null:
+		var V3 := preload("res://ui/hudv3_parts.gd")
+		_top_keys_band = V3.band("TopKeys", Rect2(0, V3.BAND_Y, PANEL_W, V3.BAND_H))
+		_top_keys_band.anchor_left = 1.0
+		_top_keys_band.anchor_right = 1.0
+		_top_keys_band.offset_left = -PANEL_W - 24
+		_top_keys_band.offset_right = -24
+		_top_keys_band.offset_top = V3.BAND_Y
+		_top_keys_band.offset_bottom = V3.BAND_Y + V3.BAND_H
+		root.add_child(_top_keys_band)
+	return _top_keys_band
+
+
 func _right_panel() -> void:
 	right_panel = Control.new()
 	right_panel.name = "RightPanel"
+	right_panel.set_meta("tip_anchor", true)
 	right_panel.anchor_left = 1.0
 	right_panel.anchor_right = 1.0
 	right_panel.offset_left = -PANEL_W - 24
@@ -279,55 +392,66 @@ func _right_panel() -> void:
 	root.add_child(right_panel)
 	var panel := Panel.new()
 	panel.name = "PanelArt"
-	panel.add_theme_stylebox_override("panel", V8.box("hud8_craft_panel"))
+	panel.add_theme_stylebox_override("panel", Kit.box("hudv3.band"))   # HUD v3 granite body (30 Nov: softer, less dense speckle)
 	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	right_panel.add_child(panel)
+	# HUD v3: the tabs are two carved keys in a granite band exactly the panel's width (472), on the top row's centre
+	# line; the active tab is gold. D2: 8 px inside the band's inner frame groove (x = 16), 8 px between tabs and
+	# before the menu key (x = 404), equal width (186 px); icon 14 px from inner left, hotkey 12 px from inner right.
+	var band := _top_keys()
+	const BAND_INNER := 16.0
+	const MENU_W := 52.0
+	const MENU_X := PANEL_W - BAND_INNER - MENU_W     # 404.0
+	const TAB_W := (MENU_X - TAB_GAP - BAND_INNER - TAB_GAP) * 0.5  # 186.0
 	var i := 0
-	# Tabs always share the full width from the panel's left edge to the menu button, however many there are.
-	var tab_keys := ["craft", "shop"]
-	var tab_w: float = floorf((PANEL_W - 44.0 - TAB_GAP * tab_keys.size()) / tab_keys.size())   # 206 + 8 + 206 + 8 + 44 = 472
-	for key in tab_keys:
-		var button := HW.btn("", "btn", Vector2(tab_w, 44), "", func(): tab_pressed(key))
+	for key in ["craft", "shop"]:
+		var button := Button.new()
 		button.name = "Tab_" + key
 		button.toggle_mode = true
-		button.anchor_left = 1.0
-		button.anchor_right = 1.0
-		button.offset_left = -PANEL_W - 24 + i * (tab_w + TAB_GAP)
-		button.offset_right = button.offset_left + tab_w
-		button.offset_top = V8.TOP_EDGE
-		button.offset_bottom = button.offset_top + 44
-		for state in ["normal", "hover"]:
-			button.add_theme_stylebox_override(state, _rune_tab(key, "off"))
+		button.focus_mode = Control.FOCUS_NONE
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		button.position = Vector2(BAND_INNER + i * (TAB_W + TAB_GAP), 16)
+		button.size = Vector2(TAB_W, 44)
+		button.pressed.connect(func(): tab_pressed(key))
+		for state in ["normal", "hover", "disabled"]:
+			button.add_theme_stylebox_override(state, Kit.box("hudv3.key", "hover" if state == "hover" else "default"))
 		for state in ["pressed", "hover_pressed", "focus"]:
-			button.add_theme_stylebox_override(state, _rune_tab(key, "on"))
-		# button__tab-craft / button__tab-merchant PNGs already carry the carved left emblem and right hotkey box.
-		var caption := S.label(RU.upper_tr(T.t("v8_tab_" + key).get_slice(" (", 0)), 16, RU.INK, "head")
+			button.add_theme_stylebox_override(state, Kit.box("hudv3.key", "active"))
+		var glyph := preload("res://ui/f2d_controls.gd").picture(Kit.icon_tight("ui", "hammer" if key == "craft" else "scales", Tokens.color("color.bone.50")), Vector2(22, 22))
+		glyph.name = "TabIcon"
+		glyph.position = Vector2(17, 11)               # 14 px from the key's 3 px inner bevel
+		button.add_child(glyph)
+		var caption := Label.new()
 		caption.name = "TabCaption"
-		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		caption.text = T.t("v8_tab_" + key).get_slice(" (", 0)
+		caption.add_theme_font_override("font", Tokens.font("panel_title"))
+		caption.add_theme_font_size_override("font_size", 21)
 		caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		caption.position = Vector2(44, 7)
-		caption.size = Vector2(tab_w - 84, 30)
-		var tf := caption.get_theme_font("font")
-		var tfs := 16
-		while tfs > 11 and tf.get_string_size(caption.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tfs).x > caption.size.x - 4.0:
-			tfs -= 1
-		caption.add_theme_font_size_override("font_size", tfs)
-		caption.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.0))
+		caption.position = Vector2(45, 0)
+		caption.size = Vector2(TAB_W - 45.0 - 42.0, 44)
+		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(caption)
-		var hotkey := S.label("C" if key == "craft" else "B", 13, RU.CARVED, "bold")
+		var hotkey := Label.new()
 		hotkey.name = "HotkeyBadge"
-		hotkey.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hotkey.text = preload("res://scripts/keybinds.gd").label(preload("res://scripts/keybinds.gd").code("craft" if key == "craft" else "shop"))
+		hotkey.set_meta("action", "craft" if key == "craft" else "shop")
+		hotkey.add_theme_font_override("font", Tokens.font("batch_d.type.number"))
+		hotkey.add_theme_font_size_override("font_size", 15)
+		hotkey.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		hotkey.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		hotkey.position = Vector2(tab_w - 37, 11)
-		hotkey.size = Vector2(24, 22)
-		hotkey.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.0))
+		hotkey.position = Vector2(TAB_W - 15.0 - 24.0, 0)  # 12 px from the key's 3 px inner bevel
+		hotkey.size = Vector2(24, 44)
+		hotkey.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(hotkey)
-		button.toggled.connect(func(on: bool):
-			caption.add_theme_color_override("font_color", RU.CARVED if on else RU.INK)
-			hotkey.add_theme_color_override("font_color", RU.INK if on else RU.CARVED))
-
-		root.add_child(button)
+		var paint := func(on: bool):
+			var ink := Tokens.color("color.ink.800")
+			caption.add_theme_color_override("font_color", ink if on else Tokens.color("color.bone.50"))
+			hotkey.add_theme_color_override("font_color", ink if on else Tokens.color("color.stone.300"))
+			glyph.modulate = ink if on else Color.WHITE
+		paint.call(false)
+		button.toggled.connect(paint)
+		band.add_child(button)
 		tabs[key] = button
 		i += 1
 	var content := Rect2(PAD, 24, PANEL_W - 2 * PAD, 924)
@@ -352,7 +476,11 @@ func _page(content: Rect2) -> VBoxContainer:
 
 ## Old "shop" identifier and new "merchant" both select the same tab.
 ## animate=false is the idempotent public API for callers restoring a surface.
-func select_tab(key: String, animate := true) -> void:
+func select_tab(key: String, animate := true, guided := false) -> void:
+	if not guided and key in ["craft", "shop", "merchant", "towers", "armory"]:
+		if not game.guide_gate("craft_tab" if key == "craft" else "shop"): return
+	if animate:
+		AudioDirector.emit_at(self, "ui.tab")
 	if key == "menu":
 		open_menu()
 		return
@@ -364,6 +492,9 @@ func select_tab(key: String, animate := true) -> void:
 	if animate and not panel_collapsed and current_tab == key:
 		set_panel_collapsed(true, animate)
 		return
+	if key == "shop" and animate:
+		AudioDirector.emit_at(self, "world.merchant_hello")
+		AudioDirector.emit_at(self, "ui.open")
 	if key != "craft" and table != null and table.picker.visible:
 		table.picker.cancel()
 	if key != "craft" and craft_expanded != null and craft_expanded.visible:
@@ -391,10 +522,7 @@ func _fit_panel() -> void:
 	if right_panel != null and pages.has(current_tab):
 		var page: Control = pages[current_tab]
 		var art := right_panel.get_node("PanelArt")
-		var texture_key := "hud8_craft_panel" if current_tab == "craft" else ("hud8_merchant_panel" if merchant_panel == null or merchant_panel.merchant_id == "castle" else "hud8_travel_panel")
-		if art.get_meta("texture_key", "") != texture_key:
-			art.add_theme_stylebox_override("panel", V8.box(texture_key))
-			art.set_meta("texture_key", texture_key)
+		# HUD v3: craft and merchant share the granite band body (no per-tab panel art)
 		# Align right panel cleanly to bottom-edge 24px margin (980px design height at 1080p)
 		# with 24px bottom stone rim + 8px safe dark-well air (page offset_bottom = -32).
 		var bottom_y: float = ui_rect().size.y - 24.0
@@ -412,11 +540,14 @@ func _fit_panel() -> void:
 			var craft_h := clampf(panel_inner_h - page_sep - (inv_need_h + 4.0), 280.0, 480.0)
 			if not is_equal_approx(table.custom_minimum_size.y, craft_h):
 				table.custom_minimum_size = Vector2(RU.RP_IW, craft_h)
+		if toast != null and toast.visible:
+			status._fit_toast_width()
 
 
 ## Kept for bots/save tools: collapsed now means completely closed, with no handle.
 func set_panel_collapsed(value: bool, _animate := true, persist := true) -> void:
-	if value and merchant_panel != null and not game.structures.is_open(): game.merchants.leave(merchant_panel.merchant_id)
+	if value and merchant_panel != null and not game.structures.is_open() and (game.intros == null or not game.intros.holding()):
+		game.merchants.leave(merchant_panel.merchant_id)
 	var changed_state: bool = panel_collapsed != value
 	panel_collapsed = value
 	if right_panel == null:
@@ -436,9 +567,11 @@ func set_panel_collapsed(value: bool, _animate := true, persist := true) -> void
 		var cap: Label = tabs[key].get_node_or_null("TabCaption")
 		var hk: Label = tabs[key].get_node_or_null("HotkeyBadge")
 		var ic: Control = tabs[key].get_node_or_null("TabIcon")
-		if cap != null: cap.add_theme_color_override("font_color", RU.CARVED if on else RU.INK)
-		if hk != null: hk.add_theme_color_override("font_color", RU.INK if on else RU.CARVED)
-		if ic != null: ic.modulate = RU.CARVED if on else RU.INK
+		if cap != null: cap.add_theme_color_override("font_color", Tokens.color("color.ink.800") if on else Tokens.color("color.bone.50"))
+		if hk != null: hk.add_theme_color_override("font_color", Tokens.color("color.ink.800") if on else Tokens.color("color.stone.300"))
+		if ic != null: ic.modulate = Tokens.color("color.ink.800") if on else Color.WHITE
+	if toast != null and toast.visible:
+		status._fit_toast_width()
 	if merchant_panel != null:
 		merchant_panel.is_open = not value and current_tab == "shop"
 	if value:
@@ -447,7 +580,7 @@ func set_panel_collapsed(value: bool, _animate := true, persist := true) -> void
 			table.picker.cancel()
 		if craft_expanded != null and craft_expanded.visible:
 			craft_expanded.close()
-	if persist and changed_state:
+	if persist and changed_state and not game.is_tutorial():
 		game.apply_setting("panel_collapsed", value)
 
 
@@ -459,23 +592,112 @@ func _intro() -> void:
 
 # ------------------------------------------------------------------ interactions
 
+func _build_drag_hint() -> void:
+	drag_hint_panel = PanelContainer.new()
+	drag_hint_panel.name = "DragHintChip"
+	drag_hint_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	drag_hint_panel.visible = false
+	drag_hint_panel.z_index = 20
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 8)
+	hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	drag_hint_panel.add_child(hb)
+	_drag_hint_lbl = S.label("", 13, S.RUNE.lightened(0.4), "bold")
+	_drag_hint_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hb.add_child(_drag_hint_lbl)
+	_drag_hint_pill = RU.make_cost_pill("0", "rune/resource__icon__mana", "mana")
+	_drag_hint_pill.visible = false
+	hb.add_child(_drag_hint_pill)
+	tip_layer.add_child(drag_hint_panel)
+
+
+func _refresh_drag_hint() -> void:
+	if drag_hint_panel == null or not is_instance_valid(drag_hint_panel):
+		return
+	if drag_hint == "":
+		drag_hint_panel.visible = false
+		return
+	var sb: StyleBox = UISkin.box("chip_rune" if drag_hint_ok else "chip_bad").duplicate()
+	sb.content_margin_left = 10.0
+	sb.content_margin_right = 10.0
+	sb.content_margin_top = 4.0
+	sb.content_margin_bottom = 4.0
+	drag_hint_panel.add_theme_stylebox_override("panel", sb)
+	_drag_hint_lbl.text = drag_hint
+	_drag_hint_lbl.add_theme_color_override("font_color", S.RUNE.lightened(0.4) if drag_hint_ok else S.BAD)
+	if _drag_hint_pill != null:
+		var show_cost := drag_hint_cost > 0 and drag_hint_currency != ""
+		_drag_hint_pill.visible = show_cost
+		if show_cost:
+			var ic: TextureRect = _drag_hint_pill.find_child("CostIcon", true, false)
+			if ic != null:
+				ic.texture = UISkin.tex("rune/resource__icon__mana-stone" if drag_hint_currency == "stones" else "rune/resource__icon__mana")
+			var cl: Label = _drag_hint_pill.find_child("CostLabel", true, false)
+			if cl != null:
+				cl.text = RU.fmt_int(drag_hint_cost)
+			var unaffordable: bool = (int(game.stones) < drag_hint_cost) if drag_hint_currency == "stones" else (float(game.mana) < float(drag_hint_cost))
+			RU.style_cost_pill(_drag_hint_pill, "unaffordable" if unaffordable else "mana")
+	drag_hint_panel.visible = true
+	drag_hint_panel.reset_size()
+	var sz: Vector2 = drag_hint_panel.get_combined_minimum_size()
+	drag_hint_panel.size = sz
+	var vp: Vector2 = ui_rect().size
+	var bounds := Rect2(Vector2(8.0, 8.0), vp - Vector2(16.0, 16.0))
+	var anchor_rect := Rect2(root.get_global_mouse_position() - Vector2(24.0, 24.0), Vector2(48.0, 48.0))
+	if drag_hint_owner is Control and is_instance_valid(drag_hint_owner):
+		var own: Control = drag_hint_owner
+		if own != world_input:
+			anchor_rect = tips._owner_rect(own)
+		if is_instance_valid(right_panel) and right_panel.is_visible_in_tree() and right_panel.is_ancestor_of(own):
+			bounds = tips._owner_rect(right_panel).grow(-10.0)
+	var px := clampf(anchor_rect.get_center().x - sz.x * 0.5, bounds.position.x, maxf(bounds.position.x, bounds.end.x - sz.x))
+	var py := anchor_rect.end.y + 8.0
+	if py + sz.y > bounds.end.y:
+		py = anchor_rect.position.y - sz.y - 8.0
+	py = clampf(py, bounds.position.y, maxf(bounds.position.y, bounds.end.y - sz.y))
+	var pos := Vector2(px, py).round()
+	# Never sit underneath or collide with an open tooltip.
+	if tip != null and tip.visible:
+		var tr := tip.get_global_rect()
+		var cr := Rect2(pos, sz)
+		if cr.intersects(tr):
+			var alt_y := anchor_rect.position.y - sz.y - 8.0
+			if alt_y >= bounds.position.y and not Rect2(Vector2(pos.x, alt_y), sz).intersects(tr):
+				pos.y = roundf(alt_y)
+			elif tr.end.x + 8.0 + sz.x <= bounds.end.x:
+				pos.x = roundf(tr.end.x + 8.0)
+	drag_hint_panel.position = pos
+
+
 func on_drag_start(source_kind := "") -> void:
 	if source_kind == "socket":
 		select_tab("craft", false)
+	_drag_hint_from_drag = true
 	drag_hint = ""
 	drag_hint_owner = null
+	drag_hint_cost = 0
+	drag_hint_currency = ""
+	_refresh_drag_hint()
 
 
-func set_drag_hint(owner, text: String, ok := true) -> void:
+func set_drag_hint(owner, text: String, ok := true, cost_amount := 0, cost_currency := "") -> void:
 	drag_hint_owner = owner
 	drag_hint = text
 	drag_hint_ok = ok
+	drag_hint_cost = cost_amount
+	drag_hint_currency = cost_currency
+	_refresh_drag_hint()
 
 
 func clear_drag_hint(owner) -> void:
 	if drag_hint_owner == owner:
 		drag_hint_owner = null
 		drag_hint = ""
+		drag_hint_cost = 0
+		drag_hint_currency = ""
+		_drag_hint_from_drag = false
+		_refresh_drag_hint()
 
 
 # ------------------------------------------------------------------ rune structure (Craft tab middle)
@@ -485,6 +707,7 @@ func clear_drag_hint(owner) -> void:
 # ------------------------------------------------------------------ tooltip
 
 func inspect(node, src := {}) -> void:
+	if not game.guide_gate("inspect_rune"): return
 	if node == null or node.has("tower"):
 		return
 	tips.close_all()
@@ -537,26 +760,41 @@ func refresh(force := true) -> void:
 		_update_live(0.0)
 
 
-const C_SPEED_ON := Color("#8A6420")
-const C_SPEED_OFF := Color("#1E1D24")
 var _fx_dirty := false
 var _shown_paused := false
 var _shown_speed := -1.0
 
 
-func _process(dt: float) -> void:
+func _process(_dt: float) -> void:
+	PerfS.begin("hud")
+	_process_inner(_dt)
+	PerfS.end("hud")
+
+
+func _process_inner(_dt: float) -> void:
+	var dt := Motion.real_delta(self)          # N4: real time, independent of pause and game speed
 	# Runs after the camera rig, including paused zoom / Q-E turns.
 	game.lanes.layout_bars()
+	run_meta.step(dt)
 	# root has an explicit scaled size now; follow a viewport that changed without signalling us (reparent, probes)
 	if root != null and not root.size.is_equal_approx(ui_rect().size):
 		_resize_ui()
 	if _dirty or refresh_ui.needed():
 		refresh(false)
-	if not root.get_viewport().gui_is_dragging() and drag_hint_owner != null:
+	if _drag_hint_from_drag and not root.get_viewport().gui_is_dragging() and drag_hint_owner != null:
 		drag_hint_owner = null
 		drag_hint = ""
+		drag_hint_cost = 0
+		drag_hint_currency = ""
+		_drag_hint_from_drag = false
+		_refresh_drag_hint()
+	elif drag_hint != "" and drag_hint_owner == world_input:
+		_refresh_drag_hint()
 	_update_live(dt)
-	damage_panel.visible = not tower_card.visible and not (run_end != null and run_end.visible)
+	var free_slot: bool = not tower_card.visible and not (run_end != null and run_end.visible)
+	damage_panel.visible = free_slot and damage_open
+	if damage_key != null:
+		damage_key.visible = free_slot and not damage_open
 	if damage_panel.visible and Engine.get_process_frames() % 10 == 0:
 		damage_panel.refresh()
 	if damage_report.visible and Engine.get_process_frames() % 10 == 0:
@@ -585,59 +823,63 @@ func _process(dt: float) -> void:
 func _update_live(dt: float) -> void:
 	if game == null or bars.is_empty():
 		return
-	shown_mana = lerpf(shown_mana, game.mana, clampf(dt * 8.0, 0.0, 1.0)) if dt > 0 else game.mana
-	shown_stones = lerpf(shown_stones, float(game.stones), clampf(dt * 8.0, 0.0, 1.0)) if dt > 0 else float(game.stones)
+	# Loot feel v1 §6: a payout (gain >= 20 mana / >= 3 stones) counts up over ~0.6 s; spending and small gains stay quick
+	var mana_rate := 4.5 if game.mana - shown_mana >= 20.0 else 8.0
+	var stone_rate := 4.5 if float(game.stones) - shown_stones >= 3.0 else 8.0
+	shown_mana = lerpf(shown_mana, game.mana, clampf(dt * mana_rate, 0.0, 1.0)) if dt > 0 else game.mana
+	shown_stones = lerpf(shown_stones, float(game.stones), clampf(dt * stone_rate, 0.0, 1.0)) if dt > 0 else float(game.stones)
 	status.update_counters(shown_mana, shown_stones)
 	var shown_wave: int = game.wave + 1 if game.wave_state == "build" else maxi(game.wave, 1)
-	var plaque_text: String = T.t("campaign_plaque", {"map": int(game.campaign.run.map_index), "wave": shown_wave}) + (" · " + T.t("campaign_boss") if game.campaign.boss_wave(shown_wave) else "") if game.wave_state != "lost" else T.t("lost")
-	if wave_lbl.text != plaque_text:
-		HW.set_text(wave_lbl, plaque_text)
-		status.layout_top_bar(ui_rect().size.x)
-	HW.set_text(left_lbl, str(game.remaining() if game.wave_state != "build" else game.wave_plan_count(game.wave + 1)))
+	var plaque_text: String = T.t("campaign_plaque", {"map": int(game.campaign.run.map_index), "wave": shown_wave}) + (" · " + T.t("campaign_boss") if not game.camps.roads_v1 and game.campaign.boss_wave(shown_wave) else "") if game.wave_state != "lost" else T.t("lost")
+	# HUD v3: the medallion shows the number; the full map/wave/boss text stays as its tooltip
+	wave_plaque_text = plaque_text
+	status.wave_medal.tooltip_text = plaque_text
+	status.update_wave(shown_wave, game.wave_state == "lost")
+	status.update_boss(dt)
+	HW.set_text(left_lbl, str(game.remaining() if game.wave_state != "build" else (0 if game.camps.roads_v1 else game.wave_plan_count(game.wave + 1))))
 	var building: bool = game.wave_state == "build"
 	if building != next_row.visible:
 		next_row.visible = building
 		if building: Motion.open(next_row)
-	HW.set_text(next_lbl, T.t("remaining", {"s": ceili(game.countdown)}) if building else "")
-	next_mix.visible = building
-	if building and _next_mix_wave != game.wave + 1:
-		_next_mix_wave = game.wave + 1
-		status.fill_next_mix(game.wave_plan(game.wave + 1))
+	HW.set_text(next_lbl, T.t("remaining", {"s": ceili(game.countdown)}) if building and not game.manual_start() else "")
+	status.update_director_fronts(building)
+	if game.camps.roads_v1:
+		_next_mix_wave = -1
+	else:
+		next_mix.visible = true
+		var mix_wave: int = game.wave + 1 if building else maxi(game.wave, 1)
+		if _next_mix_wave != mix_wave:
+			_next_mix_wave = mix_wave
+			status.fill_next_mix(game.wave_plan(mix_wave))
 	if building:
 		var bonus := roundi(game.early_call_bonus())
-		var next_txt := RU.upper_tr(T.t("wave_start_bonus", {"action": T.t("v8_start_wave"), "n": bonus}) if bonus > 0 else T.t("v8_start_wave"))
-		var icon: Texture2D = UISkin.tex("rune/resource__icon__mana") if bonus > 0 else null
+		var next_txt: String = T.t("wave_start_bonus", {"action": T.t("v8_start_wave"), "n": bonus}) if bonus > 0 else T.t("v8_start_wave")
+		var icon: Texture2D = preload("res://ui/f2d.gd").icon_tight("ui", "mana", Color("#1E6FB8")) if bonus > 0 else null
 		if start_btn.text != next_txt or start_btn.icon != icon:
 			HW.set_text(start_btn, next_txt)
 			start_btn.icon = icon
 			status.layout_top_bar(ui_rect().size.x)
 	if game.wave_state != _last_wave_state:
 		if game.wave_state == "spawning":
-			status.show_banner(T.t("campaign_boss_banner", {"n": game.camps.owner(game.wave) + 1}) if game.campaign.boss_wave(game.wave) else T.t("wave_banner", {"n": game.wave}))
+			status.show_banner(T.t("campaign_boss_banner", {"n": game.camps.owner(game.wave) + 1}) if not game.camps.roads_v1 and game.campaign.boss_wave(game.wave) else T.t("wave_banner", {"n": game.wave}))
 		elif game.wave_state == "build" and game.wave > 0:
 			status.show_banner(T.t("wave_cleared"), S.GOOD)
 		elif game.wave_state == "lost":
 			status.show_banner(T.t("castle_fell"), S.BAD)
 			if run_end != null: run_end.show_end()
-		var mid: bool = game.wave_state in ["spawning", "fighting", "travel"]
-		save_btn.disabled = mid
+		var mid: bool = game.wave_state in ["spawning", "fighting", "resolve", "travel"]
+		save_btn.disabled = mid or game.is_tutorial()
 		save_btn.tooltip_text = T.t("save_between_waves") if mid else ""
 		_last_wave_state = game.wave_state
 	if game.paused != _shown_paused or not is_equal_approx(game.speed, _shown_speed):
 		_shown_paused = game.paused
 		_shown_speed = game.speed
-		RU.skin_speed_button(ctrl_btns[0], "pause", game.paused)
-		for i in range(1, 4):
-			var on: bool = not game.paused and is_equal_approx(game.speed, float(i))
-			RU.skin_speed_button(ctrl_btns[i], "speed%d" % i, on)
-		if ctrl_btns.size() > 4 and is_instance_valid(ctrl_btns[4]):
-			ctrl_btns[4].visible = game.speed5_open()          # ST3 Grace 5x Speed
-			RU.skin_speed_button(ctrl_btns[4], "speed3", not game.paused and is_equal_approx(game.speed, 5.0))
+		status.update_speed()
 	if game.selected_tower != null and is_instance_valid(game.selected_tower):
 		var st = game.selected_tower
 		var mr: float = game.economy.tower_mana_rate(st)
-		HW.set_text(tower_dps, T.t("dps", {"n": "%.1f" % game.tower_dps(st)}) if st.rune != null else "")
-		HW.set_text(tower_mana, T.t("mana_rate", {"n": "%.1f" % mr}) if st.rune != null and mr >= 0.05 else "")
+		HW.set_text(tower_dps, T.t("dps", {"n": RU.fmt_dec(game.tower_dps(st), 1)}) if st.rune != null else "")
+		HW.set_text(tower_mana, T.t("mana_rate", {"n": RU.fmt_dec(mr, 1)}) if st.rune != null and mr >= 0.05 else "")
 		tower_mana.visible = tower_mana.text != ""
 	camp_inspector.refresh()
 	var card_key := str(game.selected_tower.get_instance_id()) if is_instance_valid(game.selected_tower) else ("enemy:%d" % game.selected_enemy.get_instance_id() if is_instance_valid(game.selected_enemy) else ("camp:%d" % game.selected_camp if game.selected_camp >= 0 else ""))
@@ -652,16 +894,18 @@ func _update_live(dt: float) -> void:
 	var message: String = game.message if game.message_t > 0.0 else ""
 	if message != _toast_message or (message != "" and game.message_t > _toast_time + 0.001):
 		_toast_message = message
-		HW.set_text(toast, message)
+		status.update_toast(message)
 		if message != "":
 			Motion.open(toast, false)
 			if not Motion.reduced_motion:
 				toast.pivot_offset = toast.size * 0.5
 				toast.scale = Motion.rest_scale(toast) * Motion.START_SCALE
-				var toast_tw: Tween = toast.create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+				var toast_tw: Tween = toast.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 				toast.set_meta("motion_tw", toast_tw)
 				toast_tw.tween_property(toast, "scale", Motion.rest_scale(toast), Motion.OPEN)
 	_toast_time = game.message_t
+	if toast.visible:
+		status._fit_toast_width()      # AU6: re-fit to the current gap (panels lay out after the message arrives)
 	# Outlined text stays fully opaque on entry; only the final 120ms fade.
 	if game.message_t <= Motion.CLOSE:
 		Motion.stop(toast)
@@ -683,11 +927,33 @@ func show_structure_of(which: String, ability := "") -> void:
 		return
 	select_tab("craft", false)
 	craft_ui.show_structure_of(which, ability)
-	# the structure tree sits under the rune table in the craft scroll: bring it into view (AF7 layout)
-	if craft_scroll != null and struct_tree != null:
-		await get_tree().process_frame
-		if is_instance_valid(struct_tree):
-			craft_scroll.ensure_control_visible(struct_tree)
+
+
+func hud_tip_visible() -> bool:
+	return tip != null and tip.visible
+
+
+## Alt over a tower in the world (user 6 Dec notes: "Alt ile bakınca kuledeki rünün tüm özelliklerini inceleyebilelim"):
+## the tower's rune opens its full tooltip at the cursor and Alt locks it, so its keywords can be followed as in the UI.
+var _world_tip_anchor: Control
+
+func _world_rune_tip() -> void:
+	if game == null or menu_open or root.get_viewport().gui_get_hovered_control() != null:
+		return
+	var cell = game.mouse_cell()
+	if cell == null:
+		return
+	var t = game.tower_at_cell(cell)
+	if t == null or t.rune == null:
+		return
+	if _world_tip_anchor == null or not is_instance_valid(_world_tip_anchor):
+		_world_tip_anchor = Control.new()
+		_world_tip_anchor.name = "WorldTipAnchor"
+		_world_tip_anchor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root.add_child(_world_tip_anchor)
+	_world_tip_anchor.size = Vector2(24, 24)
+	_world_tip_anchor.global_position = root.get_global_mouse_position() - Vector2(12, 12)
+	show_tip(tip_for(t.rune), _world_tip_anchor)
 
 
 func show_tip(text: String, owner: Control) -> void:
@@ -700,6 +966,7 @@ func tip_for(node) -> String:
 
 ## Top tab / hotkey: the Merchant tab always shows the castle merchant; pressing it again on the castle closes.
 func tab_pressed(key: String) -> void:
+	if not game.guide_gate("craft_tab" if key == "craft" else "shop"): return
 	if key == "shop" and merchant_panel != null and merchant_panel.merchant_id != "castle":
 		game.merchants.leave(merchant_panel.merchant_id)
 		merchant_panel.merchant_id = "castle"
@@ -709,15 +976,20 @@ func tab_pressed(key: String) -> void:
 	select_tab(key)
 
 
-func open_merchant(id := "castle") -> void:
+func open_merchant(id := "castle", guided := false) -> void:
+	if not guided and not game.guide_gate("shop", {"id": id}): return
 	if merchant_panel == null:
 		return
+	AudioDirector.emit_at(self, "world.merchant_hello")
+	AudioDirector.emit_at(self, "ui.open")
 	if merchant_panel.merchant_id != id: game.merchants.leave(merchant_panel.merchant_id)
 	merchant_panel.merchant_id = id
 	merchant_panel._stock_signature = ""
-	select_tab("shop", false)
+	select_tab("shop", false, guided)
 
 func close_merchant() -> void:
+	if current_tab == "shop" and not panel_collapsed:
+		AudioDirector.emit_at(self, "ui.close")
 	if merchant_panel != null: game.merchants.leave(merchant_panel.merchant_id)
 	if merchant_panel != null:
 		merchant_panel.is_open = false
@@ -725,33 +997,37 @@ func close_merchant() -> void:
 		set_panel_collapsed(true)
 
 func _input(event: InputEvent) -> void:
+	if game.intros != null and game.intros.holding(): return
+	if event is InputEventKey and event.keycode == KEY_ALT:
+		if event.pressed and not event.echo and not hud_tip_visible():
+			_world_rune_tip()
+		tips.set_alt(event.pressed)
 	if structure_decision != null and structure_decision.visible:
 		if event is InputEventKey and event.pressed and not event.echo:
 			if event.keycode == KEY_ESCAPE:
+				AudioDirector.emit_at(self, "ui.cancel")
 				game.structures.cancel()
 				structure_decision.refresh()
 			# Let GUI focus navigation and explicit buttons work; consume world shortcuts here.
-			if event.keycode not in [KEY_TAB, KEY_ENTER, KEY_KP_ENTER, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT]:
+			if event.keycode not in [KEY_TAB, KEY_ENTER, KEY_KP_ENTER, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_ALT]:
 				get_viewport().set_input_as_handled()
 		return
-	if event is InputEventKey and event.keycode == KEY_ALT:
-		tips.set_alt(event.pressed)
 	if not event is InputEventKey or not event.pressed or event.echo:
-		return
-	# Space is the pause key everywhere (AO8: a clicked button kept keyboard focus and swallowed Space, so the game
-	# could not be paused). Taken here, before the GUI; the menu modal keeps owning pause while it is open.
-	if event.keycode == KEY_SPACE and not menu_open:
-		game.toggle_pause()
-		get_viewport().set_input_as_handled()
 		return
 	if menu_open:
 		if event.keycode == KEY_ESCAPE:
-			close_menu()
+			AudioDirector.emit_at(self, "ui.cancel")
+			if settings_open:
+				show_settings(false)
+			else:
+				close_menu()
 			get_viewport().set_input_as_handled()
 		return
 	if pack_stage != null and pack_stage.visible:
+		# Center-screen exclusivity (user, 10 Dec): an open chest/pack panel cannot be
+		# closed from outside (Esc included) — only its own Tut/Vazgeç flow resolves it,
+		# and no other center panel opens over it (structures defer, see structures._open).
 		if event.keycode == KEY_ESCAPE:
-			pack_stage.request_close()
 			get_viewport().set_input_as_handled()
 		return
 	if craft_expanded != null and craft_expanded.visible:
@@ -761,14 +1037,20 @@ func _input(event: InputEvent) -> void:
 		return
 	if inspector != null and inspector.visible or table.picker.visible:
 		return
-	if event.keycode in [KEY_C, KEY_B, KEY_TAB]:
-		if event.keycode == KEY_TAB:
+	var K := preload("res://scripts/keybinds.gd")
+	var act := K.action_of(event)
+	if act in ["craft", "shop", "panel"]:
+		if act == "panel":
+			if not game.guide_gate("craft_tab" if current_tab == "craft" else "shop"): return
 			set_panel_collapsed(not panel_collapsed)
 		else:
-			tab_pressed("craft" if event.keycode == KEY_C else "shop")
+			tab_pressed(act)
 		get_viewport().set_input_as_handled()
 	elif event.keycode == KEY_ESCAPE:
-		if not panel_collapsed:
+		if not panel_collapsed and current_tab == "shop" and merchant_panel != null and merchant_panel.has_method("v3_in_replace_mode") and merchant_panel.v3_in_replace_mode():
+			merchant_panel.v3_cancel_replace()
+			get_viewport().set_input_as_handled()
+		elif not panel_collapsed:
 			set_panel_collapsed(true)
 			get_viewport().set_input_as_handled()
 		elif game.selected_tower == null and game.selected_body < 0 and game.selected_camp < 0 and not is_instance_valid(game.selected_enemy):
@@ -803,16 +1085,22 @@ func flash_tab(key: String) -> void:
 
 ## Independent modal: reusable when the right panel is replaced by drawers.
 func _build_menu() -> void:
-	# button__icon__*.png already carries the carved 3-bar menu glyph — no duplicate overlay icon.
-	menu_button = RU.icon_button("icon", Vector2(44, 44), open_menu, T.t("menu_open"))
+	menu_button = Button.new()
+	menu_button.tooltip_text = T.t("menu_open")
+	menu_button.focus_mode = Control.FOCUS_NONE
+	menu_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	RU.attach_button_fx(menu_button)
+	menu_button.pressed.connect(open_menu)
+	# HUD v3: a carved key closing the top-right band
+	preload("res://ui/hudv3_parts.gd").set_active(menu_button, false)
+	menu_button.icon = Kit.icon_tight("ui", "menu", Tokens.color("color.bone.50"))
+	menu_button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	menu_button.expand_icon = true
+	menu_button.add_theme_constant_override("icon_max_width", 24)
 	menu_button.name = "MenuButton"
-	menu_button.anchor_left = 1.0
-	menu_button.anchor_right = 1.0
-	menu_button.offset_left = -68
-	menu_button.offset_right = -24
-	menu_button.offset_top = V8.TOP_EDGE
-	menu_button.offset_bottom = menu_button.offset_top + 44
-	root.add_child(menu_button)
+	menu_button.position = Vector2(404, 16)
+	menu_button.size = Vector2(52, 44)
+	_top_keys().add_child(menu_button)
 	menu_layer = CanvasLayer.new()
 	menu_layer.layer = 80
 	add_child(menu_layer)
@@ -821,7 +1109,7 @@ func _build_menu() -> void:
 	menu_modal = PanelContainer.new()
 	menu_modal.theme = root.theme
 	menu_modal.name = "MenuModal"
-	menu_modal.add_theme_stylebox_override("panel", V8.box("panel8"))
+	menu_modal.add_theme_stylebox_override("panel", preload("res://ui/hudv3_parts.gd").body_like(V8.box("panel8")))
 	menu_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -833,7 +1121,11 @@ func _build_menu() -> void:
 	scroll.add_child(content)
 	pages["menu"] = content   # retained public reference for tools; never added to the tabs
 	menu_layer.add_child(menu_modal)
+	var V3 := preload("res://ui/hudv3_parts.gd")
+	V3.dress(menu_modal)   # HUD v3 modal: rune channel, corner keystones, side pips
+	V3.place_close(menu_modal, close_menu, T.t("close"))
 	menu_modal.visible = false
+	_build_settings_modal()
 	root.resized.connect(_layout_menu)
 	_layout_menu()
 
@@ -850,29 +1142,65 @@ func _layout_menu() -> void:
 	var vp: Vector2 = ui_rect().size
 	var width: float = minf(520.0, vp.x - 32.0)
 	var content: Control = pages["menu"]
-	var inner: float = width - 48.0                 # panel8 nine-slice margins: 24 each side (V8.box)
-	var help: Label = content.get_child(content.get_child_count() - 1)
-	if help is Label:
-		help.custom_minimum_size = Vector2(inner, _text_height(help, inner) + 2.0)
 	var scroll: ScrollContainer = menu_modal.get_child(0)
 	var panel_height: float = menu_modal.get_theme_stylebox("panel").get_minimum_size().y
 	scroll.custom_minimum_size.y = minf(content.get_combined_minimum_size().y, maxf(0.0, vp.y - 64.0 - panel_height))
-	var h: float = clampf(menu_modal.get_combined_minimum_size().y, 320.0, vp.y - 64.0)
+	var h: float = minf(menu_modal.get_combined_minimum_size().y, vp.y - 64.0)   # hug the rows (round-1 critique)
 	menu_modal.size = Vector2(width, h)
 	menu_modal.position = ((vp - menu_modal.size) * 0.5).round()
+
+
+## Settings (6 Dec overhaul): the shared tabbed Settings screen (ui/settings_view.gd), the same view the main menu
+## opens. The pause menu's Settings key swaps the menu for it; Close / Esc returns to the pause menu.
+func _build_settings_modal() -> void:
+	var view = preload("res://ui/settings_view.gd").new()
+	view.persistent = true
+	menu_layer.add_child(view)
+	view.setup("game", func(key): return game.settings.get(key), func(key, value): game.apply_setting(key, value),
+		{"tutorial": game.is_tutorial(), "dev_btn": func(): game.exit_dev_map() if game.dev_map else game.enter_dev_map(),
+			"dev_label": T.t("dev_exit") if game.dev_map else T.t("dev_enter"), "dev_active": game.dev_map})
+	view.closed.connect(func():
+		if settings_open: show_settings(false))
+	view.visible = false
+	settings_modal = view
+
+
+func show_settings(on: bool) -> void:
+	if settings_modal == null:
+		return
+	if settings_open != on:
+		AudioDirector.emit_at(self, "ui.open" if on else "ui.close")
+	settings_open = on
+	if on and menu_open:
+		settings_modal.select_tab(settings_modal.tab)       # every control re-reads its value
+	settings_modal.visible = on and menu_open
+	if menu_open:
+		menu_modal.visible = not on
+	if not on:
+		_layout_menu()
 
 
 func _text_height(label: Label, width: float) -> float:
 	return ceilf(label.get_theme_font("font").get_multiline_string_size(label.text,
 		HORIZONTAL_ALIGNMENT_LEFT, maxf(1.0, width), label.get_theme_font_size("font_size")).y)
 
+## Settings › Controls rebinding: the tab key badges follow the player's keys.
+func sync_hotkeys() -> void:
+	var K := preload("res://scripts/keybinds.gd")
+	for n in root.find_children("HotkeyBadge", "Label", true, false):
+		if n.has_meta("action"):
+			n.text = K.label(K.code(str(n.get_meta("action"))))
+
+
 func open_menu() -> void:
+	if not game.guide_gate("menu"): return
 	if structure_decision != null and structure_decision.visible:
 		return
 	if menu_modal == null or menu_open:
 		return
 	tips.close_all()
 	set_panel_collapsed(true)
+	AudioDirector.emit_at(self, "ui.open")
 	menu_open = true
 	_menu_focus = root.get_viewport().gui_get_focus_owner()
 	veil.visible = true
@@ -890,8 +1218,11 @@ func open_menu() -> void:
 func close_menu() -> void:
 	if not menu_open:
 		return
+	AudioDirector.emit_at(self, "ui.close")
 	menu_open = false
 	veil.visible = false
+	if settings_open:
+		show_settings(false)
 	Motion.close(menu_modal)
 	game.set_menu_pause(false)
 	if is_instance_valid(_menu_focus) and _menu_focus.focus_mode != Control.FOCUS_NONE:

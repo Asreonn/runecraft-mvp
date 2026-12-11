@@ -13,6 +13,7 @@ extends RefCounted
 ## the strongest, one grant / transform per family (strongest wins), slow / armor / heal / control strongest.
 
 const SupportData := preload("res://scripts/support/support_data.gd")
+const Bodies := preload("res://scripts/bodies.gd")
 const Coverage := preload("res://scripts/support/support_coverage.gd")
 const DOTS := ["burn", "poison", "bleed"]
 
@@ -31,6 +32,7 @@ var _acc := 0.0
 var _dirty := true
 var _fam_tags: Dictionary = {}   # op family -> mechanic tags (from the operator table)
 var _jolt_seen: Dictionary = {}
+var _produced: Dictionary = {}  # tower instance id -> compiled program, input tags, body mechanic and output tags
 
 
 func _init(combat) -> void:
@@ -56,12 +58,21 @@ func reset() -> void:
 	state.clear()
 	sup_tids.clear()
 	_jolt_seen.clear()
+	_produced.clear()
+	_clear_enemy_modifiers()
+	_acc = 0.0
 	active = false
 	_dirty = true
 
 
 func invalidate() -> void:
 	_dirty = true
+
+
+func mode_changed(tid: int) -> void:
+	if state.has(tid):
+		state[tid].erase("selection")
+	invalidate()
 
 
 func step(dt: float) -> void:
@@ -92,25 +103,26 @@ func potency(s) -> float:
 
 ## Tags an attacker really produces (rune tags, statuses, op families' mechanic tags, its body mechanic).
 func produced(t) -> Array:
-	if t.has_meta("sup_prod") and int(t.get_meta("sup_prod_gen")) == int(t.rune_gen) * 16 + t.body_grade:
-		return t.get_meta("sup_prod")
-	var out: Array = []
-	if t.rune != null:
-		out = SupportData.rune_tags(cb.game.spec, str(t.rune.rune))
-		for o in cb.game.rl.walk(t.compiled.get("ops", [])):
-			for x in _fam_tags.get(str(o.family), []):
-				if not x in out: out.append(x)
-			var s := str(o.params.get("status", ""))
-			if s != "" and not s in out:
-				out.append(s)
-				if s in DOTS and not "dot" in out: out.append("dot")
-	var mech := preload("res://scripts/bodies.gd").mechanic(t.body_id) if t.body_id != "" else ""
+	var id: int = t.get_instance_id()
+	var program: Dictionary = t.compiled
+	var rune_tags := SupportData.rune_tags(cb.game.spec, str(t.rune.rune)) if t.rune != null else []
+	var mech := Bodies.mechanic(t.body_id) if t.body_id != "" else ""
+	var cached: Dictionary = _produced.get(id, {})
+	if not cached.is_empty() and is_same(cached.program, program) and cached.rune_tags == rune_tags and cached.mechanic == mech:
+		return cached.tags
+	var out: Array = rune_tags.duplicate()
+	for o in cb.game.rl.walk(program.get("ops", [])):
+		for x in _fam_tags.get(str(o.family), []):
+			if not x in out: out.append(x)
+		var status := str(o.params.get("status", ""))
+		if status != "" and not status in out:
+			out.append(status)
+			if status in DOTS and not "dot" in out: out.append("dot")
 	for k in P.body_mechanics:
 		if k != "doc" and str(P.body_mechanics[k]) == mech:
 			for x in _fam_tags.get(str(k).get_slice(".", 0), []):
 				if not x in out: out.append(x)
-	t.set_meta("sup_prod", out)
-	t.set_meta("sup_prod_gen", int(t.rune_gen) * 16 + t.body_grade)
+	_produced[id] = {"program": program, "rune_tags": rune_tags, "mechanic": mech, "tags": out}
 	return out
 
 
@@ -121,6 +133,18 @@ static func _meets(have: Array, want: Array) -> bool:
 		if x in have:
 			return true
 	return false
+
+
+func _clear_enemy_modifiers() -> void:
+	if cb == null or cb.game == null:
+		return
+	for e in cb.game.enemies:
+		if is_instance_valid(e) and "sup_slow" in e:
+			e.sup_slow = 0.0
+			e.sup_armor = 0.0
+			e.sup_heal = 0.0
+			e.sup_control = 0.0
+
 
 
 func refresh(dt: float) -> void:
@@ -142,22 +166,23 @@ func refresh(dt: float) -> void:
 		if not keep.has(k):
 			view.erase(k)
 			state.erase(k)
-	for e in cb.game.enemies:
-		if "sup_slow" in e:
-			e.sup_slow = 0.0
-			e.sup_armor = 0.0
-			e.sup_heal = 0.0
-			e.sup_control = 0.0
+	_clear_enemy_modifiers()
 	if not active:
+		_produced.clear()
 		return
 	var now: float = cb.game.now
 	var bm = cb.game.get("mods")
 	var r_add: float = float(bm.flat("support_radius")) if bm != null and bm.any("support_radius") else 0.0   # ST12
 	var ally_pts: Array = []
 	var enemy_pts: Array = []
+	var attackers := {}
 	for t in cb.game.towers:
 		if is_instance_valid(t) and t.role() == "attacker":
 			ally_pts.append(Coverage.tower_pos(t))
+			attackers[t.get_instance_id()] = true
+	for id in _produced.keys():
+		if not attackers.has(id):
+			_produced.erase(id)
 	for e in cb.alive():
 		enemy_pts.append(Coverage.enemy_pos(e))
 	# geometry first for independent providers, then the ones that read other supporters (overlap / triangle)
@@ -181,7 +206,13 @@ func refresh(dt: float) -> void:
 		var body: Dictionary = SupportData.bodies()[s.body_id]
 		var st: Dictionary = state.get_or_add(s.tid, {})
 		var reg: Dictionary = regs[s.tid]
-		var targets: Array = Coverage.select(cb.game, s, body, st, s.support_mode, reg, now, dt)
+		# Aim hysteresis is shared across modes. Locks, switch delay and dwell
+		# belong to this continuous selection of towers OR enemies.
+		var key := [s.support_mode, s.body_id]
+		if st.get("selection_key") != key or not st.has("selection"):
+			st["selection_key"] = key
+			st["selection"] = {}
+		var targets: Array = Coverage.select(cb.game, s, body, st.selection, s.support_mode, reg, now, dt)
 		var k := potency(s)
 		var cond: Dictionary = {}
 		if str(body.clock.get("kind", "")) == "threshold":
@@ -216,7 +247,7 @@ func _ally_ok(prog: Dictionary, have: Array) -> Array:
 
 func _rec_ally(tid: int) -> Dictionary:
 	if not ally.has(tid):
-		ally[tid] = {"amp": [], "ext": {}, "grants": {}, "transforms": {}, "speed": 0.0, "range": 0.0, "patch": {}, "src": {}}
+		ally[tid] = {"amp": [], "ext": {}, "grants": {}, "transforms": {}, "speed": 0.0, "range": 0.0, "patch": {}, "src": {}, "conditional": {}}
 	return ally[tid]
 
 
@@ -225,6 +256,8 @@ func _apply_ally(s, t, k: float, cond: Dictionary) -> void:
 	var ok := _ally_ok(prog, produced(t))
 	var rec := _rec_ally(t.tid)
 	rec.src[s.tid] = true
+	if not cond.is_empty():
+		rec = rec.conditional.get_or_add(s.tid, {"amp": rec.amp, "ext": {}, "grants": {}, "transforms": {}, "speed": 0.0, "range": 0.0, "patch": {}, "cond": cond})
 	for i in prog.branches.size():
 		if not ok[i]:
 			continue
@@ -260,13 +293,18 @@ func _apply_ally(s, t, k: float, cond: Dictionary) -> void:
 				for pk in o.get("mult", {}):
 					var m := 1.0 + (float(o.mult[pk]) - 1.0) * minf(kk, 2.0)
 					e.mult[pk] = maxf(float(e.mult.get(pk, 1.0)), m)
-				if bool(o.get("grant", false)) and int(b.depth) > 0:
+				if bool(o.get("grant", false)) and (int(b.depth) > 0 or bool(o.get("native_grant", false))):
 					var g := _lite_op(s, b, t, "grant")
+					if g.is_empty(): continue
 					for c in prog.branches:
 						if int(c.parent) == prog.branches.find(b) and str(c.ally.get("kind", "")) == "extend" and bool(c.ally.get("grant", false)):
 							var slot := str(b.get("own_slot", "jump"))
 							g.slots.get_or_add(slot, []).append(_lite_op(s, c, t, "transform"))
-					_offer(rec.grants, fam, g, kk, s.tid)
+					var strength := kk
+					if bool(o.get("combine", false)) and not g.is_empty():
+						strength = float(g.params.get("head_rate", g.params.get("r", 0.0)))
+						g["combine_grant"] = true
+					_offer(rec.grants, fam, g, strength, s.tid)
 
 
 func _offer(d: Dictionary, fam: String, op: Dictionary, k: float, sid: int) -> void:
@@ -286,6 +324,8 @@ func _lite_op(s, b: Dictionary, t, why: String) -> Dictionary:
 	var stats: Dictionary = rl.grade_stats(str(b.rune), int(b.grade))
 	var el := str(t.rdef.get("element", "physical")) if t.rune != null else "physical"
 	var key: String = gops.keys()[0]
+	if str(gops[key].get("family", "")) == "ApplyStatus":
+		el = str(rl.spec.runes[str(b.rune)].element)
 	var d: Dictionary = rl._bind(gops[key], stats, el)
 	var op: Dictionary = rl._make_op(d, "support.%d.%s.%s" % [s.tid, str(b.id), why], {"rune": str(b.rune), "grade": int(b.grade)}, 1, "event", "", "support.%d" % s.tid)
 	var pw := float(P.grant.power) if why == "grant" else float(P.transform.share)
@@ -419,9 +459,14 @@ func damage_factor(e, amount: float, element: String, ctx: Dictionary) -> float:
 	var tv := timed_factor(e, tags)
 	if tv > 0.0:
 		vul = minf(vul + tv, float(P.stack.vuln_cap))
-	if amp <= 0.0 and vul <= 0.0:
+	var dual_mult := 1.0
+	var bm = cb.game.get("mods") if cb != null and cb.game != null else null
+	if bm != null and ally.has(tid) and (ally[tid].src as Dictionary).size() >= 2 and bm.has_entry("v3_support_dual_bond"):
+		dual_mult = float(bm.entry_params("v3_support_dual_bond").get("dmg_mult", 1.15))
+		cb.count("v3.support_dual_bond")
+	if amp <= 0.0 and vul <= 0.0 and dual_mult == 1.0:
 		return 1.0
-	var f := (1.0 + amp) * (1.0 + vul)
+	var f := (1.0 + amp) * (1.0 + vul) * dual_mult
 	var added := amount * (f - 1.0)
 	var tot := 0.0
 	for sid in shares: tot += float(shares[sid])
@@ -438,10 +483,23 @@ func _ext_for(tid: int, fam: String, status: String, target) -> Dictionary:
 	var out := {"add": {}, "mult": {}}
 	if not ally.has(tid):
 		return out
-	var e: Dictionary = ally[tid].ext.get("%s|%s" % [fam, status], {})
-	if e.is_empty() or not _cond_ok(e.cond, target):
-		return out
-	return e
+	var key := "%s|%s" % [fam, status]
+	for row in _ally_for(tid, target):
+		var e: Dictionary = row.ext.get(key, {})
+		for k in e.get("add", {}):
+			out.add[k] = clampi(int(out.add.get(k, 0)) + int(e.add[k]), -int(P.stack.add_cap), int(P.stack.add_cap))
+		for k in e.get("mult", {}):
+			out.mult[k] = maxf(float(out.mult.get(k, 1.0)), float(e.mult[k]))
+	return out
+
+
+func _ally_for(tid: int, target) -> Array:
+	if not active or not ally.has(tid): return []
+	var rec: Dictionary = ally[tid]
+	var out := [rec]
+	for row in rec.get("conditional", {}).values():
+		if _cond_ok(row.cond, target): out.append(row)
+	return out
 
 
 ## Propagator / field params with the attacker's support extensions (the dict itself when nothing applies).
@@ -463,15 +521,18 @@ func patch_params(p: Dictionary, params: Dictionary, ctx: Dictionary, target = n
 
 
 ## ApplyStatus params with the attacker's support (status extensions + status patches of transform abilities).
-func status_params(o: Dictionary, p: Dictionary, ctx: Dictionary) -> Dictionary:
+func status_params(o: Dictionary, p: Dictionary, ctx: Dictionary, target = null) -> Dictionary:
 	if not active or bool(o.get("supporter_generated", false)):
 		return p
 	var tid := int(ctx.get("tower", -1))
 	if not ally.has(tid):
 		return p
 	var s := str(p.get("status", ""))
-	var e := _ext_for(tid, "ApplyStatus", s, null)
-	var pt: Dictionary = ally[tid].patch.get(s, {})
+	var e := _ext_for(tid, "ApplyStatus", s, target)
+	var pt := {}
+	for row in _ally_for(tid, target):
+		var patch: Dictionary = row.patch.get(s, {})
+		for key in patch: pt[key] = float(pt.get(key, 0.0)) + float(patch[key])
 	if e.add.is_empty() and e.mult.is_empty() and pt.is_empty():
 		return p
 	var q: Dictionary = p.duplicate()
@@ -484,6 +545,9 @@ func status_params(o: Dictionary, p: Dictionary, ctx: Dictionary) -> Dictionary:
 	for k in pt:
 		if k == "extra_max_stacks":
 			q[k] = int(q.get(k, 0)) + maxi(1, roundi(float(pt[k])))
+		elif k in ["contagion_n", "echo_n", "max_int"]:
+			var base := int(q.get(k, 1 if k == "max_int" else 0))
+			q[k] = base + maxi(1, roundi(float(pt[k])))
 		else:
 			q[k] = float(q.get(k, 0.0)) + float(pt[k])
 	cb.count("support.status.%s" % s)
@@ -491,19 +555,20 @@ func status_params(o: Dictionary, p: Dictionary, ctx: Dictionary) -> Dictionary:
 
 
 ## Root attack event of an attacker: grants for families it does not have yet (0→1).
-func with_grants(ops: Array, ctx: Dictionary) -> Array:
+func with_grants(ops: Array, ctx: Dictionary, target = null) -> Array:
 	var tid := int(ctx.get("tower", -1))
-	if not active or not ally.has(tid) or ally[tid].grants.is_empty() or int(ctx.get("gen", 0)) != 0 or not bool(ctx.get("direct_hit", false)) or str(ctx.get("source_effect", "")) != "" or ctx.has("support_granted"):
+	if not active or not ally.has(tid) or int(ctx.get("gen", 0)) != 0 or not bool(ctx.get("direct_hit", false)) or str(ctx.get("source_effect", "")) != "" or ctx.has("support_granted"):
 		return ops
 	ctx["support_granted"] = true
 	var have: Dictionary = {}
 	for o in cb.game.rl.walk(ops):
 		have[str(o.family) + "|" + str(o.params.get("status", ""))] = true
 	var out: Array = ops
-	for fam in ally[tid].grants:
-		var g: Dictionary = ally[tid].grants[fam]
+	var grants := _best_offers(tid, "grants", target)
+	for fam in grants:
+		var g: Dictionary = grants[fam]
 		var key := str(fam) + "|" + str(g.op.params.get("status", ""))
-		if have.has(key):
+		if have.has(key) and not bool(g.op.get("combine_grant", false)):
 			continue
 		if out == ops:
 			out = ops.duplicate()
@@ -513,19 +578,30 @@ func with_grants(ops: Array, ctx: Dictionary) -> Array:
 
 
 ## Deep-graft transforms on an attacker's existing op of this family (ran inside that op's event slot).
-func transform_ops(p: Dictionary, ctx: Dictionary) -> Array:
+func transform_ops(p: Dictionary, ctx: Dictionary, target = null) -> Array:
 	var tid := int(ctx.get("tower", -1))
 	if not active or not ally.has(tid) or bool(p.get("supporter_generated", false)):
 		return []
-	var t: Dictionary = ally[tid].transforms.get(str(p.family), {})
+	var t: Dictionary = _best_offers(tid, "transforms", target).get(str(p.family), {})
 	if t.is_empty():
 		return []
 	cb.count("support.transform")
 	return [t.op]
 
 
-func speed_mult(tid: int) -> float:
-	return 1.0 + float(ally[tid].speed) if active and ally.has(tid) else 1.0
+func _best_offers(tid: int, field: String, target) -> Dictionary:
+	var out := {}
+	for row in _ally_for(tid, target):
+		for family in row[field]:
+			var offer: Dictionary = row[field][family]
+			_offer(out, family, offer.op, offer.k, offer.sid)
+	return out
+
+
+func speed_mult(tid: int, target = null) -> float:
+	var speed := 0.0
+	for row in _ally_for(tid, target): speed += float(row.speed)
+	return 1.0 + minf(0.5, speed)
 
 
 func range_add(tid: int) -> float:
@@ -533,14 +609,14 @@ func range_add(tid: int) -> float:
 
 
 ## Integer extension of an attacker body's own mechanic (Ricochet bounces, Prism split, Piercer line).
-func body_extra(tid: int, mech: String) -> int:
+func body_extra(tid: int, mech: String, target = null) -> int:
 	if not active or not ally.has(tid):
 		return 0
 	for k in P.body_mechanics:
 		if k != "doc" and str(P.body_mechanics[k]) == mech:
 			var fam: String = str(k).get_slice(".", 0)
 			var key: String = str(k).get_slice(".", 1)
-			var e: Dictionary = ally[tid].ext.get(fam + "|", {})
+			var e: Dictionary = _ext_for(tid, fam, "", target)
 			if not e.is_empty() and e.add.has(key):
 				return int(e.add[key])
 	return 0
@@ -579,7 +655,8 @@ func on_direct_hit(e, ctx: Dictionary) -> void:
 			var key := "%d|%d" % [int(e.eid), int(ev.sid)]
 			if cb.game.now - float(_jolt_seen.get(key, -INF)) >= cd:
 				_jolt_seen[key] = cb.game.now
-				jolt(e, int(ev.sid), str(ctx.get("hit_uid", "")))
+				if jolt(e, int(ev.sid), str(ctx.get("hit_uid", ""))):
+					run_event_kids(ev, e, ctx)
 
 
 ## Sarsıntı (Jolt): a micro stop, then speed eases back over recover_s (enemy.jolt_factor). Merges while the enemy

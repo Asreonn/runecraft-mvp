@@ -3,6 +3,7 @@ extends Label
 ## the resource bars. Updated four times a second; hidden unless the setting is on.
 
 const S := preload("res://ui/style.gd")
+const T := preload("res://ui/i18n.gd")
 
 var game
 var _t := 0.0
@@ -28,5 +29,7 @@ func _process(dt: float) -> void:
 		return
 	_t = 0.25
 	var fps := Engine.get_frames_per_second()
-	text = "%d FPS · %.1f ms" % [fps, 1000.0 / maxf(fps, 1.0)]
+	var ms := "%.1f" % (1000.0 / maxf(fps, 1.0))
+	if T.lang == "tr": ms = ms.replace(".", ",")
+	text = "%d FPS · %s ms" % [fps, ms]
 	add_theme_color_override("font_color", Color("#ECE6D6") if fps >= 50 else (Color("#F2C14E") if fps >= 30 else Color("#F06A5A")))

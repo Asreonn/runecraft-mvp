@@ -40,6 +40,16 @@ static func valid_mode(m: String) -> bool:
 	return m in proj().modes
 
 
+## How far a supporter body reaches, in tiles (the range overlay / build preview shows this instead of an attack
+## range): circle / annulus radius, cone length, link / partner reach.
+static func reach(body_id: String) -> float:
+	var cv: Dictionary = bodies().get(body_id, {}).get("coverage", {})
+	for k in ["r", "link_r", "partner_r"]:
+		if cv.has(k):
+			return float(cv[k])
+	return 0.0
+
+
 static func grade_potency(g: int) -> float:
 	return float(proj().grade_potency[clampi(g, 1, 5) - 1])
 
@@ -113,6 +123,13 @@ static func _subst(v: Variant, env: Dictionary) -> Variant:
 	return v
 
 
+static func operator_error(path: String, ability: Dictionary) -> String:
+	var operator := str(ability.get("v4", {}).get("operator", ""))
+	if not proj().operators.get(operator, {}).is_empty():
+		return ""
+	return "UNRESOLVED_SUPPORT_PROJECTION %s (operator %s)" % [path, operator if not operator.is_empty() else "?"]
+
+
 ## One ability's ally / enemy support op, bound to the ability ($rune tags, $family, $status, $host_status).
 ## Returns {} when the operator has no projection (validate() reports it).
 static func project(spec: Dictionary, rune_id: String, a: Dictionary) -> Dictionary:
@@ -130,10 +147,11 @@ static func validate(spec: Dictionary) -> Array:
 	var errs: Array = []
 	for rid in spec.runes:
 		for a in spec.runes[rid].abilities:
-			var p := project(spec, rid, a)
-			if p.is_empty():
-				errs.append("UNRESOLVED_SUPPORT_PROJECTION %s.%s (operator %s)" % [rid, a.id, str(a.get("v4", {}).get("operator", "?"))])
+			var problem := operator_error("%s.%s" % [rid, a.id], a)
+			if not problem.is_empty():
+				errs.append(problem)
 				continue
+			var p := project(spec, rid, a)
 			if not str(p.ally.get("kind", "")) in ALLY_KINDS:
 				errs.append("BAD_ALLY_KIND %s.%s %s" % [rid, a.id, str(p.ally.get("kind", ""))])
 			if not str(p.enemy.get("kind", "")) in ENEMY_KINDS:
@@ -170,6 +188,16 @@ static func compile(spec: Dictionary, rl, node) -> Dictionary:
 		"enemy": {"kind": "vuln", "tags": tags, "pct": float(P.base.enemy_pct[g - 1])}})
 	var grafts: Dictionary = RuneModes.collect_replacement_grafts(node) if RuneModes.resolve_craft_mode(spec, node, 0) == RuneModes.MODE_ROOT_REPLACEMENT else node.get("grafts", {})
 	_walk(spec, rl, grafts, 0, 1, prog, str(root.rune), g)
+	for a in spec.runes[root.rune].abilities:
+		if int(a.grade) > g:
+			continue
+		var projection := project(spec, str(root.rune), a)
+		if not bool(projection.get("ally", {}).get("native_grant", false)):
+			continue
+		prog.branches.append({"id": "%s%d:%s" % [root.rune, g, a.id], "depth": 0, "parent": -1,
+			"rune": str(root.rune), "grade": g, "ability": str(a.id), "operator": projection.operator,
+			"slot": "", "own_slot": str(a.slot), "tags": projection.tags, "native": false,
+			"ally": projection.ally, "enemy": projection.enemy, "def": a})
 	return prog
 
 

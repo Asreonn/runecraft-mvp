@@ -186,10 +186,10 @@ static func compute_layout(tree: Dictionary, arena_size: Vector2, expanded := fa
 		depth_cap = 2
 
 	# Compute node sizes & ring radii
-	var host_d := 88.0 if expanded else 84.0
+	var host_d := 76.0 if expanded else 70.0     # 30 Nov (user: "the centre rune is too big")
 	var ab_d := 54.0 if expanded else (44.0 if is_complex and max_d >= 3 else 46.0)
 	var ab_locked_d := 44.0 if expanded else 42.0
-	var collar_r := (ab_d * 0.5 + 14.0) if expanded else (ab_d * 0.5 + 12.0)
+	var collar_r := (ab_d * 0.5 + 7.0) if expanded else (ab_d * 0.5 + 6.0)    # 30 Nov: thinner grey collar
 
 	var max_radius_x := w * 0.5 - 24.0
 	var max_radius_y := h * 0.5 - 24.0
@@ -255,39 +255,14 @@ static func compute_layout(tree: Dictionary, arena_size: Vector2, expanded := fa
 	var branch_angles: Array[float] = []
 	var branch_sectors: Array[Vector2] = []
 	if n_br > 0:
-		if not is_complex:
-			var step := TAU / float(n_br)
-			for i in n_br:
-				var a := -PI * 0.5 + step * float(i)
-				branch_angles.append(a)
-				branch_sectors.append(Vector2(a - step * 0.46, a + step * 0.46))
-		else:
-			# Hybrid angular allocation: blend uniform ritual symmetry + subtree leaf weight so
-			# heavier/deeper branches get wider angular wedges without breaking circular order!
-			var weights: Array[float] = []
-			var w_sum := 0.0
-			for b in branches:
-				var lw := float(b.leaf_weight)
-				var bw := 0.42 + 0.58 * sqrt(lw)
-				if bool(b.locked):
-					bw = 0.34
-				weights.append(bw)
-				w_sum += bw
-			# Center ability 0 at -PI/2 so the top anchor stays visually familiar!
-			var span0 := TAU * weights[0] / maxf(w_sum, 0.001)
-			var cur_a := -PI * 0.5 - span0 * 0.5
-			var gap := deg_to_rad(5.0 if expanded else 4.0)
-			for i in n_br:
-				var span := TAU * weights[i] / maxf(w_sum, 0.001)
-				var a0 := cur_a + gap * 0.5
-				var a1 := cur_a + span - gap * 0.5
-				if a1 < a0:
-					var mid := (a0 + a1) * 0.5
-					a0 = mid
-					a1 = mid
-				branch_angles.append((a0 + a1) * 0.5)
-				branch_sectors.append(Vector2(a0, a1))
-				cur_a += span
+		# User 2026-11-24: the ability slots sit evenly around the hub in every mode (the weighted wedges made the
+		# ring lean to one side); every branch gets the same wedge, its subtree lays out inside it.
+		var step := TAU / float(n_br)
+		var gap := 0.46 if not is_complex else 0.48
+		for i in n_br:
+			var a := -PI * 0.5 + step * float(i)
+			branch_angles.append(a)
+			branch_sectors.append(Vector2(a - step * gap, a + step * gap))
 
 	# Elliptic horizontal boost in expanded wide canvases (gives extra horizontal breathing room!)
 	var x_aspect := 1.18 if (expanded and w > h * 1.25) else (1.06 if (not expanded and w > h * 1.12 and is_complex) else 1.0)
@@ -315,7 +290,7 @@ static func compute_layout(tree: Dictionary, arena_size: Vector2, expanded := fa
 			"sector": sec,
 			"center": pos,
 			"size": sz,
-			"collar_r": (sz * 0.5 + 9.0) if locked else collar_r,
+			"collar_r": (sz * 0.5 + 5.0) if locked else collar_r,
 			"primary": br.primary,
 			"donors": br.donors,
 			"hidden_descendants": 0,
@@ -688,9 +663,22 @@ static func compute_label_rects(layout: Dictionary, label_specs: Array, bounds: 
 			cands.append(Vector2(pt.x - cr - 6.0 - pw, pt.y - ph * 0.5))
 			cands.append(Vector2(pt.x + cr + 6.0, pt.y - ph * 0.5))
 
-		# Extra inward radial fallback guarantees a collision-free slot even in dense 5-branch graphs
+		# Extra inward radial & 8-way offset fallbacks guarantee a collision-free slot even in dense 5-branch graphs
 		var in_pt := pt.lerp(c, 0.52)
 		cands.append(Vector2(in_pt.x - pw * 0.5, in_pt.y - ph * 0.5))
+		var tang := Vector2(-radial.y, radial.x)
+		for side: float in [-1.0, 1.0]:
+			var tp: Vector2 = pt + tang * (cr + pw * 0.5 + 6.0) * side
+			cands.append(Vector2(tp.x - pw * 0.5, tp.y - ph * 0.5))
+		for step_k in range(1, 3):
+			var dist := cr + 6.0 + float(step_k) * 14.0
+			for a_deg: float in [90.0, -90.0, 180.0, 0.0, 135.0, 45.0, -135.0, -45.0]:
+				var dir := Vector2.from_angle(deg_to_rad(a_deg))
+				var p_off: Vector2 = pt + Vector2(dir.x * (dist + pw * 0.35), dir.y * (dist + ph * 0.35))
+				cands.append(Vector2(p_off.x - pw * 0.5, p_off.y - ph * 0.5))
+		# Also try directly along bottom/top edge near the socket if interior is crowded
+		cands.append(Vector2(pt.x - pw * 0.5, bounds.end.y - ph))
+		cands.append(Vector2(pt.x - pw * 0.5, bounds.position.y))
 
 		var best_pos := cands[0]
 		var best_cost := 1e12
@@ -705,11 +693,11 @@ static func compute_label_rects(layout: Dictionary, label_specs: Array, bounds: 
 			for o in obst:
 				var inter := rect.intersection(o)
 				if inter.has_area():
-					cost += inter.get_area() * 12.0
+					cost += inter.get_area() * 25.0 + 400.0
 			for pr in placed:
 				var inter2 := rect.intersection(pr)
 				if inter2.has_area():
-					cost += inter2.get_area() * 20.0
+					cost += inter2.get_area() * 35.0 + 500.0
 			if cost < best_cost:
 				best_cost = cost
 				best_pos = cp

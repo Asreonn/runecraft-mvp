@@ -28,8 +28,6 @@ static func btn(text: String, kind := "btn", sz := Vector2(0, 44), icon := "", c
 	b.text = text
 	b.custom_minimum_size = sz
 	preload("res://ui/style_v8.gd").skin_button(b, "gold" if kind in ["btn_gold", "btn_rune"] else ("danger" if kind == "btn_bad" else "stone"))
-	b.add_theme_font_override("font", S.font("bold"))
-	b.add_theme_font_size_override("font_size", 15)
 	if icon != "":
 		b.icon = UISkin.tex("icon_" + icon)
 		b.expand_icon = true                     # scale the 2x icon to the button, never inflate its height

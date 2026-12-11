@@ -83,7 +83,7 @@ func run(g, t) -> void:
 	var lab := Lab.new()
 	lab.game = g; lab.crowd = actors; lab._build_catalog()
 	var ticks: Array = lab.catalog.filter(func(row): return row.group == "tick")
-	t.check(ticks.size() == 6, "four single-element ticks plus two mixed cases")
+	t.check(ticks.size() == 7, "four single-element ticks, two mixed cases and the four-badge status case")
 	# Claude r13: this fixture has no towers, so only the tick (and status) rows are comparable here.
 	var tick_errors: Array = lab.catalog_errors().filter(func(err): return not String(err).begins_with("tower "))
 	t.check(tick_errors.is_empty(), "updated tick inventory agrees with the real catalogue", str(tick_errors))
