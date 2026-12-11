@@ -349,3 +349,12 @@ asrin kept the round 5 panel ornament removal, and asked to keep the top bar hex
 Wiring the three designs into the game:
 1. **Wire them now**: publish `graft_arc`, `loot_rays`, `card_tell`, and change `craft_table.gd`, the chest stage and the merchant panel to match the mocks. Untested here, so it needs a Godot run on your side.
 2. **Design first**: keep them as mocks until the look is approved, then wire them in one pass.
+
+## Round 7: a clean glow for chests, the old craft circle with outer arcs (asrin, 11 Dec 21:12)
+
+asrin found the chest rays old-fashioned and asked for a proper glow instead. For craft, the circle stays as it was (the round 5 altar with the centre rune and six graft sockets), and the grafts show as arcs well outside the altar's outermost ring.
+
+- **Chest glow**: new spec `hudv3.loot_glow` (440x440, one state per rarity) replaces `hudv3.loot_rays`, which is deleted. It is four stacked soft circles in the rarity colour with a small bone core, no rays. Used behind the chest, behind the face-down best card, behind the revealed card and on the merchant's chest tiles. `mock7_chest_storyboard.png`, `mock7_chest_1..4.png`, `mock7_merchant.png`.
+- **Craft circle** (`mock7_hud_craft.png`, `mock7_craft_drag.png`): the altar and its sockets are unchanged in layout; the altar is drawn at 368 px instead of 392 so the arcs fit inside the panel with more than 12 px to spare. Band 1 (r 194, 10 wide) holds one arc per socket, coloured by the grafted rune's family and dim when empty. Band 2 (r 207, 6 wide) splits each graft's arc into that rune's own graft sockets, coloured when filled. While dragging, the target socket and its arc light up. Still no recipe line. Uses `hudv3.graft_arc` at the smaller widths.
+- Still mocks only: `graft_arc`, `loot_glow` and `card_tell` are specs, not published, and no game code changed this round.
+- Scripts: `scripts/gen_v7.py`, `mocks7.py`, `chest7.py`, `merchant7.py`.

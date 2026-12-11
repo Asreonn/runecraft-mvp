@@ -1,0 +1,204 @@
+{
+ "id": "component.hudv3.loot_glow",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": 440,
+  "h": 440
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   6,
+   6,
+   6,
+   6
+  ]
+ },
+ "layers": [
+  {
+   "type": "circle",
+   "cx": 220,
+   "cy": 220,
+   "r": 130,
+   "fill": "@hudv3.kit.rarity_common",
+   "opacity": 0.28,
+   "blur": 36
+  },
+  {
+   "type": "circle",
+   "cx": 220,
+   "cy": 220,
+   "r": 84,
+   "fill": "@hudv3.kit.rarity_common",
+   "opacity": 0.45,
+   "blur": 24
+  },
+  {
+   "type": "circle",
+   "cx": 220,
+   "cy": 220,
+   "r": 44,
+   "fill": "@hudv3.kit.rarity_common",
+   "opacity": 0.62,
+   "blur": 14
+  },
+  {
+   "type": "circle",
+   "cx": 220,
+   "cy": 220,
+   "r": 16,
+   "fill": "@hudv3.kit.bone_50",
+   "opacity": 0.5,
+   "blur": 8
+  }
+ ],
+ "states": {
+  "default": {},
+  "uncommon": {
+   "layers": [
+    {
+     "$replace": 0,
+     "type": "circle",
+     "cx": 220,
+     "cy": 220,
+     "r": 130,
+     "fill": "@hudv3.kit.rarity_uncommon",
+     "opacity": 0.28,
+     "blur": 36
+    },
+    {
+     "$replace": 1,
+     "type": "circle",
+     "cx": 220,
+     "cy": 220,
+     "r": 84,
+     "fill": "@hudv3.kit.rarity_uncommon",
+     "opacity": 0.45,
+     "blur": 24
+    },
+    {
+     "$replace": 2,
+     "type": "circle",
+     "cx": 220,
+     "cy": 220,
+     "r": 44,
+     "fill": "@hudv3.kit.rarity_uncommon",
+     "opacity": 0.62,
+     "blur": 14
+    }
+   ]
+  },
+  "rare": {
+   "layers": [
+    {
+     "$replace": 0,
+     "type": "circle",
+     "cx": 220,
+     "cy": 220,
+     "r": 130,
+     "fill": "@hudv3.kit.rarity_rare",
+     "opacity": 0.28,
+     "blur": 36
+    },
+    {
+     "$replace": 1,
+     "type": "circle",
+     "cx": 220,
+     "cy": 220,
+     "r": 84,
+     "fill": "@hudv3.kit.rarity_rare",
+     "opacity": 0.45,
+     "blur": 24
+    },
+    {
+     "$replace": 2,
+     "type": "circle",
+     "cx": 220,
+     "cy": 220,
+     "r": 44,
+     "fill": "@hudv3.kit.rarity_rare",
+     "opacity": 0.62,
+     "blur": 14
+    }
+   ]
+  },
+  "epic": {
+   "layers": [
+    {
+     "$replace": 0,
+     "type": "circle",
+     "cx": 220,
+     "cy": 220,
+     "r": 130,
+     "fill": "@hudv3.kit.rarity_epic",
+     "opacity": 0.28,
+     "blur": 36
+    },
+    {
+     "$replace": 1,
+     "type": "circle",
+     "cx": 220,
+     "cy": 220,
+     "r": 84,
+     "fill": "@hudv3.kit.rarity_epic",
+     "opacity": 0.45,
+     "blur": 24
+    },
+    {
+     "$replace": 2,
+     "type": "circle",
+     "cx": 220,
+     "cy": 220,
+     "r": 44,
+     "fill": "@hudv3.kit.rarity_epic",
+     "opacity": 0.62,
+     "blur": 14
+    }
+   ]
+  },
+  "legendary": {
+   "layers": [
+    {
+     "$replace": 0,
+     "type": "circle",
+     "cx": 220,
+     "cy": 220,
+     "r": 130,
+     "fill": "@hudv3.kit.rarity_legendary",
+     "opacity": 0.28,
+     "blur": 36
+    },
+    {
+     "$replace": 1,
+     "type": "circle",
+     "cx": 220,
+     "cy": 220,
+     "r": 84,
+     "fill": "@hudv3.kit.rarity_legendary",
+     "opacity": 0.45,
+     "blur": 24
+    },
+    {
+     "$replace": 2,
+     "type": "circle",
+     "cx": 220,
+     "cy": 220,
+     "r": 44,
+     "fill": "@hudv3.kit.rarity_legendary",
+     "opacity": 0.62,
+     "blur": 14
+    }
+   ]
+  }
+ }
+}
