@@ -1,0 +1,32 @@
+{
+  "id": "v3_frost_pedestal",
+  "biome": "glacier",
+  "source_vox": "production/tileset/generated/biomes/glacier/props/v3_frost_pedestal.vox",
+  "source_vox_sha256": "eb5ee8bc04a5575085b385fc03355f615006b4f8b8546733357cb9868529559a",
+  "raw_glb": "production/exports/v3_biomes_v3/glacier/props/v3_frost_pedestal.glb",
+  "raw_glb_sha256": "40a1ca39ebcb5512d7461b867149d731ca2cbbc9e94922f0532fd83aa7a176ea",
+  "output": "assets/props/v3_frost_pedestal.glb",
+  "sha256": "c9ee778a94d3038fd9211f6ed0574cc6bc6606d31f650a3c56b606b775a4511a",
+  "kind": "prop",
+  "dimensions_voxels": [
+    48,
+    48,
+    12
+  ],
+  "occupied_voxels": 21128,
+  "triangles": 94,
+  "voxel_world_units": 0.04,
+  "world_min": [
+    -0.96,
+    0.0,
+    -0.96
+  ],
+  "world_max": [
+    0.96,
+    0.48,
+    0.96
+  ],
+  "optimizer": "opt_v3_models.mesh_vcol_best (1-surface sRGB vcol, best-cover greedy, drop_down)",
+  "approval_status": "candidate",
+  "versioned_export": "production/exports/v3_biomes_v3_opt/v3_frost_pedestal.glb"
+}

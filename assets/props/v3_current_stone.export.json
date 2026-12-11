@@ -1,0 +1,30 @@
+{
+  "id": "v3_current_stone",
+  "source_vox": "production/tileset/generated/decorations/v3_current_stone.vox",
+  "source_vox_sha256": "9cfd5bc126558329b01a7cd0f393aca138a60e69877dc7c83deeedcdcf9c43d0",
+  "raw_glb": "production/tileset/generated/exports/v3_v1/props/v3_current_stone.glb",
+  "raw_glb_sha256": "28429635702fdd37a246c291844b2c67a7af672a61c9c972bb0321b96be0d2dd",
+  "output": "assets/props/v3_current_stone.glb",
+  "sha256": "bca66785f2404b0dc485fd8d460145504ac54db36a4dc65d43bf71e54f6e3264",
+  "kind": "prop",
+  "dimensions_voxels": [
+    34,
+    24,
+    28
+  ],
+  "occupied_voxels": 11176,
+  "voxel_world_units": 0.04,
+  "world_min": [
+    -0.68,
+    0.0,
+    -0.48
+  ],
+  "world_max": [
+    0.68,
+    1.12,
+    0.48
+  ],
+  "optimizer": "tools/opt_v3_models.py (1-surface sRGB vcol, best-cover greedy, drop_down)",
+  "approval_status": "candidate",
+  "versioned_export": "production/exports/opt_v3_v1/v3_props/v3_current_stone.glb"
+}

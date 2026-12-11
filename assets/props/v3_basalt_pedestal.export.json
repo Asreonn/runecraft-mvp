@@ -1,0 +1,32 @@
+{
+  "id": "v3_basalt_pedestal",
+  "biome": "volcanic",
+  "source_vox": "production/tileset/generated/biomes/volcanic/props/v3_basalt_pedestal.vox",
+  "source_vox_sha256": "ba9cefcb4419907cfbd454bd1bbec14b31c6cf37d693ddd7b6e2e703be55d73d",
+  "raw_glb": "production/exports/v3_biomes_v3/volcanic/props/v3_basalt_pedestal.glb",
+  "raw_glb_sha256": "8b2cc46f2c347426b47dabbb38752ff977ffe23f6eca874a4ecff6f43274a5db",
+  "output": "assets/props/v3_basalt_pedestal.glb",
+  "sha256": "788774f8b4e1432898f266bfb66679e30822d290480f19175beceb744fec6831",
+  "kind": "prop",
+  "dimensions_voxels": [
+    48,
+    48,
+    10
+  ],
+  "occupied_voxels": 20632,
+  "triangles": 202,
+  "voxel_world_units": 0.04,
+  "world_min": [
+    -0.96,
+    0.0,
+    -0.96
+  ],
+  "world_max": [
+    0.96,
+    0.4,
+    0.96
+  ],
+  "optimizer": "opt_v3_models.mesh_vcol_best (1-surface sRGB vcol, best-cover greedy, drop_down)",
+  "approval_status": "candidate",
+  "versioned_export": "production/exports/v3_biomes_v3_opt/v3_basalt_pedestal.glb"
+}

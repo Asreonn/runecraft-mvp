@@ -1,0 +1,30 @@
+{
+  "id": "v3_rune_spring",
+  "source_vox": "production/tileset/generated/decorations/v3_rune_spring.vox",
+  "source_vox_sha256": "cb6bfd9a7ddbb1942843bdee2c619bc3c02f3e61f8fc1591db515bb2b06936a3",
+  "raw_glb": "production/tileset/generated/exports/v3_v1/props/v3_rune_spring.glb",
+  "raw_glb_sha256": "8db7af9202e7d08b8e109974ce4577b15854f85c8bc70c224dd37bea61810e57",
+  "output": "assets/props/v3_rune_spring.glb",
+  "sha256": "f1b24e97b55f62cb6b63383bb848138640fabe3c322723444baced4b94894000",
+  "kind": "prop",
+  "dimensions_voxels": [
+    40,
+    40,
+    18
+  ],
+  "occupied_voxels": 8328,
+  "voxel_world_units": 0.04,
+  "world_min": [
+    -0.8,
+    0.0,
+    -0.8
+  ],
+  "world_max": [
+    0.8,
+    0.72,
+    0.8
+  ],
+  "optimizer": "tools/opt_v3_models.py (1-surface sRGB vcol, best-cover greedy, drop_down)",
+  "approval_status": "candidate",
+  "versioned_export": "production/exports/opt_v3_v1/v3_props/v3_rune_spring.glb"
+}

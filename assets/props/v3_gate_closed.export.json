@@ -1,0 +1,30 @@
+{
+  "id": "v3_gate_closed",
+  "source_vox": "production/tileset/generated/decorations/v3_gate_closed.vox",
+  "source_vox_sha256": "781387ea854906e90a1391e60c6dfb3283e7c3678ae57035ad9469f2a5df7694",
+  "raw_glb": "production/tileset/generated/exports/v3_v1/props/v3_gate_closed.glb",
+  "raw_glb_sha256": "ab8976c5df700b143f24c68a7440be66c72ffee1259bd1bfab38cde1da0c1d69",
+  "output": "assets/props/v3_gate_closed.glb",
+  "sha256": "f00914e3f194a8f88f0614f7234f0a1f89987d2a136f8860b4ea78501c15d4b2",
+  "kind": "prop",
+  "dimensions_voxels": [
+    48,
+    32,
+    26
+  ],
+  "occupied_voxels": 6448,
+  "voxel_world_units": 0.04,
+  "world_min": [
+    -0.96,
+    0.0,
+    -0.64
+  ],
+  "world_max": [
+    0.96,
+    1.04,
+    0.64
+  ],
+  "optimizer": "tools/opt_v3_models.py (1-surface sRGB vcol, best-cover greedy, drop_down)",
+  "approval_status": "candidate",
+  "versioned_export": "production/exports/opt_v3_v1/v3_props/v3_gate_closed.glb"
+}

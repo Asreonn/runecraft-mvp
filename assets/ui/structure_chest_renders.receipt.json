@@ -1,0 +1,115 @@
+{
+  "camera": "45 deg pitch, 45 deg diagonal yaw, ortho, 3x SS -> 256px Lanczos",
+  "chests": {
+    "artifact_l": {
+      "output": "assets/ui/chest_artifact_l.png",
+      "output_sha256": "6745f274598c4e506f9c8c12f52bd591a7ff1fb4385f0425780810012d004311",
+      "source": "assets/props/chests/chest_artifact_l_full.glb",
+      "source_sha256": "fbb242afc2d05f7c3047d770f2f509917969a75027b82e2706a96bca7679dbc2"
+    },
+    "artifact_m": {
+      "output": "assets/ui/chest_artifact_m.png",
+      "output_sha256": "4ee9e841a8d21e2ed27372daf5ab7263931ccdb74ac16a3ceb73fb62b77ab38b",
+      "source": "assets/props/chests/chest_artifact_m_full.glb",
+      "source_sha256": "cee26635b1b4855f213845d708d11cc1c9eb2c2ccc60ea1b26e81b29637fab04"
+    },
+    "artifact_s": {
+      "output": "assets/ui/chest_artifact_s.png",
+      "output_sha256": "82eeb9e1bd09764b3ace1e8a91d6d12c25b118079921f5673cfc40f98c64b4fd",
+      "source": "assets/props/chests/chest_artifact_s_full.glb",
+      "source_sha256": "7975bf0ef10a7d06e4cfa46e42c2e8193c2fde70104502cf284179f0a62e0f76"
+    },
+    "crate": {
+      "output": "assets/ui/chest_crate.png",
+      "output_sha256": "a61bc569a7d26f691867d87876ea993256601be840dc8d44691befe8839b6e3f",
+      "source": "assets/props/chests/chest_crate_full.glb",
+      "source_sha256": "2854bc5cab261c366c82fa3f3bb3c688716325bc57af5458bc72346f747c52be"
+    },
+    "merchant": {
+      "output": "assets/ui/chest_merchant.png",
+      "output_sha256": "a8de5bea006d0f6f2779ad56a22e54f57406294d7f0a196cc62818d9d22a163e",
+      "source": "assets/props/chests/chest_merchant_full.glb",
+      "source_sha256": "a29a3108cb87185e0b27520487cc904f704a68cc9d4632d189fe63643738e61e"
+    },
+    "mystery": {
+      "output": "assets/ui/chest_mystery.png",
+      "output_sha256": "71dc75ce8d13f5bfeeab3888b58947a4b5e8e7298439f1a64a38b5227182bef3",
+      "source": "assets/props/chests/chest_mystery_full.glb",
+      "source_sha256": "b2afb0bca67e67a78a201cc292fe4a138143c33dd6af37aa31b20d4a15c38e88"
+    },
+    "relic": {
+      "output": "assets/ui/chest_relic.png",
+      "output_sha256": "2f9a4f5c422654b2c6f184f02ebd126eac2beb432f12d41c9a24613fa6b1bc7d",
+      "source": "assets/props/chests/chest_relic_full.glb",
+      "source_sha256": "e4d648e8d46a60145af2630296cbcb5ac83883c3f03c3f4eb9e4328858b29a25"
+    },
+    "rune_l": {
+      "output": "assets/ui/chest_rune_l.png",
+      "output_sha256": "84e80e7f9dcac69f7d203cc6368d8cc2496406e080b614f1df0d11dd6caaad70",
+      "source": "assets/props/chests/chest_rune_l_full.glb",
+      "source_sha256": "f0db1a99fc576435aece4cc6d50d471c8f583ba369f3a3addb50aa7c3d89cf04"
+    },
+    "rune_m": {
+      "output": "assets/ui/chest_rune_m.png",
+      "output_sha256": "d142de72b87c0939946f8bf2db11837ea292c1c034684cedee08f02c9904ae3a",
+      "source": "assets/props/chests/chest_rune_m_full.glb",
+      "source_sha256": "1f2848d343239d44cd5e1bee1ffd881a2b71b9f1182decbaf3c847130d47c1c4"
+    },
+    "rune_s": {
+      "output": "assets/ui/chest_rune_s.png",
+      "output_sha256": "0c4ac305977bede2f02d161f78b57b34a9786a493b406921d8733848bb990234",
+      "source": "assets/props/chests/chest_rune_s_full.glb",
+      "source_sha256": "8787d3df0e4b9f181444c047ec06bfd92bfbc468eac73ab6d9e33e2753882f67"
+    },
+    "satchel": {
+      "output": "assets/ui/chest_satchel.png",
+      "output_sha256": "afa3d4dab03993249b75eee415e40cd9dd0775acfea5fb4a9d393c524b27d5c4",
+      "source": "assets/props/chests/chest_satchel_full.glb",
+      "source_sha256": "8e16b8ec065ff6ebbf422878db833b383df70c1e57e42569cb0270299e9a76d7"
+    },
+    "sealed": {
+      "output": "assets/ui/chest_sealed.png",
+      "output_sha256": "dadb5de55120235bc7770713db68bed8e8f373fa1ddda374be2adb10dc44da51",
+      "source": "assets/props/chests/chest_sealed_full.glb",
+      "source_sha256": "e8f9414d609e1787510c6a62a914d2a85278184b5d7294700edf20e4a6710fab"
+    },
+    "supply": {
+      "output": "assets/ui/chest_supply.png",
+      "output_sha256": "9a0cf66e56184c96bc8c186431e041e1b40460178d2a8f20ae0e4e8e2c6a5ee4",
+      "source": "assets/props/chests/chest_supply_full.glb",
+      "source_sha256": "2268d5e9700ccfb48690e4a3b2da6c1988159359b217380d5c6cdf8576ca01fb"
+    },
+    "tower": {
+      "output": "assets/ui/chest_tower.png",
+      "output_sha256": "ff841ff8b660bf1089302a23a088bf48e6ecb193bcd6db12b07062ffc075f71c",
+      "source": "assets/props/chests/chest_tower_full.glb",
+      "source_sha256": "9996c555e44bb33289b2e44c8ff7a54a0d5a78a0cf0ef1d6ac844787c5c8fff6"
+    },
+    "tower_l": {
+      "output": "assets/ui/chest_tower_l.png",
+      "output_sha256": "2d11da83fd63cb92127624cec00601924f7082f5b46bff7c75b2207ffa5fcb01",
+      "source": "assets/props/chests/chest_tower_l_full.glb",
+      "source_sha256": "3ddd7bb313cc22ff6ab3a65baeceb9be14ea33a6ec60c286a095e10d1c708882"
+    },
+    "tower_m": {
+      "output": "assets/ui/chest_tower_m.png",
+      "output_sha256": "4080794e2beb9df1e2de640a7b1ac9d4a06ec3e515440fe68ec7e5f33fe8deaf",
+      "source": "assets/props/chests/chest_tower_m_full.glb",
+      "source_sha256": "2ab692d6016b824ecc8ed6c8fb5d21f658ec3a5ced840f4d952835b96623c19b"
+    },
+    "tower_s": {
+      "output": "assets/ui/chest_tower_s.png",
+      "output_sha256": "e756df8f4b7914738130994753a989b569e1a3d271fd196e7f5d71f97f0dc72e",
+      "source": "assets/props/chests/chest_tower_s_full.glb",
+      "source_sha256": "2f3950220e0ad92a9b222ca4d5dea7677b69d47fc8ca92cee61bf9986248a941"
+    },
+    "warchest": {
+      "output": "assets/ui/chest_warchest.png",
+      "output_sha256": "3e32b2915ae842fafeb6b7da603127e04803bb5507869d280f4faffca1526c86",
+      "source": "assets/props/chests/chest_warchest_full.glb",
+      "source_sha256": "15448362ceb801fc24f712ea15ce219a559767179e25fc36918a9be4c8c067cc"
+    }
+  },
+  "renderer": "tools/render_structure_icons.gd",
+  "structures": {}
+}

@@ -1,285 +1,7096 @@
 {
- "doc": "functional v4 tower-like: idle part heights + rune float height (model units)",
  "models": {
   "hunter_g1": {
-   "idle_y": 1.92,
-   "rune_y": 2.0
+   "rune_y": 2.44,
+   "idle_y": 1.12,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "hunter_g1_idle",
+     "x": 0.0,
+     "y": 1.12,
+     "z": -0.0,
+     "spin": 0.5
+    }
+   ]
   },
   "hunter_g2": {
-   "idle_y": 1.92,
-   "rune_y": 2.0
+   "rune_y": 2.44,
+   "idle_y": 1.12,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "hunter_g2_idle",
+     "x": 0.0,
+     "y": 1.12,
+     "z": -0.0,
+     "spin": 0.5
+    }
+   ]
   },
   "hunter_g3": {
-   "idle_y": 2.24,
-   "rune_y": 2.32
+   "rune_y": 2.44,
+   "idle_y": 1.12,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "hunter_g3_idle",
+     "x": 0.0,
+     "y": 1.12,
+     "z": -0.0,
+     "spin": 0.5
+    },
+    {
+     "name": "gems0",
+     "file": "hunter_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "hunter_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "hunter_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "hunter_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "hunter_g4": {
-   "idle_y": 2.24,
-   "rune_y": 2.32
+   "rune_y": 2.44,
+   "idle_y": 1.12,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "hunter_g4_idle",
+     "x": 0.0,
+     "y": 1.12,
+     "z": -0.0,
+     "spin": 0.5
+    },
+    {
+     "name": "gems0",
+     "file": "hunter_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "hunter_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "hunter_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "hunter_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "hunter_g4_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "hunter_g5": {
-   "idle_y": 2.4,
-   "rune_y": 2.48
+   "rune_y": 2.44,
+   "idle_y": 1.12,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "hunter_g5_idle",
+     "x": 0.0,
+     "y": 1.12,
+     "z": -0.0,
+     "spin": 0.5
+    },
+    {
+     "name": "gems0",
+     "file": "hunter_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "hunter_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "hunter_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "hunter_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "hunter_g5_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "hunter_g5_sparks",
+     "x": 0.0,
+     "y": 2.72,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "ricochet_g1": {
+   "rune_y": 1.96,
    "idle_y": 1.44,
-   "rune_y": 1.84
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "ricochet_g1_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": 0.9
+    }
+   ]
   },
   "ricochet_g2": {
+   "rune_y": 1.96,
    "idle_y": 1.44,
-   "rune_y": 1.84
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "ricochet_g2_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": 0.9
+    }
+   ]
   },
   "ricochet_g3": {
-   "idle_y": 1.76,
-   "rune_y": 2.16
+   "rune_y": 1.96,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "ricochet_g3_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": 0.9
+    },
+    {
+     "name": "gems0",
+     "file": "ricochet_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "ricochet_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "ricochet_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "ricochet_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "ricochet_g4": {
-   "idle_y": 1.76,
-   "rune_y": 2.16
+   "rune_y": 1.96,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "ricochet_g4_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": 0.9
+    },
+    {
+     "name": "gems0",
+     "file": "ricochet_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "ricochet_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "ricochet_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "ricochet_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "ricochet_g4_halo",
+     "x": 0.0,
+     "y": 1.88,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "ricochet_g5": {
-   "idle_y": 1.76,
-   "rune_y": 2.16
+   "rune_y": 1.96,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "ricochet_g5_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": 0.9
+    },
+    {
+     "name": "gems0",
+     "file": "ricochet_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "ricochet_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "ricochet_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "ricochet_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "ricochet_g5_halo",
+     "x": 0.0,
+     "y": 1.88,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "ricochet_g5_sparks",
+     "x": 0.0,
+     "y": 2.24,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "prism_g1": {
-   "idle_y": 1.12,
-   "rune_y": 2.64
+   "rune_y": 2.28,
+   "idle_y": 1.28,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "prism_g1_idle",
+     "x": 0.0,
+     "y": 1.28,
+     "z": -0.0,
+     "spin": 0.4,
+     "bob": [
+      0.04,
+      1.1
+     ]
+    }
+   ]
   },
   "prism_g2": {
-   "idle_y": 1.12,
-   "rune_y": 2.64
+   "rune_y": 2.28,
+   "idle_y": 1.28,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "prism_g2_idle",
+     "x": 0.0,
+     "y": 1.28,
+     "z": -0.0,
+     "spin": 0.4,
+     "bob": [
+      0.04,
+      1.1
+     ]
+    }
+   ]
   },
   "prism_g3": {
+   "rune_y": 2.28,
    "idle_y": 1.28,
-   "rune_y": 2.96
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "prism_g3_idle",
+     "x": 0.0,
+     "y": 1.28,
+     "z": -0.0,
+     "spin": 0.4,
+     "bob": [
+      0.04,
+      1.1
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "prism_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "prism_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "prism_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "prism_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "prism_g4": {
+   "rune_y": 2.28,
    "idle_y": 1.28,
-   "rune_y": 2.96
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "prism_g4_idle",
+     "x": 0.0,
+     "y": 1.28,
+     "z": -0.0,
+     "spin": 0.4,
+     "bob": [
+      0.04,
+      1.1
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "prism_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "prism_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "prism_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "prism_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "prism_g4_halo",
+     "x": 0.0,
+     "y": 2.2,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "prism_g5": {
+   "rune_y": 2.28,
    "idle_y": 1.28,
-   "rune_y": 3.12
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "prism_g5_idle",
+     "x": 0.0,
+     "y": 1.28,
+     "z": -0.0,
+     "spin": 0.4,
+     "bob": [
+      0.04,
+      1.1
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "prism_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "prism_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "prism_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "prism_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "prism_g5_halo",
+     "x": 0.0,
+     "y": 2.2,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "prism_g5_sparks",
+     "x": 0.0,
+     "y": 2.56,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "bell_g1": {
-   "idle_y": 1.44,
-   "rune_y": 2.0
+   "rune_y": 2.44,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "bell_g1_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "swing": [
+      0.14,
+      1.5,
+      1.3
+     ]
+    }
+   ]
   },
   "bell_g2": {
-   "idle_y": 1.44,
-   "rune_y": 2.0
+   "rune_y": 2.44,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "bell_g2_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "swing": [
+      0.14,
+      1.5,
+      1.3
+     ]
+    }
+   ]
   },
   "bell_g3": {
-   "idle_y": 1.76,
-   "rune_y": 2.32
+   "rune_y": 2.44,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "bell_g3_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "swing": [
+      0.14,
+      1.5,
+      1.3
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "bell_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "bell_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "bell_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "bell_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "bell_g4": {
-   "idle_y": 1.76,
-   "rune_y": 2.32
+   "rune_y": 2.44,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "bell_g4_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "swing": [
+      0.14,
+      1.5,
+      1.3
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "bell_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "bell_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "bell_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "bell_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "bell_g4_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "bell_g5": {
-   "idle_y": 1.92,
-   "rune_y": 2.48
+   "rune_y": 2.44,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "bell_g5_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "swing": [
+      0.14,
+      1.5,
+      1.3
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "bell_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "bell_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "bell_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "bell_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "bell_g5_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "bell_g5_sparks",
+     "x": 0.0,
+     "y": 2.72,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "piercer_g1": {
-   "idle_y": 1.76,
-   "rune_y": 2.16
+   "rune_y": 2.44,
+   "idle_y": 1.12,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "piercer_g1_idle",
+     "x": 0.0,
+     "y": 1.12,
+     "z": -0.0,
+     "spin": 0.7
+    }
+   ]
   },
   "piercer_g2": {
-   "idle_y": 1.76,
-   "rune_y": 2.16
+   "rune_y": 2.44,
+   "idle_y": 1.12,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "piercer_g2_idle",
+     "x": 0.0,
+     "y": 1.12,
+     "z": -0.0,
+     "spin": 0.7
+    }
+   ]
   },
   "piercer_g3": {
-   "idle_y": 2.08,
-   "rune_y": 2.48
+   "rune_y": 2.44,
+   "idle_y": 1.12,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "piercer_g3_idle",
+     "x": 0.0,
+     "y": 1.12,
+     "z": -0.0,
+     "spin": 0.7
+    },
+    {
+     "name": "gems0",
+     "file": "piercer_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "piercer_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "piercer_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "piercer_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "piercer_g4": {
-   "idle_y": 2.08,
-   "rune_y": 2.48
+   "rune_y": 2.44,
+   "idle_y": 1.12,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "piercer_g4_idle",
+     "x": 0.0,
+     "y": 1.12,
+     "z": -0.0,
+     "spin": 0.7
+    },
+    {
+     "name": "gems0",
+     "file": "piercer_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "piercer_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "piercer_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "piercer_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "piercer_g4_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "piercer_g5": {
-   "idle_y": 2.24,
-   "rune_y": 2.64
+   "rune_y": 2.44,
+   "idle_y": 1.12,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "piercer_g5_idle",
+     "x": 0.0,
+     "y": 1.12,
+     "z": -0.0,
+     "spin": 0.7
+    },
+    {
+     "name": "gems0",
+     "file": "piercer_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "piercer_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "piercer_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "piercer_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "piercer_g5_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "piercer_g5_sparks",
+     "x": 0.0,
+     "y": 2.72,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "marker_g1": {
-   "idle_y": 1.6,
-   "rune_y": 2.0
+   "rune_y": 2.44,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "marker_g1_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.8,
+     "bob": [
+      0.03,
+      1.6
+     ]
+    }
+   ]
   },
   "marker_g2": {
-   "idle_y": 1.6,
-   "rune_y": 2.0
+   "rune_y": 2.44,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "marker_g2_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.8,
+     "bob": [
+      0.03,
+      1.6
+     ]
+    }
+   ]
   },
   "marker_g3": {
-   "idle_y": 1.92,
-   "rune_y": 2.32
+   "rune_y": 2.44,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "marker_g3_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.8,
+     "bob": [
+      0.03,
+      1.6
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "marker_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "marker_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "marker_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "marker_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "marker_g4": {
-   "idle_y": 1.92,
-   "rune_y": 2.32
+   "rune_y": 2.44,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "marker_g4_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.8,
+     "bob": [
+      0.03,
+      1.6
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "marker_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "marker_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "marker_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "marker_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "marker_g4_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "marker_g5": {
-   "idle_y": 1.92,
-   "rune_y": 2.32
+   "rune_y": 2.44,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "marker_g5_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.8,
+     "bob": [
+      0.03,
+      1.6
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "marker_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "marker_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "marker_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "marker_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "marker_g5_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "marker_g5_sparks",
+     "x": 0.0,
+     "y": 2.72,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "resonance_g1": {
+   "rune_y": 2.44,
    "idle_y": 0.64,
-   "rune_y": 1.2
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "resonance_g1_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "spin": 0.6,
+     "bob": [
+      0.015,
+      7.0
+     ]
+    }
+   ]
   },
   "resonance_g2": {
+   "rune_y": 2.44,
    "idle_y": 0.64,
-   "rune_y": 1.2
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "resonance_g2_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "spin": 0.6,
+     "bob": [
+      0.015,
+      7.0
+     ]
+    }
+   ]
   },
   "resonance_g3": {
-   "idle_y": 0.8,
-   "rune_y": 1.36
+   "rune_y": 2.44,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "resonance_g3_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "spin": 0.6,
+     "bob": [
+      0.015,
+      7.0
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "resonance_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "resonance_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "resonance_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "resonance_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "resonance_g4": {
-   "idle_y": 0.8,
-   "rune_y": 1.36
+   "rune_y": 2.44,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "resonance_g4_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "spin": 0.6,
+     "bob": [
+      0.015,
+      7.0
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "resonance_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "resonance_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "resonance_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "resonance_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "resonance_g4_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "resonance_g5": {
-   "idle_y": 0.96,
-   "rune_y": 1.52
+   "rune_y": 2.44,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "resonance_g5_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "spin": 0.6,
+     "bob": [
+      0.015,
+      7.0
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "resonance_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "resonance_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "resonance_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "resonance_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "resonance_g5_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "resonance_g5_sparks",
+     "x": 0.0,
+     "y": 2.72,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "harvest_g1": {
-   "idle_y": 1.12,
-   "rune_y": 1.36
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "harvest_g1_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "spin": 0.4
+    }
+   ]
   },
   "harvest_g2": {
-   "idle_y": 1.12,
-   "rune_y": 1.36
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "harvest_g2_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "spin": 0.4
+    }
+   ]
   },
   "harvest_g3": {
-   "idle_y": 1.12,
-   "rune_y": 1.36
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "harvest_g3_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "spin": 0.4
+    },
+    {
+     "name": "gems0",
+     "file": "harvest_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "harvest_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "harvest_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "harvest_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "harvest_g4": {
-   "idle_y": 1.12,
-   "rune_y": 1.36
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "harvest_g4_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "spin": 0.4
+    },
+    {
+     "name": "gems0",
+     "file": "harvest_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "harvest_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "harvest_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "harvest_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "harvest_g4_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "harvest_g5": {
-   "idle_y": 1.12,
-   "rune_y": 1.36
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "harvest_g5_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "spin": 0.4
+    },
+    {
+     "name": "gems0",
+     "file": "harvest_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "harvest_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "harvest_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "harvest_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "harvest_g5_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "harvest_g5_sparks",
+     "x": 0.0,
+     "y": 2.72,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "trapper_g1": {
-   "idle_y": 1.12,
-   "rune_y": 1.2
+   "rune_y": 2.28,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "trapper_g1_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "slam": [
+      0.14,
+      0.9
+     ]
+    }
+   ]
   },
   "trapper_g2": {
-   "idle_y": 1.12,
-   "rune_y": 1.2
+   "rune_y": 2.28,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "trapper_g2_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "slam": [
+      0.14,
+      0.9
+     ]
+    }
+   ]
   },
   "trapper_g3": {
-   "idle_y": 1.12,
-   "rune_y": 1.2
+   "rune_y": 2.28,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "trapper_g3_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "slam": [
+      0.14,
+      0.9
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "trapper_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "trapper_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "trapper_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "trapper_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "trapper_g4": {
-   "idle_y": 1.12,
-   "rune_y": 1.2
+   "rune_y": 2.28,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "trapper_g4_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "slam": [
+      0.14,
+      0.9
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "trapper_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "trapper_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "trapper_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "trapper_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "trapper_g4_halo",
+     "x": 0.0,
+     "y": 2.2,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "trapper_g5": {
-   "idle_y": 1.12,
-   "rune_y": 1.2
+   "rune_y": 2.28,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "trapper_g5_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "slam": [
+      0.14,
+      0.9
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "trapper_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "trapper_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "trapper_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "trapper_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "trapper_g5_halo",
+     "x": 0.0,
+     "y": 2.2,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "trapper_g5_sparks",
+     "x": 0.0,
+     "y": 2.56,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "sentinel_g1": {
-   "idle_y": 0.64,
-   "rune_y": 1.2
+   "rune_y": 2.44,
+   "idle_y": 1.92,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "sentinel_g1_idle",
+     "x": 0.0,
+     "y": 1.92,
+     "z": -0.0,
+     "spin": 0.3
+    }
+   ]
   },
   "sentinel_g2": {
-   "idle_y": 0.8,
-   "rune_y": 1.36
+   "rune_y": 2.44,
+   "idle_y": 1.92,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "sentinel_g2_idle",
+     "x": 0.0,
+     "y": 1.92,
+     "z": -0.0,
+     "spin": 0.3
+    }
+   ]
   },
   "sentinel_g3": {
-   "idle_y": 0.8,
-   "rune_y": 1.36
+   "rune_y": 2.44,
+   "idle_y": 1.92,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "sentinel_g3_idle",
+     "x": 0.0,
+     "y": 1.92,
+     "z": -0.0,
+     "spin": 0.3
+    },
+    {
+     "name": "gems0",
+     "file": "sentinel_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "sentinel_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "sentinel_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "sentinel_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "sentinel_g4": {
-   "idle_y": 0.8,
-   "rune_y": 1.36
+   "rune_y": 2.44,
+   "idle_y": 1.92,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "sentinel_g4_idle",
+     "x": 0.0,
+     "y": 1.92,
+     "z": -0.0,
+     "spin": 0.3
+    },
+    {
+     "name": "gems0",
+     "file": "sentinel_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "sentinel_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "sentinel_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "sentinel_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "sentinel_g4_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "sentinel_g5": {
-   "idle_y": 0.8,
-   "rune_y": 1.36
+   "rune_y": 2.44,
+   "idle_y": 1.92,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "sentinel_g5_idle",
+     "x": 0.0,
+     "y": 1.92,
+     "z": -0.0,
+     "spin": 0.3
+    },
+    {
+     "name": "gems0",
+     "file": "sentinel_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "sentinel_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "sentinel_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "sentinel_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "sentinel_g5_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "sentinel_g5_sparks",
+     "x": 0.0,
+     "y": 2.72,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "rhythm_g1": {
-   "idle_y": 0.64,
-   "rune_y": 1.52
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "rhythm_g1_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "beat": [
+      0.08,
+      2.2
+     ]
+    }
+   ]
   },
   "rhythm_g2": {
-   "idle_y": 0.64,
-   "rune_y": 1.52
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "rhythm_g2_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "beat": [
+      0.08,
+      2.2
+     ]
+    }
+   ]
   },
   "rhythm_g3": {
-   "idle_y": 0.8,
-   "rune_y": 1.68
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "rhythm_g3_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "beat": [
+      0.08,
+      2.2
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "rhythm_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "rhythm_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "rhythm_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "rhythm_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "rhythm_g4": {
-   "idle_y": 0.8,
-   "rune_y": 1.68
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "rhythm_g4_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "beat": [
+      0.08,
+      2.2
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "rhythm_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "rhythm_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "rhythm_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "rhythm_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "rhythm_g4_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "rhythm_g5": {
-   "idle_y": 0.96,
-   "rune_y": 2.0
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "rhythm_g5_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "beat": [
+      0.08,
+      2.2
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "rhythm_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "rhythm_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "rhythm_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "rhythm_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "rhythm_g5_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "rhythm_g5_sparks",
+     "x": 0.0,
+     "y": 2.72,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "current_g1": {
-   "idle_y": 0.96,
-   "rune_y": 1.2
+   "rune_y": 2.12,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "current_g1_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": 0.35
+    }
+   ]
   },
   "current_g2": {
-   "idle_y": 0.96,
-   "rune_y": 1.2
+   "rune_y": 2.12,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "current_g2_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": 0.35
+    }
+   ]
   },
   "current_g3": {
-   "idle_y": 0.96,
-   "rune_y": 1.2
+   "rune_y": 2.12,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "current_g3_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": 0.35
+    },
+    {
+     "name": "gems0",
+     "file": "current_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "current_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "current_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "current_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "current_g4": {
-   "idle_y": 0.96,
-   "rune_y": 1.2
+   "rune_y": 2.12,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "current_g4_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": 0.35
+    },
+    {
+     "name": "gems0",
+     "file": "current_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "current_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "current_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "current_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "current_g4_halo",
+     "x": 0.0,
+     "y": 2.04,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "current_g5": {
-   "idle_y": 0.96,
-   "rune_y": 1.2
+   "rune_y": 2.12,
+   "idle_y": 1.44,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "current_g5_idle",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": 0.35
+    },
+    {
+     "name": "gems0",
+     "file": "current_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "current_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "current_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "current_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "current_g5_halo",
+     "x": 0.0,
+     "y": 2.04,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "current_g5_sparks",
+     "x": 0.0,
+     "y": 2.4,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "disruptor_g1": {
-   "idle_y": 1.28,
-   "rune_y": 1.68
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "disruptor_g1_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "spin": 1.0,
+     "bob": [
+      0.05,
+      1.3
+     ]
+    }
+   ]
   },
   "disruptor_g2": {
-   "idle_y": 1.28,
-   "rune_y": 1.68
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "disruptor_g2_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "spin": 1.0,
+     "bob": [
+      0.05,
+      1.3
+     ]
+    }
+   ]
   },
   "disruptor_g3": {
-   "idle_y": 1.44,
-   "rune_y": 1.84
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "disruptor_g3_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "spin": 1.0,
+     "bob": [
+      0.05,
+      1.3
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "disruptor_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "disruptor_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "disruptor_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "disruptor_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "disruptor_g4": {
-   "idle_y": 1.44,
-   "rune_y": 1.84
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "disruptor_g4_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "spin": 1.0,
+     "bob": [
+      0.05,
+      1.3
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "disruptor_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "disruptor_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "disruptor_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "disruptor_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "disruptor_g4_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "disruptor_g5": {
-   "idle_y": 1.44,
-   "rune_y": 1.84
+   "rune_y": 2.44,
+   "idle_y": 1.76,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "disruptor_g5_idle",
+     "x": 0.0,
+     "y": 1.76,
+     "z": -0.0,
+     "spin": 1.0,
+     "bob": [
+      0.05,
+      1.3
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "disruptor_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "disruptor_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "disruptor_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "disruptor_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "disruptor_g5_halo",
+     "x": 0.0,
+     "y": 2.36,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "disruptor_g5_sparks",
+     "x": 0.0,
+     "y": 2.72,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   },
   "executioner_g1": {
-   "idle_y": 1.28,
-   "rune_y": 2.0
+   "rune_y": 2.28,
+   "idle_y": 1.6,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "executioner_g1_idle",
+     "x": 0.0,
+     "y": 1.6,
+     "z": -0.0,
+     "spin": 0.4
+    }
+   ]
   },
   "executioner_g2": {
-   "idle_y": 1.28,
-   "rune_y": 2.0
+   "rune_y": 2.28,
+   "idle_y": 1.6,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "executioner_g2_idle",
+     "x": 0.0,
+     "y": 1.6,
+     "z": -0.0,
+     "spin": 0.4
+    }
+   ]
   },
   "executioner_g3": {
-   "idle_y": 1.44,
-   "rune_y": 2.16
+   "rune_y": 2.28,
+   "idle_y": 1.6,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "executioner_g3_idle",
+     "x": 0.0,
+     "y": 1.6,
+     "z": -0.0,
+     "spin": 0.4
+    },
+    {
+     "name": "gems0",
+     "file": "executioner_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "executioner_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "executioner_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "executioner_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
   },
   "executioner_g4": {
-   "idle_y": 1.44,
-   "rune_y": 2.16
+   "rune_y": 2.28,
+   "idle_y": 1.6,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "executioner_g4_idle",
+     "x": 0.0,
+     "y": 1.6,
+     "z": -0.0,
+     "spin": 0.4
+    },
+    {
+     "name": "gems0",
+     "file": "executioner_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "executioner_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "executioner_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "executioner_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "executioner_g4_halo",
+     "x": 0.0,
+     "y": 2.2,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
   },
   "executioner_g5": {
+   "rune_y": 2.28,
    "idle_y": 1.6,
-   "rune_y": 2.32
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "executioner_g5_idle",
+     "x": 0.0,
+     "y": 1.6,
+     "z": -0.0,
+     "spin": 0.4
+    },
+    {
+     "name": "gems0",
+     "file": "executioner_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "executioner_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "executioner_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "executioner_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "executioner_g5_halo",
+     "x": 0.0,
+     "y": 2.2,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "executioner_g5_sparks",
+     "x": 0.0,
+     "y": 2.56,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_core_g1": {
+   "rune_y": 1.32,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_core_g1_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "spin": 0.5,
+     "bob": [
+      0.03,
+      1.2
+     ]
+    }
+   ]
+  },
+  "support_core_g2": {
+   "rune_y": 1.32,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_core_g2_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "spin": 0.5,
+     "bob": [
+      0.03,
+      1.2
+     ]
+    }
+   ]
+  },
+  "support_core_g3": {
+   "rune_y": 1.32,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_core_g3_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "spin": 0.5,
+     "bob": [
+      0.03,
+      1.2
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_core_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_core_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_core_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_core_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_core_g4": {
+   "rune_y": 1.32,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_core_g4_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "spin": 0.5,
+     "bob": [
+      0.03,
+      1.2
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_core_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_core_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_core_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_core_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_core_g4_halo",
+     "x": 0.0,
+     "y": 1.24,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_core_g5": {
+   "rune_y": 1.32,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_core_g5_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "spin": 0.5,
+     "bob": [
+      0.03,
+      1.2
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_core_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_core_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_core_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_core_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_core_g5_halo",
+     "x": 0.0,
+     "y": 1.24,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_core_g5_sparks",
+     "x": 0.0,
+     "y": 1.6,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_horizon_g1": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_horizon_g1_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.2
+    }
+   ]
+  },
+  "support_horizon_g2": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_horizon_g2_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.2
+    }
+   ]
+  },
+  "support_horizon_g3": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_horizon_g3_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.2
+    },
+    {
+     "name": "gems0",
+     "file": "support_horizon_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_horizon_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_horizon_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_horizon_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_horizon_g4": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_horizon_g4_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.2
+    },
+    {
+     "name": "gems0",
+     "file": "support_horizon_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_horizon_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_horizon_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_horizon_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_horizon_g4_halo",
+     "x": 0.0,
+     "y": 0.92,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_horizon_g5": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_horizon_g5_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.2
+    },
+    {
+     "name": "gems0",
+     "file": "support_horizon_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_horizon_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_horizon_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_horizon_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_horizon_g5_halo",
+     "x": 0.0,
+     "y": 0.92,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_horizon_g5_sparks",
+     "x": 0.0,
+     "y": 1.28,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_director_g1": {
+   "rune_y": 1.16,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_director_g1_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "sweep": [
+      0.6,
+      0.6
+     ]
+    }
+   ]
+  },
+  "support_director_g2": {
+   "rune_y": 1.16,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_director_g2_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "sweep": [
+      0.6,
+      0.6
+     ]
+    }
+   ]
+  },
+  "support_director_g3": {
+   "rune_y": 1.16,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_director_g3_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "sweep": [
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_director_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_director_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_director_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_director_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_director_g4": {
+   "rune_y": 1.16,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_director_g4_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "sweep": [
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_director_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_director_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_director_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_director_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_director_g4_halo",
+     "x": 0.0,
+     "y": 1.08,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_director_g5": {
+   "rune_y": 1.16,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_director_g5_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "sweep": [
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_director_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_director_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_director_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_director_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_director_g5_halo",
+     "x": 0.0,
+     "y": 1.08,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_director_g5_sparks",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_pulse_g1": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_pulse_g1_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "beat": [
+      0.05,
+      1.5
+     ]
+    }
+   ]
+  },
+  "support_pulse_g2": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_pulse_g2_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "beat": [
+      0.05,
+      1.5
+     ]
+    }
+   ]
+  },
+  "support_pulse_g3": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_pulse_g3_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "beat": [
+      0.05,
+      1.5
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_pulse_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_pulse_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_pulse_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_pulse_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_pulse_g4": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_pulse_g4_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "beat": [
+      0.05,
+      1.5
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_pulse_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_pulse_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_pulse_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_pulse_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_pulse_g4_halo",
+     "x": 0.0,
+     "y": 0.92,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_pulse_g5": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_pulse_g5_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "beat": [
+      0.05,
+      1.5
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_pulse_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_pulse_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_pulse_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_pulse_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_pulse_g5_halo",
+     "x": 0.0,
+     "y": 0.92,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_pulse_g5_sparks",
+     "x": 0.0,
+     "y": 1.28,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_resonator_g1": {
+   "rune_y": 1.16,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_resonator_g1_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "spin": 0.6
+    }
+   ]
+  },
+  "support_resonator_g2": {
+   "rune_y": 1.16,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_resonator_g2_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "spin": 0.6
+    }
+   ]
+  },
+  "support_resonator_g3": {
+   "rune_y": 1.16,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_resonator_g3_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "spin": 0.6
+    },
+    {
+     "name": "gems0",
+     "file": "support_resonator_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_resonator_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_resonator_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_resonator_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_resonator_g4": {
+   "rune_y": 1.16,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_resonator_g4_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "spin": 0.6
+    },
+    {
+     "name": "gems0",
+     "file": "support_resonator_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_resonator_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_resonator_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_resonator_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_resonator_g4_halo",
+     "x": 0.0,
+     "y": 1.08,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_resonator_g5": {
+   "rune_y": 1.16,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_resonator_g5_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "spin": 0.6
+    },
+    {
+     "name": "gems0",
+     "file": "support_resonator_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_resonator_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_resonator_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_resonator_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_resonator_g5_halo",
+     "x": 0.0,
+     "y": 1.08,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_resonator_g5_sparks",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_annulus_g1": {
+   "rune_y": 0.52,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_annulus_g1_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.3
+    }
+   ]
+  },
+  "support_annulus_g2": {
+   "rune_y": 0.52,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_annulus_g2_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.3
+    }
+   ]
+  },
+  "support_annulus_g3": {
+   "rune_y": 0.52,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_annulus_g3_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.3
+    },
+    {
+     "name": "gems0",
+     "file": "support_annulus_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_annulus_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_annulus_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_annulus_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_annulus_g4": {
+   "rune_y": 0.52,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_annulus_g4_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.3
+    },
+    {
+     "name": "gems0",
+     "file": "support_annulus_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_annulus_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_annulus_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_annulus_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_annulus_g4_halo",
+     "x": 0.0,
+     "y": 0.44,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_annulus_g5": {
+   "rune_y": 0.52,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_annulus_g5_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.3
+    },
+    {
+     "name": "gems0",
+     "file": "support_annulus_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_annulus_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_annulus_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_annulus_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_annulus_g5_halo",
+     "x": 0.0,
+     "y": 0.44,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_annulus_g5_sparks",
+     "x": 0.0,
+     "y": 0.8,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_twins_g1": {
+   "rune_y": 1.32,
+   "idle_y": 0.8,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_twins_g1_idle",
+     "x": 0.0,
+     "y": 0.8,
+     "z": -0.0,
+     "bob": [
+      0.06,
+      1.0
+     ]
+    }
+   ]
+  },
+  "support_twins_g2": {
+   "rune_y": 1.32,
+   "idle_y": 0.8,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_twins_g2_idle",
+     "x": 0.0,
+     "y": 0.8,
+     "z": -0.0,
+     "bob": [
+      0.06,
+      1.0
+     ]
+    }
+   ]
+  },
+  "support_twins_g3": {
+   "rune_y": 1.32,
+   "idle_y": 0.8,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_twins_g3_idle",
+     "x": 0.0,
+     "y": 0.8,
+     "z": -0.0,
+     "bob": [
+      0.06,
+      1.0
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_twins_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_twins_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_twins_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_twins_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_twins_g4": {
+   "rune_y": 1.32,
+   "idle_y": 0.8,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_twins_g4_idle",
+     "x": 0.0,
+     "y": 0.8,
+     "z": -0.0,
+     "bob": [
+      0.06,
+      1.0
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_twins_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_twins_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_twins_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_twins_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_twins_g4_halo",
+     "x": 0.0,
+     "y": 1.24,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_twins_g5": {
+   "rune_y": 1.32,
+   "idle_y": 0.8,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_twins_g5_idle",
+     "x": 0.0,
+     "y": 0.8,
+     "z": -0.0,
+     "bob": [
+      0.06,
+      1.0
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_twins_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_twins_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_twins_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_twins_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_twins_g5_halo",
+     "x": 0.0,
+     "y": 1.24,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_twins_g5_sparks",
+     "x": 0.0,
+     "y": 1.6,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_accumulator_g1": {
+   "rune_y": 1.16,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_accumulator_g1_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.5,
+     "bob": [
+      0.02,
+      1.4
+     ]
+    }
+   ]
+  },
+  "support_accumulator_g2": {
+   "rune_y": 1.16,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_accumulator_g2_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.5,
+     "bob": [
+      0.02,
+      1.4
+     ]
+    }
+   ]
+  },
+  "support_accumulator_g3": {
+   "rune_y": 1.16,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_accumulator_g3_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.5,
+     "bob": [
+      0.02,
+      1.4
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_accumulator_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_accumulator_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_accumulator_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_accumulator_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_accumulator_g4": {
+   "rune_y": 1.16,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_accumulator_g4_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.5,
+     "bob": [
+      0.02,
+      1.4
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_accumulator_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_accumulator_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_accumulator_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_accumulator_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_accumulator_g4_halo",
+     "x": 0.0,
+     "y": 1.08,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_accumulator_g5": {
+   "rune_y": 1.16,
+   "idle_y": 0.48,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_accumulator_g5_idle",
+     "x": 0.0,
+     "y": 0.48,
+     "z": -0.0,
+     "spin": 0.5,
+     "bob": [
+      0.02,
+      1.4
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_accumulator_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_accumulator_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_accumulator_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_accumulator_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_accumulator_g5_halo",
+     "x": 0.0,
+     "y": 1.08,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_accumulator_g5_sparks",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_crossing_g1": {
+   "rune_y": 1.16,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_crossing_g1_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.4
+    }
+   ]
+  },
+  "support_crossing_g2": {
+   "rune_y": 1.16,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_crossing_g2_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.4
+    }
+   ]
+  },
+  "support_crossing_g3": {
+   "rune_y": 1.16,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_crossing_g3_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.4
+    },
+    {
+     "name": "gems0",
+     "file": "support_crossing_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_crossing_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_crossing_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_crossing_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_crossing_g4": {
+   "rune_y": 1.16,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_crossing_g4_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.4
+    },
+    {
+     "name": "gems0",
+     "file": "support_crossing_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_crossing_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_crossing_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_crossing_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_crossing_g4_halo",
+     "x": 0.0,
+     "y": 1.08,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_crossing_g5": {
+   "rune_y": 1.16,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_crossing_g5_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.4
+    },
+    {
+     "name": "gems0",
+     "file": "support_crossing_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_crossing_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_crossing_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_crossing_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_crossing_g5_halo",
+     "x": 0.0,
+     "y": 1.08,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_crossing_g5_sparks",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_tracker_g1": {
+   "rune_y": 1.16,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_tracker_g1_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "sweep": [
+      1.0,
+      0.4
+     ]
+    }
+   ]
+  },
+  "support_tracker_g2": {
+   "rune_y": 1.16,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_tracker_g2_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "sweep": [
+      1.0,
+      0.4
+     ]
+    }
+   ]
+  },
+  "support_tracker_g3": {
+   "rune_y": 1.16,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_tracker_g3_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "sweep": [
+      1.0,
+      0.4
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_tracker_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_tracker_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_tracker_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_tracker_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_tracker_g4": {
+   "rune_y": 1.16,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_tracker_g4_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "sweep": [
+      1.0,
+      0.4
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_tracker_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_tracker_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_tracker_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_tracker_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_tracker_g4_halo",
+     "x": 0.0,
+     "y": 1.08,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_tracker_g5": {
+   "rune_y": 1.16,
+   "idle_y": 0.64,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_tracker_g5_idle",
+     "x": 0.0,
+     "y": 0.64,
+     "z": -0.0,
+     "sweep": [
+      1.0,
+      0.4
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_tracker_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_tracker_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_tracker_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_tracker_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_tracker_g5_halo",
+     "x": 0.0,
+     "y": 1.08,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_tracker_g5_sparks",
+     "x": 0.0,
+     "y": 1.44,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_weaver_g1": {
+   "rune_y": 1.32,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_weaver_g1_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 1.2
+    }
+   ]
+  },
+  "support_weaver_g2": {
+   "rune_y": 1.32,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_weaver_g2_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 1.2
+    }
+   ]
+  },
+  "support_weaver_g3": {
+   "rune_y": 1.32,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_weaver_g3_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 1.2
+    },
+    {
+     "name": "gems0",
+     "file": "support_weaver_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_weaver_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_weaver_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_weaver_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_weaver_g4": {
+   "rune_y": 1.32,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_weaver_g4_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 1.2
+    },
+    {
+     "name": "gems0",
+     "file": "support_weaver_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_weaver_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_weaver_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_weaver_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_weaver_g4_halo",
+     "x": 0.0,
+     "y": 1.24,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_weaver_g5": {
+   "rune_y": 1.32,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_weaver_g5_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 1.2
+    },
+    {
+     "name": "gems0",
+     "file": "support_weaver_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_weaver_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_weaver_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_weaver_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_weaver_g5_halo",
+     "x": 0.0,
+     "y": 1.24,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_weaver_g5_sparks",
+     "x": 0.0,
+     "y": 1.6,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_sacrifice_g1": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_sacrifice_g1_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "bob": [
+      0.03,
+      1.2
+     ]
+    }
+   ]
+  },
+  "support_sacrifice_g2": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_sacrifice_g2_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "bob": [
+      0.03,
+      1.2
+     ]
+    }
+   ]
+  },
+  "support_sacrifice_g3": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_sacrifice_g3_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "bob": [
+      0.03,
+      1.2
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_sacrifice_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_sacrifice_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_sacrifice_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_sacrifice_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_sacrifice_g4": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_sacrifice_g4_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "bob": [
+      0.03,
+      1.2
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_sacrifice_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_sacrifice_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_sacrifice_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_sacrifice_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_sacrifice_g4_halo",
+     "x": 0.0,
+     "y": 0.92,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_sacrifice_g5": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_sacrifice_g5_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "bob": [
+      0.03,
+      1.2
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_sacrifice_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_sacrifice_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_sacrifice_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_sacrifice_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_sacrifice_g5_halo",
+     "x": 0.0,
+     "y": 0.92,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_sacrifice_g5_sparks",
+     "x": 0.0,
+     "y": 1.28,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_threshold_g1": {
+   "rune_y": 0.68,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_threshold_g1_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "bob": [
+      0.05,
+      0.9
+     ]
+    }
+   ]
+  },
+  "support_threshold_g2": {
+   "rune_y": 0.68,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_threshold_g2_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "bob": [
+      0.05,
+      0.9
+     ]
+    }
+   ]
+  },
+  "support_threshold_g3": {
+   "rune_y": 0.68,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_threshold_g3_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "bob": [
+      0.05,
+      0.9
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_threshold_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_threshold_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_threshold_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_threshold_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_threshold_g4": {
+   "rune_y": 0.68,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_threshold_g4_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "bob": [
+      0.05,
+      0.9
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_threshold_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_threshold_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_threshold_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_threshold_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_threshold_g4_halo",
+     "x": 0.0,
+     "y": 0.6,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_threshold_g5": {
+   "rune_y": 0.68,
+   "idle_y": 0.16,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_threshold_g5_idle",
+     "x": 0.0,
+     "y": 0.16,
+     "z": -0.0,
+     "bob": [
+      0.05,
+      0.9
+     ]
+    },
+    {
+     "name": "gems0",
+     "file": "support_threshold_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_threshold_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_threshold_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_threshold_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_threshold_g5_halo",
+     "x": 0.0,
+     "y": 0.6,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_threshold_g5_sparks",
+     "x": 0.0,
+     "y": 0.96,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
+  },
+  "support_constellation_g1": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_constellation_g1_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.25
+    }
+   ]
+  },
+  "support_constellation_g2": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_constellation_g2_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.25
+    }
+   ]
+  },
+  "support_constellation_g3": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_constellation_g3_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.25
+    },
+    {
+     "name": "gems0",
+     "file": "support_constellation_g3_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_constellation_g3_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_constellation_g3_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_constellation_g3_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    }
+   ]
+  },
+  "support_constellation_g4": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_constellation_g4_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.25
+    },
+    {
+     "name": "gems0",
+     "file": "support_constellation_g4_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_constellation_g4_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_constellation_g4_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_constellation_g4_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_constellation_g4_halo",
+     "x": 0.0,
+     "y": 0.92,
+     "z": -0.0,
+     "spin": 0.45
+    }
+   ]
+  },
+  "support_constellation_g5": {
+   "rune_y": 1.0,
+   "idle_y": 0.32,
+   "idle": "spin",
+   "parts": [
+    {
+     "name": "idle",
+     "file": "support_constellation_g5_idle",
+     "x": 0.0,
+     "y": 0.32,
+     "z": -0.0,
+     "spin": 0.25
+    },
+    {
+     "name": "gems0",
+     "file": "support_constellation_g5_gems0",
+     "x": 0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ]
+    },
+    {
+     "name": "gems1",
+     "file": "support_constellation_g5_gems1",
+     "x": -0.86,
+     "y": 0.24,
+     "z": -0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 1.571
+    },
+    {
+     "name": "gems2",
+     "file": "support_constellation_g5_gems2",
+     "x": -0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 3.142
+    },
+    {
+     "name": "gems3",
+     "file": "support_constellation_g5_gems3",
+     "x": 0.86,
+     "y": 0.24,
+     "z": 0.86,
+     "bob": [
+      0.05,
+      1.4
+     ],
+     "phase": 4.712
+    },
+    {
+     "name": "halo",
+     "file": "support_constellation_g5_halo",
+     "x": 0.0,
+     "y": 0.92,
+     "z": -0.0,
+     "spin": 0.45
+    },
+    {
+     "name": "sparks",
+     "file": "support_constellation_g5_sparks",
+     "x": 0.0,
+     "y": 1.28,
+     "z": -0.0,
+     "spin": -0.9,
+     "bob": [
+      0.03,
+      2.0
+     ]
+    }
+   ]
   }
  }
 }

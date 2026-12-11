@@ -1,0 +1,30 @@
+{
+  "id": "v3_rock_ridge",
+  "source_vox": "production/tileset/generated/decorations/v3_rock_ridge.vox",
+  "source_vox_sha256": "e83c0b6f21f85804c4fa0e73b24cdbb88b107e15a45f66bb6820ba9c9d10c0a9",
+  "raw_glb": "production/tileset/generated/exports/v3_v1/props/v3_rock_ridge.glb",
+  "raw_glb_sha256": "ced20d3357dfd7dc29c9a5266c23d47bcc9e3c009644e1c3f02e80305ea5c8be",
+  "output": "assets/props/v3_rock_ridge.glb",
+  "sha256": "bf7a41c2ddfb387ec3e5995ef2adda9dace5c42e238fe5b7d0c181f5f3668634",
+  "kind": "prop",
+  "dimensions_voxels": [
+    48,
+    48,
+    22
+  ],
+  "occupied_voxels": 40052,
+  "voxel_world_units": 0.04,
+  "world_min": [
+    -0.96,
+    0.0,
+    -0.96
+  ],
+  "world_max": [
+    0.96,
+    0.88,
+    0.96
+  ],
+  "optimizer": "tools/opt_v3_models.py (1-surface sRGB vcol, best-cover greedy, drop_down)",
+  "approval_status": "candidate",
+  "versioned_export": "production/exports/opt_v3_v1/v3_props/v3_rock_ridge.glb"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "v3_ember_collar",
+  "biome": "volcanic",
+  "source_vox": "production/tileset/generated/biomes/volcanic/props/v3_ember_collar.vox",
+  "source_vox_sha256": "9b174dce0f9847254887fb01826153d9c13f0bb4df08622d072ce5ae940f971a",
+  "raw_glb": "production/exports/v3_biomes_v3/volcanic/props/v3_ember_collar.glb",
+  "raw_glb_sha256": "50990765c92284d4bfd5d60627355ac6e71bf5048e46fbeed102257c8387ba1e",
+  "output": "assets/props/v3_ember_collar.glb",
+  "sha256": "4f77889182600d1481d72b81af38186f80284e5ccc00922412ca158ca4040b72",
+  "kind": "prop",
+  "dimensions_voxels": [
+    56,
+    56,
+    2
+  ],
+  "occupied_voxels": 640,
+  "triangles": 108,
+  "voxel_world_units": 0.04,
+  "world_min": [
+    -1.12,
+    0.0,
+    -1.12
+  ],
+  "world_max": [
+    1.12,
+    0.08,
+    1.12
+  ],
+  "optimizer": "opt_v3_models.mesh_vcol_best (1-surface sRGB vcol, best-cover greedy, drop_down)",
+  "approval_status": "candidate",
+  "versioned_export": "production/exports/v3_biomes_v3_opt/v3_ember_collar.glb"
+}

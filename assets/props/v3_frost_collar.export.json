@@ -1,0 +1,32 @@
+{
+  "id": "v3_frost_collar",
+  "biome": "glacier",
+  "source_vox": "production/tileset/generated/biomes/glacier/props/v3_frost_collar.vox",
+  "source_vox_sha256": "8e8184d1ac5ea94aa21ac51a62f9609a06bb348530bb27b273d954b65c2d2249",
+  "raw_glb": "production/exports/v3_biomes_v3/glacier/props/v3_frost_collar.glb",
+  "raw_glb_sha256": "40b3129f0f3b62bec10694179cc4ec618269a5d933f03246c86095dc3a579388",
+  "output": "assets/props/v3_frost_collar.glb",
+  "sha256": "21f57d2b6a479391c1edce3a314faec66d0385590f465a944dbae5c9476a057d",
+  "kind": "prop",
+  "dimensions_voxels": [
+    56,
+    56,
+    2
+  ],
+  "occupied_voxels": 2272,
+  "triangles": 76,
+  "voxel_world_units": 0.04,
+  "world_min": [
+    -1.12,
+    0.0,
+    -1.12
+  ],
+  "world_max": [
+    1.12,
+    0.08,
+    1.12
+  ],
+  "optimizer": "opt_v3_models.mesh_vcol_best (1-surface sRGB vcol, best-cover greedy, drop_down)",
+  "approval_status": "candidate",
+  "versioned_export": "production/exports/v3_biomes_v3_opt/v3_frost_collar.glb"
+}

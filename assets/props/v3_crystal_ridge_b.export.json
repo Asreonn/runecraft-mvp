@@ -1,0 +1,30 @@
+{
+  "id": "v3_crystal_ridge_b",
+  "source_vox": "production/tileset/generated/decorations/v3_crystal_ridge_b.vox",
+  "source_vox_sha256": "c8d1dcbed99dc6991dfa2a1650f56f0a8310b23e889f44a5387071d5fe43708e",
+  "raw_glb": "production/tileset/generated/exports/v3_v2/props/v3_crystal_ridge_b.glb",
+  "raw_glb_sha256": "3057fd2bb5080c8423bbea10f81561571a12892a4af54f20ad4688d98663f1d3",
+  "output": "assets/props/v3_crystal_ridge_b.glb",
+  "sha256": "a6b8891ae22bdfe179f593820dde6737e482920d9157c73bc50383b74745ec6c",
+  "kind": "prop",
+  "dimensions_voxels": [
+    42,
+    42,
+    30
+  ],
+  "occupied_voxels": 21424,
+  "voxel_world_units": 0.04,
+  "world_min": [
+    -0.76,
+    0.0,
+    -0.72
+  ],
+  "world_max": [
+    0.76,
+    1.2,
+    0.72
+  ],
+  "optimizer": "tools/opt_v3_models.py (1-surface sRGB vcol, best-cover greedy, drop_down)",
+  "approval_status": "candidate",
+  "versioned_export": "production/exports/opt_v3_v1/v3_props/v3_crystal_ridge_b.glb"
+}

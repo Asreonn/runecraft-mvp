@@ -1,0 +1,30 @@
+{
+  "id": "v3_raft_base",
+  "source_vox": "production/tileset/generated/decorations/v3_raft_base.vox",
+  "source_vox_sha256": "376c825da0b2d83bccb03013fb9cddb835a16d76786b1724d4cf1674340e70ec",
+  "raw_glb": "production/tileset/generated/exports/v3_v1/props/v3_raft_base.glb",
+  "raw_glb_sha256": "6a5f3a7f5b2c78ca26c4e47ff0e5f6ba46c51ebc0cd72610a92d984d7e0b3bde",
+  "output": "assets/props/v3_raft_base.glb",
+  "sha256": "e3f84a8a5c1d34e9b8c4edd3c61c4c411251b591cd662dbdb641ff0c51695526",
+  "kind": "prop",
+  "dimensions_voxels": [
+    48,
+    48,
+    10
+  ],
+  "occupied_voxels": 10368,
+  "voxel_world_units": 0.04,
+  "world_min": [
+    -0.96,
+    0.0,
+    -0.96
+  ],
+  "world_max": [
+    0.96,
+    0.4,
+    0.96
+  ],
+  "optimizer": "tools/opt_v3_models.py (1-surface sRGB vcol, best-cover greedy, drop_down)",
+  "approval_status": "candidate",
+  "versioned_export": "production/exports/opt_v3_v1/v3_props/v3_raft_base.glb"
+}

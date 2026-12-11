@@ -1,0 +1,30 @@
+{
+  "id": "v3_old_foundation_b",
+  "source_vox": "production/tileset/generated/decorations/v3_old_foundation_b.vox",
+  "source_vox_sha256": "fa4ecd2e45041614c2bc27c99451ee2bac12be866aaf67ce6ac515a01a7e3d2d",
+  "raw_glb": "production/tileset/generated/exports/v3_v1/props/v3_old_foundation_b.glb",
+  "raw_glb_sha256": "a8f2e9d75420ec9bfd33a1b82376e25e1fc336921c82d094d20ae7ca1bd4ed67",
+  "output": "assets/props/v3_old_foundation_b.glb",
+  "sha256": "8410e2ca55ed20a3040e3af70b381db033dff936b16d2b06bb4960cfd1857579",
+  "kind": "prop",
+  "dimensions_voxels": [
+    48,
+    48,
+    8
+  ],
+  "occupied_voxels": 4416,
+  "voxel_world_units": 0.04,
+  "world_min": [
+    -0.8,
+    0.0,
+    -0.96
+  ],
+  "world_max": [
+    0.8,
+    0.32,
+    0.96
+  ],
+  "optimizer": "tools/opt_v3_models.py (1-surface sRGB vcol, best-cover greedy, drop_down)",
+  "approval_status": "candidate",
+  "versioned_export": "production/exports/opt_v3_v1/v3_props/v3_old_foundation_b.glb"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "v3_mana_crystal",
+  "source_vox": "production/tileset/generated/decorations/v3_mana_crystal.vox",
+  "source_vox_sha256": "ca610901680a8716dd2283eea3685164d325ae22f0f8f4b92b41b1544225fad2",
+  "raw_glb": "production/tileset/generated/exports/v3_v1/props/v3_mana_crystal.glb",
+  "raw_glb_sha256": "e656f4d8b40085e8832c896f7d8a9a6d21504bdb8cd044216de98df1e9feb4e8",
+  "output": "assets/props/v3_mana_crystal.glb",
+  "sha256": "f51e09a9c41edb9ec3b6aac4cbc739e1de2d5a38fac1a4572a19887454228c9c",
+  "kind": "prop",
+  "dimensions_voxels": [
+    38,
+    38,
+    34
+  ],
+  "occupied_voxels": 12944,
+  "voxel_world_units": 0.04,
+  "world_min": [
+    -0.68,
+    0.0,
+    -0.68
+  ],
+  "world_max": [
+    0.68,
+    1.36,
+    0.68
+  ],
+  "optimizer": "tools/opt_v3_models.py (1-surface sRGB vcol, best-cover greedy, drop_down)",
+  "approval_status": "candidate",
+  "versioned_export": "production/exports/opt_v3_v1/v3_props/v3_mana_crystal.glb"
+}

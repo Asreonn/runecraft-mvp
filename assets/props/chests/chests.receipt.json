@@ -1,0 +1,657 @@
+{
+  "generator": "production/units/pipeline/chests_v1.py",
+  "mesher": "tools/optimize_meshes.gd --best-cover",
+  "voxel_world_units": 0.04,
+  "models": {
+    "supply": {
+      "size_voxels": [
+        24,
+        16,
+        16
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_supply_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_supply_base.vox",
+          "vox_sha256": "12400e5504b68e5db1d7d1bd49f993c08c1fd3a6730bec12d3879074ed346a50",
+          "raw_tris": 4404,
+          "greedy_tris": 684,
+          "sha256": "763abf6a2cf9888581b99f05c9c142baf75de8a2dae7d4c2fdd175029ed38ab9",
+          "bytes": 82656
+        },
+        "lid": {
+          "file": "props/chests/chest_supply_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_supply_lid.vox",
+          "vox_sha256": "6be14cd4c4e3ee02d35b269da5ec3f4ab3b13604b280e36d386581457869f6c7",
+          "raw_tris": 2736,
+          "greedy_tris": 514,
+          "sha256": "dde5ef2d5dfbb9d02267d7ee980e110e4442c4ea9da3ccb5173529ba80f6604d",
+          "bytes": 62608
+        },
+        "full": {
+          "file": "props/chests/chest_supply_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_supply_full.vox",
+          "vox_sha256": "ad950fb8b4c8572f72f6d5d1c7893df25785b16394ffc894d4ea286f332af7ce",
+          "raw_tris": 6324,
+          "greedy_tris": 888,
+          "sha256": "2268d5e9700ccfb48690e4a3b2da6c1988159359b217380d5c6cdf8576ca01fb",
+          "bytes": 106732
+        }
+      }
+    },
+    "merchant": {
+      "size_voxels": [
+        26,
+        18,
+        18
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_merchant_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_merchant_base.vox",
+          "vox_sha256": "6164b16503634bef7903b7c9b5018a8020b1cd1a70c0093682215d2602eafab4",
+          "raw_tris": 4708,
+          "greedy_tris": 424,
+          "sha256": "6eefc9713eaa6196f55abf690f2ed824035ab95776bdc662feb5497093535cc1",
+          "bytes": 51976
+        },
+        "lid": {
+          "file": "props/chests/chest_merchant_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_merchant_lid.vox",
+          "vox_sha256": "cb0c0f5e6e4fe587a3a925191f874e830cf14e86409c59db845cf284afd24b8f",
+          "raw_tris": 3260,
+          "greedy_tris": 540,
+          "sha256": "fc7ed03ab4be71cc4e2742b0bc7ea9a073273bcff289a78765a2a33bbd6aceb5",
+          "bytes": 65668
+        },
+        "full": {
+          "file": "props/chests/chest_merchant_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_merchant_full.vox",
+          "vox_sha256": "eaa61bed06725364f2bec9d23345fd44d032881bc83efa65833f64001872b351",
+          "raw_tris": 7368,
+          "greedy_tris": 856,
+          "sha256": "a29a3108cb87185e0b27520487cc904f704a68cc9d4632d189fe63643738e61e",
+          "bytes": 102960
+        }
+      }
+    },
+    "sealed": {
+      "size_voxels": [
+        24,
+        18,
+        18
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_sealed_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_sealed_base.vox",
+          "vox_sha256": "d0a5d683a7cfbdab776cc7863d8e70479505e72b1084586dca87cb61d7869374",
+          "raw_tris": 4644,
+          "greedy_tris": 358,
+          "sha256": "9f620c862b684dbf809375535c949592e086e34b4c9c445b6c3e376226c456cb",
+          "bytes": 44184
+        },
+        "lid": {
+          "file": "props/chests/chest_sealed_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_sealed_lid.vox",
+          "vox_sha256": "92e6a21e518055ffaff0f749069ade7991a848806cb78055d07275781f9ed252",
+          "raw_tris": 2668,
+          "greedy_tris": 486,
+          "sha256": "edfb9519a90480e55ad57a0da51d42d274244819339bb5b6a066c02e20c5568d",
+          "bytes": 59284
+        },
+        "full": {
+          "file": "props/chests/chest_sealed_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_sealed_full.vox",
+          "vox_sha256": "11f136cabcd5bae37ae5e1e6dc04069f231a5f0c017d4736b14c422fecf17372",
+          "raw_tris": 6520,
+          "greedy_tris": 1050,
+          "sha256": "e8f9414d609e1787510c6a62a914d2a85278184b5d7294700edf20e4a6710fab",
+          "bytes": 100980
+        }
+      }
+    },
+    "satchel": {
+      "size_voxels": [
+        18,
+        12,
+        13
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_satchel_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_satchel_base.vox",
+          "vox_sha256": "d7bc1a936c11efc420ac6628d43f0531352e5a49bbdcd095fc44736ecfdadf4f",
+          "raw_tris": 2100,
+          "greedy_tris": 312,
+          "sha256": "692559da386c93d5879ba7ef43506c9381c75ee44f600a95ea7ac5286fae68c2",
+          "bytes": 38764
+        },
+        "lid": {
+          "file": "props/chests/chest_satchel_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_satchel_lid.vox",
+          "vox_sha256": "460f4fead1a0d54b577ca5690ae5b0da555a394f987c83754e601e9f8cd28535",
+          "raw_tris": 1528,
+          "greedy_tris": 360,
+          "sha256": "440863255a126ae16c3a128d8e419fe82e0c795e9bfac0479261a94f4198fe86",
+          "bytes": 44428
+        },
+        "full": {
+          "file": "props/chests/chest_satchel_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_satchel_full.vox",
+          "vox_sha256": "8db9a01fc8281869f71751b5bf821b742e99ae2d6ad52f3ba4d6a700dbac28dd",
+          "raw_tris": 3172,
+          "greedy_tris": 496,
+          "sha256": "8e16b8ec065ff6ebbf422878db833b383df70c1e57e42569cb0270299e9a76d7",
+          "bytes": 60480
+        }
+      }
+    },
+    "crate": {
+      "size_voxels": [
+        22,
+        16,
+        15
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_crate_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_crate_base.vox",
+          "vox_sha256": "cde2ad57a2667fa1d04a3a557faabca396470205f880147782d5e91843a0e9d6",
+          "raw_tris": 4260,
+          "greedy_tris": 436,
+          "sha256": "ce5fc69df6e9e9040f222ab5e0c1172f75abf6951d20fe43d38b9d04ea261ceb",
+          "bytes": 53384
+        },
+        "lid": {
+          "file": "props/chests/chest_crate_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_crate_lid.vox",
+          "vox_sha256": "682eb238ec91e6bdc28788f56c9b63c10cd5e014903d8f5e2fbb90fdd6c05877",
+          "raw_tris": 2128,
+          "greedy_tris": 304,
+          "sha256": "952f84f0da61b4185df75fc1eeac60bcd67285f420122858dd7a5e06d0989322",
+          "bytes": 37812
+        },
+        "full": {
+          "file": "props/chests/chest_crate_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_crate_full.vox",
+          "vox_sha256": "aa527abaf9441888c185912eeebccd8e64c50da2c81e3ba38c0f54327f6deb4d",
+          "raw_tris": 5860,
+          "greedy_tris": 668,
+          "sha256": "2854bc5cab261c366c82fa3f3bb3c688716325bc57af5458bc72346f747c52be",
+          "bytes": 80764
+        }
+      }
+    },
+    "tower": {
+      "size_voxels": [
+        24,
+        18,
+        19
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_tower_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_tower_base.vox",
+          "vox_sha256": "1930ecc05f0c3ebf4f70c901d239a4f17563f45bafd433ec4fc6bbc0b3298332",
+          "raw_tris": 4892,
+          "greedy_tris": 362,
+          "sha256": "59234aad9eafd762d3e9020020cf676c3c077376aa28fcbe3042ae5b92b17f99",
+          "bytes": 44664
+        },
+        "lid": {
+          "file": "props/chests/chest_tower_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_tower_lid.vox",
+          "vox_sha256": "9cf9fbc203acb0f4b5742392a1b0a5d8920106dbb940280ee57ae1b82b43c192",
+          "raw_tris": 2976,
+          "greedy_tris": 560,
+          "sha256": "c81e248eb0e4b5db78c61754c83bc69c0b067d618b0b777d83001a5bafe5d9c0",
+          "bytes": 68032
+        },
+        "full": {
+          "file": "props/chests/chest_tower_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_tower_full.vox",
+          "vox_sha256": "cd2202de17dad219cbdc1d7a38615f7052376aac921f8e564db3ac05a59877d7",
+          "raw_tris": 7324,
+          "greedy_tris": 878,
+          "sha256": "9996c555e44bb33289b2e44c8ff7a54a0d5a78a0cf0ef1d6ac844787c5c8fff6",
+          "bytes": 105564
+        }
+      }
+    },
+    "relic": {
+      "size_voxels": [
+        22,
+        16,
+        20
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_relic_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_relic_base.vox",
+          "vox_sha256": "f9b39d6060504be7ae74c5854c08f3a20bd97444454685e72630cc5e35aee02e",
+          "raw_tris": 3808,
+          "greedy_tris": 334,
+          "sha256": "7d0336961ac9b8768229aa83b93141c87ee80affe2b5d6b6d7268ab90348c45c",
+          "bytes": 41344
+        },
+        "lid": {
+          "file": "props/chests/chest_relic_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_relic_lid.vox",
+          "vox_sha256": "4fdd29924a74f1b18ab3c96b601d01f4ed8ef6af89225a4ddbbb61cd1eb258a9",
+          "raw_tris": 2248,
+          "greedy_tris": 240,
+          "sha256": "9569b7bfe51ccccf8c4fa61f5765a5f9d182102da76c89ed5af9536092d70e35",
+          "bytes": 30248
+        },
+        "full": {
+          "file": "props/chests/chest_relic_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_relic_full.vox",
+          "vox_sha256": "df57f78bea333e2ad6007fd57fd921463ad32de0899cde36de7d66ff3217eaed",
+          "raw_tris": 5576,
+          "greedy_tris": 768,
+          "sha256": "e4d648e8d46a60145af2630296cbcb5ac83883c3f03c3f4eb9e4328858b29a25",
+          "bytes": 74476
+        }
+      }
+    },
+    "warchest": {
+      "size_voxels": [
+        26,
+        18,
+        17
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_warchest_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_warchest_base.vox",
+          "vox_sha256": "ebc3925c30605c2581d0895299dd0497a3e0e706eb786ba9401d3f598b4c3a61",
+          "raw_tris": 4648,
+          "greedy_tris": 462,
+          "sha256": "c4c15e3241e2f96a90c5ad47cefa33593658265993c92ca3ea0fb668c07da227",
+          "bytes": 56460
+        },
+        "lid": {
+          "file": "props/chests/chest_warchest_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_warchest_lid.vox",
+          "vox_sha256": "8ba83bfa3975f072dc63ba7c0f2f4cdced81ce7589f47e6d343b661876b672ab",
+          "raw_tris": 2756,
+          "greedy_tris": 318,
+          "sha256": "d5e5a7ae2ad4906d9253ffe861b818312ae95591e93788ad19cc39d9cf4e6cf4",
+          "bytes": 39464
+        },
+        "full": {
+          "file": "props/chests/chest_warchest_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_warchest_full.vox",
+          "vox_sha256": "68819ecdeda03838a7b9fbcb251280f93cb40c2e00408ba9b5cf7c1a130fdba4",
+          "raw_tris": 6556,
+          "greedy_tris": 666,
+          "sha256": "15448362ceb801fc24f712ea15ce219a559767179e25fc36918a9be4c8c067cc",
+          "bytes": 80536
+        }
+      }
+    },
+    "mystery": {
+      "size_voxels": [
+        22,
+        16,
+        18
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_mystery_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_mystery_base.vox",
+          "vox_sha256": "2c690d868942ba6fcf8a8f684365cdf39d39f2884de6ad73b74c961e4cbaa4e3",
+          "raw_tris": 3856,
+          "greedy_tris": 434,
+          "sha256": "ca0cf16fb94c21cd7a10872ecf1f605398996ca1c76fb7ed2609d47234a67e62",
+          "bytes": 53148
+        },
+        "lid": {
+          "file": "props/chests/chest_mystery_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_mystery_lid.vox",
+          "vox_sha256": "c870ce6dc8dbc3846019c1b611a5f94913d23d703063a9aee3decf96ab3f142a",
+          "raw_tris": 2072,
+          "greedy_tris": 204,
+          "sha256": "f321864946dca6df5838b22644bf2dac122da60107fa0dc87e709185fb421409",
+          "bytes": 26016
+        },
+        "full": {
+          "file": "props/chests/chest_mystery_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_mystery_full.vox",
+          "vox_sha256": "d116c07f2ae3f895ecfa14e1d8032e0e6e9267b829ac65615c542dd9a4e75a15",
+          "raw_tris": 5448,
+          "greedy_tris": 594,
+          "sha256": "b2afb0bca67e67a78a201cc292fe4a138143c33dd6af37aa31b20d4a15c38e88",
+          "bytes": 72036
+        }
+      }
+    },
+    "tower_s": {
+      "size_voxels": [
+        18,
+        12,
+        14
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_tower_s_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_tower_s_base.vox",
+          "vox_sha256": "9bb8a6a6fa0687f3c402f88b1be7b779ab9e169b52c5bde498f2310bdd57b971",
+          "raw_tris": 2260,
+          "greedy_tris": 262,
+          "sha256": "b2ab8f5773df5848ca8cd9f1c2363f9711a5abc8428823b2885a2942723ba5a4",
+          "bytes": 32868
+        },
+        "lid": {
+          "file": "props/chests/chest_tower_s_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_tower_s_lid.vox",
+          "vox_sha256": "f6f1767c720a49881f9781e57554945c0d6d7edcf7593587f2866e559b1c1a62",
+          "raw_tris": 1432,
+          "greedy_tris": 404,
+          "sha256": "073285a93e4f520c26dd5664560374d81db9c74785a2a35760c06eb4d315281e",
+          "bytes": 49624
+        },
+        "full": {
+          "file": "props/chests/chest_tower_s_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_tower_s_full.vox",
+          "vox_sha256": "24148795c833ca771b82ed7e92c9984a0f18ada17225b75dc0ca77e667967854",
+          "raw_tris": 3276,
+          "greedy_tris": 572,
+          "sha256": "2f3950220e0ad92a9b222ca4d5dea7677b69d47fc8ca92cee61bf9986248a941",
+          "bytes": 69460
+        }
+      }
+    },
+    "tower_l": {
+      "size_voxels": [
+        22,
+        15,
+        19
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_tower_l_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_tower_l_base.vox",
+          "vox_sha256": "eebe67109fa1f4b88a89f27f434189b5ed357a1de1137d75f37f71d67f501937",
+          "raw_tris": 3792,
+          "greedy_tris": 446,
+          "sha256": "4a1a5d2436d8de31be223955fd3eaa9f0e06454affa9ba52e67ab2c0a54274a2",
+          "bytes": 51728
+        },
+        "lid": {
+          "file": "props/chests/chest_tower_l_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_tower_l_lid.vox",
+          "vox_sha256": "ff9f9f73db3ca12a650002ec984ebd4b5d22425bb6a48c5a3d18a2c909f08b28",
+          "raw_tris": 2384,
+          "greedy_tris": 550,
+          "sha256": "6d17b9e524a5cc6ad83df21098ca53225d270d32201913d5b78f1e51fabf7840",
+          "bytes": 66860
+        },
+        "full": {
+          "file": "props/chests/chest_tower_l_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_tower_l_full.vox",
+          "vox_sha256": "71327bb5811fcbbd7eec04f2cc26d1457d1e0a34278c63387ce54393b50443b8",
+          "raw_tris": 5472,
+          "greedy_tris": 898,
+          "sha256": "3ddd7bb313cc22ff6ab3a65baeceb9be14ea33a6ec60c286a095e10d1c708882",
+          "bytes": 105068
+        }
+      }
+    },
+    "tower_m": {
+      "size_voxels": [
+        26,
+        18,
+        27
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_tower_m_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_tower_m_base.vox",
+          "vox_sha256": "d2343171659a5eee40ab6cdf5a8a5ebbe3e203f7fe9a51d4add72a14e7d042c5",
+          "raw_tris": 5500,
+          "greedy_tris": 480,
+          "sha256": "e02e8e642656a56bce8211b376e8464f570d86deb23b51dd9363d6491ea25c08",
+          "bytes": 53876
+        },
+        "lid": {
+          "file": "props/chests/chest_tower_m_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_tower_m_lid.vox",
+          "vox_sha256": "7679685b50c5e31cf21455633e718278ed342507461bf012501e9327b0b47cc5",
+          "raw_tris": 3652,
+          "greedy_tris": 678,
+          "sha256": "5d2bf3520a9079fe21b4aaa62aa34a810dcf398e20fa08863689f9c136e21ae6",
+          "bytes": 81952
+        },
+        "full": {
+          "file": "props/chests/chest_tower_m_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_tower_m_full.vox",
+          "vox_sha256": "e5b72b88e5430d701acd394c5f2041a1d6dae5e314dbdd5b175d842fd752b95a",
+          "raw_tris": 8272,
+          "greedy_tris": 984,
+          "sha256": "2ab692d6016b824ecc8ed6c8fb5d21f658ec3a5ced840f4d952835b96623c19b",
+          "bytes": 118060
+        }
+      }
+    },
+    "rune_s": {
+      "size_voxels": [
+        18,
+        12,
+        14
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_rune_s_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_rune_s_base.vox",
+          "vox_sha256": "6317f91d0c6868b4bc6f86eedab06c87864170bfd3a39a15e4758ad28b363007",
+          "raw_tris": 2260,
+          "greedy_tris": 262,
+          "sha256": "04b15596e4d1860d2bbd1c33eb53773f57dd8ebd0305320a2113f2c8ba6493dd",
+          "bytes": 32864
+        },
+        "lid": {
+          "file": "props/chests/chest_rune_s_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_rune_s_lid.vox",
+          "vox_sha256": "d172cf5e3cca0a3118a28d7203ff4029d5dfdba06c777be24f24dedcb25083cc",
+          "raw_tris": 1280,
+          "greedy_tris": 252,
+          "sha256": "5b8e0882928ade0a5aecdc32198e346071988200e2ceb3768787a410cf7bd9e2",
+          "bytes": 31684
+        },
+        "full": {
+          "file": "props/chests/chest_rune_s_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_rune_s_full.vox",
+          "vox_sha256": "a538b03ab8d6c46f4b553f27f058fa0264073262118c0b74c4d8017edb7a8e45",
+          "raw_tris": 3124,
+          "greedy_tris": 420,
+          "sha256": "8787d3df0e4b9f181444c047ec06bfd92bfbc468eac73ab6d9e33e2753882f67",
+          "bytes": 51516
+        }
+      }
+    },
+    "rune_l": {
+      "size_voxels": [
+        22,
+        15,
+        19
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_rune_l_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_rune_l_base.vox",
+          "vox_sha256": "40fca4789e652fa24051d86b632b6bea62cac2bd826b8ad11f1705fafc2a7c20",
+          "raw_tris": 3792,
+          "greedy_tris": 430,
+          "sha256": "ebef814b47bf3632b8f2c5c195f3976e5f77d8bba766f053a5986e4807c1f7b0",
+          "bytes": 49832
+        },
+        "lid": {
+          "file": "props/chests/chest_rune_l_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_rune_l_lid.vox",
+          "vox_sha256": "83d80f26537bd8a17d5afeba381bde88311060af10d3f24b0b34394ef5b0f439",
+          "raw_tris": 2112,
+          "greedy_tris": 316,
+          "sha256": "e0780598fc35190b7ca89f62a0b12e4d9f6ed0ed9e2d7434202c81d14bb26c04",
+          "bytes": 39236
+        },
+        "full": {
+          "file": "props/chests/chest_rune_l_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_rune_l_full.vox",
+          "vox_sha256": "ec779612be2b42fea8ee5b56186df77d146bf66b4accb9b3e28b2b3e9c1a39dd",
+          "raw_tris": 5200,
+          "greedy_tris": 648,
+          "sha256": "f0db1a99fc576435aece4cc6d50d471c8f583ba369f3a3addb50aa7c3d89cf04",
+          "bytes": 75564
+        }
+      }
+    },
+    "rune_m": {
+      "size_voxels": [
+        26,
+        18,
+        27
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_rune_m_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_rune_m_base.vox",
+          "vox_sha256": "7a7529cf52426cc9c27bfb83367a20ad4af08973c9f001656a085fb8a4679837",
+          "raw_tris": 5500,
+          "greedy_tris": 480,
+          "sha256": "cd727bcc8c492a7be21168d5242c9e6097d3f65f111d6ecdc35bb80a3a654d57",
+          "bytes": 53872
+        },
+        "lid": {
+          "file": "props/chests/chest_rune_m_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_rune_m_lid.vox",
+          "vox_sha256": "5959cf2d4e8b4672fec3db7d3076c930dfb6222c70283326af4d1e763b892dcd",
+          "raw_tris": 3252,
+          "greedy_tris": 414,
+          "sha256": "b77750f570ce10402080246c84ed4816dd7a962ae170272e6864bd619b657469",
+          "bytes": 50788
+        },
+        "full": {
+          "file": "props/chests/chest_rune_m_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_rune_m_full.vox",
+          "vox_sha256": "d7ef4fa0b55acf1b5329e06db5926841057beb947226eef2d07294450062b7f5",
+          "raw_tris": 7872,
+          "greedy_tris": 720,
+          "sha256": "1f2848d343239d44cd5e1bee1ffd881a2b71b9f1182decbaf3c847130d47c1c4",
+          "bytes": 86904
+        }
+      }
+    },
+    "artifact_s": {
+      "size_voxels": [
+        18,
+        12,
+        14
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_artifact_s_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_artifact_s_base.vox",
+          "vox_sha256": "89c50f0ee82ce2b208aad31eb02c577ab9b9efed0ac4e9d93db0c4f540903b35",
+          "raw_tris": 2260,
+          "greedy_tris": 262,
+          "sha256": "cd743bb65bb08a7a6d59b793181ce3d641a2af6f7d2b9e505579933c7dda75af",
+          "bytes": 32856
+        },
+        "lid": {
+          "file": "props/chests/chest_artifact_s_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_artifact_s_lid.vox",
+          "vox_sha256": "3e7e1bcd199153bdb99facf81aec7812791fe80a266ecc367c7e11fdcb91b1ba",
+          "raw_tris": 1240,
+          "greedy_tris": 224,
+          "sha256": "bdb937f56d6b678bfd52bea444581cb1e7a16cc6048e9c2cf37cfdfb4d68e758",
+          "bytes": 28384
+        },
+        "full": {
+          "file": "props/chests/chest_artifact_s_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_artifact_s_full.vox",
+          "vox_sha256": "430cf277988b19c346c315236a270af4d179f1de9714ffe1d01e75c4b348505d",
+          "raw_tris": 3084,
+          "greedy_tris": 392,
+          "sha256": "7975bf0ef10a7d06e4cfa46e42c2e8193c2fde70104502cf284179f0a62e0f76",
+          "bytes": 48200
+        }
+      }
+    },
+    "artifact_l": {
+      "size_voxels": [
+        22,
+        15,
+        19
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_artifact_l_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_artifact_l_base.vox",
+          "vox_sha256": "9e5e006508c3fe1f6da74055155930ac38f16d72feecad86925f8399b1da4e22",
+          "raw_tris": 3792,
+          "greedy_tris": 446,
+          "sha256": "b18d1f12ed6d5745c1098a20a627598d56f437b2ca2aa333b56efd86dfd02ad1",
+          "bytes": 51716
+        },
+        "lid": {
+          "file": "props/chests/chest_artifact_l_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_artifact_l_lid.vox",
+          "vox_sha256": "b05673331d720f925d9d6d2ac833e6a28321375d5d04cd44c1bb223ae2f1bc10",
+          "raw_tris": 2072,
+          "greedy_tris": 276,
+          "sha256": "f0040e51bf1670613f1505a21a0674c8c6f601cdfe49314bd7878b8b143c3143",
+          "bytes": 34508
+        },
+        "full": {
+          "file": "props/chests/chest_artifact_l_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_artifact_l_full.vox",
+          "vox_sha256": "33c9b8f702373d01e4d3b6dac41f98356700807f58419827a77a8bd59bba110a",
+          "raw_tris": 5160,
+          "greedy_tris": 624,
+          "sha256": "fbb242afc2d05f7c3047d770f2f509917969a75027b82e2706a96bca7679dbc2",
+          "bytes": 72724
+        }
+      }
+    },
+    "artifact_m": {
+      "size_voxels": [
+        26,
+        18,
+        27
+      ],
+      "parts": {
+        "base": {
+          "file": "props/chests/chest_artifact_m_base.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_artifact_m_base.vox",
+          "vox_sha256": "223f33c57dc8f6aef8f0f589ab92aca9ec4a7b7ac9575f633c53553b3c87ecbe",
+          "raw_tris": 5500,
+          "greedy_tris": 404,
+          "sha256": "ac0faa96bc9be360ef7c2889a4986baba37febf7ce947110c6eae6bb7f722cc6",
+          "bytes": 49616
+        },
+        "lid": {
+          "file": "props/chests/chest_artifact_m_lid.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_artifact_m_lid.vox",
+          "vox_sha256": "19d2dc957c8d0543e6d944a3cac58c615e762e4de28464283d69583b049304d0",
+          "raw_tris": 3180,
+          "greedy_tris": 378,
+          "sha256": "0647103e56a0d637feb96c942a88a850328cf8f535620f3d337c715869772195",
+          "bytes": 46548
+        },
+        "full": {
+          "file": "props/chests/chest_artifact_m_full.glb",
+          "vox": "production/exports/chests_v2/props/chests/chest_artifact_m_full.vox",
+          "vox_sha256": "aa570ef7def7d20d3dcd1d9c214243e59ff00166c661f1c5cc25b59112f965de",
+          "raw_tris": 7800,
+          "greedy_tris": 684,
+          "sha256": "cee26635b1b4855f213845d708d11cc1c9eb2c2ccc60ea1b26e81b29637fab04",
+          "bytes": 82664
+        }
+      }
+    }
+  },
+  "generator_v3": "production/units/pipeline/chests_v3.py (satchel, crate, tower, relic, warchest, mystery)",
+  "generator_v4": "production/units/pipeline/chests_v4.py (tower/rune/artifact \u00d7 small/large/mega)"
+}
