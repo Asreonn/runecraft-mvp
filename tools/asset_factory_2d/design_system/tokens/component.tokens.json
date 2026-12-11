@@ -4027,6 +4027,42 @@
       "stone_700": {
         "$type": "color",
         "$value": "{color.stone.700}"
+      },
+      "stone_50": {
+        "$type": "color",
+        "$value": "{color.stone.50}"
+      },
+      "stone_200": {
+        "$type": "color",
+        "$value": "{color.stone.200}"
+      },
+      "bone_50": {
+        "$type": "color",
+        "$value": "{color.bone.50}"
+      },
+      "bone_100": {
+        "$type": "color",
+        "$value": "{color.bone.100}"
+      },
+      "bone_300": {
+        "$type": "color",
+        "$value": "{color.bone.300}"
+      },
+      "night_300": {
+        "$type": "color",
+        "$value": "{color.night.300}"
+      },
+      "night_750": {
+        "$type": "color",
+        "$value": "{color.night.750}"
+      },
+      "gold_100": {
+        "$type": "color",
+        "$value": "{color.gold.100}"
+      },
+      "red_500": {
+        "$type": "color",
+        "$value": "{color.red.500}"
       }
     }
   },

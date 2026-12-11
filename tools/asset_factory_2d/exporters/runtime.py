@@ -123,7 +123,7 @@ def selections(service):
             yield Selection("hudv3.button", kind + suffix, kind + suffix)
     yield Selection("hudv3.button", "disabled", "disabled")
     # Modular kit (Claude, 11 Dec, duet polish round 2): panel shell, title plate, rule, section strip, page tab,
-    # octagonal inventory socket and the craft altar ground. Variants are states; sizes are nine-slice or 1:1.
+    # item slots (below) and the craft altar ground. Variants are states; sizes are nine-slice or 1:1.
     for state in ("default", "gold", "rune", "deep", "danger"):
         yield Selection("hudv3.frame", state, state, {"w": 120, "h": 120}, margins=(28, 28, 28, 28))
     for state in ("default", "gold", "rune", "danger"):
@@ -134,11 +134,22 @@ def selections(service):
         yield Selection("hudv3.section", state, state, {"w": 96}, margins=(12, 8, 12, 8))
     for state in ("default", "hover", "active"):
         yield Selection("hudv3.tab", state, state, {"w": 140, "h": 40}, margins=(12, 12, 12, 12))
-    for state in ("default", "filled", "hover", "selected", "locked", "drop_ok", "drop_bad", "new",
-                  "r_common", "r_uncommon", "r_rare", "r_epic", "r_legendary"):
-        yield Selection("hudv3.slot", state, state)
-    for state in ("default", "filled", "selected", "drop_ok"):
-        yield Selection("hudv3.slot", f"root_{state}", state, {"s": 84})
+    # Item slots (round 3, asrin 11 Dec: keep the live shapes): rune = 45-degree chamfered square, tower = octagon
+    # plate, artifact = pointy-top hexagon; grade frames g1-g5; light overlays per shape. Name suffix = size in px.
+    def sized(cid, states, sizes, default_size):
+        for size in sizes:
+            for state in states:
+                yield Selection(cid, state if size == default_size else f"{state}_{size}", state, {"s": size})
+    grades = ("default", "g1", "g2", "g3", "g4", "g5", "locked")
+    yield from sized("hudv3.rune_slot", grades, (48, 64, 84), 48)
+    yield from sized("hudv3.tower_slot", grades, (48, 64), 48)
+    yield from sized("hudv3.relic_slot", ("default", "r_common", "r_uncommon", "r_rare", "r_epic", "r_legendary",
+                                          "cursed", "locked"), (48, 64), 64)
+    lights = tuple(f"{shape}_{kind}" for shape in ("rune", "tower", "relic")
+                   for kind in ("hover", "selected", "drop_ok", "drop_bad", "new"))
+    yield from sized("hudv3.slot_light", lights, (48, 64, 84), 48)
+    for state in ("g1", "g2", "g3", "g4", "g5"):
+        yield Selection("hudv3.grade_tab", state, state)
     for state in ("default", "charged"):
         yield Selection("hudv3.altar", state, state)
     # Merchant chests (D5, 9 Dec): flat front walnut+iron chests in 3 sizes × 2 kinds × 5 rarity lock gems, 1:1

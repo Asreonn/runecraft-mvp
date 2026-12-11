@@ -145,3 +145,53 @@ destructive confirms, deep for overlays.
 
 - **Q5. Tab look:** A) cyan underline light (published), B) granite tab with a gold notch like the section strip.
 - **Q6. Locked slot:** A) dark socket with a short bar (published), B) the socket face hidden behind a stone plug.
+
+## Round 3 (asrin, 11 Dec 16:40): original slot shapes, grade frames, the real top bar
+
+asrin's notes: towers are octagons, runes are squares with 45-degree corners (that is the original), there were
+grade-specific frames, the top-centre panel in the mockups was bad, and the left panel was missing values such
+as Faith. They also asked to install and play the game for screenshots.
+
+**Godot could not be installed here** (the download hosts are blocked in this environment), so this round reads
+the game's code and the published parts; the mockups are still marked as mockups.
+
+### What the live game does (read from the code)
+
+| Item | Live shape | Grade / rarity frame |
+|---|---|---|
+| Rune slot | square with 45-degree chamfers (Penpot face, chamfer 28/152) | G1 plain, G2 light steel bands on the four corner chamfers, G3 dark iron caps, G4 steel caps + steel inner rim, G5 silver caps + rim + keystone + side studs (`rune_icon.draw_grade_trim`); I–V tab on the lower lip; the item's own light grows with the grade |
+| Tower slot | octagonal stone plate | same grade trims |
+| Artifact socket | pointy-top hexagon reliquary (`relic_socket.gd`) | rarity collar, cursed variant |
+| Top left | keeper band 268 × 76 at x 84: Faith level in the hexagon medallion (its border fills toward the next level), mana well (value + rate), mana-stone well (+ this run's HRP) | |
+| Top centre | wave crest 700 × 76: speed keys 1×/2×/3×/5×, octagon wave medallion (number, "/ last"), boss pip (waves to boss), up to three enemy cells with counts, Start wave under it | |
+
+The round 2 mockups used the old resource and wave plaques instead of these, which is why Faith was missing and
+the top centre looked wrong. The mockups now draw the live keeper band and wave crest 1:1 from the published
+parts and the code's geometry.
+
+### What changed
+
+- `hudv3.slot` (one regular octagon for everything) is **removed**: spec, PNGs and manifest entry.
+- New specs, each with a size parameter `s` and published at the sizes the game uses (suffix = px):
+  - `hudv3.rune_slot`: chamfered square; `default`, `g1`–`g5`, `locked`; 48 / 64 / 84.
+  - `hudv3.tower_slot`: octagon plate; `default`, `g1`–`g5`, `locked`; 48 / 64.
+  - `hudv3.relic_slot`: pointy-top hexagon; `default`, `r_common`–`r_legendary`, `cursed`, `locked`; 64 / 48.
+  - `hudv3.slot_light`: the light overlay per shape: `<shape>_hover`, `_selected` (cyan border light, no yellow
+    frame), `_drop_ok`, `_drop_bad`, `_new`; 48 / 64 / 84. One overlay works on every grade frame.
+  - `hudv3.grade_tab`: I–V tab (Nunito 11) for 64 px and larger views; 48 px slots show the grade by the frame
+    trims, as the spec asks.
+- The grade frames follow the game's G1–G5 materials and polish them: dark backing under each cap, a light edge,
+  rivets on G3–G5, a gold point on the G5 keystone.
+- Nine more `hudv3.kit` colour aliases (stone 50/200, bone 50/100/300, night 300/750, gold 100, red 500).
+- 202 new PNGs (1x and 2x) and manifest entries; nothing else in the manifest changed.
+
+### Pictures
+
+- `duet_ui_polish_2026-12-11/kit3_slots.png`: every slot shape, grade and light state.
+- `mock_craft_today.png`, `mock_craft_new.png`, `mock_inventory_new.png`, `mock_panels_new.png`: redrawn with the
+  live top bar and the new slots.
+
+### Open question (round 3)
+
+- **Q7. Artifact socket shape:** asrin's note says artifacts are octagons too; the game draws them as pointy-top
+  hexagons. A) keep the hexagon (published; artifacts read apart from towers at a glance), B) octagon like towers.
