@@ -1,4 +1,5 @@
 # RuneCraft 130 Füzyon — Kalite Denetimi / Karar Özeti
+> **SUPERSEDED IN PART:** V4 modes are implemented (`scripts/rune_modes.gd`); K-V4-09 amended 24 Nov for status ops (DECISIONS). Poison G3 (`heal_suppression`) rows were renamed to corrosion on 9 Dec. Historical findings below are kept as recorded.
 
 **Denetlenen:** Orijinal 130 kombinasyon / 65 yetenek. **Sonuç:** 130 benzersiz yönlü eşleşme var, 130 benzersiz mekanik yok.
 

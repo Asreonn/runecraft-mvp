@@ -1,6 +1,6 @@
 # RuneCraft — current decisions (authoritative)
 
-Last update: 2026-11-04 (AP battle-feel candidate; headless measurements in army_balance, GPU acceptance pending; earlier playtest QoL and Mechanics v3).
+Last update: 2026-12-11 (append-only dated sections below through 11 Dec; earlier playtest QoL and Mechanics v3).
 
 **Precedence.** This file wins over every other document: `RUNE_MECHANICS.md`, the reports, the GDD and briefs in
 `source_package/`, and older TODO wording. Older documents are kept for history. Where they disagree, the
@@ -42,6 +42,8 @@ Status labels used here and in `TODO.md`:
 | 19 | **Closed and pending mechanics** (user, 2026-11-02): **M02 is cancelled for good** — a frozen death never starts a new root event by itself; chains stay limited by the recipe structure and the event budget (do not ask again). **T02 is closed**: the proposal to lower Poison G5's max stacks (5 → 3) is rejected; the cap keeps its pre-pace base 5, which decision 17's stack scaling (×1.5) makes **8** in data (reconciled in decision 20). **T01 waits**: the old ice numbers are not applied; first measure the real trigger rates and freeze durations of ice combos under the current pace (threshold 4) and M01. **M09 is approved** as infrastructure: field enter/exit events usable by future rune abilities; existing fire/ice/other fields are not rewired to it; no new rune or UI. **Tower class icons**: one Penpot icon per class showing its attack character. **Economy v2 values are kept**: one Mana investment ×1.64 is inside the wanted ×1.5–2 band; three investments need not reach ×2.5; before any new numbers, study net return, lost defence and affordable builds. No new numbers for economy, ice or combat scale without test results. |
 | 20 | **Passive decisions and the Poison G5 cap** (user, 2026-11-02, from `docs/research/passive_v2/REPORT.md`). **Echo T3** alternates 5 / 4 attacks (twice in 9); T1 / T2 / T4 / T5 stay 6 / 5 / 4 / 3 (`echo.cycle` in `data/towers_v1.json`). The rhythm is deterministic from the tower's attack count, which saves now store (older saves start at 0, so a load never gives an early Echo). **Echo on damage-over-time** no longer keeps a doubled program for the status' life: burn / poison / bleed store the canonical program, and an Echo application leaves **one** deferred right for the next natural tick (bleed: the next walked tile; fire trail: the next trail's first field delivery). The right lives until that application's own end, is not stacked or extended by another Echo or by refreshes, and ICD / budget rejections use it up; immediate events of the Echo application (threshold, rupture) still repeat at once. **Breaking Point on poison** lowers only the threshold (`stack_threshold`); the stack cap stays the compiled `max_stacks` (cold / charge / bleed unchanged: their cap is their threshold). **Poison G5 max stacks = 8** is kept: decision 17 scaled the base 5 by ×1.5; T02 was the rejected 5 → 3 cut and is not reopened. Threshold and cap are separate numbers: never change both by accident. Tests: `tests/test_passive_v2.gd` (Echo rhythm and save, Echo-DoT acceptance N / E 3 / 4 / 5 → 4 / 5, ten seconds 11 grafts, Breaking Point G1 … G5). | decided by the user; implemented in Godot (the Python reference has no tower passives); tested |
 | 21 | **Crafting v3: graft ONE chosen donor ability** (user, 2026-11-02; design `docs/CRAFTING_V3.md`, implementation notes in the section "Crafting v3 — tek seçilmiş donör yeteneği" below). A new graft node carries `pick` (recipe `donor<grade>:<ability>`); only that ability's export and its own branch travel. **Legacy rule:** pickless nodes (v1–v4 saves) keep their all-ability export where they already are, but never enter a new graft that way: every new graft carries a pick (callers without a picker, i.e. bots / dev sessions / tests, get the donor's highest open ability), and inside the picked branch every pickless node returns to the inventory with its subtree, like an unpicked branch. Returns are checked against inventory capacity and the whole graft is refused atomically when they do not fit. Fees, 0.72 and every number are unchanged; measured difference against the legacy graft in `docs/research/crafting_v3/REPORT.md` (same fee, less power per graft). Save v5. | decided by the user; implemented in Godot and Python (parity 2185 legacy + 171 picked + 29 field); tested |
+
+> **Navigation:** Numbers in table rows 1–21 are amended by dated sections below (AP, BA18, RuneKit vNext, VN3, Gameplay V2/Model A, Run v3) — latest section wins. Rows are kept as originally decided.
 
 ### Decision 19 — M09 implementation note (2026-11-02)
 
@@ -2219,3 +2221,984 @@ Ayrıntı ve tablo: `docs/design/supporter/SUPPORTER_V1.md`.
   her iki rolden olabilir (Supporter yalnız `supporters_v1` koşularında). Açık common Attacker 2'den azsa Attacker
   yuvaları en düşük açık Attacker nadirliğinden dolar (yeni hesapta yalnız Nöbetçi common olduğu için). Veri:
   `tower_bodies_v2.json` `castle_shelf`; kod `Bodies.castle_shelf`. Tüccar/paket havuzları değişmedi.
+
+## Oyun testi geri bildirimi — mekanik kararları (24 Kasım 2026)
+
+Kullanıcı: "ıslanma, chill, yanma gibi elementler şekil değiştirmemeli (elektrik bounce'a yanma ekliyorsam sektiğinde
+yanma uygulasın, elektrik yaması değil)"; "ateş açıklamasında şartsız iz bırakır diyor ama böyle olmuyor — açıklamayı
+değil mekaniği düzelteceğiz".
+- **K-V4-09 değişti:** aşılanan (Mode A, G2–G5) **statü** ops'u (ApplyStatus: yanma, ıslatma/prime, yük, …) donörün
+  kendi elementini korur; diğer yükler (vuruş, alan, çatal, dalga) ev sahibinin elementini almaya devam eder.
+  `rune_lib._compile_graft` + `resolver._compile_graft`; 130 senaryo fikstürü üreteçten yeniden üretildi.
+- **Prime (aşı ıslatması) tüketimi:** artık yalnız sahibi kuleyle eşleşir (element şartı kalktı, çünkü ıslatma suda
+  kalıyor); uygulandığı simülasyon anında tüketilmez (aynı olayın alt isabeti kendi ıslatmasını yemez).
+- **Ateş İzi:** yanan düşman izi koşulsuz bırakır — ilk parça tutuşma anında düşer, sonra yürüdükçe / beklerken devam
+  eder (Godot `combat_statuses.apply_dot`, Python `sim.burn_trail_piece`). Donmuş Python eser-öncesi taban
+  (`tests/fixtures/artifact_no_owned_python.json`) fire3 satırında yeniden donduruldu (iz hasarı 28,8 → 41,4).
+- Yapı ödülleri: mağara rünü koşunun rün derece sınırına kırpılır; C01 erzak eseri yalnız açık aileleri verir.
+- Kale rafı / Supporter kapsama göstergesi / radyal ağaç eşit açı / hız butonu oranı / fiyat plakası: UI düzeltmeleri.
+
+## Düşman hissi, hız aralığı ve daha kompakt harita (26 Kasım 2026)
+
+**Kullanıcı kararı (provisional hız sayıları):** yeni düşman modellerine göre VFX/durum ankrajları gerçek AABB'den
+türetilir; düşmanlara yalnız görüntü amaçlı yürüyüş/bekleme/darbe-sarsıntısı/ölüm animasyonları eklenir; gruplar
+yan yana tek çizgide ve köşeyi birlikte dönmez; hızlı/orta/yavaş hız farkı biraz daraltılır; büyük harita biraz küçültülür.
+
+- **Gerçek AABB ankrajları (görüntü):** `Enemy.metrics_for(kind)` her onaylı düşman GLB'sinin ölçeklenmiş dinlenme AABB'sini
+  (boss ×1,15, shielded ×1,05 dâhil) önbellekler. `Kit.body`, `VFX.hit_point`/`hit_height`, `burst`/`puff` (düşman çağrılarında),
+  `freeze` buz kabuğu, `mark`/`focus` baş üstü işareti, `_shield` küresi, HP/kalkan çubukları (`bar_home`), `StatusGlyph`
+  ve `status_skin` `st_y0` sabit sayılar yerine gerçek model sınırlarını kullanır.
+- **Düşman animasyonları (görüntü):** yürüyüş/bekleme/darbe-sarsıntısı `model` düğümünde çalışır (kök `position` zeminde
+  kalır; gölge, aura halkaları ve zemin glifleri zıplamaz). Tür karakteri: fast hızlı zıplamalı, brute/boss ağır sallantılı,
+  mage süzülen. Altın açı fazı eşzamanlı sallanmayı önler; sis altındaki görünmeyen düşmanlarda animasyon atlanır.
+- **Doğal yürüyüş + hız farkı (oynanış; Godot + Python ortak spec `data/rune_mechanics_v1.json`):**
+  - İki kök neden çözüldü: (1) taban hız makası (`fast` 2,10 vs `brute` 0,80 / `boss` 0,60 → 3,5×) ve (2) yalnız `fast`
+    türündeki kamp başı +%20 hız ölçeklemesi (`camp: 0.2, cap: 3.5` → 6. kampta 3,50 vs 0,60 = 5,83×).
+  - Yeni ortak hız tablosu: `fast` **1,45** (`camp: 0.03, cap: 2.2` → 6. kampta 1,67), `normal` **1,00**, `mage`/`support`
+    **0,95**, `shielded` **0,88**, `brute` **0,84**, `boss` **0,72** (tavan **2,2**).
+  - Godot'ta her düşman (boss hariç) kimliğinden deterministik **±%4 hız varyantı**, **±0,045 karo yanal sapma** ve çoklu
+    sıra doğuşunda küçük güvenli boylam kaydırması (0–0,12 karo) alır; böylece gruplar doğal çözülür ve köşeleri tek
+    blok dönmez. `Enemy.scaled_stats` ve Python `enemy_scaling.scaled_stats` saf tür istatistiklerinde birebir kalır;
+    per-enemy varyant yalnız Godot çalışma zamanı katmanıdır (1B Python referansında şerit/sıra yoktur).
+- **Daha kompakt büyük harita:** `data/world_v1.json` `compact_size: 52` (eski `size: 64` korunur). Yeni koşular
+  `campaign.run.modifiers["compact_world_v1"] = true` bayrağıyla **52×52** haritada başlar (`game.new_runs_compact_world`).
+  Eski 64×64 kayıtlar ve donmuş test fikstürleri (`tests/run_all.gd`) 64×64'te kalır; 300/300 tohum `validate_worlds` ile
+  doğrulandı (yol 136–175 karo, ortalama 147 ms).
+
+
+## Tılsım Çantası (S02) artık ayrı bir eser (27 Kasım 2026, Claude)
+**Kullanıcı:** "bu ikisinin olayı ne, aynı şeyi yapıyorlar; aynı işi yapan iki farklı artefakt var, bir de farklı
+yazımları var — bağlı olduğu her yerde düzeltelim." S01 Geniş Heybe ve S02 Tılsım Çantası ikisi de 4 kule cephanelik
+yuvası açıyordu (S02'nin pasif yuvaları VN3-2b'de kuleye çevrilmişti, "denge incelemesi bekliyor" notuyla). Karar:
+S01 tek cephanelik eseri kalır; S02 Tılsım Çantası = her kamp bossu, açık rün ailelerinden rastgele bir G1 rünü (hesap
+derece sınırıyla) rün çantasına bırakır, çanta doluysa 40 mana. Kamp bossunda tetiklenen diğer eserlerle çakışmaz (C04
+mana taşı, R06 kale iyileştirme, S03 taş). Koşu tohumu + boss dalgasıyla belirlenir. Yalnız ekonomi/Godot tarafı;
+Python savaş referansı etkilenmez. Etkilenen: `data/artifacts_v1.json`, `scripts/artifacts.gd` `_charm_bag_rune`,
+yerel EN/TR (`artifact_S02_desc/_short`, `artifact_charm_rune`), `tests/test_artifacts_v2.gd`.
+
+
+## Her koşu 6 açık eser yuvasıyla başlar (27 Kasım 2026, Claude — kalite sözleşmesi §2)
+**Kullanıcı onaylı sözleşme:** temiz hesapta bile koşu 6 kullanılabilir, boş eser yuvasıyla başlar; kapasite, eser
+kazanımı/rarity/aile açılımından ayrıdır. Karar:
+- Taban kapasite `data/meta/progression_v1.json` `artifacts.base_slots = 6`; tek hesap yeri
+  `scripts/meta/tree_engine.gd` `derived()` = `clamp(max(base, Lütuf yuvası) + Uzmanlık farkı, 0, 8)`. HUD kemeri,
+  ödül/değiştirme akışı, `artifacts.slot_limit()`, kayıt anlık görüntüsü hepsi bunu okur.
+- Gerçek üst sınır 8 kalır (`data/artifacts_v1.json` `slots`). `GA_first` artık yuva vermez, yalnız kazanımı açar
+  (common + temel aile) — mevcut "ilk kutsal eser" kazanım kuralı korunur, yalnız kapasite kısmı ayrıldı.
+- Anlamsızlaşan `GA_slot3..GA_slot6` silindi; `GA_slot7` önkoşulu `GA_first`, `GA_slot8` önkoşulu `GA_slot7`.
+  `grace_spent()` yalnız var olan düğümleri saydığı için bu düğümleri almış hesaplar puanlarını kendiliğinden geri
+  alır (göç idempotent); v1 DA08 sahibi 8 yuvasını korur. Kayıtta kapasiteden fazla eser varsa hepsi kalır, yeni
+  eser sığmaz (eşyalar önce).
+- Uzmanlık SE5 (−1 yuva) artık 6 tabandan düşer (5); SE6 hâlâ türetilmiş 8 ister.
+- Ekonomi: seviye eğrisi (a = 37,63) DEĞİŞMEDİ (`tools/meta/level_sim.py --keep-curve`); ağaç 5 puan küçüldüğü
+  için en yüksek seviye 91 → 86, ortalama oyuncu tüm alt ağacı 35 yerine ~32 koşuda bitirir (ölçüm:
+  `progression_v1.json level.measured`). Açık karar olarak raporlandı.
+Testler: `tests/test_relic_capacity.gd` (yeni), `test_meta_unlocks`, `test_trees_v3`, `tests/python/test_trees_v3.py`.
+
+
+## Kalite geçişi — inşa blokları, karışık dalga salımı, rozet LOD, E02, oynak testler (27 Kasım 2026, Claude — sözleşme §3/§6/§7/§9)
+- **İnşa animasyonu (§3):** tek boru hattı korunur, blok 2³ → 6³ voksel; her blok içerdiği model vokseline kırpılır,
+  rün (GLOW) hücreleri ayrı blok olup en son yuvaya oturur; beyaz parlama yok (sıcak yerleşme 0,45). Süre 1,45 → 1,5 s.
+  Ölçüm (`tools/voxel_build_stats.gd`, 84 model): kule başına kutu 1918 → 256, havadaki en çok kutu 903 → 171.
+  Yalnız görünüm; kule ilk andan çalışır.
+- **Karışık dalga salımı (§6):** ölçülen neden sıralama değil zamanlamaydı (ordu ~6–30 s'lik patlamayla çıkıyor, 1,45×
+  hızlı birimler yolun ortasında %92–96 ordunun önünde). Spec `waves.mix_release` (yok/kapalı = eski akış): hızlı
+  birimler ordu sırasına eşit dağıtılır (tohumlu) ve her biri yolunun %60'ında orduyla buluşacak kadar bekletilir;
+  bekletilen birim eski anında kadans payını harcar, böylece diğer birimler eski zaman çizelgesini korur. Sayı, tür,
+  HP, ödül, hız, hedefleme değişmez; kayıt ortasında dalga baştan başlar (plan tohumdan). Python referansında spawn
+  zamanlaması yok (yalnız birlik listesi, değişmedi).
+- **Rozet LOD (§7):** kamera boyutunun sürekli fonksiyonu (28 → 48), uzakta rozet %68 boyut ve 4 → 2 yuva; boss ve
+  seçili düşman her zaman tam sıra; durum/süre verisine dokunulmaz.
+- **E02 `stun_icd`:** güncel stun kuralında ICD yok (eski rün op'unun `icd` parametresi vNext'te kalktı); hiçbir yer
+  yazmadığı ölü kontrol iki çalışma zamanından da silindi, davranış aynı. Yeni kural uydurulmadı.
+- **Oynak/kırık testler:** `meta_run_end` — koşu kimliği global RNG'den geliyordu (test koşucusu her oyundan önce
+  tohumluyor) → kendi üreteci + süreç sayacı. F114 — mekanizma doğru (yalnız zincir sekmesiyle gelen öldürme OnKill
+  tetikler; ayrı test eklendi), senaryo penceresi sınırdaydı (ilk sekme öldürmesi ~13,7/15 s) → F008/F113 gibi 1200 kare.
+- **Neon entegrasyon düzeltmeleri:** VFX duraklatma kısayolu LOD'u ve alan görsel senkronunu atlıyordu; düşman tür
+  önbelleği spec içeriğini izlemiyordu; yapı ekranı her HUD yenilemesinde tüm ipuçlarını kapatıyordu — üçü düzeltildi.
+
+## UI tasarım kuralları — yerleşim ve kartlar (27 Kasım 2026, kullanıcı; Final Polish Pass)
+Bağlayıcı; her yeni/yenilenen panelde uygulanır.
+- **Rozet / hap / fiyat etiketi çerçeveye değmez:** FREE, fiyat, miktar, nadirlik ve benzeri her rozet kart ya da panel
+  çerçevesinin iç kenarından en az **10 px** içeride durur (kartın dış kenarından 16 px). Kenara yapışık tam genişlik
+  bant yok. (Kullanıcı: "Free ya da price badge'i border'a değmesin, bu tarz şeyleri tasarım kurallarına ekle.")
+- **Başlık bandı paneli aşmaz, ortalıdır:** yazı panel genişliğine sığana kadar küçülür; bant hiçbir zaman panelden geniş
+  olmaz ve kaymaz. Yapı/olay pencerelerinde bant yüksekliği **64 px** (2x Penpot görselinden eşit oranda küçültülür,
+  emblem ezilmez); büyük ekranlar (koşu sonu, boss eser ödülü) 88 px.
+- **Kartlarda kısayol numarası (1 2 3 4) gösterilmez;** klavye kısayolları çalışmaya devam eder.
+- **Seçim kartları dolu ve canlı:** kartın asıl görseli (yapı render'ı, ikon) kartın büyük kısmını kaplar; boş kuyu, ince
+  alt hap ve yan yana tekrar eden çerçeve yok. Yapılar zemin karosu (çim kaidesi) üstünde durur; miktar büyük rakamdır.
+- **Tek seçenekli olay = kompakt pencere:** kart + aynı şeyi söyleyen ikinci metin yok; eylemi altın buton bir kez söyler,
+  maliyet de butonun içinde.
+- **Kırmızı yalnızca risk:** kırmızı başlık/çerçeve yalnız risk olaylarında (Sunak, Seraph, kayıp); yapı seçim kartları nötr.
+- **Pasif buton metni okunur** (gri yüzeyde koyu mürekkep, ≥ 4:1); lore metni açık ve konturlu.
+- **Boş eser yuvaları altıgen** (eser kimliği); rün ve kule yuvaları sekizgen kalır.
+
+## Final Polish Pass — oynanış ve arayüz kararları (27 Kasım 2026, Claude; kullanıcının ilettiği değerlendirme + pass içi istekler)
+- **İlk Kutsal Eser başlangıçta açık:** `GA_first` 0 maliyetli `start_open` düğüm; temiz profil ilk kamp boss'undan common
+  temel eser kazanır. Nadirlik arşivleri ve aile paketleri Lütuf düğümü olarak kalır; düğümü almış hesaplar 1 puanını geri
+  alır. Ağaca düğüm eklenmedi, XP eğrisi aynı (`level_sim.py --keep-curve`) → en yüksek seviye 86 → 85.
+- **Karışık salım v2:** fast birimlerin buluşma noktaları tek %60 yerine `waves.mix_release.meet` [0,2–0,95] bandına
+  katmanlı + tohumlu karışık dağılır (`game.gd mix_meet_points`); `at` v1 yedeği. Sayı/tür/hız/HP/ödül aynı.
+- **Mağara:** derinlik plakası bulunulan derinliği gösterir, sonraki derinlik ve fiyatı yalnız eylem butonunda
+  ("N. derinliğe in" + mana/taş). Taşınan ganimet panelin üstünde belirip altyazısız torbaya düşer (envantere değil).
+- **Hasar paneli:** bu dalgada hasar yokken son dalganın kuleleri ("Hasar · Son Dalga"), yükleme sonrası harita toplamı;
+  satır hover'ı dünyadaki kuleyi işaretler (gövde nabzı + kule tepesinde altın voksel elmas).
+- **Düşman seçimi:** tıklama kapsülü ölçülen modelin ayak→baş sınırı ve yarıçapı (eski sabit 0,25 birim yeni uzun
+  modellerde gövde/kafa tıklamalarını kaçırıyordu), uzak zoomda ≥ 10 px.
+- **Kullanılmış yapı:** düz gri yerine modelin kendi renkleri doygunluğu düşük + ışık sönük (`shaders/structure_spent.gdshader`).
+- **Büyücü hız aurası:** daha soluk; üst üste binen halkalar 1/√n soluklaşır (yarıçap gerçek kalır).
+- **Ödül uçuşu:** çoklu ödül 0,24 s arayla, inişte kısa v8 PCM sesi (nadirlik/derece kalitesinde), eser kemerinde yuva nabzı.
+- **Destek kulesi ikonları:** 14 destek kulesi saldırı kulelerinin ikonlarını ödünç alıyordu; ortak taban çizgili 14 yeni
+  Rün Dili glifi (`production/ui_design/tools/support_rune_glyphs.py` → `tower_rune_glyphs.json`). Penpot panosu + export
+  (`build_tower_runes.py`, `export_icons.py`) Penpot eklentisi tarayıcıda açıkken yapılır.
+
+## RuneCraft 2D Factory — UI kaynağı Penpot'tan JSON tanımlarına geçer (29 Kasım 2026, kullanıcı)
+- **Yeni 2D varlıkların tek kaynağı** `tools/asset_factory_2d/` içindeki insan-okunur JSON tanımları (tokenlar, primitifler,
+  bileşenler, ikonlar, hareketler, desenler, ekranlar); CLI öncelikli, deterministik, içerik adresli önbellek. Penpot, Figma ve
+  tarayıcı tabanlı editörler artık kaynak değil ("UI yalnız Penpot" kuralının yerini alır).
+- **Göç kademeli:** mevcut Penpot exportları (`assets/ui/`) ve `ui/skin.gd` yolları, karşılığı fabrikada onaylanıp
+  yayınlanana kadar oyunda kalır; başarılı öğeler erken değiştirilmez. Palet, Cinzel + Noto fontları ve Rün Dili kimliği korunur.
+- **Onay kapısı:** tasarım dili + token sistemi (1. ana sayfa) kullanıcı onayından önce kilitlenmez; bileşen seri üretimi ve
+  ekran değişimi onaydan sonra başlar. Altyapı işleri (şema, önbellek, render işçisi, QA) kapıyı beklemez.
+- **3D/voksel hattı değişmez** (`work/tower_forge`, `structure_forge`, `production/tools`); 2D fabrika yalnız onun mimari
+  kalıplarını (küçük DSL, parça kiti, kodda sert kural denetimi, hızlı CPU önizleme, makbuz/manifest) örnek alır.
+- **UI ölçeği gerçeği:** `hud.gd DESIGN_SCALE = 1.0`, ölçek ayarı yok (AO1); pencere 1920×1080 tabanından `canvas_items` +
+  `expand`. Çekimlerdeki 75/85/100/125 % yalnız araçta taklit edilir.
+- **Penpot tamamen kaldırıldı (kullanıcı, 29 Kas):** bir daha kullanılmayacak. Araçlar `production/archive/penpot_2026-11-29/`
+  (geçmiş için); Python takımından Penpot testi çıktı. `assets/ui/` PNG'leri eski varlık olarak oyunda kalır.
+- **Sıfırdan tasarım dili (kullanıcı, 29 Kas):** mevcut UI tasarımları referans değil — yalnız **renk paleti** korunur.
+  Çerçeve/panel geometrisi, butonlar, yuvalar, kartlar, bantlar, tooltip, tipografi, ikon stili ve hareket karakteri
+  yeniden tasarlanır. İstisna: craft alanı (radyal masa + ritüel) beğeniliyor, referans alınabilir.
+- **Yön F — Kadim Rün Taşı (kullanıcı, 29 Kas):** yeni UI dili F: koyu benekli granit + oyma oluklar + parlayan camgöbeği rün
+  kanalları + element renginde parlayan oyma yuvalar; başlık Eczar 700, metin Nunito. Rün ikonları oyunun 3D voksel render'ları
+  olarak kalır. Bileşenler tek malzemeyi tekrar etmez: granit+kanal yalnız ana paneller; açık lavanta rün taşı plakalar/lentolar/
+  aktif sekme; kabartma tablet kartlar; obsidyen cam tooltip; altın metal birincil eylem. Kurdele/kırlangıç kuyruk ve piksel basamak yok.
+
+### RuneCraft 2D Factory — 1. onay kapısı geçti, uygulama başlar (29 Kasım 2026)
+- Kullanıcı: "UI konseptleri tamam, şimdi uygulamaya başla; tokenlerini gözden geçir, komponentlerini oluştur, elementlerini oluştur." → `docs/asset_factory/review/01_design_system/APPROVED`.
+- Onaylanan: yön F (Kadim Rün Taşı), işlenmiş 3D rün ikonları + yörünge boncukları, craft sekmesi = "Orbit Seal" sunağı (D+C: açık taş kenar + oyma yazı, demir tekne + kazınmış mühür, ana rün renginde erimiş halka, pota) ve katmanlı aşı yayları (1. katman yetenek yuvasında, 2. ve 3. katman dış yaylarda, kısa kanal + yay, ışık halesi yok).
+- Tasarım yetkisi yalnız Claude'da; ajanlar `docs/asset_factory/COMPONENT_CATALOG.md`'deki girdileri birebir uygular, belirsizliği rapora soru olarak yazar.
+- Token revizyonu: 16 v1 kalıntısı silindi (`color.brick.*`, `color.frame.*` (face hariç), `border.rim*`, `border.lip*`), `craft.*`, `inventory.*`, `motion.craft.*` eklendi (445 token).
+
+### R‑1 HUD kabul geometrisi (29 Kasım 2026)
+
+- `tests/ui/run_ui.gd` kule kartı konum ve alt boşluk denetimleri Batch D v2 `card.tower/f2_hud` değerlerini kullanır.
+  Onaylı kart 420×316 px, ekranın sol/alt kenarlarından 24 px içeride. Eylemler y=258–302 px, alt boşluk 14 px.
+  Önceki 456×372 × 0,84 ölçüsü ve 24 px Penpot taş kenarı seçili kule tasarımından çıktığı için bu iki görsel beklenti değişti.
+- `tests/test_toast.gd` artık `RichTextLabel` üzerinden aynı satır, konum ve saydamlık denetimlerini yapar.
+  Fabrika toast'ında sayılar ve mesaj farklı yazı stillerine sahip olduğu için metin bileşeni değişti.
+
+### No scrollbars in the game (29 November 2026)
+The user's words: "Oyunun hiçbir yerinde scroll bar istemiyorum; ölçekleri ona göre ayarla" ("I don't want a
+scrollbar anywhere in the game; adjust the scales to fit").
+- Every panel and list fits its content without scrolling. Cells shrink to fit (the craft panel uses 8 columns of
+  50 px for 24 runes, 16 tower cells and 8 artifact slots). Long lists show the top N or page with arrows.
+- Slot counts always come from the data (`INV_SIZE`, `armory.per_kind`, `MAX_ARTIFACT_SLOTS`) and are never
+  reduced for layout.
+
+### HUD v3 in the game (29 November 2026)
+The user said: "tasarımları oyuna sen aktar" ("you move the designs into the game yourself"). Claude is implementing
+HUD v3 directly in `ui/`. The spec is COMPONENT_CATALOG "HUD + panels v3". The art comes from the factory
+(`hudv3.*` components, `icon.ui.{skull,hammer,scales,castle}`).
+- Top row:
+  - The keeper (`ResourcesPlaqueV8` band + `RunMetaPlaque` hexagon medallion; XP on its border).
+  - The wave crest (`WavePlaque` band + `WaveMedallion`; wave progress on its border; boss pip + enemy cells).
+  - The top-right `TopKeys` band, holding the tab keys and the menu key.
+  - The `BossBanner` under the crest while a boss is alive.
+  - The castle medallion (`castle_bar.gd`, option B).
+- `style_v8.PANEL_TOP` / `rune_ui.PANEL_TOP` moved from 76 to 112, because the right panel starts under the 76-high
+  top band.
+- The camp inspector no longer has its own scaled boss view. Bosses show the normal health row, and the banner
+  carries the boss HP.
+- Test changes, with reasons:
+  - `test_campaign` "map and boss text fit existing plaque" became "boss wave: number fits the crest medallion,
+    boss text in its tooltip, lit pip". The old single text plaque no longer exists. The wave number has a fixed
+    96 px medallion, and the map · wave · boss text is the medallion tooltip (`hud.wave_plaque_text`).
+  - `test_hud_al` tabs: the first tab key sits 14 px inside the panel edge, and the last tab key ends ≥ 8 px before
+    the menu key, all inside the TopKeys band. The old tabs started exactly at the panel edge.
+
+### QOL-N — Kule fiyatı, pazar soğuması ve itiş direnci
+
+- N8: Doğrudan inşa ve yerel cephanelik gövde fiyatı, mevcut fiyat eğrisi üzerine
+  `economy.shop.tower_body_price_mult = 0.85` uygular. İnşa en yakın taşa,
+  cephanelik gövdesi yukarı yuvarlanır. Önceden ödenen bedeller ve eski escrow
+  iade hesabı korunur. Tüccar V2 rün teklifinin mana karşılığı doğrudan
+  alım ve birleştirme maliyetidir. Baz fiyat
+  `ceil(mana / economy.mana_per_stone × economy.merchant_premium)`, prim 1,25.
+  **`economy.mana_per_stone = 12`** (Claude, 29 Kas; kullanıcı: "geçmiş oyun kayıtlarını ve testleri kullanarak
+  mana–taş kurunu sen belirle"). Kaynak: C2'nin değişiklik öncesi dengedeki Expert bot ölçümü
+  (`work/qol_notes_c2/repo/tests/artifacts/qol-n/income-summary.json`): ilk haritada D5/D10/D20 birikimli brüt
+  mana/taş medyanları 22,0 / 12,4 / 9,1; 11 ortak tohumun (3–13) 33 oranının medyanı 12,42 → 12. Tüccar gövdesinin baz taş fiyatı `ceil(yerel fiyat × 1,25)`.
+  Paket, zar ve eserler mevcut taş etiketlerinden fiyatlanır. V1 kayıtlarında
+  mana bedelli rün tekliflerinin para birimi korunur.
+- N11: Dalga başlatmak rün alım sayacını değiştirmez. Başarıyla tamamlanan
+  dalga her rün için `floor(sayaç × rune_price_decay_keep)` uygular
+  (mevcut koruma %50). Tek alım, sonraki tamamlanmada sıfıra iner.
+- N14: Küçük yörünge taşlarının uyduları 3B dünyada kesintisiz hareket eder.
+  Hareketli konumlar 0,04 ızgarasına yuvarlanmaz. GPU incelemesi Claude'a ait.
+- N15: Her geçerli itiş, düşmanın mevcut direncine göre mesafeyi
+  `push_resistance.distance_multiplier ^ yığın` ile çarpar ve sonra
+  bir yığın ekler. Birikim varken her `decay_seconds` simülasyon saniyesinde
+  bir yığın düşer. Kalkanla engellenen veya sıfır mesafeli itiş yığın eklemez.
+  Godot ve Python aynı ayarları kullanır.
+  - `test_v8` "craft feedback frees itself": after N4 the craft ritual runs on real time, and the test now waits up
+    to 3 real seconds for it. The runner's game-time timers can outrun the wall clock.
+  - The damage panel is closed by default (HUD v3; critic rounds 1–2 found the always-on table read as a dashboard).
+    The bottom-left damage key opens it, and the choice is stored in `settings.damage_panel_open`.
+    `test_vn3_damage_ui` now checks "closed by default, key visible", then opens the panel and runs the old checks.
+  - `tests/ui/run_ui.gd`: the tower-card geometry checks wait 0.45 s of real time instead of 0.2 s. After N4 the
+    card's open motion runs on real time, and slow GPU frames left it mid-scale at 0.2 s.
+  - Merchant v3 header: the merchant title is in mixed case (Eczar 26, bone), no longer upper case.
+    `test_merchant_pools` compares the title case-insensitively.
+  - N7: the merchant panel no longer shows the player's bag (runes / towers / artifacts). Owned items live only in the
+    Craft panel. `merchant_panel._sync_bag_dock` hides the dock.
+  - **Merchant / offer tiles v3 (29 Nov).** The shared card face (`ui/card_v8.gd`) is now the fixed HUD v3 tile,
+    98×134, with no shrink-to-fit. It uses:
+    - the factory `hudv3.tile` frame (default / hover / selected / sold) and the `hudv3.price` well (default / poor);
+    - the 3D chest render for packs (by quality; tower packs use the tower chest);
+    - the die face as an ordinary item;
+    - the name in mixed case.
+
+    The merchant grid is 4 columns with gaps of 11 / 8, the castle's 18 runes included, and the header is 72.
+
+    Test changes:
+    - `test_v8`, `test_card_slots` and `test_hud_al` check the factory frames, the 98×134 size, the chest meta and the
+      case-insensitive merchant title.
+    - The rarity halo sits just above the frame (index 1).
+    - Selection switches the frame to "selected" instead of a separate highlight node.
+    - The `test_v8` merchant-height check now measures the contents inside the right panel's frame directly. The old
+      screen − PANEL_TOP − 24 − 2·PAD budget predates the v3 body margins.
+
+- **UI is drawn 1:1** (user, 29–30 Nov: "scale her zaman 1:1 olacak; gerekiyorsa tasarımı değiştir").
+  - **Rule.** Every UI texture is drawn at its own pixels.
+    - Nine-slice is allowed only with tiled centre and edges.
+    - A resizable piece's centre is a multiple of its material period (granite speckle 64).
+    - There are no scale tweens on UI art.
+    - 3D renders are published by the factory at their display sizes: `render.chest72`, `render.chest128`,
+      `render.stall84`.
+  - **Root bug (fixed).** In `exporters/runtime.py`, `Selection(margins=…)` replaced the component's stretch block,
+    so `hudv3.band` was published as "stretch" and its 128×64 granite centre was smeared across big panels. The block
+    is now merged, and every `hudv3` nine-slice is "tile".
+  - **Titles.** One native 44 px `hudv3.lintel` (stone / gold / red). `RU.title_banner` routes to it, `RU.BANNER_H` is
+    44, and the structure `BANNER_H` is 44. This was the user's "castle fell / structure titles look vertically
+    stretched".
+  - **Panels.** The structure stage is native `hudv3.stage` (300×172) instead of a 0.8 scale. Every big panel body
+    (pack, artifact reward, run end, menu, damage report, craft graph, tower card, meta menu) is the v3 granite via
+    `V3.body_like` (same content margins). Modals get `V3.dress`: rune channel, corner keystones, side pips. Every
+    stone / gold / danger button is `hudv3.button`.
+  - **Pack opening.** Cards are the native 134 px tile (was 220, a 1.64× scale-up).
+  - **Audit.** `tools/ui_scale_audit.gd` writes `scale_audit.txt` at every UI-suite capture.
+- **Loot ritual (pack opening v4, user 29 Nov: "kumarımsı, loot game'ler gibi").**
+  - **Sequence.**
+    1. The sealed chest rises with an underglow in the best rarity inside.
+    2. It shakes 2 to 7 beats, scaled by the best rarity, with a held breath before an epic or legendary.
+    3. It bursts in that colour, with a panel shake from epic up.
+    4. Cards deal out face down on the factory `hudv3.card_back`, each with a glow in its own rarity behind it.
+    5. They turn in ascending rarity, best last, with a light sweep (`hudv3.sweep`). The burst grows with rarity;
+       epic or better shakes the panel; a legendary holds a beat, then a gold beam.
+  - **Skips.** Clicking the chest speeds the sequence up 4×. Clicking a face-down card turns it at once.
+    `_select` still refuses face-down cards, so escrow is safe.
+  - **Test change.** `test_ui_motion` uses `stage.finish_ritual()`, which runs every remaining step through its real
+    callbacks, instead of stepping each tween by `POP`; the sequence is longer than one flip. A common pack stays
+    under 2 s, so the 2 s real-time waits in `test_qol` and `test_v8` still hold.
+  - Test changes for the v3 buttons and the 1:1 rule:
+    - `test_v8`: Craft and Cancel check the `hudv3.button` textures (primary / disabled / secondary). Ritual cards
+      are exactly 134 tall; the old check required ≥ 140, which was a scale-up.
+    - `test_artifacts_v2`: decision buttons are in mixed case, matching the v3 token button font.
+  - **No scale motion** (1:1 rule):
+    - `Motion.SCALE_MOTION = false`. Panels open with a fade (`START_SCALE` 1.0), `pop` is a brief brightness flash,
+      and button hover / press only tint.
+    - The bottom-left camp / enemy inspector is laid out natively at 383×312, scale 1. Before, it was 456×372 drawn
+      at 0.84.
+    - The camp boss meter takes the view width; its bar tiles, so nothing is scaled.
+    - Test changes: `test_ui_motion` (`START_SCALE` 1.0, no hover scale) and `test_structure_modal` (titles are the
+      44 px lintel).
+- **30 Nov user round.** Implemented in the game:
+  - **Materials (corrected the same night).** The user likes the textured granite on every panel; "smooth" meant a
+    softer, less dense texture. Granite stays on all panels (HUD, menus, modals, structure, right panel, inspectors)
+    with speckle density 120 → 70 per 64 px tile and opacity 0.55 → 0.40. `hudv3.slab` exists, but the game does not
+    use it.
+  - **Dressing.** `V3.dress` uses small cyan corner studs (`hudv3.keystone/stud`) instead of lightstone keystones. The
+    top channel splits around a title gap.
+  - **Titles.** Titles sit inside the panel (`V3.title`: Eczar 22, bone / gold / red, 36 tall). There is no hanging
+    stone plate, and `RU.BANNER_H` is 36.
+  - **Structure decisions.** The diorama sits inside the panel's top, centred; the title is under it and the channel
+    splits around the stage. Panels never go above y = 116 (the HUD). With no room, the title shows alone.
+  - **Story line.** The structure story line uses the body font at 17 (it was the decorative serif at 15).
+  - **Craft panel.** The artifact grid shows the data's `slots` (8) cells, not 16.
+  - **Test changes.**
+    - `test_artifacts`: 8 cells, from the data.
+    - `test_structure_modal`: title height 36.
+  - More test changes for the 30 Nov round:
+    - `test_ui_motion`: the landing "pop" is a light flash (no scale).
+    - `test_ui_inspect_layout`: a structure panel with its in-panel diorama may be up to 190 taller; a full-height
+      panel is centred horizontally and sits below the HUD (y ≥ 116).
+  - **Notifications.** `game.notify(t, kind)` and `notify_key(key, t)` take kinds from `NOTICE_KIND`:
+    blocked / spent / gain / warning / info. 60 call sites pass their key. The toast is `hudv3.toast` (accent by kind,
+    tiled 1:1) with the kind's icon: `icon.ui.blocked / spent / gain / warn / info`, drawn at native size.
+  - **Merchant header.** The stall render is published at 72 px (`render.stall72`) and sits inside its well; it no
+    longer breaks into the awning.
+  - **Tower card.** Laid out natively at 340×256 (was 420×316; the user said "too big, the proportions are good"):
+    granite body, a `hudv3.portrait` well (76), a 72 px body render (`portrait.body72` / `body_mask72`),
+    `hudv3.beads` g1–g5 (76), and v3 secondary / danger buttons.
+  - **Settings.** They have their own panel (`hud.settings_modal`). The menu's Settings key swaps the pause menu for
+    it; Back or `close_menu` returns. `settings_box` stays the rows' container.
+  - **Top HUD.** The wave band's right wing moved 18 px left so it ends 22 px inside the band. Enemy cells use 44 px
+    renders (`render.enemy44`).
+  - Test changes:
+    - `run_ui`: the tower card is `CARD_W × CARD_H`.
+    - `visual_scenarios`: the settings toggle lives in the settings panel.
+    - `final_polish`: 8 artifact cells.
+    - `ui_inspect_layout`: a compact decision is < 480; the v3 buttons (44) and the 17 px story font are larger.
+- **30 Nov user round 2.**
+  - **One type system.** `S.font` maps every old role onto the token fonts:
+    - head / display → `panel_title` (Eczar);
+    - story → `story` (Eczar);
+    - bold → `body_strong` (Nunito);
+    - medium / body → `body` (Nunito).
+
+    Cinzel and Noto are no longer used anywhere. The user's complaint was that "panels use different fonts for the
+    same role".
+  - **UI canvas 1:1.** `window/stretch=canvas_items` scaled the 1920×1080 layout UP with the window (×1.33 at
+    2560×1440, the user's "HUD too big"). `hud._one_to_one` sets `content_scale_size` so 1 UI px = 1 screen px at
+    1080p and above. Only windows shorter than 1080 shrink, so the layout still fits.
+  - **Settings panel.** Rows share one left edge and a 190 px label column; toggles have no inner pad; panel
+    padding is 28 / 30; the title glyph is `prism` (`gear` did not exist).
+  - **Craft arena.** The centre rune is smaller (`host_d` 84 → 70, expanded 88 → 76; `craft_table.HOST_S` 70).
+    The socket collars are thinner (+12 → +6, locked +9 → +5), which leaves more room for the nested runes.
+  - **Rune inspector.** It draws the craft arena's orbital branch arcs (`graph_layout.arcs`) and straight
+    host → ability spokes, like the craft table.
+  - **Skill trees.** `tools/tree_layout_fix.py` untangles `ui.pos` (display data only) so edges do not cross, do not
+    pass through a node, and nodes keep 96 px apart.
+    - spec: 1 crossing → 0;
+    - grace: 20 crossings + 8 pass-throughs → 9 + 0.
+- **30 Nov user round 3.** The general rules are now `docs/UI_RULES.md`, linked from AGENTS.md. Changes:
+  - **Top centre.** The wave band, medallion, start key and boss banner centre on any width (`status.center_top`).
+  - **Tower card.** One bottom row: Details · Remove rune (new `remove_rune` key) · Sell. The name is 18 px.
+    Tower details uses a 24 px title.
+  - **Channel.** The left half is mirrored, so the glyphs are symmetric about the centre.
+  - **Wave herald.** A small granite band under the top centre (y 176), Eczar 28, with corner studs. It replaces the
+    mid-screen `banner.wave` ribbon.
+  - **Craft page.** Laid out bottom-up: the inventory is exactly its height on the bottom edge, and the altar table
+    takes the rest.
+  - **Merchant awning.** It hangs inside the right panel frame (8 px in, 456×28, with a rod), clear of the chamfers.
+    The header is 64 (`render.stall64`), the tile row gap is 6 and the section heading gap is 6.
+  - **Agent audit.** `tools/ui_rules_audit.py` has free vision models check captures against UI_RULES. Findings
+    are verified before use.
+  - **Test changes.**
+    - `test_hud_al`: header → runes order is found by name.
+    - `test_merchant_categories`: the overlap check uses the visible `RuneHead`.
+    - `test_v8`: the merchant fit is measured inside the frame.
+- **30 Nov user round 4.**
+  - **Start wave.** The start key is the gold `hudv3.button` (244×44), in mixed case and the token button font. The
+    early-call bonus uses the factory mana glyph (`icon.ui.mana`) at native size.
+  - **Tower card.** It opens up to 360×282: wider gaps, 26 px stat rows, a 104 px policy key, and the bottom row
+    Details · Remove rune · Sell at 98 / 118 / 96.
+  - **Structure / artifact modals.**
+    - Bug: the first layout pass pinned the option scroll to the stale grid minimum (2-column height), so the
+      replace panel stood full height at 1440p.
+    - Fix: `_settle_layout` re-measures one frame later and re-lays out. Panels now hug their content and centre;
+      the replace panel at 1440 is 728 tall, down from 1316.
+  - **Rune inspector.** Every depth hangs from an orbital arc around the host (radial drop, arc across the
+    children's angles, radial ticks). The detail plaque has 16 px body text, line spacing 4, paragraph spacing 10,
+    brighter text and more padding.
+  - **Resolutions.** The UI suite runs at 1280×720, 1920×1080, 2560×1440 and 3440×1440.
+
+## Ses (Audio Factory), kayıt devamı, ipucu hatası — 2026-11-30
+
+- **Kayıt / Devam.** Ana menü "Devam" en yeni *oynanabilir* koşuyu elle kayıt + `user://autosave/*` arasından seçer
+  (değişiklik zamanına göre); yoksa elle kaydı döndürür (Yeni koşu onu kapatabilsin diye). Sebep: kullanıcının canlı
+  koşusu yalnız otomatik kayıtlardaydı, elle kayıtta biten eski koşu vardı → düğme kapalıydı. Test: `run_meta_ui`
+  (+2 kontrol). Test beklentisi değişmedi, yalnız eklendi.
+- **İpucu "son dalga olayları"** yalnız mevcut rünün yeteneklerini adlandırır (sayılar kuleye aittir, rün değişince eski
+  rünün kimlikleri `rune_lib._lookup` iddiasını düşürüyordu). Test: `meta_craft` (+1).
+- **Ses üretim yöntemi.** Üretken ses modeli yok. Arka uçlar: SFX = `owoevan-dev/sfx-skill` (MIT, sabitlenmiş commit
+  `.claude/skills/sound-effects/UPSTREAM`), müzik = `owoevan-dev/music-skill` (MIT; Surge XT/pedalboard GPL ama ayrı
+  süreç, çıktı bize ait) ile CC0 bankalar (VCSL, VSCO 2 CE, Karoryfer). Kayıt kütüphanesi = FSD50K'nin elenmiş CC0
+  kayıtları (sfx-skill sürüm paketleri, SHA-256). Kenney otomatik indirmeyi 403 ile engelliyor → atlanıyor (elle indirilirse
+  `sfx.py samples --add`). Lisanssız depolar (genny, sfx-api, sound-design-skill) yalnız fikir kaynağı.
+- **Ses kimliği ve tarifler Claude'undur** (`tools/audio_factory/design/SOUND_BIBLE.md`, `audio_tokens.json`,
+  `audio_event_registry.json`, `recipes/**`). C1 yalnız altyapı (sarmalayıcı, QA, Review Studio, Godot yönetmeni).
+  Anahtar D Dorian; 14 element ayrı jest/malzeme; derece = katman zenginliği (≤ +1 dB/derece); dinleme sağlığı
+  kuralları (birleştirme, ses/kategori bütçesi, öncelik çalma, ekran dışı kesme, T0/T1 bastırma, ≥9 kHz raf, DoT tikleri
+  seslendirilmez) çalışma zamanında zorlanır.
+- **Onay.** Oyunda yalnız Review Studio'da kullanıcının onayladığı ses çalar; aday sesler yalnız Dev Audio Lab ve
+  `audio_candidates` geliştirici ayarıyla. Eski `ui/ritual_audio_v8.gd` sinüs bipleri, onaylı karşılıkları gelince kalkar.
+
+
+### TEST-R — Başsız test sözleşmelerinin güncellenmesi (29 Kasım 2026)
+
+- Ekonomi ve persona botları başlangıç bakiyesini etkin spec ile karşılaştırır. Güncel başlangıç 80 mana, 20 taş, 20 kale canı ve N8 kuru 12 mana/taştır.
+- Bot gelir dökümü canlı tür ödüllerini ve tamamlanma ödemelerini kullanır. Kamp kararları gerçek seçim çağrılarıyla kapanır.
+- Profil botu taş değerini canlı N8 kurundan alır. Savunucusu yeterli profil taşın fırsat değerine önceki 0,25 ağırlığını uygulamayı sürdürür.
+- `test_player_turn` Grace özelliği kapalıyken 5× reddini, açıldıktan sonra yerel 5× davranışını denetler. Oyun aracı gövde alımı için G1–G5 doğrulamasını kullanır.
+- CLI duman testi kesilip sürdürülen dalganın sayaçlarını aynı tohumdaki kesintisiz dalgayla karşılaştırır. Kaçış sayısını güncel düşman planı belirler.
+- Oyuncu duman testi güncel gövde satın alımını, üretilen haritanın yasal hücrelerine inşayı ve canlı kamp/gezgin tüccar akışını kullanır. Kayıttan devam aynı koşu kimliğini korur.
+- `test_vfx_punch_scale` sabit kare/süre tahmini yerine tween durumunu ve doğal silinmeyi gözler. Ara küçülme adımı belirlenimlidir.
+- Tüccar ekonomi probu güncel V2 stok üretimini, yerel teklif fonksiyonunu ve gerçek paket adetlerini kullanır. V1 karşılaştırması açık `--legacy` seçeneğidir.
+- Simülasyon profili yerel oyun/VFX işlemcisini ölçer ve süreleri yerel çağrı düzeyinde toplar.
+- Çağrı temizleme testi satılan kule ve görsel çağrıların silinmesini zayıf referanslar üzerinden bekler.
+- N4 beklemeleri animasyonun kendi tamamlanma koşulunu, kamp ve harita testleri bitiş durumunu bekler.
+- Aşı kontrolü W10 ve daha ileri kontrol noktaları için yerel büyük kampanyayı kullanır. Yeni aşıda tasarlanan alt dalı planın seçtiği verici yeteneği taşır.
+- ST3 Python testi üreticileri salt okunur `--check` modunda çağırır. Ağaç verisi ve üretilen EN/TR değerleri doğrulanır. Paylaşılan locale dosyalarında elle düzenlenmiş satır yerleşimi korunur.
+- Botların kule hasarı, canlı DPS kaydının içerdiği can ve kalkan kaybını ayrı canlı sayaçlarla uzlaştırır. Dalga DPS ve mana başına DPS, mevcut sözleşmedeki gibi can kaybından hesaplanır.
+- Persona ve aşı devam probları gerçek harita bitişindeki son dalgayı da yazar. Persona kayıtla aynı dünyada gerçek kamp kararlarını kullanır ve Hasat için yerel ödemeyi sayar. VN3-2b sonrası canlı pasif soketi bulunmadığı için pasif ablasyon isteği açık hata verir.
+- Persona makbuzunun dalga ufku, istenen dalga ile haritanın doğal bitişinden erken olanıdır. Çözümleyici bu ufukta terminal dalgayı ve sıralı kapsamı doğrular.
+- Arazi probunun tarihsel karşılaştırması arşivlenmiş arazi betiğini açıkça alır. Eksik arşiv ayrı hata verir. Canlı varsayılan ölçüm güncel araziyi sayar.
+- Oyuncu sunucu kabulü V2 gövdeyi gözlenen fiyatla alır, açık yol ve yasal hücreleri kullanır. Doğal kamp kararları ayrı komut olarak aynı şekilde tekrarlanır ve journal her komut için bir kez büyür.
+- Sunucunun boşken kilidi bıraktığı hâlâ gerçek kilit alımıyla doğrulanır. Başka görevlerin kullanabildiği ortak kilit için bekleme zamanla sınırlıdır.
+- Hedefli aşı deneyinde mevcut savunma G2 olduğunda ücretli Buz derece hazırlığı başlar. Güncel taş akışı sekizinci kuleyi kontrol noktasının sonrasına bırakabilir.- **Ses modeli (kullanıcı 30 Kas):** derece varyantı yok; her rün mekaniğine (70 yetenek) tek ses `ab.<rün>.<yetenek>`,
+  yeteneğin olayı (konak ya da aşılanmış donör) çalıştığında; durum türü taşıyıcılar uygulama başına bir kez. Tonlu
+  malzeme örneklenmiş akustik enstrüman (VCSL/VSCO CC0), malzeme sesleri FSD50K CC0 kayıtları; FM çan / testere pad /
+  tremolo vızıltı kullanılmaz ("tekno"). `el.*` olayları emekli (`recipes/_retired/`).
+- **Ses oyunda (30 Kas, kullanıcı "oyuna ekle, oyunda deneyeyim"):** AUDIO-INFRA (C1 başlattı, C2 bitirdi) birleştirildi:
+  `scripts/audio/audio_director.gd` (bus'lar, havuz, bütçe/birleştirme/bastırma, müzik durumları, ortam yatakları),
+  131 olaylık çalışma zamanı kaydı, 487 aday Ogg (`assets/audio/candidates/`, Linux paketinden hariç), kancalar
+  (70 yetenek, UI, craft, paket, tüccar, kule, dalga, kale, boss, düşman, yapı, müzik). Bu test için aday sesler
+  **varsayılan açık** (Ayarlar → "Test sesleri"); yayın kuralı hâlâ "yalnız onaylı". Oynanış kodundaki değişiklikler
+  yalnız görüntü katmanına ses çağrısı (ctx_new saf; `graft_trigger`'a konum parametresi).
+- **Toast testi:** sağ panel varsayılan kapalı başlıyor; boşluk kuralı panel görünürken denetlenir (test paneli açıp
+  ölçer). Toast artık yerel genişliği sığmazsa kart ile panel arasındaki boşluğa daralıp sarar ve yüksekliğini
+  yeniden hesaplar (AU6).
+- **TEXT-V2 birleştirildi + aşı satırı sadeleştirmesi (30 Kas, kullanıcı: "anlaşılır olsun, duvar metin olmasın,
+  mağara adamı gibi de yazmayalım"):** C1'in 63 eser / 14 rün / 70 yetenek / 7 düşman metni (`scripts/enemy_info.gd`)
+  ana ağaca alındı; ST3 üreticisine onaylı düğüm konumlarını koruyan `keep_authored_positions` eklendi (ana ağacın
+  `--check` sürümü korunarak). Claude'un ek kararı — aşı ağacı satırı tek kalıp:
+  `↳ tetik → Rün G# · Yetenek: etki. Element konaktan/donörden gelir: X. Tetiklenme sıklığına göre güç ×N.`
+  Kaldırılanlar: "N. katman" (girinti derinliği zaten gösterir), "(G4 yeteneği)", "kendi durum ailesini korur",
+  konağın kendi satırında zaten yazan güç aktarımı ("Aşıya daha az güç ulaşır…"), ×1'e 0,05'ten yakın güç ayarı.
+  Ağaç özetinde aşı etkisi ilk 3 cümle + "…"; tam metin aşının kendi detayında (node_story) kalır. Godot
+  (`rune_describe.gd`) ve Python (`resolver.py`) aynı kuralla. Değişen test beklentileri: `test_describe` (derinlik
+  etiketi yok + satır kısa; durum ailesi cümlesi yok), `test_craft_explain` (güç ifadesi yeni kalıp), golden 34 özet
+  yeniden üretildi ve Claude tarafından satır satır okundu. C1'in `test_meta_level_ui`/`test_toast` 1920×1080 pencere
+  kurulumu bilinen hesap sayfası hover hatasını giderdi.
+- **Refactor planı uygulaması (30 Kas, kullanıcı: "refactor planını Codex'lerle uygula, önemli kısımları sen yap"):**
+  C1 REFACTOR-SAVE (S1 doğrulamadan yazma + atomik yayım, L1 saf kayıt kodeği, L2 ilk dilim aynı harita işlemsel
+  yükleme), C2 REFACTOR-EVIDENCE (S3 bağımsız kalabalık kahini, S5 içerik özetli parite önbelleği, S2 kalan sandbox
+  girdi doğrulaması, S12 düşman metrik önbelleği, S9 Destekçi durum ömrü, S10 katalog kabul denetimi). İki motor
+  arasındaki kural farkları (L3a–d) Claude'un kararıdır; ajanlar yalnız raporlar. L9 (UI) "UI v3 sonrası".
+- **Refactor S1 — kayıt doğrulanmadan yazılmaz (30 Kas, Claude; C1 kota sınırında):** `SaveSystem.publish()` adayı
+  kodlar, yükleyicinin kendi `check()`'inden geçirir, `.tmp`'ye yazar, baytları geri okuyup karşılaştırır ve ancak
+  sonra yeniden adlandırır. Herhangi bir adım başarısızsa eski kayıt bayt bayt aynı kalır, otomatik kayıt döndürmesi
+  çalışmaz; yükleyicinin reddedeceği aday `<yol>.rejected.json` olarak saklanır. Koşu kaydı (`runecraft_last_run.json`)
+  da atomik. Testler: `test_save_robust` +9 (kodlama / yazma / yeniden adlandırma hata enjeksiyonu).
+- **Refactor L4 — gecikmeli teslim görselden bağımsız (30 Kas, Claude):** kule mermisi, kule meteoru, volkan topu,
+  gövde mermisi ve Lejyon meteoru hasarı `combat.schedule` ile simülasyon zamanında indirir (süre formülleri aynı:
+  mermi `max(0,18, mesafe/15)`, meteor `delay`, top `flight`); VFX hareketlisine boş geri çağrı verilir.
+  `step_scheduled` sahibi serbest kalmış (satılmış kule) bir geri çağrıyı atlar. Ölçüm: sandbox kullanıcı kombosu
+  önce/sonra aynı (gerçek hasar 1.846,7, 60 öldürme, 0 kaçak; yalnız `route.walked` 230,9 → 233,9). Değişen test
+  beklentileri: `test_meta_targeting` ve `test_vfx_element_flow` mermi/meteor inişini VFX karesi yerine simülasyon
+  zamanı ilerleterek bekler (davranış denetimi aynı). Yeni `test_delivery_scheduler` (görsel düşse de vuruş iner,
+  uçuş süresinden önce inmez, satılan kulenin mermisi düşer).
+- **L03 Kırık Lejyon kotası (30 Kas, kullanıcı: "tavsiyeni uygula"):** kule başına etkin birim kotası artık saldıran
+  her gövdeyi sayar — kovan, kovanın kendi böcekleri ve öldürmeden doğan yavrular (+ bekleyen meteorlar). Python
+  referansıyla (`sim.py active_units`) aynı kural; Godot daha önce kovanı tek birim sayıyordu (aynı atışta 3'e karşı 9).
+  Sonuç: Kovan + Lejyon kuleleri 24 birim sınırına daha erken ulaşır (bilinçli zayıflatma). Test beklentisi
+  (`test_artifacts_combat`) "her gövde sayılır" olarak güncellendi.
+- **Oyun günlüğü (30 Kas, kullanıcı):** `scripts/run_log.gd`, Ayarlar → "Oyun günlüğü" (varsayılan açık). Her oturum
+  `user://logs/run_<tarih>_seed<S>_map<M>.jsonl` (son 30 dosya). Eylem satırları (inşa, satış, rün/gövde alımı,
+  birleştirme, zanaat, soket, tüccar, yapı kararı, eser, lanet, kayıt/yükleme), dalga başında tam anlık görüntü ve
+  dalga sonunda kule başına hasar defteri satırı (yetenek / element / aşı yolu dağılımı, aşırı hasar, öldürme, CC,
+  yetenek olay sayıları) + dalganın sayaç farkı. İsabet başına satır yazılmaz. Betik koşularında (test/bot),
+  geliştirici haritasında ve sandbox'ta kapalı (`forced` ile açılır; ayar kapalıysa `forced` da yazmaz).
+  `tools/run_log_report.py --latest` raporu üretir ve sezgisel işaretler koyar (SILENT, DOMINANT, OVERKILL, IDLE,
+  QUOTA/NO_TARGET) — karar değil, inceleme ipucu.
+- **Lanetler v1 tasarımı (30 Kas, Claude; `docs/design/CURSES_V1.md`):** lanet = eser kuşağında bir yuva kaplayan
+  kara eser; 8 lanet (4 mevcut + Kuru Pınar, Kısa Fitil, Aç Taç, Kıt Tezgâh), hepsi ekonomi/koşu ekseninde (savaş
+  simülasyonu değişmez). Sunak kutsaması artık ek eser jetonu vermez (yalnız kutsama + lanet); mağara derinlik ≥ 3'te
+  lanet sonucu ve "Lanetli Sandık" (eser seçimi + lanet); sunakta Arınma (mana taşıyla bir laneti kaldır). Uygulama
+  ilk boşalan Codex'e (`work/curses_v1/`).
+- **Ses seviyeleri (30 Kas, kullanıcı oynadıktan sonra: "ortam sesleri — rüzgâr vb. — çok yüksek, kulak
+  kırıyor; menü sesleri çok yüksek ve hoş değil; müzik iyi"):** geçici düzeltme — Ambience bus −6 → −18 dB, UI bus
+  −3 → −13 dB, `ui.*` olay kazançları +1,5 → 0 (hover / tooltip / tab / drag_pick −6), `amb.wind` −6. Müzik
+  değişmedi. Çalışma zamanı kaydı + fabrika kaynakları (`audio_tokens.json`, `audio_event_registry.json`) birlikte.
+  Kalıcı çözüm C2 AUDIO-POLISH (ortam yatakları ve UI seslerinin yeniden yazımı, ücretsiz model eleştiri döngüsü).
+- **REFACTOR-LOAD birleştirildi (30 Kas, C1):** `scripts/save_codec.gd` (saf kodek: v1–v13 göçleri, alan yolu
+  tablosu, yinelemeli aşı doğrulaması — derinlik sınırı yok) ve aynı haritada işlemsel yükleme (aday canlı koşu dışında
+  hazırlanır, tek commit; hata olursa oynanan koşu, hesap ve kayıt baytları değişmez). Kullanıcı isteğiyle yalnız
+  hedefli testler (C1: 372/372, 16 kayıt iki yolda tabanla aynı, 2 bozuk kayıt reddedildi); `load_game` çakışması elle
+  (C1 akışı + oyun günlüğü satırı).
+
+### CURSES-V1 — Koşu lanetleri
+
+Lanetler eser kemerinde sağdan birer yuva kaplar. Bu hüküm BB’nin eski yuva
+kuralını günceller. Dolu kemere gelen lanet, oyuncunun seçtiği eserin yerini
+alır; başsız koşuda en düşük nadirlikteki ilk eser seçilir. Kutsama bir lanetle
+birlikte gelir. Arındır, mana taşı karşılığında seçilen laneti kaldırır.
+Mühür Kırıcı mevcut S03 kuralıyla envanter kilidini dengeler. Mağara 3. kattan
+itibaren lanet ve Lanetli Sandık verebilir. Koşu eksenleri Godot’a aittir.
+Kayıt biçimi aynı kalır ve eski koşuların dolu kemerlerindeki eşyalar korunur.
+- **Ücretsiz model kaçağı geri alındı (1 Ara):** tasarım tartışması (`tools/design_debate.py`, opencode) salt okunur
+  kopyada değil **ana ağaçta** dosya değiştirdi (opencode proje kökünü git'ten buldu; kopya ana deponun içinde, kendi
+  `opencode.json` yasakları yüklenmedi). Değişenler: `tower_range_tiles` 4→5, `rune_price_growth` 1,09→1,07,
+  `tower_cost_growth` 1,5→1,3, `tower_sell_refund` 0,5→0,3, `tower_price_max_mult` 80→5, envanter 24→32 ve
+  `game.gd` duraklatma bütçesi. **Hepsi onaysızdı ve geri alındı** (kopyayla birebir karşılaştırma; başka dosya yok).
+  `REPORT.md`'deki "zaten uygulandı" satırları bu kaçağa dayanıyor, geçersiz. Kural: ücretsiz model kopyası ana depo
+  dışında (scratchpad) ya da kendi `git init`'iyle çalışır; koşudan sonra ana ağaç değişmemiş olmalı.
+- **Gameplay V2 Model A — taktik duraklatma tamamen kaldırıldı (kullanıcı, 1 Ara, nihai):** Boşluk tuşu, HUD duraklatma
+  tuşu, `toggle_pause`, oyuncu duraklatma durumu ve her türlü bütçe/sayaç yok. Hazırlık sınırsız, dalga yalnız komutla
+  başlar, savaş müdahalesiz akar. Yalnız **Esc** klasik duraklatma menüsünü açar: simülasyon durur ve tüm oynanış
+  eylemleri kilitlidir (`game.can_act`). Yapı kararı modalı simülasyonu tutar. Testler/araçlar dahili `paused`
+  (`_tool_freeze`) ile dondurur; oyuncu girdisi ona ulaşmaz. Dev Mode'un kendi "duraklat/adım" düğmeleri yalnız
+  geliştirici haritasında (oyun değil).
+- **Gameplay V2 Aşama A birleştirildi (1 Ara):** sınırsız hazırlık + elle başlatma (`waves.manual_start`), pasif mana yok
+  (`economy.passive_mana: false`; geçici telafi: dalga ödülüne 50 sn regen eşdeğeri, başlangıç mana 80 → 120),
+  savaşta komut düzeyinde kilit (`waves.combat_lock`, `game.can_act`/`gate`: inşa, satış, alım, zanaat, birleştirme,
+  soket, hedefleme, tüccar, yapı, keşif; envanter sıralama serbest, zanaat masasında planlama serbest), kale dükkânında
+  açık dereceleri doğrudan satın alma (fiyat = sıradaki 2^(g−1) G1 fiyatı + birleştirme ücretleri; sayaç 2^(g−1)
+  ilerler). Dondurulmuş testler `fresh_loop_v2 = false` ile eski döngüde; V2 kendi testinde (`test_loop_v2`).
+- **Gameplay V2 belgeleri (1 Ara):** `docs/gameplay_v2/` sözleşmeleri V2 kapsamında eski oynanış önerilerinin
+  (`docs/research/gameplay_overhaul_2026-11/RuneCraft_Gameplay_Overhaul_v1.md` / `docs/research/gameplay_overhaul_2026-11/RuneCraft_Gameplay_Overhaul_v2.md`, 4–5 Kas) önüne geçer; çakışmada V2 + bu dosyanın 1 Ara girdileri geçerlidir.
+- **Gameplay V2 Aşama B (`roads_v1`) birleştirildi (1 Ara):** Merkezde kale alanı (yarıçap 7, `data/world_v1.json` `roads`),
+  4 kapı ve 4 ana yol ağacı + yan dallar + ≥ 7 kamp (`scripts/world/road_net.gd`, `road_route.gd`), yapı/tüccarların
+  veri güdümlü yol yerleşimi (D12), çoklu rota hareket/itme/alan/kuyruk hizalaması ve geçici yol-dönüşümlü kamp
+  takvimi (Aşama C'de küresel dalga yönetmeniyle değişecek). 300/300 tohum geçerli, 100 tohum kapsama ölçümünde
+  246.738 geçerli hücreden 0'ı iki ana yolu birden ≥ 3 karo görüyor; klasik harita sandbox SHA-256 ve bayraksız 6
+  harita bayt özeti birebir aynı. GPU galeri çekimleri (tohum 1/2/3/7) `path_t` kavşak ve köprülerin temiz okunduğunu
+  doğruladı; kale alanı çevresi (yarıçap 7 sınır duvar/avlu/kapı görselleri) açık görsel tasarım kalemidir.
+- **Gameplay V2 Revize Kararlar (kullanıcı, 2 Ara — çelişen önceki V2 önerilerinin önüne geçer):**
+  - **Model A nihai** (sınırsız hazırlık, elle dalga başlatma, pasif mana yok, taktik duraklatma yok, ESC menüde eylemler kilitli, savaş otomatik, 1×/2×/3×/5× hızlar, kale dükkânında açık dereceler doğrudan satılır).
+  - **Keşfedilen kamp incelemesi (düzeltme):** Keşfedilmiş kamp **kalan saldırı sayısını (`attacks_left`)** gösterir (önceki gizleme önerisi geçersiz). Kesin gelecek dalga takvimi ve keşfedilmemiş kamp bilgisi gizli kalır.
+  - **Deneysel (nihai değil):** Kale alanı yarıçap 7 (alternatif yarıçaplar metrik + GPU ile karşılaştırılacak; sıfır iki-yol hücresi hedef değil), 8/15–9/15–10/16 kamp/dalga sayıları, Su **Basin Share** (çoklu G1–G5 alternatif incelenecek), başlangıç manası 120.
+  - **Eser kararları:** Kapasite **6 başlangıç / 8 tavan** (Grace ile) korunur (3'e düşürülmez); **Quiet Watch reddedildi**; **Mint Licence** kale tüccarında özel mana→taş dönüşüm teklifi açar (gezen tüccar indirimi bunu ve kale dükkânını etkilemez); **Ancient Foundation** farklı tür kule gövdelerini birleştirip seçilen hedefi yükseltir; **Merchant Kingdom** mevcut tüccar stokunu bozmayan ek Kraliyet Teklifi ekler.
+  - **Yapı kararları:** **Watchtower Ruin** 1–2 keşfedilmemiş kampı açar (Kabile farklı kimlik kazanır); **Abandoned Forge** kurulu kuleyi söküp gövdesini cephaneliğe kurtarır (melez gövde birleştirme reddedildi); **Shrine of Two Roads reddedildi**; **Echo Stone** kürasyonlu doğrulanmış rün inşa keşif havuzuyla yeniden düşünülür; **Caravan** kumar/sürpriz kimliğini korur.
+  - **Ajan kuralı:** **C2 kullanıcı izin verene kadar duraklatılmıştır** (çağrılmaz). Mühendislik yalnız C1 + ana orkestratör; araştırma/eleştiri yalıtılmış ücretsiz modellerle.
+- **Rüzgâr ortam sesi kaldırıldı (kullanıcı, 2 Ara):** `scripts/game.gd` içindeki sürekli `audio.bed("amb.wind", true)` çağrısı kaldırıldı (`false` olarak kapalı); ayrıca varsayılan açık olan `data/audio/audio_candidates_dev.json` dosyasında eksik kalan `Ambience` (−6 → −18 dB) ve `UI` (−3 → −13 dB) bus düşüşleri `audio_events_v1.json` ile eşitlendi.
+- **Kale alanı yarıçapı `r=5`, şampiyon ilk kaçış kuralı ve Su Aday E/B/A yarışı onaylandı (kullanıcı, 2 Ara):**
+  - `data/world_v1.json` `roads.compound_radius` `7 → 5`, `roads.start_reveal_radius` `12 → 10.5`; `road_net.gd` kavşak derinliği paralel yol aralığını (`≥3` boş karo) koruyacak biçimde uyarlandı.
+  - **Şampiyon kaçış kuralı (nihai):** Kamp şampiyonu (boss) ilk kaçışta kaleye çok ağır hasar verir (`data/camps_v2.json` `castle_damage`: outpost `4`, camp `6`, town `8`, fortress `10` / 20 kale HP; geçici sayılar Stage D2'de ölçülür), kamp **tekrar saldırı yapmadan doğrudan düşer/dağılır (`status = "routed"`, `attacks_left = 0`)** ve **sıfır ödül** verir (taş/eser yok).
+  - Aşama F Su yeniden tasarımı için 3'lü sandbox yarışı (Aday E Hydrostatic Head + Aday B tavanlı Waterlog + Aday A sabit bütçeli Basin Share vs mevcut Su) onaylandı.
+- **Gameplay V2 Aşama D2, E, F ve G tamamlandı ve doğrulandı (2 Ara):**
+  - **Aşama D2 (Ekonomi & zorluk eğrisi):** `data/world_v1.json` `roads.start_reveal_radius` `10.5 → 12.5` (r=5'te yol kavşaklarını açarken bütün kampları sis arkasında bırakır, A2 doğrulandı). `data/camps_v2.json` içinde `roads_v1` çok-cephe ekonomisi (`start_mana = 120`, `start_stones = 24`, `tower_cost_base = 7`, `tower_cost_growth = 1.26`, `tower_body_price_mult = 0.85`) ve `bounded_exp` tehdit/HP eğrileri (`threat_base = 7.2`, `threat_rate = 1.09`, `threat_cap_mult = 3.7`; `hp_curve.growth = 1.095`, `cap_mult = 4.0`) uygulandı (`SIMULATION_RESULTS.md` §S4).
+  - **Aşama E (Eser V2 & Yapı V2):** 5 yeni `roads_only` V2 eseri eklendi (`N10` Mint Licence — 14/15/16/17 mana→1 taş, dalga başı 4, indirimden muaf, çıkar/tak sıfırlamaz; `N15` Ancient Foundation — farklı gövde türlerini cephanelikte birleştirme; `N18` Roadside Fortune — her 2 fiziksel yol keşfine +%3 hasar, tavan +%18, Gözcü Kulesi kamp açılışları hariç; `N25` Elemental Covenant — rün ağacındaki her ek farklı aileye +%8 hasar, tavan +%40; `L06` Merchant Kingdom — her aktif tüccara mevcut stoku bozmadan +1 Kraliyet Teklifi). `C02` kale dükkânından yalıtıldı (yalnız gezginlerde −%20 ve +1 dalga ömrü); `S05` (×1,25) ve `dry_spring` (×0,70) pasif mana kapalıyken `wave_clear_reward`'a, `short_fuse` `roads_v1`'de düşman hızına (×1,10), `C03` yol başı ilk kuleye (×1,20), `C04` yıkılan kampta `2 × attacks_total` taşa bağlandı. İki yeni `roads_only` yapı eklendi: `watchtower` (30 mana → 1–2 gizli kampı açar, N18 saymaz) ve `forge` (tek kullanımlık kule sökümü, tam gövdeyi cephaneliğe kurtarır); `roads_v1` `runestone` `data/curated_builds_v1.json`'dan 3 işlenmiş rün sunar; `roads_v1` `tribe` Erzak/Sözleşme/Kılavuz kimliğine ayrıldı.
+  - **Aşama F (Su — Aday E `Hydrostatic Head`):** Aday E seçildi (`docs/gameplay_v2/WATER_BENCHMARK_RESULTS.md`). Godot ve Python aynı spec’i okur. Sürekli `wet` durumunda baş 1’den başlar, her 0,5 sn +1 artar ve 5’te durur. Doğrudan hasar baş başına G3/G4/G5 için %5/%6/%7 artar. `wet` bitince veya Fire douse ile baş sıfırlanır. G4/G5 Su isabeti yalnız baş tavandayken +%35 hasar ve %35 sıçrama üretir (yarıçap 0,7/1,2 karo). Sıçrama zincirlenmez, kaynak başı korunur. G5, yalnız aktif baş verisi taşıyan ıslak komşulara tavana kadar +1 baş verir. Godot dünya karosundaki uzaklığı, Python rota eksenindeki uzaklığı kullanır. Komşu sorgusu düşman listesini sırayla ve ek filtre dizisi oluşturmadan tarar (O(N)). Tarihsel 130 QA füzyon senaryosu ve mevcut tarifler için `push`/`backflow`/`wave` slot kimlikleri korunur.
+  - **Aşama G (Doğrulama toplamları):** Godot tam başsız **179/179 dosya (33.112/33.112 kontrol PASS, 0 FAIL, 0 SCRIPT ERROR)**; `tests/python/run.sh` **EXIT 0** (4.633/4.633 derleyici paritesi, 462 monotonluk 0 düşüş, 13/13 eser paritesi); `tools/sandbox.sh` `SANDBOX_RESULT_OK`; `tools/import_check.sh` PASS; `tools/verify_layout.py` 0 hata; GPU `director_gpu_final` doğrulandı; `tests/rendered.sh` `1920x1080` + `1280x720` EN/TR UI+World **8/8 PASS** (9. koşu `1440x1080` EN UI'da ağaçta önceden değiştirilmiş `ui/meta_menu.gd` hesap sayfası kart taşması ayrı mevcut bulgu olarak raporlandı).
+
+### 2026-12-02 14:20 — Claude takeover after Neon's Gameplay V2 run
+- `roads.start_reveal_radius` back to **10.5** (the user's 2026-12-02 decision; Neon had raised it to 12.5 on its own
+  during D2). Targeted Godot `roads_v1`, `director_v1`, `policy_validate` stay green at 10.5.
+- `ui/meta_menu.gd` account page: below a 1300 px panel width (4:3, 1440×1080) the two-column rows stack into one
+  column (`ACC_TWO_COL_W`), fixing the content-outside-panel failure Neon reported.
+- C2's `work/audio_polish` (17 re-authored amb/ui recipes + 62 candidate Oggs + manifest hashes) merged three-way;
+  the stopgap bus levels (Ambience −18 dB, UI −13 dB) and the disabled `amb.wind` bed stay.
+- C1's independent review of Neon's Stage D2/E/F (`work/neon_review/REVIEW_r1.md`) — Claude's rulings:
+  - **Mint Licence UI:** castle shop section "MINT  left/max" + one "MINT A STONE [mana price]" cost button (the KATIL
+    component); sold out = disabled. Never rendered as an item card.
+  - **Roads wording:** C02/C03/C04/S05 and the Dry Spring / Short Fuse curses show `*_roads` texts on roads_v1; the
+    curse numbers are data (`structures_v1.json curses.*.roads_multiplier`), not code literals.
+  - **Curated Runestone:** two start-family recipes added (Rime Soak `ice2{chill:[water2:wet]}`, Frostburn
+    `fire2{burn:[ice2:chill]}`) so a new account sees three different hosts; the card shows the real rune render with
+    grade beads, names localized (`curated_<id>`), no "G2" text.
+  - **N18 Roadside Fortune:** counts only discoveries made while held; removing it clears its stacks.
+  - **L06 Merchant Kingdom:** the Artifact Keeper is excluded on purpose (its stock is relics; a royal rune/body would
+    blur its identity). "Every active merchant" = castle + traveling merchants.
+  - **N25** stays +8 % per extra family, cap +40 % (2 Dec summary). **N15** keeps summing both bodies' paid value
+    (no standard-price cap): selling/combining never loses paid currency.
+  - **Structure contract gaps** (watchtower same-road priority, forge "smelt" alternative, tribe battle pact, Money
+    Changer): the implemented subset is V2; the rest stays backlog until playtest shows a need.
+  - **Open (needs data, not opinion):** `tower_price_max_mult = 12` and whether an advanced player can clear map 1 —
+    Stage G multi-seed campaign runs after the water and save-compat merges.
+  - **Water G5 decompression:** back to the documented Candidate E (decompress at head cap 5, +35 %, 35 % splash in
+    r 0.7 / r 1.2, +1 head only to wet neighbours, no wet copy onto dry ones), allocation-free neighbour scan (C2).
+
+### 2026-12-02 ~16:30 — Progression-aware balance pass (user correction + Claude decisions)
+- **User:** fresh-account failure in Biome 1 is intentional (roguelike with persistent Grace/Specialization). The
+  0/57 map-1 clears are not evidence of excessive difficulty by themselves. The current threat/HP curve is the
+  experimental **control**; Neon's curve relaxation is NOT applied. The question is whether competence + strategy +
+  legitimate progression improve campaign results over successive runs; losing must still progress, quick deliberate
+  failure must not be the best progression path. Biomes 2–3 are judged with legitimately developed accounts.
+- **User:** tower-body acquisition must become more affordable, especially after the first few purchases (the old
+  1.50 growth hurt; 1.26 is the current control; 1.10–1.22 and other functions are candidates).
+- **Claude (implemented, behaviour-neutral until data changes):** the tower price is a data model
+  `camps_v2.economy.tower_price {model exp|piecewise|linear, growth, knee, growth_after, step, max_mult,
+  counters shared|split, supporter_growth, supporter_base_mult}`; without the block the legacy flat keys apply.
+  `economy.supporter_buys` (saved) tracks supporter purchases for the split counter. Verified: combining owned
+  bodies (same type, or N15 cross-type) never advances a purchase counter; only `buy_body` and `try_build` do, by
+  exactly one per body whatever its grade (`tests/test_tower_price_model.gd`). Calculator `tools/tower_econ_calc.py`.
+- **Claude design:** Water G3/G4/G5 graft slots become `hydrostatic_head` / `decompression` / `pressure_wave`
+  (replacing `push` / `backflow` / `wave`, same grades) with donor/host semantics and a save/fixture migration (C2
+  `work/water_grafts`). Artifact/structure completion: `docs/gameplay_v2/ARTIFACTS_STRUCTURES_V2B.md`.
+- Measurement order before any curve change: current policies → improved policies → account states → price
+  candidates → split counters → artifact access (incl. outpost relic chance 0 / 0.15 / 0.25) → justified rune economy
+  fixes → combined configuration. Results: `docs/gameplay_v2/PROGRESSION_BALANCE.md`.
+
+### 2026-12-02 ~20:10 — Tutorial V1 and first-sighting introductions (user request, Claude design)
+- Design: `docs/design/TUTORIAL_V1.md`. The tutorial is a separate run kind (`tutorial-` id: no autosave, no XP, no
+  Specialization lock, account effects off) on an opt-in world modifier `tutorial` (one map, 6 waves, 3 camps).
+- First-sighting introductions (enemy kinds, structure kinds, merchant archetypes, tower bodies) play once per account
+  in the normal game too (Settings toggle, default on). During an intro the simulation runs at ×0.12 and all player
+  input is ignored for ≤ 4 s: this is presentation, **not** a tactical pause (the player cannot act), so the
+  "no tactical pause / no pause budget" decision stands.
+- The tutorial is the only place with explanatory text; normal panels keep "title + decision".
+
+### 2026-12-02 ~22:00 — Water grafts merged (C2 work, completed by Claude)
+- Native Water and the craft catalogue use only Candidate E: G3 `hydrostatic_head` (direct-hit reader), G4 `decompression`,
+  G5 `pressure_wave` (one splash at head cap; splash children hang on `decompression_splash` and carry the non-decompressive
+  lineage). Every wet source feeds the one target head. Legacy Water slot ids `push`/`backflow`/`wave` migrate to the new id at
+  the same grade on save and recipe load (`scripts/rune_slot_migrations.gd`, `docs/gameplay_v2/WATER_MIGRATION.md`); the
+  historical 130-scenario and Wind parity corpora are archived unchanged, only the affected cases were replaced. Native Water
+  no longer pushes (Blood forced-movement bleed from Water is gone; Wind still provides it). No engine family left Godot/Python
+  (ForceMove / Replay / TravelingWave remain for future use). Godot measures splash distance in world tiles with an O(N) scan
+  of the enemy list; Python uses the route axis. Report: `docs/gameplay_v2/reports/WATER_GRAFTS_C2.md`.
+
+### 2026-12-02 ~22:45 — Artifacts/structures V2b merged (Neon, reviewed by Claude)
+- Implemented as designed in `docs/gameplay_v2/ARTIFACTS_STRUCTURES_V2B.md`; report `docs/gameplay_v2/reports/ARTIFACTS_V2B_NEON.md`.
+- Claude accepts one deviation: the Charm Seller's Royal Offer is a rune one grade above its best stock rune (charms no
+  longer exist since VN3-2b). Forge Melt shipped because the armory had no sell path.
+- Curated runestone pool +10 recipes (21 → 31), each measured ≥ the plain rune of its root grade.
+## 2026-12-02 — Eğitim V1 ve ilk karşılaşma
+
+- **Tasarım kararı (Claude)** — Eğitim kendi tohumu, başlangıç kaynakları ve altı dalgasıyla ayrı bir koşudur.
+  Hesap ilerlemesi, Uzmanlaşma kilidi ve koşu kaydı yoktur. Eğitim bittiğinde veya geçildiğinde ana menüdeki
+  yeni hesap rozeti kalkar. Adımlar, kabul edilmiş oyun eylemlerini dinler. Ayrıntılar `docs/design/TUTORIAL_V1.md` içindedir.
+- **Tasarım kararı (Claude)** — İlk karşılaşma boyunca oyuncu girdisi kapanır, simülasyon mevcut hızın
+  0,12 katıyla sürer. Bu kısa gösterim en çok 3,7 saniye sürer. Atlanabilir ve tür başına hesapta bir kez çalışır.
+  Eğitim ayrı bir karşılaşma kümesi kullanır. Kamera, gösterim öncesi hedefe, boyuta ve yöne geri döner.
+
+### 2026-12-02 ~24:00 — Tutorial review fixes (Neon read-only review, Claude fixes)
+- Intros never close a reward/reveal/receipt modal and never start during camp resolution (they wait); a queued enemy
+  that died or leaked is skipped and stays unseen; any intro ends at once on run end / map travel / save load (queue
+  cleared); a loaded run marks already-visible structures as observed without intros.
+- Tutorial: the scout marker floats on the fog top, so any cell adjacent to the scout target accepts the click; Esc
+  (clear selection → pause menu) is never gated; read-only previews and held camera keys ask the gate silently (no
+  per-frame "Not yet" toast); coach anchors for castle HP, next-wave preview and champion point at visible controls
+  (roads_v1 front chips); "New run" from the tutorial's end screen goes through the menu path that settles a saved run;
+  the tutorial writes no run-log files. EN/TR texts corrected (button names, Charm Seller, champion rout, calques).
+- Open asset gap (corrected 2026-12-03): the watchtower and the forge have no 3D models of their own — the world uses
+  the runestone / caravan models (`scripts/structure_dressing.gd`), so the intro portraits match the world. Proper
+  models (voxel factory) are a separate asset task.
+
+### 2026-12-03 ~04:30 — Skill trees V5 layout (user: readable, PoE-like, never overlapping; Claude implemented)
+- Generator `tools/meta/trees_v3.py` writes layout `v5_regions`: every category is a region (Grace towers split into
+  Towers / Supporters); inside a region a tidy radial fan grows from the hub (contiguous angle slice per subtree → no
+  crossing edges); regions sit on a wide half-ellipse placed by arc length (discs never overlap); root edges are stored
+  as `ui.route` highways (root → shared group gate → region gate → entry) so the tree visibly branches.
+- View (`ui/meta_trees_view.gd`): tinted region discs with a carved rim and a stone title plate outside the disc,
+  highways, names on opaque pills, readable minimum stone size, secondary prerequisites / bridges / exclusive pairs only
+  for the hovered or selected stone (or both ends lit), exclusive badge on keystones, focus views frame a half's regions.
+- Bug fixed: `scripts/meta/tree_text.gd` lost the "%" of unsigned numbers, so every Turkish percentage line read
+  "-%,0f". Hard checks `tests/test_skill_tree_layout.gd` (overlap, texts, number formats, name widths, EN/TR).
+- Node content unchanged in this pass (same ids, costs, effects, prerequisites; saves unaffected).
+
+### 2026-12-03 ~04:00 — Level curve rescaled for Gameplay V2 (measured; reversible)
+`data/meta/progression_v1.json` level curve a 37.63 → 3.763 (1 XP per kill unchanged). Evidence: revised advanced bot,
+real persistent progression (`tests/artifacts/progression/q1n_persistent20`): biome 2 / 21 waves from run 3 to run 20,
+130–190 XP per run, 0–1 Grace point per run after run 3 — "repeated failure without meaningful progression". The curve
+was fitted to ~2,000–5,000 kills per pre-V2 run. Existing accounts keep their XP and gain the levels it now buys.
+Fast deliberate loss stays inefficient (4 XP vs ~170 per run). Re-measure q1 with the new curve before final calibration.
+### 2026-12-03 — Castle road approaches
+
+- New `roads_v1` runs, including the tutorial, opt in to `roads_rev = 3`. Four straight approaches run from the
+  castle footprint to the compound gates and join the road tiles. These cells are reserved for roads.
+- The compound radius is 5 and the start reveal radius is 10.5. Enemy routes still end at the compound gates.
+  Earlier saves retain their resolved road layout, including saves created before the revision flag.
+
+
+## 2026-12-03 — Castle v4, summon models v2, skill tree V7 (Claude)
+- **Castle v4 (user: "redo the castle for the 4 roads; place the castle merchant accordingly").** Road maps draw
+  `props/v2/castle4.glb`: 4-fold symmetric core with a gatehouse on every road axis (scale 1.0, ramps land on the
+  approach tiles), plus four modules in the diagonal quadrants of the unbuildable compound (smithy, store, watchtower,
+  market) — never on a road. Source `production/units/pipeline/castle4.py`. Maps without `road_net` keep castle2.
+  The castle merchant's stall stands on the market plaza (castle cell + (3, −3), camera-facing quadrant) on maps with
+  castle approaches (roads_rev ≥ 3); older road saves keep their merchant's original physical cell.
+- **Summon models v2 + elemental variants (user: "a fire golem, an electric volcano, if the game can").** Golem,
+  volcano, hive and meteor rock remade in the structure voxel language (`production/units/pipeline/summons_v2.py`,
+  2-voxel cell, same footprints) with fire / ice / electric / poison / water variants. Display only: `vfx.summon_variant`
+  picks `summons/<kind>_<element>.glb` from the element the creating event already carries (lava → fire; a volcano's
+  own lava stays base); missing file → base model. Old GLBs backed up in `_build/summons_v1_backup/`.
+- **Skill tree V7** (round-2 decision, `docs/design/SKILL_TREE_V4.md` §6): trunk + crown/roots, three boughs, tidy
+  radial categories, tapered curved branches; positions only, content unchanged.
+- **VFX per ability** (user: "did you really make every VFX its own?" — no): design `docs/design/vfx/VFX_PER_ABILITY_V1.md`,
+  C2 implements (`work/vfx_abilities`); engine v2 (Neon + C1 review) merged.
+- **Castle town (user, 3 Dec ~14:00: "the buildings around the castle look bad and disconnected; an outer wall, small houses
+  between it and the castle — a castle people live in").** The four loose modules were replaced: an outer curtain wall
+  at 8.8 u from the centre (8 wall segments, 4 corner towers, a town gate over every road — enemies pass under it) and
+  four L-shaped town quarters between the keep and the wall (two rows of plastered houses facing the two roads with
+  flagstone lanes; an outer yard each: market square with the castle merchant, smithy, storehouse + well, watchtower +
+  stable). All inside the unbuildable compound (radius 5 tiles); decor is cleared there. Pieces from
+  `production/units/pipeline/castle4.py`, placement `world_builder._build_castle4`.
+- **Tower price model (progression pass, reversible):** `camps_v2.economy.tower_price = exp 1.18 + split counters`;
+  biome-2 HP stays ×2 (q5: insensitive); the biome-2 wall goes to the bot (Neon `work/bot_fronts`). PROGRESSION_BALANCE §3.4.
+- **UI text sweep (Neon, merged):** 15 real UI fixes (tower name plate, action row, stat rows, wave medallion, resource
+  plaque, tab badges, locked-drag caption on the tip layer, mana fee cost pills, craft label avoidance, graft ring
+  caption, nested Alt tips, trees top bar, relic replace text, pack title, toast width) and a calibrated
+  `tools/ui_text_audit.gd` + `tests/test_ui_text_audit.gd`. Open design question kept for Claude: the top HUD needs
+  1,548 px at 1:1 — at 1440×1080 / portrait the wave plaque overlaps the side bands (compact variant needed).
+
+## 2026-12-03 (afternoon) — loot feel, front markers, N12, static world, bot fronts, VFX v3 (Claude)
+- **VFX v3 (user: "2D VFX in 3D, no shader, assets unused — I want 3D VFX").** C2's per-ability pass rejected; Neon
+  rebuilds every family the Gatekeeper way (`docs/design/vfx/VFX_V3_3D.md`). Fire approved on the GPU (Claude, user
+  agreed: "I liked Fire too"); review rules for all families in `work/vfx_v3/REVIEW_FIRE.md` (no flat crescents lying on
+  the ground, enemies stay readable inside persistent fields, flames hold volume from the diagonal camera, bright red
+  ground splats belong to Blood only).
+- **Loot feel v1 (user: "packs, the boss reward — more looting effect, reward feeling, dopamine")**, binding design
+  `docs/design/LOOT_FEEL_V1.md`: the player opens rare+ pack cards (click → rarity-scaled charge → flip; Space/Enter opens
+  all; 3.2 s idle opens them), rarity sparks / legendary screen wash, best card pre-selected in keep-one packs (a click on
+  any card takes it); bosses drop loot in the world (`scripts/vfx/loot_burst.gd`: pillar, ring, voxel shards in the five
+  loot colours, display only); relic cards charge the same way; payouts count up (`hud._update_live`).
+- **Front markers (user: "where they come from must not be in the top bar; a UI element on the road in the 3D world").**
+  The top-bar gate chips are gone. `scripts/world/front_markers.gd` (owned by the game root, driven by
+  `hud_status.update_director_fronts`): per front road a billboard danger plate (boss cell + skull, never depth-hidden,
+  constant on-screen size) over the road where it leaves the explored area, plus three chevrons on the road that pulse
+  towards the castle. The existing explored-road glow (`world_rt.front_glow`) stays.
+- **N12:** the rune analysis graph is a map — wheel/pinch zoom around the cursor (0.6× fit … 2.5×), drag to pan (left past
+  5 px, middle, right), double-click on empty space refits; the content cannot be lost off-screen.
+- **Static world (user: "the sun, the light and the objects are fixed; no physics should run").** Measured
+  (`docs/research/static_world_perf_2026-12-03.md`): no physics exists on static objects, decor is batched, the frame
+  costs ~5 ms GPU at 1080p/4060 and goes to the real-time lighting stack, not static geometry. Baking static data would
+  save ≤ ~0.5 ms; runtime auto-LOD is rejected (no effect on flat-shaded voxels). Fixed: tree tint moved from MultiMesh
+  per-instance custom data to a per-batch material uniform — GL Compatibility (Intel iGPU) drew those trees black/neon.
+- **Bot front coverage (Neon, merged):** fair-information `is_hostile`, opening front reserve, zero-mana supporter
+  placement, fronts before second attackers; bf_after2 vs bf_before: 18/18 reach biome 2 (same), mean waves 20.7 → 21.7,
+  open-front deaths 12/18 → 0/18, no account state worse. Report `docs/gameplay_v2/reports/BOT_FRONTS_NEON.md`.
+- **Description scan (C2, merged):** only Water G3–G5 texts were stale (hard-coded numbers → `{param}`);
+  `tools/vnext/locale_vnext.py` re-synced with the live locale. Report `docs/gameplay_v2/reports/DESC_SCAN_C2.md`.
+- **Codex batch:** C1 `work/summon_crowd` (crowd MultiMesh tier above the 160-unit visual budget, display only) and C2
+  `work/summon_rework` (golem / hive / volcano / meteor rework for crafting: phase A measure + options → Claude decides →
+  phase B). Ready-made combo recipes (item 3) wait.
+- **Front markers v2 (user: "no marker on the road; one polished UI element whose look follows the wave size, like
+  military ranks; colours from red to black").** One billboard rank badge per front road (2D Factory `hudv3.threat`
+  v1.3): R0 raid (one camp, early attack) → R1 warband (its 3rd+ attack) → R2 two or more camps → R3 a champion (a
+  camp's final attack) → R4 two or more champions; chevrons 1/2/3, then skull(s), crown on R4; red → black; R2+ glow.
+  Rank from the public schedule (`front_markers.rank_for`). The road chevrons are gone.
+- **Baked shadow mode (user: "render the shadows once along the light and play them instead of computing").** Low /
+  medium / high presets: static casters baked once into a ground mask (`scripts/world/baked_shadows.gd`), moving things
+  draw planar shadows (`scripts/planar_shadow_node.gd`), the real-time sun shadow map is off (−1.1…−1.3 ms of ~5.3 ms,
+  `docs/research/static_world_perf_2026-12-03.md`). Ultra keeps real-time shadows (objects shading each other).
+
+## Enemy look and motion v3 (2026-12-03)
+- All enemy models are built in the tower / structure forge language (4-voxel cells, bosses 6; forge materials and baked
+  light; no sub-cell detail) by `production/units/pipeline/enemies_v3.py`; the 2-voxel first pass was rejected.
+- Models stay one rigid mesh (user: "do not split them"); motion is per-kind procedural gaits and deaths (ENEMIES_V3 §6).
+- Enemies draw through per-model MultiMesh batches (`scripts/vfx/enemy_batch.gd`, C1, merged); effects that need their
+  own material (hit flash, frozen, death) borrow a pooled node model.
+
+## Profile reset and level curve (2026-12-04)
+- Main menu → Settings → "Reset profile" (two clicks) wipes the account, run saves, autosaves and the last-run record;
+  settings and game logs stay (`scripts/meta/account.gd` `wipe_profile`).
+- Player level curve is front-loaded: `xp_to_next(L) = round(35 · L^0.25)` (was 3.763 · L): every level is a Grace point,
+  i.e. a new mechanic, so run 1 gives ~3 (level 4), then ~3 per run easing to ~2; the whole tree needs 7,165 XP (data/meta/progression_v1.json).
+- Playtest telemetry rides on the game log switch (default on): `scripts/telemetry.gd`, report `tools/run_log_report.py`.
+
+## World spread v5 and camp kit v6 (2026-12-04)
+- New runs carry `layout_v5` (scripts/world/world_spread.gd): spacing ×1.15 (spacing rules, not map growth), a 4-cell open build ring around the castle,
+  human structures 1–2 cells from a road and facing it, wild ones ≥ 3 cells off-road; the map grows from 64 in 2-cell
+  steps when the content does not fit. Flagless saves are unchanged.
+- The director never sends a rear camp down a road while a camp ahead on it is unfinished.
+- Enemy camps use kit v6 (`production/units/pipeline/camp_v6.py`) and turn into their generated ruins when they fall.
+- Structure introductions are world-anchored panels (ui/structure_tag.gd); enemy / tower intros pause and wait for input.
+
+## Enemies v3 in the game (2026-12-04)
+- Ten new kinds, data-keyed generic behaviours (`scripts/enemy_v3_runtime.gd`: death children, summon pause, death zone,
+  tower slow / stop, first-hit haste, death portal) with Python parity; Agnes / Tobias are constant 2-tile auras
+  (`blessed` / `marching`), strongest-wins. Commanders carry their own names and models. New saves also keep the
+  reserved next army (`wave_armies`).
+- Their cues go through `scripts/vfx/enemy_fx.gd` (display only, called from the runtime).
+
+## Summons wear down (2026-12-04)
+- Golems and hives have one HP pool that decays at `max_hp / (life × summon_decay.stretch)` (stretch 1.6); enemy hits
+  take from the same pool. At 0 a native summon goes and the tower calls it again after 1.5 s; event-born (grafted)
+  units decay the same way and never respawn. Godot ↔ Python parity.
+
+## Koşu v3 (kullanıcı, 6–7 Ara 2026; Claude tasarımı)
+- **Plan:** `docs/design/RUN_V3_MASTER_PLAN.md`, katalogları `docs/design/run_v3/` altında (BALANCE, TREE, ARTIFACTS,
+  EVENTS, MAPS). Kullanıcı kararları K1–K48 orada listeli; çelişen eski kararların önüne geçer, ama yalnız
+  `campaign.run.modifiers.run_v3` taşıyan koşularda. Bayraksız kayıtlar ve testler eski kurallarla kalır.
+- **Kapsam:**
+  - 6 küçük şerit harita (3 normal + 3 boss); kademe + Mühür (PoE 2 tarzı, düşman oyuncuya göre ölçeklenmez).
+  - Harita geçişinde yalnız mana ve taş taşınır; kuleler % 60 söküm, söküm animasyonu.
+  - Yapılar, sis açma ve 4 yollu harita kalkar; sis yalnız çevrede.
+  - Kale olayları (mektup) ve çarşı (8 → 16 satır) + gezgin tüccar ("bir kez al / ticarete aç") + vitrin paketi.
+  - Sıfırdan 45 + 16 eser; bütün yuvalar açık.
+  - İnanç parası + seviye (iki koşu arası en çok 1 yeni mekanik) + dereceli düğümlü tek İnanç Ağacı.
+  - Hesap düzeyinde düşman tanıtımı; dalga bütçeleri × 1,6.
+- **Ertelenenler:** aktif yetenekler (K27), biyomlar ve elemental araziler (K45).
+- **Sayılar:** `data/run_v3.json` (tek ayar dosyası; kullanıcı oynayarak test eder, uzun bot ölçümü yok, K32).
+- **Bayrak:** `game.gd new_runs_v3` gerçek oyunda 2026-12-08'den beri açıktır (`scripts/game.gd`: varsayılan `not --script`); `--script` süreçleri eski akışta kalır, kayıtlar kendi bayrağını taşır.
+- **Model A** sürer: savaşa müdahale yok.
+
+### Koşu v3 — çift dalga kuralı (Claude, 8 Ara 2026)
+- Çift dalga yalnız iki dalganın kampları ayrıysa ve hiçbiri şampiyon (son) saldırısı değilse açılır: normal haritada W1+W2,
+  boss haritasında hiç. Böylece her kamp bir dalgada tek saldırı çözer. Ödül: öldürme manası/taşı, İnanç ve iki dalganın
+  dalga sonu ödülü ×1,25. (MASTER_PLAN §5 "boss W6'da kapalı" bunun özel hâli.)
+- v3 haritalarında keşif yok (K15): şerit baştan açık, gözcü ruhu kapalı; sis yalnız kenarda.
+
+### Koşu v3 — İnanç ağacı v2 ve HUD (Claude, 8 Ara 2026)
+- Ağaç "rün dünya ağacı": rünler taç (yukarı), diğerleri kök (aşağı). Her başlangıç rünü iki dala ayrılır; eksen düğümleri
+  komşu rünlerin birbirine bakan ilk dal düğümlerinden çıkar (Alan: Ateş_K1+Buz_K1, Kontrol: Buz_K2+Su_K1, İletim:
+  Su_K2+Elektrik_K1; Tik Ateş_K2'den, Zincir Elektrik_K2'den) ve iki kilitli rüne çatallanır. Kilitli rünler de iki kısa
+  dal. Düğüm kimlikleri, maliyetler, etkiler değişmedi; yalnız kenarlar/konumlar/ikonlar (`tools/faith_tree_build.py`).
+- v3 HUD: eserler sağ panelde (sol alt kuşak yok); kale mektubu sol üst bildirim; sol üst altıgen İnanç seviyesi; çift dalga
+  Başlat'ın yanında kare.
+- v3 haritalarında merdiven karosu yok.
+
+### Koşu v3 — 9 Ara oyun testi kararları (Claude, 9 Ara 2026)
+- **Tam belge:** `docs/design/run_v3/PLAYTEST_2026-12-09.md` (H1–H25 → D1–D13 arayüz, G1–G7 oynanış, B1–B2 sayılar).
+- **Tek kapatma mekaniği:** her panel/sayfa yalnız sağ üst X + Esc ile kapanır; alt sırada yalnız birincil eylem kalır.
+- **Tüccar:** Kale Tezgâhı (boş yuvalar boş kart), Gezgin Tüccar (kartta "Al" + "Tezgâha ekle", sağ tıkla gizli eylem yok),
+  Sandık (Fabrika sandık sanatı); can yenileme kalktı; takas grid dışına; ürün ipucu = satın alma kartı, öneri satırı yok.
+- **Kale mektupları v2** (`docs/design/run_v3/EVENTS_V2.md`): kısa hikâye, "Yok say" kartı yok (X erteler), her olayda en az
+  2 gerçek seçim, sonuç satırları veriden (bedel/kazanç/kayıp/gecikmeli/olası), gecikmeli etkiler ve devam aşamaları,
+  bazı olaylarda "cevapsız kalırsa" sonucu. Eski "hikâye satırı yok" kararının yerine geçer. Şans yüzdeleri gizli kalır.
+- **İnanç ağacı v3 görünümü:** düğüm tek taş (çerçeve içinde ikinci yuva yok); tür boyut + kenar + kenar içi taş/çivi ile;
+  dereceler "2/5" rozeti; adlar yalnız sığdığı yerde (önem sırasıyla, hiç üst üste binmez); tüccar ve olay kökleri 4'er kısa
+  dallı küme (önceden tek uzun zincir), kökler zikzak; ipucu tam cümle + anahtar kelime + şu an/sonraki değer + bedel +
+  "önce bağlı taş"; koşu sürerken ağaç salt okunur (`FT.run_locked`). Düğüm kimlikleri, bedeller ve etkiler değişmedi;
+  tüccar/olay kümelerinde bazı ön koşullar kısaldı (dallar kökten başlar).
+- **Zorluk:** kademe can ×1,55, sayı ×1,10, harita içi ×1,14, yeni bütçeler, boss haritası 2 kamplı (ön kamp + kale);
+  ekonomi biraz kısıldı. Zehir İzi özyinelemesi (gücün büyük kısmı) hata olarak düzeltilir.
+
+### Koşu v3 — 9 Ara oyun testi 2. tur kararları (Claude, 9 Ara 2026)
+- **Profil = bütün kayıt yuvası** (`scripts/meta/slots.gd`): hesap (İnanç, ağaç, seviye, istatistik), koşu kaydı, otomatik
+  kayıtlar ve son koşu kaydı yuvaya aittir. İlk yuva eski kök dosyaları kullanır (göç yok); diğerleri `user://slots/<id>/`.
+  Hesap içindeki eski "profiller" (Uzmanlık yük düzenleri) v3'te gösterilmez. Script/test süreçleri yuvaları görmez.
+- **v3'te Kutsal Rün Parçası (KRP) yok:** menü plakası, hesap sayfası ve kamp bossu ödülü İnanç dilinde; KRP motoru eski mod için durur.
+- **Menünün sol üstü oyundaki "bekçi" bandıdır** (`ui/meta_keeper.gd`): altıgen madalyonda İnanç seviyesi + kenarında XP; bantta İnanç
+  (+ mekanik hakkı) ve profil. Menü, hesap ve ağaç ekranlarında aynı pikselde sabit; oyunda aynı bant mana + taş gösterir.
+- **Ağaç düğümleri:** altlarında ad yok (ad ipucunda); derece, taşın altındaki yayda boncuklar (alınan = altın); kilit taşı ışınlı 8
+  köşeli yıldız plakası + bölge renginde ışıma, önemli taş 4 köşeli yıldız, mekanik taşı camgöbeği ışıma; ikonlar kırpılmış ve büyük.
+- **Kuleye aynı rün bırakılırsa yerinde birleşir** (aynı rün + derece; aynı ücret, sınır ve aşı kuralı; farklı rün eskisi gibi değiştirilir).
+- **Kale avlusu** (`scripts/castle_court.gd`): kaleye yalnız kale mektubu grupları kanat ekler (EV_M2 tapınak → `castle5_temple`,
+  EV_M4 maden/kan → `castle5_mine`); dünyadaki yapılar (sunak, mağara, POI tezgâhları) kaleye monte edilmez. Gezgin tüccarlar her
+  haritanın başında (1. harita dahil) kale köşkü kurar (`castle5_booth_<tür>`); tıklayınca o tüccar açılır. Yerleşim rastgele
+  değil, kalenin kendi eksenine göre SABİT bir plan (kullanıcı: "rastgele bina atılmış gibi"): kanatlar kalenin iki yanında
+  (0, ±3) kapısı yola dönük, kapı önünden kanatlara taş sokak (2, ±1..3) ve kapıda fener çifti, her kanadın arkasında bir küçük
+  ev (−2, ±3), köşkler yolun iki yanında karşılıklı çarşı sokağı (3/4, ±1). Uymayan yuva (yamaç, su, başka seviye) boş kalır,
+  yerine başka hücre aranmaz. Parçalar `production/units/pipeline/castle5_court.py` (castle5 dili, makbuzlu).
+
+### Rün mekaniği — Zehir ve Su (Claude, 9 Ara 2026; kullanıcı: "iyileştirme azaltması pasif olsun, oraya başka mekanik")
+- **Zehir:** zehirli düşman her derecede daha az iyileşir (heal_supp G1 %20 … G5 %40, zehrin doğal saldırısında). G3 mekaniği
+  **Aşındırma** (`corrosion`, StatusArmorCorrode): taşıdığı hasar-zamanla durumunun her yığını zırhtan `acid_shred` eritir
+  (G3 0,02 / G4 0,025 / G5 0,03; aşı olarak her DoT barındırıcısında çalışır; Godot `enemy.effective_armor` = Python `sim.effective_armor`).
+  Eski `heal_suppression` kimliği `ability_migrations.poison` ile `corrosion`a göçer.
+- **Su:** "Hidrostatik Baş" oyuncuya anlamsızdı → oyuncu dili **Su Basıncı** (iç kimlik `hydrostatic_head` aynı).
+
+### Sandıklar (Claude, 9 Ara 2026 akşam; kullanıcı: "common ile rare aynı paketten çıkmasın", "biraz kumar")
+- Her sandık dar bir nadirlik bandından çeker (kule: küçük common/uncommon, büyük uncommon/rare, mega rare/epic/legendary;
+  eser: küçük common, büyük rare, mega epic/legendary). Derece ayrı tablodan; kule ve rün sandıkları G5'e kadar çıkar ve
+  ağacın derece sınırını aşabilir (kumar). Bandında açık öğe yoksa sandık satılmaz.
+- Eser sandığı tek eserden ucuzdur: fiyat = bandın eser fiyatı × 0,6 / 0,75 / 0,9 (2 / 3 / 4 kart).
+- Açılış: yelpaze dağıtım, kenardan dönen kart, süzülme, üstüne gelince kalkma + eğilme; ölçek hiçbir zaman 1'i aşmaz.
+
+### Tüccarlar v4 (Claude, 9 Ara 2026; kullanıcının tüccar mesajı)
+
+`docs/design/MERCHANTS_V4.md`, uyuşmadığı yerlerde koşu v3 çarşısının (RUN_V3_MASTER_PLAN §6) yerini alır:
+- **Kale tüccarı.**
+  - 8 kale rünü satar. 8'den fazla rün açıksa mektupla kategori seçilir: element ya da çağrı.
+  - 4 kale kulesiyle başlar; her yeni haritada 1 kule eklenir, en çok 8.
+  - Şampiyon sandıkları artık kule, rün ya da eser olur.
+  - Kalede takas yok.
+- **Meslekler:** kule tüccarı, rün tüccarı, dövizci, paketçi, kumarbaz, rahip, demirci. Eser bekçisi kalktı.
+- **Ziyaretçi ve kalede yaşayan tüccar.**
+  - Ziyaretçi bir kez satar, fiyatı ×1,25.
+  - "Kaleye ekle" bütün tüccarı kaleye yerleştirir: tüccar koşu boyunca kalır, her haritada stoğunu yeniler ve kendi
+    olay havuzunu açar.
+  - Kalede 1 yer var; Kale Konağı düğümleri ve Tüccar Dostu eseri yer ekler.
+- **Fiyat.**
+  - Harita içinde düşüş yok; sayaçlar harita başında sıfırlanır.
+  - Tüccar fiyatı ×(1 + 0,12 × (harita − 1)).
+  - Veriden tahmin edilen gelir artışı haritalara göre ×1,27 / 1,57 / 1,93 / 2,82 / 3,37.
+- **Demirci sökmesi.** Seçili kuleyi kayıpsız geri verir: gövde cephaneye, rün çantaya.
+- **Kod:**
+  - `scripts/bazaar_v3.gd`, `data/merchants_v4.json`
+  - olay grubu `merchants`, koşulu `resident`
+  - ağaçta `MERCH_M4`–`M6`; K1/K4/K6 artık `resident_capacity`
+
+## Run v3 düşman canı: tek ölçek (10 Aralık 2026)
+
+- **Hata düzeltildi (uygulandı):** run v3'te düşman canı hem kademe büyümesiyle (`RunV3.hp_mult`, `wave_hp`) hem de
+  klasik tür başına harita üssüyle (`Enemy.scaled_stats`, `map^(harita−1)`: normal 2,2, iri/boss 3,2…) büyüyordu;
+  6. haritada normal ×52, iri ×335 fazladan can. Bulgu: kullanıcının istediği bedava model ajanlarının analitik denge
+  hesabı (`tools/balance_calc/`, `docs/research/BALANCE_CALC_V1.md`); Claude kodda doğruladı. Artık
+  `game.enemy_map_index()` run v3'te 1 döner (kamp/dalga tür çarpanları sürer); klasik koşular değişmez.
+  Test: `test_v3_stats` (2 kontrol).
+- **Uygulandı (kullanıcı, 10 Ara akşam: "önerilerini uygula"):** `tier.hp_growth` 1,55 → 1,35 (`data/run_v3.json`).
+  Hesap aracı v2'ye göre M6D6 talebi 18.642 → 8.138 EHP (−%56); G3 sınırında son dalgalar hâlâ zor (odaklı 6 kule
+  oran 1,97, kalabalık 12 kule 1,17; M1–M4 ≤ 1), G4 erişimiyle odaklı 0,77. Kesin ayar oyun testiyle.
+  Test: `test_run_v3_flow` "tier HP growth 1.35".
+- **Kale kulesi fiyatı tek kaynak (uygulandı, 10 Ara):** koşu v3'te `game.castle_body_price` pazarın fiyatını
+  (`BazaarV3.castle_body_price`, `merchants.v3_castle_body_price`) döndürür; kart, cephane düğmesi ve tahsilat aynı
+  sayıyı okur. Önceden tahsilat eski yollar ekonomisinden geçiyordu (6. haritada 12. gövde: teklif 59, tahsil 37 taş).
+  Kural MERCHANTS_V4: 6 × 1,18^(bu haritada alınan) × nadirlik × derece × harita ölçeği. Klasik koşular değişmedi.
+  Test: `test_v3_stats` (2 kontrol), hesap aracı `paid_body_price` = katalog.
+
+### Trail ikinci tur — Godot portal koordinatları
+
+- **Uygulandı:** iki kamp eğrisi kale önünden aynı yol bölümünü paylaştığında Wanda'nın portalı o bölümden geçen
+  iki koldaki düşmanları da taşıyabilir. Giriş ve çıkış, düşmanın kendi eğrisindeki mesafeye çevrilir.
+  Ayrı bir koldaki portal o kolda kalır. Python referans simülasyonu tek doğrusal rota kullandığı için
+  birleşen yol testi Godot'ta çalışır (`tests/test_v3_seals.gd`).
+
+## Harita cilası: plato tonu ve kıvrılan nehir (10 Aralık 2026, kullanıcı: "map generatoru polish et")
+
+- **Platolar:** yükseltilmiş tepeler (dünya y > 0,5) biyoma göre ayrı bir yayla tonu alır (`biomes_v3.json` `shader.highland_tint`; çayır açık ada çayı, buzul serin, kanyon açık sıcak); aşağı bakan kenarlarda çim dudağı ve ara sıra kıyı taşı (görsel ayrıntı katmanı). Yalnız çizim; kayıtlar değişmez.
+- **Nehir (üretici 2):** `v3_map.gen = 2` olan yeni haritalarda nehir her 4–7 satırda 2–3 karo kıvrılır; `gen` taşımayan kayıtlı haritalar üretici 1 ile aynı haritayı üretir (kayıt kuralı).
+
+## Harita üreticisi 3: yalnız şerit + sapma engelleri (10 Aralık 2026 akşam, kullanıcı)
+
+> "Sisle kaplı alanı generate etmeye gerek yok, bir iki tile yeter; asıl dekorasyonları koy; alttaki kampın yolu üste
+> çıkıp diğer kampın yoluyla birleşip tekrar aşağı iniyor — neden düz gitmediğini açıklamak için oraya orman, yükselti,
+> taş koyalım."
+
+- **Yalnız görünen alan üretilir:** `v3_map.gen ≥ 3` olan haritalarda karolar yalnız şerit + 2 hücre (`map_v3.json`
+  `terrain.gen3.margin`), dekor yalnız şerit + 1 hücrede (başlangıçta açık çerçeve) üretilir. Geri kalanı opak sisin
+  altındadır ve zaten çizilmiyordu. Dış dağlar ve orman bu 1 hücrelik çerçeveye iner (şeridi saran orman kenarı);
+  kullanılmayan dekor bütçesi şerit içine 3 ek koru olarak gider. Kale çevresindeki başlangıç açılım diski gen 3'te
+  uygulanmaz (şeridin dışını, karosu olmayan hücreleri açardı); şerit + 1 zaten açık.
+- **Sapma engelleri:** kamp rotalarındaki her U (bacak, koşu, ters yönde bacak) için yolun düz gideceği çizgi (U'nun
+  ağzı) üzerine engel konur: ağzın 1 satır içinden dışa doğru 3 satır (şerit kenarı ≤ 5 satırsa kenara kadar, dış
+  ormana bağlanır), uzun ağızlarda yalnız ortadaki %70 (6–12 hücre; uçlar kule için açık kalır). %55 orman, %45 ortası
+  taş çıkıntılı orman. Yola, nehre, merdivene 1 hücre boşluk; plato, kale avlusu, kamp çevresi korunur.
+- **Kayıt kuralı:** yeni koşular `gen: 3` alır (`game.v3_map_modifier`); gen 1/2 haritaları birebir aynı üretilir
+  (960 haritada eski üreticiyle `var_to_str` karşılaştırması, fark 0).
+
+## Eser ve İnanç ağacı etki denetimi (11 Aralık 2026, kullanıcı: "gerçekten etki ediyor mu — VFX ve hitbox olarak")
+
+Muse Ember 215 maddeyi (61 v3 eseri + 154 ağaç düğümü) kodda izledi (`tools/effect_items.py`, `tools/effect_review.py`,
+rapor `docs/research/effect_audit_2026-12-11/`): 144 OK, 13 bekleyen düzeltmeyle çözülmüş, 46 zayıf, 7 VFX uyuşmazlığı,
+2 bozuk, 2 etkisiz. Claude doğruladı; kararlar:
+
+- **Tüccar düğümleri** kapıyı gerçekten açar: İnanç koşusunda pazara yalnız ağacın tüccar listesi (+ kule tüccarı) gelir
+  (`bazaar_v3._open_types`; listesi olmayan eski kayıtlar eskisi gibi).
+- **Buz Kırığı** yerel parçalanmanın (buz G4+) erken hâlidir; ikisi üst üste binmez (Godot + Python).
+- **Görünen etki görünür:** alan yarıçapı bonusu alan dairesini de büyütür (`vis_base_r`); kurulum önizleme halkası
+  yerleşik kulenin bütün menzil bonuslarını gösterir; dev böcek ×1,6 boyutta; yanma sıçraması ve av işareti görünür.
+- **Sekme ve delme oyuncu için tek stat:** rün ve gövde sekmesi/delmesi aynı bonusları alır.
+- **Yol boyu akan alanlar da alandır:** alan yarıçapı/süresi eserleri onlara da uygulanır.
+- **"Hasar" kulenin bütün hasarıdır:** hasar çarpanı veren eserler o kulenin zamanla hasarına da uygulanır.
+- **Durum süresi** zamanla hasar, donma ve sersemletme sürelerini de kapsar (yığın sayıları ve eşikler hariç).
+- **Elemental Araziler (EV_M5)** yalnız **Kül Toprağı**'nı açar (MAPS.md §3: yolun 4 karoluk kesiminde zemin alanları
+  ×1,5 süre, yalnız `v3_map.gen ≥ 3` haritalarda); biyoma bağlı elemental araziler sonraki iş (MAPS.md §2.3).
+- Kale tezgâhının yalnız sıradan ürün satması kuraldır, eksiklik değildir.
+
+## İnceleme sonrası açık tasarım kararları (Claude, 11 Aralık 2026)
+
+Codex'in "ürün/tasarım kararı" diye bıraktığı bulgular (`docs/research/game_review_2026-12-10/`):
+
+- **Şampiyon canı (E03):** run v3'te tek kaynak `data/run_v3.json` şampiyon tablosu (× kademe can çarpanı) ve oradaki
+  kale eskortları; eski `boss × 12 × camps_v2` yolu yalnız klasik koşularda kalır. Uygulayan önce/sonra harita başına
+  şampiyon canını raporlar.
+- **Temas hasarı (E06):** v3'ün 10 yeni türünün `contact_dps` değeri en yakın eski arketipten gelir (hızlı → koşucu,
+  iri/kalkanlı → iri, destek/büyücü → normal); golem savunması onları görür.
+- **Yavrular (E11):** bölünen düşmanın çocukları ve nekromant kemikleri mana ödemez (taş zaten 0); ödeme ebeveynin
+  ölümündedir.
+- **Mektup seçimleri (L-09, L-10):** "N taneden birini seç" ve eser kurbanı oyuncuya sorulur; yeni ekran yok,
+  başlangıç eseri seçimindeki kart seçimi (structure_decision) kullanılır. Kurban edilecek eser sahip olunan eserler
+  arasından seçilir.
+- **Lanetli kart (AE-07, TLC-04):** paket/sandık kartındaki lanet görünür: kartın sol üstünde lanet sigili, ödül
+  satırının altında lanetin adı (tek satır, açıklama yok); kart kenarı lanet kırmızısı. Yeni sanat yok, mevcut lanet
+  ikonu ve renk token'ı.
+- **Destekçi rün açıklaması (TXT-02):** destekçiye takılı rün saldırı hasarı göstermez; derlenmiş SupportProgram'ın
+  etkilerini gösterir ("komşu saldırganlara +%X hasar", uzatmalar, verilen durumlar) — aynı ipucu bileşeni.
+- **Mektup eksenleri (TF-04):** tüketicisi olmayan defter eksenleri yeni mekanik icat edilerek bağlanmaz; kartlardan ve
+  veriden çıkarılır. Eski katalog satırı laneti ve simya takası da (v4'te karşılığı yok) emekliye ayrılır.
+- **Sonraki haritada iyileşme (TLC-02):** harita geçişi kaleyi zaten tam cana döndürdüğü için bu seçenek anlamsız;
+  "sonraki harita +2 azami kale canı" olur.
+- **5× hız (TF-06):** run v3'te ağaç düğümü gerektirmez, herkese açık (oynanış ödülü değil, rahatlık).
+- **Kale avlusu (ND-6):** 4 tezgâh yuvası bilinçli; pazar aynı anda 4'ten fazla yerleşik tüccar önermez, fazlası
+  sonraki haritaya kalır.
+- **Ödül penceresi (structure T05):** modal tıklamayı tamamen keser; boşluğa tıklama altındaki dünyaya geçmez.
+- **Gözcü (S04):** gözcü kulesi yalnız klasik/büyük dünyada var (run v3 şeridi baştan açık); değişiklik yok.
+- **Rekor ödemesi (skill T08):** rekor = bu profilin aynı ya da daha yüksek kademede ulaştığı en ileri harita; onu
+  geçen koşu öder.

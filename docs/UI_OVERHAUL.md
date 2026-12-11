@@ -1,4 +1,5 @@
 # UI overhaul in Penpot — plan (2026-11-02, awaiting the user's approval)
+> SUPERSEDED 2026-12-11: Penpot plan of 2026-11-02, awaiting approval at the time. Penpot was retired 2026-11-29 (docs/DECISIONS.md, 29 Nov factory decision; AGENTS.md UI rule). Binding UI art source: tools/asset_factory_2d/ JSON specs. History only.
 
 User request (TODO §AD): a comprehensive Penpot design overhaul for tooltips, the new merchant screens and packs.
 Penpot is used regularly from now on: organised pages, many components, tokens. Loot grade / tier must feel

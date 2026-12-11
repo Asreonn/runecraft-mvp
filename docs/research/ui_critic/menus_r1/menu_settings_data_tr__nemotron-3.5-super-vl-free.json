@@ -1,0 +1,45 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The Ayarlar header uses a repeating row of cyan triangles across the full top edge instead of corner studs plus side pips, sitting in a plain dark bar — it looks like a cheap dotted divider, not carved stone.",
+  "fonts": "Typography is not one system: the RUNECRAFT strip, the Ayarlar panel title, and the Süren koşu panel each use different serif sizes/weights, and the Süren koşu panel adds huge stacked sans numbers (1 / 4 / 810) that clash with the Eczar/Nunito rule.",
+  "padding": "In Settings the gutters between the left nav column and the content column, and the label-to-control distances, are not on the 4px grid; the gap is uneven and undefined.",
+  "empty_space": "A large empty dark band sits below the Profili sıfırla button and between row labels and the right-aligned controls, leaving the bottom-right quadrant of the panel empty.",
+  "dashboard": "Right-aligned controls with wide empty gutters plus the Süren koşu big-number metric block (1 Kale / 4 Kule / 810 Mana) read like a dashboard, not a game.",
+  "stock_controls": "The Otomatik kayıt sayısı dropdown and the Oyun günlüğü ve telemetri and Test sesleri toggles are plain dark OS-style widgets, not carved light-stone buttons."
+ },
+ "flaws": [
+  {
+   "where": "top edge of the Ayarlar settings panel header",
+   "what": "a repeating fence of cyan triangles spans the whole width instead of corner studs plus side pips, making the header look like a cheap dotted divider rather than carved granite",
+   "fix": "delete the repeating mid-edge triangles; keep cyan studs only at the four header corners and single side pips at mid-left and mid-right, with the Ayarlar title centered between them"
+  },
+  {
+   "where": "left sidebar, the DEVAM ET row is gold while the AYARLAR row is grey even though the Ayarlar panel is open",
+   "what": "the primary/gold active state is on the wrong menu item (Devam Et), so the open section is not visually selected; it looks like a broken default control state",
+   "fix": "make the AYARLAR sidebar row the gold primary active state and return DEVAM ET to grey; only the open section may be gold"
+  },
+  {
+   "where": "the Otomatik kayıt sayısı dropdown and the Oyun günlüğü ve telemetri and Test sesleri toggle switches",
+   "what": "plain dark OS-style select dropdown and iOS-style toggles appear instead of carved light-stone buttons, so they look like stock widgets out of place in the stone+rune style",
+   "fix": "replace the dropdown with a carved stone value pill/stepper and the toggles with carved stone switch buttons (gold when on, grey when off) matching the gold primary / red danger button style"
+  },
+  {
+   "where": "right half of the Ayarlar panel, below the Profili sıfırla button and between row labels and right-aligned controls",
+   "what": "large empty dark areas and a wide empty gutter between each label and its control leave the bottom-right quadrant empty and give the panel a dashboard layout",
+   "fix": "give every row label one shared left edge, place each control immediately after its label with a fixed 24–32 px gap on the 4px grid instead of pinning controls to the right edge, and remove or fill the empty bottom band"
+  },
+  {
+   "where": "cross-panel: RUNECRAFT strip, Ayarlar title, section headers, and the Süren koşu panel",
+   "what": "titles use competing serif sizes/weights and the Süren koşu panel adds huge stacked sans numbers (1 / 4 / 810 with Kale / Kule / Mana labels), so there is no single Eczar/Nunito typographic scale",
+   "fix": "set every title (panel header and section headers) in one Eczar serif size and every label/body in one Nunito size; restyle or remove the Süren koşu big-number metric block so it matches the settings panel typography"
+  },
+  {
+   "where": "margins/padding inside the Ayarlar settings panel between the left section-nav column (Oyun…Veri) and the content column",
+   "what": "the gutter and all label-to-control distances are not multiples of the 4px grid and are uneven, so nothing keeps a consistent >=12 px inside borders and rows do not share one clean left edge",
+   "fix": "snap the left nav column and content column to a single 4px grid, set one shared left edge for all section headers and row labels, and keep all inner padding at >=12 px with grid multiples"
+  }
+ ],
+ "top_fix": "Replace the three stock controls (the Otomatik kayıt sayısı dropdown and the two toggles) with carved light-stone buttons/switches in the gold/grey style, and place each one immediately after its row label on the shared left edge instead of pinning it to the right edge."
+}

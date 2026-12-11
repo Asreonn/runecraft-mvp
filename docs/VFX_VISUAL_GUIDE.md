@@ -1,4 +1,5 @@
 # VFX görsel rehberi
+> Heads-up (2026-12-11): element table gained the Wind row from `data/vfx_styles_v1.json`; the depth ×0,72 fading note in §Kompozisyon is superseded by RuneKit pressure scaling (DECISIONS) — read intensities from the data file, not the old coefficients.
 
 Hedef: aydınlık, sıcak, stilize düşük poligon dünyada okunur, kısa ve tatmin edici büyü efektleri
 (Gabriel Aguiar tarzı katmanlama), her yerde neon parlaması değil. Çevre sakin, oynanış öğeleri en doygun öğeler
@@ -29,6 +30,7 @@ Parlak gündüz zemininde yalnız additive (toplamalı) beyazımsı katmanlar be
 | Mana/arcane | temiz rün | spiral | yörünge parıltılı küre, burgu uçuş, rün izi | rün glifi | rün çemberi |
 | Meteor | ağır darbe | düşüş | kaya + iz + **iniş uyarısı** | — | kabuk, çatlak, kavrulma, moloz, toz |
 | Volkan/lav | sıcak, ağır | fışkırma | lav topu + kor | kor, duman | lav sıçraması |
+| Rüzgâr | savrulan çizgi, burgu | hızlı, yanal | gerilmiş küre baş + sis izi | kesik rüzgâr çizgisi | burgu halkası |
 
 ## Kompozisyon ve öncelik
 

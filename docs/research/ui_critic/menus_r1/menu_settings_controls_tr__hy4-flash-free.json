@@ -1,0 +1,55 @@
+{
+ "score": 6,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Top-left currency/profile strip (x24–564, y20–68) is a flat blue-grey metal bevel with no cyan rune channel or corner studs; content stops at x=368 leaving ~196px dead, and the coin '1' sits ~4px off the KRP divider.",
+  "fonts": "Eczar serif is used for the 17 settings row labels and the '1/4/810' stat values where the rule reserves it for titles; the run panel mixes 32px serif values, 12px serif labels and a 13px grey serif timestamp in one 90px band.",
+  "padding": "Main-menu buttons x88–440 in a panel x66–486 give a 22px left inset vs 46px right; in Settings the tab list ends at y540 while 'Varsayılanlara dön' is pinned at y808, leaving a 268px vertical void.",
+  "empty_space": "~230×268px empty dark rectangle under 'Veri' in the settings panel, plus three panels crowded onto one screen because the settings overlay dims but does not hide the main menu and run panels.",
+  "dashboard": "17 bindings rendered as a two-column label-plus-capsule spreadsheet with a vertical tab list, ruled section heads, a save timestamp and two footer buttons — reads as a config form, not a game screen.",
+  "stock_controls": "Every keybinding value (W, S, A, D, Q, E, Home, Alt, N, 1, 2, 3, 5, C, B, Tab, Esc) is a flat grey rounded rect with a 1px border, no bevel, no rune, no carved stone; 'Home' and 'Alt' are additionally muted grey, so the controls disagree with each other."
+ },
+ "flaws": [
+  {
+   "where": "Settings panel edges (left x≈444, right x≈1482) against the main-menu panel (right edge x≈486) and the 'Süren koşu' panel (left edge x≈1410)",
+   "what": "Two overlaps: ~42px of the main menu's right border is covered, and ~72px of the run panel is hidden, taking its left cyan corner stud, side pip and the '1/Kate' stat with it. Directly violates 'nothing overlaps'.",
+   "fix": "Make settings a true modal: set the main-menu and 'Süren koşu' panels to hidden while it is open, so the settings frame is the only panel and keeps its 12px internal inset."
+  },
+  {
+   "where": "All 17 keybinding values in KAMERA, OYNANIŞ and PANELLER (x955–1078 and x1326–1452)",
+   "what": "Flat grey 1px-border rounded rectangles with no bevel, rune or stone texture are stock widgets; 'Home' and 'Alt' use a darker muted fill than the other keys, so the component is inconsistent within one column.",
+   "fix": "Replace with one carved light-stone keycap component: 124×38px, #B9C0C7 fill, 2px #F2F6F8 top bevel, 2px #6E767E bottom shade, 14px Nunito 700 in #151820 centred; apply identically to all 17 values including Home and Alt."
+  },
+  {
+   "where": "Lower-left of the settings panel under the 'Veri' tab (x470–700, y540–808)",
+   "what": "A ~230×268px empty dark region: the five tabs end at y540 but 'Varsayılanlara dön' is pinned at y808, so the tab column fills only about 40% of the panel height.",
+   "fix": "Stretch the five tabs from 40px to 78px tall with 8px gaps (5×78 + 4×8 = 422px) to span y270–708, and move both footer buttons to y720 with a 12px bottom inset, cutting panel height from 630px to 528px."
+  },
+  {
+   "where": "Top-left currency/profile header bar (x24–564, y20–68)",
+   "what": "Flat blue-grey metal strip with a 1px bevel, missing the cyan rune channel, corner studs and carved stone used by every other panel; content ends at x=368 leaving ~196px of dead bar and the coin '1' is ~4px from the KRP divider.",
+   "fix": "Rebuild as a 356×44px dark granite slab (#151820) at x=24–380 with a 2px cyan #3ED7E8 rune channel along the top edge, 6px cyan corner studs, 12px inner padding and 12px dividers around the coin."
+  },
+  {
+   "where": "Settings row labels ('Kamera yukarı' … 'İncele (basılı tut)', x733–900) and the stat values '1/4/810' in the 'Süren koşu' panel",
+   "what": "Both use a serif face although the spec says Eczar for titles only and Nunito for everything else; the run panel then stacks 32px serif values, 12px serif labels and a 13px grey serif timestamp inside one 90px band.",
+   "fix": "Set all 17 row labels, the stat labels and the keycap glyphs to Nunito 16px/600; keep Eczar 24px/700 only for 'Ayarlar' and 'Süren koşu'; set stat values to Nunito 28px/800."
+  },
+  {
+   "where": "Bottom of the 'Süren koşu' panel, line 'Kayıt 2026-12-06 03.55' (y≈845)",
+   "what": "13px grey (~#7A7A7A) on near-black is unreadable, and it is helper text that breaks the rule 'a panel is its title plus the decision' — the panel already has its decision, the 'Devam Et' button.",
+   "fix": "Delete the timestamp row entirely and reduce the run panel height by 24px, leaving only 'Süren koşu', 'Harita 1 · Dalga 12', the three stats and 'Devam Et'."
+  },
+  {
+   "where": "'Süren koşu' panel: title (y≈653, 20px), subline 'Harita 1 · Dalga 12' (y≈692, 24px) and the '810' stat (y≈760, 32px)",
+   "what": "Hierarchy inversion: the subline and a numeric value are larger than the panel's own title; likewise 'Ayarlar' is 24px in a 1038px header band while its section heads are 14px.",
+   "fix": "Set panel titles to Eczar 22px/700, the map/wave subline to Nunito 14px/600 and numeric values to Nunito 20px/800 so no body value exceeds its title."
+  },
+  {
+   "where": "Main-menu button stack (x88–440) inside the left panel (x66–486)",
+   "what": "22px left inset versus 46px right inset: the button column is 12px off-centre, and the gold 'DEVAM ET' bar and its right pip stop 46px short of the border while the buttons touch a 22px margin on the left.",
+   "fix": "Extend all eight menu buttons to x88–464 (22px inset on both sides), or shrink the panel to x66–462, preserving at least the required 12px border inset."
+  }
+ ],
+ "top_fix": "Rebuild the settings screen as a single modal: hide the main-menu and 'Süren koşu' panels while it is open, shrink the settings frame to y=226–772, stretch the five tabs to 78px and lift the footer to y=720 — one construction pass removes both overlaps and the 230×268px void."
+}

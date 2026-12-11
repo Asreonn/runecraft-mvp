@@ -1,0 +1,50 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The top-edge cyan rune channel is a thin dead line and the centered Ayarlar title is flat white Eczar about 34px tall, unbound to the channel, so the header reads as a cheap default window bar.",
+  "fonts": "Three unlabeled type sizes compete: Eczar all-caps section headers about 20pt, Nunito row labels about 18pt, and Nunito nav-button labels about 20pt with no shared scale.",
+  "padding": "Settings rows share no single label column: labels start at x728px while sliders start at x1038px and the right-edge 100 percent pills end near x1425px, so gutters and padding vary per row.",
+  "empty_space": "About 160px by 540px of dark granite sits empty in the lower right of the panel below the two SECENEKLER rows down to the bottom buttons at about y780.",
+  "dashboard": "The label-left slider-right percent-far-right two-column grid reads as a generic settings dashboard, not diegetic fantasy UI.",
+  "stock_controls": "The five sliders are flat yellow bars with default round knobs and Sesi kapat is a stock toggle switch; none use the light-stone carved gold-primary component style."
+ },
+ "flaws": [
+  {
+   "where": "Panel header, centered title Ayarlar on the top edge",
+   "what": "The title is flat white Eczar about 34px tall floating in the dark band above the cyan rune channel; it does not sit in a carved light-stone block and is too large for the panel, so the header looks cheap and the title too big.",
+   "fix": "Set the title to Eczar 22pt white inside a centered light-stone carved pill 260px by 44px, flush against the cyan top channel with 24px top padding; remove the standalone centered text."
+  },
+  {
+   "where": "Right column, section headers SES DÜZEYI and SECENEKLER versus row labels",
+   "what": "Section headers use Eczar all-caps about 20pt while row labels Ana ses through Ortam sesi use Nunito about 18pt and left nav buttons use Nunito about 20pt: three different sizes for same-level text, no type scale, fonts inconsistent.",
+   "fix": "Apply one scale: titles Eczar 24pt, section headers Eczar 18pt all-caps letter-spaced 120, row labels Nunito 18pt, value pills Nunito 16pt, identical on left nav and right column."
+  },
+  {
+   "where": "Settings panel, right column slider rows",
+   "what": "Rows share no single left edge: labels begin at x728px, slider tracks begin at x1038px, and the 100 percent value pills end near x1425px against the panel border at x1462px, so gutters and padding vary per row.",
+   "fix": "Lock label left edge at x728px, slider start at x1020px, slider end at x1340px, value pill right edge at panel inner right minus 16px x1446px, identical for all five rows."
+  },
+  {
+   "where": "Lower-right quadrant of the settings panel below SECENEKLER",
+   "what": "After the toggle at about y600 and the second slider at about y648, roughly 160px by 540px of dark granite sits empty down to the bottom buttons at about y780: a large empty area.",
+   "fix": "Cut panel height by about 110px so the bottom edge is y725 and anchor both bottom buttons at y690 to y730 with 24px bottom padding so no empty band remains."
+  },
+  {
+   "where": "Entire settings panel layout",
+   "what": "The two-column label left slider right percent far-right grid reads as a settings dashboard, a generic asset-store menu at about score 5, not a game UI, with no rune-channel or carved-stone integration.",
+   "fix": "Rebuild as a rune-channel console: slider tracks become light-stone carved bars 36px tall by 320px wide with cyan rune fill that grows with value, and each 100 percent becomes a small light-stone pill; reserve gold primary and red danger for action buttons only."
+  },
+  {
+   "where": "Five volume sliders and the Sesi kapat toggle",
+   "what": "Sliders are flat yellow bars with default round knob handles and the toggle is a stock on-off switch, so they look like plain default engine controls out of place beside the light-stone carved buttons.",
+   "fix": "Replace each slider with a carved light-stone track 36px by 320px, cyan rune fill, carved stone knob 28px; replace the toggle with a carved light-stone switch 52px by 28px with a cyan-lit knob."
+  },
+  {
+   "where": "Left nav buttons versus right column top row edge",
+   "what": "The nav first button Oyun at about y268 to y307 and the right column first header SES DÜZEYI at about y264 do not share one top row edge, and the vertical divider at x712 splits the panel asymmetrically.",
+   "fix": "Align the nav column top and the right column first header to a single top edge y260 with 24px top padding, and set the divider at fixed x712 with 24px gutters on both sides."
+  }
+ ],
+ "top_fix": "Replace the five flat sliders and the stock Sesi kapat toggle with carved light-stone rune-channel controls: 36px-tall by 320px-wide tracks, cyan rune fill that grows with value, 28px stone knobs, and a 52px by 28px carved switch with a cyan-lit knob."
+}

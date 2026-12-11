@@ -1,0 +1,70 @@
+{
+ "score": 6,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Confirmed: 'Ayarlar' is ~28px Eczar sitting directly on a channel of ~12 identical Y-runes, while OYNANIŞ/KAMERA are 13px grey at x=765. Drop the title to 22px Eczar in a solid 48px granite plaque at y=226-274 with only 3 runes at each channel end; raise section headers to 16px Eczar #E8B84B.",
+  "fonts": "Three families in one panel: Eczar on 'Ayarlar'/OYNANIŞ/KAMERA, a different serif on category and row labels, and a mono-like face on the '1.00x' readout; row labels are 13px at 1920x1080. Keep Eczar only on the title and two section headers; set every button label, row label and value to Nunito 18px semibold.",
+  "padding": "The slider track ends at x=1385 while every toggle and the dropdown end at x=1452 (67px jog), and the '1.00x' value sits another 29px past the track; section headers are indented 30px from row labels. Terminate all controls at x=1452 and set '1.00x' inside the knob.",
+  "empty_space": "250px of empty granite in the left rail from y=530 to y=780, plus ~100px between the last row (y=680) and the button band (y=780). Cut panel height from 604px to 500px, lift the button band to y=680, and increase row pitch from 50px to 62px.",
+  "dashboard": "Seven evenly spaced label-left/control-right rows on a 50px pitch behind a 1px divider at x=710 form a settings form, not a game panel. Replace the divider with a 12px carved mullion carrying 3 cyan rune inlays and group rows into carved cards of 2-3 settings.",
+  "stock_controls": "The 'Türkçe' dropdown is a flat dark rounded rectangle with a white chevron and the camera slider is a 14px browser-style range with a silver knob. Rebuild both as carved light-stone with a 2px gold #E8B84B border and gold gem handles."
+ },
+ "flaws": [
+  {
+   "where": "Language ('Dil') row, right column of settings panel, x=1115-1452 y=308-341",
+   "what": "The 'Türkçe' control is a stock HTML-style <select>: flat dark fill, 4px rounded corners, white down chevron, no bevel, no studs, no gold border. It shares zero visual vocabulary with the carved buttons around it.",
+   "fix": "Replace with a 40px-tall carved light-stone button (#B9C6C9 fill, 2px #E8B84B border, 4px corner radius), 'Türkçe' in Nunito 18px #2B2B2B, and a 12px gold diamond chevron at x=1430."
+  },
+  {
+   "where": "Camera speed ('Kamera hızı') row, x=1046-1452 y=562-578",
+   "what": "A 14px-tall dark track with a hairline yellow fill and a silver diamond knob reads as a default web range input. The gold fill stops at x=1165, leaving 220px of unused dark groove for a control with only three useful stops.",
+   "fix": "Rebuild as a 24px-tall carved granite groove with a 2px inset gold border, a 22px gold gem handle, and engraved ticks 0.5×/1×/2× at 25%/50%/100% of the track."
+  },
+  {
+   "where": "Right control column across all rows, x=1385-1452",
+   "what": "Rows share the label edge x=735 but not the control edge: dropdown and toggles terminate at x=1452, the slider track at x=1385, and the '1.00x' readout ends at x=1452 after a 29px gap from the knob. That is a 67px jog in one column.",
+   "fix": "Extend the slider track to x=1452 and place '1.00×' in Nunito 18px gold left-aligned at x=1390 inside the track, so every row's control terminates on the same x=1452 line."
+  },
+  {
+   "where": "Left rail of settings panel below 'Veri', x=470-680 y=530-780",
+   "what": "250px of empty dark granite. The five category buttons end at y=528; the only other left-rail element, 'Varsayılanlara dön', starts at y=780. This is the largest void in the panel.",
+   "fix": "Move 'Varsayılanlara dön' to y=560 directly under the category list, and cut the panel bottom edge from y=842 to y=738 so the rail no longer extends past its content."
+  },
+  {
+   "where": "Right column below 'Kamera efektleri', x=735-1452 y=680-780",
+   "what": "100px of dead space between the last setting row at y=668 and the button band at y=780, with no separator or grouping occupying it.",
+   "fix": "Increase row pitch from 50px to 62px (rows at y=322, 384, 446, 508, 570, 632, 694) so the last row lands at y=694, then set the button band top to y=716."
+  },
+  {
+   "where": "'Varsayılanlara dön' button, bottom-left of settings panel, x=470-680 y=780-822",
+   "what": "A destructive reset action is styled as a neutral light-stone button identical to the inactive category buttons. The design language reserves red for danger, but the button gives no warning of consequence.",
+   "fix": "Use a 2px #C0392B border, red corner studs, and 'Varsayılanlara dön' in Nunito 18px #C0392B on #D9D2C4 stone."
+  },
+  {
+   "where": "Panel top band: cyan rune channel and 'Ayarlar' title, y=240-262",
+   "what": "The ~28px Eczar title sits on a channel carrying ~12 identical Y glyphs, so the title is read as part of an ornament strip rather than a heading; OYNANIŞ/KAMERA at 13px grey below it are visually dominated.",
+   "fix": "Set 'Ayarlar' to 22px Eczar inside a solid 48px granite plaque at y=226-274, reduce the channel to 3 runes at each end only, and set section headers to 16px Eczar #E8B84B."
+  },
+  {
+   "where": "All text in the settings panel, x=470-1452",
+   "what": "Eczar on the title and section headers, a separate serif on category buttons and row labels, and a mono-like face on '1.00x': three families where the spec allows two. Row labels 'Dil'/'Hasar sayıları' at 13px fail readability at 1920x1080 beside 18px button labels.",
+   "fix": "Restrict Eczar to 'Ayarlar' plus the two section headers; set all button labels, row labels and values to Nunito 18px semibold, with the value in gold #E8B84B."
+  },
+  {
+   "where": "Inactive category buttons 'Görüntü'/'Ses'/'Kontroller'/'Veri', x=470-680 y=330-528",
+   "what": "Flat grey-blue rounded rectangles with a faint dot texture and no corner studs, stacked 12px below the active 'Oyun' button, which is carved gold with studs. Two component families sit in one 5-item list.",
+   "fix": "Apply the same carved bevel and four cyan corner studs to all five buttons: inactive #B9C6C9 fill with #2B2B2B text, active #E8B84B fill with #2B2B2B text, all Nunito 18px."
+  },
+  {
+   "where": "Vertical separator between category rail and settings rows, x=710 y=280-760",
+   "what": "A continuous 1px grey rule is a dashboard sidebar convention and stops 20px short of the button band, leaving a dangling line in an otherwise rune-decorated frame.",
+   "fix": "Replace with a 12px-wide carved granite mullion containing three 8px cyan rune inlays at y=300, 540 and 780, running the full panel height."
+  },
+  {
+   "where": "Bottom-center tutorial toast over the dimmed world, x=708-1218 y=980-1050",
+   "what": "A two-sentence paragraph of helper text is displayed while a modal settings panel is open, violating the no-helper-text rule and drawing attention away from the panel decision.",
+   "fix": "Reduce to a single 40px-tall chip reading '1. dalga yaklaşıyor' in Nunito 18px gold on granite at y=990, and move the right-click and mana hints into the Kontroller tab."
+  }
+ ],
+ "top_fix": "Rebuild the 'Türkçe' dropdown and the camera-speed slider as carved light-stone/gold components and terminate all controls at x=1452 with row labels at x=735; those two widgets and the 67px control-edge jog are what make the panel read as a stock dashboard."
+}

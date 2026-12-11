@@ -1,0 +1,166 @@
+[
+  {
+    "batch": "phase1_series",
+    "series_seed": 91129,
+    "spending": "economy",
+    "tier": "advanced",
+    "policy": "adaptive_generalist",
+    "variant": "default",
+    "runs": 5,
+    "map_reach": {
+      "2": 5
+    },
+    "campaign_clears": 0,
+    "xp_total": 800,
+    "xp_median": 160,
+    "grace_earned": 6,
+    "hrp_earned": 10,
+    "level_end": 7,
+    "rune_grade_cap_end": 3,
+    "body_grade_cap_end": 3,
+    "world_after_run_one_changes": false,
+    "checkpoint": {
+      "1": {
+        "biome": 2,
+        "global_clears": 19,
+        "xp": 160,
+        "level": 3,
+        "stagnation": 0
+      },
+      "3": {
+        "biome": 2,
+        "global_clears": 19,
+        "xp": 160,
+        "level": 5,
+        "stagnation": 2
+      },
+      "5": {
+        "biome": 2,
+        "global_clears": 19,
+        "xp": 160,
+        "level": 7,
+        "stagnation": 4
+      }
+    },
+    "longest_stagnation": 4,
+    "xp_per_gameplay_hour": 991.25,
+    "xp_per_wall_hour": 18439.17,
+    "wall_seconds": 156.19
+  },
+  {
+    "batch": "phase1_series",
+    "series_seed": 91129,
+    "spending": "economy",
+    "tier": "advanced",
+    "policy": "deliberate_loss",
+    "variant": "default",
+    "runs": 1,
+    "map_reach": {
+      "1": 1
+    },
+    "campaign_clears": 0,
+    "xp_total": 2,
+    "xp_median": 2,
+    "grace_earned": 0,
+    "hrp_earned": 0,
+    "level_end": 1,
+    "rune_grade_cap_end": 3,
+    "body_grade_cap_end": 3,
+    "world_after_run_one_changes": false,
+    "checkpoint": {
+      "1": {
+        "biome": 1,
+        "global_clears": 4,
+        "xp": 2,
+        "level": 1,
+        "stagnation": 0
+      }
+    },
+    "longest_stagnation": 0,
+    "xp_per_gameplay_hour": 74.81,
+    "xp_per_wall_hour": 1412.65,
+    "wall_seconds": 5.1
+  },
+  {
+    "batch": "phase1_series",
+    "series_seed": 91129,
+    "spending": "families",
+    "tier": "advanced",
+    "policy": "adaptive_generalist",
+    "variant": "default",
+    "runs": 5,
+    "map_reach": {
+      "2": 5
+    },
+    "campaign_clears": 0,
+    "xp_total": 825,
+    "xp_median": 163,
+    "grace_earned": 6,
+    "hrp_earned": 8,
+    "level_end": 7,
+    "rune_grade_cap_end": 3,
+    "body_grade_cap_end": 3,
+    "world_after_run_one_changes": false,
+    "checkpoint": {
+      "1": {
+        "biome": 2,
+        "global_clears": 19,
+        "xp": 160,
+        "level": 3,
+        "stagnation": 0
+      },
+      "3": {
+        "biome": 2,
+        "global_clears": 19,
+        "xp": 163,
+        "level": 5,
+        "stagnation": 1
+      },
+      "5": {
+        "biome": 2,
+        "global_clears": 19,
+        "xp": 163,
+        "level": 7,
+        "stagnation": 3
+      }
+    },
+    "longest_stagnation": 3,
+    "xp_per_gameplay_hour": 1026.58,
+    "xp_per_wall_hour": 18131.62,
+    "wall_seconds": 163.8
+  },
+  {
+    "batch": "phase1_series",
+    "series_seed": 91129,
+    "spending": "families",
+    "tier": "advanced",
+    "policy": "deliberate_loss",
+    "variant": "default",
+    "runs": 1,
+    "map_reach": {
+      "1": 1
+    },
+    "campaign_clears": 0,
+    "xp_total": 2,
+    "xp_median": 2,
+    "grace_earned": 0,
+    "hrp_earned": 0,
+    "level_end": 1,
+    "rune_grade_cap_end": 3,
+    "body_grade_cap_end": 3,
+    "world_after_run_one_changes": false,
+    "checkpoint": {
+      "1": {
+        "biome": 1,
+        "global_clears": 4,
+        "xp": 2,
+        "level": 1,
+        "stagnation": 0
+      }
+    },
+    "longest_stagnation": 0,
+    "xp_per_gameplay_hour": 74.81,
+    "xp_per_wall_hour": 1367.56,
+    "wall_seconds": 5.26
+  }
+]

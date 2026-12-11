@@ -1,0 +1,8 @@
+batch,input,tables
+phase1_series,/home/asreonn/uwu/Scripts/games/godot/project-TD/work/progression_sim/repo/tests/artifacts/progression/phase1_series,"{""persistent"":12}"
+phase1_pairs,/home/asreonn/uwu/Scripts/games/godot/project-TD/work/progression_sim/repo/tests/artifacts/progression/phase1_pairs,"{""matrix"":12}"
+phase1_tiers,/home/asreonn/uwu/Scripts/games/godot/project-TD/work/progression_sim/repo/tests/artifacts/progression/phase1_tiers,"{""matrix"":6}"
+phase1_overlay,/home/asreonn/uwu/Scripts/games/godot/project-TD/work/progression_sim/repo/tests/artifacts/progression/phase1_overlay,"{""matrix"":2}"
+diagnostic_cases,/home/asreonn/uwu/Scripts/games/godot/project-TD/work/progression_sim/repo/tests/artifacts/progression/diagnostic_cases,"{""diagnostic"":6}"
+concentrated_retest,/home/asreonn/uwu/Scripts/games/godot/project-TD/work/progression_sim/repo/tests/artifacts/progression/concentrated_retest,"{""diagnostic"":1}"
+artifact_retest,/home/asreonn/uwu/Scripts/games/godot/project-TD/work/progression_sim/repo/tests/artifacts/progression/artifact_retest,"{""diagnostic"":2}"

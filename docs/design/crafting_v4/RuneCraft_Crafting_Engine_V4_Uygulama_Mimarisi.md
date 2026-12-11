@@ -1,4 +1,5 @@
 # RuneCraft — Crafting Engine V4
+> **SUPERSEDED IN PART:** V4 modes are implemented (`scripts/rune_modes.gd`); the "kodlanmış/oyunda doğrulanmış değildir" status below is stale. K-V4-09 amended 24 Nov for status ops (DECISIONS). Poison G3 rows renamed to corrosion 9 Dec. Historical QA rows below are not silently rewritten.
 ## Veri odaklı, genişletilebilir ve rün çiftlerine özel koşul içermeyen mekanik füzyon motoru
 
 **Belge türü:** Uygulama mimarisi, karar sözleşmesi, göç ve doğrulama planı  

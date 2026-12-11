@@ -1,0 +1,65 @@
+{
+ "score": 6,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "still present — the DURAKLATILDI title row starts ~6 px from the panel border (12 px minimum) and ~12 px left of the button column edge at x=727, so row 1 breaks both the inset and the shared-left-edge rules",
+  "fonts": "still present — Eczar serif on 'Zanaat', 'Tüccar' and 'Dalga başlat', Nunito on 'Devam et', 'Ayarlar' and the 120/24 counters; two families swapped at the same optical size with no rule",
+  "padding": "still present — 43 px of dead granite under the 'Ana menü'/'Çıkış' row vs 19 px between rows; top-centre panel has 24 px left padding and ~322 px right padding",
+  "empty_space": "still present — the right ~45 % of the top-centre speed panel (x≈985 to x≈1307) is empty, and the pause panel's bottom band is empty",
+  "dashboard": "still present — three detached chips across the top read as an analytics toolbar, and the bar-chart button at bottom-left seals it",
+  "stock_controls": "still present — the 1x/2x/3x/5x speed buttons are flat light-grey rounded-rect widgets, and the ≡ button top-right is a plain default square"
+ },
+ "flaws": [
+  {
+   "where": "title row of the pause panel ('DURAKLATILDI')",
+   "what": "left rune ornament begins ≈6 px inside the panel border and ≈12 px left of the button edge at x=727 — violates the 12 px inset and the shared left edge; the title row is on a different grid than the five buttons below it",
+   "fix": "place the title block's left edge at x=727 (18 px inset, same as the buttons) with a 16 px ornament, title text 20 px Eczar caps"
+  },
+  {
+   "where": "rune flanks of the pause title",
+   "what": "left flank is one glyph + diamond, right flank is two glyphs + diamond, so the title sits ~20 px left of the panel centre line (x=961)",
+   "fix": "mirror exactly: one 14 px 'Y' glyph + 6 px diamond with a 10 px gap on each side, title optically centred at x=961"
+  },
+  {
+   "where": "bottom band of the pause panel, below 'Ana menü'/'Çıkış'",
+   "what": "43 px of empty granite between the last row and the border while rows are spaced 19 px — the asymmetry reads as a layout bug and inflates the dialog",
+   "fix": "reduce panel height by 24 px so the bottom inset equals the 19 px row gap, keeping top inset at 19 px"
+  },
+  {
+   "where": "top-centre speed panel",
+   "what": "content stops at x≈985 but the panel runs to x≈1307 — ~320 px (45 %) of the panel is empty, with 24 px left padding against ~322 px right padding",
+   "fix": "shrink the panel to x=613→1009 (24 px padding both sides) or move the wave hexagon to x=1259 so the panel is content plus 24 px on each end"
+  },
+  {
+   "where": "1x/2x/3x/5x speed buttons in the top-centre panel",
+   "what": "flat light-grey rounded rects with ~8 px radius and a default widget border, sitting inside a chamfered stone panel — the stock-control problem the user flagged",
+   "fix": "replace with the stone chip component: 44x36 px, 3 px radius, #2a2f3a fill with 1 px #3a4150 stroke, active chip #f2c14e fill with #1c1a17 label"
+  },
+  {
+   "where": "≡ button at the far right of the top-right panel",
+   "what": "plain rounded square with three grey lines, no stone fill and no cyan studs — an engine-default control next to custom chips",
+   "fix": "reuse the 44x44 stone button with cyan corner studs and #d8e6f0 strokes at 2 px, or delete it since the pause panel already exposes 'Ana menü'"
+  },
+  {
+   "where": "bottom-left corner widgets",
+   "what": "a 28 px red chevron floating ~8 px above a 44 px bar-chart button, both off the 4 px grid and unlabelled; the chart glyph is what makes the HUD read as a dashboard",
+   "fix": "merge into one 44x44 stone button anchored at x=24, y=1012 with a rune glyph, and delete the chevron"
+  },
+  {
+   "where": "bottom hint bar ('1. dalga yaklaşıyor — tüccardan kule al ve rün tak…')",
+   "what": "two lines of explainer copy in a 516 px panel — helper text is banned by the panel rules, and it competes with the pause dialog for attention",
+   "fix": "delete the bar; show a single-line gold tooltip on the 'Dalga başlat' button for wave 1 only, max 40 chars"
+  },
+  {
+   "where": "label alignment inside the pause panel",
+   "what": "the title is left-aligned while all five button labels are centred, so there is no shared label column — labels in the two-column rows start at different x positions row to row",
+   "fix": "left-align every button label 16 px inside its button (x=743 for the full-width rows) and put the title on that same axis"
+  },
+  {
+   "where": "font assignment across the screen",
+   "what": "Eczar serif on 'Zanaat', 'Tüccar' and 'Dalga başlat' versus Nunito on 'Devam et', 'Ayarlar' and the 120/24 counters, all at similar optical sizes — the inconsistency the user reported is unresolved",
+   "fix": "restrict Eczar to panel titles in 20 px caps; set every control label to Nunito 700 at 18 px and every counter to Nunito 700 at 16 px"
+  }
+ ],
+ "top_fix": "Rebuild the top-centre speed panel: cut it to x=613→1009 (24 px padding each end) and swap the grey 1x–5x widgets for 44x36 stone chips with a #f2c14e active state — that single change removes the largest empty area and the last stock controls on screen."
+}

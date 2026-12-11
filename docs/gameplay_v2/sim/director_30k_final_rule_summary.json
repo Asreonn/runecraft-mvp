@@ -1,0 +1,481 @@
+{
+	"campaign_duration_with_retries": {
+		"duration": {
+			"max": 46,
+			"median": 46,
+			"min": 46,
+			"p10": 46,
+			"p95": 46
+		},
+		"retry_histogram": {
+			"0": 10000
+		},
+		"routed_histogram": {
+			"0": 20,
+			"1": 169,
+			"2": 525,
+			"3": 1127,
+			"4": 1647,
+			"5": 2004,
+			"6": 1706,
+			"7": 1292,
+			"8": 803,
+			"9": 415,
+			"10": 185,
+			"11": 75,
+			"12": 23,
+			"13": 8,
+			"14": 1
+		},
+		"wave_histogram": {
+			"46": 10000
+		}
+	},
+	"maps": [
+		{
+			"active_fronts_by_wave": {
+				"1": {
+					"1": 10000
+				},
+				"2": {
+					"1": 10000
+				},
+				"3": {
+					"1": 8273,
+					"2": 1727
+				},
+				"4": {
+					"1": 7000,
+					"2": 3000
+				},
+				"5": {
+					"1": 6254,
+					"2": 3746
+				},
+				"6": {
+					"1": 4987,
+					"2": 5013
+				},
+				"7": {
+					"1": 3756,
+					"2": 6244
+				},
+				"8": {
+					"1": 2793,
+					"2": 7207
+				},
+				"9": {
+					"1": 2107,
+					"2": 7893
+				},
+				"10": {
+					"1": 1608,
+					"2": 8392
+				},
+				"11": {
+					"1": 1526,
+					"2": 8474
+				},
+				"12": {
+					"1": 1459,
+					"2": 8541
+				},
+				"13": {
+					"1": 1227,
+					"2": 8773
+				},
+				"14": {
+					"1": 795,
+					"2": 9205
+				},
+				"15": {
+					"2": 10000
+				}
+			},
+			"attack_histogram": {
+				"25": 10000
+			},
+			"avoidable_repeats": 0,
+			"campaign_duration_with_retries": {
+				"duration": {
+					"max": 15,
+					"median": 15,
+					"min": 15,
+					"p10": 15,
+					"p95": 15
+				},
+				"retry_histogram": {
+					"0": 10000
+				},
+				"routed_histogram": {
+					"0": 1685,
+					"1": 3370,
+					"2": 2940,
+					"3": 1454,
+					"4": 438,
+					"5": 102,
+					"6": 10,
+					"7": 1
+				},
+				"wave_histogram": {
+					"15": 10000
+				}
+			},
+			"consecutive_same_direction_waves": {
+				"identical": 18149,
+				"pairs": 140000,
+				"shared": 82655
+			},
+			"deadlocks": 0,
+			"earliest_front_exhaustion": {
+				"max": 14,
+				"median": 14,
+				"min": 11,
+				"p10": 13,
+				"p95": 14
+			},
+			"front_activity_failures": 0,
+			"intentional_same_road_waves": {
+				"count": 11785,
+				"eligible": 78697,
+				"rate": 0.149751578840362
+			},
+			"late_game_front_concentration": {
+				"max": 50,
+				"median": 50,
+				"min": 33,
+				"p10": 33,
+				"p95": 50
+			},
+			"length_histogram": {
+				"15": 10000
+			},
+			"map": 1,
+			"max_front_inactivity_streak": {
+				"max": 9,
+				"median": 3,
+				"min": 2,
+				"p10": 3,
+				"p95": 6
+			},
+			"min_front_activity": 0.266666666666667,
+			"parallel_histogram": {
+				"1": 61785,
+				"2": 88215
+			},
+			"repeat_rate": 0.00825333333333333,
+			"retry_cases": 20000,
+			"retry_failures": 0,
+			"rule_violations": 0,
+			"same_road_merges": 11785,
+			"samples": [],
+			"waves": 150000,
+			"waves_with_repeat": 1238,
+			"wrong_attack_counts": 0
+		},
+		{
+			"active_fronts_by_wave": {
+				"1": {
+					"1": 10000
+				},
+				"2": {
+					"1": 10000
+				},
+				"3": {
+					"1": 1338,
+					"2": 8662
+				},
+				"4": {
+					"1": 556,
+					"2": 9444
+				},
+				"5": {
+					"1": 1596,
+					"2": 8404
+				},
+				"6": {
+					"1": 1493,
+					"2": 8507
+				},
+				"7": {
+					"1": 1512,
+					"2": 8488
+				},
+				"8": {
+					"1": 1518,
+					"2": 8482
+				},
+				"9": {
+					"1": 1501,
+					"2": 8499
+				},
+				"10": {
+					"1": 1516,
+					"2": 8483,
+					"3": 1
+				},
+				"11": {
+					"1": 1491,
+					"2": 8508,
+					"3": 1
+				},
+				"12": {
+					"1": 1487,
+					"2": 8497,
+					"3": 16
+				},
+				"13": {
+					"1": 1309,
+					"2": 8584,
+					"3": 107
+				},
+				"14": {
+					"1": 814,
+					"2": 8724,
+					"3": 462
+				},
+				"15": {
+					"2": 8649,
+					"3": 1351
+				}
+			},
+			"attack_histogram": {
+				"28": 10000
+			},
+			"avoidable_repeats": 0,
+			"campaign_duration_with_retries": {
+				"duration": {
+					"max": 15,
+					"median": 15,
+					"min": 15,
+					"p10": 15,
+					"p95": 15
+				},
+				"retry_histogram": {
+					"0": 10000
+				},
+				"routed_histogram": {
+					"0": 1382,
+					"1": 3017,
+					"2": 3080,
+					"3": 1710,
+					"4": 615,
+					"5": 167,
+					"6": 26,
+					"7": 3
+				},
+				"wave_histogram": {
+					"15": 10000
+				}
+			},
+			"consecutive_same_direction_waves": {
+				"identical": 13351,
+				"pairs": 140000,
+				"shared": 105975
+			},
+			"deadlocks": 0,
+			"earliest_front_exhaustion": {
+				"max": 15,
+				"median": 14,
+				"min": 11,
+				"p10": 13,
+				"p95": 15
+			},
+			"front_activity_failures": 0,
+			"intentional_same_road_waves": {
+				"count": 14193,
+				"eligible": 94805,
+				"rate": 0.149707293919097
+			},
+			"late_game_front_concentration": {
+				"max": 50,
+				"median": 43,
+				"min": 33,
+				"p10": 33,
+				"p95": 50
+			},
+			"length_histogram": {
+				"15": 10000
+			},
+			"map": 2,
+			"max_front_inactivity_streak": {
+				"max": 6,
+				"median": 3,
+				"min": 2,
+				"p10": 2,
+				"p95": 4
+			},
+			"min_front_activity": 0.4,
+			"parallel_histogram": {
+				"1": 36131,
+				"2": 111931,
+				"3": 1938
+			},
+			"repeat_rate": 0.00242666666666667,
+			"retry_cases": 20000,
+			"retry_failures": 0,
+			"rule_violations": 0,
+			"same_road_merges": 14193,
+			"samples": [],
+			"waves": 150000,
+			"waves_with_repeat": 364,
+			"wrong_attack_counts": 0
+		},
+		{
+			"active_fronts_by_wave": {
+				"1": {
+					"1": 10000
+				},
+				"2": {
+					"1": 10000
+				},
+				"3": {
+					"1": 677,
+					"2": 9323
+				},
+				"4": {
+					"1": 228,
+					"2": 9772
+				},
+				"5": {
+					"1": 1529,
+					"2": 8471
+				},
+				"6": {
+					"1": 1491,
+					"2": 8509
+				},
+				"7": {
+					"1": 1499,
+					"2": 8501
+				},
+				"8": {
+					"1": 1446,
+					"2": 8554
+				},
+				"9": {
+					"1": 1474,
+					"2": 8520,
+					"3": 6
+				},
+				"10": {
+					"1": 1455,
+					"2": 8526,
+					"3": 19
+				},
+				"11": {
+					"1": 1508,
+					"2": 8420,
+					"3": 72
+				},
+				"12": {
+					"1": 1467,
+					"2": 8275,
+					"3": 258
+				},
+				"13": {
+					"1": 1356,
+					"2": 7971,
+					"3": 673
+				},
+				"14": {
+					"1": 836,
+					"2": 7658,
+					"3": 1506
+				},
+				"15": {
+					"1": 244,
+					"2": 6970,
+					"3": 2786
+				},
+				"16": {
+					"2": 5278,
+					"3": 4722
+				}
+			},
+			"attack_histogram": {
+				"31": 10000
+			},
+			"avoidable_repeats": 0,
+			"campaign_duration_with_retries": {
+				"duration": {
+					"max": 16,
+					"median": 16,
+					"min": 16,
+					"p10": 16,
+					"p95": 16
+				},
+				"retry_histogram": {
+					"0": 10000
+				},
+				"routed_histogram": {
+					"0": 1078,
+					"1": 2632,
+					"2": 3090,
+					"3": 2000,
+					"4": 888,
+					"5": 249,
+					"6": 54,
+					"7": 9
+				},
+				"wave_histogram": {
+					"16": 10000
+				}
+			},
+			"consecutive_same_direction_waves": {
+				"identical": 16618,
+				"pairs": 150000,
+				"shared": 120457
+			},
+			"deadlocks": 0,
+			"earliest_front_exhaustion": {
+				"max": 16,
+				"median": 15,
+				"min": 12,
+				"p10": 15,
+				"p95": 16
+			},
+			"front_activity_failures": 0,
+			"intentional_same_road_waves": {
+				"count": 15168,
+				"eligible": 101559,
+				"rate": 0.14935160842466
+			},
+			"late_game_front_concentration": {
+				"max": 50,
+				"median": 43,
+				"min": 33,
+				"p10": 38,
+				"p95": 50
+			},
+			"length_histogram": {
+				"16": 10000
+			},
+			"map": 3,
+			"max_front_inactivity_streak": {
+				"max": 7,
+				"median": 3,
+				"min": 2,
+				"p10": 2,
+				"p95": 4
+			},
+			"min_front_activity": 0.375,
+			"parallel_histogram": {
+				"1": 35210,
+				"2": 114748,
+				"3": 10042
+			},
+			"repeat_rate": 0.000525,
+			"retry_cases": 20000,
+			"retry_failures": 0,
+			"rule_violations": 0,
+			"same_road_merges": 15168,
+			"samples": [],
+			"waves": 160000,
+			"waves_with_repeat": 84,
+			"wrong_attack_counts": 0
+		}
+	],
+	"runtime_seconds": 86.951,
+	"seeds_per_map": 10000
+}

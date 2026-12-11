@@ -1,4 +1,5 @@
 # Uzmanlık Ağacı v2 — sade, okunur, gelişim hissi veren ağaç (Claude tasarımı, 22 Kas 2026)
+> SUPERSEDED: replaced by ST3 two v3 trees (docs/DECISIONS.md, "İki skill tree v3 — ST3", v2'nin yerini alır) and later docs/design/SKILL_TREE_V4.md. History only; do not implement from this file.
 
 Kullanıcı (22 Kas ~00:10): "Skill tree'deki çoğu şey artefakt olarak oyuna eklenebilir; skill tree daha anlaşılır, basit ve
 gelişim hissi vermeli, çok yoğun olmamalı ki göz korkutmasın." Önceki: "path'ler üst üste geçiyor, okunmuyor, eksik/fazla".

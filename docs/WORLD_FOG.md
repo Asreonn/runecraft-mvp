@@ -1,4 +1,5 @@
 # Large world, enemy entries, cubic fog of war, scout wisp (2026-11-01)
+> **SUPERSEDED IN PART:** BD/D1 six permanent camps replace the fixed entry schedule (DECISIONS decision 14); compact world size and save v14 replace the 64×64 / v3 statements below. Content points are live gameplay on roads runs. History only where it conflicts.
 
 Decisions 13–15 in `docs/DECISIONS.md`. The UI (Craft v6, inspector, HUD) is unchanged; only the world, fog,
 camera bounds, exploration and input mapping are new. The classic 22×14 map is still there: `--world classic`.
@@ -35,9 +36,9 @@ camera bounds, exploration and input mapping are new. The classic 22×14 map is 
 
 ## Enemy entries
 
-- The whole route is precomputed (`map.path`, far start → castle). Wave n enters at a fixed distance from the
+- ~~The whole route is precomputed (`map.path`, far start → castle). Wave n enters at a fixed distance from the
   castle: **24 tiles** (waves 1–3), 34 (4–6), 46 (7–9), 60 (10–13), 76 (14–17), 96 (18+). These are the stages in
-  `data/world_v1.json` and the hook for future progression.
+  `data/world_v1.json` and the hook for future progression.~~ (Struck 2026-12-11: superseded by BD/D1 camps — decision 14 in DECISIONS; exploration never moves entries.)
 - **Exploring never changes an entry.** The test explores the whole route and checks that the entries are unchanged.
 - Enemies on unexplored cells keep walking (simulation unchanged) but are not drawn, and towers do not target them.
 - When the entry cell is explored, a stone **rift** marks it and enemies rise out of it with a ring flash, instead

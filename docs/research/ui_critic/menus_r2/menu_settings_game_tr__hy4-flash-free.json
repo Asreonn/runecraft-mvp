@@ -1,0 +1,3 @@
+{
+ "code": "const n = await tools.memory.read_note({identifier:\"69216655-d52e-42f0-a4a3-301022e3cb73\"});\nreturn String(JSON.stringify(n)).slice(0,5000);"
+}

@@ -1,0 +1,55 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The top full-width bar (\"0 KRP / 1 / PROFİL 1\") is a thin flat default HUD strip on the terrain, not a stone panel, and the \"RUNECRAFT\" title is oversized in a thin metallic bar under the rune icon — it looks cheap and the title is too big.",
+  "fonts": "Buttons, the big right-panel numbers, the top bar, and the title each use a different treatment; Eczar titles and Nunito body are not applied consistently.",
+  "padding": "Left-panel row gaps are uneven (roughly 10–18 px) and the red \"ÇIKIŞ\" button sits under 12 px from the panel bottom border, violating the minimum inside-border gap.",
+  "empty_space": "Roughly 700 px of bare voxel terrain sits between the two panels with no UI — a large empty area.",
+  "dashboard": "The top resource strip and the right panel's three oversized numbers (\"1 Kale / 4 Kule / 810 Mana\") read like an analytics dashboard, not a game menu.",
+  "stock_controls": "The light-stone menu buttons appear horizontally stretched (elongated corners, smeared highlight) and the top bar is a default progress-bar widget — both look like stock engine controls."
+ },
+ "flaws": [
+  {
+   "where": "top full-width header bar (\"0 KRP / 1 / PROFİL 1\")",
+   "what": "a thin flat default progress-bar HUD on the gameplay background, not part of the granite panel system; text has no 12 px inside-border clearance and it reads as a cheap dashboard control.",
+   "fix": "delete the full-width bar and move those three values into the left panel header as one 24 px-tall carved stone row with a 2 px cyan top channel, Nunito 18 px, 12 px side padding, baseline 12 px from the band bottom edge."
+  },
+  {
+   "where": "left panel title \"RUNECRAFT\"",
+   "what": "the title is oversized (about 44 px) in a thin metallic band directly under the rune icon, competing with the icon and looking like a cheap default label.",
+   "fix": "set Eczar 30 px inside a 56 px-tall carved stone header band with a cyan channel along its top edge, title baseline 20 px from the band top, 14 px side padding."
+  },
+  {
+   "where": "right panel stat area (\"1 Kale / 4 Kule / 810 Mana\")",
+   "what": "three oversized digital-font numbers with tiny labels form a dashboard analytics card, and the panel has a large empty area above the numbers; fonts differ from Nunito body.",
+   "fix": "collapse to one carved stone row, 40 px tall: map glyph, Eczar \"Harita 1 · Dalga 12\", and a cyan chip with Nunito \"810 Mana\" on a single baseline, all 12 px inside the panel borders."
+  },
+  {
+   "where": "center of screen between the left and right panels",
+   "what": "about 700 px of unrevealed voxel terrain with no UI — a large empty area that breaks \"no large empty areas\" and makes it feel like a dashboard, not a game.",
+   "fix": "shift the right panel left so its left edge is 24 px from the left panel's right edge, or insert a central carved \"Seçilen kule\" tower card (260 px wide) so background reveal stays under 200 px per side."
+  },
+  {
+   "where": "left menu buttons (\"YENİ KÖŞÜ\" … \"AYARLAR\")",
+   "what": "the light-stone button texture is horizontally stretched — rounded corners elongated, highlight smeared — violating 1:1 pixel scale/no stretching and looking like a stock widget.",
+   "fix": "re-author each button as a 9-slice stone panel at native resolution, fixed height 44 px, width = text width + 48 px (24 px each side), corner radius 6 px unscaled."
+  },
+  {
+   "where": "left panel bottom and row spacing",
+   "what": "\"ÇIKIŞ\" sits about 8 px from the panel bottom border (below the 12 px minimum) and vertical row gaps are inconsistent (10–18 px); rows do not cleanly share one left edge.",
+   "fix": "set uniform 16 px row gap, 20 px bottom padding, all rows left-aligned at panel left + 28 px."
+  },
+  {
+   "where": "left panel corners/edges vs right panel",
+   "what": "the left panel lacks the cyan corner studs and side pips that the right panel shows, breaking the shared panel language and looking unfinished.",
+   "fix": "add 8 px cyan corner studs at all four corners of the left panel and 4 px side pips at each mid-edge, matching the right panel's stud style."
+  },
+  {
+   "where": "fonts across buttons, numbers, top bar, and titles",
+   "what": "each area uses a different weight/size/font instead of the Eczar/Nunito system — inconsistent fonts, no disciplined type scale.",
+   "fix": "single system: Eczar 30 px for titles, Nunito 20 px for all body, buttons, and numbers; remove the digital/mono number font entirely."
+  }
+ ],
+ "top_fix": "Replace the right panel's three oversized stat tiles (\"1 Kale / 4 Kule / 810 Mana\") with one 40 px-tall carved stone row — map glyph, Eczar \"Harita 1 · Dalga 12\", cyan chip with Nunito \"810 Mana\" — on a single baseline, 12 px inside the panel borders, deleting the empty block above them."
+}

@@ -1,4 +1,5 @@
 # VFX paket eşlemesi — tur 12
+> Scope note (2026-12-11): pack-layer map only; ability shapes are governed by `docs/design/vfx/VFX_V3_3D.md`. This table reads runtime recipes; it is not visibility/quality evidence by itself.
 
 Uygulama adayıdır. Bu tablo runtime tariflerini okur; görüntüde görünme ve kalite kanıtı değildir.
 Hedef ≥30 farklı Binbun sahnesi ve ≥45 flipbook. Sayım testi açık pack/flip katmanlarını sayar;

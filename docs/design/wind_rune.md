@@ -1,4 +1,5 @@
 # Wind / Rüzgâr — mekanik tasarımı ve uygulama haritası
+> **SUPERSEDED header:** Implemented as a provisional candidate (DECISIONS Wind section, 22 Nov; numbers unapproved). §1 "13 runes" snapshot is dated 22 Nov; the "tasarım önerisi; uygulanmadı" status above is stale.
 
 22 Kasım 2026 · `work/wind_design`, round 1 · **tasarım önerisi; uygulanmadı, denge ölçülmedi.**
 

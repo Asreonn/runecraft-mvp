@@ -1,0 +1,2555 @@
+[
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C01",
+      "S01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "S01",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 2,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C01",
+      "S01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 2,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "S01",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 2,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S02",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 3,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C01",
+      "S01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 3,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "S01",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 3,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S02",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 4,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C01",
+      "S01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 4,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "S01",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 4,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S02",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 5,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C01",
+      "S01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 5,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "S01",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 5,
+    "spending": "families",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S02",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "economy",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C01",
+      "S01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "economy",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "S01",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 2,
+    "spending": "economy",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C01",
+      "S01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 2,
+    "spending": "economy",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "S01",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 3,
+    "spending": "economy",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C01",
+      "S01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 3,
+    "spending": "economy",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "S01",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 4,
+    "spending": "economy",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C01",
+      "S01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 4,
+    "spending": "economy",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "S01",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 5,
+    "spending": "economy",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C01",
+      "S01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 5,
+    "spending": "economy",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "S01",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C03",
+      "C04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "C04",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S01",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "C01",
+      "S04",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73121,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C03",
+      "C04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "C04",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73121,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S01",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73121,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "C01",
+      "S04",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73177,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S02",
+      "C04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      },
+      {
+        "id": "C04",
+        "score": 36.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73177,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C04",
+    "map": 1,
+    "offered": [
+      "C04",
+      "S04",
+      "C01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "C04",
+        "score": 36.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73177,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S02",
+      "C04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      },
+      {
+        "id": "C04",
+        "score": 36.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73177,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C04",
+    "map": 1,
+    "offered": [
+      "C04",
+      "S04",
+      "C01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "C04",
+        "score": 36.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73177,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "C01",
+      "S01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "C02",
+      "C01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S01",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C04",
+    "map": 1,
+    "offered": [
+      "S02",
+      "S04",
+      "C04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S02",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C04",
+        "score": 36.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S01",
+      "S04",
+      "C01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "C02",
+      "C01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S01",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C04",
+    "map": 1,
+    "offered": [
+      "S02",
+      "S04",
+      "C04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S02",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C04",
+        "score": 36.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S01",
+      "S04",
+      "C01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C03",
+      "C04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "C04",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S01",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "C01",
+      "S04",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73177,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S02",
+      "C04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      },
+      {
+        "id": "C04",
+        "score": 36.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73177,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C04",
+    "map": 1,
+    "offered": [
+      "C04",
+      "S04",
+      "C01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "C04",
+        "score": 36.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73177,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "C01",
+      "S01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "C03",
+      "C02",
+      "C01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S01",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C04",
+    "map": 1,
+    "offered": [
+      "S02",
+      "S04",
+      "C04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S02",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C04",
+        "score": 36.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "S01",
+      "S04",
+      "C01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C01",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_overlay",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C03",
+      "C04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "C04",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_overlay",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S01",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_overlay",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "C01",
+      "S04",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "phase1_overlay",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "flat_growth118",
+    "chosen": "C03",
+    "map": 1,
+    "offered": [
+      "S04",
+      "C03",
+      "C04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=46.0",
+    "scores": [
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "C04",
+        "score": 36.0
+      }
+    ],
+    "source": "boss",
+    "wave": 12,
+    "global_wave": 12
+  },
+  {
+    "batch": "phase1_overlay",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "flat_growth118",
+    "chosen": "C02",
+    "map": 1,
+    "offered": [
+      "C02",
+      "S01",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=37.0",
+    "scores": [
+      {
+        "id": "C02",
+        "score": 37.0
+      },
+      {
+        "id": "S01",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "phase1_overlay",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "flat_growth118",
+    "chosen": "C01",
+    "map": 1,
+    "offered": [
+      "C01",
+      "S04",
+      "S02"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=36.0",
+    "scores": [
+      {
+        "id": "C01",
+        "score": 36.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      },
+      {
+        "id": "S02",
+        "score": 32.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "diagnostic_cases",
+    "seed": 7,
+    "account_state": "diagnostic",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "XUC07",
+    "map": 1,
+    "offered": [
+      "XUF05",
+      "XUC07",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=118.0",
+    "scores": [
+      {
+        "id": "XUF05",
+        "score": 56.0
+      },
+      {
+        "id": "XUC07",
+        "score": 118.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "diagnostic_cases",
+    "seed": 7,
+    "account_state": "diagnostic",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "E05",
+    "map": 1,
+    "offered": [
+      "E05",
+      "R06",
+      "E01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=70.0",
+    "scores": [
+      {
+        "id": "E05",
+        "score": 70.0
+      },
+      {
+        "id": "R06",
+        "score": 54.0
+      },
+      {
+        "id": "E01",
+        "score": 70.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "concentrated_retest",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "concentrated_builder",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "XUF04",
+    "map": 1,
+    "offered": [
+      "XUF04",
+      "C03",
+      "XUF01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=78.0",
+    "scores": [
+      {
+        "id": "XUF04",
+        "score": 78.0
+      },
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "XUF01",
+        "score": 56.0
+      }
+    ],
+    "source": "boss",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "concentrated_retest",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "concentrated_builder",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "XUF10",
+    "map": 1,
+    "offered": [
+      "N10",
+      "XUF10",
+      "E04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=94.0",
+    "scores": [
+      {
+        "id": "N10",
+        "score": 84.0
+      },
+      {
+        "id": "XUF10",
+        "score": 94.0
+      },
+      {
+        "id": "E04",
+        "score": 70.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "concentrated_retest",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "concentrated_builder",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "XUT08",
+    "map": 1,
+    "offered": [
+      "XUT08",
+      "XUT02",
+      "N18"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=54.0",
+    "scores": [
+      {
+        "id": "XUT08",
+        "score": 54.0
+      },
+      {
+        "id": "XUT02",
+        "score": 32.0
+      },
+      {
+        "id": "N18",
+        "score": 54.0
+      }
+    ],
+    "source": "boss",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "artifact_retest",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "artifact_adapter",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "XUF04",
+    "map": 1,
+    "offered": [
+      "XUF04",
+      "C03",
+      "XUF01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=90.0",
+    "scores": [
+      {
+        "id": "XUF04",
+        "score": 90.0
+      },
+      {
+        "id": "C03",
+        "score": 46.0
+      },
+      {
+        "id": "XUF01",
+        "score": 56.0
+      }
+    ],
+    "source": "boss",
+    "wave": 13,
+    "global_wave": 13
+  },
+  {
+    "batch": "artifact_retest",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "artifact_adapter",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "XUF10",
+    "map": 1,
+    "offered": [
+      "N10",
+      "XUF10",
+      "E04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=106.0",
+    "scores": [
+      {
+        "id": "N10",
+        "score": 84.0
+      },
+      {
+        "id": "XUF10",
+        "score": 106.0
+      },
+      {
+        "id": "E04",
+        "score": 82.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "artifact_retest",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "artifact_adapter",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "XUT08",
+    "map": 1,
+    "offered": [
+      "XUT08",
+      "XUT02",
+      "N18"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=66.0",
+    "scores": [
+      {
+        "id": "XUT08",
+        "score": 66.0
+      },
+      {
+        "id": "XUT02",
+        "score": 32.0
+      },
+      {
+        "id": "N18",
+        "score": 66.0
+      }
+    ],
+    "source": "boss",
+    "wave": 15,
+    "global_wave": 15
+  },
+  {
+    "batch": "artifact_retest",
+    "seed": 7,
+    "account_state": "diagnostic",
+    "policy": "artifact_adapter",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "XUC07",
+    "map": 1,
+    "offered": [
+      "XUF05",
+      "XUC07",
+      "S04"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=118.0",
+    "scores": [
+      {
+        "id": "XUF05",
+        "score": 56.0
+      },
+      {
+        "id": "XUC07",
+        "score": 118.0
+      },
+      {
+        "id": "S04",
+        "score": 32.0
+      }
+    ],
+    "source": "boss",
+    "wave": 14,
+    "global_wave": 14
+  },
+  {
+    "batch": "artifact_retest",
+    "seed": 7,
+    "account_state": "diagnostic",
+    "policy": "artifact_adapter",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "chosen": "E05",
+    "map": 1,
+    "offered": [
+      "E05",
+      "R06",
+      "E01"
+    ],
+    "phase": "resolve",
+    "reason": "synergy_score=82.0",
+    "scores": [
+      {
+        "id": "E05",
+        "score": 82.0
+      },
+      {
+        "id": "R06",
+        "score": 66.0
+      },
+      {
+        "id": "E01",
+        "score": 82.0
+      }
+    ],
+    "source": "boss_final",
+    "wave": 15,
+    "global_wave": 15
+  }
+]

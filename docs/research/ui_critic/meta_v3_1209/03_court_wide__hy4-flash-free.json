@@ -1,0 +1,55 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Confirmed. The top-centre bar (x≈610–1310, y≈30–103) is a flat dark rectangle with ~300px of dead space around a floating '1' hexagon, and 'Dalganın başlat' is set at ~28px against a 34px-tall button — oversized and cheap.",
+  "fonts": "Confirmed. Eczar serif at ~26–28px on the gold buttons, a narrow sans on 'RÜNLER/KULELER/ESERLER' and '0/24', and a condensed face on the top-left '150'/'20' — three type systems where the spec allows one serif for titles and Nunito for everything else.",
+  "padding": "The screenshot is the in-game build panel, not a Settings screen, but the same defect is present: ÜRET has 22px inset and 220px width while İPTAL has 12px inset and 165px width, and the count column sits 20px inside the right border while every section label starts at x≈1455 with no shared rule.",
+  "empty_space": "Confirmed. The rune medallion region (y≈200–550) is ~270px of dark field holding a single 56px '+', leaving ~200px of unused vertical space in the upper third of the right panel.",
+  "dashboard": "Confirmed. The right column is three labelled octagon grids with right-aligned counters — an inventory/dashboard pattern — framed by flat dark bars with no stone bevel, corner studs or rune channel.",
+  "stock_controls": "Confirmed. ÜRET/İPTAL are grey gradient rounded stock buttons, the top-right menu is a bare three-line glyph, the '+' is a thin-outlined placeholder diamond, and the '1× 2× 3×' tabs are plain dark pills."
+ },
+ "flaws": [
+  {
+   "where": "Right panel, the grey ÜRET and İPTAL buttons directly below the rune circle (y≈550–585)",
+   "what": "Stock grey gradient rounded rectangles with embossed serif labels — a different component family from the carved gold 'Dalganın başlat'/'Zanaat' buttons; label contrast ≈2.5:1 and mismatched widths 220px vs 165px break the shared column.",
+   "fix": "Replace both with the carved light-stone button component: 210×44px, 8px bevel, 12px inset; ÜRET gold #E8A838, İPTAL granite #1B2436 with 2px cyan #6FE3EC outline; Nunito Bold 20px, #161C2C on gold / #E6EDF7 on granite, 16px gap, common left edge x=1450."
+  },
+  {
+   "where": "Top-right corner, the three-line menu button (x≈1840–1885, y≈45–85)",
+   "what": "Bare default glyph on an unframed dark square: no granite panel, no cyan rune channel, no corner studs; reads as a browser widget next to the themed Craft/Trader buttons.",
+   "fix": "Rebuild as a 64×64 dark granite tile with a 2px cyan #6FE3EC channel on the top edge, four 4px cyan corner studs and a 32px engraved rune sigil replacing the three lines; align top edge to y=40."
+  },
+  {
+   "where": "Right panel, the '+' control at the centre of the rune circle (x≈1625–1675, y≈305–355)",
+   "what": "Thin cyan-outlined diamond with a flat blue plus is a placeholder widget: undersized relative to the ring that frames it and without stone or gold treatment.",
+   "fix": "Use a 64px light-stone carved octagon with 6px bevel, gold #E8A838 raised inner face, engraved 28px Nunito '+' in #161C2C and a 2px cyan outer rune ring, centred in a 220px medallion."
+  },
+  {
+   "where": "Header gold buttons versus right-panel section headers and count labels",
+   "what": "'Dalganın başlat'/'Zanaat'/'Tüccar' use Eczar serif ~26–28px, 'RÜNLER'/'KULELER'/'ESERLER' and '0/24' use a narrow sans, and '150'/'20' use a condensed face — three type systems on one screen.",
+   "fix": "Set all gold button titles to Eczar Bold 22px, every section label and count to Nunito SemiBold 16px with tabular figures, and resource numerals to Nunito Bold 20px; remove the condensed face from the project."
+  },
+  {
+   "where": "Top-centre header bar (x≈610–1310, y≈30–103) and its 'Dalganın başlat' button",
+   "what": "Flat empty dark rectangle with a floating '1' hexagon and ~300px of dead bar on either side; the ~28px title is too large for the 34px button height.",
+   "fix": "Reduce title to 22px Eczar; rebuild bar as 700×72px dark granite with a 2px cyan rune channel on the top edge and 4px cyan corner studs; seat the wave number in a 72px carved hexagon flush-centred at x=960; shrink speed tabs to 48×36px."
+  },
+  {
+   "where": "Right panel, the band between the rune circle and the button row (y≈200–550)",
+   "what": "A ~270px circle containing only a 56px '+' leaves ~200px of unused dark field; the upper third of the panel carries one control.",
+   "fix": "Shrink the medallion to 220px diameter at panel top with 24px margin (top y=136), move ÜRET/İPTAL to y=380 and start the RÜNLER grid at y=440, reclaiming ~140px of dead space."
+  },
+  {
+   "where": "Right panel, the '0/24', '0/16', '0/8' counters at x≈1830–1860",
+   "what": "Dim blue-grey numerals (~#6B7A99 on #161C2C, contrast ≈3:1) at 14px, sitting 20px inside the right border while labels start at x≈1455 with no shared grid column or baseline.",
+   "fix": "Set counts to Nunito Bold 16px tabular in cyan #6FE3EC (contrast ≈9:1), right edge x=1868 with 12px border inset; labels Nunito SemiBold 16px #E6EDF7 at x=1452 on a shared 16px baseline grid."
+  },
+  {
+   "where": "Top-centre header, the '1× 2× 3×' tabs (x≈645–800, y≈45–82)",
+   "what": "Flat dark rounded pills with plain white digits, no stone bevel and no cyan state marker — stock toggle appearance beside the custom hexagon and gold buttons.",
+   "fix": "Convert to 48×36px light-stone carved tabs with 4px bevel, 8px inset and Nunito Bold 16px labels; active tab uses gold #E8A838 face plus 2px cyan underline, inactive tabs granite #1B2436."
+  }
+ ],
+ "top_fix": "Rebuild ÜRET and İPTAL as carved light-stone buttons (210×44px, 8px bevel, gold #E8A838 / granite #1B2436, Nunito Bold 20px): the grey stock pair is the single strongest signal that this UI is unfinished."
+}

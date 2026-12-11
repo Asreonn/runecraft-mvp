@@ -1,0 +1,60 @@
+{
+ "score": 6,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The 50px strip at x28–565,y18–68 is a HUD resource counter, not a menu header: '1' sits beside a 140px dark progress track with zero fill (an empty health bar), 'PROFİL 1' is tiny bold sans, and the strip sits only 16px from the screen edge.",
+  "fonts": "Three faces collide: Eczar on the RUNECRAFT plaque and 'Süren koşu', a blocky heavy face on all eight menu labels, and bold sans on the header numerals/labels. No single Nunito body face is applied to the rows or stat captions.",
+  "padding": "Not visible in this frame (main menu, not Settings), but the same wrapper is already inconsistent: the RUNECRAFT plaque is inset 42px from the panel edge while the button rows are inset 22px — a 20px step that will misalign Settings slider labels the same way.",
+  "empty_space": "Roughly x500–1400,y70–390 plus the band below the menu is bare grass/path: about a third of 1920x1080 has no UI, while all three widgets hug the extreme edges and the run panel is only 455x260 in the bottom-right corner.",
+  "dashboard": "Three disconnected floating widgets — header strip, left button list, and a three-chip stat readout — sit over the world with no shared frame, baseline or grid; the stat cards read as a data dashboard rather than a game screen.",
+  "stock_controls": "The empty dark progress track next to '1' in the header, the three plain dark rounded stat chips in the run panel, and the flat white glyphs on dark rounded squares in every menu row are stock widgets against carved stone."
+ },
+ "flaws": [
+  {
+   "where": "top-left header strip, the '1' currency slot (x≈130–280, y≈18–68)",
+   "what": "The numeral is paired with a 140px dark progress track containing zero fill, which reads as an empty health bar; the strip is only 50px tall with a 16px screen inset and uses a bold sans face that is neither Eczar nor Nunito.",
+   "fix": "Rebuild as a 64px-tall carved granite plate at a 28px inset, delete the empty track, set '1' to Eczar 22px in gold #F5C451 inside a 48x40 recessed slot with a 4px cyan top rune, and set 'PROFİL 1' to Nunito 14px."
+  },
+  {
+   "where": "the RUNECRAFT title plaque directly above the first menu button",
+   "what": "Eczar caps at ~26px inside a 37px-tall plaque, visibly larger than the 16px row labels, and the decorative end caps with cyan diamonds leave ~60px of dead space on each side of the text.",
+   "fix": "Reduce the title to Eczar 20px with 1px tracking, shrink the plaque to 32px tall and 240px wide, centre it, and replace the end caps with a single 24px cyan rune divider under the text."
+  },
+  {
+   "where": "the eight menu row labels from 'DEVAM ET' down to 'ÇIKIŞ'",
+   "what": "They are set in a blocky heavy/pixel-like face distinct from the Eczar title and the bold sans header — three typefaces on one screen — and the label baselines drift ~2px between rows because the icon squares are optically centred differently from the text.",
+   "fix": "Apply Nunito SemiBold 16px, line-height 22px, to every row label, keep Eczar only for RUNECRAFT and 'Süren koşu', and centre each label on its icon centre with a shared label x of 143px."
+  },
+  {
+   "where": "the three stat chips in the bottom-right 'Süren koşu' panel ('1 Kale', '4 Kule', '810 Mana')",
+   "what": "They are plain dark rounded rectangles with a ~32px serif numeral and ~9px caption — stock stat-chip widgets that clash with the carved light-stone buttons on the left — and there is a ~60px empty band between the panel title and the chip row plus ~20px above the button.",
+   "fix": "Replace them with 96x60px inset granite slots, 4px radius, 1px cyan top rule, Eczar 24px numerals and Nunito 11px captions; move the row to y≈760 and the button to y≈840 for 20px gaps, and cut panel height from 260px to 220px."
+  },
+  {
+   "where": "the duplicate action: gold 'DEVAM ET' in the left menu and pale 'Devam Et' in the run panel",
+   "what": "The same continue action is drawn with two different components and two different label cases — a gold carved primary versus a pale default button — so there is no single primary action.",
+   "fix": "Use the same gold carved primary component (44px tall, #F5C451 face) in both places, rename the run-panel button to 'SÜRDÜR' in Nunito 16px, and delete the pale variant."
+  },
+  {
+   "where": "the 'ÇIKIŞ' row at the bottom of the left menu panel",
+   "what": "Danger is expressed only by a 1px red outline on a dark fill; contrast on the label is low and the row otherwise copies the light-stone geometry, so it reads as a disabled button, not the quit action.",
+   "fix": "Give it a solid carved face #7A2E2E, a 4px red bottom edge, and a white Nunito Bold 16px label at 4.5:1 or higher contrast."
+  },
+  {
+   "where": "the centre of the frame (x≈500–1400, y≈70–390) and the lower band beside the menu",
+   "what": "About a third of the 1920x1080 screen is bare grass and path with no UI while all three widgets hug the edges; the menu's own inner spacing also steps from a 42px-inset title plaque to 22px-inset rows.",
+   "fix": "Move the run panel to centre-right at x=1180,y=300 sized 520x300, set panel inner padding to a uniform 24px, and align the title plaque's left edge to the row left edge at x=92 so titles and rows share one column."
+  },
+  {
+   "where": "the icon blocks on the menu rows and the coin/person icons in the header",
+   "what": "Flat white glyphs on dark rounded squares are stock icon assets pasted into the carved stone language; the primary row's play glyph sits in an orange rounded square and reads like a video-player button.",
+   "fix": "Replace them with 24x24 chiseled cyan rune glyphs cut into the stone face with no dark square behind, inset 16px from the row edge, and use one glyph set across header, rows and stat slots."
+  },
+  {
+   "where": "the global alignment of the three panels",
+   "what": "The header starts at x≈28, the menu panel at x≈68 (a 40px mismatch), and the run panel's right edge is ~60px from the screen edge; no element shares a baseline, so the screen reads as three separate applications.",
+   "fix": "Snap every panel to a 28px screen margin and a 4px internal grid: menu at x=28 w=424, run panel right edge at 1892, and align the first row top to y=418 in both columns."
+  }
+ ],
+ "top_fix": "Rebuild the layout as one 28px-margin, 4px-grid frame: move the run panel to centre-right at 520x300, bind Eczar to titles only and Nunito to every label, and replace the stock stat chips and dark icon squares with inset granite slots and chiseled cyan rune glyphs."
+}

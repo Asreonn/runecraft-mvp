@@ -1,0 +1,24 @@
+[
+  {
+    "match": [
+      "phase1_overlay",
+      73121,
+      "fresh/balanced",
+      "advanced",
+      "adaptive_generalist",
+      "improved"
+    ],
+    "control": "default",
+    "treatment": "flat_growth118",
+    "map_reached_delta": 0,
+    "total_waves_cleared_delta": 0,
+    "xp_earned_delta": 4,
+    "total_scouts_delta": -3,
+    "artifact_offers_delta": 0,
+    "artifact_taken_delta": 0,
+    "mana_end_delta": -26.30000000000001,
+    "stones_end_delta": -8,
+    "towers_final_delta": -2,
+    "supporters_final_delta": 0
+  }
+]

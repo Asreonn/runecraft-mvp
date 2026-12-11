@@ -1,5 +1,5 @@
-> **Durum notu (2026-10-31):** Bu belge tarihsel kaynaktır ve korunur. Güncel kararlar `design/DECISIONS.md` ve
-> `design/RUNE_MECHANICS.md` içindedir; çelişkide onlar geçerlidir (ör. rün grade açılımları, Mana rünü, Shop fiyatları,
+> **Durum notu (2026-10-31):** Bu belge tarihsel kaynaktır ve korunur. Güncel kararlar `docs/DECISIONS.md` ve
+> `docs/RUNE_MECHANICS.md` içindedir; çelişkide onlar geçerlidir (ör. rün grade açılımları, Mana rünü, Shop fiyatları,
 > kamera açısı).
 
 # Agent Brief — RuneCraft Rune Visual Language / SYSTEM DESIGN ONLY

@@ -1,0 +1,50 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Header looks cheap; titles too big.",
+  "fonts": "Fonts are inconsistent across the screen.",
+  "padding": "Margins / padding issues in Settings.",
+  "empty_space": "Too much empty space.",
+  "dashboard": "It looks like a dashboard, not a game.",
+  "stock_controls": "Plain default controls look out of place."
+ },
+ "flaws": [
+  {
+   "where": "top stat row of the main panel (2420 Harcanabilir / 2600 Toplam / 12 Mekanik hakkı)",
+   "what": "Dashboard look: three identical dark rounded value boxes with oversized white numbers (~34px) over small gray labels, stacked like an inventory dashboard; breaks \"UI is a game, not a dashboard\" and the titles-too-big complaint.",
+   "fix": "Replace with one horizontal ledger row: Eczar label \"İnanç\" 18px, then three cyan stone chips 34px tall × 150px wide, radius 6px, gold #F2C94C number 20px centered, 8px gap, all on one baseline."
+  },
+  {
+   "where": "header bar \"HESAP VE PROFİL\" and its close X",
+   "what": "Header looks cheap: thin beveled strip, all-caps title ~30px (too big) cramped under 12px from panel edges, close button is a flat gray stock X widget.",
+   "fix": "Rebuild header as full-height stone bar with cyan top channel and corner studs; Eczar title case \"Hesap ve Profil\" 22px left-aligned 18px from panel left edge; close button as carved light-stone square 44×44px with gold inner X."
+  },
+  {
+   "where": "left sidebar button column (DEVAM ET … ÇIKIŞ)",
+   "what": "Fonts inconsistent: sidebar Nunito all-caps ~16px, main-panel section headers all-caps ~14px, stat values ~30px white — three unrelated scales on one screen; button vertical padding uneven.",
+   "fix": "Lock two sizes: Eczar titles 20px, Nunito body 16px; every sidebar button 56px tall with 16px top/bottom padding and a single left icon column at x=24px."
+  },
+  {
+   "where": "PROFİLLER section bottom-right \"YENİ PROFİL\" card",
+   "what": "Large empty area: ~340×260px dark card holds only a centered + icon and one label; floating \"1/6\" chip at the right edge is helper text that looks like a stock widget.",
+   "fix": "Replace the empty card with a single \"YENİ PROFİL\" action row matching list-row height 40px; delete the \"1/6\" chip or move pagination to a 12px stone chip below the list."
+  },
+  {
+   "where": "right-column progress rows (\"İnanç seviyesi 80/340\", \"Ağaç dereceleri 6/345\") and \"AGAÇA GİT\" button",
+   "what": "Plain default controls: thin flat progress bars look like stock engine widgets; \"AGAÇA GİT\" is light-gray text on light-gray fill (contrast ≈ 2.5:1, unreadable).",
+   "fix": "Replace bars with rune-channel fills: cyan #4FD1C5 on dark track, 8px tall, corner studs at ends; make \"AGAÇA GİT\" a gold primary stone button 44px tall, #F2C94C fill, #1A1F2B text, radius 6px."
+  },
+  {
+   "where": "Profile row (\"Profil 1\" + SEÇİLİ + pencil + trash icons)",
+   "what": "Rows do not share one left edge: the pencil and trash stock outline icons start at different x positions and sit cramped against the SEÇİLİ button edge (<12px inside borders).",
+   "fix": "Make one left-aligned row: label at fixed x=40px, gold \"SEÇİLİ\" primary button full row height, then one secondary stone icon button 40×40px with 12px padding from the card edge; drop the trash icon."
+  },
+  {
+   "where": "DENEYİM and KÖŞÜLAR list rows",
+   "what": "Every row shows value 0 — dead spreadsheet rows create a dashboard feel and large empty visual weight; right-aligned numeric column is far from its label.",
+   "fix": "Hide zero-value rows; keep only unlocked entries; one row height 40px, label left, gold value right on same baseline."
+  }
+ ],
+ "top_fix": "Rebuild the header: full-height stone bar with cyan top channel and corner studs, Eczar title case \"Hesap ve Profil\" 22px left-aligned 18px from the panel left edge, and a carved light-stone 44×44px close button with a gold inner X instead of the flat stock X."
+}

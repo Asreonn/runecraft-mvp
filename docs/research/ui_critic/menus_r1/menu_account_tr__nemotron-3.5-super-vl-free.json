@@ -1,0 +1,50 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The main 'HESAP VE PROFİL' header is a floating pill sticker above the stone panel and the title is too big — looks cheap.",
+  "fonts": "Section titles (Eczar) clash in size/weight with Nunito body text with no clear type scale — fonts are inconsistent.",
+  "padding": "Rows and buttons do not share one left edge and content sits inconsistently inside borders — margin/padding issues.",
+  "empty_space": "The SON İŞLEMLER block and the empty YENİ PROFİL cards are large dark empty areas — too much empty space.",
+  "dashboard": "Three big '0' metric cards under KUTSAL RÜN PARÇASI look like analytics dashboard widgets, not game UI.",
+  "stock_controls": "The Uzmanlık progress bar is a thin flat yellow default-style bar that looks like a stock HTML control."
+ },
+ "flaws": [
+  {
+   "where": "right column of the main panel, the SON İŞLEMLER block under İLERLEME",
+   "what": "a large dark panel with four empty rows and no content — a large empty area that violates 'no large empty areas'.",
+   "fix": "remove the empty block or collapse it to a single empty-state row inside one carved frame; do not leave a multi-line empty box."
+  },
+  {
+   "where": "center-top under KUTSAL RÜN PARÇASI, the three stat cards",
+   "what": "three identical dark cards each showing a giant '0' above a small label ('Harcanabilir / Toplam / Harcanan') — a dashboard analytics metric pattern, not game UI ('looks like a dashboard, not a game').",
+   "fix": "replace with one horizontal carved-stone stat strip showing the three values inline, numbers in cyan highlight, no giant zeros, inside a single frame."
+  },
+  {
+   "where": "İLERLEME section, the 'Uzmanlık' row progress bar (top-right area)",
+   "what": "a thin flat yellow default-style progress bar with no stone bevel or rune styling — looks like a stock HTML range/progress control, out of place ('plain default controls look out of place').",
+   "fix": "replace with a carved stone track 24 px high with a cyan rune-fill segment and corner-stud end caps, matching the side-pip style."
+  },
+  {
+   "where": "panel titles — 'HESAP VE PROFİL' header and section heads 'KUTSAL RÜN PARÇASI', 'DENEYİM', 'SON İŞLEMLER', 'PROFİLLER'",
+   "what": "titles are oversized Eczar set too large for a menu and clash with Nunito body text with no defined type scale ('titles too big', 'fonts are inconsistent').",
+   "fix": "set one type scale: main panel title Eczar 24 px, section titles Eczar 20 px tracking-tight, body Nunito 16 px; Eczar for titles only, Nunito for everything else."
+  },
+  {
+   "where": "PROFİLLER grid, the five empty 'YENİ PROFİL' cards (right column and bottom row)",
+   "what": "each empty card is a large dark box with just a centered '+' and 'YENİ PROFİL' — large empty areas and wasted grid space ('too much empty space').",
+   "fix": "collapse empty profile slots to a single 'add profile' row; show only existing profiles plus one add slot, no empty placeholder cards."
+  },
+  {
+   "where": "KUTSAL RÜN PARÇASI section — section title vs stat cards vs hex rune icon",
+   "what": "rows do not share one left edge: the section title spans full width while the stat cards are indented under the hex icon, creating a ragged left column ('rows share one left edge' violated).",
+   "fix": "pin the hex icon inside the title bar left of the title text and left-align the three stat cards to the section title's left edge."
+  },
+  {
+   "where": "top center, the 'HESAP VE PROFİL' header bar",
+   "what": "a separate rounded pill bar floating above the dark granite panel with its own corner studs — looks like a cheap sticker disconnected from the stone frame ('the header looks cheap').",
+   "fix": "make the header a carved stone title band that is part of the panel's top frame (one continuous border), title inside with 12 px top padding, reduce title size to the Eczar section scale."
+  }
+ ],
+ "top_fix": "Replace the three giant-zero KUTSAL RÜN PARÇASI metric cards with a single horizontal carved-stone stat strip showing the three values inline in cyan — this removes the dashboard pattern driving the 'looks like a dashboard, not a game' complaint and is the single biggest shippability blocker."
+}

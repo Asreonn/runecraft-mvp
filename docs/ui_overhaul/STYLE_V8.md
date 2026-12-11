@@ -1,3 +1,5 @@
+> SUPERSEDED SOURCE NOTE 2026-12-11: v8 Penpot layout record (2026-11-03). Penpot was retired 2026-11-29; for new UI art binding is tools/asset_factory_2d/ + docs/UI_RULES.md. Keep in place: cited as decision source in docs/DECISIONS.md (UI v8).
+
 Current playtest repair (2026-11-03, TODO AJ): the existing full-screen slab exports
 have a clipped lower lip caused by SVG bounds alignment. Resizable surfaces now use
 Penpot `panel9_v2` with 36px source margins and separate content padding. Buttons use

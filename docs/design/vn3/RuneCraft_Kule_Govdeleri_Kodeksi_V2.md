@@ -1,4 +1,5 @@
 # RuneCraft — Özel Kule Gövdeleri Kodeksi V2
+> **SUPERSEDED IN PART — 19 Kas.** "Kulelerin temel atışı vardır" ilkesi tersine çevrildi: kulenin kendi temel atışı yoktur, gövde hasarı `rune_mult`tur ve rünsüz kule ateş etmez (`DECISIONS.md`, VN3 K1 değişikliği; `scripts/bodies.gd` başlığı K1–K4 as amended 19 Nov). Gövde kataloğu tarih olarak kalır.
 **Durum:** tasarım spesifikasyonu; henüz kodla doğrulanmadı veya uygulanmadı. 2026-11-18.
 **V1'e göre değişiklik:** her gövdeye sabit Common–Legendary `base_rarity`, ayrı G1 taban hasarı ve saldırı hızı, **her kule için farklı** G1–G5 çarpanları eklendi. V1'in ortak büyüme tablosu geçersiz. Tüccar V2 ile birlikte okunmalı.
 

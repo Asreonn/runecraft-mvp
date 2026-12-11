@@ -1,4 +1,5 @@
 # Code review by free models, applied by Claude (2026-11-01)
+> Historical: GL-era review snapshot (2026-11-01, v3-save era). Kept as dated history; current decisions in DECISIONS.md.
 
 Four free models reviewed a read-only snapshot of the code (`docs/research/review_v1/`, reports
 `review_{core,combat,ui,world}.md`):

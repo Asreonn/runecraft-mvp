@@ -1,0 +1,65 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Confirmed: the tree header has no title at all, a ~30px level numeral beside 14px currency values, a stray cream diagonal tab on the hexagon, and a bare 30px close X; the menu/account nameplates are light-blue bevel bars, not runed granite.",
+  "fonts": "Confirmed: Eczar serif is used for non-title text ('2 420', 'Profil 1', 'İnanç seviyesi', 'seçili') while 'Sfirla' and the account input are sans; the Eczar-title/Nunito-body split is not applied.",
+  "padding": "Confirmed: the 'Profil 1' input sits only 10px inside its card's right edge (<12px); account rows use 10–20px label-to-control gaps versus 24px gaps between stat cards.",
+  "empty_space": "Confirmed: ~240px of dead panel below the profile row in the account screen, ~450px empty to the right of that card, and a 1,300×100px empty band across the tree's top bar.",
+  "dashboard": "Confirmed: the tree is a flat-colour grid of evenly pitched nodes cut by a 2px seam at y=610, and the account screen is a two-column stat sheet — neither has carved framing or rune-channel structure.",
+  "stock_controls": "Confirmed: the menu button stack, 'Sfirla', 'AĞACA GİT', the 'Profil 1' input and the pencil/trash buttons are default beveled or rounded widgets with no 1:1 voxel/stone treatment."
+ },
+ "flaws": [
+  {
+   "where": "Skill-tree close control, top-right (x1868–1898, y22–50)",
+   "what": "30×30 hexagon with a 1px grey stroke and a bare white X; no carved backing, no corner studs, hit target below 44px",
+   "fix": "Replace with a 48×48 carved stone octagon, 2px cyan rune stroke, X drawn as 2px strokes in a 24×24 box, inset 12px from top and right edges"
+  },
+  {
+   "where": "'Sfirla' name button in the skill-tree header (x386–531, y46–79)",
+   "what": "146×34 light-blue gradient bevel with a white top highlight and rounded corners — a stock widget, no carved texture and no rune channel",
+   "fix": "Swap to the 1:1 light-stone carved button sprite at 146×34, add a 2px cyan rune channel on the top edge and 4px cyan corner studs, label in Nunito SemiBold 16 at 12px inset"
+  },
+  {
+   "where": "Top bar of the skill-tree screen (x560–1860, y0–100)",
+   "what": "1,300×100px of empty background between the profile button and the close control; no title plaque, no rune channel, no framing",
+   "fix": "Add a centred 320×44 granite plaque at x≈740,y≈28 with the title in Eczar 24 and a 2px cyan top channel, and reduce the bar height to 72px"
+  },
+  {
+   "where": "Level hexagon and currency strip, top-left of all menu screens (x36–348, y22–99)",
+   "what": "The level numeral '12' is ~30px Eczar against 14px currency values (2× jump), and a ~20×24px cream diagonal tab overlaps the hexagon's top-right corner instead of a cyan stud",
+   "fix": "Set the numeral to Eczar 20, delete the diagonal tab, add 6×6px cyan corner studs, and align both strip rows to baselines y≈56 and y≈83"
+  },
+  {
+   "where": "Body text of the account panel: 'İnanç seviyesi', 'Ağaç dereceleri', values '2 420', '6 / 345' (x548–1180, y200–280)",
+   "what": "14px Eczar serif used for labels and numbers while the 'Profil 1' input in the same panel is sans — three type treatments where only Eczar titles and Nunito body are allowed",
+   "fix": "Set every non-title label and value to Nunito 14 Regular/SemiBold; keep Eczar 16 only on the section headers"
+  },
+  {
+   "where": "'HESAP VE PROFİL' plaque and 'AĞACA GİT' button in the account panel (y88–118, y265–295)",
+   "what": "Both reuse the light-blue beveled widget from the menu buttons; the plaque straddles the panel border with no granite backing, so the header reads as a floating stock bar",
+   "fix": "Use a 300×40 granite nameplate with a 2px cyan top channel and Eczar 18 title inset 12px; make 'AĞACA GİT' a 180×34 carved light-stone button with a gold accent"
+  },
+  {
+   "where": "Lower region of the account panel (x522–1896, y800–1040)",
+   "what": "About 240px of completely empty dark panel below the profile row, plus ~450px empty to the right of the profile card; the panel is ~930px tall but content stops at y≈790",
+   "fix": "Cut the panel height from ~930px to 720px and bottom-anchor the profile section, or fill x1000–1880 with a third stats column on a 24px gutter"
+  },
+  {
+   "where": "'Profil 1' input and its pencil/trash buttons in the account panel (x630–965, y635–665)",
+   "what": "The input is a stock dark rounded rectangle with a 1px grey border and is only 10px inside the card's right edge; the two 30×30 beveled icon buttons use a different shape language from the 40px gold 'seçili' button",
+   "fix": "Replace the input with a 320×30 carved recess with a 2px cyan bottom channel and Nunito 14 text, move it to a 16px right inset, and make the icon buttons 30×30 carved stone octagons with 1px cyan strokes"
+  },
+  {
+   "where": "Skill-tree node field (x410–1520, y130–1050) and the seam at y610–611",
+   "what": "Locked nodes use ~#4A4F58 icons on ~#22252B octagons (about 1.5:1 contrast) on flat colour, and a hard 2px #36302A line splits #0F1116 above from #14110E below, cutting through the node rows",
+   "fix": "Raise locked icons to #8A93A6 and node fills to #2F3542 (≥3:1), use one background colour (#0F1116), delete the seam, and place the tree on a granite panel inset 16px with a 2px cyan top channel"
+  },
+  {
+   "where": "Main-menu button stack (x90–464, y472–860)",
+   "what": "Seven 374×48 grey/blue beveled bars with a white highlight line, speckle dots and a separate dark icon tile — clear default widgets; gold and danger variants are the same widget recoloured, and labels are Eczar uppercase",
+   "fix": "Replace with 374×48 1:1 carved light-stone buttons: 2px cyan rune channel on the top edge, 6px cyan corner studs, gold #E8B84B primary and #8B2B2B danger fills, labels Nunito SemiBold 16 at a 24px left inset"
+  }
+ ],
+ "top_fix": "Replace the entire beveled-grey widget family (menu stack, 'Sfirla', 'AĞACA GİT', the 'Profil 1' input, pencil/trash buttons) with one 1:1 carved light-stone component at the existing pixel sizes: 2px cyan rune channel on the top edge, 6px cyan corner studs, gold #E8B84B primary and #8B2B2B danger, Nunito SemiBold 16 labels at a 12px inset."
+}

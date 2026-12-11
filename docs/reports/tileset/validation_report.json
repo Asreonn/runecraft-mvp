@@ -4754,11 +4754,542 @@
         "colours": 3
       },
       "status": "PASS"
+    },
+    "v3_raft_base": {
+      "id": "v3_raft_base",
+      "file": "generated/decorations/v3_raft_base.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          48,
+          48,
+          10
+        ],
+        "palette_indices": [
+          14,
+          15,
+          16,
+          18
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "v3_raft_foam": {
+      "id": "v3_raft_foam",
+      "file": "generated/decorations/v3_raft_foam.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          56,
+          56,
+          2
+        ],
+        "palette_indices": [
+          20,
+          51
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "v3_rune_spring": {
+      "id": "v3_rune_spring",
+      "file": "generated/decorations/v3_rune_spring.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          40,
+          40,
+          18
+        ],
+        "palette_indices": [
+          17,
+          18,
+          29,
+          63
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "v3_mana_crystal": {
+      "id": "v3_mana_crystal",
+      "file": "generated/decorations/v3_mana_crystal.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          38,
+          38,
+          34
+        ],
+        "palette_indices": [
+          8,
+          34,
+          36,
+          51
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "v3_old_foundation_a": {
+      "id": "v3_old_foundation_a",
+      "file": "generated/decorations/v3_old_foundation_a.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          48,
+          48,
+          8
+        ],
+        "palette_indices": [
+          17,
+          18,
+          29,
+          52
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "v3_old_foundation_b": {
+      "id": "v3_old_foundation_b",
+      "file": "generated/decorations/v3_old_foundation_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          48,
+          48,
+          8
+        ],
+        "palette_indices": [
+          17,
+          18,
+          29,
+          52
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "v3_old_foundation_c": {
+      "id": "v3_old_foundation_c",
+      "file": "generated/decorations/v3_old_foundation_c.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          48,
+          48,
+          8
+        ],
+        "palette_indices": [
+          17,
+          18,
+          29,
+          52
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "v3_rock_ridge": {
+      "id": "v3_rock_ridge",
+      "file": "generated/decorations/v3_rock_ridge.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          48,
+          48,
+          22
+        ],
+        "palette_indices": [
+          18,
+          34,
+          36,
+          52
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "v3_gate_open": {
+      "id": "v3_gate_open",
+      "file": "generated/decorations/v3_gate_open.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          16,
+          32,
+          26
+        ],
+        "palette_indices": [
+          14,
+          15,
+          16,
+          62
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "v3_gate_closed": {
+      "id": "v3_gate_closed",
+      "file": "generated/decorations/v3_gate_closed.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          48,
+          32,
+          26
+        ],
+        "palette_indices": [
+          14,
+          15,
+          16,
+          62
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "v3_current_stone": {
+      "id": "v3_current_stone",
+      "file": "generated/decorations/v3_current_stone.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          34,
+          24,
+          28
+        ],
+        "palette_indices": [
+          17,
+          18,
+          21,
+          29
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "v3_crystal_ridge_a": {
+      "id": "v3_crystal_ridge_a",
+      "file": "generated/decorations/v3_crystal_ridge_a.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          44,
+          44,
+          30
+        ],
+        "palette_indices": [
+          18,
+          34,
+          36,
+          61
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "v3_crystal_ridge_b": {
+      "id": "v3_crystal_ridge_b",
+      "file": "generated/decorations/v3_crystal_ridge_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          42,
+          42,
+          30
+        ],
+        "palette_indices": [
+          18,
+          34,
+          36,
+          61
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
     }
   },
   "summary": {
-    "total": 101,
-    "pass": 101,
+    "total": 114,
+    "pass": 114,
     "fail": 0
   }
 }

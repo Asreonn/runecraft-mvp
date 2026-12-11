@@ -1,0 +1,50 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "confirmed — 'Ayarlar' title is oversized for the thin cyan band; tiny corner studs look tacked on, header reads cheap.",
+  "fonts": "confirmed — Eczar serif title, all-caps section headers, Nunito row labels and '1.00x' value use unrelated treatments with no type scale.",
+  "padding": "confirmed — category column and content labels do not share one left edge; footer buttons uneven; margins inconsistent in Settings.",
+  "empty_space": "confirmed — right content column has ≈260 px of empty dark space below the last toggle to the panel bottom border.",
+  "dashboard": "confirmed — right 'Süren koşu' panel shows big stat tiles (1 Kale / 4 Kule / 810 Mana) like a gameplay HUD overlaid on a menu.",
+  "stock_controls": "confirmed — 'Kamera hızı' slider, 'Dil' dropdown and toggles are un-themed default widgets with no stone/cyan styling."
+ },
+ "flaws": [
+  {
+   "where": "\"Ayarlar\" title on the settings header band (top center)",
+   "what": "serif title ≈48–56 px tall dominates the thin cyan rune channel and the corner studs are tiny ≈8 px dots that look tacked on — the header reads like a default window title bar, i.e. cheap.",
+   "fix": "set the Eczar title to 30 px, left-align it 12 px inside the panel, and use a full 16 px-high cyan channel with 24 px corner studs and side pips on all four edges."
+  },
+  {
+   "where": "settings panel right-hand content column",
+   "what": "≈260 px of empty dark space sits below the \"Kamera efektleri\" toggle down to the bottom border — the panel is far taller than its six rows need, violating \"no large empty areas\".",
+   "fix": "shrink the panel height to fit the six rows with 12 px top/bottom padding (or pull the footer into a fixed strip), removing the empty area."
+  },
+  {
+   "where": "\"Kamera hızı\" slider row",
+   "what": "a flat ≈4 px grey track with a round thumb and \"1.00x\" value is an un-themed stock slider; no stone groove or cyan accent, so it looks like a default engine widget out of place.",
+   "fix": "replace it with a themed slider — a 24 px-high carved stone groove, cyan-filled track, 28 px round stone thumb matching the corner studs, and the value in a cyan chip right-aligned."
+  },
+  {
+   "where": "\"Dil\" dropdown and the four toggles (Hasar sayılar, İlk karışlaşmalar, Kenardan kaydırma, Kamera efektleri)",
+   "what": "plain chevron dropdown (\"Türkçe\") and square toggles are default OS/engine controls with no stone border, cyan active state, or pressed style — inconsistent with the carved light-stone buttons.",
+   "fix": "skin them as carved stone tiles 44 px tall: light-stone face, cyan inner glow when active, gold fill for the primary toggle."
+  },
+  {
+   "where": "fonts across the settings panel",
+   "what": "title \"Ayarlar\" (Eczar serif), section headers \"OYNANIŞ\"/\"KAMERA\" (all-caps, different weight), row labels \"Dil\"/\"Kamera hızı\" (Nunito), and value \"1.00x\" use three unrelated treatments with no type scale, breaking hierarchy and readability.",
+   "fix": "apply one type scale — Eczar 30 px panel title, Eczar 18 px all-caps letterspaced section headers, Nunito 18 px row labels, Nunito 16 px values/dropdowns; stop mixing."
+  },
+  {
+   "where": "left sidebar \"RUNECRAFT\" logotype versus nav buttons",
+   "what": "the carved logotype is ≈3× taller than the \"DEVAM ET\"/\"AYARLAR\" buttons and centered with equal padding, creating two competing titles (sidebar + modal) and pushing the primary action down.",
+   "fix": "shrink the logotype to button height (≈48 px), left-align it 12 px inside the panel top, and keep \"DEVAM ET\" as the single gold primary button."
+  },
+  {
+   "where": "right \"Süren koşu\" panel",
+   "what": "giant metric tiles (\"1 Kale / 4 Kule / 810 Mana\") read as a gameplay dashboard HUD slapped over a menu — raw big numbers are helper data, violating \"UI is a game, not a dashboard\".",
+   "fix": "one Eczar line \"Harita 1 · Dalga 12\" plus three small carved stone icon-badges (castle/tower/mana) at 12 px inside a single border; remove the oversized digits."
+  }
+ ],
+ "top_fix": "Collapse the settings content column to six rows sharing one left edge with 12 px padding (no empty area) and theme the slider as a 24 px stone groove with cyan track and the toggles/dropdown as 44 px carved-stone tiles."
+}

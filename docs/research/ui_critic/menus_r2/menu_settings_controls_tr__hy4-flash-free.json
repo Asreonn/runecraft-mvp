@@ -1,0 +1,70 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The 'Ayarlar' serif sits directly on the 8px cyan rule at y≈240–248 so glyphs cross the divider, and the rule's 11 repeated 'Y' marks at ~90px pitch read as placeholder text; there is no header band holding the title.",
+  "fonts": "'Ayarlar' is Eczar at ~28px, the section labels KAMERA/OYNAIŞ/PANELLER use a heavier, wider-tracked serif at ~15px, and the 17 keycap letters use a condensed heavy sans instead of Nunito — three type voices for titles and values.",
+  "padding": "The left nav ends at y≈550 and the footer button starts at y≈782, leaving 232px of unbroken granite; the left binding column ends at y≈662 and the right at y≈756, so the two columns terminate 94px apart.",
+  "empty_space": "The sidebar gap (232px) is larger than the five-button nav block (272px); the left binding column has ~100px of dead granite below 'İncele (basılı tut)' and the right column ~26px below 'Menü / kapat'.",
+  "dashboard": "Bindings are a flat two-column label/hairline/value table with terminal diamonds; the carved-stone component appears only in the left rail and footer, never in a row where a decision is made.",
+  "stock_controls": "Every keycap is the same flat #1E1E28 rounded rect with a 1px gray outline and bold condensed white text; 'Alt' and 'Esc' are that same widget with dimmed text, so disabled state reads as a rendering bug."
+ },
+ "flaws": [
+  {
+   "where": "top-left profile bar, x≈25–565 y≈18–68",
+   "what": "flat dark rounded rect with a 2px gray border, no cyan rune channel, no corner studs and no stone bevel — a stock widget floating on the game world; '0 KRP' at ~13px is unreadable at 1920×1080.",
+   "fix": "Rebuild as a 540×48 carved light-stone plaque with a 6px cyan rune strip on the top edge, 8px cyan diamond studs at both ends and Eczar 20px 'PROFİL 1'; delete the gray rounded border."
+  },
+  {
+   "where": "'Ayarlar' title, x≈918–1005 y≈236–258",
+   "what": "the 8px cyan channel at y≈240–248 passes through the glyphs; the title has no dedicated band and sits ~4px from the panel edge instead of the required 12px.",
+   "fix": "Allocate a 64px header band: 8px cyan channel at y=236–244, then the title in its own y=256–292 row at x=464 so it shares the nav rail's left edge, Eczar 26px/700."
+  },
+  {
+   "where": "cyan rune channel, x≈460–1460 y≈240–248",
+   "what": "11 identical 'Y' marks at ~90px pitch read as corrupted placeholder glyphs, with no variation in size or rotation.",
+   "fix": "Replace the glyph row with a continuous 2px #45D8E4 line and three 8×8 rotated-diamond runes at x=480, 960 and 1440; keep the existing 10px corner studs."
+  },
+  {
+   "where": "'Kontroller' tab x≈468–680 y≈450–492 and 'Kapat' x≈1255–1450 y≈782–824",
+   "what": "both use the same gold fill; gold is the primary-action colour, so the selected tab and the confirm action compete and the tab reads as something to press.",
+   "fix": "Make the active tab light carved stone with a 4px cyan left-edge bar and Eczar 18px/700 label; leave gold fill only on 'Kapat'."
+  },
+  {
+   "where": "'Varsayılanlara dön', x≈468–680 y≈782–824",
+   "what": "rendered in the same neutral light-stone face as 'Oyun' and 'Görüntü' although reset discards all changes; the red=danger rule is unused.",
+   "fix": "Apply the red carved component: #C0504A top bevel, #7A2020 lower shadow, white Nunito 16px/700 label, 212×44 at the current position."
+  },
+  {
+   "where": "all 17 keycaps: W/S/A/D/Q/E/Home/Alt and N/1/2/3/5/C/B/Tab/Esc",
+   "what": "flat #1E1E28 rounded rect, 1px #6E7278 outline and bold condensed white sans — identical to a default engine/HTML button and unrelated to the carved stone 240px to its left.",
+   "fix": "Rebuild as carved rune tablets: 120×32, 6px radius, #24252D face, 2px cyan top bevel, Eczar 18px/700 #F2F6F7 letter."
+  },
+  {
+   "where": "'Alt' keycap x≈953–1073 y≈630–662 and 'Esc' keycap x≈1330–1450 y≈724–756",
+   "what": "#5A5A5A text on #1E1E28 measures roughly 2.5:1 contrast; the binding is unreadable while the row still looks active.",
+   "fix": "Raise disabled text to #C2CDD6 (≥7:1 on #24252D) and add a 1px dashed cyan border so disabled state is carried by shape, not dimming alone."
+  },
+  {
+   "where": "left binding column rows, y≈321–662",
+   "what": "pitch is 42px for the first six rows, then jumps to ~60px before 'Kaleye odaklan' and ~52px before 'İncele (basılı tut)'; the grid has no shared baseline rhythm.",
+   "fix": "Set one 52px pitch from y=304 for all eight rows, ending at y=736, and align both section headers to a 24px block."
+  },
+  {
+   "where": "left nav rail, x≈468–680 y≈550–782",
+   "what": "232px of bare granite between 'Veri' and 'Varsayılanlara dön', larger than the 272px occupied by all five nav buttons.",
+   "fix": "Extend the rail to eight categories at 52px pitch with 8px gaps (y=298–738), adding 'Ekran', 'Gelişmiş', 'Hakkında'; pin 'Varsayılanlara dön' 16px above the bottom border."
+  },
+  {
+   "where": "right column, 'OYNAIŞ' y≈285 to 'Menü / kapat' y≈756",
+   "what": "rows run at 42px pitch, then a 64px gap to the 'PANELLER' header at y≈561; the first panel row sits 33px under its header rule versus 36px under OYNAIŞ, so the two sections use different spacing rules.",
+   "fix": "Use a 24px section-header block and start rows 16px below each header rule, at a uniform 48px row pitch so both columns end within 12px of each other."
+  },
+  {
+   "where": "whole binding area, x≈733–1450 y≈300–756",
+   "what": "each binding is a bare label, a 1px cyan hairline and a value — a data table; it is the only part of the panel with no carved frame around the actual decisions.",
+   "fix": "Enclose each column in a 330×452 recessed granite tablet with 8px inner padding and a 4px cyan corner notch; render each binding as a 40×6px inset slot instead of a hairline."
+  }
+ ],
+ "top_fix": "Rebuild all 17 keycaps as 120×32 carved rune tablets (#24252D face, 2px cyan top bevel, 6px radius, Eczar 18px/700 #F2F6F7) and keep Alt/Esc in that same shape with #C2CDD6 text plus a dashed cyan border — one component swap removes the stock-widget read from 17 of the panel's 22 controls."
+}

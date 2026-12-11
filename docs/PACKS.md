@@ -1,4 +1,5 @@
 # Packs and the shop (design, 2026-11-02)
+> **SUPERSEDED IN PART:** Passive packs were removed (VN3-2b); live packs roll v2 bodies (`scripts/packs.gd`). Saved passive-pack escrows still validate/settle via the `removed_kinds` reader — do not delete that reader. Passive-pack rows below are history.
 
 User decisions:
 - TODO AB7: pack size sets the number of choices; quality sets the rarity pool.

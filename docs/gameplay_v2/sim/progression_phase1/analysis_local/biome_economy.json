@@ -1,0 +1,8574 @@
+[
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "families",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 245,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 154,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 1211.81766960025,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            44,
+            240
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 88
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 1211.81766960025,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          44,
+          240
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 88
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3744.0,
+    "mana_spent": 2652.1,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 309,
+    "stones_spent": 245,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "families",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 6
+    },
+    "body_acquisition_stones": 84,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 25,
+    "combine_spend": 90.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 2,
+        "2": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 30,
+          "sentinel": 24
+        },
+        "mana": 5.59394191205502,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            44,
+            240
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            52,
+            277
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 23
+      },
+      "rune_grades": {
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 30,
+        "sentinel": 24
+      },
+      "mana": 5.59394191205502,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          44,
+          240
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          52,
+          277
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 23
+    },
+    "first_fronts": {
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 364.0,
+    "mana_earned": 716.0,
+    "mana_spent": 1922.2,
+    "merchant_buys": 0,
+    "root_upgrades": 5,
+    "stones_earned": 19,
+    "stones_spent": 84,
+    "towers_placed": 4,
+    "waves": 5
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 2,
+    "spending": "families",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 242,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 164,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 1217.85378707945,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "light": [
+            40,
+            224
+          ],
+          "poison": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 116
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 1217.85378707945,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "light": [
+          40,
+          224
+        ],
+        "poison": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 116
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3762.0,
+    "mana_spent": 2664.2,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 334,
+    "stones_spent": 242,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 2,
+    "spending": "families",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 119,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 49,
+    "combine_spend": 80.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 1,
+        "2": 3
+      },
+      "purchasing_power": {
+        "affordable_body_options": 1,
+        "body_quotes_g1": {
+          "hunter": 38,
+          "sentinel": 30
+        },
+        "mana": 48.9732105433941,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "light": [
+            40,
+            224
+          ],
+          "poison": [
+            44,
+            240
+          ],
+          "water": [
+            44,
+            240
+          ]
+        },
+        "stones": 31
+      },
+      "rune_grades": {
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 1,
+      "body_quotes_g1": {
+        "hunter": 38,
+        "sentinel": 30
+      },
+      "mana": 48.9732105433941,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "light": [
+          40,
+          224
+        ],
+        "poison": [
+          44,
+          240
+        ],
+        "water": [
+          44,
+          240
+        ]
+      },
+      "stones": 31
+    },
+    "first_fronts": {
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 496.0,
+    "mana_earned": 969.0,
+    "mana_spent": 2137.9,
+    "merchant_buys": 0,
+    "root_upgrades": 4,
+    "stones_earned": 34,
+    "stones_spent": 119,
+    "towers_placed": 4,
+    "waves": 6
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 3,
+    "spending": "families",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 242,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 164,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 1229.85378707945,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            224
+          ],
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "light": [
+            40,
+            224
+          ],
+          "poison": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 116
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 1229.85378707945,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          224
+        ],
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "light": [
+          40,
+          224
+        ],
+        "poison": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 116
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3762.0,
+    "mana_spent": 2652.2,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 334,
+    "stones_spent": 242,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 3,
+    "spending": "families",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 113,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 49,
+    "combine_spend": 90.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 1,
+        "2": 3
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 38,
+          "sentinel": 30
+        },
+        "mana": 19.6300593912601,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            224
+          ],
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            48,
+            258
+          ],
+          "light": [
+            40,
+            224
+          ],
+          "poison": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 22
+      },
+      "rune_grades": {
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 38,
+        "sentinel": 30
+      },
+      "mana": 19.6300593912601,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          224
+        ],
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          48,
+          258
+        ],
+        "light": [
+          40,
+          224
+        ],
+        "poison": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 22
+    },
+    "first_fronts": {
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 408.0,
+    "mana_earned": 716.0,
+    "mana_spent": 1926.2,
+    "merchant_buys": 0,
+    "root_upgrades": 5,
+    "stones_earned": 19,
+    "stones_spent": 113,
+    "towers_placed": 4,
+    "waves": 5
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 4,
+    "spending": "families",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 242,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 164,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 1229.85378707945,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            224
+          ],
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "light": [
+            40,
+            224
+          ],
+          "poison": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 116
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 1229.85378707945,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          224
+        ],
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "light": [
+          40,
+          224
+        ],
+        "poison": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 116
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3762.0,
+    "mana_spent": 2652.2,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 334,
+    "stones_spent": 242,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 4,
+    "spending": "families",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 113,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 49,
+    "combine_spend": 90.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 1,
+        "2": 3
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 38,
+          "sentinel": 30
+        },
+        "mana": 19.6300593912601,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            224
+          ],
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            48,
+            258
+          ],
+          "light": [
+            40,
+            224
+          ],
+          "poison": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 22
+      },
+      "rune_grades": {
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 38,
+        "sentinel": 30
+      },
+      "mana": 19.6300593912601,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          224
+        ],
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          48,
+          258
+        ],
+        "light": [
+          40,
+          224
+        ],
+        "poison": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 22
+    },
+    "first_fronts": {
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 408.0,
+    "mana_earned": 716.0,
+    "mana_spent": 1926.2,
+    "merchant_buys": 0,
+    "root_upgrades": 5,
+    "stones_earned": 19,
+    "stones_spent": 113,
+    "towers_placed": 4,
+    "waves": 5
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 5,
+    "spending": "families",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 242,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 164,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 1229.85378707945,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            224
+          ],
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "golem": [
+            60,
+            314
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "light": [
+            40,
+            224
+          ],
+          "poison": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 116
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 1229.85378707945,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          224
+        ],
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "golem": [
+          60,
+          314
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "light": [
+          40,
+          224
+        ],
+        "poison": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 116
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3762.0,
+    "mana_spent": 2652.2,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 334,
+    "stones_spent": 242,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 5,
+    "spending": "families",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 113,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 49,
+    "combine_spend": 90.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 1,
+        "2": 3
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 38,
+          "sentinel": 30
+        },
+        "mana": 19.6300593912601,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            224
+          ],
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "golem": [
+            60,
+            314
+          ],
+          "ice": [
+            48,
+            258
+          ],
+          "light": [
+            40,
+            224
+          ],
+          "poison": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 22
+      },
+      "rune_grades": {
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 38,
+        "sentinel": 30
+      },
+      "mana": 19.6300593912601,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          224
+        ],
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "golem": [
+          60,
+          314
+        ],
+        "ice": [
+          48,
+          258
+        ],
+        "light": [
+          40,
+          224
+        ],
+        "poison": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 22
+    },
+    "first_fronts": {
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 408.0,
+    "mana_earned": 716.0,
+    "mana_spent": 1926.2,
+    "merchant_buys": 0,
+    "root_upgrades": 5,
+    "stones_earned": 19,
+    "stones_spent": 113,
+    "towers_placed": 4,
+    "waves": 5
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "deliberate_loss",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "families",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 1
+    },
+    "body_acquisition_stones": 6,
+    "body_combines": {},
+    "body_upgrade_stones": 0,
+    "combine_spend": 0.0,
+    "final_board": {
+      "attackers": 1,
+      "body_grades": {
+        "1": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 10,
+          "sentinel": 8
+        },
+        "mana": 742.0,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 20
+      },
+      "rune_grades": {
+        "1": 1
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 10,
+        "sentinel": 8
+      },
+      "mana": 742.0,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 20
+    },
+    "first_fronts": {
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 0.0,
+    "mana_earned": 662.0,
+    "mana_spent": 40.0,
+    "merchant_buys": 0,
+    "root_upgrades": 0,
+    "stones_earned": 2,
+    "stones_spent": 6,
+    "towers_placed": 1,
+    "waves": 5
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "economy",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 245,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 154,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 1211.81766960025,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            44,
+            240
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 88
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 1211.81766960025,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          44,
+          240
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 88
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3744.0,
+    "mana_spent": 2652.1,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 309,
+    "stones_spent": 245,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "economy",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 6
+    },
+    "body_acquisition_stones": 84,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 25,
+    "combine_spend": 90.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 2,
+        "2": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 30,
+          "sentinel": 24
+        },
+        "mana": 5.59394191205502,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            44,
+            240
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            52,
+            277
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 23
+      },
+      "rune_grades": {
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 30,
+        "sentinel": 24
+      },
+      "mana": 5.59394191205502,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          44,
+          240
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          52,
+          277
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 23
+    },
+    "first_fronts": {
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 364.0,
+    "mana_earned": 716.0,
+    "mana_spent": 1922.2,
+    "merchant_buys": 0,
+    "root_upgrades": 5,
+    "stones_earned": 19,
+    "stones_spent": 84,
+    "towers_placed": 4,
+    "waves": 5
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 2,
+    "spending": "economy",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 244,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 153,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 1261.97452871442,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            44,
+            240
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 89
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 1261.97452871442,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          44,
+          240
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 89
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3797.6,
+    "mana_spent": 2655.6,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 309,
+    "stones_spent": 244,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 2,
+    "spending": "economy",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 6
+    },
+    "body_acquisition_stones": 87,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 48,
+    "combine_spend": 60.0,
+    "final_board": {
+      "attackers": 3,
+      "body_grades": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "harvest": 30,
+          "sentinel": 24
+        },
+        "mana": 296.05395217836,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            44,
+            240
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 21
+      },
+      "rune_grades": {
+        "3": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "harvest": 30,
+        "sentinel": 24
+      },
+      "mana": 296.05395217836,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          44,
+          240
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 21
+    },
+    "first_fronts": {
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 372.0,
+    "mana_earned": 719.9,
+    "mana_spent": 1685.9,
+    "merchant_buys": 0,
+    "root_upgrades": 3,
+    "stones_earned": 19,
+    "stones_spent": 87,
+    "towers_placed": 3,
+    "waves": 5
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 3,
+    "spending": "economy",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 244,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 153,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 1261.97452871442,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            44,
+            240
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 89
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 1261.97452871442,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          44,
+          240
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 89
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3797.6,
+    "mana_spent": 2655.6,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 309,
+    "stones_spent": 244,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 3,
+    "spending": "economy",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 6
+    },
+    "body_acquisition_stones": 87,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 48,
+    "combine_spend": 60.0,
+    "final_board": {
+      "attackers": 3,
+      "body_grades": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "harvest": 30,
+          "sentinel": 24
+        },
+        "mana": 296.05395217836,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            44,
+            240
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 21
+      },
+      "rune_grades": {
+        "3": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "harvest": 30,
+        "sentinel": 24
+      },
+      "mana": 296.05395217836,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          44,
+          240
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 21
+    },
+    "first_fronts": {
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 372.0,
+    "mana_earned": 719.9,
+    "mana_spent": 1685.9,
+    "merchant_buys": 0,
+    "root_upgrades": 3,
+    "stones_earned": 19,
+    "stones_spent": 87,
+    "towers_placed": 3,
+    "waves": 5
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 4,
+    "spending": "economy",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 244,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 153,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 1261.97452871442,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            44,
+            240
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 89
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 1261.97452871442,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          44,
+          240
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 89
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3797.6,
+    "mana_spent": 2655.6,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 309,
+    "stones_spent": 244,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 4,
+    "spending": "economy",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 6
+    },
+    "body_acquisition_stones": 87,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 48,
+    "combine_spend": 60.0,
+    "final_board": {
+      "attackers": 3,
+      "body_grades": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "harvest": 30,
+          "sentinel": 24
+        },
+        "mana": 296.05395217836,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            44,
+            240
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 21
+      },
+      "rune_grades": {
+        "3": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "harvest": 30,
+        "sentinel": 24
+      },
+      "mana": 296.05395217836,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          44,
+          240
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 21
+    },
+    "first_fronts": {
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 372.0,
+    "mana_earned": 719.9,
+    "mana_spent": 1685.9,
+    "merchant_buys": 0,
+    "root_upgrades": 3,
+    "stones_earned": 19,
+    "stones_spent": 87,
+    "towers_placed": 3,
+    "waves": 5
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 5,
+    "spending": "economy",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 244,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 153,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 1261.97452871442,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            44,
+            240
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 89
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 1261.97452871442,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          44,
+          240
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 89
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3797.6,
+    "mana_spent": 2655.6,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 309,
+    "stones_spent": 244,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 5,
+    "spending": "economy",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 6
+    },
+    "body_acquisition_stones": 87,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 48,
+    "combine_spend": 60.0,
+    "final_board": {
+      "attackers": 3,
+      "body_grades": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "harvest": 30,
+          "sentinel": 24
+        },
+        "mana": 296.05395217836,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            44,
+            240
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 21
+      },
+      "rune_grades": {
+        "3": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "harvest": 30,
+        "sentinel": 24
+      },
+      "mana": 296.05395217836,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          44,
+          240
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 21
+    },
+    "first_fronts": {
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 372.0,
+    "mana_earned": 719.9,
+    "mana_spent": 1685.9,
+    "merchant_buys": 0,
+    "root_upgrades": 3,
+    "stones_earned": 19,
+    "stones_spent": 87,
+    "towers_placed": 3,
+    "waves": 5
+  },
+  {
+    "batch": "phase1_series",
+    "seed": 91129,
+    "account_state": "fresh/balanced",
+    "policy": "deliberate_loss",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "economy",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 1
+    },
+    "body_acquisition_stones": 6,
+    "body_combines": {},
+    "body_upgrade_stones": 0,
+    "combine_spend": 0.0,
+    "final_board": {
+      "attackers": 1,
+      "body_grades": {
+        "1": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 10,
+          "sentinel": 8
+        },
+        "mana": 742.0,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 20
+      },
+      "rune_grades": {
+        "1": 1
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 10,
+        "sentinel": 8
+      },
+      "mana": 742.0,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 20
+    },
+    "first_fronts": {
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 0.0,
+    "mana_earned": 662.0,
+    "mana_spent": 40.0,
+    "merchant_buys": 0,
+    "root_upgrades": 0,
+    "stones_earned": 2,
+    "stones_spent": 6,
+    "towers_placed": 1,
+    "waves": 5
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "legacy",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 9
+    },
+    "body_acquisition_stones": 163,
+    "body_combines": {
+      "same_type": 4
+    },
+    "body_upgrade_stones": 104,
+    "combine_spend": 0.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "1": 1,
+        "2": 4
+      },
+      "purchasing_power": {
+        "affordable_body_options": 1,
+        "body_quotes_g1": {
+          "hunter": 60,
+          "sentinel": 48
+        },
+        "mana": 296.0,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            48,
+            258
+          ],
+          "water": [
+            48,
+            258
+          ]
+        },
+        "stones": 58
+      },
+      "rune_grades": {
+        "2": 1,
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 1,
+      "body_quotes_g1": {
+        "hunter": 60,
+        "sentinel": 48
+      },
+      "mana": 296.0,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          48,
+          258
+        ],
+        "water": [
+          48,
+          258
+        ]
+      },
+      "stones": 58
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 1172.0,
+    "mana_earned": 2874.0,
+    "mana_spent": 2698.0,
+    "merchant_buys": 0,
+    "root_upgrades": 4,
+    "stones_earned": 197,
+    "stones_spent": 163,
+    "towers_placed": 5,
+    "waves": 13
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 11
+    },
+    "body_acquisition_stones": 297,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 163,
+    "combine_spend": 130.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 1,
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 90,
+          "sentinel": 72
+        },
+        "mana": 934.024671196938,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 118
+      },
+      "rune_grades": {
+        "3": 6
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 90,
+        "sentinel": 72
+      },
+      "mana": 934.024671196938,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 118
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 7,
+        "first_active_wave": 6,
+        "from_first_active_waves": 1
+      }
+    },
+    "graft_spend": 680.0,
+    "mana_earned": 3768.0,
+    "mana_spent": 2954.1,
+    "merchant_buys": 0,
+    "root_upgrades": 7,
+    "stones_earned": 401,
+    "stones_spent": 307,
+    "towers_placed": 6,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 8
+    },
+    "body_acquisition_stones": 149,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 25,
+    "combine_spend": 130.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 4,
+        "2": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 47,
+          "sentinel": 38
+        },
+        "mana": 118.367822349072,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            52,
+            277
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            44,
+            240
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 26
+      },
+      "rune_grades": {
+        "3": 6
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 47,
+        "sentinel": 38
+      },
+      "mana": 118.367822349072,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          52,
+          277
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          44,
+          240
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 26
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 6,
+        "first_active_wave": 4,
+        "from_first_active_waves": 2
+      },
+      "1": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 236.0,
+    "mana_earned": 1221.0,
+    "mana_spent": 2036.7,
+    "merchant_buys": 0,
+    "root_upgrades": 7,
+    "stones_earned": 57,
+    "stones_spent": 149,
+    "towers_placed": 6,
+    "waves": 7
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73121,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "legacy",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 8
+    },
+    "body_acquisition_stones": 125,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 36,
+    "combine_spend": 0.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 4,
+        "2": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 47,
+          "sentinel": 38
+        },
+        "mana": 310.0,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            48,
+            1580
+          ],
+          "fire": [
+            48,
+            1580
+          ],
+          "ice": [
+            48,
+            1580
+          ],
+          "poison": [
+            44,
+            1524
+          ],
+          "water": [
+            40,
+            1464
+          ]
+        },
+        "stones": 55
+      },
+      "rune_grades": {
+        "2": 6
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 47,
+        "sentinel": 38
+      },
+      "mana": 310.0,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          48,
+          1580
+        ],
+        "fire": [
+          48,
+          1580
+        ],
+        "ice": [
+          48,
+          1580
+        ],
+        "poison": [
+          44,
+          1524
+        ],
+        "water": [
+          40,
+          1464
+        ]
+      },
+      "stones": 55
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 1410.0,
+    "mana_earned": 2544.0,
+    "mana_spent": 2354.0,
+    "merchant_buys": 0,
+    "root_upgrades": 1,
+    "stones_earned": 156,
+    "stones_spent": 125,
+    "towers_placed": 6,
+    "waves": 12
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73121,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 11
+    },
+    "body_acquisition_stones": 306,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 163,
+    "combine_spend": 270.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 1,
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 1,
+        "body_quotes_g1": {
+          "hunter": 90,
+          "sentinel": 72
+        },
+        "mana": 355.184980034828,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            48,
+            1580
+          ],
+          "fire": [
+            40,
+            1464
+          ],
+          "ice": [
+            40,
+            1464
+          ],
+          "poison": [
+            40,
+            1464
+          ],
+          "water": [
+            40,
+            1464
+          ]
+        },
+        "stones": 88
+      },
+      "rune_grades": {
+        "3": 2,
+        "4": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 1,
+      "body_quotes_g1": {
+        "hunter": 90,
+        "sentinel": 72
+      },
+      "mana": 355.184980034828,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          48,
+          1580
+        ],
+        "fire": [
+          40,
+          1464
+        ],
+        "ice": [
+          40,
+          1464
+        ],
+        "poison": [
+          40,
+          1464
+        ],
+        "water": [
+          40,
+          1464
+        ]
+      },
+      "stones": 88
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 7,
+        "first_active_wave": 6,
+        "from_first_active_waves": 1
+      }
+    },
+    "graft_spend": 474.0,
+    "mana_earned": 3786.0,
+    "mana_spent": 3550.9,
+    "merchant_buys": 0,
+    "root_upgrades": 13,
+    "stones_earned": 370,
+    "stones_spent": 306,
+    "towers_placed": 6,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73121,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 132,
+    "body_combines": {
+      "same_type": 4
+    },
+    "body_upgrade_stones": 86,
+    "combine_spend": 60.0,
+    "final_board": {
+      "attackers": 3,
+      "body_grades": {
+        "1": 1,
+        "2": 1,
+        "4": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "piercer": 38,
+          "sentinel": 30
+        },
+        "mana": 91.2383207827806,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            56,
+            1680
+          ],
+          "fire": [
+            40,
+            1464
+          ],
+          "ice": [
+            40,
+            1464
+          ],
+          "poison": [
+            40,
+            1464
+          ],
+          "water": [
+            44,
+            1524
+          ]
+        },
+        "stones": 13
+      },
+      "rune_grades": {
+        "3": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "piercer": 38,
+        "sentinel": 30
+      },
+      "mana": 91.2383207827806,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          56,
+          1680
+        ],
+        "fire": [
+          40,
+          1464
+        ],
+        "ice": [
+          40,
+          1464
+        ],
+        "poison": [
+          40,
+          1464
+        ],
+        "water": [
+          44,
+          1524
+        ]
+      },
+      "stones": 13
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 7,
+        "first_active_wave": 4,
+        "from_first_active_waves": 3
+      },
+      "1": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 323.0,
+    "mana_earned": 1221.0,
+    "mana_spent": 1485.0,
+    "merchant_buys": 0,
+    "root_upgrades": 3,
+    "stones_earned": 57,
+    "stones_spent": 132,
+    "towers_placed": 3,
+    "waves": 7
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73177,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "legacy",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 8
+    },
+    "body_acquisition_stones": 125,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 40,
+    "combine_spend": 0.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 4,
+        "2": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 1,
+        "body_quotes_g1": {
+          "hunter": 47,
+          "sentinel": 38
+        },
+        "mana": 88.0,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            62,
+            322
+          ],
+          "fire": [
+            48,
+            258
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 39
+      },
+      "rune_grades": {
+        "2": 2,
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 1,
+      "body_quotes_g1": {
+        "hunter": 47,
+        "sentinel": 38
+      },
+      "mana": 88.0,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          62,
+          322
+        ],
+        "fire": [
+          48,
+          258
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 39
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 4,
+        "first_active_wave": 7,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 986.0,
+    "mana_earned": 2538.0,
+    "mana_spent": 2570.0,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 140,
+    "stones_spent": 125,
+    "towers_placed": 6,
+    "waves": 12
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73177,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 230,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 135,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 1150.69233600795,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 138
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 1150.69233600795,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 138
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 9,
+        "first_active_wave": 7,
+        "from_first_active_waves": 2
+      },
+      "2": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3738.0,
+    "mana_spent": 2707.4,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 344,
+    "stones_spent": 230,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73177,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 8
+    },
+    "body_acquisition_stones": 149,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 49,
+    "combine_spend": 100.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "1": 2,
+        "2": 3
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 47,
+          "sentinel": 38
+        },
+        "mana": 54.1549106240273,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            44,
+            240
+          ],
+          "ice": [
+            48,
+            258
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 22
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 47,
+        "sentinel": 38
+      },
+      "mana": 54.1549106240273,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          44,
+          240
+        ],
+        "ice": [
+          48,
+          258
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 22
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 4,
+        "first_active_wave": 2,
+        "from_first_active_waves": 2
+      },
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 410.0,
+    "mana_earned": 1167.0,
+    "mana_spent": 2263.6,
+    "merchant_buys": 0,
+    "root_upgrades": 5,
+    "stones_earned": 33,
+    "stones_spent": 149,
+    "towers_placed": 5,
+    "waves": 7
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73177,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "legacy",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 9
+    },
+    "body_acquisition_stones": 163,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 66,
+    "combine_spend": 0.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 3,
+        "2": 3
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 60,
+          "sentinel": 48
+        },
+        "mana": 218.0,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            1464
+          ],
+          "fire": [
+            48,
+            1580
+          ],
+          "ice": [
+            40,
+            1464
+          ],
+          "poison": [
+            48,
+            1580
+          ],
+          "water": [
+            40,
+            1464
+          ]
+        },
+        "stones": 25
+      },
+      "rune_grades": {
+        "2": 2,
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 60,
+        "sentinel": 48
+      },
+      "mana": 218.0,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          1464
+        ],
+        "fire": [
+          48,
+          1580
+        ],
+        "ice": [
+          40,
+          1464
+        ],
+        "poison": [
+          48,
+          1580
+        ],
+        "water": [
+          40,
+          1464
+        ]
+      },
+      "stones": 25
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 7,
+        "first_active_wave": 7,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 1248.0,
+    "mana_earned": 2832.0,
+    "mana_spent": 2734.0,
+    "merchant_buys": 0,
+    "root_upgrades": 3,
+    "stones_earned": 164,
+    "stones_spent": 163,
+    "towers_placed": 6,
+    "waves": 13
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73177,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 264,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 149,
+    "combine_spend": 260.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 388.346436873078,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            1464
+          ],
+          "fire": [
+            48,
+            1580
+          ],
+          "ice": [
+            40,
+            1464
+          ],
+          "poison": [
+            44,
+            1524
+          ],
+          "water": [
+            40,
+            1464
+          ]
+        },
+        "stones": 132
+      },
+      "rune_grades": {
+        "4": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 388.346436873078,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          1464
+        ],
+        "fire": [
+          48,
+          1580
+        ],
+        "ice": [
+          40,
+          1464
+        ],
+        "poison": [
+          44,
+          1524
+        ],
+        "water": [
+          40,
+          1464
+        ]
+      },
+      "stones": 132
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 7,
+        "first_active_wave": 7,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 576.0,
+    "mana_earned": 4254.0,
+    "mana_spent": 3985.8,
+    "merchant_buys": 0,
+    "root_upgrades": 11,
+    "stones_earned": 372,
+    "stones_spent": 264,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73177,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 159,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 83,
+    "combine_spend": 100.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 3,
+        "4": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 38,
+          "sentinel": 30
+        },
+        "mana": 50.3464368730783,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            1464
+          ],
+          "fire": [
+            40,
+            1464
+          ],
+          "ice": [
+            44,
+            1524
+          ],
+          "poison": [
+            52,
+            1632
+          ],
+          "water": [
+            40,
+            1464
+          ]
+        },
+        "stones": 16
+      },
+      "rune_grades": {
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 38,
+        "sentinel": 30
+      },
+      "mana": 50.3464368730783,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          1464
+        ],
+        "fire": [
+          40,
+          1464
+        ],
+        "ice": [
+          44,
+          1524
+        ],
+        "poison": [
+          52,
+          1632
+        ],
+        "water": [
+          40,
+          1464
+        ]
+      },
+      "stones": 16
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 260.0,
+    "mana_earned": 1215.0,
+    "mana_spent": 1553.0,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 43,
+    "stones_spent": 159,
+    "towers_placed": 4,
+    "waves": 7
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "legacy",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 8
+    },
+    "body_acquisition_stones": 125,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 31,
+    "combine_spend": 0.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 4,
+        "2": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 1,
+        "body_quotes_g1": {
+          "hunter": 47,
+          "sentinel": 38
+        },
+        "mana": 86.0,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            48,
+            258
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            48,
+            258
+          ],
+          "water": [
+            52,
+            277
+          ]
+        },
+        "stones": 38
+      },
+      "rune_grades": {
+        "2": 3,
+        "3": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 1,
+      "body_quotes_g1": {
+        "hunter": 47,
+        "sentinel": 38
+      },
+      "mana": 86.0,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          48,
+          258
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          48,
+          258
+        ],
+        "water": [
+          52,
+          277
+        ]
+      },
+      "stones": 38
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 3,
+        "first_active_wave": 3,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 1328.0,
+    "mana_earned": 2460.0,
+    "mana_spent": 2494.0,
+    "merchant_buys": 0,
+    "root_upgrades": 3,
+    "stones_earned": 139,
+    "stones_spent": 125,
+    "towers_placed": 6,
+    "waves": 12
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 241,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 168,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 76,
+          "sentinel": 61
+        },
+        "mana": 1104.56216615438,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 141
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 76,
+        "sentinel": 61
+      },
+      "mana": 1104.56216615438,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 141
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 4,
+        "first_active_wave": 3,
+        "from_first_active_waves": 1
+      },
+      "2": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3654.0,
+    "mana_spent": 2669.7,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 358,
+    "stones_spent": 241,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 8
+    },
+    "body_acquisition_stones": 149,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 49,
+    "combine_spend": 100.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "1": 2,
+        "2": 3
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 47,
+          "sentinel": 38
+        },
+        "mana": 51.3384384661913,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            52,
+            277
+          ],
+          "fire": [
+            44,
+            240
+          ],
+          "ice": [
+            44,
+            240
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 10
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 47,
+        "sentinel": 38
+      },
+      "mana": 51.3384384661913,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          52,
+          277
+        ],
+        "fire": [
+          44,
+          240
+        ],
+        "ice": [
+          44,
+          240
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 10
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 5,
+        "first_active_wave": 2,
+        "from_first_active_waves": 3
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 272.0,
+    "mana_earned": 897.0,
+    "mana_spent": 1950.2,
+    "merchant_buys": 0,
+    "root_upgrades": 5,
+    "stones_earned": 18,
+    "stones_spent": 149,
+    "towers_placed": 5,
+    "waves": 6
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "legacy",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 95,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 36,
+    "combine_spend": 0.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "1": 3,
+        "2": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 38,
+          "sentinel": 30
+        },
+        "mana": 76.0,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            62,
+            1724
+          ],
+          "fire": [
+            40,
+            1464
+          ],
+          "ice": [
+            40,
+            1464
+          ],
+          "poison": [
+            48,
+            1580
+          ],
+          "water": [
+            40,
+            1464
+          ]
+        },
+        "stones": 73
+      },
+      "rune_grades": {
+        "2": 2,
+        "3": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 38,
+        "sentinel": 30
+      },
+      "mana": 76.0,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          62,
+          1724
+        ],
+        "fire": [
+          40,
+          1464
+        ],
+        "ice": [
+          40,
+          1464
+        ],
+        "poison": [
+          48,
+          1580
+        ],
+        "water": [
+          40,
+          1464
+        ]
+      },
+      "stones": 73
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 3,
+        "first_active_wave": 3,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 1026.0,
+    "mana_earned": 2466.0,
+    "mana_spent": 2510.0,
+    "merchant_buys": 0,
+    "root_upgrades": 3,
+    "stones_earned": 144,
+    "stones_spent": 95,
+    "towers_placed": 5,
+    "waves": 12
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 11
+    },
+    "body_acquisition_stones": 306,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 214,
+    "combine_spend": 270.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 1,
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 1,
+        "body_quotes_g1": {
+          "hunter": 90,
+          "sentinel": 72
+        },
+        "mana": 322.71575576067,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            44,
+            1524
+          ],
+          "fire": [
+            40,
+            1464
+          ],
+          "ice": [
+            48,
+            1580
+          ],
+          "poison": [
+            40,
+            1464
+          ],
+          "water": [
+            40,
+            1464
+          ]
+        },
+        "stones": 81
+      },
+      "rune_grades": {
+        "3": 2,
+        "4": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 1,
+      "body_quotes_g1": {
+        "hunter": 90,
+        "sentinel": 72
+      },
+      "mana": 322.71575576067,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          44,
+          1524
+        ],
+        "fire": [
+          40,
+          1464
+        ],
+        "ice": [
+          48,
+          1580
+        ],
+        "poison": [
+          40,
+          1464
+        ],
+        "water": [
+          40,
+          1464
+        ]
+      },
+      "stones": 81
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 4,
+        "first_active_wave": 3,
+        "from_first_active_waves": 1
+      },
+      "2": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 440.0,
+    "mana_earned": 3660.0,
+    "mana_spent": 3457.5,
+    "merchant_buys": 0,
+    "root_upgrades": 13,
+    "stones_earned": 363,
+    "stones_spent": 306,
+    "towers_placed": 6,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_pairs",
+    "seed": 73237,
+    "account_state": "developing/grades",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 6
+    },
+    "body_acquisition_stones": 94,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 32,
+    "combine_spend": 90.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 3,
+        "3": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 30,
+          "sentinel": 24
+        },
+        "mana": 25.4020580649376,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            44,
+            1524
+          ],
+          "fire": [
+            44,
+            1524
+          ],
+          "ice": [
+            44,
+            1524
+          ],
+          "poison": [
+            44,
+            1524
+          ],
+          "water": [
+            44,
+            1524
+          ]
+        },
+        "stones": 17
+      },
+      "rune_grades": {
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 30,
+        "sentinel": 24
+      },
+      "mana": 25.4020580649376,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          44,
+          1524
+        ],
+        "fire": [
+          44,
+          1524
+        ],
+        "ice": [
+          44,
+          1524
+        ],
+        "poison": [
+          44,
+          1524
+        ],
+        "water": [
+          44,
+          1524
+        ]
+      },
+      "stones": 17
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 4,
+        "first_active_wave": 4,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 226.0,
+    "mana_earned": 1161.0,
+    "mana_spent": 1458.4,
+    "merchant_buys": 0,
+    "root_upgrades": 5,
+    "stones_earned": 30,
+    "stones_spent": 94,
+    "towers_placed": 4,
+    "waves": 7
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "novice",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 106,
+    "body_combines": {
+      "same_type": 4
+    },
+    "body_upgrade_stones": 74,
+    "combine_spend": 60.0,
+    "final_board": {
+      "attackers": 3,
+      "body_grades": {
+        "2": 2,
+        "3": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 1,
+        "body_quotes_g1": {
+          "hunter": 38,
+          "sentinel": 30
+        },
+        "mana": 1371.37260460854,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 32
+      },
+      "rune_grades": {
+        "3": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 1,
+      "body_quotes_g1": {
+        "hunter": 38,
+        "sentinel": 30
+      },
+      "mana": 1371.37260460854,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 32
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 8,
+        "first_active_wave": 6,
+        "from_first_active_waves": 2
+      }
+    },
+    "graft_spend": 86.0,
+    "mana_earned": 2201.0,
+    "mana_spent": 949.8,
+    "merchant_buys": 0,
+    "root_upgrades": 3,
+    "stones_earned": 114,
+    "stones_spent": 106,
+    "towers_placed": 3,
+    "waves": 11
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 12
+    },
+    "body_acquisition_stones": 344,
+    "body_combines": {
+      "same_type": 6
+    },
+    "body_upgrade_stones": 201,
+    "combine_spend": 150.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "2": 6
+      },
+      "purchasing_power": {
+        "affordable_body_options": 1,
+        "body_quotes_g1": {
+          "hunter": 90,
+          "sentinel": 72
+        },
+        "mana": 1276.78242170811,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            48,
+            258
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            44,
+            240
+          ]
+        },
+        "stones": 72
+      },
+      "rune_grades": {
+        "3": 6
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 1,
+      "body_quotes_g1": {
+        "hunter": 90,
+        "sentinel": 72
+      },
+      "mana": 1276.78242170811,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          48,
+          258
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          44,
+          240
+        ]
+      },
+      "stones": 72
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 480.0,
+    "mana_earned": 3810.0,
+    "mana_spent": 2653.3,
+    "merchant_buys": 0,
+    "root_upgrades": 9,
+    "stones_earned": 392,
+    "stones_spent": 344,
+    "towers_placed": 6,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 103,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 50,
+    "combine_spend": 90.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 2,
+        "2": 1,
+        "3": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 38,
+          "sentinel": 30
+        },
+        "mana": 444.25114890933,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 28
+      },
+      "rune_grades": {
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 38,
+        "sentinel": 30
+      },
+      "mana": 444.25114890933,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 28
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 4,
+        "first_active_wave": 4,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 320.0,
+    "mana_earned": 1061.0,
+    "mana_spent": 1893.5,
+    "merchant_buys": 0,
+    "root_upgrades": 5,
+    "stones_earned": 59,
+    "stones_spent": 103,
+    "towers_placed": 4,
+    "waves": 8
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73177,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "novice",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 6
+    },
+    "body_acquisition_stones": 82,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 47,
+    "combine_spend": 60.0,
+    "final_board": {
+      "attackers": 3,
+      "body_grades": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 30,
+          "sentinel": 24
+        },
+        "mana": 857.451713755727,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            56,
+            298
+          ],
+          "ice": [
+            44,
+            240
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 18
+      },
+      "rune_grades": {
+        "3": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 30,
+        "sentinel": 24
+      },
+      "mana": 857.451713755727,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          56,
+          298
+        ],
+        "ice": [
+          44,
+          240
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 18
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 9,
+        "first_active_wave": 7,
+        "from_first_active_waves": 2
+      },
+      "2": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 86.0,
+    "mana_earned": 1692.0,
+    "mana_spent": 954.5,
+    "merchant_buys": 0,
+    "root_upgrades": 3,
+    "stones_earned": 76,
+    "stones_spent": 82,
+    "towers_placed": 3,
+    "waves": 9
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73177,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 11
+    },
+    "body_acquisition_stones": 272,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 134,
+    "combine_spend": 150.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 1,
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 90,
+          "sentinel": 72
+        },
+        "mana": 1234.52499730885,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            48,
+            258
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 129
+      },
+      "rune_grades": {
+        "3": 6
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 90,
+        "sentinel": 72
+      },
+      "mana": 1234.52499730885,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          48,
+          258
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 129
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 7,
+        "first_active_wave": 7,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 480.0,
+    "mana_earned": 3780.0,
+    "mana_spent": 2665.4,
+    "merchant_buys": 0,
+    "root_upgrades": 9,
+    "stones_earned": 377,
+    "stones_spent": 272,
+    "towers_placed": 6,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73177,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 8
+    },
+    "body_acquisition_stones": 133,
+    "body_combines": {
+      "same_type": 4
+    },
+    "body_upgrade_stones": 66,
+    "combine_spend": 90.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 1,
+        "2": 2,
+        "3": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 47,
+          "sentinel": 38
+        },
+        "mana": 610.475400865078,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 30
+      },
+      "rune_grades": {
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 47,
+        "sentinel": 38
+      },
+      "mana": 610.475400865078,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 30
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 286.0,
+    "mana_earned": 1173.0,
+    "mana_spent": 1797.0,
+    "merchant_buys": 0,
+    "root_upgrades": 5,
+    "stones_earned": 34,
+    "stones_spent": 133,
+    "towers_placed": 4,
+    "waves": 7
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "novice",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 116,
+    "body_combines": {
+      "same_type": 4
+    },
+    "body_upgrade_stones": 88,
+    "combine_spend": 60.0,
+    "final_board": {
+      "attackers": 3,
+      "body_grades": {
+        "2": 2,
+        "3": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 38,
+          "sentinel": 30
+        },
+        "mana": 1655.7948769778,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 20
+      },
+      "rune_grades": {
+        "3": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 38,
+        "sentinel": 30
+      },
+      "mana": 1655.7948769778,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 20
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 4,
+        "first_active_wave": 3,
+        "from_first_active_waves": 1
+      },
+      "2": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 60.0,
+    "mana_earned": 2424.0,
+    "mana_spent": 888.2,
+    "merchant_buys": 0,
+    "root_upgrades": 3,
+    "stones_earned": 112,
+    "stones_spent": 116,
+    "towers_placed": 3,
+    "waves": 12
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 11
+    },
+    "body_acquisition_stones": 272,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 121,
+    "combine_spend": 150.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 1,
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 90,
+          "sentinel": 72
+        },
+        "mana": 1090.47411985695,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            48,
+            258
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            44,
+            240
+          ]
+        },
+        "stones": 114
+      },
+      "rune_grades": {
+        "3": 6
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 90,
+        "sentinel": 72
+      },
+      "mana": 1090.47411985695,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          48,
+          258
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          44,
+          240
+        ]
+      },
+      "stones": 114
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 4,
+        "first_active_wave": 3,
+        "from_first_active_waves": 1
+      },
+      "2": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 480.0,
+    "mana_earned": 3666.0,
+    "mana_spent": 2695.6,
+    "merchant_buys": 0,
+    "root_upgrades": 9,
+    "stones_earned": 362,
+    "stones_spent": 272,
+    "towers_placed": 6,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_tiers",
+    "seed": 73237,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "competent",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 8
+    },
+    "body_acquisition_stones": 133,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 42,
+    "combine_spend": 110.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "1": 3,
+        "2": 1,
+        "3": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 47,
+          "sentinel": 38
+        },
+        "mana": 34.925845682621,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            52,
+            277
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            44,
+            240
+          ],
+          "water": [
+            44,
+            240
+          ]
+        },
+        "stones": 8
+      },
+      "rune_grades": {
+        "3": 5
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 47,
+        "sentinel": 38
+      },
+      "mana": 34.925845682621,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          52,
+          277
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          44,
+          240
+        ],
+        "water": [
+          44,
+          240
+        ]
+      },
+      "stones": 8
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 6,
+        "first_active_wave": 4,
+        "from_first_active_waves": 2
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 366.0,
+    "mana_earned": 1131.0,
+    "mana_spent": 2186.5,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 27,
+    "stones_spent": 133,
+    "towers_placed": 5,
+    "waves": 7
+  },
+  {
+    "batch": "phase1_overlay",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 11
+    },
+    "body_acquisition_stones": 297,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 163,
+    "combine_spend": 130.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 1,
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 90,
+          "sentinel": 72
+        },
+        "mana": 934.024671196938,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            40,
+            224
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 118
+      },
+      "rune_grades": {
+        "3": 6
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 90,
+        "sentinel": 72
+      },
+      "mana": 934.024671196938,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          40,
+          224
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 118
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 7,
+        "first_active_wave": 6,
+        "from_first_active_waves": 1
+      }
+    },
+    "graft_spend": 680.0,
+    "mana_earned": 3768.0,
+    "mana_spent": 2954.1,
+    "merchant_buys": 0,
+    "root_upgrades": 7,
+    "stones_earned": 401,
+    "stones_spent": 307,
+    "towers_placed": 6,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_overlay",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 8
+    },
+    "body_acquisition_stones": 149,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 25,
+    "combine_spend": 130.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 4,
+        "2": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 47,
+          "sentinel": 38
+        },
+        "mana": 118.367822349072,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            52,
+            277
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            44,
+            240
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 26
+      },
+      "rune_grades": {
+        "3": 6
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 47,
+        "sentinel": 38
+      },
+      "mana": 118.367822349072,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          52,
+          277
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          44,
+          240
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 26
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 6,
+        "first_active_wave": 4,
+        "from_first_active_waves": 2
+      },
+      "1": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 236.0,
+    "mana_earned": 1221.0,
+    "mana_spent": 2036.7,
+    "merchant_buys": 0,
+    "root_upgrades": 7,
+    "stones_earned": 57,
+    "stones_spent": 149,
+    "towers_placed": 6,
+    "waves": 7
+  },
+  {
+    "batch": "phase1_overlay",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "flat_growth118",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 13
+    },
+    "body_acquisition_stones": 309,
+    "body_combines": {
+      "same_type": 6
+    },
+    "body_upgrade_stones": 153,
+    "combine_spend": 150.0,
+    "final_board": {
+      "attackers": 7,
+      "body_grades": {
+        "1": 1,
+        "2": 6
+      },
+      "purchasing_power": {
+        "affordable_body_options": 2,
+        "body_quotes_g1": {
+          "hunter": 64,
+          "sentinel": 51
+        },
+        "mana": 376.024671196938,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            44,
+            240
+          ],
+          "fire": [
+            40,
+            224
+          ],
+          "ice": [
+            44,
+            240
+          ],
+          "water": [
+            44,
+            240
+          ]
+        },
+        "stones": 91
+      },
+      "rune_grades": {
+        "3": 7
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 2,
+      "body_quotes_g1": {
+        "hunter": 64,
+        "sentinel": 51
+      },
+      "mana": 376.024671196938,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          44,
+          240
+        ],
+        "fire": [
+          40,
+          224
+        ],
+        "ice": [
+          44,
+          240
+        ],
+        "water": [
+          44,
+          240
+        ]
+      },
+      "stones": 91
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "1": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 6,
+        "first_active_wave": 6,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 780.0,
+    "mana_earned": 3810.0,
+    "mana_spent": 3554.1,
+    "merchant_buys": 0,
+    "root_upgrades": 8,
+    "stones_earned": 376,
+    "stones_spent": 309,
+    "towers_placed": 7,
+    "waves": 15
+  },
+  {
+    "batch": "phase1_overlay",
+    "seed": 73121,
+    "account_state": "fresh/balanced",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "flat_growth118",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 8
+    },
+    "body_acquisition_stones": 123,
+    "body_combines": {
+      "same_type": 4
+    },
+    "body_upgrade_stones": 68,
+    "combine_spend": 100.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 1,
+        "2": 2,
+        "3": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "hunter": 28,
+          "sentinel": 23
+        },
+        "mana": 92.07801194489,
+        "rune_quotes_g1_and_cap": {
+          "electric": [
+            40,
+            224
+          ],
+          "fire": [
+            44,
+            240
+          ],
+          "ice": [
+            48,
+            258
+          ],
+          "water": [
+            40,
+            224
+          ]
+        },
+        "stones": 18
+      },
+      "rune_grades": {
+        "3": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "hunter": 28,
+        "sentinel": 23
+      },
+      "mana": 92.07801194489,
+      "rune_quotes_g1_and_cap": {
+        "electric": [
+          40,
+          224
+        ],
+        "fire": [
+          44,
+          240
+        ],
+        "ice": [
+          48,
+          258
+        ],
+        "water": [
+          40,
+          224
+        ]
+      },
+      "stones": 18
+    },
+    "first_fronts": {
+      "1": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 229.0,
+    "mana_earned": 1203.0,
+    "mana_spent": 1487.0,
+    "merchant_buys": 0,
+    "root_upgrades": 6,
+    "stones_earned": 50,
+    "stones_spent": 123,
+    "towers_placed": 4,
+    "waves": 7
+  },
+  {
+    "batch": "diagnostic_cases",
+    "seed": 7,
+    "account_state": "diagnostic",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "legacy",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 95,
+    "body_combines": {
+      "same_type": 1
+    },
+    "body_upgrade_stones": 16,
+    "combine_spend": 0.0,
+    "final_board": {
+      "attackers": 6,
+      "body_grades": {
+        "1": 5,
+        "2": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 4,
+        "body_quotes_g1": {
+          "marker": 30,
+          "rhythm": 30,
+          "support_core": 30,
+          "support_pulse": 30
+        },
+        "mana": 544.793769331401,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            1464
+          ],
+          "electric": [
+            40,
+            1464
+          ],
+          "fire": [
+            40,
+            1464
+          ],
+          "golem": [
+            60,
+            2064
+          ],
+          "hive": [
+            60,
+            2064
+          ],
+          "ice": [
+            40,
+            1464
+          ],
+          "light": [
+            40,
+            1464
+          ],
+          "mana": [
+            40,
+            1464
+          ],
+          "meteor": [
+            60,
+            2064
+          ],
+          "poison": [
+            40,
+            1464
+          ],
+          "stone": [
+            52,
+            1632
+          ],
+          "volcano": [
+            60,
+            2064
+          ],
+          "water": [
+            40,
+            1464
+          ],
+          "wind": [
+            40,
+            1464
+          ]
+        },
+        "stones": 63
+      },
+      "rune_grades": {
+        "2": 5,
+        "3": 1
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 4,
+      "body_quotes_g1": {
+        "marker": 30,
+        "rhythm": 30,
+        "support_core": 30,
+        "support_pulse": 30
+      },
+      "mana": 544.793769331401,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          1464
+        ],
+        "electric": [
+          40,
+          1464
+        ],
+        "fire": [
+          40,
+          1464
+        ],
+        "golem": [
+          60,
+          2064
+        ],
+        "hive": [
+          60,
+          2064
+        ],
+        "ice": [
+          40,
+          1464
+        ],
+        "light": [
+          40,
+          1464
+        ],
+        "mana": [
+          40,
+          1464
+        ],
+        "meteor": [
+          60,
+          2064
+        ],
+        "poison": [
+          40,
+          1464
+        ],
+        "stone": [
+          52,
+          1632
+        ],
+        "volcano": [
+          60,
+          2064
+        ],
+        "water": [
+          40,
+          1464
+        ],
+        "wind": [
+          40,
+          1464
+        ]
+      },
+      "stones": 63
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 4,
+        "first_active_wave": 4,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 1356.0,
+    "mana_earned": 2732.8,
+    "mana_spent": 2308.0,
+    "merchant_buys": 0,
+    "root_upgrades": 1,
+    "stones_earned": 134,
+    "stones_spent": 95,
+    "towers_placed": 6,
+    "waves": 12
+  },
+  {
+    "batch": "diagnostic_cases",
+    "seed": 7,
+    "account_state": "diagnostic",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 248,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 142,
+    "combine_spend": 190.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 4,
+        "body_quotes_g1": {
+          "marker": 73,
+          "rhythm": 73,
+          "support_core": 73,
+          "support_pulse": 73
+        },
+        "mana": 388.385872411348,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            48,
+            1704
+          ],
+          "electric": [
+            48,
+            1704
+          ],
+          "fire": [
+            48,
+            1704
+          ],
+          "golem": [
+            72,
+            2424
+          ],
+          "hive": [
+            72,
+            2424
+          ],
+          "ice": [
+            48,
+            1704
+          ],
+          "light": [
+            48,
+            1704
+          ],
+          "mana": [
+            48,
+            1704
+          ],
+          "meteor": [
+            72,
+            2424
+          ],
+          "poison": [
+            52,
+            1776
+          ],
+          "stone": [
+            48,
+            1704
+          ],
+          "volcano": [
+            72,
+            2424
+          ],
+          "water": [
+            48,
+            1704
+          ],
+          "wind": [
+            48,
+            1704
+          ]
+        },
+        "stones": 149
+      },
+      "rune_grades": {
+        "3": 2,
+        "4": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 4,
+      "body_quotes_g1": {
+        "marker": 73,
+        "rhythm": 73,
+        "support_core": 73,
+        "support_pulse": 73
+      },
+      "mana": 388.385872411348,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          48,
+          1704
+        ],
+        "electric": [
+          48,
+          1704
+        ],
+        "fire": [
+          48,
+          1704
+        ],
+        "golem": [
+          72,
+          2424
+        ],
+        "hive": [
+          72,
+          2424
+        ],
+        "ice": [
+          48,
+          1704
+        ],
+        "light": [
+          48,
+          1704
+        ],
+        "mana": [
+          48,
+          1704
+        ],
+        "meteor": [
+          72,
+          2424
+        ],
+        "poison": [
+          52,
+          1776
+        ],
+        "stone": [
+          48,
+          1704
+        ],
+        "volcano": [
+          72,
+          2424
+        ],
+        "water": [
+          48,
+          1704
+        ],
+        "wind": [
+          48,
+          1704
+        ]
+      },
+      "stones": 149
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 4,
+        "first_active_wave": 4,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 532.0,
+    "mana_earned": 3825.7,
+    "mana_spent": 3557.4,
+    "merchant_buys": 0,
+    "root_upgrades": 9,
+    "stones_earned": 373,
+    "stones_spent": 248,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "diagnostic_cases",
+    "seed": 7,
+    "account_state": "diagnostic",
+    "policy": "adaptive_generalist",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 6
+    },
+    "body_acquisition_stones": 129,
+    "body_combines": {
+      "same_type": 3
+    },
+    "body_upgrade_stones": 81,
+    "combine_spend": 30.0,
+    "final_board": {
+      "attackers": 3,
+      "body_grades": {
+        "1": 2,
+        "4": 1
+      },
+      "purchasing_power": {
+        "affordable_body_options": 4,
+        "body_quotes_g1": {
+          "current": 29,
+          "marker": 29,
+          "rhythm": 29,
+          "support_horizon": 29
+        },
+        "mana": 22.3858724113485,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            48,
+            1704
+          ],
+          "electric": [
+            48,
+            1704
+          ],
+          "fire": [
+            48,
+            1704
+          ],
+          "golem": [
+            72,
+            2424
+          ],
+          "hive": [
+            72,
+            2424
+          ],
+          "ice": [
+            52,
+            1776
+          ],
+          "light": [
+            48,
+            1704
+          ],
+          "mana": [
+            48,
+            1704
+          ],
+          "meteor": [
+            72,
+            2424
+          ],
+          "poison": [
+            48,
+            1704
+          ],
+          "stone": [
+            52,
+            1776
+          ],
+          "volcano": [
+            72,
+            2424
+          ],
+          "water": [
+            48,
+            1704
+          ],
+          "wind": [
+            48,
+            1704
+          ]
+        },
+        "stones": 30
+      },
+      "rune_grades": {
+        "2": 2,
+        "3": 1
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 4,
+      "body_quotes_g1": {
+        "current": 29,
+        "marker": 29,
+        "rhythm": 29,
+        "support_horizon": 29
+      },
+      "mana": 22.3858724113485,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          48,
+          1704
+        ],
+        "electric": [
+          48,
+          1704
+        ],
+        "fire": [
+          48,
+          1704
+        ],
+        "golem": [
+          72,
+          2424
+        ],
+        "hive": [
+          72,
+          2424
+        ],
+        "ice": [
+          52,
+          1776
+        ],
+        "light": [
+          48,
+          1704
+        ],
+        "mana": [
+          48,
+          1704
+        ],
+        "meteor": [
+          72,
+          2424
+        ],
+        "poison": [
+          48,
+          1704
+        ],
+        "stone": [
+          52,
+          1776
+        ],
+        "volcano": [
+          72,
+          2424
+        ],
+        "water": [
+          48,
+          1704
+        ],
+        "wind": [
+          48,
+          1704
+        ]
+      },
+      "stones": 30
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 120.0,
+    "mana_earned": 528.0,
+    "mana_spent": 894.0,
+    "merchant_buys": 0,
+    "root_upgrades": 2,
+    "stones_earned": 10,
+    "stones_spent": 129,
+    "towers_placed": 3,
+    "waves": 4
+  },
+  {
+    "batch": "diagnostic_cases",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "concentrated_builder",
+    "tier": "advanced",
+    "policy_version": "legacy",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 5
+    },
+    "body_acquisition_stones": 52,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 28,
+    "combine_spend": 20.0,
+    "final_board": {
+      "attackers": 3,
+      "body_grades": {
+        "1": 1,
+        "2": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 4,
+        "body_quotes_g1": {
+          "current": 19,
+          "marker": 19,
+          "sentinel": 19,
+          "support_pulse": 19
+        },
+        "mana": 1034.53272417452,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            1464
+          ],
+          "electric": [
+            48,
+            1580
+          ],
+          "fire": [
+            40,
+            1464
+          ],
+          "golem": [
+            60,
+            2064
+          ],
+          "hive": [
+            60,
+            2064
+          ],
+          "ice": [
+            40,
+            1464
+          ],
+          "light": [
+            40,
+            1464
+          ],
+          "mana": [
+            44,
+            1524
+          ],
+          "meteor": [
+            60,
+            2064
+          ],
+          "poison": [
+            40,
+            1464
+          ],
+          "stone": [
+            40,
+            1464
+          ],
+          "volcano": [
+            60,
+            2064
+          ],
+          "water": [
+            40,
+            1464
+          ],
+          "wind": [
+            40,
+            1464
+          ]
+        },
+        "stones": 63
+      },
+      "rune_grades": {
+        "2": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 4,
+      "body_quotes_g1": {
+        "current": 19,
+        "marker": 19,
+        "sentinel": 19,
+        "support_pulse": 19
+      },
+      "mana": 1034.53272417452,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          1464
+        ],
+        "electric": [
+          48,
+          1580
+        ],
+        "fire": [
+          40,
+          1464
+        ],
+        "golem": [
+          60,
+          2064
+        ],
+        "hive": [
+          60,
+          2064
+        ],
+        "ice": [
+          40,
+          1464
+        ],
+        "light": [
+          40,
+          1464
+        ],
+        "mana": [
+          44,
+          1524
+        ],
+        "meteor": [
+          60,
+          2064
+        ],
+        "poison": [
+          40,
+          1464
+        ],
+        "stone": [
+          40,
+          1464
+        ],
+        "volcano": [
+          60,
+          2064
+        ],
+        "water": [
+          40,
+          1464
+        ],
+        "wind": [
+          40,
+          1464
+        ]
+      },
+      "stones": 63
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 3,
+        "first_active_wave": 3,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 1124.0,
+    "mana_earned": 2608.5,
+    "mana_spent": 1694.0,
+    "merchant_buys": 0,
+    "root_upgrades": 1,
+    "stones_earned": 91,
+    "stones_spent": 52,
+    "towers_placed": 3,
+    "waves": 12
+  },
+  {
+    "batch": "diagnostic_cases",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "concentrated_builder",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 4
+    },
+    "body_acquisition_stones": 36,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 20,
+    "combine_spend": 50.0,
+    "final_board": {
+      "attackers": 2,
+      "body_grades": {
+        "2": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 4,
+        "body_quotes_g1": {
+          "current": 16,
+          "marker": 16,
+          "sentinel": 16,
+          "support_pulse": 16
+        },
+        "mana": 105.446366645556,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            1464
+          ],
+          "electric": [
+            40,
+            1464
+          ],
+          "fire": [
+            40,
+            1464
+          ],
+          "golem": [
+            60,
+            2064
+          ],
+          "hive": [
+            60,
+            2064
+          ],
+          "ice": [
+            40,
+            1464
+          ],
+          "light": [
+            40,
+            1464
+          ],
+          "mana": [
+            40,
+            1464
+          ],
+          "meteor": [
+            60,
+            2064
+          ],
+          "poison": [
+            40,
+            1464
+          ],
+          "stone": [
+            40,
+            1464
+          ],
+          "volcano": [
+            60,
+            2064
+          ],
+          "water": [
+            44,
+            1524
+          ],
+          "wind": [
+            40,
+            1464
+          ]
+        },
+        "stones": 17
+      },
+      "rune_grades": {
+        "3": 2
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 4,
+      "body_quotes_g1": {
+        "current": 16,
+        "marker": 16,
+        "sentinel": 16,
+        "support_pulse": 16
+      },
+      "mana": 105.446366645556,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          1464
+        ],
+        "electric": [
+          40,
+          1464
+        ],
+        "fire": [
+          40,
+          1464
+        ],
+        "golem": [
+          60,
+          2064
+        ],
+        "hive": [
+          60,
+          2064
+        ],
+        "ice": [
+          40,
+          1464
+        ],
+        "light": [
+          40,
+          1464
+        ],
+        "mana": [
+          40,
+          1464
+        ],
+        "meteor": [
+          60,
+          2064
+        ],
+        "poison": [
+          40,
+          1464
+        ],
+        "stone": [
+          40,
+          1464
+        ],
+        "volcano": [
+          60,
+          2064
+        ],
+        "water": [
+          44,
+          1524
+        ],
+        "wind": [
+          40,
+          1464
+        ]
+      },
+      "stones": 17
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 170.0,
+    "mana_earned": 858.4,
+    "mana_spent": 873.0,
+    "merchant_buys": 0,
+    "root_upgrades": 3,
+    "stones_earned": 29,
+    "stones_spent": 36,
+    "towers_placed": 2,
+    "waves": 7
+  },
+  {
+    "batch": "diagnostic_cases",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "artifact_adapter",
+    "tier": "advanced",
+    "policy_version": "legacy",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 95,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 28,
+    "combine_spend": 0.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "1": 3,
+        "2": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 4,
+        "body_quotes_g1": {
+          "current": 30,
+          "marker": 30,
+          "sentinel": 30,
+          "support_pulse": 30
+        },
+        "mana": 517.823059604234,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            1464
+          ],
+          "electric": [
+            40,
+            1464
+          ],
+          "fire": [
+            40,
+            1464
+          ],
+          "golem": [
+            60,
+            2064
+          ],
+          "hive": [
+            60,
+            2064
+          ],
+          "ice": [
+            40,
+            1464
+          ],
+          "light": [
+            44,
+            1524
+          ],
+          "mana": [
+            40,
+            1464
+          ],
+          "meteor": [
+            60,
+            2064
+          ],
+          "poison": [
+            40,
+            1464
+          ],
+          "stone": [
+            44,
+            1524
+          ],
+          "volcano": [
+            60,
+            2064
+          ],
+          "water": [
+            48,
+            1580
+          ],
+          "wind": [
+            40,
+            1464
+          ]
+        },
+        "stones": 34
+      },
+      "rune_grades": {
+        "1": 1,
+        "2": 4
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 4,
+      "body_quotes_g1": {
+        "current": 30,
+        "marker": 30,
+        "sentinel": 30,
+        "support_pulse": 30
+      },
+      "mana": 517.823059604234,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          1464
+        ],
+        "electric": [
+          40,
+          1464
+        ],
+        "fire": [
+          40,
+          1464
+        ],
+        "golem": [
+          60,
+          2064
+        ],
+        "hive": [
+          60,
+          2064
+        ],
+        "ice": [
+          40,
+          1464
+        ],
+        "light": [
+          44,
+          1524
+        ],
+        "mana": [
+          40,
+          1464
+        ],
+        "meteor": [
+          60,
+          2064
+        ],
+        "poison": [
+          40,
+          1464
+        ],
+        "stone": [
+          44,
+          1524
+        ],
+        "volcano": [
+          60,
+          2064
+        ],
+        "water": [
+          48,
+          1580
+        ],
+        "wind": [
+          40,
+          1464
+        ]
+      },
+      "stones": 34
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 3,
+        "first_active_wave": 3,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 1444.0,
+    "mana_earned": 2665.8,
+    "mana_spent": 2268.0,
+    "merchant_buys": 0,
+    "root_upgrades": 2,
+    "stones_earned": 105,
+    "stones_spent": 95,
+    "towers_placed": 5,
+    "waves": 12
+  },
+  {
+    "batch": "diagnostic_cases",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "artifact_adapter",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 4
+    },
+    "body_acquisition_stones": 36,
+    "body_combines": {
+      "same_type": 2
+    },
+    "body_upgrade_stones": 20,
+    "combine_spend": 40.0,
+    "final_board": {
+      "attackers": 2,
+      "body_grades": {
+        "2": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 4,
+        "body_quotes_g1": {
+          "current": 16,
+          "marker": 16,
+          "sentinel": 16,
+          "support_pulse": 16
+        },
+        "mana": 119.032949592898,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            1464
+          ],
+          "electric": [
+            44,
+            1524
+          ],
+          "fire": [
+            40,
+            1464
+          ],
+          "golem": [
+            60,
+            2064
+          ],
+          "hive": [
+            60,
+            2064
+          ],
+          "ice": [
+            44,
+            1524
+          ],
+          "light": [
+            40,
+            1464
+          ],
+          "mana": [
+            40,
+            1464
+          ],
+          "meteor": [
+            60,
+            2064
+          ],
+          "poison": [
+            40,
+            1464
+          ],
+          "stone": [
+            40,
+            1464
+          ],
+          "volcano": [
+            60,
+            2064
+          ],
+          "water": [
+            40,
+            1464
+          ],
+          "wind": [
+            40,
+            1464
+          ]
+        },
+        "stones": 17
+      },
+      "rune_grades": {
+        "3": 2
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 4,
+      "body_quotes_g1": {
+        "current": 16,
+        "marker": 16,
+        "sentinel": 16,
+        "support_pulse": 16
+      },
+      "mana": 119.032949592898,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          1464
+        ],
+        "electric": [
+          44,
+          1524
+        ],
+        "fire": [
+          40,
+          1464
+        ],
+        "golem": [
+          60,
+          2064
+        ],
+        "hive": [
+          60,
+          2064
+        ],
+        "ice": [
+          44,
+          1524
+        ],
+        "light": [
+          40,
+          1464
+        ],
+        "mana": [
+          40,
+          1464
+        ],
+        "meteor": [
+          60,
+          2064
+        ],
+        "poison": [
+          40,
+          1464
+        ],
+        "stone": [
+          40,
+          1464
+        ],
+        "volcano": [
+          60,
+          2064
+        ],
+        "water": [
+          40,
+          1464
+        ],
+        "wind": [
+          40,
+          1464
+        ]
+      },
+      "stones": 17
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 160.0,
+    "mana_earned": 862.0,
+    "mana_spent": 863.0,
+    "merchant_buys": 0,
+    "root_upgrades": 2,
+    "stones_earned": 29,
+    "stones_spent": 36,
+    "towers_placed": 2,
+    "waves": 7
+  },
+  {
+    "batch": "concentrated_retest",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "concentrated_builder",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 9
+    },
+    "body_acquisition_stones": 242,
+    "body_combines": {
+      "same_type": 6
+    },
+    "body_upgrade_stones": 218,
+    "combine_spend": 160.0,
+    "final_board": {
+      "attackers": 3,
+      "body_grades": {
+        "3": 3
+      },
+      "purchasing_power": {
+        "affordable_body_options": 4,
+        "body_quotes_g1": {
+          "current": 48,
+          "marker": 48,
+          "sentinel": 48,
+          "support_pulse": 48
+        },
+        "mana": 686.366895241727,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            1464
+          ],
+          "electric": [
+            40,
+            1464
+          ],
+          "fire": [
+            44,
+            1524
+          ],
+          "golem": [
+            60,
+            2064
+          ],
+          "hive": [
+            60,
+            2064
+          ],
+          "ice": [
+            40,
+            1464
+          ],
+          "light": [
+            40,
+            1464
+          ],
+          "mana": [
+            40,
+            1464
+          ],
+          "meteor": [
+            60,
+            2064
+          ],
+          "poison": [
+            40,
+            1464
+          ],
+          "stone": [
+            40,
+            1464
+          ],
+          "volcano": [
+            60,
+            2064
+          ],
+          "water": [
+            40,
+            1464
+          ],
+          "wind": [
+            40,
+            1464
+          ]
+        },
+        "stones": 106
+      },
+      "rune_grades": {
+        "4": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 4,
+      "body_quotes_g1": {
+        "current": 48,
+        "marker": 48,
+        "sentinel": 48,
+        "support_pulse": 48
+      },
+      "mana": 686.366895241727,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          1464
+        ],
+        "electric": [
+          40,
+          1464
+        ],
+        "fire": [
+          44,
+          1524
+        ],
+        "golem": [
+          60,
+          2064
+        ],
+        "hive": [
+          60,
+          2064
+        ],
+        "ice": [
+          40,
+          1464
+        ],
+        "light": [
+          40,
+          1464
+        ],
+        "mana": [
+          40,
+          1464
+        ],
+        "meteor": [
+          60,
+          2064
+        ],
+        "poison": [
+          40,
+          1464
+        ],
+        "stone": [
+          40,
+          1464
+        ],
+        "volcano": [
+          60,
+          2064
+        ],
+        "water": [
+          40,
+          1464
+        ],
+        "wind": [
+          40,
+          1464
+        ]
+      },
+      "stones": 106
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 3,
+        "first_active_wave": 3,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 372.0,
+    "mana_earned": 2927.7,
+    "mana_spent": 2361.6,
+    "merchant_buys": 0,
+    "root_upgrades": 7,
+    "stones_earned": 324,
+    "stones_spent": 242,
+    "towers_placed": 3,
+    "waves": 15
+  },
+  {
+    "batch": "concentrated_retest",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "concentrated_builder",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 7
+    },
+    "body_acquisition_stones": 95,
+    "body_combines": {},
+    "body_upgrade_stones": 0,
+    "combine_spend": 50.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 7
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "current": 30,
+          "rhythm": 30,
+          "sentinel": 30,
+          "support_pulse": 30
+        },
+        "mana": 24.3668952417272,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            1464
+          ],
+          "electric": [
+            40,
+            1464
+          ],
+          "fire": [
+            44,
+            1524
+          ],
+          "golem": [
+            60,
+            2064
+          ],
+          "hive": [
+            60,
+            2064
+          ],
+          "ice": [
+            40,
+            1464
+          ],
+          "light": [
+            40,
+            1464
+          ],
+          "mana": [
+            40,
+            1464
+          ],
+          "meteor": [
+            60,
+            2064
+          ],
+          "poison": [
+            44,
+            1524
+          ],
+          "stone": [
+            40,
+            1464
+          ],
+          "volcano": [
+            60,
+            2064
+          ],
+          "water": [
+            44,
+            1524
+          ],
+          "wind": [
+            40,
+            1464
+          ]
+        },
+        "stones": 26
+      },
+      "rune_grades": {
+        "1": 1,
+        "2": 4,
+        "3": 2
+      },
+      "supporters": 3
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "current": 30,
+        "rhythm": 30,
+        "sentinel": 30,
+        "support_pulse": 30
+      },
+      "mana": 24.3668952417272,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          1464
+        ],
+        "electric": [
+          40,
+          1464
+        ],
+        "fire": [
+          44,
+          1524
+        ],
+        "golem": [
+          60,
+          2064
+        ],
+        "hive": [
+          60,
+          2064
+        ],
+        "ice": [
+          40,
+          1464
+        ],
+        "light": [
+          40,
+          1464
+        ],
+        "mana": [
+          40,
+          1464
+        ],
+        "meteor": [
+          60,
+          2064
+        ],
+        "poison": [
+          44,
+          1524
+        ],
+        "stone": [
+          40,
+          1464
+        ],
+        "volcano": [
+          60,
+          2064
+        ],
+        "water": [
+          44,
+          1524
+        ],
+        "wind": [
+          40,
+          1464
+        ]
+      },
+      "stones": 26
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 4,
+        "first_active_wave": 4,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 106.0,
+    "mana_earned": 521.0,
+    "mana_spent": 1183.0,
+    "merchant_buys": 0,
+    "root_upgrades": 4,
+    "stones_earned": 15,
+    "stones_spent": 95,
+    "towers_placed": 7,
+    "waves": 5
+  },
+  {
+    "batch": "artifact_retest",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "artifact_adapter",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 273,
+    "body_combines": {
+      "same_type": 6
+    },
+    "body_upgrade_stones": 219,
+    "combine_spend": 170.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "2": 2,
+        "3": 2
+      },
+      "purchasing_power": {
+        "affordable_body_options": 4,
+        "body_quotes_g1": {
+          "current": 61,
+          "marker": 61,
+          "sentinel": 61,
+          "support_pulse": 61
+        },
+        "mana": 277.703318708028,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            1464
+          ],
+          "electric": [
+            40,
+            1464
+          ],
+          "fire": [
+            48,
+            1580
+          ],
+          "golem": [
+            60,
+            2064
+          ],
+          "hive": [
+            60,
+            2064
+          ],
+          "ice": [
+            40,
+            1464
+          ],
+          "light": [
+            40,
+            1464
+          ],
+          "mana": [
+            40,
+            1464
+          ],
+          "meteor": [
+            60,
+            2064
+          ],
+          "poison": [
+            40,
+            1464
+          ],
+          "stone": [
+            40,
+            1464
+          ],
+          "volcano": [
+            60,
+            2064
+          ],
+          "water": [
+            40,
+            1464
+          ],
+          "wind": [
+            40,
+            1464
+          ]
+        },
+        "stones": 76
+      },
+      "rune_grades": {
+        "3": 1,
+        "4": 3
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 4,
+      "body_quotes_g1": {
+        "current": 61,
+        "marker": 61,
+        "sentinel": 61,
+        "support_pulse": 61
+      },
+      "mana": 277.703318708028,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          1464
+        ],
+        "electric": [
+          40,
+          1464
+        ],
+        "fire": [
+          48,
+          1580
+        ],
+        "golem": [
+          60,
+          2064
+        ],
+        "hive": [
+          60,
+          2064
+        ],
+        "ice": [
+          40,
+          1464
+        ],
+        "light": [
+          40,
+          1464
+        ],
+        "mana": [
+          40,
+          1464
+        ],
+        "meteor": [
+          60,
+          2064
+        ],
+        "poison": [
+          40,
+          1464
+        ],
+        "stone": [
+          40,
+          1464
+        ],
+        "volcano": [
+          60,
+          2064
+        ],
+        "water": [
+          40,
+          1464
+        ],
+        "wind": [
+          40,
+          1464
+        ]
+      },
+      "stones": 76
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 3,
+        "first_active_wave": 3,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 418.0,
+    "mana_earned": 2918.5,
+    "mana_spent": 2760.9,
+    "merchant_buys": 0,
+    "root_upgrades": 7,
+    "stones_earned": 325,
+    "stones_spent": 273,
+    "towers_placed": 4,
+    "waves": 15
+  },
+  {
+    "batch": "artifact_retest",
+    "seed": 11,
+    "account_state": "diagnostic",
+    "policy": "artifact_adapter",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 6
+    },
+    "body_acquisition_stones": 71,
+    "body_combines": {},
+    "body_upgrade_stones": 0,
+    "combine_spend": 0.0,
+    "final_board": {
+      "attackers": 3,
+      "body_grades": {
+        "1": 6
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "current": 24,
+          "rhythm": 24,
+          "sentinel": 24,
+          "support_pulse": 24
+        },
+        "mana": 44.3896210122958,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            40,
+            1464
+          ],
+          "electric": [
+            40,
+            1464
+          ],
+          "fire": [
+            40,
+            1464
+          ],
+          "golem": [
+            60,
+            2064
+          ],
+          "hive": [
+            60,
+            2064
+          ],
+          "ice": [
+            44,
+            1524
+          ],
+          "light": [
+            40,
+            1464
+          ],
+          "mana": [
+            40,
+            1464
+          ],
+          "meteor": [
+            60,
+            2064
+          ],
+          "poison": [
+            44,
+            1524
+          ],
+          "stone": [
+            44,
+            1524
+          ],
+          "volcano": [
+            60,
+            2064
+          ],
+          "water": [
+            40,
+            1464
+          ],
+          "wind": [
+            40,
+            1464
+          ]
+        },
+        "stones": 10
+      },
+      "rune_grades": {
+        "1": 1,
+        "2": 5
+      },
+      "supporters": 3
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "current": 24,
+        "rhythm": 24,
+        "sentinel": 24,
+        "support_pulse": 24
+      },
+      "mana": 44.3896210122958,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          40,
+          1464
+        ],
+        "electric": [
+          40,
+          1464
+        ],
+        "fire": [
+          40,
+          1464
+        ],
+        "golem": [
+          60,
+          2064
+        ],
+        "hive": [
+          60,
+          2064
+        ],
+        "ice": [
+          44,
+          1524
+        ],
+        "light": [
+          40,
+          1464
+        ],
+        "mana": [
+          40,
+          1464
+        ],
+        "meteor": [
+          60,
+          2064
+        ],
+        "poison": [
+          44,
+          1524
+        ],
+        "stone": [
+          44,
+          1524
+        ],
+        "volcano": [
+          60,
+          2064
+        ],
+        "water": [
+          40,
+          1464
+        ],
+        "wind": [
+          40,
+          1464
+        ]
+      },
+      "stones": 10
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 4,
+        "first_active_wave": 2,
+        "from_first_active_waves": 2
+      }
+    },
+    "graft_spend": 60.0,
+    "mana_earned": 485.0,
+    "mana_spent": 718.4,
+    "merchant_buys": 0,
+    "root_upgrades": 0,
+    "stones_earned": 5,
+    "stones_spent": 71,
+    "towers_placed": 6,
+    "waves": 5
+  },
+  {
+    "batch": "artifact_retest",
+    "seed": 7,
+    "account_state": "diagnostic",
+    "policy": "artifact_adapter",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 1,
+    "bodies_acquired": {
+      "shop": 10
+    },
+    "body_acquisition_stones": 250,
+    "body_combines": {
+      "same_type": 5
+    },
+    "body_upgrade_stones": 149,
+    "combine_spend": 180.0,
+    "final_board": {
+      "attackers": 5,
+      "body_grades": {
+        "2": 5
+      },
+      "purchasing_power": {
+        "affordable_body_options": 4,
+        "body_quotes_g1": {
+          "marker": 73,
+          "rhythm": 73,
+          "support_core": 73,
+          "support_pulse": 73
+        },
+        "mana": 453.798078458675,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            48,
+            1704
+          ],
+          "electric": [
+            48,
+            1704
+          ],
+          "fire": [
+            48,
+            1704
+          ],
+          "golem": [
+            72,
+            2424
+          ],
+          "hive": [
+            72,
+            2424
+          ],
+          "ice": [
+            52,
+            1776
+          ],
+          "light": [
+            48,
+            1704
+          ],
+          "mana": [
+            48,
+            1704
+          ],
+          "meteor": [
+            72,
+            2424
+          ],
+          "poison": [
+            48,
+            1704
+          ],
+          "stone": [
+            48,
+            1704
+          ],
+          "volcano": [
+            72,
+            2424
+          ],
+          "water": [
+            48,
+            1704
+          ],
+          "wind": [
+            52,
+            1776
+          ]
+        },
+        "stones": 147
+      },
+      "rune_grades": {
+        "3": 3,
+        "4": 2
+      },
+      "supporters": 0
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 4,
+      "body_quotes_g1": {
+        "marker": 73,
+        "rhythm": 73,
+        "support_core": 73,
+        "support_pulse": 73
+      },
+      "mana": 453.798078458675,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          48,
+          1704
+        ],
+        "electric": [
+          48,
+          1704
+        ],
+        "fire": [
+          48,
+          1704
+        ],
+        "golem": [
+          72,
+          2424
+        ],
+        "hive": [
+          72,
+          2424
+        ],
+        "ice": [
+          52,
+          1776
+        ],
+        "light": [
+          48,
+          1704
+        ],
+        "mana": [
+          48,
+          1704
+        ],
+        "meteor": [
+          72,
+          2424
+        ],
+        "poison": [
+          48,
+          1704
+        ],
+        "stone": [
+          48,
+          1704
+        ],
+        "volcano": [
+          72,
+          2424
+        ],
+        "water": [
+          48,
+          1704
+        ],
+        "wind": [
+          52,
+          1776
+        ]
+      },
+      "stones": 147
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 2,
+        "first_active_wave": 2,
+        "from_first_active_waves": 0
+      },
+      "2": {
+        "built_wave": 4,
+        "first_active_wave": 4,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      }
+    },
+    "graft_spend": 620.0,
+    "mana_earned": 3852.0,
+    "mana_spent": 3518.3,
+    "merchant_buys": 0,
+    "root_upgrades": 9,
+    "stones_earned": 373,
+    "stones_spent": 250,
+    "towers_placed": 5,
+    "waves": 15
+  },
+  {
+    "batch": "artifact_retest",
+    "seed": 7,
+    "account_state": "diagnostic",
+    "policy": "artifact_adapter",
+    "tier": "advanced",
+    "policy_version": "improved",
+    "run_number": 1,
+    "spending": "balanced",
+    "experiment": "default",
+    "biome": 2,
+    "bodies_acquired": {
+      "shop": 8
+    },
+    "body_acquisition_stones": 150,
+    "body_combines": {},
+    "body_upgrade_stones": 0,
+    "combine_spend": 30.0,
+    "final_board": {
+      "attackers": 4,
+      "body_grades": {
+        "1": 8
+      },
+      "purchasing_power": {
+        "affordable_body_options": 0,
+        "body_quotes_g1": {
+          "current": 46,
+          "marker": 46,
+          "rhythm": 46,
+          "support_horizon": 46
+        },
+        "mana": 9.79807845867549,
+        "rune_quotes_g1_and_cap": {
+          "blood": [
+            48,
+            1704
+          ],
+          "electric": [
+            48,
+            1704
+          ],
+          "fire": [
+            48,
+            1704
+          ],
+          "golem": [
+            72,
+            2424
+          ],
+          "hive": [
+            72,
+            2424
+          ],
+          "ice": [
+            48,
+            1704
+          ],
+          "light": [
+            52,
+            1776
+          ],
+          "mana": [
+            48,
+            1704
+          ],
+          "meteor": [
+            72,
+            2424
+          ],
+          "poison": [
+            57,
+            1844
+          ],
+          "stone": [
+            48,
+            1704
+          ],
+          "volcano": [
+            72,
+            2424
+          ],
+          "water": [
+            48,
+            1704
+          ],
+          "wind": [
+            52,
+            1776
+          ]
+        },
+        "stones": 4
+      },
+      "rune_grades": {
+        "1": 3,
+        "2": 4,
+        "3": 1
+      },
+      "supporters": 4
+    },
+    "final_purchasing_power": {
+      "affordable_body_options": 0,
+      "body_quotes_g1": {
+        "current": 46,
+        "marker": 46,
+        "rhythm": 46,
+        "support_horizon": 46
+      },
+      "mana": 9.79807845867549,
+      "rune_quotes_g1_and_cap": {
+        "blood": [
+          48,
+          1704
+        ],
+        "electric": [
+          48,
+          1704
+        ],
+        "fire": [
+          48,
+          1704
+        ],
+        "golem": [
+          72,
+          2424
+        ],
+        "hive": [
+          72,
+          2424
+        ],
+        "ice": [
+          48,
+          1704
+        ],
+        "light": [
+          52,
+          1776
+        ],
+        "mana": [
+          48,
+          1704
+        ],
+        "meteor": [
+          72,
+          2424
+        ],
+        "poison": [
+          57,
+          1844
+        ],
+        "stone": [
+          48,
+          1704
+        ],
+        "volcano": [
+          72,
+          2424
+        ],
+        "water": [
+          48,
+          1704
+        ],
+        "wind": [
+          52,
+          1776
+        ]
+      },
+      "stones": 4
+    },
+    "first_fronts": {
+      "0": {
+        "built_wave": 1,
+        "first_active_wave": 1,
+        "from_first_active_waves": 0
+      },
+      "3": {
+        "built_wave": 4,
+        "first_active_wave": 3,
+        "from_first_active_waves": 1
+      }
+    },
+    "graft_spend": 20.0,
+    "mana_earned": 522.0,
+    "mana_spent": 966.0,
+    "merchant_buys": 0,
+    "root_upgrades": 2,
+    "stones_earned": 7,
+    "stones_spent": 150,
+    "towers_placed": 8,
+    "waves": 4
+  }
+]

@@ -1,0 +1,1174 @@
+{
+"opencode/deepseek-v4.1-flash|23ad9289beb81f6c": {
+"en": "Burns enemies. Their movement and their Burn ticks become attacks that hit the enemies around them.",
+"tr": "Düşmanları yakar. Düşmanın hareketi ve Yanma tikleri, çevresindeki düşmanlara saldırıya dönüşür."
+},
+"opencode/deepseek-v4.1-flash|9d27f1d79b8026c7": {
+"en": "A bolt hits one enemy for {hit} Fire damage.",
+"tr": "Bir düşmana çarpan ok {hit} Ateş hasarı verir."
+},
+"opencode/deepseek-v4.1-flash|be5e1c72ac86f8eb": {
+"en": "{hit} Fire damage on hit",
+"tr": "İsabette {hit} Ateş hasarı"
+},
+"opencode/deepseek-v4.1-flash|1a3e13c3a0121ca9": {
+"en": "Each hit sets the enemy burning for {burn_dur} s. Burn deals {burn_dps} Fire damage per tick, and a new Burn from the same tower resets the timer.",
+"tr": "Her isabet düşmanı {burn_dur} sn yakar. Yanma her tikte {burn_dps} Ateş hasarı verir; aynı kuleden gelen yeni Yanma süreyi baştan başlatır."
+},
+"opencode/deepseek-v4.1-flash|fd71ba3802a95fd6": {
+"en": "{burn_dps} Fire damage per tick for {burn_dur} s",
+"tr": "{burn_dur} sn boyunca tikte {burn_dps} Ateş hasarı"
+},
+"opencode/deepseek-v4.1-flash|a617140af238da44": {
+"en": "A burning enemy leaves fire behind it as it walks. Each patch burns for {trail_dur} s and deals {trail_dps} Fire damage per second.",
+"tr": "Yanan düşman yürürken arkasında ateş bırakır. Her ateş parçası {trail_dur} sn yanar ve saniyede {trail_dps} Ateş hasarı verir."
+},
+"opencode/deepseek-v4.1-flash|db6d88c8ddffacbd": {
+"en": "{trail_dur} s fire trails, {trail_dps} damage/s",
+"tr": "{trail_dur} sn süren ateş izi, saniyede {trail_dps} hasar"
+},
+"opencode/deepseek-v4.1-flash|47f988f6f458a966": {
+"en": "Every {ember_every} Burn ticks on an enemy, an ember jumps to a nearby enemy. It deals {ember_dmg} Fire damage and also carries the Burn.",
+"tr": "Bir düşmandaki her {ember_every} Yanma tikinde bir köz yakındaki düşmana atlar. {ember_dmg} Ateş hasarı verir ve Yanma'yı da ona taşır."
+},
+"opencode/deepseek-v4.1-flash|f4a40da4ee20cbaf": {
+"en": "{ember_every} Burn ticks: {ember_dmg} damage + Burn nearby",
+"tr": "Her {ember_every} Yanma tikinde: komşuya {ember_dmg} hasar + Yanma"
+},
+"opencode/deepseek-v4.1-flash|b63f5bab2f16b2f8": {
+"en": "Every {heat_ticks} Burn ticks on an enemy, that enemy sends out a pulse. It deals {heat_dmg} Fire damage to other enemies within {heat_r} tiles.",
+"tr": "Bir düşmandaki her {heat_ticks} Yanma tikinde o düşman çevreye bir dalga salar. {heat_r} karo içindeki diğer düşmanlara {heat_dmg} Ateş hasarı verir."
+},
+"opencode/deepseek-v4.1-flash|f3d4a140307ea4f3": {
+"en": "{heat_ticks} Burn ticks: {heat_dmg} damage in {heat_r} tiles",
+"tr": "{heat_ticks} Yanma tikinde: {heat_r} karo içinde {heat_dmg} hasar"
+},
+"opencode/deepseek-v4.1-flash|080229c6e55428c1": {
+"en": "Slows enemies and builds Cold until they Freeze. It then hits the group of enemies around a frozen target.",
+"tr": "Düşmanları yavaşlatır ve Soğuk biriktirerek dondurur. Sonra donan hedefin çevresindeki düşman grubunu vurur."
+},
+"opencode/deepseek-v4.1-flash|19a968a37f975d20": {
+"en": "A needle hits one enemy for {hit} Ice damage.",
+"tr": "Bir düşmana çarpan iğne {hit} Buz hasarı verir."
+},
+"opencode/deepseek-v4.1-flash|dc16b98eff363572": {
+"en": "{hit} Ice damage on hit",
+"tr": "İsabette {hit} Buz hasarı"
+},
+"opencode/deepseek-v4.1-flash|b7b175aeee18ac9c": {
+"en": "Each hit slows the target by {slow_pct}% for {slow_dur} s, before control resistance is applied.",
+"tr": "Her isabet hedefi {slow_dur} sn boyunca %{slow_pct} yavaşlatır; kontrol direnci bu orandan sonra uygulanır."
+},
+"opencode/deepseek-v4.1-flash|88409a8b3ae373fa": {
+"en": "Slows by {slow_pct}% for {slow_dur} s",
+"tr": "{slow_dur} sn boyunca %{slow_pct} yavaşlatır"
+},
+"opencode/deepseek-v4.1-flash|9e27263e797dff12": {
+"en": "Each hit adds Cold. At {cold_threshold} Cold the enemy Freezes for up to {freeze} s, then gets {freeze_immunity} s of Freeze immunity when it thaws.",
+"tr": "Her isabet Soğuk ekler. Soğuk {cold_threshold} olunca düşman en çok {freeze} sn donar; çözülünce {freeze_immunity} sn Donma bağışıklığı kazanır."
+},
+"opencode/deepseek-v4.1-flash|a4e01ed527c8c70a": {
+"en": "{cold_threshold} Cold triggers up to {freeze} s Freeze",
+"tr": "{cold_threshold} Soğuk, en çok {freeze} sn Donma başlatır"
+},
+"opencode/deepseek-v4.1-flash|bb0a0820dafe2a5c": {
+"en": "When an enemy frozen by this rune dies, {shards} shards fly at nearby enemies. Each shard deals {shard_dmg} Ice damage.",
+"tr": "Bu rünün dondurduğu düşman ölünce {shards} parça yakındaki düşmanlara uçar. Her parça {shard_dmg} Buz hasarı verir."
+},
+"opencode/deepseek-v4.1-flash|9b882390b473bc35": {
+"en": "Frozen death: {shards} shards, {shard_dmg} damage each",
+"tr": "Donmuş ölümde {shards} parça, her biri {shard_dmg} hasar"
+},
+"opencode/deepseek-v4.1-flash|f5767ea1d1f63a6f": {
+"en": "When an enemy Freezes, other enemies within {nova_r} tiles Freeze too. Their Freeze lasts half the base duration.",
+"tr": "Bir düşman donunca {nova_r} karo içindeki diğer düşmanlar da donar. Donmaları temel sürenin yarısı kadar sürer."
+},
+"opencode/deepseek-v4.1-flash|bc7f138b88db6875": {
+"en": "Freeze spreads within {nova_r} tiles",
+"tr": "Donma {nova_r} karo içine yayılır"
+},
+"opencode/deepseek-v4.1-flash|f1f521861891c2cf": {
+"en": "Chains hits through a group to build Charge. It also reaches enemies outside the main chain.",
+"tr": "İsabetleri bir grup içinde zincirler ve Yük biriktirir. Ana zincirin dışındaki düşmanlara da ulaşır."
+},
+"opencode/deepseek-v4.1-flash|c2a7f79626d8650b": {
+"en": "An arc strikes one enemy for {hit} Electric damage.",
+"tr": "Bir ark tek düşmana {hit} Elektrik hasarı verir."
+},
+"opencode/deepseek-v4.1-flash|767ce944e5fccef8": {
+"en": "{hit} Electric damage on hit",
+"tr": "İsabette {hit} Elektrik hasarı"
+},
+"opencode/deepseek-v4.1-flash|01b6f53bc5dac24a": {
+"en": "The hit jumps to up to {chain} more enemies. Each jump is ×{chain_power} as strong as the jump before it.",
+"tr": "İsabet en çok {chain} düşmana daha atlar. Her atlama, bir öncekinin ×{chain_power} katı güçle vurur."
+},
+"opencode/deepseek-v4.1-flash|303d1a4eaa8cf6e9": {
+"en": "{chain} extra targets, ×{chain_power} power per jump",
+"tr": "En çok {chain} ek hedef, sekme başına ×{chain_power} güç"
+},
+"opencode/deepseek-v4.1-flash|2ab047095dd09d85": {
+"en": "Hits make enemies Conductive for {conduct_dur} s. Later chains and forks then favour these targets.",
+"tr": "İsabet düşmanı {conduct_dur} sn İletken yapar. Sonraki zincirler ve çatallar bu hedeflere öncelik verir."
+},
+"opencode/deepseek-v4.1-flash|63c41543cfba7902": {
+"en": "Chains and forks favour Conductive targets for {conduct_dur} s",
+"tr": "Zincir ve çatallar {conduct_dur} sn İletken hedefe öncelik verir"
+},
+"opencode/deepseek-v4.1-flash|d33df9b273b7a693": {
+"en": "Electric hits build Charge on the target. At {charge_max} Charge it discharges, dealing {discharge} Electric damage and a base {shock} s Stun.",
+"tr": "Elektrik temasları hedefte Yük biriktirir. Yük {charge_max} olunca boşalır; {discharge} Elektrik hasarı ve temel {shock} sn Sersemletme verir."
+},
+"opencode/deepseek-v4.1-flash|517b0d9a5d7fe8a3": {
+"en": "At {charge_max} Charge the tower deals {discharge} damage and Stuns for {shock} s",
+"tr": "{charge_max} Yük olunca {discharge} hasar verir ve {shock} sn Sersemletme uygular"
+},
+"opencode/deepseek-v4.1-flash|025eee2f61e99372": {
+"en": "Each time Chain jumps, it also sends one arc to another nearby enemy for {fork_frac_pct}% of that jump's power.",
+"tr": "Zincir her sekmede yakındaki başka bir düşmana, o sekmenin gücünün %{fork_frac_pct} kadarıyla bir yan ark daha yollar."
+},
+"opencode/deepseek-v4.1-flash|09eff6009f93885a": {
+"en": "Each Chain jump also sends a side arc at {fork_frac_pct}% power",
+"tr": "Her Zincir sekmesi %{fork_frac_pct} güçte bir yan ark daha yollar"
+},
+"opencode/deepseek-v4.1-flash|16a4f5e8b2c6268a": {
+"en": "Poison builds up on tough enemies and cuts the healing they receive. When they die, the Poison spreads.",
+"tr": "Dayanıklı düşmanlarda Zehir birikir ve aldıkları iyileşme azalır. Öldüklerinde Zehir yayılır."
+},
+"opencode/deepseek-v4.1-flash|7fa5759bfb9ccfab": {
+"en": "Each hit adds one Poison stack that lasts {dur} s, up to {max_stacks} stacks. Each stack deals {dps} Poison damage per tick and ignores {op_poison_armor_bypass_pct}% of the target's armor.",
+"tr": "Her isabet {dur} sn süren bir Zehir yığını ekler; en çok {max_stacks} yığın birikebilir. Her yığın her tikte {dps} Zehir hasarı verir ve hedefin zırhının %{op_poison_armor_bypass_pct} kadarını yok sayar."
+},
+"opencode/deepseek-v4.1-flash|54eee5900ade9e9b": {
+"en": "Each stack: {dps} Poison damage per tick for {dur} s",
+"tr": "Her yığın {dur} sn boyunca tikte {dps} Zehir hasarı verir"
+},
+"opencode/deepseek-v4.1-flash|3788a47f18fcdafc": {
+"en": "Poison can build up to {max_stacks} stacks. Each extra stack shortens the time between damage ticks.",
+"tr": "Zehir en çok {max_stacks} yığına çıkar. Her ek yığın hasar tikleri arasındaki süreyi kısaltır."
+},
+"opencode/deepseek-v4.1-flash|ea2a08674f98e892": {
+"en": "Up to {max_stacks} Poison stacks; each extra stack speeds up the ticks",
+"tr": "En çok {max_stacks} Zehir yığını; her ek yığın tikleri hızlandırır"
+},
+"opencode/deepseek-v4.1-flash|ff89599f06bdaaf1": {
+"en": "Enemies with this Poison receive {heal_supp_pct}% less healing.",
+"tr": "Bu Zehir’i taşıyan düşmanlar %{heal_supp_pct} daha az iyileşir."
+},
+"opencode/deepseek-v4.1-flash|938b827571547959": {
+"en": "Poison cuts healing received by {heal_supp_pct}%",
+"tr": "Zehir, alınan iyileşmeyi %{heal_supp_pct} azaltır"
+},
+"opencode/deepseek-v4.1-flash|52ae74a9da7321e6": {
+"en": "When this tower kills an enemy carrying its Poison, up to {contagion} enemies within {op_poison_contagion_range} tiles get copies of the same Poison stacks with the time they have left.",
+"tr": "Bu kule kendi Zehrini taşıyan bir düşmanı öldürünce, {op_poison_contagion_range} karo içindeki en çok {contagion} düşman aynı Zehir yığınlarını kalan süreleriyle alır."
+},
+"opencode/deepseek-v4.1-flash|18e9f7f64267d8a2": {
+"en": "A Poison kill spreads the stacks to up to {contagion} nearby enemies",
+"tr": "Bu Zehirle ölen düşman, Zehri en çok {contagion} yakın düşmana bulaştırır"
+},
+"opencode/deepseek-v4.1-flash|7c62897670e83fc3": {
+"en": "When Poison is already at the stack limit, new Poison adds {persist_pct}% of a stack's full duration to the oldest stack. A stack never lasts longer than its full duration.",
+"tr": "Zehir yığın sınırındayken gelen yeni Zehir, en eski yığına tam süresinin %{persist_pct} kadarını ekler. Yığın tam süresini aşmaz."
+},
+"opencode/deepseek-v4.1-flash|bad579901cbdd095": {
+"en": "At the stack cap, adds {persist_pct}% duration to the oldest stack",
+"tr": "Sınırda en eski yığına tam sürenin %{persist_pct} kadarını ekler"
+},
+"opencode/deepseek-v4.1-flash|fa7a0aa90f8cde1a": {
+"en": "Water Strike soaks enemies. Wet enemies build Hydrostatic Head, and at full head Decompression releases a Pressure Wave.",
+"tr": "Su darbesi düşmanları ıslatır. Islak düşmanlar Hidrostatik Baş biriktirir; baş dolunca Basınç Boşalması bir Basınç Dalgası yayar."
+},
+"opencode/deepseek-v4.1-flash|452d8f61fa63a513": {
+"en": "A water blast hits one enemy for {hit} Water damage.",
+"tr": "Su darbesi tek düşmana {hit} Su hasarı verir."
+},
+"opencode/deepseek-v4.1-flash|0a690993e860d1ae": {
+"en": "{hit} Water damage on hit",
+"tr": "İsabette {hit} Su hasarı"
+},
+"opencode/deepseek-v4.1-flash|6149ab2731bc71d7": {
+"en": "A hit makes the enemy Wet for {wet_dur} s: control resistance drops, Chain jumps farther from it, and it Freezes with fewer Cold stacks. The next Burn starts shorter and uses up Wet.",
+"tr": "İsabet düşmana {wet_dur} sn Islaklık verir: kontrol direnci düşer, Zincir ondan daha uzağa seker ve daha az Soğuk yığınıyla Donar. Sonraki Yanma daha kısa başlar ve Islaklığı tüketir."
+},
+"opencode/deepseek-v4.1-flash|ce296f1bccc0f307": {
+"en": "Wets the enemy for {wet_dur} s",
+"tr": "Hedefi {wet_dur} sn ıslatır"
+},
+"opencode/deepseek-v4.1-flash|d13729a8146a5c84": {
+"en": "A Wet enemy's head starts at 1 and goes up by one every {wet_head_step_s} s, up to {wet_head_cap}. Direct hits with this effect deal {head_dmg_pct}% more damage for each head.",
+"tr": "Islak düşmanın başı 1’den başlar ve her {wet_head_step_s} sn bir artar; en çok {wet_head_cap} olur. Bu etkiyi taşıyan doğrudan isabetler baş başına %{head_dmg_pct} fazla hasar verir."
+},
+"opencode/deepseek-v4.1-flash|385cb1cd18d3f47c": {
+"en": "Each head gives +{head_dmg_pct}% direct damage",
+"tr": "Her baş +%{head_dmg_pct} doğrudan hasar verir"
+},
+"opencode/deepseek-v4.1-flash|47c7358cb1a6e0c0": {
+"en": "When head is full, a direct hit deals {op_decompression_head_bonus_pct}% more damage. It also splashes {op_decompression_splash_frac_pct}% of that hit onto enemies within {decomp_r} tiles.",
+"tr": "Baş dolduğunda doğrudan isabet %{op_decompression_head_bonus_pct} fazla hasar verir. İsabetin %{op_decompression_splash_frac_pct} kadarını {decomp_r} karo içindeki düşmanlara sıçratır."
+},
+"opencode/deepseek-v4.1-flash|d9f9a2bbe33f1663": {
+"en": "At full head: +{op_decompression_head_bonus_pct}% damage and a {decomp_r}-tile splash",
+"tr": "Baş doluyken +%{op_decompression_head_bonus_pct} hasar ve {decomp_r} karo sıçrama"
+},
+"opencode/deepseek-v4.1-flash|8f8399e0165b76fe": {
+"en": "Decompression reaches {decomp_r} tiles. Wet enemies that survive the splash gain {decomp_spread_head} head.",
+"tr": "Basınç boşalması {decomp_r} karoya ulaşır. Sıçramadan sağ çıkan ıslak düşmanlar {decomp_spread_head} baş kazanır."
+},
+"opencode/deepseek-v4.1-flash|823d37ebf71d3f1f": {
+"en": "Splashes within {decomp_r} tiles; wet survivors gain {decomp_spread_head} head",
+"tr": "{decomp_r} karoya sıçrar; sağ kalan ıslak düşmanlar {decomp_spread_head} baş kazanır"
+},
+"opencode/deepseek-v4.1-flash|37e4618fdacdaa95": {
+"en": "Direct hits break armor; shards and cracks reach more enemies.",
+"tr": "Doğrudan isabetler zırhı azaltır; taş parçaları ve çatlaklar başka düşmanlara ulaşır."
+},
+"opencode/deepseek-v4.1-flash|51c3f073e997f5e3": {
+"en": "A stone hits one enemy for {hit} physical damage.",
+"tr": "Taş tek düşmana {hit} fiziksel hasar verir."
+},
+"opencode/deepseek-v4.1-flash|63f7143306b9e78d": {
+"en": "{hit} physical damage on impact",
+"tr": "Çarpmada {hit} fiziksel hasar"
+},
+"opencode/deepseek-v4.1-flash|e232863019aac9a9": {
+"en": "Each hit lowers the target's armor by {shred_pct} percentage points for {op_shred_dur} s.",
+"tr": "Her isabet hedefin zırhını {op_shred_dur} sn boyunca {shred_pct} yüzde puan azaltır."
+},
+"opencode/deepseek-v4.1-flash|970b41d29158065d": {
+"en": "Lowers armor by {shred_pct} percentage points",
+"tr": "Zırhı {shred_pct} yüzde puan azaltır"
+},
+"opencode/deepseek-v4.1-flash|922098449298a6d5": {
+"en": "Every hit throws {frags} shards at nearby enemies. Each shard deals {op_frags_frac_pct}% of that hit’s power.",
+"tr": "Her vuruş yakındaki düşmanlara {frags} parça fırlatır. Her parça o vuruşun gücünün %{op_frags_frac_pct} kadarını taşır."
+},
+"opencode/deepseek-v4.1-flash|a0432bb58abf0078": {
+"en": "{frags} shards strike nearby enemies",
+"tr": "Yakındaki düşmanlara {frags} parça çarpar"
+},
+"opencode/deepseek-v4.1-flash|e7aea8de77516268": {
+"en": "The hit opens a crack {op_line_length} tile(s) forward. Enemies on the crack take {fracture_pct}% of the hit’s damage.",
+"tr": "Vuruş, ileriye {op_line_length} karo uzanan bir çatlak açar. Çatlak üzerindeki düşmanlar vuruş hasarının %{fracture_pct} kadarını alır."
+},
+"opencode/deepseek-v4.1-flash|2264129f760bc1c7": {
+"en": "{fracture_pct}% of the hit’s damage along a line",
+"tr": "Bir hat boyunca vuruş hasarının %{fracture_pct} kadarı"
+},
+"opencode/deepseek-v4.1-flash|2eb5601b5632d966": {
+"en": "Each hit stuns the enemy for up to {stagger} s. Stunning the same enemy again lasts shorter.",
+"tr": "Her vuruş düşmanı en çok {stagger} sn sersemletir. Aynı düşmanı tekrar sersemletmek daha kısa sürer."
+},
+"opencode/deepseek-v4.1-flash|59a430ea3c01272d": {
+"en": "Stuns for up to {stagger} s",
+"tr": "En çok {stagger} sn sersemletir"
+},
+"opencode/deepseek-v4.1-flash|1e2e9ccd81b25c1b": {
+"en": "Its beams pass through lines of enemies. It also makes enemies weaker to attacks from other towers.",
+"tr": "Işınları düşman sıralarının içinden geçer. Ayrıca düşmanları diğer kulelerin saldırılarına karşı zayıflatır."
+},
+"opencode/deepseek-v4.1-flash|472a856a4a2a2efd": {
+"en": "The beam hits instantly and deals {hit} Light damage to the target.",
+"tr": "Işın anında hedefe ulaşır ve {hit} Işık hasarı verir."
+},
+"opencode/deepseek-v4.1-flash|21b2e4eaacf63e3c": {
+"en": "{hit} Light damage on contact",
+"tr": "Temasta {hit} Işık hasarı"
+},
+"opencode/deepseek-v4.1-flash|12a9a141fd904a7b": {
+"en": "Blinds the enemy for {blind_dur} s. Its control resistance drops by {op_blind_control_resist_down_pct} points and its movement speed by up to {op_blind_slow_pct}%.",
+"tr": "Düşmana {blind_dur} sn Kamaşma uygular. Kontrol direncini {op_blind_control_resist_down_pct} puan, hareket hızını en çok %{op_blind_slow_pct} düşürür."
+},
+"opencode/deepseek-v4.1-flash|7f920ef589ca4d85": {
+"en": "Lowers control resistance and slows for {blind_dur} s",
+"tr": "{blind_dur} sn kontrol direncini düşürür ve yavaşlatır"
+},
+"opencode/deepseek-v4.1-flash|c7c5181ac264a1a7": {
+"en": "The beam goes on through up to {pierce} more enemies in a line. Each next hit has {op_pierce_power_pct}% of the power of the one before it.",
+"tr": "Işın aynı hat üzerinde en çok {pierce} düşmandan daha geçer. Her sonraki vuruş, bir öncekinin gücünün %{op_pierce_power_pct} kadarını taşır."
+},
+"opencode/deepseek-v4.1-flash|3ac022d409d9bfe8": {
+"en": "Pierces through up to {pierce} more enemies",
+"tr": "En çok {pierce} ek düşmanı deler"
+},
+"opencode/deepseek-v4.1-flash|5c206cc2f2f4883d": {
+"en": "The hit splits into {prism} beams that fan out at angles. Each beam can hit one enemy for {op_prism_frac_pct}% of the original hit’s power.",
+"tr": "Vuruş, açılı olarak dağılan {prism} ışına ayrılır. Her ışın bir düşmana ilk vuruşun gücünün %{op_prism_frac_pct} kadarıyla vurabilir."
+},
+"opencode/deepseek-v4.1-flash|176efbf9401c0253": {
+"en": "Splits into {prism} side beams on hit",
+"tr": "Vuruşta {prism} yan ışına ayrılır"
+},
+"opencode/deepseek-v4.1-flash|fedcfd9a9db4f16d": {
+"en": "Each hit applies Illumination for {op_lit_dur} s. The lit enemy takes {lit_pct}% more damage from all towers.",
+"tr": "Her vuruş düşmana {op_lit_dur} sn Aydınlatma uygular. Aydınlatılan düşman tüm kulelerden %{lit_pct} fazla hasar alır."
+},
+"opencode/deepseek-v4.1-flash|455959b9eeb846fc": {
+"en": "Illuminated enemies take {lit_pct}% more damage",
+"tr": "Aydınlatılan düşmanlar %{lit_pct} fazla hasar alır"
+},
+"opencode/deepseek-v4.1-flash|84f5c48e4c623637": {
+"en": "Moving enemies take Bleed damage and their wounds get stronger. Part of the damage passes on to linked enemies.",
+"tr": "Hareket eden düşmanlar Kanama hasarı alır ve yaraları güçlenir. Hasarın bir kısmı bağlı düşmanlara geçer."
+},
+"opencode/deepseek-v4.1-flash|6727c329b287bf4e": {
+"en": "Makes the enemy bleed for {dur} s. Each tile it moves, including pushed movement, deals {per_tile} Blood damage.",
+"tr": "Düşmanı {dur} sn kanatır. İtilme gibi zorunlu hareketler de dahil, gittiği her karo {per_tile} Kan hasarı verir."
+},
+"opencode/deepseek-v4.1-flash|2cbaa5be678768f5": {
+"en": "{per_tile} Blood damage per tile moved for {dur} s",
+"tr": "{dur} sn boyunca gidilen karo başına {per_tile} Kan hasarı"
+},
+"opencode/deepseek-v4.1-flash|54c88338543efac4": {
+"en": "Every tile the enemy moves raises its wound intensity, up to {max_int}. Each level above the first adds {op_bleed_int_step_pct}% of the base Bleed damage.",
+"tr": "Düşman her karo gittiğinde yara yoğunluğu artar, en çok {max_int} olur. İlk seviyenin üstündeki her seviye temel Kanama hasarının %{op_bleed_int_step_pct} kadarını ekler."
+},
+"opencode/deepseek-v4.1-flash|02be943dc956dd7d": {
+"en": "Bleed grows stronger per tile, up to {max_int} intensity",
+"tr": "Kanama her karoda güçlenir, en çok {max_int} yoğunluğa çıkar"
+},
+"opencode/deepseek-v4.1-flash|fe178facedebec2f": {
+"en": "While the enemy bleeds, each tile it moves adds {wound_ext} s to the Bleed.",
+"tr": "Düşman kanarken gittiği her karo, Kanama süresine {wound_ext} sn ekler."
+},
+"opencode/deepseek-v4.1-flash|eb082b642ebe6f75": {
+"en": "Each tile moved extends Bleed by {wound_ext} s",
+"tr": "Gidilen her karo Kanama süresine {wound_ext} sn ekler"
+},
+"opencode/deepseek-v4.1-flash|40e1821e53ecf926": {
+"en": "When the wound reaches its maximum intensity, it bursts for {rupture} Blood damage. Then it drops back to its starting intensity.",
+"tr": "Yara en yüksek yoğunluğa ulaşınca {rupture} Kan hasarıyla patlar. Sonra başlangıç yoğunluğuna döner."
+},
+"opencode/deepseek-v4.1-flash|917cc50f2c728560": {
+"en": "Full intensity bursts for {rupture} Blood damage",
+"tr": "Tam yoğunlukta {rupture} Kan hasarıyla patlar"
+},
+"opencode/deepseek-v4.1-flash|d30b3183d7918bbc": {
+"en": "If another bleeding enemy is nearby, each Bleed hit passes {link_pct_pct}% of its damage to that enemy.",
+"tr": "Yakında kanayan başka bir düşman varsa, her Kanama vuruşu hasarının %{link_pct_pct} kadarını ona aktarır."
+},
+"opencode/deepseek-v4.1-flash|b3a2dca38f1f987c": {
+"en": "{link_pct_pct}% of Bleed damage goes to a nearby bleeding enemy",
+"tr": "Kanama hasarının %{link_pct_pct} kadarı yakındaki kanayana gider"
+},
+"opencode/deepseek-v4.1-flash|38ef62cb0863910e": {
+"en": "Meteors fall after a delay and hit groups of enemies. Craters, fragments and follow-up strikes reach more of them.",
+"tr": "Göktaşları gecikmeyle düşer ve düşman gruplarına çarpar. Kraterler, parçalar ve ardından gelen vuruşlar daha fazlasına ulaşır."
+},
+"opencode/deepseek-v4.1-flash|8df0722486e2ffcb": {
+"en": "Every {period} s a meteor falls. It lands {delay} s later and deals {hit} impact damage.",
+"tr": "Her {period} sn bir göktaşı düşer. {delay} sn sonra yere iner ve {hit} çarpma hasarı verir."
+},
+"opencode/deepseek-v4.1-flash|bce3ae89e6be7577": {
+"en": "{hit} impact damage per meteor, one every {period} s",
+"tr": "Her {period} sn'de bir meteor düşer, tanesi {hit} çarpma hasarı verir"
+},
+"opencode/deepseek-v4.1-flash|503d675dfe8ec33c": {
+"en": "The impact hits other enemies within {area_r} tiles for {area_frac_pct}% of its damage.",
+"tr": "Çarpma, {area_r} karo içindeki diğer düşmanlara da hasarının %{area_frac_pct} kadarını verir."
+},
+"opencode/deepseek-v4.1-flash|aef86a0d456027b5": {
+"en": "{area_frac_pct}% impact damage within {area_r} tiles",
+"tr": "{area_r} karo içinde %{area_frac_pct} çarpma hasarı"
+},
+"opencode/deepseek-v4.1-flash|f7dda465ddba73a6": {
+"en": "An impact sends out {frags} fragments in different directions. Each one can hit an enemy at {op_frags_frac_pct}% of the impact's power.",
+"tr": "Çarpma {frags} parçayı farklı yönlere savurur. Her parça bir düşmana çarpma gücünün %{op_frags_frac_pct} kadarıyla vurabilir."
+},
+"opencode/deepseek-v4.1-flash|94d03a73b19ec60f": {
+"en": "{frags} fragments radiate from the impact",
+"tr": "Çarpmadan {frags} parça çevreye saçılır"
+},
+"opencode/deepseek-v4.1-flash|a4edaede583fd514": {
+"en": "After {op_ring_delay} s a ring expands to {op_ring_r} tile(s), hitting for {ring_pct}% of the impact's damage.",
+"tr": "Çarpmadan {op_ring_delay} sn sonra bir halka {op_ring_r} karoya genişler ve ulaştığı düşmanlara çarpma hasarının %{ring_pct} kadarını verir."
+},
+"opencode/deepseek-v4.1-flash|ddd82e226b516b85": {
+"en": "A delayed ring deals {ring_pct}% of the impact damage",
+"tr": "Gecikmeli halka çarpma hasarının %{ring_pct} kadarını verir"
+},
+"opencode/deepseek-v4.1-flash|19484ff57f780a9b": {
+"en": "Each main meteor sends {minis} smaller meteors into the surrounding area at {op_shower_frac_pct}% power.",
+"tr": "Her ana meteor çevresine %{op_shower_frac_pct} güçte {minis} küçük meteor gönderir."
+},
+"opencode/deepseek-v4.1-flash|9b8b7d17a5f5d7a6": {
+"en": "Each main meteor drops {minis} smaller meteors",
+"tr": "Her ana meteor {minis} küçük meteor düşürür"
+},
+"opencode/deepseek-v4.1-flash|d03d3490edb4e03e": {
+"en": "A temporary volcano throws lava at groups and leaves damaging pools.",
+"tr": "Geçici bir volkan düşmanlara lav atar ve hasar veren birikintiler bırakır."
+},
+"opencode/deepseek-v4.1-flash|49ed4d1ce249f582": {
+"en": "Raises a volcano for {life} s. It erupts every {period} s and its blobs hit for {lava} Lava damage each.",
+"tr": "{life} sn süren bir volkan çıkarır. Volkan her {period} sn püskürür ve her lav topu {lava} Lav hasarı verir."
+},
+"opencode/deepseek-v4.1-flash|7e0862cdfd01bda2": {
+"en": "{life} s volcano, {lava} Lava damage per blob",
+"tr": "{life} sn volkan, lav topu başına {lava} Lav hasarı"
+},
+"opencode/deepseek-v4.1-flash|cbf9bb551713598d": {
+"en": "When a blob hits, it splashes up to {op_splash_max_targets} nearby enemies within {splash_r} tiles for {splash_frac_pct}% of its damage.",
+"tr": "Lav topu isabet edince {splash_r} karo içinde en çok {op_splash_max_targets} düşmana hasarının %{splash_frac_pct} kadarıyla sıçrar."
+},
+"opencode/deepseek-v4.1-flash|c596e383424e3183": {
+"en": "{splash_frac_pct}% damage within {splash_r} tiles",
+"tr": "{splash_r} karo içinde %{splash_frac_pct} hasar"
+},
+"opencode/deepseek-v4.1-flash|cba173b0932dfd0c": {
+"en": "Each eruption throws {blobs} lava blobs at different enemies when there are enough targets.",
+"tr": "Her püskürmede yeterli hedef varsa {blobs} lav topu farklı düşmanlara atılır."
+},
+"opencode/deepseek-v4.1-flash|a9f0ee5e34f84620": {
+"en": "{blobs} blobs per eruption",
+"tr": "Püskürme başına {blobs} lav topu"
+},
+"opencode/deepseek-v4.1-flash|72991c7aebb21112": {
+"en": "Each blob leaves a pool for {pool_dur} s. Enemies inside take {pool_dps} Lava damage per second.",
+"tr": "Her lav topu {pool_dur} sn süren bir birikinti bırakır. İçindeki düşmanlar saniyede {pool_dps} Lav hasarı alır."
+},
+"opencode/deepseek-v4.1-flash|5eb554576afc7632": {
+"en": "{pool_dps} Lava damage/s for {pool_dur} s",
+"tr": "{pool_dur} sn boyunca saniyede {pool_dps} Lav hasarı"
+},
+"opencode/deepseek-v4.1-flash|5d3e862b2e942835": {
+"en": "The volcano's eruption speed increases by {ramp_pct}% for every {op_summon_ramp_every} s it stays alive.",
+"tr": "Volkan ayakta kaldığı sürece her {op_summon_ramp_every} sn'de püskürme hızı %{ramp_pct} artar."
+},
+"opencode/deepseek-v4.1-flash|6cb8894c5efcefb8": {
+"en": "Eruption speed grows by {ramp_pct}% per step",
+"tr": "Püskürme hızı her adımda %{ramp_pct} artar"
+},
+"opencode/deepseek-v4.1-flash|6b0c130b25a3573c": {
+"en": "A frontline summon holds enemies in place and hits groups with slams.",
+"tr": "Ön safta düşmanları tutan ve yere vurarak gruplara hasar veren bir golem çağırır."
+},
+"opencode/deepseek-v4.1-flash|819690af8ffbffce": {
+"en": "Summons a golem with {hp} base HP that grows with the wave and map. Its health drains over {decay_s} s if enemies do not hit it; it walks to enemies and punches every {op_summon_attack_s} s for {punch} physical damage.",
+"tr": "Golemin {hp} temel canı vardır ve bu can dalga ve haritayla artar. Düşman vurmazsa canı {decay_s} sn içinde erir; golem düşmana yürür ve her {op_summon_attack_s} sn yumruk atarak {punch} fiziksel hasar verir."
+},
+"opencode/deepseek-v4.1-flash|3063f936e69530e4": {
+"en": "Golem: {hp} base HP, {punch} damage per punch, health drops over {decay_s} s",
+"tr": "Golem: {hp} temel can, yumruk başına {punch} hasar, {decay_s} sn yıpranma"
+},
+"opencode/deepseek-v4.1-flash|726ff674f4caebb6": {
+"en": "The golem takes {armor_pct}% less damage from enemy contact.",
+"tr": "Golem, düşman temasından %{armor_pct} daha az hasar alır."
+},
+"opencode/deepseek-v4.1-flash|0dfcd18065fde688": {
+"en": "Golem takes {armor_pct}% less contact damage",
+"tr": "Golem temastan %{armor_pct} az hasar alır"
+},
+"opencode/deepseek-v4.1-flash|b0139c5c47111b6a": {
+"en": "Every {slam_every} punches, a slam deals punch damage to grounded enemies within {slam_r} tiles and briefly staggers them.",
+"tr": "Her {slam_every} yumrukta bir yer darbesi, {slam_r} karo içindeki yerdeki düşmanlara yumruk hasarı verir ve onları kısa süre sersemletir."
+},
+"opencode/deepseek-v4.1-flash|95298d9f43a038cb": {
+"en": "Slam every {slam_every} punches within {slam_r} tiles",
+"tr": "Her {slam_every} yumrukta {slam_r} karo içinde yer darbesi"
+},
+"opencode/deepseek-v4.1-flash|5b5ce66243b1fc23": {
+"en": "A punch holds its target for up to {intercept} s and briefly slows it.",
+"tr": "Yumruk hedefi en çok {intercept} sn tutar ve kısa süre yavaşlatır."
+},
+"opencode/deepseek-v4.1-flash|29836692fdd449e5": {
+"en": "Punches hold enemies for up to {intercept} s",
+"tr": "Yumruklar düşmanı en çok {intercept} sn tutar"
+},
+"opencode/deepseek-v4.1-flash|dbe78fee9cb43942": {
+"en": "A slam sends a shock wave {quake} tiles forward, damaging and briefly stunning enemies in its path.",
+"tr": "Yer darbesi {quake} karo ileri bir şok dalgası gönderir. Dalga önündeki düşmanlara hasar verir ve onları kısa süre sersemletir."
+},
+"opencode/deepseek-v4.1-flash|aebee31293a839a4": {
+"en": "Each slam sends a shock wave {quake} tiles forward",
+"tr": "Her yer darbesi {quake} karo ileri şok dalgası gönderir"
+},
+"opencode/deepseek-v4.1-flash|8299e9729931af95": {
+"en": "Beetles pick one target together, and their kills hatch more beetles.",
+"tr": "Böcekler birlikte tek bir hedefe odaklanır ve öldürdükleri düşmanlardan yeni böcekler çıkar."
+},
+"opencode/deepseek-v4.1-flash|954a1cb1cac6dfda": {
+"en": "A hive’s health drains away over {decay_s} s. Its first {initial_beetles} beetles leave together and the rest follow every {op_summon_spawn_s} s up to {beetles} in all; each bites for {bite} physical damage every {op_summon_bite_s} s before Mother Hive.",
+"tr": "Kovanın canı {decay_s} sn içinde azalır. Önce {initial_beetles} böcek birlikte çıkar, kalanlar {op_summon_spawn_s} sn arayla gelir ve toplam en çok {beetles} böcek olur; Ana Kovan öncesinde her böcek {op_summon_bite_s} sn arayla {bite} fiziksel hasar verir."
+},
+"opencode/deepseek-v4.1-flash|953346fffdc92341": {
+"en": "Hive wears down for {decay_s} s; up to {beetles} beetles, {bite} damage a bite",
+"tr": "Kovan {decay_s} sn yıpranır; en çok {beetles} böcek, ısırıkta {bite} hasar"
+},
+"opencode/deepseek-v4.1-flash|977da7918a6525e8": {
+"en": "When a beetle from the hive kills an enemy, another beetle hatches. Beetles born from kills cannot hatch more beetles.",
+"tr": "Kovandan gelen böcek bir düşmanı öldürünce bir böcek daha çıkar. Öldürmeyle doğan böcekler yeni böcek çıkaramaz."
+},
+"opencode/deepseek-v4.1-flash|44078b7f688127b2": {
+"en": "A hive beetle’s kill hatches another beetle",
+"tr": "Kovan böceği bir düşmanı öldürünce yeni bir böcek çıkar"
+},
+"opencode/deepseek-v4.1-flash|9176bfc67876d677": {
+"en": "Beetles mark an enemy. While the mark lasts, the swarm attacks that target first.",
+"tr": "Böcekler bir düşmanı işaretler. Sürü, işaret sürdükçe bu hedefe öncelik verir."
+},
+"opencode/deepseek-v4.1-flash|e4e03d700bc2a0e1": {
+"en": "Beetles concentrate on the marked target",
+"tr": "Böcekler işaretli hedefe odaklanır"
+},
+"opencode/deepseek-v4.1-flash|6c024cc8e4c39987": {
+"en": "When a beetle bites for the first time, another free beetle bites the same target straight away.",
+"tr": "Bir böcek ilk kez ısırdığında, boştaki başka bir böcek aynı hedefi hemen ısırır."
+},
+"opencode/deepseek-v4.1-flash|4907478cc45ac9a4": {
+"en": "A beetle’s first bite calls in another beetle",
+"tr": "İlk ısırık başka bir böceği çağırır"
+},
+"opencode/deepseek-v4.1-flash|31d1432685c24f50": {
+"en": "While the hive stands, its beetles bite {mother_speed_pct}% faster.",
+"tr": "Kovan ayakta kaldıkça böcekleri %{mother_speed_pct} daha hızlı ısırır."
+},
+"opencode/deepseek-v4.1-flash|d7b6a9f395a5f9dc": {
+"en": "Beetles bite {mother_speed_pct}% faster",
+"tr": "Böcekler %{mother_speed_pct} daha hızlı ısırır"
+},
+"opencode/deepseek-v4.1-flash|344afaffe9940b11": {
+"en": "Turns damage dealt to enemies into mana and marks enemies for Mana Stone rewards.",
+"tr": "Düşmana verilen hasarı manaya çevirir ve düşmanları mana taşı kazancı için işaretler."
+},
+"opencode/deepseek-v4.1-flash|fe4db848d2ce7f7f": {
+"en": "A mana bolt deals {hit} damage. Within the income budget, {siphon_pct}% of the health it removes turns into mana.",
+"tr": "Mana oku {hit} hasar verir. Gelir bütçesi içinde, eksilttiği canın %{siphon_pct} kadarını manaya çevirir."
+},
+"opencode/deepseek-v4.1-flash|59e71c0e04d08b50": {
+"en": "{hit} mana damage, turns {siphon_pct}% of health removed into mana",
+"tr": "{hit} mana hasarı; eksilen canın %{siphon_pct} kadarı manaya döner"
+},
+"opencode/deepseek-v4.1-flash|bb42f9cc6ccca6cb": {
+"en": "The mark lasts {op_harvest_dur} s. Within the income budget, it pays {harvest} mana the next time any tower removes health from that enemy.",
+"tr": "İşaret {op_harvest_dur} sn sürer. Gelir bütçesi içinde, herhangi bir kule o düşmanın canını bir sonraki kez eksilttiğinde {harvest} mana verir."
+},
+"opencode/deepseek-v4.1-flash|34d3bfef9242b7c9": {
+"en": "The next hit that removes health pays {harvest} mana",
+"tr": "Can eksilten sonraki isabet {harvest} mana verir"
+},
+"opencode/deepseek-v4.1-flash|e12d0cf268f6f58a": {
+"en": "Marks the enemy for {mark_dur} s. Within the income budget, {mark_pct_pct}% of the health any tower removes from it becomes mana.",
+"tr": "Düşmanı {mark_dur} sn işaretler. Gelir bütçesi içinde, herhangi bir kulenin ondan eksilttiği canın %{mark_pct_pct} kadarı manaya dönüşür."
+},
+"opencode/deepseek-v4.1-flash|8724fb35c4e126b0": {
+"en": "{mark_pct_pct}% of health removed becomes mana for {mark_dur} s",
+"tr": "{mark_dur} sn boyunca eksilen canın %{mark_pct_pct} kadarı manaya döner"
+},
+"opencode/deepseek-v4.1-flash|da88505f09cd15b6": {
+"en": "When a marked enemy dies, up to {echo} enemies within {op_mark_echo_range} tiles receive a fresh Mana Mark.",
+"tr": "İşaretli düşman ölünce {op_mark_echo_range} karo içindeki en çok {echo} düşman yeni bir Mana İşareti alır."
+},
+"opencode/deepseek-v4.1-flash|dc7c081b0485a56e": {
+"en": "Marked deaths pass the mark to up to {echo} enemies",
+"tr": "İşaretli düşman ölünce işaret en çok {echo} düşmana geçer"
+},
+"opencode/deepseek-v4.1-flash|200b2af906150a97": {
+"en": "Each marked death adds {crystal_pct}% toward a Mana Stone. The progress is kept between kills.",
+"tr": "Her işaretli ölüm mana taşı birikimine %{crystal_pct} ekler. İlerleme öldürmeler arasında korunur."
+},
+"opencode/deepseek-v4.1-flash|f12d6dbb707e5583": {
+"en": "Marked deaths add {crystal_pct}% toward a Mana Stone",
+"tr": "İşaretli ölüm mana taşı birikimine %{crystal_pct} ekler"
+},
+"opencode/deepseek-v4.1-flash|e8000aa6cd029bb7": {
+"en": "Pulls enemies together on the road, then sends attacks along the path.",
+"tr": "Düşmanları yolda bir araya toplar, sonra saldırıları yol boyunca gönderir."
+},
+"opencode/deepseek-v4.1-flash|dbb1f6251ed05249": {
+"en": "A blade of air deals {hit} Wind damage to one enemy.",
+"tr": "Hava bıçağı tek düşmana {hit} Rüzgâr hasarı verir."
+},
+"opencode/deepseek-v4.1-flash|51922506bb4743ef": {
+"en": "{hit} Wind damage on hit",
+"tr": "İsabette {hit} Rüzgâr hasarı"
+},
+"opencode/deepseek-v4.1-flash|8ca637b950f6abab": {
+"en": "Enemies within {gather_radius} tiles of the hit along the path are pulled up to {gather_dist} tiles toward it.",
+"tr": "Yol boyunca isabetin {gather_radius} karo yakınındaki düşmanlar, isabete doğru en çok {gather_dist} karo çekilir."
+},
+"opencode/deepseek-v4.1-flash|91059ea7e752b0e9": {
+"en": "Pulls neighbours toward the hit by up to {gather_dist} tiles",
+"tr": "Komşuları isabete doğru en çok {gather_dist} karo çeker"
+},
+"opencode/deepseek-v4.1-flash|a07c38beb7d80450": {
+"en": "A path current lasts {current_dur} s and pushes enemies backward by up to {current_dist} tiles every {current_tick_s} s.",
+"tr": "Yol akımı {current_dur} sn sürer ve her {current_tick_s} sn düşmanları en çok {current_dist} karo geri iter."
+},
+"opencode/deepseek-v4.1-flash|7804b9b862b5014f": {
+"en": "Pushes enemies backward at regular intervals for {current_dur} s",
+"tr": "{current_dur} sn boyunca düzenli aralıklarla geri iter"
+},
+"opencode/deepseek-v4.1-flash|2fcddb5df58e7128": {
+"en": "The attack runs {stream_length} tiles back along the path at {stream_frac_pct}% power. It hits each enemy it reaches once.",
+"tr": "Saldırı yol boyunca {stream_length} karo geriye %{stream_frac_pct} güçle gider. Ulaştığı her düşmana bir kez vurur."
+},
+"opencode/deepseek-v4.1-flash|be764853723d0738": {
+"en": "Sends {stream_frac_pct}% of the attack {stream_length} tiles back",
+"tr": "Saldırının %{stream_frac_pct}'ini {stream_length} karo geriye yollar"
+},
+"opencode/deepseek-v4.1-flash|a31609bea033cc13": {
+"en": "The vortex lasts {vortex_dur} s. Every {vortex_tick_s} s it pulls enemies up to {vortex_dist} tiles toward its centre and deals {vortex_frac_pct}% of the attack.",
+"tr": "Girdap {vortex_dur} sn sürer. Her {vortex_tick_s} sn'de düşmanları merkeze doğru en fazla {vortex_dist} karo çeker ve saldırının %{vortex_frac_pct}'ini uygular."
+},
+"opencode/deepseek-v4.1-flash|5f1563a0f83e1c13": {
+"en": "Pulls enemies to its centre and carries {vortex_frac_pct}% of the attack",
+"tr": "Düşmanları merkezine çeker ve saldırının %{vortex_frac_pct}'ini taşır"
+},
+"opencode/deepseek-v4.1-flash|fcea3e1c3f7b3580": {
+"en": "Take one supply on each map: {mana} mana, {stones} Mana Stones or a random G{rune_grade} rune.",
+"tr": "Her haritada bir ikmal seç: {mana} mana, {stones} mana taşı ya da rastgele bir G{rune_grade} rün."
+},
+"opencode/deepseek-v4.1-flash|cf84ce0db4cd1b28": {
+"en": "One supply choice per map",
+"tr": "Her haritada tek ikmal seçimi"
+},
+"opencode/deepseek-v4.1-flash|fb092bf13d9aa93a": {
+"en": "Runes in the shop, tower purchases and merchant stock cost {merchant_discount_pct}% less, with prices rounded to the nearest mana and never below {min_price}. The Artifact Keeper is excluded from this discount.",
+"tr": "Dükkândaki rünler, kule alımları ve tüccar ürünleri %{merchant_discount_pct} daha ucuzlar. Fiyatlar en yakın tam manaya yuvarlanır ve {min_price} mananın altına inmez; Eser Bekçisi bu indirimin dışındadır."
+},
+"opencode/deepseek-v4.1-flash|0eadbc910521e40b": {
+"en": "Travelling merchants' stock costs {traveling_discount_pct}% less, never below {min_price}, and they stay {traveling_waves_add} wave longer. Castle shop prices do not change.",
+"tr": "Gezgin tüccarların ürünleri %{traveling_discount_pct} daha ucuzlar; fiyatlar en az {min_price} mana olur ve tüccarlar {traveling_waves_add} dalga daha kalır. Kale dükkânının fiyatları değişmez."
+},
+"opencode/deepseek-v4.1-flash|e65403c1026d63c9": {
+"en": "{merchant_discount_pct}% off shop and merchant prices",
+"tr": "Dükkân ve tüccarda %{merchant_discount_pct} indirim"
+},
+"opencode/deepseek-v4.1-flash|b904edd145ee9fc0": {
+"en": "On each map, the first tower you build attacks ×{attack_speed_mult} as fast while you hold this relic, but only if you held it when you built the tower. Selling that tower ends the bonus for that map.",
+"tr": "Her haritada kurduğun ilk kulenin saldırı hızı, eser elindeyken ×{attack_speed_mult} olur. Bu bonus için eseri kuleyi kurarken de elinde tutmuş olman gerekir; kuleyi satarsan o haritadaki bonus biter."
+},
+"opencode/deepseek-v4.1-flash|1dc127acaf31907f": {
+"en": "While you hold this relic, the first tower you build beside each road attacks ×{roads_attack_speed_mult} as fast as long as you keep holding the relic.",
+"tr": "Eser elindeyken her yolun yanına kurduğun ilk kule, eser elinde kaldıkça ×{roads_attack_speed_mult} saldırı hızına sahip olur."
+},
+"opencode/deepseek-v4.1-flash|89565edab09aa041": {
+"en": "First tower on each map attacks ×{attack_speed_mult} as fast",
+"tr": "Her haritanın ilk kulesi ×{attack_speed_mult} hızla saldırır"
+},
+"opencode/deepseek-v4.1-flash|61d19f0bab15a49a": {
+"en": "While you hold this relic, each camp boss you defeat gives {boss_stones} extra Mana Stones.",
+"tr": "Eser elindeyken yendiğin her kamp şampiyonu {boss_stones} ek mana taşı verir."
+},
+"opencode/deepseek-v4.1-flash|756f847dd1a1d137": {
+"en": "While you hold this relic, each camp champion you defeat gives {stones_per_attack} Mana Stones for every attack its camp made.",
+"tr": "Eser elindeyken yendiğin her kamp şampiyonu, kampının yaptığı her saldırı için {stones_per_attack} mana taşı verir."
+},
+"opencode/deepseek-v4.1-flash|40d0aec28a42d1a7": {
+"en": "+{boss_stones} Mana Stones per camp boss",
+"tr": "Kamp şampiyonu başına +{boss_stones} mana taşı"
+},
+"opencode/deepseek-v4.1-flash|77bda471c5592880": {
+"en": "While you hold this relic, each camp boss you defeat adds {graft_discount_per_boss_pct} percentage points to the graft discount, up to {max_discount_pct}%. The graft fee rounds to the nearest mana and never goes below {min_fee}.",
+"tr": "Eser elindeyken yendiğin her kamp şampiyonu, aşı indirimine {graft_discount_per_boss_pct} yüzde puan ekler; indirim en çok %{max_discount_pct} olur. Aşı ücreti en yakın tam manaya yuvarlanır ve {min_fee} mananın altına inmez."
+},
+"opencode/deepseek-v4.1-flash|d486b0e4d812a21f": {
+"en": "Camp bosses lower graft fees",
+"tr": "Kamp şampiyonları aşı ücretini düşürür"
+},
+"opencode/deepseek-v4.1-flash|c46f715e03910dae": {
+"en": "Rune statuses that last a set time, along with Freeze and Stun, last ×{status_duration_mult} as long.",
+"tr": "Süreli rün durumları, Donma ve Sersemletme ×{status_duration_mult} kat daha uzun sürer."
+},
+"opencode/deepseek-v4.1-flash|7dfa9ea77edf45c5": {
+"en": "Statuses, Freeze and Stun last ×{status_duration_mult}",
+"tr": "Durumlar, Donma ve Sersemletme ×{status_duration_mult} sürer"
+},
+"opencode/deepseek-v4.1-flash|85dec2e058a0dd88": {
+"en": "This relic copies a ground field onto up to {field_cells_add} path tiles ahead, but not path currents or vortex fields. Its copies do not spread further, and fields from other relics only qualify if Death Garden made them.",
+"tr": "Bu eser bir zemin alanını ilerideki en çok {field_cells_add} yol karosuna kopyalar; yol akımlarını ve girdap alanlarını kopyalamaz. Eserin kopyaları daha ileri yayılmaz; başka eserlerin alanları yalnız Ölüm Bahçesi’nden geliyorsa kopyalanabilir."
+},
+"opencode/deepseek-v4.1-flash|983ba2d1440e6c26": {
+"en": "Eligible fields extend {field_cells_add} path tile(s)",
+"tr": "Uygun alanlar {field_cells_add} karo ilerler"
+},
+"opencode/deepseek-v4.1-flash|501cd4cffae2e004": {
+"en": "Every ground field lasts ×{field_duration_mult} as long.",
+"tr": "Tüm zemin alanları ×{field_duration_mult} kat daha uzun sürer."
+},
+"opencode/deepseek-v4.1-flash|cd6f4c2ecfafd713": {
+"en": "Ground fields last ×{field_duration_mult}",
+"tr": "Zemin alanları ×{field_duration_mult} sürer"
+},
+"opencode/deepseek-v4.1-flash|09d7f9a7098004ea": {
+"en": "When you sell a tower, you get back at least {tower_sell_refund_pct}% of the lower of its original cost and its current rebuild price. The refund rounds down.",
+"tr": "Bir kuleyi sattığında, ilk maliyeti ile güncel yeniden inşa fiyatından düşük olanının en az %{tower_sell_refund_pct} kadarını geri alırsın. İade aşağı yuvarlanır."
+},
+"opencode/deepseek-v4.1-flash|f01fd32aba830824": {
+"en": "Selling towers refunds at least {tower_sell_refund_pct}%",
+"tr": "Kule satınca en az %{tower_sell_refund_pct} geri alırsın"
+},
+"opencode/deepseek-v4.1-flash|69c56b71f7c79e28": {
+"en": "Each time a camp boss is defeated, the castle regains up to {castle_heal} health.",
+"tr": "Her kamp şampiyonu yenildiğinde kale en çok {castle_heal} can geri kazanır."
+},
+"opencode/deepseek-v4.1-flash|04aa3981de33510f": {
+"en": "Camp bosses restore up to {castle_heal} castle health",
+"tr": "Her kamp şampiyonu kaleye en çok {castle_heal} can verir"
+},
+"opencode/deepseek-v4.1-flash|89e042f3f1e2858d": {
+"en": "If another tower was the last to hit that enemy, and did so within the last {shared_target_window_s} s, a direct tower hit deals {shared_target_bonus_pct}% more damage. Each tower has a {shared_target_icd_s} s cooldown, and only direct hits from the original attack count.",
+"tr": "Hedefe {shared_target_window_s} sn içinde en son başka bir kule vurduysa, doğrudan bir kule vuruşu %{shared_target_bonus_pct} fazla hasar verir. Her kulenin {shared_target_icd_s} sn bekleme süresi vardır ve yalnız asıl saldırının doğrudan vuruşları sayılır."
+},
+"opencode/deepseek-v4.1-flash|1b7bef420d3c68a2": {
+"en": "Towers hit in turn: +{shared_target_bonus_pct}% damage",
+"tr": "Kuleler sırayla vurursa +%{shared_target_bonus_pct} hasar"
+},
+"opencode/deepseek-v4.1-flash|f8b788a0ed8cb3a8": {
+"en": "On each map, the first pack you buy from each merchant offers {extra_options} extra choices. You still pick the same number of times.",
+"tr": "Her haritada her tüccardan aldığın ilk paket {extra_options} ek seçenek sunar. Seçim hakkın aynı kalır."
+},
+"opencode/deepseek-v4.1-flash|c35bee4c43869e30": {
+"en": "+{extra_options} choice(s) in each merchant’s first pack",
+"tr": "Her tüccarın ilk paketinde +{extra_options} seçenek"
+},
+"opencode/deepseek-v4.1-flash|388fecd7d8ba86e7": {
+"en": "When an enemy with several different statuses dies, it passes one of them to the nearest unshielded enemy within {mirage_radius} tiles, and the copy keeps {mirage_frac_pct}% of the remaining time and stacks, with stacks rounded up. A death involving a relic-copied status cannot trigger the transfer.",
+"tr": "Birden çok farklı durumu olan bir düşman öldüğünde, bunlardan birini {mirage_radius} karo içindeki en yakın kalkansız düşmana geçirir; kopya, kalan sürenin ve yığınların %{mirage_frac_pct} kadarını korur ve yığınları yukarı yuvarlar. Eserle kopyalanmış bir durum içeren ölümler bu aktarımı başlatamaz."
+},
+"opencode/deepseek-v4.1-flash|479fa704f98a742d": {
+"en": "An enemy with several statuses passes one on when it dies",
+"tr": "Ölen düşman birden çok durumdan birini aktarır"
+},
+"opencode/deepseek-v4.1-flash|4f7f91ac7496541b": {
+"en": "For each tower, every {echo_every}th eligible graft activation repeats once if the target survives and the event budget allows it. Each graft counts once per event context, and a repeat cannot trigger another repeat.",
+"tr": "Her kulede uygun aşı tetiklemelerinden her {echo_every}. olanı, hedef hayatta kalırsa ve olay bütçesi izin verirse bir kez tekrarlanır. Her aşı olay bağlamı başına bir kez sayılır ve bir tekrar yeni bir tekrar başlatamaz."
+},
+"opencode/deepseek-v4.1-flash|eaa0852e91ddde69": {
+"en": "Every {echo_every}th eligible graft activation repeats",
+"tr": "Her {echo_every}. uygun aşı tetiklemesi tekrarlanır"
+},
+"opencode/deepseek-v4.1-flash|9f89e88bdea1a310": {
+"en": "When an eligible ground field on the path expires, it reappears one tile ahead with ×{echo_dur_mult} duration and ×{echo_power_mult} power. Fields made by this echo or by Death Garden cannot echo.",
+"tr": "Yolda süresi dolan uygun bir alan, bir karo ileride ×{echo_dur_mult} süre ve ×{echo_power_mult} güçle yeniden belirir. Bu yankının ya da Ölüm Bahçesi’nin oluşturduğu alanlar yankılanamaz."
+},
+"opencode/deepseek-v4.1-flash|4c5afefc54cb734c": {
+"en": "Fields that expire echo onto the next tile of the path",
+"tr": "Süresi dolan alanlar bir sonraki yol karosuna yankılanır"
+},
+"opencode/deepseek-v4.1-flash|3c3af5b27c04ab92": {
+"en": "While you hold this relic, every {bosses_per_reward} camp bosses you defeat gives you one choice from up to {offer_count} relics.",
+"tr": "Bu eser elinizdeyken yendiğiniz her {bosses_per_reward} kamp şampiyonu, size en çok {offer_count} eser arasından bir seçim hakkı kazandırır."
+},
+"opencode/deepseek-v4.1-flash|dea1f2bfc2c6bcfe": {
+"en": "Extra relic choice every {bosses_per_reward} camp bosses",
+"tr": "Her {bosses_per_reward} kamp şampiyonunda ek eser seçimi"
+},
+"opencode/deepseek-v4.1-flash|064f867c6fbccf3c": {
+"en": "When the last stack of a status runs out on a living enemy, the tower that applied that status last can attack at once. This works once per enemy and status, and each tower waits {spark_icd_s} s between uses.",
+"tr": "Yaşayan bir düşmanda bir durumun son yığını bitince, o durumu en son uygulayan kule hemen saldırabilir. Bu, düşman ve durum başına bir kez olur; her kulede {spark_icd_s} sn bekleme vardır."
+},
+"opencode/deepseek-v4.1-flash|ce4f91b29ed84e39": {
+"en": "The last stack expiring can ready a tower’s attack",
+"tr": "Yığın bitince kule hemen saldırabilir"
+},
+"opencode/deepseek-v4.1-flash|c1fc85be40d73ca3": {
+"en": "Every new Poison stack also adds {poison_chill} Cold; the base threshold is {cold_threshold} and Freeze lasts {cold_freeze_s} s. Poison can hold {poison_cap_bonus} more stacks, and all Freeze thresholds rise by {freeze_threshold_bonus}.",
+"tr": "Her yeni Zehir yığını ayrıca {poison_chill} Soğuk ekler; temel eşik {cold_threshold}, Donma süresi {cold_freeze_s} sn’dir. Zehir {poison_cap_bonus} yığın daha taşır ve tüm Donma eşikleri {freeze_threshold_bonus} artar."
+},
+"opencode/deepseek-v4.1-flash|a5848fee45fde63f": {
+"en": "New Poison stacks apply Cold",
+"tr": "Yeni Zehir yığınları Soğuk uygular"
+},
+"opencode/deepseek-v4.1-flash|4c0e1a7160aab8cb": {
+"en": "Cold effects add ×{chill_cold_mult} as many stacks. The only exception is a transfer that carries a fixed number of stacks.",
+"tr": "Soğuk uygulamaları ×{chill_cold_mult} katı yığın ekler. Tek istisna, sabit yığın sayısı taşıyan aktarımlardır."
+},
+"opencode/deepseek-v4.1-flash|1070817e1fe6764d": {
+"en": "Cold effects apply ×{chill_cold_mult} stacks",
+"tr": "Soğuk uygulamaları ×{chill_cold_mult} kat yığın ekler"
+},
+"opencode/deepseek-v4.1-flash|902f6f4174c83056": {
+"en": "Summons from native and grafted runes come in groups of {summon_units}, each at ×{summon_scale_mult} size and ×{summon_damage_mult} damage. A group only appears if all of it fits within the tower’s {active_units_per_tower}-unit cap.",
+"tr": "Doğal ve aşılı rünlerin çağırdığı birimler {summon_units} birimlik gruplar hâlinde gelir; her biri ×{summon_scale_mult} boyutta ve ×{summon_damage_mult} hasarda. Grup ancak tamamı kulenin {active_units_per_tower} birimlik sınırına sığarsa çıkar."
+},
+"opencode/deepseek-v4.1-flash|707b913664241e45": {
+"en": "Rune summons arrive in groups of {summon_units}",
+"tr": "Rün çağrıları {summon_units} birimlik gruplar hâlinde gelir"
+},
+"opencode/deepseek-v4.1-flash|637f1debbd9aa62c": {
+"en": "Burn, Poison, Cold, Charge and Bleed count the target’s other active stacks, and Bleed intensity, when they check damage or thresholds. An effect still needs at least one stack of its own, and still uses its own cap where there is one.",
+"tr": "Yanma, Zehir, Soğuk, Yük ve Kanama, hasar ya da eşik hesabında hedefteki etkin yığınları ve Kanama yoğunluğunu birlikte sayar. Bir etkinin yine de kendi yığını olmalıdır ve varsa kendi sınırı geçerlidir."
+},
+"opencode/deepseek-v4.1-flash|468d125c25a6a24c": {
+"en": "Stacking statuses also count other active stacks",
+"tr": "Birikimli durumlar diğer etkin yığınları da sayar"
+},
+"opencode/deepseek-v4.1-flash|f6cb70e745feba60": {
+"en": "When an enemy dies with an eligible active status, it leaves a {garden_radius}-tile-radius field for {garden_dur} s that applies one of those statuses again, without its grafts. A death with a relic-copied status makes no field.",
+"tr": "Uygun etkin bir durumla ölen düşman, {garden_dur} sn boyunca {garden_radius} karo yarıçapında bir alan bırakır; alan bu durumlardan birini aşıları olmadan yeniden uygular. Eserle kopyalanmış bir durumla ölen düşman alan bırakmaz."
+},
+"opencode/deepseek-v4.1-flash|7a8c30ac41afa744": {
+"en": "Dying enemies leave a field that applies a status",
+"tr": "Ölen düşmanlar durum uygulayan bir alan bırakır"
+},
+"opencode/deepseek-v4.1-flash|21d965db0aae219b": {
+"en": "While you hold it, this relic opens up to {unlock_slots} extra slots in the tower armory.",
+"tr": "Elinizdeyken kule cephaneliğinde en çok {unlock_slots} ek yuva açar."
+},
+"opencode/deepseek-v4.1-flash|790a57e965557ff8": {
+"en": "Opens up to {unlock_slots} tower armory slots",
+"tr": "En çok {unlock_slots} kule cephaneliği yuvası açar"
+},
+"opencode/deepseek-v4.1-flash|3edbeb0abce73554": {
+"en": "Every camp boss drops a random G{boss_rune_grade} rune from your unlocked families, as long as it stays within your account’s grade cap. If the rune does not fit, the boss gives {full_bag_mana} mana instead.",
+"tr": "Her kamp şampiyonu, açtığınız ailelerden rastgele bir G{boss_rune_grade} rün düşürür; rün hesabınızın derece sınırı içinde kalır. Rün envantere sığmazsa şampiyon yerine {full_bag_mana} mana verir."
+},
+"opencode/deepseek-v4.1-flash|6bfe9a963362ff2c": {
+"en": "Camp bosses drop a rune, or mana if the bag is full",
+"tr": "Kamp şampiyonu rün, çanta doluysa mana verir"
+},
+"opencode/deepseek-v4.1-flash|2bff8d9ef4760a77": {
+"en": "Cancels up to {inventory_unlock} inventory slots locked by curses. If there are no curse locks, every camp boss gives {boss_stones_unlocked} extra Mana Stone(s).",
+"tr": "Lanetlerin kilitlediği en çok {inventory_unlock} envanter yuvasını serbest bırakır. Lanetli kilit yoksa her kamp şampiyonu {boss_stones_unlocked} ek mana taşı verir."
+},
+"opencode/deepseek-v4.1-flash|d6b557628b03f5fa": {
+"en": "Frees {inventory_unlock} inventory slots from curse locks",
+"tr": "En çok {inventory_unlock} lanetli envanter kilidini açar"
+},
+"opencode/deepseek-v4.1-flash|c88b5d5226159967": {
+"en": "While you hold it, adds {castle_hp_add} to the castle’s maximum HP, and restores that much HP when you get it.",
+"tr": "Elinizdeyken kalenin azami canına {castle_hp_add} ekler ve alındığında o kadar can yeniler."
+},
+"opencode/deepseek-v4.1-flash|1dc6660c37bbc95c": {
+"en": "+{castle_hp_add} maximum castle HP",
+"tr": "+{castle_hp_add} azami kale canı"
+},
+"opencode/deepseek-v4.1-flash|302e6bbd95b56dbe": {
+"en": "Multiplies your passive mana income by {mana_regen_mult}. It also multiplies the mana you get for unused preparation time by the same amount.",
+"tr": "Pasif mana gelirinizi {mana_regen_mult} ile çarpar. Kullanmadığınız hazırlık süresi karşılığı verilen manayı da aynı oranda çarpar."
+},
+"opencode/deepseek-v4.1-flash|0fb53c60df0aa7af": {
+"en": "Multiplies the mana you get for each cleared wave by {wave_clear_mult}.",
+"tr": "Temizlenen her dalga için verilen manayı {wave_clear_mult} ile çarpar."
+},
+"opencode/deepseek-v4.1-flash|0a4d057ce704ba24": {
+"en": "×{mana_regen_mult} passive mana and early-start bonus",
+"tr": "Pasif mana ve erken başlatma ödülü ×{mana_regen_mult}"
+},
+"opencode/deepseek-v4.1-flash|f92d58de7eba1e43": {
+"en": "Unlocks a one-way mana-to-stone exchange in the castle: it starts at {base_mana} mana, and each use costs +{step_mana} more, up to {max_per_wave} per wave. Discounts do not apply.",
+"tr": "Kalede tek yönlü mana-taş dönüşümü açar: {base_mana} manayla başlar, her kullanımda +{step_mana} artar, dalga başına en çok {max_per_wave} kez yapılır. İndirimler işlemez."
+},
+"opencode/deepseek-v4.1-flash|c014dc7ba43cbdf6": {
+"en": "Castle turns {base_mana}+ mana into 1 stone, {max_per_wave}/wave",
+"tr": "Kalede {base_mana}+ mana 1 taşa döner (en çok {max_per_wave}/dalga)"
+},
+"opencode/deepseek-v4.1-flash|e009082656c94e10": {
+"en": "In the armory, you can combine two different tower bodies of the same grade. The body you pick goes up +{grade_step} grade, and the other body is used up.",
+"tr": "Cephanelikte aynı derecedeki iki farklı kule gövdesini birleştirebilirsin. Seçtiğin gövde +{grade_step} derece yükselir, diğer gövde harcanır."
+},
+"opencode/deepseek-v4.1-flash|1ef98e48d0d5ca95": {
+"en": "Combine two different same-grade tower bodies (+{grade_step} grade)",
+"tr": "Aynı derecedeki iki farklı gövdeyi birleştir (+{grade_step} derece)"
+},
+"opencode/deepseek-v4.1-flash|63aa4bd1e4d6173a": {
+"en": "While you hold it, each road structure or traveling merchant you discover by exploring gives 1 Trade Favour (max {max_favours}); Watchtower reveals don't count. Buying any merchant offer (never the Mint exchange) spends 1 Favour and cuts the price by {discount_pct}% (rounded down, at least 1).",
+"tr": "Takılıyken keşifle bulduğun her yol yapısı ya da gezgin tüccar 1 Ticaret İyiliği verir (en fazla {max_favours}); Gözcü Kulesi açılışları sayılmaz. Bir tüccar teklifini alınca (Darphane hariç) 1 İyilik harcanır ve fiyat %{discount_pct} düşer (aşağı yuvarlanır, en az 1)."
+},
+"opencode/deepseek-v4.1-flash|778b7a3e5072fd7c": {
+"en": "While you hold it, each road structure or traveling merchant you discover by exploring gives 1 Trade Favour (max {max_favours}); Watchtower reveals don't count. Buying any merchant offer (never the Mint exchange) spends 1 Favour and cuts the price by {discount_pct}% (rounded down, at least 1).",
+"tr": "Takılıyken keşifle bulduğun her yol yapısı ya da gezgin tüccar 1 Ticaret İyiliği verir (en fazla {max_favours}); Gözcü Kulesi açılışları sayılmaz. Bir tüccar teklifini alınca (Darphane hariç) 1 İyilik harcanır ve fiyat %{discount_pct} düşer (aşağı yuvarlanır, en az 1)."
+},
+"opencode/deepseek-v4.1-flash|33d20d2eb161240e": {
+"en": "Road finds give Trade Favours (max {max_favours}): -{discount_pct}% at merchants",
+"tr": "Yol keşifleri Ticaret İyiliği verir (en çok {max_favours}); tüccarda -%{discount_pct}"
+},
+"opencode/deepseek-v4.1-flash|44ff7ab62a2fed4c": {
+"en": "If a tower has grafted runes, each different extra rune family in its rune tree adds +{dmg_per_extra_family_pct}% damage. The family only counts if its grade is at least max(2, root grade - 1), and the total bonus is capped at +{max_bonus_pct}%.",
+"tr": "Aşılı rün taşıyan bir kulede her farklı ek rün ailesi +%{dmg_per_extra_family_pct} hasar ekler. Bir ailenin sayılması için derecesi en az maks(2, kök derece - 1) olmalı; toplam bonus +%{max_bonus_pct} ile sınırlı."
+},
+"opencode/deepseek-v4.1-flash|8ee45b1fc78dafc3": {
+"en": "+{dmg_per_extra_family_pct}% damage for each extra family that counts (up to +{max_bonus_pct}%)",
+"tr": "Sayılan her ek rün ailesi için +%{dmg_per_extra_family_pct} hasar (en çok +%{max_bonus_pct})"
+},
+"opencode/deepseek-v4.1-flash|ae72fa94ddfaf2f2": {
+"en": "The castle and every active traveling merchant get {extra_offers} extra Royal Offer. Nothing in their existing stock is replaced.",
+"tr": "Kale ve her etkin gezgin tüccar {extra_offers} ek Kraliyet Teklifi alır. Var olan stokların hiçbiri değişmez."
+},
+"opencode/deepseek-v4.1-flash|61bd54e294de8553": {
+"en": "Every active merchant gets {extra_offers} extra Royal Offer",
+"tr": "Her etkin tüccar {extra_offers} ek Kraliyet Teklifi alır"
+},
+"opencode/deepseek-v4.1-flash|026f138483603503": {
+"en": "Unlocks the Fire rune line: it burns enemies, and their burning movement and burn ticks spill onto enemies around them.",
+"tr": "Ateş rününü açar: düşmanları yakar; yanan düşmanların hareketi ve yanma hasarı çevresindekilere sıçrar."
+},
+"opencode/deepseek-v4.1-flash|534e5cdb93862d4f": {
+"en": "Unlocks the Water rune line: Water Strike soaks enemies, and soaked enemies build pressure until a Pressure Wave bursts out.",
+"tr": "Su rününü açar: Su Vuruşu düşmanları ıslatır, ıslananlar basınç biriktirir ve dolunca Basınç Dalgası patlar."
+},
+"opencode/deepseek-v4.1-flash|93c6b8f107a9fb73": {
+"en": "Unlocks the Electric rune line: hits chain through a group to build Charge, and it also reaches enemies outside the main chain.",
+"tr": "Elektrik rününü açar: vuruşlar grupta zincirlenip Yük biriktirir, ana zincirin dışındaki düşmanlara da ulaşır."
+},
+"opencode/deepseek-v4.1-flash|e697c6d8ca013799": {
+"en": "Unlocks the Ice rune line: slows enemies and builds Cold until they freeze, then hits the group of enemies around a frozen target.",
+"tr": "Buz rününü açar: düşmanları yavaşlatıp donana kadar Soğuk biriktirir, sonra donan hedefin çevresindekileri vurur."
+},
+"opencode/deepseek-v4.1-flash|b8e94f2a3cdab8bf": {
+"en": "Unlocks the Poison rune line: poison builds on tough enemies, cuts their healing, and spreads to others when they die.",
+"tr": "Zehir rününü açar: zehir dayanıklı düşmanlarda birikir, aldıkları iyileşmeyi keser ve ölünce yayılır."
+},
+"opencode/deepseek-v4.1-flash|8c2c9cd10f14f231": {
+"en": "Unlocks the Stone rune line: direct hits break armor, and shards and cracks reach more enemies.",
+"tr": "Taş rününü açar: doğrudan vuruşlar zırhı kırar, kıymıklar ve çatlaklar daha çok düşmana ulaşır."
+},
+"opencode/deepseek-v4.1-flash|dc10767ee0199ed1": {
+"en": "Unlocks the Wind rune line: pulls enemies together on the road, then sends attacks along the path.",
+"tr": "Rüzgâr rününü açar: yoldaki düşmanları bir araya toplar, sonra saldırıları yol boyunca gönderir."
+},
+"opencode/deepseek-v4.1-flash|3c1d349bf0431d23": {
+"en": "Unlocks the Light rune line: beams pass through lines of enemies and make them take more damage from other towers.",
+"tr": "Işık rününü açar: ışınlar düşman sıralarının içinden geçer ve düşmanları diğer kulelerin vuruşlarına karşı zayıflatır."
+},
+"opencode/deepseek-v4.1-flash|feff112663d3d994": {
+"en": "Unlocks the Blood rune line: moving enemies bleed and their wounds deepen, and part of the damage passes to linked enemies.",
+"tr": "Kan rününü açar: hareket eden düşmanlar kanar ve yaraları derinleşir, hasarın bir kısmı bağlı düşmanlara geçer."
+},
+"opencode/deepseek-v4.1-flash|6c41aabf75576f71": {
+"en": "Unlocks the Mana rune line: damage you deal to enemies becomes mana, and marked enemies give Mana Stone rewards.",
+"tr": "Mana rününü açar: düşmanlara verdiğin hasar manaya dönüşür, işaretli düşmanlar Mana Taşı ödülü verir."
+},
+"opencode/deepseek-v4.1-flash|1af4988e8534aafe": {
+"en": "Unlocks the Meteor rune line: meteors fall after a delay and hit groups, while craters and follow-up strikes reach more of them.",
+"tr": "Meteor rününü açar: meteorlar gecikmeyle düşüp grupları vurur, kraterler ve ardıl vuruşlar daha fazlasına ulaşır."
+},
+"opencode/deepseek-v4.1-flash|1a27d667c7880f1b": {
+"en": "Unlocks the Volcano rune line: a temporary volcano throws lava at groups and leaves damaging pools behind.",
+"tr": "Volkan rününü açar: geçici bir volkan gruplara lav atar ve geride hasar veren birikintiler bırakır."
+},
+"opencode/deepseek-v4.1-flash|11698abb29c243bc": {
+"en": "Unlocks the Golem rune line: a summoned fighter holds enemies in place at the front and hits groups with slams.",
+"tr": "Golem rününü açar: ön safta çağrılan bir savaşçı düşmanları yerinde tutar ve yere çarparak grupları vurur."
+},
+"opencode/deepseek-v4.1-flash|6c2f0a6f2ceb5cb4": {
+"en": "Unlocks the Hive rune line: beetles focus one target together, and their kills hatch more beetles.",
+"tr": "Kovan rününü açar: böcekler tek hedefe birlikte saldırır, öldürdüklerinden yeni böcekler çıkar."
+},
+"opencode/deepseek-v4.1-flash|1ed6a72463290d1d": {
+"en": "Runes can now be bought or combined up to grade 4, and each grade makes a rune stronger and adds a new ability.",
+"tr": "Rünler artık 4. dereceye kadar alınıp birleştirilebilir; her derece rünü güçlendirir ve yeni bir yetenek ekler."
+},
+"opencode/deepseek-v4.1-flash|eb4a34f078911499": {
+"en": "Runes can now be bought or combined up to grade 5, and each grade makes a rune stronger and adds a new ability.",
+"tr": "Rünler artık 5. dereceye kadar alınıp birleştirilebilir; her derece rünü güçlendirir ve yeni bir yetenek ekler."
+},
+"opencode/deepseek-v4.1-flash|bfdb4005e7a7e5cf": {
+"en": "Lets a grafted rune carry its own grafted rune, two levels deep, so your combos chain further.",
+"tr": "Aşılanmış bir rün kendi aşısını taşıyabilir, yani iki kat derin; böylece kombolar daha ileri zincirlenir."
+},
+"opencode/deepseek-v4.1-flash|243a598edd4ad998": {
+"en": "Lets your grafts go three levels deep, so a grafted rune can carry another grafted rune and combos chain further.",
+"tr": "Aşılar üç kat derine iner; aşılanmış rün yine aşı taşıyabilir ve kombolar daha ileri zincirlenir."
+},
+"opencode/deepseek-v4.1-flash|20ec9e3031e1753c": {
+"en": "Unlocks the Hunter tower body: repeated hits on the same target keep getting stronger.",
+"tr": "Hunter kule gövdesini açar: aynı hedefe art arda vuruşlar giderek güçlenir."
+},
+"opencode/deepseek-v4.1-flash|19087503a189e91d": {
+"en": "Unlocks the Ricochet tower body: every shot bounces on to new targets.",
+"tr": "Ricochet kule gövdesini açar: her atış yeni hedeflere sıçrar."
+},
+"opencode/deepseek-v4.1-flash|5bb411b89eb2828f": {
+"en": "Unlocks the Prism tower body: each shot is shared between its targets.",
+"tr": "Prism kule gövdesini açar: her atış hedefleri arasında paylaştırılır."
+},
+"opencode/deepseek-v4.1-flash|469b4c9f7f64cc24": {
+"en": "Unlocks the Sentinel tower body: it deals more damage the closer the enemy is to the castle.",
+"tr": "Sentinel kule gövdesini açar: düşman kaleye ne kadar yakınsa o kadar çok hasar verir."
+},
+"opencode/deepseek-v4.1-flash|9871ece90f99be5d": {
+"en": "Unlocks the Piercer tower body: shots pierce through several aligned targets.",
+"tr": "Piercer kule gövdesini açar: atışlar hizalı birkaç hedefin içinden geçer."
+},
+"opencode/deepseek-v4.1-flash|4606b92cfdec1b27": {
+"en": "Unlocks the Rhythm tower body: every 4th attack hits with a power multiplier.",
+"tr": "Rhythm kule gövdesini açar: her 4. saldırı bir güç çarpanıyla iner."
+},
+"opencode/deepseek-v4.1-flash|fec794fdad113b71": {
+"en": "Unlocks the Trapper tower body: it lays traps on path tiles automatically.",
+"tr": "Trapper kule gövdesini açar: yol karolarına kendi kendine tuzak kurar."
+},
+"opencode/deepseek-v4.1-flash|bfc472880348b4ba": {
+"en": "Unlocks the Current tower body: the tile it hits gets a short, capped slow.",
+"tr": "Current kule gövdesini açar: vurduğu karoya kısa ve sınırlı bir yavaşlatma bırakır."
+},
+"opencode/deepseek-v4.1-flash|c4c89b8cdb97f461": {
+"en": "Unlocks the Disruptor tower body: it cuts healing and breaks armor, but never stacks on one target.",
+"tr": "Disruptor kule gövdesini açar: iyileşmeyi keser ve zırhı kırar; ama tek hedefte birikmez."
+},
+"opencode/deepseek-v4.1-flash|d9417c93aea1d394": {
+"en": "Unlocks the Marker tower body: the target it marks takes extra damage from every tower.",
+"tr": "Marker kule gövdesini açar: işaretlediği hedef her kuleden ekstra hasar alır."
+},
+"opencode/deepseek-v4.1-flash|4b5197ed9ccc6a2d": {
+"en": "Unlocks the Resonance tower body: nearby towers attack faster, and the strongest aura wins.",
+"tr": "Resonance kule gövdesini açar: yakındaki kuleler daha hızlı saldırır; en güçlü etki geçerli olur."
+},
+"opencode/deepseek-v4.1-flash|3d712460d87e4e86": {
+"en": "Unlocks the Bell tower body: every Nth attack echoes once.",
+"tr": "Bell kule gövdesini açar: her N. saldırı bir kez yankılanır."
+},
+"opencode/deepseek-v4.1-flash|b0cf4268cb516cce": {
+"en": "Unlocks the attacking tower body Harvest: when an enemy dies in its range, it sends out a one-time death wave.",
+"tr": "Saldıran kule gövdesi Harvest'ı açar: menzilinde bir düşman ölünce bir kerelik ölüm dalgası yayar."
+},
+"opencode/deepseek-v4.1-flash|371d9254b033828f": {
+"en": "Legendary tower bodies can now appear in shops and packs, with the strongest stat rolls.",
+"tr": "Efsanevi kule gövdeleri artık dükkânlarda ve paketlerde çıkabilir, en güçlü istatistik değerleriyle."
+},
+"opencode/deepseek-v4.1-flash|45ee7d365ce381c9": {
+"en": "Unlocks the attacking tower body Executioner: it is stronger against targets below 40% HP, and its boss bonus is capped at +25%.",
+"tr": "Saldıran kule gövdesi Executioner'ı açar: canı %40'ın altındaki hedeflere daha güçlü vurur, patron bonusu +25'te sınırlıdır."
+},
+"opencode/deepseek-v4.1-flash|781a9f730aeab5ae": {
+"en": "Tower bodies can be upgraded up to grade 4 by combining two of the same body.",
+"tr": "Kule gövdeleri artık 4. kademeye kadar yükseltilebilir; aynı gövdeden iki tanesini birleştirerek."
+},
+"opencode/deepseek-v4.1-flash|2efcad8b7eb2bdea": {
+"en": "Tower bodies can be upgraded up to grade 5 by combining two of the same body.",
+"tr": "Kule gövdeleri artık 5. kademeye kadar yükseltilebilir; aynı gövdeden iki tanesini birleştirerek."
+},
+"opencode/deepseek-v4.1-flash|f6a0676a1e3d0bc6": {
+"en": "Unlocks the supporter tower body Core. Supporters don't attack; they strengthen attacking towers nearby, and this one covers a tight cluster.",
+"tr": "Destekçi kule gövdesi Core'u açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir; bu gövde dar bir kümeyi destekler."
+},
+"opencode/deepseek-v4.1-flash|91581f884d7adddf": {
+"en": "Unlocks the supporter tower body Horizon. Supporters don't attack; they strengthen attacking towers nearby, and this one covers a wide area with several attackers.",
+"tr": "Destekçi kule gövdesi Horizon'ı açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir; bu gövde geniş bir alanı ve birkaç saldırganı kapsar."
+},
+"opencode/deepseek-v4.1-flash|d009672b104fdec5": {
+"en": "Unlocks the supporter tower body Lodestone. Supporters don't attack; they strengthen attacking towers nearby, and this one works inside a cone.",
+"tr": "Destekçi kule gövdesi Lodestone'u açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir; bu gövde bir koni içinde destek verir."
+},
+"opencode/deepseek-v4.1-flash|b50894588dc4a2d5": {
+"en": "Unlocks the supporter tower body Pulse. Supporters don't attack; they strengthen attacking towers nearby, and this one gives its support in bursts.",
+"tr": "Destekçi kule gövdesi Pulse'ı açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir; bu gövde desteği atımlar hâlinde verir."
+},
+"opencode/deepseek-v4.1-flash|67ed837994a6954e": {
+"en": "Unlocks the supporter tower body Ring Seal. Supporters don't attack; they strengthen attacking towers nearby, and this one supports the attackers inside a ring.",
+"tr": "Destekçi kule gövdesi Ring Seal'i açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir; bu gövde halkanın içindeki saldırganları destekler."
+},
+"opencode/deepseek-v4.1-flash|3789745c93088a2b": {
+"en": "Unlocks the supporter tower body Twins. Supporters don't attack; they strengthen attacking towers nearby, and this one covers a pair of towers.",
+"tr": "Destekçi kule gövdesi Twins'i açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir; bu gövde bir kule çiftini kapsayacak şekilde destek verir."
+},
+"opencode/deepseek-v4.1-flash|56584b4971ff9707": {
+"en": "Unlocks the supporter tower body Accumulator. Supporters don't attack; they strengthen attacking towers nearby, and its support grows over time.",
+"tr": "Destekçi kule gövdesi Accumulator'ı açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir; bunun desteği zamanla artar."
+},
+"opencode/deepseek-v4.1-flash|262fcfd3ae327d2c": {
+"en": "Unlocks the supporter tower body Field Resonator. Supporters don't attack; they strengthen attacking towers, and this one links to towers that reach the road.",
+"tr": "Destekçi kule gövdesi Field Resonator'ı açar. Destekçiler saldırmaz, saldıran kuleleri güçlendirir; bu gövde yola ulaşan kulelere bağlanır."
+},
+"opencode/deepseek-v4.1-flash|4af232da032716b2": {
+"en": "Unlocks the supporter tower body Crossing. Supporters don't attack; they strengthen attacking towers, and this one acts where ranges overlap.",
+"tr": "Destekçi kule gövdesi Crossing'i açar. Destekçiler saldırmaz, saldıran kuleleri güçlendirir; bu gövde menzillerin çakıştığı yerde destek verir."
+},
+"opencode/deepseek-v4.1-flash|42babf1f86ed8c70": {
+"en": "Unlocks the supporter tower body Tracker. Supporters don't attack; they strengthen attacking towers, and this one follows a target for its support.",
+"tr": "Destekçi kule gövdesi Tracker'ı açar. Destekçiler saldırmaz, saldıran kuleleri güçlendirir; bu gövde bir hedefi takip ederek destek verir."
+},
+"opencode/deepseek-v4.1-flash|b8a7f290801efc43": {
+"en": "Unlocks the supporter tower body Weaver. Supporters don't attack; they strengthen attacking towers, and this one links towers into a chain that small gaps extend.",
+"tr": "Destekçi kule gövdesi Weaver'ı açar. Destekçiler saldırmaz, saldıran kuleleri güçlendirir; bu gövde kuleleri bağlar, boşluklar küçükse zincir uzar."
+},
+"opencode/deepseek-v4.1-flash|89eedaac7f129b09": {
+"en": "Unlocks the supporter tower body Sacrifice Monolith. Supporters don't attack; they strengthen the attacking towers near them, this one included.",
+"tr": "Destekçi kule gövdesi Sacrifice Monolith'i açar. Destekçiler saldırmaz, yakınındaki saldıran kuleleri güçlendirir; bu gövde de öyle."
+},
+"opencode/deepseek-v4.1-flash|15a4f6c109fe4278": {
+"en": "Unlocks the supporter tower body Threshold. Supporters don't attack; they strengthen attacking towers near them, and this one helps against low-health targets.",
+"tr": "Destekçi kule gövdesi Threshold'u açar. Destekçiler saldırmaz, yakınlarındaki saldıran kuleleri güçlendirir; bu gövde canı az hedeflerde yardımcı olur."
+},
+"opencode/deepseek-v4.1-flash|159e84afe379cdea": {
+"en": "Unlocks the supporter tower body Constellation. Supporters don't attack; they strengthen attacking towers nearby, and this one works in a triangle.",
+"tr": "Destekçi kule gövdesi Constellation'ı açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir; bu gövde üçgen biçiminde destek verir."
+},
+"opencode/deepseek-v4.1-flash|10c31e78bbb13a91": {
+"en": "Common relics start dropping from bosses and structures, and each gives a passive bonus while you hold it. Adds simple economy relics.",
+"tr": "Sıradan eserler patronlardan ve yapılardan düşmeye başlar; elinde tuttuğun sürece her biri pasif bonus verir. Basit ekonomi eserleri eklenir."
+},
+"opencode/deepseek-v4.1-flash|9db249d56620bab6": {
+"en": "You can hold 7 relics at the same time.",
+"tr": "Aynı anda 7 eser taşıyabilirsin."
+},
+"opencode/deepseek-v4.1-flash|04d2d368c4ed9e65": {
+"en": "You can hold 8 relics at the same time.",
+"tr": "Aynı anda 8 eser taşıyabilirsin."
+},
+"opencode/deepseek-v4.1-flash|8c10c027d852822e": {
+"en": "Rare relics can now appear in relic offers.",
+"tr": "Nadir eserler artık eser tekliflerinde çıkabilir."
+},
+"opencode/deepseek-v4.1-flash|fa475234689a8c29": {
+"en": "Epic relics can now appear in relic offers.",
+"tr": "Destansı eserler artık eser tekliflerinde çıkabilir."
+},
+"opencode/deepseek-v4.1-flash|7bb10408b1110310": {
+"en": "Legendary relics can now appear in relic offers.",
+"tr": "Efsanevi eserler artık eser tekliflerinde çıkabilir."
+},
+"opencode/deepseek-v4.1-flash|2b6a6894684b3352": {
+"en": "Adds combat relics to offers: damage, statuses and fields.",
+"tr": "Tekliflere savaş eserlerini ekler: hasar, durum etkileri ve alanlar."
+},
+"opencode/deepseek-v4.1-flash|80561880cdde63c4": {
+"en": "Adds fire relics to offers: fire and burn effects.",
+"tr": "Tekliflere ateş eserlerini ekler: ateş ve yanma etkileri."
+},
+"opencode/deepseek-v4.1-flash|9e166108de502416": {
+"en": "Adds chain relics to offers: chain and electric effects.",
+"tr": "Tekliflere zincir eserlerini ekler: zincir ve elektrik etkileri."
+},
+"opencode/deepseek-v4.1-flash|94265c5d9c9639f4": {
+"en": "Adds poison relics to offers.",
+"tr": "Tekliflere zehir eserlerini ekler."
+},
+"opencode/deepseek-v4.1-flash|a00cca4d845b4553": {
+"en": "Adds graft relics to offers: relics tied to grafted runes.",
+"tr": "Tekliflere aşı eserlerini ekler: aşılanmış rünlere bağlı eserler."
+},
+"opencode/deepseek-v4.1-flash|4776028453a37b54": {
+"en": "Tower relics start appearing in your offers: things for tower bodies, slots and the armory.",
+"tr": "Tekliflerinde artık kule eserleri çıkar: kule gövdesi, yuva ve cephanelik için olanlar."
+},
+"opencode/deepseek-v4.1-flash|ae9c1f1a8abefde2": {
+"en": "A new traveling merchant, the Rune Trader, shows up on maps and sells runes and rune packs.",
+"tr": "Haritalarda yeni bir gezgin tüccar çıkar: Rün Tüccarı. Rün ve rün paketleri satar."
+},
+"opencode/deepseek-v4.1-flash|1d43c7123fb69837": {
+"en": "A new traveling merchant, the Tower Architect, shows up on maps and sells tower bodies and packs.",
+"tr": "Haritalarda yeni bir gezgin tüccar çıkar: Kule Mimarı. Kule gövdeleri ve paketleri satar."
+},
+"opencode/deepseek-v4.1-flash|afcb97bea7993424": {
+"en": "The Gambler, a new traveling merchant on maps, sells mixed packs of runes and bodies on a gamble.",
+"tr": "Haritalarda yeni bir gezgin tüccar çıkar: Kumarbaz. Rün ve gövde karışık paketleri kumarına satar."
+},
+"opencode/deepseek-v4.1-flash|07bbdb686572fc3a": {
+"en": "The Relic Dealer, a new traveling merchant on maps, sells relics; you can buy one per visit.",
+"tr": "Haritalarda yeni bir gezgin tüccar çıkar: Eser Satıcısı. Eser satar; her ziyarette bir tane alabilirsin."
+},
+"opencode/deepseek-v4.1-flash|a836321606887d23": {
+"en": "One traveling merchant at a time can stay at the castle shop, so you can buy from it there.",
+"tr": "Kale dükkânında aynı anda bir gezgin tüccar konaklayabilir; ondan orada alışveriş yapabilirsin."
+},
+"opencode/deepseek-v4.1-flash|6da1c8204f8e5bb7": {
+"en": "Two traveling merchants at a time can stay at the castle shop, so you can buy from them there.",
+"tr": "Kale dükkânında artık aynı anda iki gezgin tüccar konaklayabilir; ikisinden de alışveriş yapabilirsin."
+},
+"opencode/deepseek-v4.1-flash|bee24446a8e98796": {
+"en": "You pick which enemy each tower aims at (first, strongest, closest...), set a default for the run and change many towers at once.",
+"tr": "Her kulenin hangi düşmanı hedefleyeceğini seçersin (ilk, en güçlü, en yakın...), tur için varsayılan belirlersin ve birçok kuleyi birden değiştirirsin."
+},
+"opencode/deepseek-v4.1-flash|282889e3f61a9b54": {
+"en": "You can pay to refresh a merchant's offers.",
+"tr": "Bir tüccarın tekliflerini yenilemek için ödeme yapabilirsin."
+},
+"opencode/deepseek-v4.1-flash|48c5ee902520a0e9": {
+"en": "Adds a 5× game speed button.",
+"tr": "Oyun hızı için 5× düğmesi eklenir."
+}
+}

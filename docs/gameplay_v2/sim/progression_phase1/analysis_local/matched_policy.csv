@@ -1,0 +1,7 @@
+match,control,treatment,map_reached_delta,total_waves_cleared_delta,xp_earned_delta,total_scouts_delta,artifact_offers_delta,artifact_taken_delta,mana_end_delta,stones_end_delta,towers_final_delta,supporters_final_delta
+"('phase1_pairs', 73121, 'developing/grades', 'advanced', 'adaptive_generalist', 'default')",legacy,improved,1,10,98,13,3,3,-218.8,-42,-3,0
+"('phase1_pairs', 73121, 'fresh/balanced', 'advanced', 'adaptive_generalist', 'default')",legacy,improved,1,9,75,17,3,3,-177.6,-32,1,0
+"('phase1_pairs', 73177, 'developing/grades', 'advanced', 'adaptive_generalist', 'default')",legacy,improved,1,9,82,14,3,3,-167.7,-9,-2,0
+"('phase1_pairs', 73177, 'fresh/balanced', 'advanced', 'adaptive_generalist', 'default')",legacy,improved,1,10,82,19,2,2,-33.8,-17,-1,0
+"('phase1_pairs', 73237, 'developing/grades', 'advanced', 'adaptive_generalist', 'default')",legacy,improved,1,10,80,12,4,4,-50.6,-56,-1,0
+"('phase1_pairs', 73237, 'fresh/balanced', 'advanced', 'adaptive_generalist', 'default')",legacy,improved,1,9,66,14,4,4,-34.7,-28,-1,0

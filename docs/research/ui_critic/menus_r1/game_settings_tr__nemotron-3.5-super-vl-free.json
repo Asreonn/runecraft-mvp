@@ -1,0 +1,50 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "the header band above 'Ayarlar' is a full-width flat dark strip with decorative cyan corner studs and top-edge chevrons that reads as a cheap default frame; the title is oversized (~44 px) and dominates the panel",
+  "fonts": "section headers OYNANIŞ / KAMERA use serif small-caps, nav labels Oyun / Görüntü / Ses / Kontroller / Veri use a heavier sans, and body labels use a lighter sans — three treatments that break the Eczar-for-titles / Nunito-for-everything rule",
+  "padding": "nav buttons sit cramped at the left edge and content labels start far right with an unlabeled ~155 px gutter between columns; rows do not share one left edge and one label column",
+  "empty_space": "~260 px of empty dark space occupies the lower-right of the content panel below the KAMERA section, and ~380 px of empty space separates the two bottom buttons",
+  "dashboard": "the layout is a stock settings dashboard: left nav list + right content grid + dropdowns, flat toggles and a slider, which looks like a dashboard, not a game menu",
+  "stock_controls": "the Dil dropdown (Türkçe with a default chevron), the small flat ~14 px toggle circles, and the Kamera hızı slider with a round thumb all look like plain default engine widgets out of place in carved stone UI"
+ },
+ "flaws": [
+  {
+   "where": "the header band above the Ayarlar title (full-width top edge of the settings panel)",
+   "what": "the title 'Ayarlar' is set far too large (~44 px) against a flat dark band with cyan corner studs and top-edge chevrons that reads as a cheap default frame rather than carved stone, and it crowds the 12 px inside-border rule at the top",
+   "fix": "cut the title to Eczar 22 px, make the header one carved stone panel 56 px tall with the cyan rune channel recessed 2 px and 8 px corner studs, remove the chevron separators, and keep all text ≥12 px inside the panel border"
+  },
+  {
+   "where": "the section headers OYNANIŞ and KAMERA versus the nav labels Oyun / Görüntü / Ses / Kontroller / Veri and body labels",
+   "what": "three different type treatments are used (serif small-caps for section headers, heavier sans for nav labels, lighter sans for body labels), making fonts inconsistent and violating the Eczar titles / Nunito body rule",
+   "fix": "set OYNANIŞ and KAMERA in Eczar 20 px (sentence case, not all-caps) and set every nav label and body label in Nunito 16 px, single weight, one color"
+  },
+  {
+   "where": "the left nav column and the right content column of the settings panel",
+   "what": "the nav buttons' left edge (~590 px) and the content labels' left edge (~745 px) do not share one left edge; there is an unlabeled ~155 px dead gutter between columns",
+   "fix": "pin the nav left edge and the label column left edge to the same x, cut the gutter to 24 px, and draw one 1 px cyan hairline divider between columns"
+  },
+  {
+   "where": "the lower-right of the content area below the KAMERA section",
+   "what": "~260 px of empty dark space sits with no content, a large empty area that violates 'no large empty areas' and makes the panel feel like a dashboard",
+   "fix": "reduce panel height by ~200 px so content fills the panel, or add the remaining settings rows and anchor the bottom buttons to the panel's lower edge"
+  },
+  {
+   "where": "the Camera speed row (Kamera hızı slider)",
+   "what": "the slider is a thin gray track with a stock circular thumb and the '1.00×' value sits detached on the far right, looking like a plain default control out of place",
+   "fix": "replace with a carved light-stone slider: 260 px track 4 px high, 14 px thumb, gold active fill, with '1.00×' right-aligned in the same row in Nunito 16 px gold"
+  },
+  {
+   "where": "the Dil row dropdown (Türkçe) and the toggle switches (Hasar sayıları, ilk karışılmalı, Kenardan kaydırma, Kamera efektleri)",
+   "what": "the dropdown uses a stock field with a default chevron and the toggles are small flat ~14 px circles on dark bg with low contrast, looking like plain default controls out of place",
+   "fix": "style the dropdown as a carved light-stone button 220 px wide with a cyan chevron, and the toggles as 28 px stone switches with a gold active state and a 4 px contrast border"
+  },
+  {
+   "where": "the bottom action row (Varsayılanlara dön / Kapat)",
+   "what": "the two buttons are split to the far left and far right with ~380 px of empty space between them, a dashboard-style footer with too much empty space",
+   "fix": "center both buttons as a pair 36 px high with a 16 px gap, or right-align the gold primary 'Kapat' and place 'Varsayılanlara dön' as a secondary stone button immediately to its left"
+  }
+ ],
+ "top_fix": "Collapse the left-nav + right-content dashboard into a single carved panel: share one left edge for nav and labels, cut the inter-column gutter to 24 px, fill the empty lower-right area by reducing panel height ~200 px or adding rows, and center the two bottom buttons 36 px high with a 16 px gap."
+}

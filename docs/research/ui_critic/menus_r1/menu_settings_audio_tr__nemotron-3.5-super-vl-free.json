@@ -1,0 +1,45 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The 'Ayarlar' header looks cheap: the cyan rune channel runs full-width behind an oversized centered Eczar title that is disconnected from the corner studs.",
+  "fonts": "Fonts are inconsistent: 'RUNECRAFT', 'Ayarlar', the section headers, row labels, and '100%' values use at least three different serif/sans sizes and weights with no shared type scale.",
+  "padding": "Settings padding/margins are off: the left nav buttons have uneven vertical gaps and do not share one left edge with the content row labels; the gutter between the nav column and content column is inconsistent.",
+  "empty_space": "Too much empty space: the settings panel leaves a roughly 175 px dark dead zone below the last toggle before the footer buttons, and each slider row trails empty dark space to the panel's right edge.",
+  "dashboard": "It looks like a dashboard, not a game: all five sliders are pinned at 100% and the right panel shows big '1 / 4 / 810' telemetry numbers plus a 'Kayıt 2026-12-06 03:55' timestamp readout.",
+  "stock_controls": "Plain default controls look out of place: the five gray slider tracks with white circular knobs and the two on/off toggle switches are stock OS widgets, not carved stone."
+ },
+ "flaws": [
+  {
+   "where": "top edge of the settings panel, the 'Ayarlar' header bar",
+   "what": "the cyan rune channel spans the full width behind an oversized centered Eczar title (~36–40 px) that is disconnected from the cyan corner studs, so the header reads as a cheap slapped-on frame",
+   "fix": "cut the header height to ~44 px, reduce the title to ~24 px Eczar, left-align it inside a carved stone title block, and run the channel only behind that block"
+  },
+  {
+   "where": "sidebar title, settings title, section headers ('SES DÜZEYİ', 'SES'), row labels, and '100%' values",
+   "what": "at least three different font size/weight combinations (Eczar titles versus Nunito labels and values) with no shared type scale, so fonts are inconsistent across the panel",
+   "fix": "lock one type scale — Eczar 28 px for panel titles, Eczar 20 px for section headers, Nunito 18 px for row labels and values — applied identically in the sidebar, settings, and right panel"
+  },
+  {
+   "where": "right column of the settings panel, the five audio sliders (Ana ses … Ortam sesi)",
+   "what": "plain gray slider tracks with circular white knobs plus yellow '100%' text — stock default OS slider widgets; all five pinned at 100% look like untouched defaults, not carved stone",
+   "fix": "replace each slider with a carved stone slider: a 36 px tall light-stone track, darker stone fill growing from the left, a carved stone thumb, and drop the separate '100%' value label"
+  },
+  {
+   "where": "bottom-right of the settings panel, the 'Sesi kapat' and 'Pencereden çıkınca sesi kıs' rows",
+   "what": "two plain circular on/off toggle switches that are stock OS widgets, mismatching the carved light-stone component language",
+   "fix": "replace them with carved stone toggles: a light-stone rounded-rectangle track with a sliding carved stone knob, gold when on"
+  },
+  {
+   "where": "bottom of the settings panel and the right edge of each slider row",
+   "what": "roughly 175 px of dark dead space below the last toggle before the footer buttons, plus an empty dark gap between each slider's value label and the panel's right edge",
+   "fix": "shrink the panel to end right after the 'Kapat' / 'Varsayılanlara dön' footer (~520 px tall) and remove the trailing right-edge gap so content fills the panel"
+  },
+  {
+   "where": "right 'Süren koşu' panel",
+   "what": "big bold '1 / 4 / 810' numbers with 'Kale / Kule / Mana' labels and a 'Kayıt 2026-12-06 03:55' timestamp — a telemetry dashboard readout, not a game menu",
+   "fix": "replace the big stat numbers with small carved-stone rune readout chips and move the timestamp out of the menu panel"
+  }
+ ],
+ "top_fix": "Replace the five stock sliders and two stock toggles with carved-stone controls (36 px light-stone track, sliding stone knob, gold when on), drop the '100%' value labels and the big right-panel stat numbers, and collapse the panel so no empty dark areas remain."
+}

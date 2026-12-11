@@ -1,4 +1,5 @@
 # VFX kapsam matrisi
+> **Stale snapshot:** Generated before the 22 Nov–3 Dec rebuilds (totals and crafting-v3 composition rule below lag). Regenerate with `python3 tools/vfx_coverage_matrix.py` instead of hand-editing; until then treat `data/vfx_coverage_v1.json` as the source of truth.
 
 Kaynak: `data/vfx_coverage_v1.json` (tek doğruluk kaynağı) — bu dosya `python3 tools/vfx_coverage_matrix.py` ile üretilir.
 Kapsam testi: `tests/test_vfx_system.gd` (`vfx_system/coverage`) her rün yeteneği, durum, düşman türü ve kule sınıfı için satır ister.

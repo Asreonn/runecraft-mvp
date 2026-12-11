@@ -1,0 +1,50 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The top cyan channel is two thin lines with disconnected corner studs; the Eczar title \"DURAKLATILDI\" sits below it at roughly double the button text size, towering over the panel like a cheap sticker instead of an integrated stone header.",
+  "fonts": "Titles use Eczar serif while buttons use Nunito, but weights and sizes are not locked: \"Devam et\" reads bold and centered, \"Ayarlar\" lighter, the bottom row mixed; there is no shared baseline or label column.",
+  "padding": "Buttons run close to the panel edges and corner studs sit on or over the border; nothing keeps the required >= 12px interior margin, so touch targets feel cramped and the border is violated.",
+  "empty_space": "The panel body is far wider than its content; the widest button covers only part of the inner width, split rows leave a dead gap between \"Oyunu kaydet\" and \"Oyunu yükle\", and both outer edges are large empty areas.",
+  "dashboard": "Centered stacked buttons in a neutral rounded rectangle read like a settings dashboard form, not an in-game pause slab; there is no voxel texture or rune glow, so \"UI is a game\" is violated.",
+  "stock_controls": "All buttons are plain default bevelled rounded rectangles that look like stock widget controls, out of place against the carved stone panel and voxel world."
+ },
+ "flaws": [
+  {
+   "where": "Pause panel body (left and right flanks, all rows)",
+   "what": "The panel is far wider than its content; no row fills the inner width and split rows leave a dead gap between \"Oyunu kaydet\" and \"Oyunu yükle\" plus dead flanks on both outer edges, violating the no-large-empty-areas rule.",
+   "fix": "Make every row one full-width button spanning the panel inner width (border minus 24px padding each side), stacked vertically on one shared left edge; delete the split rows entirely."
+  },
+  {
+   "where": "Header strip / title \"DURAKLATILDI\"",
+   "what": "The Eczar title is roughly double the button text size and collides with the decorative cyan top channel; the channel is two thin lines with floating corner studs that look like a cheap sticker, not an integrated stone header.",
+   "fix": "Reduce the title to 32px Eczar inside a single solid 10px-high cyan band spanning the full panel width; integrate the corner studs into the band so nothing floats or overlaps."
+  },
+  {
+   "where": "All four button rows",
+   "what": "Fonts are inconsistent: \"Devam et\" is bold and centered, \"Ayarlar\" is lighter, the bottom row mixes weights; Nunito is not locked to one size/weight and rows do not share a label column or baseline.",
+   "fix": "Set every button label to Nunito SemiBold 26px, left-aligned to a single label column starting 32px from the left border, with identical tracking and line-height across all rows."
+  },
+  {
+   "where": "Panel interior borders",
+   "what": "Buttons run close to the panel edges and corner studs sit on or over the border; content does not keep the required >= 12px inside borders, so touch targets feel cramped and the border is violated.",
+   "fix": "Enforce a 24px inner padding rectangle; all button content starts 24px from each border; move corner studs inside the padding area or remove them from the border."
+  },
+  {
+   "where": "Bottom row (\"Ana menü\" / \"Çıkış\")",
+   "what": "The danger button \"Çıkış\" is filled red at the same visual weight as primary actions, destroying hierarchy and making exit compete with resume; row alignment is inconsistent with rows above.",
+   "fix": "Make \"Çıkış\" an outlined ghost button (2px #7a2222 stroke, transparent fill, same 26px Nunito text) aligned to the same left column edge as every other row; reserve filled red for destructive confirmations only."
+  },
+  {
+   "where": "Buttons generally",
+   "what": "Plain default bevelled rounded rectangles look like stock widget controls, not carved light-stone; they break the \"UI is a game\" rule and look out of place against the stone panel.",
+   "fix": "Replace with stone-carved buttons: 4px corner radius, 2px inset border #3e332c, fill #e8dcc8 for light buttons, #c9a227 for primary \"Devam et\", #7a2222 for danger \"Çıkış\", 2px drop shadow #000000 at 40% opacity."
+  },
+  {
+   "where": "Panel overall",
+   "what": "Centered stacked buttons with neutral spacing read like a dashboard form, not an in-game pause slab; there is no voxel texture or rune glow and the colour is lifeless beyond gold/red.",
+   "fix": "Add a 3px stone voxel-bevel to the panel (#5a4e42 edge), give the cyan channel a pulsing rune glow, and offset the button column 40px to one side so the panel reads as an in-world stone slab, not a centered dashboard form."
+  }
+ ],
+ "top_fix": "Collapse all button rows into one full-width left-aligned column filling the panel's inner 24px-padded width, and set every label to Nunito SemiBold 26px — this fixes empty space, alignment, and font inconsistency in a single construction pass."
+}

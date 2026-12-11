@@ -1,4 +1,5 @@
 # Crafting v3 — graft ONE chosen ability of the donor (design, 2026-11-02)
+> **SUPERSEDED IN PART:** pick semantics below stay binding (including pickless legacy for old saves). Depth/power now follow BA18 + RuneKit pressure (DECISIONS); the caps listed in rule 4 were removed 9 Nov. Save: v14 writer, v5 nodes load as legacy. Poison G3 / water slot rows below lag the corrosion/water migrations.
 
 User request (TODO §AB6, Turkish, summarized): "When a rune is grafted onto another we currently graft everything.
 Instead graft ONE ability of the donor that is open at its grade. Example: Ice freeze ← Fire 'fire trail' → when an
@@ -20,8 +21,7 @@ not exist. Old recipes and saves must keep working.
    that way** (user, 2026-11-02): every new graft carries a pick (callers without a picker get the donor's highest open
    ability), and inside the picked branch every pickless node returns to the inventory with its subtree. Returns are
    checked against inventory capacity; if they do not fit, the graft is refused atomically (decision 21).
-4. Unchanged: depth coefficient 0.72 per level, sibling ranking, the event budget, generation caps, mini summons
-   (decision 16), off-carrier ×0.5 / ICD 2 s, M01 phases, M08 mini payloads, graft fees, the donor is consumed.
+4. Depth/power: BA18 + RuneKit pressure (DECISIONS). Caps listed here (0.72 depth, event budget, off-carrier ×0.5/ICD, mini caps) were removed 9 Nov. Save: v14 writer, v5 nodes load as legacy. Pick semantics (rules 1–3) stay binding, including pickless legacy.
 5. **Godot and Python together** (parser, canonical text, compiler, op text, cost) with parity tests for picked
    recipes; save format v5 (nodes may carry `pick`; v4 loads as legacy).
 

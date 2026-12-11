@@ -1,0 +1,65 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Still cheap: the top-center speed bar (x 612-1308, y 27-105) is one flat dark rounded rect, its 18px tabs are crammed into x 650-860 with ~440px dead space, and the '1' hex badge is painted over its top edge.",
+  "fonts": "Still inconsistent: Eczar for 'Ayarlar', a narrow high-contrast serif for 'OYNANIŞ'/'KAMERA', Nunito for row labels — three faces and no size scale in one 1035px panel.",
+  "padding": "Still off: 'Ayarlar' sits ~10px below the panel top and overlaps the rune channel; header glyphs offset section text 29px from the row-label column at x 735.",
+  "empty_space": "Still large: y 675-795 is an empty content band and y 535-795 is an empty sidebar; a 630px panel holds only ~470px of content.",
+  "dashboard": "Still a form: flat dark rectangle, seven label/control rows, thin underline rules, no carved framing inside the panel.",
+  "stock_controls": "Still stock: HTML-style combobox, iOS pills, bare 8px dots, grey slider thumb, floppy-disk and hamburger icons."
+ },
+ "flaws": [
+  {
+   "where": "'Ayarlar' title at top of settings panel (centered x 963, y 237)",
+   "what": "The serif title is printed on top of the cyan rune-channel line at y 233; its cap-height crosses the channel and two downward rune ticks, and its top edge is only ~10px from the panel border, breaking the 12px inset rule.",
+   "fix": "Move the title baseline to y 262 (top inset 22px), blank the rune channel between x 900-1030 with 40px gaps, set Eczar 22px/600 with 1px letter-spacing."
+  },
+  {
+   "where": "'OYNANIŞ' (y 275) and 'KAMERA' (y 519) section headers vs row labels at x 735",
+   "what": "The header rune glyph at x 744 pushes header text to x 764, 29px right of the row-label column; header rules end at x 1445 while the dropdown ends at x 1455 and a stray diamond sits at x 1475 — three different right edges.",
+   "fix": "Drop the glyph, start both header texts and all row labels at x 735, and run the header rules from x 735 to x 1455."
+  },
+  {
+   "where": "'Dil' row dropdown (x 1110-1455, y 296-330)",
+   "what": "Flat dark rounded rect with a tiny chevron — a stock engine combobox, 34px tall against the 54px carved sidebar buttons, no bevel or rune channel, and the darkest block in the panel.",
+   "fix": "Replace with a 345x40px carved light-stone button at x 1110,y 292: 4px bevel, 2px gold border, 'Türkçe' in Nunito 16px, and a 24px stone tab with a cyan rune glyph instead of the chevron."
+  },
+  {
+   "where": "Toggles on 'Hasar sayıları', 'İlk karşılaşmalar', 'Kamera efektleri' (x 1415-1450, y 357/407/652)",
+   "what": "35x16px grey iOS pills with white circles: no stone, no rune, and their right edge is 5px short of the dropdown's 1455 edge.",
+   "fix": "Use one carved rune switch: 44x24px recessed granite track, 20x20px gold stone knob with a cyan rune slit, ON = cyan channel, OFF = dark granite, right edge x 1455 on all three."
+  },
+  {
+   "where": "'Pencereden çıkınca duraklat' (x 1424,y 465) and 'Kenardan kaydırma' (x 1424,y 608)",
+   "what": "Each is a bare 8px grey dot with no track, border or state cue at roughly 2:1 contrast on the dark panel — reads as an unfinished placeholder beside the three pills.",
+   "fix": "Replace both with the same 44x24px carved rune switch at x 1411-1455 so all five boolean rows use one component."
+  },
+  {
+   "where": "'Kamera hızı' slider (track x 1045-1400, y 557; 14px grey thumb; '1.00x' at x 1410)",
+   "what": "Stock grey track and round thumb with no stone or rune detail; the gold value sits 10px past the track end while toggles end at x 1450, creating two control-column right edges, and it nearly touches the stray diamond at x 1475,y 518.",
+   "fix": "Rebuild as a 355x8px recessed granite track with 6 cyan rune ticks (0/0.5/1/1.5/2) and a 20x20px gold stone thumb; put '1.00x' in a fixed 60px right-aligned column x 1400-1460 in Nunito 16px gold."
+  },
+  {
+   "where": "Lower half of the settings panel (content y 675-795; sidebar y 535-795)",
+   "what": "A ~120px empty band under the last row and ~260px empty sidebar inside a 630px panel (y 227-857) holding only ~470px of content — the form floats in the box.",
+   "fix": "Cut panel height to 505px (y 227-732) and move both bottom buttons to y 678-732 at the same 54px height and 12px border inset."
+  },
+  {
+   "where": "Top-center header bar (x 612-1308, y 27-105) and 'Dalga başlat' (x 840-1080, y 118-160)",
+   "what": "Flat dark rounded rect; four 18px tabs crammed into x 650-860 leaving ~440px dead space; the '1' hex badge is overpainted on the bar edge; the start button is a 42px thin gold outline, not carved stone.",
+   "fix": "Rebuild the bar as a 696x78px granite slab with a cyan top channel and corner studs, spread tabs to 96x44px at x 640/752/864/976, move the badge into a 56px cell at x 1240, and make 'Dalga başlat' a 240x54px gold carved button."
+  },
+  {
+   "where": "Sidebar icons on 'Kontroller' (x 490,y 454) and 'Veri' (x 490,y 509)",
+   "what": "A hamburger and a 3.5-inch floppy disk are web/OS stock glyphs sitting beside a play triangle, eye and speaker, breaking the voxel-fantasy language.",
+   "fix": "Replace with 18x18px carved rune glyphs in the same 2px stroke: three keycaps with a cyan rune for Kontroller, a stone scroll with a cyan seal for Veri; gold when selected, light stone otherwise."
+  },
+  {
+   "where": "Bottom action row: 'Varsayılanlara dön' (x 469-680, top y 798) and 'Kapat' (x 1255-1450, top y 795)",
+   "what": "Two peer-level actions whose top edges differ by 3px and widths by 16px; the gold primary is 195px while the stone reset is 211px.",
+   "fix": "Set both to 54px tall at top y 795: left 211px at x 469, right 211px at x 1244, each 12px inside the border."
+  }
+ ],
+ "top_fix": "Replace all seven stock widgets with one carved-stone control family pinned to a single right edge at x 1455 — 44x24px rune switches, a 345x40px stone dropdown, a 355x8px rune-ticked granite slider with a 20x20px gold thumb — and delete the two bare dots."
+}

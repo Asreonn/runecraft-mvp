@@ -1,0 +1,55 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Full-width dark bar with content clumped at the left (KRP, coin, 'PROFİL 1') leaving ~620 px of empty bar to the right; 'PROFİL 1' sits ~4 px from the coin — looks cheap, not a rune-stone header.",
+  "fonts": "Titles and body mix serif and sans; 'Ayarlar' is ~42 px sans (too big) while the sidebar uses a different treatment — inconsistent, not Eczar for titles and Nunito for body.",
+  "padding": "Settings rows and buttons have uneven margins; content is either cramped ('PROFİL 1' vs coin) or too far from borders (sidebar 'ÇIKIŞ' <12 px from the panel edge).",
+  "empty_space": "Large empty dark areas below the settings action buttons (~150 px) and below the 'Süren koşu' stat tiles.",
+  "dashboard": "'Süren koşu' uses three flat number tiles (Kale 1 / Kule 4 / 810 Mana) that read like a dashboard widget, not game UI.",
+  "stock_controls": "The KAMERA/OYNANIŞ/PANELLER key buttons are plain rounded grey rectangles with white text — stock default controls out of place next to carved stone buttons."
+ },
+ "flaws": [
+  {
+   "where": "top header bar (y≈0–52, full width)",
+   "what": "content clumped left (KRP, coin, 'PROFİL 1') leaves ~620 px of empty dark bar to the right and 'PROFİL 1' sits ~4 px from the coin; reads as a cheap stock HUD bar, not a rune-stone header",
+   "fix": "shrink header to content width (~560 px) anchored left, add the cyan rune top channel with corner studs, and put ≥12 px between the coin and 'PROFİL 1'"
+  },
+  {
+   "where": "settings panel title 'Ayarlar' (y≈228)",
+   "what": "set in a sans at ~42 px, too big per the complaint and not Eczar serif; centered alone on the channel so it reads like a dashboard page title",
+   "fix": "set 'Ayarlar' in Eczar at ~28 px, left-aligned at panel left edge + 12 px inside the cyan top channel running edge-to-edge"
+  },
+  {
+   "where": "left sidebar menu rows (x≈55–470)",
+   "what": "inconsistent active treatment — 'DEVAM ET.' is solid gold fill, 'Kontroller' gold outline, all others flat light stone; 'YENİ KÖŞÜ' uses a plain '+' stock glyph that breaks the carved-stone language",
+   "fix": "make every row a light-stone carved button, use solid gold fill only for the single primary action, and replace '+' with a carved plus icon matching the stone bevel"
+  },
+  {
+   "where": "key rebind buttons in KAMERA / OYNANIŞ / PANELLER (W, S, A, D, Q, E, Home, Alt, N, 1…Esc)",
+   "what": "plain rounded grey rectangles with white text — stock default controls that look out of place against light-stone carved buttons; no gold/red state, no rune detail",
+   "fix": "replace with light-stone carved key buttons in Nunito, primary keys gold-outlined, danger keys (Alt/Esc) red-outlined, all sharing the label column's left edge"
+  },
+  {
+   "where": "right 'Süren koşu' panel stat tiles (Kale 1 / Kule 4 / 810 Mana)",
+   "what": "three flat number tiles with big numerals and tiny labels read like a dashboard widget, not game UI; large empty area below the stats before 'Devam Et'",
+   "fix": "collapse stats into one carved-stone row with a rune icon beside each value, remove the flat tiles, and place 'Devam Et' ≤12 px below the last stat row"
+  },
+  {
+   "where": "settings panel bottom-right below 'Varsayılanlara dön' and 'Kapat'",
+   "what": "~150 px of empty dark panel between the action buttons and the bottom edge — a large empty area",
+   "fix": "shrink panel height so the bottom buttons sit ≥12 px above the bottom edge, or add a carved-stone footer row spanning the width"
+  },
+  {
+   "where": "section headers KAMERA / OYNANIŞ / PANELLER and their triangle dividers",
+   "what": "the three section headers and small cyan triangle markers sit at different x positions and don't share one left edge with the rows below, breaking the single label-column rule",
+   "fix": "align all three headers and triangle markers to panel left edge + 12 px and indent every row consistently below them"
+  },
+  {
+   "where": "sidebar 'ÇIKIŞ' button (bottom-left, red)",
+   "what": "red danger button is full-width like primary actions and crammed at the panel bottom with <12 px to the edge; height inconsistent with other sidebar rows",
+   "fix": "keep red danger treatment but match row height to other sidebar buttons and keep ≥12 px top/bottom padding inside borders"
+  }
+ ],
+ "top_fix": "Rebuild the settings panel so every row shares one left edge and one label column, replace all plain grey key buttons with light-stone carved buttons (Nunito, gold primary / red danger), and shrink the panel height so the bottom action buttons sit ≥12 px above the bottom edge, killing the large empty area."
+}

@@ -1,0 +1,60 @@
+{
+ "score": 6,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The top-centre bar is ~700 px wide but content stops at x~975, leaving ~300 px of bare granite; its 1x/2x/3x/5x chips are flat rectangles, so the header still reads as a strip of stock widgets.",
+  "fonts": "Three faces are live at once: condensed sans for DURAKLATILDI, serif for the pause button labels, Nunito for the HUD. The Eczar-title/Nunito-body rule is not applied.",
+  "padding": "Pause buttons sit ~15 px from the panel edge but the last row leaves ~40 px of dead granite below it; the Save/Load pair has a 17 px inter-button gap while the full-width rows have none, so the shared-edge rhythm breaks on the bottom rows.",
+  "empty_space": "~300 px empty to the right of the wave counter and ~40 px empty at the bottom of the pause panel; neither region carries a rune channel, stud or content.",
+  "dashboard": "Three detached top bars plus a centred modal with four stacked rows and a two-line info toast read as a settings dashboard; the rows have no carved icons, rune charms or varied component shapes to make them feel like game actions.",
+  "stock_controls": "The 1x/2x/3x/5x chips, the C/B keycaps and the two bottom-left icon buttons are flat default widgets; only Devam et and Çıkış use the stone button component."
+ },
+ "flaws": [
+  {
+   "where": "pause panel title 'DURAKLATILDI' (y~390-420)",
+   "what": "set in a condensed bold sans instead of Eczar serif, and the caps sit ~8 px below the cyan channel's white drip triangles, so the title and top-edge decoration collide; breaks both the stated font rule and the no-overlap rule",
+   "fix": "render at Eczar Bold 22 px on its own row 26 px from the panel top with 16 px clear space under the channel and 12 px left inset; delete the three white drip triangles from that band"
+  },
+  {
+   "where": "six pause-menu button labels (Devam et, Ayarlar, Oyunu kaydet, Oyunu yükle, Ana menü, Çıkış)",
+   "what": "serif face at ~17 px while the rest of the screen is Nunito, with no hierarchy reason for a second body family",
+   "fix": "apply Nunito Semibold 16 px, 0 letter-spacing to all six labels and reserve Eczar for panel titles only"
+  },
+  {
+   "where": "top-centre wave bar right of the '1' hexagon (x~975-1310)",
+   "what": "~335 px of empty dark granite - a large empty area and the main reason the header reads as a dashboard strip",
+   "fix": "cut the bar to width 390 px (x 610-1000) with 12 px inset around chips and counter, or fill x 990-1290 with a wave-progress readout in Nunito 14 px"
+  },
+  {
+   "where": "top-centre speed chips '1x 2x 3x 5x'",
+   "what": "flat grey rectangles with 1 px strokes, ~40x28 px - stock toggle buttons, not the carved light-stone component used in the pause panel",
+   "fix": "rebuild each with the carved stone button: 2 px bevel, 4 px radius, top inner highlight; selected gold #E8B740 fill with #3A2A10 text, unselected granite #2A2F3A with #E6EDF5 text, Nunito 14 px, 8 px gaps"
+  },
+  {
+   "where": "bottom-centre tutorial toast (x~705-1220, y~982-1052)",
+   "what": "two lines of ~13 px low-contrast grey helper text with a thin blue 'i' and an inline yellow '2' - an explainer panel the brief forbids, and the smallest text on screen",
+   "fix": "delete it; show one 14 px Nunito line ('Tüccardan kule al ve rune tak') inside a 48 px-tall carved strip with 12 px inset and no second sentence"
+  },
+  {
+   "where": "pause panel below the Ana menü / Çıkış row (y~652-683)",
+   "what": "~31-40 px of empty granite before the bottom corner studs - dead area padding the modal",
+   "fix": "move the bottom edge from y~697 to y~667 (panel height ~285 px) so the last row keeps 12 px inset to the studs"
+  },
+  {
+   "where": "bottom-left icon buttons (chevron, chart) at x~28-72",
+   "what": "one red-tinted fill, one grey, different radii and no labels - mismatched stock icons outside the menu's visual language",
+   "fix": "use the same 48x48 granite button component for both, 2 px cyan corner pips, 4 px radius, 12 px Nunito labels beneath, 8 px gap between them"
+  },
+  {
+   "where": "top-right Zanaat / Ticcar / hamburger cluster (x~1438-1880) versus top-left resource panel (x~35-350)",
+   "what": "three separate pills with boxed C/B keycaps versus one bordered block - inconsistent header components, and keycaps in a different weight from the HUD",
+   "fix": "wrap the three controls in one granite panel matching the top-left one (1 px cyan top channel, 4 px radius, 12 px inset) and render keycaps as 20x20 px carved squares in Nunito 12 px"
+  },
+  {
+   "where": "top-left resource rate '+0.0/sn'",
+   "what": "~11 px dim grey, right-aligned on the same baseline as '120' - unreadable and it breaks the single label/number column",
+   "fix": "set Nunito 13 px at #A8B6C8 in its own 60 px column right of the number with 12 px inset"
+  }
+ ],
+ "top_fix": "rebuild the top-centre header as one 390 px carved-granite panel with a 1 px cyan top channel and 12 px inset, replacing the four flat 1x/2x/3x/5x rectangles with the light-stone carved button component (selected = gold #E8B740, 2 px bevel, Nunito 14 px)"
+}

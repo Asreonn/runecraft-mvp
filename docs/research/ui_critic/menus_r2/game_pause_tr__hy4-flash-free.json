@@ -1,0 +1,60 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Top-center bar is ~695px wide but the 1x/2x/3x/5x chips and diamond badge stop at x≈1000, leaving ~285px of bare stone; the 28px diamond '1' out-scales the 16px chips, and 'DURAKLATILDI' is Eczar caps with a tacked-on rune glyph rather than a controlled header.",
+  "fonts": "Action labels 'Devam et', 'Ayarlar', 'Zanaat', 'Tüccar' render as Eczar serif at ~14px where the spec reserves Eczar for titles only; the bottom hint switches from serif bold to Nunito sans within one sentence.",
+  "padding": "No Settings panel is in frame. Its entry here sits in a 44px row with a ~19px gap above vs ~12px between the lower rows, and the half-width rows start at x≈718 while the full-width rows start at x≈715.",
+  "empty_space": "285px of unused stone in the right half of the speed bar, plus ~60px of bare board between 'Dalga başlat' and the modal; the modal interior itself is reasonably tight.",
+  "dashboard": "Three equal-weight dark bars spanning the top plus a two-line explanatory box at the bottom read as a settings/control panel; only the pause modal carries the carved-stone and rune-channel language.",
+  "stock_controls": "The hamburger and both bottom-left icon tiles are flat rounded squares with a 1px cyan outline and three mismatched footprints (61x67, 46x43, 54x48) — default widgets, not carved stone with rune channel and studs."
+ },
+ "flaws": [
+  {
+   "where": "right half of the top-center speed bar, x≈1005–1290, y≈27–103",
+   "what": "285px of empty dark granite; content ends at x≈1000, so the void is larger than the controls themselves and reads as a dashboard toolbar",
+   "fix": "Rebuild the bar at 470px wide (446px content + 12px padding each side), centered at x=960; fill the reclaimed right half with a wave timer in 13px Nunito #8FE3E3 instead of bare stone"
+  },
+  {
+   "where": "bottom-center tutorial box, x≈703–1220, y≈983–1051",
+   "what": "Two lines of helper/explainer text violate the no-explainer rule and stay full-brightness behind the pause modal, competing with its decision",
+   "fix": "Delete the 517x68px box; replace with a single 40x40 auto-hiding wave-arrow icon at x=24,y=1000 plus 'Dalga 1/5' in 13px Nunito, dismissed on first input"
+  },
+  {
+   "where": "button labels: 'Devam et', 'Ayarlar', 'Zanaat', 'Tüccar'",
+   "what": "Eczar serif used for ~14px action labels; spec restricts Eczar to titles, so every button reads as a heading and clashes with the Nunito hint line",
+   "fix": "Re-render all button labels at Nunito SemiBold 15px with 0.5px letter-spacing; keep Eczar only on the 19px 'DURAKLATILDI' title"
+  },
+  {
+   "where": "lower two button rows of the pause panel ('Oyunu kaydet'/'Oyunu yükle', 'Ana menü'/'Çıkış')",
+   "what": "Half-width rows are 39px tall with ~16px gap above and ~12px between rows, while 'Devam et'/'Ayarlar' are 44px tall — three vertical intervals in one 295px panel, with a 3px left-edge drift (715 vs 718)",
+   "fix": "Set all six buttons to 44px height, 12px vertical gaps, shared left edge x=715; half-width buttons 236px wide with 14px gutter (715–951 and 965–1201)"
+  },
+  {
+   "where": "bottom-left icons: red chevron diamond x≈49–95,y≈946–989 and chart tile x≈30–84,y≈998–1046",
+   "what": "Two flat square widgets, 1px cyan outline, different footprints (46x43 vs 54x48) and different left edges — stock controls, not carved stone, breaking the shared-left-edge rule",
+   "fix": "Rebuild both as 48x48 carved stone buttons at x=24 with 12px vertical gap, 2px cyan rune strip on the top edge, chamfered corners and one corner stud each"
+  },
+  {
+   "where": "top-right hamburger '≡', x≈1828–1889, y≈31–98",
+   "what": "61x67 plain dark rounded rect with a stock three-line glyph; adjacent 'Zanaat'/'Tüccar' buttons have rune channels and keycap chips, this one is an unstyled default",
+   "fix": "Replace with a 67x67 carved stone button using the same panel asset as 'Zanaat' (2px cyan top rune, corner studs) and a 24px Eczar three-stroke rune glyph, with a 10px Nunito 'Menü' caption"
+  },
+  {
+   "where": "top-center diamond badge '1' x≈941–991 vs top-left hexagon badge '1' x≈39–90",
+   "what": "Same value shown by two different badge components at 28px and 20px, ~900px apart; duplicate hierarchy and the larger badge out-shouts the 16px speed chips",
+   "fix": "Keep one 48px hexagon badge in the left resource bar, delete the center diamond, and show wave number as 'Dalga 1/5' in 13px Nunito inside the start-wave button"
+  },
+  {
+   "where": "'Dalga başlat' x≈838–1080,y≈117–161 versus 'Devam et' in the modal",
+   "what": "Two full-saturation gold primaries on screen at once; the wave button is not dimmed by the pause state, pulling the eye off the decision the panel asks for",
+   "fix": "While paused set the wave button fill to #6B5A2E, text #9A8E73, opacity 0.6; restore #E8B84B fill and #3A2A12 text only when unpaused"
+  },
+  {
+   "where": "resource rate '+0,0/sn' in the top-left bar, x≈218–295,y≈47",
+   "what": "10px low-contrast grey that is unreadable at 1:1 scale and too close to the '120' value; violates the readability bar set by the 16px resource numbers",
+   "fix": "Set to 13px Nunito Medium #8FE3E3, reposition to x=200,y=50 with 12px clearance from the '120' glyphs"
+  }
+ ],
+ "top_fix": "Rebuild the top-center speed bar at 470px wide (content 446px + 12px padding each side) centered at x=960, putting a 13px Nunito wave timer where the 285px empty stretch was — it removes the single largest dead area and the dashboard read in one edit."
+}

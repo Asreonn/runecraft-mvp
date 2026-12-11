@@ -1,0 +1,562 @@
+[
+ {
+  "id": "ui.st3_x_GR_fire",
+  "kind": "explain",
+  "node": "Fire Rune",
+  "facts": "Unlocks the Fire rune family. What the rune does: Burns enemies. Their movement and their Burn ticks become attacks that hit the enemies around them. Its abilities: Firebolt, Burn, Fire Trail, Ember Splash, Heat Wave",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_water",
+  "kind": "explain",
+  "node": "Water Rune",
+  "facts": "Unlocks the Water rune family. What the rune does: Water Strike soaks enemies. Wet enemies build Hydrostatic Head, and at full head Decompression releases a Pressure Wave. Its abilities: Water Strike, Soak, Hydrostatic Head, Decompression, Pressure Wave",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_electric",
+  "kind": "explain",
+  "node": "Electric Rune",
+  "facts": "Unlocks the Electric rune family. What the rune does: Chains hits through a group to build Charge. It also reaches enemies outside the main chain. Its abilities: Arc Strike, Chain, Conductive Trace, Overload, Forked Arc",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_ice",
+  "kind": "explain",
+  "node": "Ice Rune",
+  "facts": "Unlocks the Ice rune family. What the rune does: Slows enemies and builds Cold until they Freeze. It then hits the group of enemies around a frozen target. Its abilities: Ice Needle, Chill, Freeze, Ice Shards, Frost Ring",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_poison",
+  "kind": "explain",
+  "node": "Poison Rune",
+  "facts": "Unlocks the Poison rune family. What the rune does: Poison builds up on tough enemies and cuts the healing they receive. When they die, the Poison spreads. Its abilities: Poison Tick, Toxic Stacks, Healing Suppression, Contagion, Lingering Poison",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_stone",
+  "kind": "explain",
+  "node": "Stone Rune",
+  "facts": "Unlocks the Stone rune family. What the rune does: Direct hits break armor; shards and cracks reach more enemies. Its abilities: Heavy Blow, Armor Break, Rock Shards, Fracture Line, Stagger",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_wind",
+  "kind": "explain",
+  "node": "Wind Rune",
+  "facts": "Unlocks the Wind rune family. What the rune does: Pulls enemies together on the road, then sends attacks along the path. Its abilities: Air Cut, Confluence, Countercurrent, Wind Tunnel, Vortex",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_light",
+  "kind": "explain",
+  "node": "Light Rune",
+  "facts": "Unlocks the Light rune family. What the rune does: Its beams pass through lines of enemies. It also makes enemies weaker to attacks from other towers. Its abilities: Beam, Dazzle, Pierce, Prism, Illuminate",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_blood",
+  "kind": "explain",
+  "node": "Blood Rune",
+  "facts": "Unlocks the Blood rune family. What the rune does: Moving enemies take Bleed damage and their wounds get stronger. Part of the damage passes on to linked enemies. Its abilities: Bleed, Wound Intensity, Open Wound, Rupture, Arterial Link",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_mana",
+  "kind": "explain",
+  "node": "Mana Rune",
+  "facts": "Unlocks the Mana rune family. What the rune does: Turns damage dealt to enemies into mana and marks enemies for Mana Stone rewards. Its abilities: Mana Siphon, Harvest Strike, Mana Mark, Mana Echo, Crystallize",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_meteor",
+  "kind": "explain",
+  "node": "Meteor Rune",
+  "facts": "Unlocks the Meteor rune family. What the rune does: Meteors fall after a delay and hit groups of enemies. Craters, fragments and follow-up strikes reach more of them. Its abilities: Meteor Fall, Crater Impact, Sky Shrapnel, Aftershock Ring, Meteor Shower",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_volcano",
+  "kind": "explain",
+  "node": "Volcano Rune",
+  "facts": "Unlocks the Volcano rune family. What the rune does: A temporary volcano throws lava at groups and leaves damaging pools. Its abilities: Volcano Call, Lava Splash, Double Eruption, Lava Pool, Heating Crater",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_golem",
+  "kind": "explain",
+  "node": "Golem Rune",
+  "facts": "Unlocks the Golem rune family. What the rune does: A frontline summon holds enemies in place and hits groups with slams. Its abilities: Golem Call, Stone Skin, Ground Slam, Intercept, Quake Step",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_hive",
+  "kind": "explain",
+  "node": "Hive Rune",
+  "facts": "Unlocks the Hive rune family. What the rune does: Beetles pick one target together, and their kills hatch more beetles. Its abilities: Hive Call, Brood, Swarm Focus, Swarm Relay, Mother Hive",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_G4",
+  "kind": "explain",
+  "node": "Rune Grade IV",
+  "facts": "Runes can now be bought/combined up to grade 4. Each grade makes the rune stronger and adds one new ability.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_G5",
+  "kind": "explain",
+  "node": "Rune Grade V",
+  "facts": "Runes can now be bought/combined up to grade 5. Each grade makes the rune stronger and adds one new ability.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_D2",
+  "kind": "explain",
+  "node": "Second Graft Layer",
+  "facts": "Graft depth 2: a rune grafted onto a tower's main rune can itself carry a grafted rune (2 levels deep), so combos chain further.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GR_D3",
+  "kind": "explain",
+  "node": "Deep Graft Layer",
+  "facts": "Graft depth 3: a rune grafted onto a tower's main rune can itself carry a grafted rune (3 levels deep), so combos chain further.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_hunter",
+  "kind": "explain",
+  "node": "Hunter Body",
+  "facts": "Unlocks the attacking tower body 'Hunter'. Its mechanic: Focus: consecutive hits on the same target grow stronger. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_ricochet",
+  "kind": "explain",
+  "node": "Ricochet Body",
+  "facts": "Unlocks the attacking tower body 'Ricochet'. Its mechanic: Ricochet: every shot bounces to new targets. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_prism",
+  "kind": "explain",
+  "node": "Prism Body",
+  "facts": "Unlocks the attacking tower body 'Prism'. Its mechanic: Prism: each shot is shared between its targets. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_sentinel",
+  "kind": "explain",
+  "node": "Sentinel Body",
+  "facts": "Unlocks the attacking tower body 'Sentinel'. Its mechanic: Sentinel: deals more damage the closer the enemy is to the castle. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_piercer",
+  "kind": "explain",
+  "node": "Piercer Body",
+  "facts": "Unlocks the attacking tower body 'Piercer'. Its mechanic: Piercer: shots pierce several aligned targets. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_rhythm",
+  "kind": "explain",
+  "node": "Rhythm Body",
+  "facts": "Unlocks the attacking tower body 'Rhythm'. Its mechanic: Rhythm: every 4th attack hits with a power multiplier. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_trapper",
+  "kind": "explain",
+  "node": "Trapper Body",
+  "facts": "Unlocks the attacking tower body 'Trapper'. Its mechanic: Trapper: lays traps on path tiles automatically. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_current",
+  "kind": "explain",
+  "node": "Current Body",
+  "facts": "Unlocks the attacking tower body 'Current'. Its mechanic: Current: leaves a short, capped slow on the tile it hits. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_disruptor",
+  "kind": "explain",
+  "node": "Disruptor Body",
+  "facts": "Unlocks the attacking tower body 'Disruptor'. Its mechanic: Disruptor: cuts healing and breaks armor; never stacks on one target. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_marker",
+  "kind": "explain",
+  "node": "Marker Body",
+  "facts": "Unlocks the attacking tower body 'Marker'. Its mechanic: Marker: the marked target takes extra damage from every tower. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_resonance",
+  "kind": "explain",
+  "node": "Resonance Body",
+  "facts": "Unlocks the attacking tower body 'Resonance'. Its mechanic: Resonance: nearby towers attack faster; the strongest aura wins. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_bell",
+  "kind": "explain",
+  "node": "Bell Body",
+  "facts": "Unlocks the attacking tower body 'Bell'. Its mechanic: Bell: every Nth attack echoes once. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_harvest",
+  "kind": "explain",
+  "node": "Harvest Body",
+  "facts": "Unlocks the attacking tower body 'Harvest'. Its mechanic: Harvest: an enemy dying in range releases a one-time death wave. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_LEG",
+  "kind": "explain",
+  "node": "Legendary Architecture",
+  "facts": "Legendary tower bodies can now appear in shops and packs (strongest stat rolls).",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_executioner",
+  "kind": "explain",
+  "node": "Executioner Body",
+  "facts": "Unlocks the attacking tower body 'Executioner'. Its mechanic: Executioner: stronger against targets below 40% HP; the boss bonus is capped at +25%. ",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_B4",
+  "kind": "explain",
+  "node": "Tower Grade IV",
+  "facts": "Tower bodies can now be upgraded up to grade 4 (by combining two of the same body).",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_B5",
+  "kind": "explain",
+  "node": "Tower Grade V",
+  "facts": "Tower bodies can now be upgraded up to grade 5 (by combining two of the same body).",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_core",
+  "kind": "explain",
+  "node": "Core Body",
+  "facts": "Unlocks the supporter tower body 'Core'. Supporters never attack; they strengthen nearby attacking towers. Its role: It supports a tight cluster. Place it close to attackers.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_horizon",
+  "kind": "explain",
+  "node": "Horizon Body",
+  "facts": "Unlocks the supporter tower body 'Horizon'. Supporters never attack; they strengthen nearby attacking towers. Its role: It supports towers over a wide area. Cover several attackers.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_director",
+  "kind": "explain",
+  "node": "Lodestone Body",
+  "facts": "Unlocks the supporter tower body 'Lodestone'. Supporters never attack; they strengthen nearby attacking towers. Its role: It supports within a cone. Keep attackers inside the cone.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_pulse",
+  "kind": "explain",
+  "node": "Pulse Body",
+  "facts": "Unlocks the supporter tower body 'Pulse'. Supporters never attack; they strengthen nearby attacking towers. Its role: It supports in bursts. Place attackers within its pulse range.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_annulus",
+  "kind": "explain",
+  "node": "Ring Seal Body",
+  "facts": "Unlocks the supporter tower body 'Ring Seal'. Supporters never attack; they strengthen nearby attacking towers. Its role: It supports in a ring. Place attackers inside the ring.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_twins",
+  "kind": "explain",
+  "node": "Twins Body",
+  "facts": "Unlocks the supporter tower body 'Twins'. Supporters never attack; they strengthen nearby attacking towers. Its role: It supports nearby attackers. Keep a pair of towers in reach.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_accumulator",
+  "kind": "explain",
+  "node": "Accumulator Body",
+  "facts": "Unlocks the supporter tower body 'Accumulator'. Supporters never attack; they strengthen nearby attacking towers. Its role: Its support grows over time. Keep towers in reach.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_resonator",
+  "kind": "explain",
+  "node": "Field Resonator Body",
+  "facts": "Unlocks the supporter tower body 'Field Resonator'. Supporters never attack; they strengthen nearby attacking towers. Its role: It links to attackers. Place it near towers that reach the road.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_crossing",
+  "kind": "explain",
+  "node": "Crossing Body",
+  "facts": "Unlocks the supporter tower body 'Crossing'. Supporters never attack; they strengthen nearby attacking towers. Its role: It supports where ranges overlap. Build around a shared stretch.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_tracker",
+  "kind": "explain",
+  "node": "Tracker Body",
+  "facts": "Unlocks the supporter tower body 'Tracker'. Supporters never attack; they strengthen nearby attacking towers. Its role: It tracks a target for support. Keep attackers in its coverage.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_weaver",
+  "kind": "explain",
+  "node": "Weaver Body",
+  "facts": "Unlocks the supporter tower body 'Weaver'. Supporters never attack; they strengthen nearby attacking towers. Its role: It links towers together. Keep gaps small to extend the chain.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_sacrifice",
+  "kind": "explain",
+  "node": "Sacrifice Monolith Body",
+  "facts": "Unlocks the supporter tower body 'Sacrifice Monolith'. Supporters never attack; they strengthen nearby attacking towers. Its role: It supports nearby towers. Set it beside attackers you rely on.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_threshold",
+  "kind": "explain",
+  "node": "Threshold Body",
+  "facts": "Unlocks the supporter tower body 'Threshold'. Supporters never attack; they strengthen nearby attacking towers. Its role: It helps at low health. Pair it with towers that finish weak targets.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GT_support_constellation",
+  "kind": "explain",
+  "node": "Constellation Body",
+  "facts": "Unlocks the supporter tower body 'Constellation'. Supporters never attack; they strengthen nearby attacking towers. Its role: It supports in a triangle. Space its partners to cover the road.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GA_first",
+  "kind": "explain",
+  "node": "First Holy Relic",
+  "facts": "Relics (artifacts) start dropping: common relics appear as rewards from bosses and structures; each relic gives a passive bonus for the run while held. Adds the 'basic' relic family to offers: simple economy relics.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GA_slot7",
+  "kind": "explain",
+  "node": "Relic Slot 7",
+  "facts": "You can hold 7 relics at the same time.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GA_slot8",
+  "kind": "explain",
+  "node": "Relic Slot 8",
+  "facts": "You can hold 8 relics at the same time.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GA_rare",
+  "kind": "explain",
+  "node": "Rare Relic Archive",
+  "facts": "Rare relics can now appear in relic offers.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GA_epic",
+  "kind": "explain",
+  "node": "Epic Relic Archive",
+  "facts": "Epic relics can now appear in relic offers.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GA_legendary",
+  "kind": "explain",
+  "node": "Legendary Relic Archive",
+  "facts": "Legendary relics can now appear in relic offers.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GA_combat",
+  "kind": "explain",
+  "node": "War Relics",
+  "facts": "Adds the 'combat' relic family to offers: combat relics (damage, statuses, fields).",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GA_fire",
+  "kind": "explain",
+  "node": "Ember Mastery Relics",
+  "facts": "Adds the 'fire' relic family to offers: fire / burn relics.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GA_chain",
+  "kind": "explain",
+  "node": "Chain Mastery Relics",
+  "facts": "Adds the 'chain' relic family to offers: chain / electric relics.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GA_poison",
+  "kind": "explain",
+  "node": "Poison Mastery Relics",
+  "facts": "Adds the 'poison' relic family to offers: poison relics.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GA_graft",
+  "kind": "explain",
+  "node": "Graft Mastery Relics",
+  "facts": "Adds the 'graft' relic family to offers: graft relics (grafted runes).",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GA_tower",
+  "kind": "explain",
+  "node": "Tower Mastery Relics",
+  "facts": "Adds the 'tower' relic family to offers: tower relics (bodies, slots, armory).",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GM_rune_trader",
+  "kind": "explain",
+  "node": "Rune Trader",
+  "facts": "A new traveling merchant appears on maps: the Rune Trader, who sells runes and rune packs.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GM_tower_architect",
+  "kind": "explain",
+  "node": "Tower Architect",
+  "facts": "A new traveling merchant appears on maps: the Tower Architect, who sells tower bodies and packs.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GM_gambler",
+  "kind": "explain",
+  "node": "Gambler",
+  "facts": "A new traveling merchant appears on maps: the Gambler, who sells mixed packs (runes and bodies) at a gamble.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GM_relic_dealer",
+  "kind": "explain",
+  "node": "Relic Dealer",
+  "facts": "A new traveling merchant appears on maps: the Relic Dealer, who sells relics (artifacts); you can buy one per visit.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GM_host1",
+  "kind": "explain",
+  "node": "Castle Hosting",
+  "facts": "Up to 1 traveling merchants can stay at the castle shop at once.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GM_host2",
+  "kind": "explain",
+  "node": "Second Guest Merchant",
+  "facts": "Up to 2 traveling merchants can stay at the castle shop at once.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GF_targeting",
+  "kind": "explain",
+  "node": "Targeting Orders",
+  "facts": "Unlocks Targeting Orders: it lets you choose which enemy each tower aims at (first, strongest, closest...), set a default for the run, change many towers at once, and use poison-specific modes.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GF_reroll",
+  "kind": "explain",
+  "node": "Market Reroll",
+  "facts": "Unlocks Market Reroll: it lets you pay to refresh a merchant's offers.",
+  "en": "",
+  "tr": ""
+ },
+ {
+  "id": "ui.st3_x_GF_speed5",
+  "kind": "explain",
+  "node": "5× Speed",
+  "facts": "Unlocks 5× Speed: it adds a 5x game speed button.",
+  "en": "",
+  "tr": ""
+ }
+]

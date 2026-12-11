@@ -1,4 +1,5 @@
 # VFX mimarisi (VFX overhaul, 2026-11-08)
+> **SUPERSEDED head:** Dated 8 Nov work-copy status below. Current VFX rebuilt 22 Nov–3 Dec (user-pack rebuild + Gatekeeper v3; DECISIONS). This file is the layer record; do not implement from its status line.
 
 Durum: **uygulandı (çalışma kopyası `work/vfx_overhaul`), Claude incelemesi ve kullanıcı görsel onayı bekliyor.**
 Her şey yalnız görüntüdür: savaş, zamanlama, hedef, hasar, denge ve kayıt değişmez (kanıt: `tests/test_vfx_system.gd`
@@ -290,3 +291,24 @@ katalog sayısı tarihîdir. `test_vfx_cli_selection.py` bütün 12 grubun gerç
 argümanlarını `--headless --selection-check-only` ile sınar; görüntü üretmez.
 Bu işçi GPU çekimi çalıştırmaz. Güncel görsel puan ve GL Compatibility kabulü host
 orkestratörün yeni çekimiyle verilir; iç replay makbuzu dış diff'i doğrulamaz.
+
+## VFX motoru v2
+
+Mevcut tarifler, `uber_mesh`, `uber_embers` ve `distort_ring` katmanlarıyla genişler.
+Kit’in beşinci MultiMesh’i ember’ları ortak bir çizimde taşır. Ömür, boyut ve tohum
+`INSTANCE_CUSTOM` içinde, doğum zamanı ve parlaklık tam duyarlıklı dönüşüm
+alanlarında tutulur. Pooled mesh animasyonlarının ve batch’lerin saati
+simülasyondan gelir. Derinlik okuması yalnız derinlik geçişi kullanan shader
+varyantında açılır. Ekran deformasyonu yüksek ve ultra kalitede en çok dört
+eşzamanlı diskle sınırlıdır.
+
+Savaş kodu VFX'e uygulanmış kritik çarpanının sonucunu ve derlenmiş alan işleminin
+derecesini iletir. Normal hasar vurgusu mevcut kısa katman dizisini ve ember
+katmanını kullanır. Aynı hedefin kritik vurgusu kısa birleştirme penceresini
+elementler arasında paylaşır. Doğuş gözlemcisi görünür düşmanların girişini
+aynı VFX çağrısıyla oynatır.
+
+`tools/vfx/mesh_kit.py` ve `tools/vfx/texture_kit.py` varlıkları prosedürel üretir.
+Tohum ve SHA-256 kayıtları ilgili varlık klasörlerindedir. Claude,
+`tools/vfx/vfx_v2_shot.gd` ile zoom 24 ve 8'de çekim alabilir. Başsız
+`--dry-run`, tetikleme ve çekim saatini denetler.

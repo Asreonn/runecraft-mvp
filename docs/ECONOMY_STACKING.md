@@ -1,4 +1,5 @@
 # Economy and status-stacking measurements (2026-10-31)
+> **SUPERSEDED IN PART:** Dated measurements (2026-10-31) under the pre-v2 economy. The per-tower Mana cap question below was resolved by decision 12 (DECISIONS); shop caps changed with economy v2. Do not implement from the tables; kept as measurement history.
 
 Measured by Codex c1 on commit **5065a12** (Godot 4.7.2, `--headless --fixed-fps 60`, 3× speed). Production game
 code; fixture towers and runes only. Raw data, probes and exact commands stay in the measurement workspace

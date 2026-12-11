@@ -2,7 +2,7 @@
 
 **Tarih:** 2026-11-05 · **Sahibi:** Claude (inceleme / birleştirme), Codex c1 / c2 (sınırlı işler)
 **Kaynak:** kullanıcı mesajı 2026-11-05 05:2x + kullanıcının yapıştırdığı crafting değerlendirmesi +
-`docs/RuneCraft_Gameplay_Overhaul_v1.md` (önce v1; v2 ekleri sonra).
+`docs/research/gameplay_overhaul_2026-11/RuneCraft_Gameplay_Overhaul_v1.md` (önce v1; v2 ekleri sonra).
 
 Bu belge sıranın ve kabul ölçütlerinin tek kaynağıdır. Durumlar `TODO.md` BA bölümünde tutulur.
 

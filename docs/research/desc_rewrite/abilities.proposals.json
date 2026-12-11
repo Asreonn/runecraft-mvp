@@ -1,0 +1,1084 @@
+{
+ "accepted": [
+  {
+   "id": "runes.fire.identity",
+   "old": {
+    "en": "Burn enemies, then turn their movement and Burn ticks into attacks on the group.",
+    "tr": "Düşmanları yakar, hareketlerini ve Yanma tiklerini çevreye yayılan saldırılara dönüştürür."
+   },
+   "new": {
+    "en": "Burns enemies. Their movement and their Burn ticks become attacks that hit the enemies around them.",
+    "tr": "Düşmanları yakar. Düşmanın hareketi ve Yanma tikleri, çevresindeki düşmanlara saldırıya dönüşür."
+   }
+  },
+  {
+   "id": "runes.fire.abilities.burn.desc",
+   "old": {
+    "en": "Each hit applies Burn for {burn_dur} s at {burn_dps} Fire damage per tick. Reapplying the same tower’s Burn refreshes it.",
+    "tr": "Her isabet {burn_dur} sn Yanma uygular ve Yanma her tikte {burn_dps} Ateş hasarı verir. Aynı kulenin Yanma etkisi yeniden uygulanırsa süresi yenilenir."
+   },
+   "new": {
+    "en": "Each hit sets the enemy burning for {burn_dur} s. Burn deals {burn_dps} Fire damage per tick, and a new Burn from the same tower resets the timer.",
+    "tr": "Her isabet düşmanı {burn_dur} sn yakar. Yanma her tikte {burn_dps} Ateş hasarı verir; aynı kuleden gelen yeni Yanma süreyi baştan başlatır."
+   }
+  },
+  {
+   "id": "runes.fire.abilities.fire_trail.desc",
+   "old": {
+    "en": "A burning enemy leaves fire along its path, with each patch lasting {trail_dur} s and dealing {trail_dps} Fire damage per second.",
+    "tr": "Yanan düşmanın yolu boyunca ateş kalır. Her parça {trail_dur} sn durur ve saniyede {trail_dps} Ateş hasarı verir."
+   },
+   "new": {
+    "en": "A burning enemy leaves fire behind it as it walks. Each patch burns for {trail_dur} s and deals {trail_dps} Fire damage per second.",
+    "tr": "Yanan düşman yürürken arkasında ateş bırakır. Her ateş parçası {trail_dur} sn yanar ve saniyede {trail_dps} Ateş hasarı verir."
+   }
+  },
+  {
+   "id": "runes.fire.abilities.fire_trail.short",
+   "old": {
+    "en": "Burning enemies leave {trail_dur} s trails at {trail_dps} damage/s",
+    "tr": "Yanan düşmanlar {trail_dur} sn süren, {trail_dps}/sn hasarlı iz bırakır"
+   },
+   "new": {
+    "en": "{trail_dur} s fire trails, {trail_dps} damage/s",
+    "tr": "{trail_dur} sn süren ateş izi, saniyede {trail_dps} hasar"
+   }
+  },
+  {
+   "id": "runes.fire.abilities.ember_splash.desc",
+   "old": {
+    "en": "Once every {ember_every} Burn ticks per enemy, an ember hits a nearby enemy for {ember_dmg} Fire damage and carries the Burn.",
+    "tr": "Her düşmanda {ember_every} Yanma tikinde bir köz yakındaki başka bir düşmana {ember_dmg} Ateş hasarı verir ve Yanma’yı ona taşır."
+   },
+   "new": {
+    "en": "Every {ember_every} Burn ticks on an enemy, an ember jumps to a nearby enemy. It deals {ember_dmg} Fire damage and also carries the Burn.",
+    "tr": "Bir düşmandaki her {ember_every} Yanma tikinde bir köz yakındaki düşmana atlar. {ember_dmg} Ateş hasarı verir ve Yanma'yı da ona taşır."
+   }
+  },
+  {
+   "id": "runes.fire.abilities.ember_splash.short",
+   "old": {
+    "en": "Every {ember_every} Burn ticks: {ember_dmg} damage and Burn to a neighbor",
+    "tr": "Her {ember_every} Yanma tikinde komşuya {ember_dmg} hasar ve Yanma"
+   },
+   "new": {
+    "en": "{ember_every} Burn ticks: {ember_dmg} damage + Burn nearby",
+    "tr": "Her {ember_every} Yanma tikinde: komşuya {ember_dmg} hasar + Yanma"
+   }
+  },
+  {
+   "id": "runes.fire.abilities.heat_wave.desc",
+   "old": {
+    "en": "Every {heat_ticks} Burn ticks on an enemy, it pulses {heat_dmg} Fire damage to other enemies within {heat_r} tiles.",
+    "tr": "Bir düşmandaki her {heat_ticks} Yanma tiki, {heat_r} karo içindeki diğer düşmanlara {heat_dmg} Ateş hasarı verir."
+   },
+   "new": {
+    "en": "Every {heat_ticks} Burn ticks on an enemy, that enemy sends out a pulse. It deals {heat_dmg} Fire damage to other enemies within {heat_r} tiles.",
+    "tr": "Bir düşmandaki her {heat_ticks} Yanma tikinde o düşman çevreye bir dalga salar. {heat_r} karo içindeki diğer düşmanlara {heat_dmg} Ateş hasarı verir."
+   }
+  },
+  {
+   "id": "runes.fire.abilities.heat_wave.short",
+   "old": {
+    "en": "Every {heat_ticks} Burn ticks: {heat_dmg} damage within {heat_r} tiles",
+    "tr": "Her {heat_ticks} Yanma tikinde {heat_r} karo içinde {heat_dmg} hasar"
+   },
+   "new": {
+    "en": "{heat_ticks} Burn ticks: {heat_dmg} damage in {heat_r} tiles",
+    "tr": "{heat_ticks} Yanma tikinde: {heat_r} karo içinde {heat_dmg} hasar"
+   }
+  },
+  {
+   "id": "runes.ice.identity",
+   "old": {
+    "en": "Slow enemies, build Cold to Freeze them, then punish groups around frozen targets.",
+    "tr": "Düşmanları yavaşlatır, Soğuk biriktirerek dondurur ve donan hedeflerin çevresini vurur."
+   },
+   "new": {
+    "en": "Slows enemies and builds Cold until they Freeze. It then hits the group of enemies around a frozen target.",
+    "tr": "Düşmanları yavaşlatır ve Soğuk biriktirerek dondurur. Sonra donan hedefin çevresindeki düşman grubunu vurur."
+   }
+  },
+  {
+   "id": "runes.ice.abilities.chill.desc",
+   "old": {
+    "en": "Each hit slows its target by {slow_pct}% for {slow_dur} s before control resistance.",
+    "tr": "Her isabet kontrol direnci hesaba katılmadan hedefi {slow_dur} sn boyunca %{slow_pct} yavaşlatır."
+   },
+   "new": {
+    "en": "Each hit slows the target by {slow_pct}% for {slow_dur} s, before control resistance is applied.",
+    "tr": "Her isabet hedefi {slow_dur} sn boyunca %{slow_pct} yavaşlatır; kontrol direnci bu orandan sonra uygulanır."
+   }
+  },
+  {
+   "id": "runes.ice.abilities.freeze.desc",
+   "old": {
+    "en": "Each hit adds Cold. At {cold_threshold} Cold, Freeze lasts up to {freeze} s and grants {freeze_immunity} s of Freeze immunity after thawing.",
+    "tr": "Her isabet Soğuk biriktirir. {cold_threshold} Soğuk’ta düşman en çok {freeze} sn donar ve çözülünce {freeze_immunity} sn Donma bağışıklığı kazanır."
+   },
+   "new": {
+    "en": "Each hit adds Cold. At {cold_threshold} Cold the enemy Freezes for up to {freeze} s, then gets {freeze_immunity} s of Freeze immunity when it thaws.",
+    "tr": "Her isabet Soğuk ekler. Soğuk {cold_threshold} olunca düşman en çok {freeze} sn donar; çözülünce {freeze_immunity} sn Donma bağışıklığı kazanır."
+   }
+  },
+  {
+   "id": "runes.ice.abilities.freeze.short",
+   "old": {
+    "en": "{cold_threshold} Cold stacks trigger a {freeze} s Freeze",
+    "tr": "{cold_threshold} Soğuk yığını {freeze} sn Donma başlatır"
+   },
+   "new": {
+    "en": "{cold_threshold} Cold triggers up to {freeze} s Freeze",
+    "tr": "{cold_threshold} Soğuk, en çok {freeze} sn Donma başlatır"
+   }
+  },
+  {
+   "id": "runes.ice.abilities.ice_shards.desc",
+   "old": {
+    "en": "When this rune’s frozen target dies, {shards} shards seek nearby enemies and deal {shard_dmg} Ice damage each.",
+    "tr": "Bu rünün dondurduğu düşman öldüğünde {shards} parça yakındaki düşmanlara yönelir ve her biri {shard_dmg} Buz hasarı verir."
+   },
+   "new": {
+    "en": "When an enemy frozen by this rune dies, {shards} shards fly at nearby enemies. Each shard deals {shard_dmg} Ice damage.",
+    "tr": "Bu rünün dondurduğu düşman ölünce {shards} parça yakındaki düşmanlara uçar. Her parça {shard_dmg} Buz hasarı verir."
+   }
+  },
+  {
+   "id": "runes.ice.abilities.ice_shards.short",
+   "old": {
+    "en": "Frozen deaths release {shards} shards at {shard_dmg} damage each",
+    "tr": "Donmuş ölümde {shards} parça, her biri {shard_dmg} hasarlı"
+   },
+   "new": {
+    "en": "Frozen death: {shards} shards, {shard_dmg} damage each",
+    "tr": "Donmuş ölümde {shards} parça, her biri {shard_dmg} hasar"
+   }
+  },
+  {
+   "id": "runes.ice.abilities.frost_nova.desc",
+   "old": {
+    "en": "Freezing an enemy also freezes nearby enemies within {nova_r} tiles at half the base Freeze duration.",
+    "tr": "Bir düşman donduğunda {nova_r} karo içindeki diğer düşmanlar temel Donma süresinin yarısı kadar donar."
+   },
+   "new": {
+    "en": "When an enemy Freezes, other enemies within {nova_r} tiles Freeze too. Their Freeze lasts half the base duration.",
+    "tr": "Bir düşman donunca {nova_r} karo içindeki diğer düşmanlar da donar. Donmaları temel sürenin yarısı kadar sürer."
+   }
+  },
+  {
+   "id": "runes.electric.identity",
+   "old": {
+    "en": "Chain hits across a group to build Charge and reach enemies off the main chain.",
+    "tr": "İsabetleri zincirler, Yük biriktirir ve ana zincirin dışındaki düşmanlara ulaşır."
+   },
+   "new": {
+    "en": "Chains hits through a group to build Charge. It also reaches enemies outside the main chain.",
+    "tr": "İsabetleri bir grup içinde zincirler ve Yük biriktirir. Ana zincirin dışındaki düşmanlara da ulaşır."
+   }
+  },
+  {
+   "id": "runes.electric.abilities.chain.desc",
+   "old": {
+    "en": "The hit jumps to up to {chain} more enemies. Each jump keeps ×{chain_power} of the previous jump’s power.",
+    "tr": "İsabet en çok {chain} ek düşmana seker. Her sekme, bir önceki sekmenin gücünün {chain_power} katını taşır."
+   },
+   "new": {
+    "en": "The hit jumps to up to {chain} more enemies. Each jump is ×{chain_power} as strong as the jump before it.",
+    "tr": "İsabet en çok {chain} düşmana daha atlar. Her atlama, bir öncekinin ×{chain_power} katı güçle vurur."
+   }
+  },
+  {
+   "id": "runes.electric.abilities.conductive.desc",
+   "old": {
+    "en": "Hits make enemies Conductive for {conduct_dur} s so later chains and forks favor them.",
+    "tr": "İsabet düşmanı {conduct_dur} sn İletken yapar. Sonraki zincirler ve çatallar bu hedeflere öncelik verir."
+   },
+   "new": {
+    "en": "Hits make enemies Conductive for {conduct_dur} s. Later chains and forks then favour these targets.",
+    "tr": "İsabet düşmanı {conduct_dur} sn İletken yapar. Sonraki zincirler ve çatallar bu hedeflere öncelik verir."
+   }
+  },
+  {
+   "id": "runes.electric.abilities.conductive.short",
+   "old": {
+    "en": "Chains and forks favor Conductive targets for {conduct_dur} s",
+    "tr": "Zincir ve çatallar {conduct_dur} sn İletken hedefi yeğler"
+   },
+   "new": {
+    "en": "Chains and forks favour Conductive targets for {conduct_dur} s",
+    "tr": "Zincir ve çatallar {conduct_dur} sn İletken hedefe öncelik verir"
+   }
+  },
+  {
+   "id": "runes.electric.abilities.overload.desc",
+   "old": {
+    "en": "Electric contacts build Charge on the target. At {charge_max} stacks it discharges for {discharge} Electric damage and a base {shock} s Stun.",
+    "tr": "Elektrik temasları hedefte Yük biriktirir. {charge_max} Yük’te boşalma, {discharge} Elektrik hasarı ve temel {shock} sn Sersemletme verir."
+   },
+   "new": {
+    "en": "Electric hits build Charge on the target. At {charge_max} Charge it discharges, dealing {discharge} Electric damage and a base {shock} s Stun.",
+    "tr": "Elektrik temasları hedefte Yük biriktirir. Yük {charge_max} olunca boşalır; {discharge} Elektrik hasarı ve temel {shock} sn Sersemletme verir."
+   }
+  },
+  {
+   "id": "runes.electric.abilities.overload.short",
+   "old": {
+    "en": "{charge_max} Charge triggers {discharge} damage and {shock} s Stun",
+    "tr": "{charge_max} Yük, {discharge} hasar ve {shock} sn Sersemletme"
+   },
+   "new": {
+    "en": "At {charge_max} Charge the tower deals {discharge} damage and Stuns for {shock} s",
+    "tr": "{charge_max} Yük olunca {discharge} hasar verir ve {shock} sn Sersemletme uygular"
+   }
+  },
+  {
+   "id": "runes.electric.abilities.fork_arc.desc",
+   "old": {
+    "en": "Each Chain jump sends one arc to another nearby enemy at {fork_frac_pct}% of that jump’s power.",
+    "tr": "Her Zincir sekmesi, yakındaki başka bir düşmana o sekmenin gücünün %{fork_frac_pct} kadarıyla bir yan ark yollar."
+   },
+   "new": {
+    "en": "Each time Chain jumps, it also sends one arc to another nearby enemy for {fork_frac_pct}% of that jump's power.",
+    "tr": "Zincir her sekmede yakındaki başka bir düşmana, o sekmenin gücünün %{fork_frac_pct} kadarıyla bir yan ark daha yollar."
+   }
+  },
+  {
+   "id": "runes.electric.abilities.fork_arc.short",
+   "old": {
+    "en": "Each Chain jump sends a side arc at {fork_frac_pct}% power",
+    "tr": "Her Zincir sekmesi %{fork_frac_pct} güçte yan ark yollar"
+   },
+   "new": {
+    "en": "Each Chain jump also sends a side arc at {fork_frac_pct}% power",
+    "tr": "Her Zincir sekmesi %{fork_frac_pct} güçte bir yan ark daha yollar"
+   }
+  },
+  {
+   "id": "runes.poison.identity",
+   "old": {
+    "en": "Build Poison on durable targets, cut incoming healing and spread Poison on kills.",
+    "tr": "Dayanıklı düşmanlarda Zehir biriktirir, iyileşmeyi azaltır ve öldürünce Zehir yayar."
+   },
+   "new": {
+    "en": "Poison builds up on tough enemies and cuts the healing they receive. When they die, the Poison spreads.",
+    "tr": "Dayanıklı düşmanlarda Zehir birikir ve aldıkları iyileşme azalır. Öldüklerinde Zehir yayılır."
+   }
+  },
+  {
+   "id": "runes.poison.abilities.poison_tick.desc",
+   "old": {
+    "en": "A hit adds a Poison stack for {dur} s, up to {max_stacks}. Each stack deals {dps} Poison damage per tick and bypasses {op_poison_armor_bypass_pct}% of the target’s armor.",
+    "tr": "İsabet {dur} sn süren bir Zehir yığını ekler, sınır {max_stacks} yığındır. Her yığın tikte {dps} Zehir hasarı verir ve hedefin zırhının %{op_poison_armor_bypass_pct} kadarını aşar."
+   },
+   "new": {
+    "en": "Each hit adds one Poison stack that lasts {dur} s, up to {max_stacks} stacks. Each stack deals {dps} Poison damage per tick and ignores {op_poison_armor_bypass_pct}% of the target's armor.",
+    "tr": "Her isabet {dur} sn süren bir Zehir yığını ekler; en çok {max_stacks} yığın birikebilir. Her yığın her tikte {dps} Zehir hasarı verir ve hedefin zırhının %{op_poison_armor_bypass_pct} kadarını yok sayar."
+   }
+  },
+  {
+   "id": "runes.poison.abilities.poison_tick.short",
+   "old": {
+    "en": "{dps} Poison damage per stack per tick for {dur} s",
+    "tr": "{dur} sn boyunca tikte yığın başına {dps} Zehir hasarı"
+   },
+   "new": {
+    "en": "Each stack: {dps} Poison damage per tick for {dur} s",
+    "tr": "Her yığın {dur} sn boyunca tikte {dps} Zehir hasarı verir"
+   }
+  },
+  {
+   "id": "runes.poison.abilities.toxic_stack.desc",
+   "old": {
+    "en": "Poison can build to {max_stacks} stacks, and each additional stack shortens the time between ticks.",
+    "tr": "Zehir en çok {max_stacks} yığına çıkar. Her ek yığın tikler arasındaki süreyi kısaltır."
+   },
+   "new": {
+    "en": "Poison can build up to {max_stacks} stacks. Each extra stack shortens the time between damage ticks.",
+    "tr": "Zehir en çok {max_stacks} yığına çıkar. Her ek yığın hasar tikleri arasındaki süreyi kısaltır."
+   }
+  },
+  {
+   "id": "runes.poison.abilities.toxic_stack.short",
+   "old": {
+    "en": "Up to {max_stacks} Poison stacks with faster ticks",
+    "tr": "En çok {max_stacks} Zehir yığını, daha sık tik"
+   },
+   "new": {
+    "en": "Up to {max_stacks} Poison stacks; each extra stack speeds up the ticks",
+    "tr": "En çok {max_stacks} Zehir yığını; her ek yığın tikleri hızlandırır"
+   }
+  },
+  {
+   "id": "runes.poison.abilities.contagion.desc",
+   "old": {
+    "en": "When this tower kills a target carrying its Poison, up to {contagion} enemies within {op_poison_contagion_range} tiles receive copies of the active stacks and their remaining durations.",
+    "tr": "Kule kendi Zehri’ni taşıyan bir hedefi öldürürse {op_poison_contagion_range} karo içindeki en çok {contagion} düşman etkin yığınları kalan süreleriyle alır."
+   },
+   "new": {
+    "en": "When this tower kills an enemy carrying its Poison, up to {contagion} enemies within {op_poison_contagion_range} tiles get copies of the same Poison stacks with the time they have left.",
+    "tr": "Bu kule kendi Zehrini taşıyan bir düşmanı öldürünce, {op_poison_contagion_range} karo içindeki en çok {contagion} düşman aynı Zehir yığınlarını kalan süreleriyle alır."
+   }
+  },
+  {
+   "id": "runes.poison.abilities.contagion.short",
+   "old": {
+    "en": "Poison kills spread to up to {contagion} nearby enemies",
+    "tr": "Bu kulenin Zehriyle ölen düşman Zehri {contagion} komşuya bulaştırır"
+   },
+   "new": {
+    "en": "A Poison kill spreads the stacks to up to {contagion} nearby enemies",
+    "tr": "Bu Zehirle ölen düşman, Zehri en çok {contagion} yakın düşmana bulaştırır"
+   }
+  },
+  {
+   "id": "runes.poison.abilities.resistant_toxin.desc",
+   "old": {
+    "en": "Applying Poison at the stack cap adds {persist_pct}% of a full stack’s duration to the oldest stack, up to its full duration.",
+    "tr": "Sınırda yeniden uygulanan Zehir, en eski yığına tam süresinin %{persist_pct} kadarını ekler. Yığın tam süresini aşmaz."
+   },
+   "new": {
+    "en": "When Poison is already at the stack limit, new Poison adds {persist_pct}% of a stack's full duration to the oldest stack. A stack never lasts longer than its full duration.",
+    "tr": "Zehir yığın sınırındayken gelen yeni Zehir, en eski yığına tam süresinin %{persist_pct} kadarını ekler. Yığın tam süresini aşmaz."
+   }
+  },
+  {
+   "id": "runes.poison.abilities.resistant_toxin.short",
+   "old": {
+    "en": "At the cap, adds {persist_pct}% duration to the oldest stack",
+    "tr": "Sınırda en eski yığına tam sürenin %{persist_pct} kadarını ekler"
+   },
+   "new": {
+    "en": "At the stack cap, adds {persist_pct}% duration to the oldest stack",
+    "tr": "Sınırda en eski yığına tam sürenin %{persist_pct} kadarını ekler"
+   }
+  },
+  {
+   "id": "runes.water.identity",
+   "old": {
+    "en": "Water strike → soak → hydrostatic head → decompression → pressure wave.",
+    "tr": "Su darbesi → ıslatma → hidrostatik baş → basınç boşalması → basınç dalgası."
+   },
+   "new": {
+    "en": "Water Strike soaks enemies. Wet enemies build Hydrostatic Head, and at full head Decompression releases a Pressure Wave.",
+    "tr": "Su darbesi düşmanları ıslatır. Islak düşmanlar Hidrostatik Baş biriktirir; baş dolunca Basınç Boşalması bir Basınç Dalgası yayar."
+   }
+  },
+  {
+   "id": "runes.water.abilities.wet.desc",
+   "old": {
+    "en": "Hits apply Wet for {wet_dur} s, lowering control resistance, letting Chain jump farther from the target and making it freeze with fewer Cold stacks. The next Burn starts shorter and consumes Wet.",
+    "tr": "Islaklık {wet_dur} sn sürer, kontrol direncini düşürür, Zincirin hedeften daha uzağa sekmesini sağlar ve Donma için gereken Soğuk sayısını azaltır. Sonraki Yanma daha kısa sürer ve Islaklık sona erer."
+   },
+   "new": {
+    "en": "A hit makes the enemy Wet for {wet_dur} s: control resistance drops, Chain jumps farther from it, and it Freezes with fewer Cold stacks. The next Burn starts shorter and uses up Wet.",
+    "tr": "İsabet düşmana {wet_dur} sn Islaklık verir: kontrol direnci düşer, Zincir ondan daha uzağa seker ve daha az Soğuk yığınıyla Donar. Sonraki Yanma daha kısa başlar ve Islaklığı tüketir."
+   }
+  },
+  {
+   "id": "runes.water.abilities.hydrostatic_head.desc",
+   "old": {
+    "en": "Wet enemies gain one head every {wet_head_step_s} s, from 1 to {wet_head_cap}. Direct hits with this effect deal {head_dmg_pct}% more damage per head.",
+    "tr": "Islak düşmanın başı 1’den başlar ve her {wet_head_step_s} sn artarak {wet_head_cap} değerine ulaşır. Bu etkiyi taşıyan doğrudan isabetler baş başına %{head_dmg_pct} fazla hasar verir."
+   },
+   "new": {
+    "en": "A Wet enemy's head starts at 1 and goes up by one every {wet_head_step_s} s, up to {wet_head_cap}. Direct hits with this effect deal {head_dmg_pct}% more damage for each head.",
+    "tr": "Islak düşmanın başı 1’den başlar ve her {wet_head_step_s} sn bir artar; en çok {wet_head_cap} olur. Bu etkiyi taşıyan doğrudan isabetler baş başına %{head_dmg_pct} fazla hasar verir."
+   }
+  },
+  {
+   "id": "runes.water.abilities.hydrostatic_head.short",
+   "old": {
+    "en": "+{head_dmg_pct}% direct damage per head.",
+    "tr": "Baş başına +%{head_dmg_pct} doğrudan hasar."
+   },
+   "new": {
+    "en": "Each head gives +{head_dmg_pct}% direct damage",
+    "tr": "Her baş +%{head_dmg_pct} doğrudan hasar verir"
+   }
+  },
+  {
+   "id": "runes.water.abilities.decompression.desc",
+   "old": {
+    "en": "At full head, a direct hit deals {op_decompression_head_bonus_pct}% more damage and splashes {op_decompression_splash_frac_pct}% of the hit within {decomp_r} tiles.",
+    "tr": "Baş tavandayken doğrudan isabet %{op_decompression_head_bonus_pct} fazla hasar verir ve isabetin %{op_decompression_splash_frac_pct} kadarını {decomp_r} karo içindeki düşmanlara sıçratır."
+   },
+   "new": {
+    "en": "When head is full, a direct hit deals {op_decompression_head_bonus_pct}% more damage. It also splashes {op_decompression_splash_frac_pct}% of that hit onto enemies within {decomp_r} tiles.",
+    "tr": "Baş dolduğunda doğrudan isabet %{op_decompression_head_bonus_pct} fazla hasar verir. İsabetin %{op_decompression_splash_frac_pct} kadarını {decomp_r} karo içindeki düşmanlara sıçratır."
+   }
+  },
+  {
+   "id": "runes.water.abilities.decompression.short",
+   "old": {
+    "en": "+{op_decompression_head_bonus_pct}% damage at full head and a {decomp_r}-tile splash.",
+    "tr": "Baş tavandayken +%{op_decompression_head_bonus_pct} hasar ve {decomp_r} karoluk sıçrama."
+   },
+   "new": {
+    "en": "At full head: +{op_decompression_head_bonus_pct}% damage and a {decomp_r}-tile splash",
+    "tr": "Baş doluyken +%{op_decompression_head_bonus_pct} hasar ve {decomp_r} karo sıçrama"
+   }
+  },
+  {
+   "id": "runes.water.abilities.pressure_wave.desc",
+   "old": {
+    "en": "Decompression reaches {decomp_r} tiles and adds {decomp_spread_head} head to wet neighbours that survive the splash.",
+    "tr": "Basınç boşalması {decomp_r} karoya ulaşır ve sıçramadan sağ çıkan ıslak komşulara {decomp_spread_head} baş ekler."
+   },
+   "new": {
+    "en": "Decompression reaches {decomp_r} tiles. Wet enemies that survive the splash gain {decomp_spread_head} head.",
+    "tr": "Basınç boşalması {decomp_r} karoya ulaşır. Sıçramadan sağ çıkan ıslak düşmanlar {decomp_spread_head} baş kazanır."
+   }
+  },
+  {
+   "id": "runes.water.abilities.pressure_wave.short",
+   "old": {
+    "en": "Splashes within {decomp_r} tiles and adds {decomp_spread_head} head to wet survivors.",
+    "tr": "{decomp_r} karoya sıçrar ve sağ kalan ıslak düşmanlara {decomp_spread_head} baş ekler."
+   },
+   "new": {
+    "en": "Splashes within {decomp_r} tiles; wet survivors gain {decomp_spread_head} head",
+    "tr": "{decomp_r} karoya sıçrar; sağ kalan ıslak düşmanlar {decomp_spread_head} baş kazanır"
+   }
+  },
+  {
+   "id": "runes.stone.identity",
+   "old": {
+    "en": "Strip armor with direct hits, then reach additional enemies with shards and cracks.",
+    "tr": "İsabetlerle zırhı azaltır, taş parçaları ve çatlaklarla başka düşmanlara ulaşır."
+   },
+   "new": {
+    "en": "Direct hits break armor; shards and cracks reach more enemies.",
+    "tr": "Doğrudan isabetler zırhı azaltır; taş parçaları ve çatlaklar başka düşmanlara ulaşır."
+   }
+  },
+  {
+   "id": "runes.stone.abilities.armor_shred.desc",
+   "old": {
+    "en": "Hits reduce the target’s armor by {shred_pct} percentage points for {op_shred_dur} s.",
+    "tr": "İsabetler hedefin zırhını {op_shred_dur} sn boyunca {shred_pct} yüzde puan azaltır."
+   },
+   "new": {
+    "en": "Each hit lowers the target's armor by {shred_pct} percentage points for {op_shred_dur} s.",
+    "tr": "Her isabet hedefin zırhını {op_shred_dur} sn boyunca {shred_pct} yüzde puan azaltır."
+   }
+  },
+  {
+   "id": "runes.stone.abilities.armor_shred.short",
+   "old": {
+    "en": "Removes {shred_pct} percentage points of armor",
+    "tr": "Zırhı {shred_pct} yüzde puan azaltır"
+   },
+   "new": {
+    "en": "Lowers armor by {shred_pct} percentage points",
+    "tr": "Zırhı {shred_pct} yüzde puan azaltır"
+   }
+  },
+  {
+   "id": "runes.stone.abilities.fragments.desc",
+   "old": {
+    "en": "Each impact sends {frags} fragments to nearby enemies, each at {op_frags_frac_pct}% of the triggering hit’s power.",
+    "tr": "Her çarpma yakındaki düşmanlara {frags} parça savurur. Her parça tetikleyen isabetin gücünün %{op_frags_frac_pct} kadarını taşır."
+   },
+   "new": {
+    "en": "Every hit throws {frags} shards at nearby enemies. Each shard deals {op_frags_frac_pct}% of that hit’s power.",
+    "tr": "Her vuruş yakındaki düşmanlara {frags} parça fırlatır. Her parça o vuruşun gücünün %{op_frags_frac_pct} kadarını taşır."
+   }
+  },
+  {
+   "id": "runes.stone.abilities.fragments.short",
+   "old": {
+    "en": "{frags} shards strike nearby enemies",
+    "tr": "{frags} parça yakındaki düşmanlara gider"
+   },
+   "new": {
+    "en": "{frags} shards strike nearby enemies",
+    "tr": "Yakındaki düşmanlara {frags} parça çarpar"
+   }
+  },
+  {
+   "id": "runes.stone.abilities.fracture_line.desc",
+   "old": {
+    "en": "The impact sends a crack {op_line_length} tile(s) forward. Enemies along it take {fracture_pct}% of the hit’s damage.",
+    "tr": "Çarpma, ileriye {op_line_length} karo uzanan bir çatlak açar. Çatlak üzerindeki düşmanlar isabet hasarının %{fracture_pct} kadarını alır."
+   },
+   "new": {
+    "en": "The hit opens a crack {op_line_length} tile(s) forward. Enemies on the crack take {fracture_pct}% of the hit’s damage.",
+    "tr": "Vuruş, ileriye {op_line_length} karo uzanan bir çatlak açar. Çatlak üzerindeki düşmanlar vuruş hasarının %{fracture_pct} kadarını alır."
+   }
+  },
+  {
+   "id": "runes.stone.abilities.fracture_line.short",
+   "old": {
+    "en": "{fracture_pct}% hit damage along a short line",
+    "tr": "Kısa bir hat boyunca isabet hasarının %{fracture_pct} kadarı"
+   },
+   "new": {
+    "en": "{fracture_pct}% of the hit’s damage along a line",
+    "tr": "Bir hat boyunca vuruş hasarının %{fracture_pct} kadarı"
+   }
+  },
+  {
+   "id": "runes.stone.abilities.concussion.desc",
+   "old": {
+    "en": "Hits stun the enemy for up to {stagger} s. Repeated control shortens the effect.",
+    "tr": "İsabet düşmanı en çok {stagger} sn sersemletir. Tekrarlanan kontrol süreyi kısaltır."
+   },
+   "new": {
+    "en": "Each hit stuns the enemy for up to {stagger} s. Stunning the same enemy again lasts shorter.",
+    "tr": "Her vuruş düşmanı en çok {stagger} sn sersemletir. Aynı düşmanı tekrar sersemletmek daha kısa sürer."
+   }
+  },
+  {
+   "id": "runes.light.identity",
+   "old": {
+    "en": "Pierce lines of enemies and weaken them for attacks from other towers.",
+    "tr": "Düşman sıralarını deler ve düşmanları diğer kulelerin saldırılarına karşı zayıflatır."
+   },
+   "new": {
+    "en": "Its beams pass through lines of enemies. It also makes enemies weaker to attacks from other towers.",
+    "tr": "Işınları düşman sıralarının içinden geçer. Ayrıca düşmanları diğer kulelerin saldırılarına karşı zayıflatır."
+   }
+  },
+  {
+   "id": "runes.light.abilities.light_beam.desc",
+   "old": {
+    "en": "An instant beam deals {hit} Light damage to the target.",
+    "tr": "Anında ulaşan ışın hedefe {hit} Işık hasarı verir."
+   },
+   "new": {
+    "en": "The beam hits instantly and deals {hit} Light damage to the target.",
+    "tr": "Işın anında hedefe ulaşır ve {hit} Işık hasarı verir."
+   }
+  },
+  {
+   "id": "runes.light.abilities.dazzle.desc",
+   "old": {
+    "en": "Applies Blind for {blind_dur} s, lowering control resistance by {op_blind_control_resist_down_pct} percentage points and movement speed by up to {op_blind_slow_pct}%.",
+    "tr": "{blind_dur} sn Kamaşma uygular. Kontrol direncini {op_blind_control_resist_down_pct} yüzde puan düşürür ve en çok %{op_blind_slow_pct} yavaşlatır."
+   },
+   "new": {
+    "en": "Blinds the enemy for {blind_dur} s. Its control resistance drops by {op_blind_control_resist_down_pct} points and its movement speed by up to {op_blind_slow_pct}%.",
+    "tr": "Düşmana {blind_dur} sn Kamaşma uygular. Kontrol direncini {op_blind_control_resist_down_pct} puan, hareket hızını en çok %{op_blind_slow_pct} düşürür."
+   }
+  },
+  {
+   "id": "runes.light.abilities.pierce.desc",
+   "old": {
+    "en": "The beam continues in line through up to {pierce} more enemies. Each additional contact retains {op_pierce_power_pct}% of the previous one’s power.",
+    "tr": "Işın aynı hat üzerindeki en çok {pierce} ek düşmandan geçer. Her ek temas bir öncekinin gücünün %{op_pierce_power_pct} kadarını taşır."
+   },
+   "new": {
+    "en": "The beam goes on through up to {pierce} more enemies in a line. Each next hit has {op_pierce_power_pct}% of the power of the one before it.",
+    "tr": "Işın aynı hat üzerinde en çok {pierce} düşmandan daha geçer. Her sonraki vuruş, bir öncekinin gücünün %{op_pierce_power_pct} kadarını taşır."
+   }
+  },
+  {
+   "id": "runes.light.abilities.prism.desc",
+   "old": {
+    "en": "The hit splits into {prism} angled beams. Each beam can hit one enemy at {op_prism_frac_pct}% of the original hit’s power.",
+    "tr": "İsabet {prism} açılı ışına ayrılır. Her ışın ilk isabetin gücünün %{op_prism_frac_pct} kadarıyla bir düşmana vurabilir."
+   },
+   "new": {
+    "en": "The hit splits into {prism} beams that fan out at angles. Each beam can hit one enemy for {op_prism_frac_pct}% of the original hit’s power.",
+    "tr": "Vuruş, açılı olarak dağılan {prism} ışına ayrılır. Her ışın bir düşmana ilk vuruşun gücünün %{op_prism_frac_pct} kadarıyla vurabilir."
+   }
+  },
+  {
+   "id": "runes.light.abilities.prism.short",
+   "old": {
+    "en": "Splits into {prism} side beams on hit",
+    "tr": "İsabette {prism} yan ışına ayrılır"
+   },
+   "new": {
+    "en": "Splits into {prism} side beams on hit",
+    "tr": "Vuruşta {prism} yan ışına ayrılır"
+   }
+  },
+  {
+   "id": "runes.light.abilities.illuminate.desc",
+   "old": {
+    "en": "Hits apply Illumination for {op_lit_dur} s. The affected enemy takes {lit_pct}% more damage from all towers.",
+    "tr": "İsabetler hedefi {op_lit_dur} sn Aydınlatır. Aydınlatılan düşman tüm kulelerden %{lit_pct} fazla hasar alır."
+   },
+   "new": {
+    "en": "Each hit applies Illumination for {op_lit_dur} s. The lit enemy takes {lit_pct}% more damage from all towers.",
+    "tr": "Her vuruş düşmana {op_lit_dur} sn Aydınlatma uygular. Aydınlatılan düşman tüm kulelerden %{lit_pct} fazla hasar alır."
+   }
+  },
+  {
+   "id": "runes.blood.identity",
+   "old": {
+    "en": "Moving enemies take Bleed damage, build wound intensity and pass damage to linked targets.",
+    "tr": "Hareket eden düşmanlarda Kanama hasarı ve yara yoğunluğu oluşturur, hasarı bağlı hedeflere taşır."
+   },
+   "new": {
+    "en": "Moving enemies take Bleed damage and their wounds get stronger. Part of the damage passes on to linked enemies.",
+    "tr": "Hareket eden düşmanlar Kanama hasarı alır ve yaraları güçlenir. Hasarın bir kısmı bağlı düşmanlara geçer."
+   }
+  },
+  {
+   "id": "runes.blood.abilities.bleed.desc",
+   "old": {
+    "en": "Applies Bleed for {dur} s. Every tile the enemy moves, including forced movement, deals {per_tile} Blood damage.",
+    "tr": "{dur} sn Kanama uygular. İtiş gibi zorunlu hareketler dahil, düşmanın gittiği her karo {per_tile} Kan hasarı verir."
+   },
+   "new": {
+    "en": "Makes the enemy bleed for {dur} s. Each tile it moves, including pushed movement, deals {per_tile} Blood damage.",
+    "tr": "Düşmanı {dur} sn kanatır. İtilme gibi zorunlu hareketler de dahil, gittiği her karo {per_tile} Kan hasarı verir."
+   }
+  },
+  {
+   "id": "runes.blood.abilities.intensity.desc",
+   "old": {
+    "en": "Each tile moved builds the wound’s intensity up to {max_int}. Each level above the first adds {op_bleed_int_step_pct}% of base Bleed damage.",
+    "tr": "Gidilen her karo yara yoğunluğunu {max_int} sınırına kadar artırır. İlk seviyeden sonraki her seviye temel Kanama hasarını %{op_bleed_int_step_pct} artırır."
+   },
+   "new": {
+    "en": "Every tile the enemy moves raises its wound intensity, up to {max_int}. Each level above the first adds {op_bleed_int_step_pct}% of the base Bleed damage.",
+    "tr": "Düşman her karo gittiğinde yara yoğunluğu artar, en çok {max_int} olur. İlk seviyenin üstündeki her seviye temel Kanama hasarının %{op_bleed_int_step_pct} kadarını ekler."
+   }
+  },
+  {
+   "id": "runes.blood.abilities.open_wound.desc",
+   "old": {
+    "en": "Each tile the enemy moves while bleeding adds {wound_ext} s to that wound’s duration.",
+    "tr": "Düşman kanarken gittiği her karo, yaranın süresine {wound_ext} sn ekler."
+   },
+   "new": {
+    "en": "While the enemy bleeds, each tile it moves adds {wound_ext} s to the Bleed.",
+    "tr": "Düşman kanarken gittiği her karo, Kanama süresine {wound_ext} sn ekler."
+   }
+  },
+  {
+   "id": "runes.blood.abilities.rupture.desc",
+   "old": {
+    "en": "When wound intensity reaches its cap, it bursts for {rupture} Blood damage and drops back to its starting intensity.",
+    "tr": "Yara yoğunluğu sınıra ulaşınca {rupture} Kan hasarı verir ve başlangıç yoğunluğuna döner."
+   },
+   "new": {
+    "en": "When the wound reaches its maximum intensity, it bursts for {rupture} Blood damage. Then it drops back to its starting intensity.",
+    "tr": "Yara en yüksek yoğunluğa ulaşınca {rupture} Kan hasarıyla patlar. Sonra başlangıç yoğunluğuna döner."
+   }
+  },
+  {
+   "id": "runes.blood.abilities.arterial_link.desc",
+   "old": {
+    "en": "Each Bleed hit mirrors {link_pct_pct}% of its damage to another nearby bleeding enemy if one is available.",
+    "tr": "Uygun bir düşman varsa her Kanama vuruşu, hasarının %{link_pct_pct} kadarını yakındaki başka bir kanayan düşmana aktarır."
+   },
+   "new": {
+    "en": "If another bleeding enemy is nearby, each Bleed hit passes {link_pct_pct}% of its damage to that enemy.",
+    "tr": "Yakında kanayan başka bir düşman varsa, her Kanama vuruşu hasarının %{link_pct_pct} kadarını ona aktarır."
+   }
+  },
+  {
+   "id": "runes.blood.abilities.arterial_link.short",
+   "old": {
+    "en": "Mirrors {link_pct_pct}% of Bleed damage to a nearby bleeding enemy",
+    "tr": "Kanama hasarının %{link_pct_pct} kadarı yakındaki kanayana gider"
+   },
+   "new": {
+    "en": "{link_pct_pct}% of Bleed damage goes to a nearby bleeding enemy",
+    "tr": "Kanama hasarının %{link_pct_pct} kadarı yakındaki kanayana gider"
+   }
+  },
+  {
+   "id": "runes.meteor.identity",
+   "old": {
+    "en": "Drop delayed impacts that reach groups through craters, fragments and follow-up strikes.",
+    "tr": "Gecikmeli çarpmalar krater, parça ve ek meteorlarla düşman gruplarına ulaşır."
+   },
+   "new": {
+    "en": "Meteors fall after a delay and hit groups of enemies. Craters, fragments and follow-up strikes reach more of them.",
+    "tr": "Göktaşları gecikmeyle düşer ve düşman gruplarına çarpar. Kraterler, parçalar ve ardından gelen vuruşlar daha fazlasına ulaşır."
+   }
+  },
+  {
+   "id": "runes.meteor.abilities.meteor_strike.desc",
+   "old": {
+    "en": "A meteor falls every {period} s. It lands after {delay} s and deals {hit} impact damage.",
+    "tr": "Her {period} sn bir meteor düşer. {delay} sn sonra yere varır ve {hit} çarpma hasarı verir."
+   },
+   "new": {
+    "en": "Every {period} s a meteor falls. It lands {delay} s later and deals {hit} impact damage.",
+    "tr": "Her {period} sn bir göktaşı düşer. {delay} sn sonra yere iner ve {hit} çarpma hasarı verir."
+   }
+  },
+  {
+   "id": "runes.meteor.abilities.meteor_strike.short",
+   "old": {
+    "en": "{hit} impact damage per meteor, one every {period} s",
+    "tr": "Her {period} sn bir meteor, meteor başına {hit} çarpma hasarı"
+   },
+   "new": {
+    "en": "{hit} impact damage per meteor, one every {period} s",
+    "tr": "Her {period} sn'de bir meteor düşer, tanesi {hit} çarpma hasarı verir"
+   }
+  },
+  {
+   "id": "runes.meteor.abilities.meteor_area.desc",
+   "old": {
+    "en": "The impact hits other enemies within {area_r} tiles for {area_frac_pct}% of its damage.",
+    "tr": "Çarpma, {area_r} karo içindeki diğer düşmanlara hasarının %{area_frac_pct} kadarını verir."
+   },
+   "new": {
+    "en": "The impact hits other enemies within {area_r} tiles for {area_frac_pct}% of its damage.",
+    "tr": "Çarpma, {area_r} karo içindeki diğer düşmanlara da hasarının %{area_frac_pct} kadarını verir."
+   }
+  },
+  {
+   "id": "runes.meteor.abilities.meteor_area.short",
+   "old": {
+    "en": "{area_frac_pct}% impact damage within {area_r} tiles",
+    "tr": "{area_r} karo içinde çarpma hasarının %{area_frac_pct} kadarı"
+   },
+   "new": {
+    "en": "{area_frac_pct}% impact damage within {area_r} tiles",
+    "tr": "{area_r} karo içinde %{area_frac_pct} çarpma hasarı"
+   }
+  },
+  {
+   "id": "runes.meteor.abilities.meteor_fragments.desc",
+   "old": {
+    "en": "An impact sends out {frags} fragments in different directions. Each can strike an enemy at {op_frags_frac_pct}% of the impact’s power.",
+    "tr": "Çarpma {frags} parçayı farklı yönlere savurur. Her parça yakındaki bir düşmana çarpmanın gücünün %{op_frags_frac_pct} kadarıyla vurabilir."
+   },
+   "new": {
+    "en": "An impact sends out {frags} fragments in different directions. Each one can hit an enemy at {op_frags_frac_pct}% of the impact's power.",
+    "tr": "Çarpma {frags} parçayı farklı yönlere savurur. Her parça bir düşmana çarpma gücünün %{op_frags_frac_pct} kadarıyla vurabilir."
+   }
+  },
+  {
+   "id": "runes.meteor.abilities.aftershock.desc",
+   "old": {
+    "en": "After {op_ring_delay} s a ring expands to {op_ring_r} tile(s), hitting for {ring_pct}% of the impact’s damage.",
+    "tr": "Çarpmadan {op_ring_delay} sn sonra bir halka {op_ring_r} karoya genişler ve ulaştığı düşmanlara çarpma hasarının %{ring_pct} kadarını verir."
+   },
+   "new": {
+    "en": "After {op_ring_delay} s a ring expands to {op_ring_r} tile(s), hitting for {ring_pct}% of the impact's damage.",
+    "tr": "Çarpmadan {op_ring_delay} sn sonra bir halka {op_ring_r} karoya genişler ve ulaştığı düşmanlara çarpma hasarının %{ring_pct} kadarını verir."
+   }
+  },
+  {
+   "id": "runes.meteor.abilities.aftershock.short",
+   "old": {
+    "en": "A delayed ring carries {ring_pct}% of the impact",
+    "tr": "Gecikmeli halka çarpmanın %{ring_pct} gücünü taşır"
+   },
+   "new": {
+    "en": "A delayed ring deals {ring_pct}% of the impact damage",
+    "tr": "Gecikmeli halka çarpma hasarının %{ring_pct} kadarını verir"
+   }
+  },
+  {
+   "id": "runes.volcano.abilities.wide_eruption.desc",
+   "old": {
+    "en": "Each eruption throws {blobs} lava blobs at different targets when they are available.",
+    "tr": "Volkan her püskürmede, hedef varsa farklı düşmanlara {blobs} lav topu atar."
+   },
+   "new": {
+    "en": "Each eruption throws {blobs} lava blobs at different enemies when there are enough targets.",
+    "tr": "Her püskürmede yeterli hedef varsa {blobs} lav topu farklı düşmanlara atılır."
+   }
+  },
+  {
+   "id": "runes.volcano.abilities.heating_crater.desc",
+   "old": {
+    "en": "The volcano’s eruption speed increases by {ramp_pct}% for every {op_summon_ramp_every} s it stays alive.",
+    "tr": "Volkan ayakta kaldığı her {op_summon_ramp_every} sn püskürme hızını %{ramp_pct} artırır."
+   },
+   "new": {
+    "en": "The volcano's eruption speed increases by {ramp_pct}% for every {op_summon_ramp_every} s it stays alive.",
+    "tr": "Volkan ayakta kaldığı sürece her {op_summon_ramp_every} sn'de püskürme hızı %{ramp_pct} artar."
+   }
+  },
+  {
+   "id": "runes.volcano.abilities.heating_crater.short",
+   "old": {
+    "en": "Eruption speed grows by {ramp_pct}% per step",
+    "tr": "Püskürme hızı adım başına %{ramp_pct} artar"
+   },
+   "new": {
+    "en": "Eruption speed grows by {ramp_pct}% per step",
+    "tr": "Püskürme hızı her adımda %{ramp_pct} artar"
+   }
+  },
+  {
+   "id": "runes.golem.abilities.golem_punch.desc",
+   "old": {
+    "en": "Summons a golem with {hp} base HP, scaled by wave and map. Its health wears down over {decay_s} s without enemy damage. It approaches enemies and punches every {op_summon_attack_s} s for {punch} physical damage.",
+    "tr": "Golemin {hp} temel canı dalga ve haritayla artar; düşman hasarı almazsa {decay_s} sn içinde yıpranır. Düşmana yaklaşan golem, her {op_summon_attack_s} sn yumruk atarak {punch} fiziksel hasar verir."
+   },
+   "new": {
+    "en": "Summons a golem with {hp} base HP that grows with the wave and map. Its health drains over {decay_s} s if enemies do not hit it; it walks to enemies and punches every {op_summon_attack_s} s for {punch} physical damage.",
+    "tr": "Golemin {hp} temel canı vardır ve bu can dalga ve haritayla artar. Düşman vurmazsa canı {decay_s} sn içinde erir; golem düşmana yürür ve her {op_summon_attack_s} sn yumruk atarak {punch} fiziksel hasar verir."
+   }
+  },
+  {
+   "id": "runes.golem.abilities.golem_punch.short",
+   "old": {
+    "en": "Golem: {decay_s} s of wear, {hp} base HP, {punch} damage per punch",
+    "tr": "Golem: {decay_s} sn yıpranma, {hp} temel can ve yumruk başına {punch} hasar"
+   },
+   "new": {
+    "en": "Golem: {hp} base HP, {punch} damage per punch, health drops over {decay_s} s",
+    "tr": "Golem: {hp} temel can, yumruk başına {punch} hasar, {decay_s} sn yıpranma"
+   }
+  },
+  {
+   "id": "runes.golem.abilities.quake_step.short",
+   "old": {
+    "en": "Slams send a shock wave {quake} tiles forward",
+    "tr": "Yer darbesi {quake} karo ileri şok dalgası gönderir"
+   },
+   "new": {
+    "en": "Each slam sends a shock wave {quake} tiles forward",
+    "tr": "Her yer darbesi {quake} karo ileri şok dalgası gönderir"
+   }
+  },
+  {
+   "id": "runes.hive.identity",
+   "old": {
+    "en": "Beetles focus targets together and hatch more beetles from their kills.",
+    "tr": "Böcekler birlikte hedefe odaklanır ve öldürdükleri düşmanlardan yeni böcekler çıkarır."
+   },
+   "new": {
+    "en": "Beetles pick one target together, and their kills hatch more beetles.",
+    "tr": "Böcekler birlikte tek bir hedefe odaklanır ve öldürdükleri düşmanlardan yeni böcekler çıkar."
+   }
+  },
+  {
+   "id": "runes.hive.abilities.beetle_bite.desc",
+   "old": {
+    "en": "A hive’s health wears down over {decay_s} s. Its first {initial_beetles} beetles leave together; the rest arrive at {op_summon_spawn_s} s intervals, up to {beetles}. Each beetle bites for {bite} physical damage every {op_summon_bite_s} s before Mother Hive.",
+    "tr": "Kovanın canı {decay_s} sn içinde yıpranır. İlk {initial_beetles} böcek birlikte çıkar; kalanlar {op_summon_spawn_s} sn arayla en çok {beetles} böceğe ulaşır. Ana Kovan öncesinde her böcek {op_summon_bite_s} sn arayla {bite} fiziksel hasar veren ısırıklar atar."
+   },
+   "new": {
+    "en": "A hive’s health drains away over {decay_s} s. Its first {initial_beetles} beetles leave together and the rest follow every {op_summon_spawn_s} s up to {beetles} in all; each bites for {bite} physical damage every {op_summon_bite_s} s before Mother Hive.",
+    "tr": "Kovanın canı {decay_s} sn içinde azalır. Önce {initial_beetles} böcek birlikte çıkar, kalanlar {op_summon_spawn_s} sn arayla gelir ve toplam en çok {beetles} böcek olur; Ana Kovan öncesinde her böcek {op_summon_bite_s} sn arayla {bite} fiziksel hasar verir."
+   }
+  },
+  {
+   "id": "runes.hive.abilities.beetle_bite.short",
+   "old": {
+    "en": "Hive: {decay_s} s of wear, up to {beetles} beetles at {bite} damage per bite",
+    "tr": "Kovan: {decay_s} sn yıpranma, en çok {beetles} böcek ve ısırıkta {bite} hasar"
+   },
+   "new": {
+    "en": "Hive wears down for {decay_s} s; up to {beetles} beetles, {bite} damage a bite",
+    "tr": "Kovan {decay_s} sn yıpranır; en çok {beetles} böcek, ısırıkta {bite} hasar"
+   }
+  },
+  {
+   "id": "runes.hive.abilities.brood.desc",
+   "old": {
+    "en": "When a beetle from the hive kills an enemy, another beetle hatches. Beetles born from kills cannot hatch more.",
+    "tr": "Kovandan gelen böcek düşman öldürünce bir böcek daha çıkar. Öldürmeyle doğan böcekler üreyemez."
+   },
+   "new": {
+    "en": "When a beetle from the hive kills an enemy, another beetle hatches. Beetles born from kills cannot hatch more beetles.",
+    "tr": "Kovandan gelen böcek bir düşmanı öldürünce bir böcek daha çıkar. Öldürmeyle doğan böcekler yeni böcek çıkaramaz."
+   }
+  },
+  {
+   "id": "runes.hive.abilities.brood.short",
+   "old": {
+    "en": "Kills by original beetles hatch another beetle",
+    "tr": "Kovandan çıkan böcek öldürünce bir böcek daha doğar"
+   },
+   "new": {
+    "en": "A hive beetle’s kill hatches another beetle",
+    "tr": "Kovan böceği bir düşmanı öldürünce yeni bir böcek çıkar"
+   }
+  },
+  {
+   "id": "runes.hive.abilities.swarm_focus.desc",
+   "old": {
+    "en": "Beetles mark an enemy, causing the swarm to prioritize that target while the mark lasts.",
+    "tr": "Böcekler bir düşmanı işaretler. Sürü, işaret sürdükçe bu hedefe öncelik verir."
+   },
+   "new": {
+    "en": "Beetles mark an enemy. While the mark lasts, the swarm attacks that target first.",
+    "tr": "Böcekler bir düşmanı işaretler. Sürü, işaret sürdükçe bu hedefe öncelik verir."
+   }
+  },
+  {
+   "id": "runes.hive.abilities.swarm_relay.desc",
+   "old": {
+    "en": "A beetle’s first bite prompts another available beetle to bite the same target immediately.",
+    "tr": "Bir böceğin ilk ısırığı, uygun başka bir böceğin aynı hedefi hemen ısırmasını sağlar."
+   },
+   "new": {
+    "en": "When a beetle bites for the first time, another free beetle bites the same target straight away.",
+    "tr": "Bir böcek ilk kez ısırdığında, boştaki başka bir böcek aynı hedefi hemen ısırır."
+   }
+  },
+  {
+   "id": "runes.mana.identity",
+   "old": {
+    "en": "Convert damage dealt to enemies into mana and mark enemies for Mana Stone rewards.",
+    "tr": "Düşmandan eksilen canı manaya dönüştürür ve mana taşı için düşmanları işaretler."
+   },
+   "new": {
+    "en": "Turns damage dealt to enemies into mana and marks enemies for Mana Stone rewards.",
+    "tr": "Düşmana verilen hasarı manaya çevirir ve düşmanları mana taşı kazancı için işaretler."
+   }
+  },
+  {
+   "id": "runes.mana.abilities.mana_siphon.desc",
+   "old": {
+    "en": "A mana bolt deals {hit} damage and converts {siphon_pct}% of the HP it removes into mana, within the income budget.",
+    "tr": "Mana oku {hit} hasar verir ve gelir bütçesi içinde eksilttiği canın %{siphon_pct} kadarını manaya dönüştürür."
+   },
+   "new": {
+    "en": "A mana bolt deals {hit} damage. Within the income budget, {siphon_pct}% of the health it removes turns into mana.",
+    "tr": "Mana oku {hit} hasar verir. Gelir bütçesi içinde, eksilttiği canın %{siphon_pct} kadarını manaya çevirir."
+   }
+  },
+  {
+   "id": "runes.mana.abilities.mana_siphon.short",
+   "old": {
+    "en": "{hit} mana damage, converts {siphon_pct}% of HP removed",
+    "tr": "{hit} mana hasarı; eksilen canın %{siphon_pct} kadarı manaya döner"
+   },
+   "new": {
+    "en": "{hit} mana damage, turns {siphon_pct}% of health removed into mana",
+    "tr": "{hit} mana hasarı; eksilen canın %{siphon_pct} kadarı manaya döner"
+   }
+  },
+  {
+   "id": "runes.mana.abilities.harvest.desc",
+   "old": {
+    "en": "A mark lasts {op_harvest_dur} s and pays {harvest} mana the next time any tower removes HP from that enemy, within the income budget.",
+    "tr": "{op_harvest_dur} sn süren işaret, herhangi bir kule hedefin canını ilk kez eksilttiğinde gelir bütçesi içinde {harvest} mana verir."
+   },
+   "new": {
+    "en": "The mark lasts {op_harvest_dur} s. Within the income budget, it pays {harvest} mana the next time any tower removes health from that enemy.",
+    "tr": "İşaret {op_harvest_dur} sn sürer. Gelir bütçesi içinde, herhangi bir kule o düşmanın canını bir sonraki kez eksilttiğinde {harvest} mana verir."
+   }
+  },
+  {
+   "id": "runes.mana.abilities.harvest.short",
+   "old": {
+    "en": "The next hit that removes HP pays {harvest} mana",
+    "tr": "Can eksilten sonraki isabet {harvest} mana verir"
+   },
+   "new": {
+    "en": "The next hit that removes health pays {harvest} mana",
+    "tr": "Can eksilten sonraki isabet {harvest} mana verir"
+   }
+  },
+  {
+   "id": "runes.mana.abilities.mana_mark.desc",
+   "old": {
+    "en": "Marks the enemy for {mark_dur} s. {mark_pct_pct}% of the HP any tower removes from it becomes mana, within the income budget.",
+    "tr": "Düşmanı {mark_dur} sn işaretler. Herhangi bir kulenin düşmandan eksilttiği canın %{mark_pct_pct} kadarı gelir bütçesi içinde manaya dönüşür."
+   },
+   "new": {
+    "en": "Marks the enemy for {mark_dur} s. Within the income budget, {mark_pct_pct}% of the health any tower removes from it becomes mana.",
+    "tr": "Düşmanı {mark_dur} sn işaretler. Gelir bütçesi içinde, herhangi bir kulenin ondan eksilttiği canın %{mark_pct_pct} kadarı manaya dönüşür."
+   }
+  },
+  {
+   "id": "runes.mana.abilities.mana_mark.short",
+   "old": {
+    "en": "{mark_pct_pct}% of HP removed becomes mana for {mark_dur} s",
+    "tr": "{mark_dur} sn boyunca eksilen canın %{mark_pct_pct} kadarı manaya döner"
+   },
+   "new": {
+    "en": "{mark_pct_pct}% of health removed becomes mana for {mark_dur} s",
+    "tr": "{mark_dur} sn boyunca eksilen canın %{mark_pct_pct} kadarı manaya döner"
+   }
+  },
+  {
+   "id": "runes.mana.abilities.crystallize.desc",
+   "old": {
+    "en": "Each marked death contributes {crystal_pct}% toward a Mana Stone. Progress carries across kills.",
+    "tr": "Her işaretli ölüm mana taşı birikimine %{crystal_pct} ekler. İlerleme öldürmeler arasında korunur."
+   },
+   "new": {
+    "en": "Each marked death adds {crystal_pct}% toward a Mana Stone. The progress is kept between kills.",
+    "tr": "Her işaretli ölüm mana taşı birikimine %{crystal_pct} ekler. İlerleme öldürmeler arasında korunur."
+   }
+  },
+  {
+   "id": "runes.wind.identity",
+   "old": {
+    "en": "Group enemies along the route, then send attacks along the path.",
+    "tr": "Düşmanları yolda bir araya getirir ve saldırıları yol boyunca taşır."
+   },
+   "new": {
+    "en": "Pulls enemies together on the road, then sends attacks along the path.",
+    "tr": "Düşmanları yolda bir araya toplar, sonra saldırıları yol boyunca gönderir."
+   }
+  },
+  {
+   "id": "runes.wind.abilities.confluence.desc",
+   "old": {
+    "en": "Enemies within {gather_radius} path tiles of the hit are pulled toward it by up to {gather_dist} tiles.",
+    "tr": "Yol boyunca isabetin {gather_radius} karo çevresindeki düşmanları isabete doğru en çok {gather_dist} karo çeker."
+   },
+   "new": {
+    "en": "Enemies within {gather_radius} tiles of the hit along the path are pulled up to {gather_dist} tiles toward it.",
+    "tr": "Yol boyunca isabetin {gather_radius} karo yakınındaki düşmanlar, isabete doğru en çok {gather_dist} karo çekilir."
+   }
+  },
+  {
+   "id": "runes.wind.abilities.confluence.short",
+   "old": {
+    "en": "Pulls neighbors toward the hit by up to {gather_dist} tiles",
+    "tr": "Komşuları isabete doğru en çok {gather_dist} karo çeker"
+   },
+   "new": {
+    "en": "Pulls neighbours toward the hit by up to {gather_dist} tiles",
+    "tr": "Komşuları isabete doğru en çok {gather_dist} karo çeker"
+   }
+  },
+  {
+   "id": "runes.wind.abilities.wind_tunnel.desc",
+   "old": {
+    "en": "The attack travels {stream_length} tiles backward along the path at {stream_frac_pct}% power, delivering it once to each enemy it reaches.",
+    "tr": "Saldırı yol boyunca {stream_length} karo geriye %{stream_frac_pct} güçle ilerler ve ulaştığı her düşmana bir kez işler."
+   },
+   "new": {
+    "en": "The attack runs {stream_length} tiles back along the path at {stream_frac_pct}% power. It hits each enemy it reaches once.",
+    "tr": "Saldırı yol boyunca {stream_length} karo geriye %{stream_frac_pct} güçle gider. Ulaştığı her düşmana bir kez vurur."
+   }
+  },
+  {
+   "id": "runes.wind.abilities.wind_tunnel.short",
+   "old": {
+    "en": "Sends {stream_frac_pct}% attack power {stream_length} tiles back",
+    "tr": "Saldırıyı %{stream_frac_pct} güçle {stream_length} karo geriye taşır"
+   },
+   "new": {
+    "en": "Sends {stream_frac_pct}% of the attack {stream_length} tiles back",
+    "tr": "Saldırının %{stream_frac_pct}'ini {stream_length} karo geriye yollar"
+   }
+  },
+  {
+   "id": "runes.wind.abilities.vortex.desc",
+   "old": {
+    "en": "A vortex lasts {vortex_dur} s. Every {vortex_tick_s} s it pulls enemies up to {vortex_dist} tiles toward the center and delivers {vortex_frac_pct}% of the attack.",
+    "tr": "Girdap {vortex_dur} sn sürer. Her {vortex_tick_s} sn düşmanları merkeze doğru en çok {vortex_dist} karo çeker ve saldırıyı %{vortex_frac_pct} güçle uygular."
+   },
+   "new": {
+    "en": "The vortex lasts {vortex_dur} s. Every {vortex_tick_s} s it pulls enemies up to {vortex_dist} tiles toward its centre and deals {vortex_frac_pct}% of the attack.",
+    "tr": "Girdap {vortex_dur} sn sürer. Her {vortex_tick_s} sn'de düşmanları merkeze doğru en fazla {vortex_dist} karo çeker ve saldırının %{vortex_frac_pct}'ini uygular."
+   }
+  },
+  {
+   "id": "runes.wind.abilities.vortex.short",
+   "old": {
+    "en": "Pulls enemies to its center and carries {vortex_frac_pct}% power",
+    "tr": "Düşmanları merkeze çeker ve saldırıyı %{vortex_frac_pct} güçle taşır"
+   },
+   "new": {
+    "en": "Pulls enemies to its centre and carries {vortex_frac_pct}% of the attack",
+    "tr": "Düşmanları merkezine çeker ve saldırının %{vortex_frac_pct}'ini taşır"
+   }
+  }
+ ],
+ "rejected": [],
+ "unchanged": 56
+}

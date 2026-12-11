@@ -1,0 +1,75 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The 58px black hexagon '12' overlaps the plate edge at x≈85–95, the currency and name sit in two 1px grey inset boxes with 12px serif numerals and no carved bevel — a floating HUD paste, not stonework.",
+  "fonts": "Eczar serif is applied to button labels ('DEVAM ET', 'YENİ KOŞU'), all numerals ('2 420', '12', '6 / 345') and 'YENİ PROFİL', while body rows use Nunito; the two families are swapped against the spec.",
+  "padding": "The title plaque hangs 24px outside the panel border over the top channel; column origins differ by 20px (x≈570 header vs x≈550 rows); 'AĞACA GİT' sits 9px off the bar centreline; the profile name input is flush to its card padding.",
+  "empty_space": "255px of bare panel below y≈790 and a 436×177px new-profile card holding only a 40px '+' icon — roughly 90% of that card is unused.",
+  "dashboard": "Ten uniform 28px rows with right-aligned zeros, thin dividers and a '1 / 6' pager turn İNANÇ/progress into a stats table instead of a game screen.",
+  "stock_controls": "'Profil 1' is a 341×39px dark stock text input, the two progress bars are plain 260×10px divs with gold fill, and 'AĞACA GİT' uses a different bevel/radius from the carved menu buttons."
+ },
+ "flaws": [
+  {
+   "where": "title plaque 'HESAP VE PROFİL' at x≈1015–1394, y≈89–128",
+   "what": "it straddles the panel's top border (y≈113): 24px over the game world and 15px covering the cyan rune channel; a floating light-stone plaque that duplicates the equally named left-menu item and breaks the ≥12px inside-border rule.",
+   "fix": "delete the plaque; draw the title as 20px Eczar at x=548,y=132 inside the panel with a 120×1px cyan underline at y=142, keeping 16px clearance from the top edge."
+  },
+  {
+   "where": "'RUNECRAFT' wordmark on the left panel, x≈100–455, y≈375–415",
+   "what": "≈50px cap-height gold serif with a 3px bevel is 1.8× the 28px-tall buttons below it and pushes the ÇIKIŞ button to y≈887, leaving a 19px gap under the stack.",
+   "fix": "set the wordmark to 30px Eczar with 1px bevel and 1px letter spacing, and reduce button pitch from 61px to 50px (40px tall + 10px gaps)."
+  },
+  {
+   "where": "left-menu button labels and the three İNANÇ stat tiles, x≈92–1122",
+   "what": "'DEVAM ET', 'YENİ KOŞU', 'SEÇİLİ' and the numerals '2 420', '2 600', '12', '6 / 345' render in Eczar serif while the row bodies render in Nunito — serif is used for controls and data, not titles only.",
+   "fix": "assign Nunito 14px 700 with 0.4px tracking to every button label, card label and numeral; restrict Eczar to the five section headers and the wordmark."
+  },
+  {
+   "where": "top-left currency chip, x≈33–352, y≈27–103",
+   "what": "the 58px hexagon badge overlaps the plate by ≈10px, both rows are 12px-tall black insets with 1px grey borders and no stone bevel, and the serif numerals clash with the Nunito name in the same chip.",
+   "fix": "rebuild as one 300×56 carved plate with 1px #4FD8E8 inner border and 4px corner cuts; fold the level into a 40px gold rune disc at x=50 and use 14px Nunito 700 for both values."
+  },
+  {
+   "where": "İNANÇ tiles at x≈548–1122, y≈193–270",
+   "what": "the rune tile has a 2px gold border and 14px radius while the three adjacent number tiles have no border and ~8px radius; the #191E2C fill barely separates from the #141824 panel.",
+   "fix": "give all four tiles a 1px #6E5A2E border, 14px radius, 12px padding and #1C2233 fill; set numerals to 24px Nunito #F5C451 and captions to 12px Nunito #9AA7BD."
+  },
+  {
+   "where": "İLERLEME progress rows at x≈1226–1855, y≈190–300",
+   "what": "the values '12' and '6 / 345' are 28px Eczar — larger than the 18px section header — and occupy a 151px dead label column before the bars start at x=1377; both fills are gold on near-black, not cyan.",
+   "fix": "move values to 16px Nunito 700 in a fixed 70px right-aligned column at x=1290–1360; draw both bars from x=1377 at 260×8px with #4FD8E8 fill and 1px #4FD8E8 border."
+  },
+  {
+   "where": "'AĞACA GİT' button at x≈1650–1859, y≈262–300",
+   "what": "a 209×38 light-stone button with a different bevel and corner radius from the menu buttons, centre y≈281 versus the bar centre y≈272 (9px off), and it shares no edge with the row grid.",
+   "fix": "use the same carved button asset as the left menu at 150×32px, placed at x=1659,y=256 so its centre is y=272, with 35px clearance to the panel border."
+  },
+  {
+   "where": "DENEYİM and KOŞULLAR list blocks, x≈550–1868, y≈356–542",
+   "what": "ten 28px rows with 1px dividers and right-aligned zeros form a two-column table; eight of the ten values are 0, so most of the occupied area carries no state.",
+   "fix": "drop all zero-valued rows, render three 96×72px rune tiles per column with a 1px #6E5A2E border and 12px padding, and put the non-zero counters in one 14px Nunito line under each section header."
+  },
+  {
+   "where": "PROFİLLER new-profile card at x≈998–1434, y≈607–784",
+   "what": "a 436×177px near-empty box with a 40px '+' and a 13px serif label while the '1 / 6' pager at x≈1829–1867 promises six profiles but draws only two slots.",
+   "fix": "replace both cards with six 136×96px slot tiles on a 12px grid starting x=548,y=606; empty slots get a 32px cyan '+' and 14px Nunito label; delete the pager."
+  },
+  {
+   "where": "selected-profile card at x≈544–983, y≈603–785",
+   "what": "'Profil 1' is a 341×39px stock dark text input with a 1px grey border, the 12 / 2 420 line is unwrapped plain text, and the edit/delete controls are flat 43×38 light-grey plates unlike the carved gold/red buttons elsewhere.",
+   "fix": "replace the input with a 16px Nunito label on transparent over a 1px #6E5A2E inset plate, and use 32×32 carved octagonal icon buttons filled #2A3346 with a 1px cyan border for edit and #8E2F2F for delete."
+  },
+  {
+   "where": "lower half of the right panel, y≈790–1045",
+   "what": "255px of bare granite with no channel, studs or content under a panel whose content stops at y≈784 — 930px of panel for 670px of information.",
+   "fix": "trim the panel to y=115–830 (715px tall), add a 2px cyan bottom channel and corner studs at x=540 and x=1875, and let the game world fill the freed area."
+  },
+  {
+   "where": "column alignment between İNANÇ/İLERLEME headers and rows",
+   "what": "left header starts at x≈570 but its rows at x≈550; right header x≈1252 versus rows x≈1250 — a 20px mismatch inside one grid, with left values ending at x≈1177 and right at x≈1860 at unequal insets.",
+   "fix": "adopt a 16px grid with origins x=548 and x=1248 shared by headers and rows, and right-align values at x=1170 and x=1860."
+  }
+ ],
+ "top_fix": "Reflow PROFİLLER into one row of six 136×96px slot tiles on a 12px grid starting at x=548,y=606 inside a right panel trimmed to y=115–830, with a 20px Eczar title placed 16px inside at x=548 — this removes the 255px bottom void, the near-empty 436×177 card and the '1 / 6' dashboard pager in one construction change."
+}

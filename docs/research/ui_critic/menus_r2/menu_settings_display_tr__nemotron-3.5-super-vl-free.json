@@ -1,0 +1,55 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "the header looks cheap, titles too big",
+  "fonts": "fonts are inconsistent",
+  "padding": "margins / padding issues in Settings",
+  "empty_space": "too much empty space",
+  "dashboard": "it looks like a dashboard, not a game",
+  "stock_controls": "plain default controls look out of place"
+ },
+ "flaws": [
+  {
+   "where": "Panel header: the centred 'Ayarlar' title and the flanking cyan 'Y' rune glyphs in the top rune channel",
+   "what": "Title is ≈38px Eczar, about 2x the body text, dominating the panel; the repeated cyan 'Y' glyphs are stock decorative marks repeated along the top edge, so the header looks cheap instead of carved stone",
+   "fix": "Cut the title to ≈26px Eczar, keep one centred cyan corner-stud motif (≈16px) instead of repeated glyphs, thin the top rune channel to a single 4px cyan line flush with the panel top border"
+  },
+  {
+   "where": "Typography across the panel: section headers 'EKRAN'/'GRAFİK', row labels ('Tam ekran', 'FPS sınırı'), sidebar buttons ('Oyun'…'Veri') and the title",
+   "what": "Fonts are inconsistent — section headers read as a different weight/sans than the Nunito body labels, sidebar buttons use yet another style, and Eczar is not confined to the title; no single type system",
+   "fix": "Apply Nunito 20px to every row label and sidebar button, Nunito Bold 22px uppercase with 4px tracking to section headers, and reserve Eczar ≈26px for the panel title only"
+  },
+  {
+   "where": "Right content column: section header 'EKRAN' starts at ≈x724 while the first row label 'Tam ekran' starts at ≈x735",
+   "what": "Rows do not share one left edge / one label column — the section header sits ≈11px left of the label column, breaking the single-left-edge rule",
+   "fix": "Left-align section headers and all row labels to one column at ≈x735; controls right-align to a single right column ending ≈12px inside the right border"
+  },
+  {
+   "where": "Bottom of the Settings panel: content ends at the 'Azaltılmış hareket' toggle (≈y600) but the panel runs to ≈y836, and controls end ≈x1358 while the panel edge is ≈x1462",
+   "what": "Large empty areas — a ≈236px vertical dark void below the last row and a ≈104px horizontal void right of the controls; looks like a dashboard, not a game",
+   "fix": "Compress vertical spacing so the last content row reaches within ≈12px of the bottom border and add a filled bottom info strip, or shrink the panel height; right-align the control column to ≈x1450 so nothing sits >12px from the right border"
+  },
+  {
+   "where": "The three toggle switches ('Tam ekran', 'FPS'I göster', 'Azaltılmış hareket') and the three dropdowns ('144', 'Yüksek', 'FSR 2 Dengeli')",
+   "what": "Plain default controls — iOS-style circular toggles and stock browser-select dropdowns with default chevrons look like untouched widget library pieces, out of place beside the carved light-stone buttons",
+   "fix": "Replace toggles with carved stone pill switches (≈44×22px, gold when on, light stone when off) and dropdowns with carved stone combo boxes using Nunito 20px with a gold accent chevron, matching the primary-button material"
+  },
+  {
+   "where": "Bottom action row: 'Varsayılanlara dön' (light stone, left) vs 'Kapat' (gold primary, right, ≈x1230–1438)",
+   "what": "Button hierarchy wrong — 'Kapat' (Close) is styled as the primary gold action while 'Varsayılanlara dön' (reset to defaults) is a secondary stone button; a mere close outranks the commit/reset action and looks dashboard-like",
+   "fix": "Make 'Kapat' a light-stone secondary button and give the single gold primary treatment to a commit action ('Uygula'/'Apply') positioned as the affirmed action, keeping exactly one primary per panel"
+  },
+  {
+   "where": "Top status strip '0 KRP | 1 | PROFIL 1' visible above/behind the menu panel",
+   "what": "In-game HUD bleeds into the menu, reinforcing the dashboard look and breaking the rule that a panel is its title plus the decision",
+   "fix": "Hide or fully fade the HUD strip behind the menu so the panel owns the frame, or move the strip completely outside the panel bounds"
+  },
+  {
+   "where": "Row labels ('Tam ekran', 'FPS sınırı', 'Grafik kalitesi', …) in light gray on the dark panel",
+   "what": "Low contrast gray body text on a ≈#1a1a2e background reduces readability; labels compete visually with the oversized title",
+   "fix": "Set labels to near-white (#e8e8e8) Nunito 20px with ≈12px inside the left border, and reduce the title so labels are clearly subordinate"
+  }
+ ],
+ "top_fix": "Replace the three stock toggle switches and three stock dropdowns with carved light-stone pill switches and combo boxes (Nunito 20px, gold accent, ≈44×22px switches) matching the primary-button material — one construction change that fixes the dashboard look, the stock-control complaint, and visual inconsistency at once."
+}

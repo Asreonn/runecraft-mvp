@@ -1,0 +1,50 @@
+{
+ "score": 3,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Header \"Ayarlar\" looks cheap — oversized title floating above the cyan rune channel with no carved header bar.",
+  "fonts": "Fonts inconsistent — Eczar section headers mixed with Nunito body and a third stock-looking font on key letters.",
+  "padding": "Padding off — nav icon+text rows don't share one left edge; left nav and right content columns have uneven internal spacing.",
+  "empty_space": "Too much empty space — roughly 100px dark void bottom-right under the PANELLER section.",
+  "dashboard": "Looks like a dashboard — naked label/value grid with no game framing or rune decoration.",
+  "stock_controls": "Plain default controls — stock rounded buttons on the nav and key cells, not carved stone buttons."
+ },
+ "flaws": [
+  {
+   "where": "Panel header \"Ayarlar\" (top centre)",
+   "what": "Title is oversized (~40px Eczar) versus section headers (~16px) and floats above the cyan rune channel without a carved stone header bar, reading as a cheap dashboard page title.",
+   "fix": "Set title ~24px Eczar inside a carved light-stone header bar that caps the rune channel, at the same scale as section headers."
+  },
+  {
+   "where": "Section headers \"KAMERA / OYNANIŞ / PANELLER\"",
+   "what": "Eczar serif used for section headings while row labels/values are Nunito — two voices in one panel; key letters \"W/S/A/D\" and \"Tab/Esc\" look like a third stock system font.",
+   "fix": "Eczar only on the panel title; everything else Nunito (section headings ~18px bold, body and keys ~16px regular)."
+  },
+  {
+   "where": "Left nav column \"Oyun / Görüntü / Ses / Kontroller / Veri\"",
+   "what": "Buttons are plain light-gray rounded stock rectangles; icon+text rows don't share one left text edge because icons (▶/👁/🔊/≡/📄) have different widths and push text unevenly.",
+   "fix": "Carved light-stone buttons with a fixed 28px icon slot then one shared text left edge at panel+40px; gold fill only for the active item."
+  },
+  {
+   "where": "Right column key cells \"W … Esc\" and \"1/2/3/5\"",
+   "what": "Plain rounded stock buttons of uneven sizes; \"Tab\"/\"Esc\" are grayed/disabled-looking while others are not — inconsistent component states.",
+   "fix": "Every key cell an identical carved light-stone button 64×32px with centred Nunito key text; no disabled look, all uniform."
+  },
+  {
+   "where": "Bottom-right of settings panel under PANELLER (below \"Menü / kapat — Esc\")",
+   "what": "Roughly 100px tall empty dark area to the bottom border — a large empty area violating the no-void rule.",
+   "fix": "Span a full-width bottom action row (\"Varsayılanlara dön\" left, \"Kapat\" right) across the panel so no quadrant is empty; keep content ≥12px from borders."
+  },
+  {
+   "where": "KAMERA / OYNANIŞ rows",
+   "what": "Labels and values use multiple alignment columns (label left, speed text mid, value far right) — no single label column or shared left edge.",
+   "fix": "One label left edge at panel+40px and one value column right-aligned at panel-right−24px; fold speed into the label (\"Kamera hızı 1×\") so each row is label + one value."
+  },
+  {
+   "where": "Whole right half (KAMERA / OYNANIŞ / PANELLER)",
+   "what": "Naked label/value grid on dark stone with no rune decoration or carved section containers — reads as a dashboard, not a game menu.",
+   "fix": "Wrap each section in a carved light-stone panel with an Eczar section title on a cyan rune-channel strip."
+  }
+ ],
+ "top_fix": "Rebuild the right half as carved light-stone sections: one shared left label edge (panel+40px), one right-aligned value column (panel-right−24px), identical 64×32 carved key cells in Nunito, a cyan rune strip per section title, and a full-width bottom action row that fills the empty bottom-right."
+}

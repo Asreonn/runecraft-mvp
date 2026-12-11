@@ -1,0 +1,55 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Cheap header: black pill resource strip with default white sans text and default coin/gem icons, plus an oversized ~65px Eczar title with a floating ~90px generic icon — not a carved stone header with a cyan channel.",
+  "fonts": "Inconsistent fonts: Eczar title, default-sans buttons, and a third default-sans in the resource strip; no single type scale or Nunito body font applied.",
+  "padding": "Padding broken: ~90px icon-to-title gap, ~58px dead space under ÇIKIŞ, and content not held >=12px inside borders consistently.",
+  "empty_space": "Too much empty space: ~1400px of bare game world right of the panel plus ~58px dead space under the last button.",
+  "dashboard": "Looks like a dashboard: one vertical button column plus a top HUD strip, not 'UI is a game'.",
+  "stock_controls": "Plain default controls out of place: seven identical grey-blue default pills with default icons, primary/danger separated only by fill colour."
+ },
+ "flaws": [
+  {
+   "where": "top-left resource/header strip (x≈20–330, y≈35–90)",
+   "what": "black rounded pill with default white sans-serif text and default coin/gem icons reads as a stock engine HUD widget, not a carved stone header with a cyan rune channel — the header looks cheap",
+   "fix": "rebuild as a dark stone panel with a cyan top-edge channel, cyan corner studs, and Eczar gold values instead of default white sans text"
+  },
+  {
+   "where": "main menu panel title 'RUNECRAFT' (x≈68–292, y≈188–420)",
+   "what": "~65px Eczar title with a ~90px generic octagon rune icon floating above it — oversized heading that dominates the panel and competes with its icon; titles too big",
+   "fix": "title to ~40px Eczar, place the icon at cap height directly above with an 8px gap, tighten leading"
+  },
+  {
+   "where": "menu buttons across all seven rows (DEVAM ET … ÇIKIŞ, x≈70–250, y≈440–860)",
+   "what": "seven identical grey-blue gradient pills with default white text and default icons — plain stock default controls that look out of place; primary/danger distinguished only by fill colour",
+   "fix": "replace with a carved light-stone button component (bevel + cyan accent), gold stone fill for primary YENİ KÖŞÜ, red stone fill for danger ÇIKIŞ"
+  },
+  {
+   "where": "panel corners and top edge (x≈68–520, y≈188–918)",
+   "what": "plain rounded dark panel with no cyan rune channel on the top edge, no cyan corner studs, and no side pips — missing the required visual language, looks like a default dialog",
+   "fix": "add a cyan rune channel strip along the full top edge, 8px cyan corner studs at all four corners, and 4px side pips at mid-edges"
+  },
+  {
+   "where": "right side of screen (x≈530–1920) and panel bottom below ÇIKIŞ (y≈860–918)",
+   "what": "~1400px of bare game world to the right of the panel plus ~58px dead space under the last button — large empty areas",
+   "fix": "shrink panel height to content plus a 40px bottom margin, or add a right-hand column (version/news/changelog) so no area is empty; keep content >=12px inside borders"
+  },
+  {
+   "where": "menu row area (x≈70–250)",
+   "what": "every row is icon plus full-width label with no label column — a single vertical list that reads as a dashboard, not a game UI",
+   "fix": "keep one shared left edge and one label column; right-align values or add a status column to break up the dashboard column"
+  },
+  {
+   "where": "type across title, buttons, and resource strip",
+   "what": "three font families/weights in one menu — Eczar title, default-sans buttons, default-sans resource values — fonts inconsistent; no single type scale",
+   "fix": "set Nunito ~20px as the single body font for every button and label; reserve Eczar only for the title; define one type scale"
+  },
+  {
+   "where": "primary YENİ KÖŞÜ and danger ÇIKIŞ rows",
+   "what": "gold and red are flat fills on the same default pill button — not carved light-stone components, so the danger/primary distinction is colour only",
+   "fix": "apply the carved light-stone bevel to gold and red rows too; gold stone fill for primary, red stone fill for danger, with cyan accent"
+  }
+ ],
+ "top_fix": "replace all seven default pill buttons with carved light-stone buttons (gold primary YENİ KÖŞÜ, red danger ÇIKIŞ, shared left edge and one label column) — this single change fixes stock controls, dashboard feel, and primary/danger hierarchy at once"
+}

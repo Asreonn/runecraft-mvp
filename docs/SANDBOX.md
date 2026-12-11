@@ -29,14 +29,12 @@ Examples:
 - `ice5{ice_shards:[electric3{chain:[ice3]}]}`
 
 Rune ids: `fire`, `ice`, `electric`, `poison`, `water`, `stone`, `light`, `blood`, `meteor`, `volcano`, `golem`,
-`hive`, `mana`. Ability ids and the grade that unlocks them are in the catalogue.
+`hive`, `mana`, `wind`. Ability ids and the grade that unlocks them are in the catalogue.
 
-Rules (`design/RUNE_MECHANICS.md`):
+Rules (`docs/RUNE_MECHANICS.md` — current coefficients: DECISIONS RuneKit/BA18):
 - A donor brings only the abilities it has at its own grade.
-- Depth costs ×0.72 per level.
-- Siblings of one family rank ×0.75.
+- Depth/width/budget numbers: see DECISIONS (RuneKit vNext + BA18). The old ×0.72 depth, ×0.75 sibling and off-carrier ×0.5/2 s rules below were removed 9 Nov and must not be used for new experiments.
 - Summons grafted as donors become mini summons.
-- Off-carrier families run at ×0.5, at most once per 2 s.
 
 ## Experiment file
 
@@ -74,10 +72,10 @@ Normal enemies have 10 % armour.
 **`towers`**
 - `at`: path distance in tiles; the tower goes on the nearest buildable cell beside that point.
 - `cell`: an exact cell, used instead of `at`.
-- `class`: `sharpshooter`, `volley`, `siege`, `nova`, `focus`, `trapper`. Explicit classes use their authored bonuses.
-- `rarity`: `common`, `uncommon`, `rare`, `epic`, `legendary`; stats roll deterministically from the experiment seed
+- `body`: a tower body id from `data/tower_bodies_v2.json` / `data/supporter_bodies_v1.json`, with `grade` (1–5, default 1). Supporter bodies also accept `mode` (`ally`/`enemy`). New experiments use body fields.
+- `class` / `rarity` / `passives`: **legacy parsing, retained for old experiment files** (the sandbox still parses them; live towers are bodies). `class`: `sharpshooter`, `volley`, `siege`, `nova`, `focus`, `trapper`. `rarity`: `common`, `uncommon`, `rare`, `epic`, `legendary`; stats roll deterministically from the experiment seed
   and tower serial. Defaults to common for an explicit class. Omitting both fields keeps the neutral legacy tower.
-- `passives`: `[["chain_master", 3], ["echo", 2]]`; ids and integer tiers 1–5 are validated. The list must fit the
+  `passives`: `[["chain_master", 3], ["echo", 2]]`; ids and integer tiers 1–5 are validated. The list must fit the
   rarity (0 / 1 / 1 / 2 / 2 slots); null slots are filled automatically. Unknown ids / rarity / class or too many
   supports print `SANDBOX_ERROR` and exit 2.
 - Base range is 4 tiles, +1 on high ground, then class and rarity modifiers apply.

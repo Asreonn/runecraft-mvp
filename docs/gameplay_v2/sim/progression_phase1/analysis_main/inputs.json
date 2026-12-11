@@ -1,0 +1,16 @@
+[
+  {
+    "batch": "q1_persistent20",
+    "input": "/home/asreonn/uwu/Scripts/games/godot/project-TD/tests/artifacts/progression/q1_persistent20",
+    "tables": {
+      "persistent": 171
+    }
+  },
+  {
+    "batch": "q4_economy",
+    "input": "/home/asreonn/uwu/Scripts/games/godot/project-TD/tests/artifacts/progression/q4_economy",
+    "tables": {
+      "matrix": 31
+    }
+  }
+]

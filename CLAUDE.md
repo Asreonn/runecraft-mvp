@@ -62,5 +62,6 @@ then `tools/bg.sh wait NAME MAX` (never poll with `pgrep -f`).
   grants / vulnerability / Jolt into the attacker's own events. See `docs/design/supporter/SUPPORTER_V1.md`.
 - **VFX** is display only: `scripts/vfx.gd` facade over `scripts/vfx/` pooled batches, styles in
   `data/vfx_styles_v1.json`; gameplay callbacks never depend on it.
-- **UI** art comes only from Penpot exports in `assets/ui/` (`ui/skin.gd`); text through `ui/i18n.gd` with EN/TR
+- **UI** art comes only from the 2D Factory (`tools/asset_factory_2d/`, JSON specs; Penpot retired 2026-11-29, legacy
+  exports in `assets/ui/` via `ui/skin.gd` until replaced); text through `ui/i18n.gd` with EN/TR
   parity.

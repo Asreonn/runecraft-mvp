@@ -1,4 +1,5 @@
 # RuneCraft — 130 Füzyonun Gerçek Kalite Denetimi ve V2 Mekanik Ayrıştırma
+> **SUPERSEDED IN PART:** V4 modes are implemented (`scripts/rune_modes.gd`); the "oyun içi test edilmedi" status below is stale. K-V4-09 amended 24 Nov for status ops (DECISIONS). Poison G3 (`heal_suppression`) rows were renamed to corrosion on 9 Dec. The 130-scenario corpus history below is not rewritten.
 
 **Durum:** Tasarım önerisi; oyun içi test edilmedi. Bu belgede G1/G2–G5/tam aktarma kararları korunur. Amaç 130 satırı yalnız renkle değil, hareket, hedef topolojisi, olay/konum, koşul ve zamanlamayla ayrıştırmaktır.
 

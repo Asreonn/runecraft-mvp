@@ -1,0 +1,9 @@
+{
+ "runes/blood/abilities/rupture/short": "Tam yoğunlukta {rupture} Kan hasarıyla patlar",
+ "templates/graft_native_element": "Element vericiden gelir: {element}.",
+ "ui/artifact_C01_desc": "Her haritada bir ikmal seç: {mana} mana, {stones} mana taşı veya rastgele bir G{rune_grade} rün.",
+ "runes/poison/abilities/contagion/short": "Bu kulenin Zehriyle ölen düşman Zehri {contagion} komşuya bulaştırır",
+ "runes/blood/abilities/intensity/short": "Kanama her karoda güçlenir, en çok {max_int} yoğunluğa çıkar",
+ "runes/mana/abilities/mana_siphon/short": "{hit} mana hasarı; eksilen canın %{siphon_pct} kadarı manaya döner",
+ "runes/mana/abilities/mana_mark/short": "{mark_dur} sn boyunca eksilen canın %{mark_pct_pct} kadarı manaya döner"
+}

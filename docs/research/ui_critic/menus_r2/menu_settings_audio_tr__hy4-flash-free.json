@@ -1,0 +1,60 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The top-left bar (x=24-568, y=18-70) is a gray beveled strip, not the dark granite used by the panel, with a 40px unexplained gap between the gold '1' and the divider and a serif 'PROFİL 1' that matches nothing else on screen. The 'Ayarlar' title sits inside the 12px top border and breaks the cyan rune channel at 22px, leaving no dominant header.",
+  "fonts": "Three faces are live at once: Eczar on 'Ayarlar', a lighter serif on 'SES DÜZEYİ'/'SEÇENEKLER', Nunito on labels and buttons. Section headers are 16px while category-button labels are 18px, so the hierarchy is inverted.",
+  "padding": "Left rail holds five buttons from y=276 to y=546, then 234px of empty stone before the reset button at y=780. Right pane's last toggle ends at y=673 with 163px of blank granite to the panel bottom at y=836. The 600px-tall panel carries about 510px of content.",
+  "empty_space": "The bottom-left quadrant (x=472-692, y=550-780) and bottom-right area (x=735-1450, y=680-836) are empty; content is top-weighted and the panel is anchored to the bottom only by the two action buttons.",
+  "dashboard": "Five identical 325px gold bars, five identical '100%' readouts, 1px gray rules and a right-aligned numeric column read as a settings spreadsheet; there is no live preview, no rune-state feedback and no diegetic framing.",
+  "stock_controls": "The two toggles are rounded pill switches (near-black OFF, gold ON) with circular gem handles — a generic OS/mobile switch shape. The sliders are flat bars with diamond handles on a 1px track, also stock widget geometry."
+ },
+ "flaws": [
+  {
+   "where": "Left category rail below the 'Veri' button (x=472-692, y=550-780)",
+   "what": "234px of empty granite; 'Varsayılanlara dön' is bottom-anchored at y=780 instead of following the list, breaking the 10-12px spacing rhythm used above.",
+   "fix": "Move 'Varsayılanlara dön' to x=472, y=558 at 220x44px (12px below 'Veri'), delete its bottom anchor, and cut the panel height from 600px to 470px."
+  },
+  {
+   "where": "Right settings pane below the two toggles (x=735-1450, y=680-836)",
+   "what": "About 156px of blank stone; content ends at y=673 while the panel bottom is y=836, so the pane reads half-filled.",
+   "fix": "Set panel bottom to y=706 (height 470px) and place 'Kapat' at x=1255, y=650, 195x44px, leaving a 12px bottom inset."
+  },
+  {
+   "where": "Section headers 'SES DÜZEYİ' and 'SEÇENEKLER' (x=735, y=288 and y=580)",
+   "what": "Rendered in a light serif distinct from both the Eczar title and the Nunito body; at 16px they are smaller than the 18px category labels, inverting hierarchy, and their 1px gray underlines read as form rules.",
+   "fix": "Set both to Nunito Bold 13px uppercase, letter-spacing 2px, color #7FE3E8, and replace each underline with a 2px #2FC8D6 rune channel capped by 6px diamonds."
+  },
+  {
+   "where": "'Ayarlar' title (x=920-1000, y=238-252)",
+   "what": "22px text centered inside the 12px top border interrupts the cyan rune channel, and its serif weight nearly matches the section headers, so no single title dominates.",
+   "fix": "Render Eczar 28px, color #F2E6C8, left-aligned at x=735, y=258, and run the top rune channel unbroken across the full 1020px edge with no text overlapping it."
+  },
+  {
+   "where": "The five volume sliders 'Ana ses' through 'Ortam sesi' (x=1045-1452, y=310-537)",
+   "what": "Five identical flat gold bars of equal length, five identical diamond handles and five identical '100%' readouts; the repetition is stock range-widget geometry and reads as a spreadsheet.",
+   "fix": "Rebuild each as 20 carved rune segments (14x12px, 2px gaps), cyan lit fill, an 18x18 gem handle with a 2px bevel, and stagger defaults to 100/80/90/70/60."
+  },
+  {
+   "where": "Toggles 'Sesi kapat' and 'Pencereden çıkınca sesi kıs' (x=1398-1450, y=619 and y=671)",
+   "what": "Rounded pill switches with circular handles are generic OS controls; the OFF fill is near-black on near-black granite (about 1.4:1 contrast), so the off control reads as an empty slot.",
+   "fix": "Use one 44x24px carved stone rocker for both rows: 16px inset rune-gem handle, 2px cyan border when ON, #6B7A82 border and #3A444C fill when OFF."
+  },
+  {
+   "where": "Top-left currency/profile bar (x=24-568, y=18-70)",
+   "what": "Gray bevel rather than granite, serif 'PROFİL 1' at 16px, an unexplained 40px gap after the gold '1', and no rune channel or corner studs; it floats over the world with no visual kinship to the panel.",
+   "fix": "Rebuild as 544x52px dark granite with a 2px cyan top rune channel and two 6px corner studs; Nunito 15px labels, 20px icons, 12px padding, single 1px divider at x=320."
+  },
+  {
+   "where": "Vertical divider at x=710 and the section underlines (y=290, y=582)",
+   "what": "1px flat gray lines with no rune detail; the divider stops at y=760, leaving 20px gaps at the top and bottom of the panel interior.",
+   "fix": "Replace with a 2px #2FC8D6 channel spanning y=258-694 with 8px diamond caps at both ends, and use the same channel under both section headers."
+  },
+  {
+   "where": "'100%' value column (x=1415-1452) and category labels (x=520)",
+   "what": "Gold serif numerals at 18px sit 14px from the panel edge and 45px from the handle at x=1370, giving a ragged right edge; the 18px bold category labels outrank the 16px body labels they navigate.",
+   "fix": "Add a 64px value column at x=1380-1444 in Nunito 15px semibold color #F2E6C8, center handles at x=1360, and set category labels to Nunito 15px semibold with 18px icons."
+  }
+ ],
+ "top_fix": "Cut the panel from 1020x600 to 1020x470px, move 'Varsayılanlara dön' to x=472,y=558, and replace all five flat sliders and both pill toggles with 20-segment rune sliders and 44x24px carved rockers in a single Eczar/Nunito type system — one structural change that removes both dead zones, the stock widgets and the dashboard reading."
+}

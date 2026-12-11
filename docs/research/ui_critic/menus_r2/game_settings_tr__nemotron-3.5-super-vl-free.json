@@ -1,0 +1,45 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The top channel is just thin cyan corner ticks and side pips over a dark band, and the ‘Ayarlar’ title is oversized (~38px), so the header reads cheap and the title competes with the decoration instead of sitting inside a carved stone header bar.",
+  "fonts": "Three font treatments appear on one panel: a serif title ‘Ayarlar’, all-caps section headers ‘OYANIŞ’/‘KAMERA’, and light Nunito body labels — breaking the Eczar-for-titles / Nunito-for-everything-else rule.",
+  "padding": "Every settings row places the label flush left (~x725) and the control flush right (~x1115–1425), leaving ~300–350px of dead dark space between them with no consistent gutter; content is crammed to both edges instead of keeping >=12px inside borders with one shared label column.",
+  "empty_space": "The ~612px-tall panel holds only ~440px of content: a ~125px dead zone below ‘Kamera efektleri’ before the footer buttons and a ~60px gap between the OYANIŞ and KAMERA sections.",
+  "dashboard": "Label-left / control-far-right rows plus flat stock sliders and toggles make the panel read as a settings dashboard, not a fantasy game UI.",
+  "stock_controls": "Sliders are flat yellow tracks with tiny circle handles, toggles are white-pill default switches, and ‘Türkçe’ is a plain rectangular dropdown with a chevron — stock engine widgets that clash with the carved light-stone panel."
+ },
+ "flaws": [
+  {
+   "where": "Panel header, top center — the ‘Ayarlar’ title and the cyan rune channel band.",
+   "what": "The title is oversized (~38px) and floats over a thin cyan tick channel (four corner diamonds + side pips) with no carved header background, so the header looks cheap and the title competes with the decoration.",
+   "fix": "Replace the tick channel with one carved light-stone header band ~56px tall spanning the full panel width; set ‘Ayarlar’ in Eczar at ~24px centered inside the band, and keep the cyan channel as a thin inset line at the band’s top edge only."
+  },
+  {
+   "where": "Right column section headers — ‘OYANIŞ’ and ‘KAMERA’ versus the ‘Ayarlar’ title and the body labels.",
+   "what": "Mixed fonts: serif title, all-caps section headers in a different face, and light Nunito body labels coexist on one panel, violating the Eczar-titles / Nunito-everything-else rule.",
+   "fix": "Restyle ‘OYANIŞ’ and ‘KAMERA’ as Nunito body-label size/weight (not all-caps serif); reserve Eczar for the panel title only so every label, value, and button uses one font."
+  },
+  {
+   "where": "Every Settings row in the right column — Dil dropdown, Hasar sayılan slider, İlk karışılmalar slider, Pencereden çıkınca duraklat toggle, Kamera hızı slider, Kenardan kaydırma toggle, Kamera efektleri toggle.",
+   "what": "Labels sit flush left (~x725) and controls flush right (~x1115–1425), leaving ~300–350px of dead dark space between label and control on each row — a dashboard split with no shared label column and content crammed to both edges.",
+   "fix": "Build each row as label → fixed 40px gutter → carved-stone control → narrow right-aligned value column; delete the ~300px dead middle so rows share one left edge and one label column."
+  },
+  {
+   "where": "Bottom half of the right column and the gap between sections.",
+   "what": "The panel is ~612px tall but content only fills ~440px: ~125px of empty dark panel below ‘Kamera efektleri’ before the footer buttons, plus a ~60px gap between the OYANIŞ block and the KAMERA header.",
+   "fix": "Increase inter-row and inter-section spacing to ~110px so content fills the panel vertically, or shrink the panel height to ~500px, eliminating the large empty areas."
+  },
+  {
+   "where": "All stock controls in the right column — Kamera hızı slider, Pencereden çıkınca duraklat toggle, Dil dropdown, and the other sliders/toggles.",
+   "what": "Flat yellow slider tracks with tiny circle handles, white-pill default toggles, and a plain rectangular ‘Türkçe’ dropdown with a chevron read as stock engine widgets, out of place on the carved stone panel.",
+   "fix": "Skin every control as carved light stone at 1:1 pixel scale — slider as a stone track with a gold-filled stud handle, toggle as a stone switch with a raised stud, dropdown as a stone button with a cyan chevron; no stretching."
+  },
+  {
+   "where": "Footer buttons — ‘Varsayılanlara dön’ (left) and ‘Kapat’ (right).",
+   "what": "Both buttons are identical gold primary buttons, giving the destructive reset-to-defaults action the same visual weight as the main close action.",
+   "fix": "Make ‘Varsayılanlara dön’ a light-stone secondary (unfilled) button and keep only ‘Kapat’ as the single gold primary button."
+  }
+ ],
+ "top_fix": "Rebuild each Settings row as label → 40px gutter → carved-stone control → fixed-width right value column, replacing every stock slider/toggle/dropdown with a 1:1 light-stone equivalent, which collapses the dead middle, kills the dashboard look, and removes the stock-widget clash in one construction change."
+}

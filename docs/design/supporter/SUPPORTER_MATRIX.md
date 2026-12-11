@@ -1,4 +1,5 @@
 # Supporter v1 — gövde kataloğu ve projeksiyon matrisi (veriden üretildi: tools/support_report.py)
+> **SUPERSEDED ROWS:** Poison G3 row still names `heal_suppression` — renamed to corrosion 9 Dec (DECISIONS); water slot names migrated. Regenerate with `tools/support_report.py` instead of hand-editing this generated file.
 
 Kaynak: `data/supporter_bodies_v1.json`, `data/support_projections_v1.json` (operatör tablosu), `data/rune_mechanics_v1.json`. Sayılar plan başlangıcıdır, ölçülmüş denge değildir.
 

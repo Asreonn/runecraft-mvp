@@ -1,0 +1,13 @@
+18:01:35   x opencode/muse-ember-1.1-free dropped from the pool (quota / rate limit: t reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.)
+18:01:35   ! opencode/muse-ember-1.1-free: opencode/muse-ember-1.1-free: quota: igner · muse-ember-1.1-free
+Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+hive 12
+18:06:56   x opencode/subq-savant-1.4-free dropped from the pool (quota / rate limit: t reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.)
+18:06:56   ! opencode/subq-savant-1.4-free: opencode/subq-savant-1.4-free: quota: gner · subq-savant-1.4-free
+Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+18:06:56   x opencode/deepseek-v4.1-flash-free dropped from the pool (quota / rate limit: t reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.)
+18:06:56   ! opencode/deepseek-v4.1-flash-free: opencode/deepseek-v4.1-flash-free: quota:  · deepseek-v4.1-flash-free
+Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+mana 20
+18:12:49   ! openrouter/particle-ai/particle-1:free: no JSON object in reply
+wind 11

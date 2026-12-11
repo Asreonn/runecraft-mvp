@@ -1,4 +1,5 @@
 # RuneCraft — project overview (for reviewers and planning agents)
+> HISTORICAL SNAPSHOT: dated overview, not current architecture. Binding: docs/DECISIONS.md; current file map: docs/CODEMAP.md (regenerate with python3 tools/code_map.py); current rules: AGENTS.md + CLAUDE.md. Architecture/save/Penpot/passive statements below are superseded where they conflict.
 
 RuneCraft is a **3D voxel** tower-defense game built in Godot 4.7 (GL Compatibility renderer, GDScript only),
 viewed from a high orthographic angle.
@@ -102,7 +103,7 @@ Command-line flags (after `--`) are parsed in `scripts/game.gd` `_parse_args`:
 ## Design sources
 
 - **Rune mechanics.**
-  - Design doc: `design/RUNE_MECHANICS.md` (Turkish).
+  - Design doc: `docs/RUNE_MECHANICS.md` (Turkish).
   - Reference implementation and tests: `rules/python/`.
   - Generated reports: `docs/reports/` — balance, scenario walkthroughs, rune cards.
 - **GDD and briefs.** `source_package/` (historical; each file carries a status note pointing to

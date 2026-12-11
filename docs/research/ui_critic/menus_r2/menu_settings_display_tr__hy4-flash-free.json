@@ -1,0 +1,60 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Still cheap: 'Ayarlar' (x≈920–1000, y≈247) sits directly on the 2 px cyan rail at y≈246 with no plaque or gap, and 12 repeated Y/V glyphs run across the top edge as clip art.",
+  "fonts": "Four type roles with no scale rule: title Eczar 24 px, nav Eczar 17 px bold, section headers Nunito 13 px all-caps, labels Nunito 15 px; 'EKRAN' and 'Tam ekran' read at equal weight.",
+  "padding": "Headers 'EKRAN'/'GRAFİK' and every row label share x=736 with 0 px indent, while dropdown values sit 20 px inside their boxes; section-to-row gaps are 39/40 px but row-to-row gaps are 47/54/50 px — no single inset or row rule.",
+  "empty_space": "148 px dead band from the last row (y≈632) to the buttons (y≈780), plus 245 px of empty left column below the nav stack (y≈530–780); a 610 px panel holds ~360 px of content.",
+  "dashboard": "The right column (x=736–1450, y=285–632) is a flat two-column label/value table with hairline rules and no carved sub-panels, preview, or game-specific element — a software preferences dialog.",
+  "stock_controls": "Toggles are 55×26 pure-black OS pills with a pearl knob; dropdowns are 335×30 grey-stroked boxes with standard chevrons — neither uses the carved stone button component."
+ },
+ "flaws": [
+  {
+   "where": "lower half of the settings panel, between the 'Azaltılmış hareket' row (y≈619) and the bottom buttons (y≈780)",
+   "what": "148 px empty horizontal band (y≈632–780); the left column under the last nav button (x=470–681, y≈530–780) is 245 px of nothing in a panel spanning y=235–845.",
+   "fix": "Cut panel bottom from y=845 to y=730, place both bottom buttons at y=660 (43 px tall, 27 px inside the new border), and move 'Varsayılanlara dön' from y=780 to y=554 with a 24 px gap under the nav stack."
+  },
+  {
+   "where": "'FPS sınırı', 'Grafik kalitesi' and 'Ölçekleme' dropdowns (x=1115–1450, y=357/503/553)",
+   "what": "335×30 grey-stroked rectangles with standard chevrons; the '144' value uses 28 px of a 335 px interior, leaving ~300 px dead space per control.",
+   "fix": "Replace with 180×36 carved light-stone plates, right edge fixed at x=1450 (left x=1270), 2 px inset bevel, Eczar 16 px value, 12 px cyan rune chevron instead of the OS arrow."
+  },
+  {
+   "where": "toggles on 'Tam ekran', 'FPS'i göster' and 'Azaltılmış hareket' (x≈1395–1450, y≈314/413/606)",
+   "what": "55×26 pure-black pill tracks with a 1 px grey border and pearl diamond knob — stock mobile switches; #000 exists nowhere else in the panel palette.",
+   "fix": "Rebuild as 56×28 carved stone tracks with a 3 px inset bevel and a 16×16 cyan rune stud that slides 24 px; gold #E8B84B for ON, dim cyan #3A6A78 for OFF, no black."
+  },
+  {
+   "where": "centered 'Ayarlar' title (x≈920–1000, y≈247) and the cyan rune rail across the panel top (y≈246)",
+   "what": "Title sits on the 2 px cyan line with no gap or plaque, so the stroke crosses the word; 12 evenly repeated Y/V glyphs on the rail read as decorative clip art.",
+   "fix": "Punch a 200 px gap in the rail at x=864–1064, reduce to 6 glyphs, and set 'Ayarlar' in Eczar 22 px on a 200×36 carved granite plaque with 6 px inner padding."
+  },
+  {
+   "where": "right-column label baselines: 'Tam ekran' y≈324, 'FPS sınırı' y≈371, 'FPS'i göster' y≈425, 'GRAFİK' y≈479, 'Grafik kalitesi' y≈519, 'Ölçekleme' y≈569, 'Azaltılmış hareket' y≈619",
+   "what": "Gaps alternate 47/54/54/40/50/50 px; 'GRAFİK' is 54 px below the row above it and only 40 px above the next, so the two sections use different spacing.",
+   "fix": "Snap to a 48 px grid: EKRAN header at y=285 with rows at y=333/381/429, GRAFİK header at y=477 with rows at y=525/573/621; align every control center to its label baseline."
+  },
+  {
+   "where": "type roles across the panel: title (Eczar 24 px), nav buttons (Eczar 17 px bold), 'EKRAN'/'GRAFİK' (Nunito 13 px caps), row labels (Nunito 15 px)",
+   "what": "Four roles with no size step; section headers use the same face and near the same size as body labels, collapsing the hierarchy.",
+   "fix": "Lock to three roles: title Eczar 22 px, section header Eczar 15 px with a 1 px cyan underline, labels and values Nunito 16 px regular; remove all-caps and set both headers and labels to x=736."
+  },
+  {
+   "where": "entire right content column (x=736–1450, y=285–632)",
+   "what": "Flat label/value table separated by two hairline rules; no carved sub-panels, no preview, no game idiom — the panel reads as a settings form.",
+   "fix": "Wrap each section in a 690×190 carved granite inset panel at x=736 (y=285 and y=477) with a 24 px title tab, and place a 64×64 animated rune seal in the GRAFİK panel's open area."
+  },
+  {
+   "where": "top-left status bar (x=28–565, y=18–68): '0 KRP', coin glyph, '1', 'PROFİL 1'",
+   "what": "537×50 rounded rectangle with a 1 px grey stroke and emoji-style coin/person icons; no cyan studs or rune channel, and a different serif from the menu.",
+   "fix": "Rebuild as a 300×44 carved granite plaque at x=28,y=24 with two cyan corner studs, Eczar 16 px 'PROFİL 1', Nunito 15 px tabular figures for both numbers, and 16×16 carved rune icons."
+  },
+  {
+   "where": "'Varsayılanlara dön' button (x=470–681, y=781–823)",
+   "what": "A destructive reset that discards every setting is rendered as a neutral light-stone button, while only 'Kapat' gets the gold primary variant; the stated danger role is unused.",
+   "fix": "Use the red carved danger component #B3402F with a 2 px inset bevel and Eczar 16 px white label, keeping the same 211×43 footprint."
+  }
+ ],
+ "top_fix": "Rebuild the right column as two carved granite inset sub-panels on a 48 px row grid (headers y=285 and y=477; rows y=333/381/429 and y=525/573/621), replace the black pills and grey dropdowns with 56×28 carved toggles and 180×36 carved stone dropdowns, and cut the outer panel bottom from y=845 to y=730 with both bottom buttons at y=660."
+}

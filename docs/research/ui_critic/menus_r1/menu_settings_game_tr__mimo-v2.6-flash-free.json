@@ -1,0 +1,70 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Partly fixed. The Ayarlar modal got the cyan channel, but the title 'Ayarlar' (Eczar ~30px) still sits raw on the line with no plate, and the left menu panel and 'Süren koşu' panel have no channel at all — three different header treatments.",
+  "fonts": "Not fixed. Eczar still set on data: 'Harita 1 · Dalga 12' (~20px serif) and the stat numerals 1/4/810, so data reads at near-title size while '1.00×' is Nunito — three number styles in one screen.",
+  "padding": "Not fixed. Left menu panel spans x66–485 but its buttons span x90–440 (24px left inset vs 45px right inset, 21px asymmetry). Modal footer 'Varsayınlara dön' starts at x470 while every content row starts at x733 — two left edges inside one panel.",
+  "empty_space": "Not fixed, worse. Content ends at y657 and the footer starts at y790 (133px x 714px of dead panel), and the tab column is empty from y540 (Veri) to y790 — a 250px x 210px void.",
+  "dashboard": "Not fixed. The gameplay currency HUD pill at top-left (x12–560, y18–60), the 'Kayıt 2026-12-06 03:55' timestamp and the three flat stat tiles read as a dashboard, not a game menu.",
+  "stock_controls": "Not fixed. The 'Dil' Türkçe select is a flat OS combo, the 'Kamera hızı' slider is a 4px gray line with a white circle, and there are two different toggle components on the same page."
+ },
+ "flaws": [
+  {
+   "where": "The 'Süren koşu' save panel (x1310–1855, y630–940) against the Ayarlar modal (x445–1474, y225–845)",
+   "what": "Hard overlap of 164px x 215px: the '1 Kale' stat box starts at x1323, entirely inside the modal, and is drawn on top of it. The modal also overlaps the left menu panel's right edge (panel ends x485, modal starts x445) by 40px.",
+   "fix": "While a modal is open, hide the side panels (set visible=false on the left menu and save card) and center the modal at x560–1360 (800 wide) in the cleared area; or if the side panels must stay, cap the modal at x520–1290 so no edge crosses x1300."
+  },
+  {
+   "where": "Settings content area below the 'Kamera efektleri' row, and the tab column below the 'Veri' tab",
+   "what": "133px tall x 714px wide empty band from y657 to y790, plus a 250px x 210px empty column from y540 to y790 — roughly a third of the modal is void.",
+   "fix": "Cut modal height from 620px to 470px (top y225 → bottom y695) so the footer sits at y640 with a 28px gap under the last row, and vertically center the 5-tab list in the column (tabs y300–520) instead of top-aligning it."
+  },
+  {
+   "where": "Three golds for the same primary action: 'DEVAM ET' (left menu), 'Kapat' (modal footer), 'Devam Et' (save panel), plus the '1.00×' slider value",
+   "what": "DEVAM ET is a ~#c9922e gradient, Kapat is flat ~#f7d84a, Devam Et is a muted ~#b8944a, and 1.00× is ~#e8a83c — four gold values on one screen, so primary-action hierarchy is unreadable.",
+   "fix": "Define one primary gold #F2C230 with a 2px #8A6414 inner stroke and #1A1206 label text, and apply it to DEVAM ET, Kapat, the active 'Oyun' tab and the 1.00× value; make the save panel's 'Devam Et' a light-stone secondary (#CFD6E0 fill, #1A1206 text)."
+  },
+  {
+   "where": "The 'Dil' row's Türkçe dropdown (x1090–1447, y300–330)",
+   "what": "Flat #D4D4D4 rectangle with a chevron — a stock OS combo box with no carved bevel, unlike every light-stone button on the screen; its value is left-aligned inside the box while every other value is right-aligned at x1440.",
+   "fix": "Replace with the same carved light-stone component used by the tab list: 300x36 at x1147–1447, fill #CFD6E0, 2px #8F99A8 top/left bevel and #6B7484 bottom/right, value right-aligned to x1420, chevron 16px at x1428."
+  },
+  {
+   "where": "Off-state toggles on 'Pencereden çıkınca duraklat' (y463) and 'Kenardan kaydırma' (y606) vs 'Hasar sayıları' (y363) and 'Kamera efektleri' (y657)",
+   "what": "Two different controls: the ON rows show a 44x22 white pill, the OFF rows show only a ~10px dark-gray dot at x1428 with no track — about 1.6:1 against the #0D1220 panel, so they are effectively invisible.",
+   "fix": "One toggle component everywhere: 44x24 track with a 1px border, off = track #2A3242 + border #4A5568 + knob #8892A4 (4.6:1), on = track #22D3EE + knob #0D1220, right-aligned so the track's right edge is x1447."
+  },
+  {
+   "where": "The 'Kamera hızı' slider (track x1043–1447, y557)",
+   "what": "A 4px flat #4B5563 line with a plain 14px white circle knob — a stock widget with no rune styling — and its '1.00×' value is gold while the 'Türkçe' value 44px above is white, so the value column has two colours.",
+   "fix": "Rebuild it as the rune channel: 8px groove #0E7490, fill #22D3EE up to the value, knob = 20x24 light-stone square (#CFD6E0, 2px #8F99A8 bevel); set '1.00×' to Nunito 16px #FFFFFF right-aligned at x1447 to match the Dil value column."
+  },
+  {
+   "where": "Left menu panel (x66–485) button insets, and the modal footer row",
+   "what": "Buttons run x90–440, giving 24px on the left and 45px on the right — 21px of asymmetric padding. The footer's 'Varsayınlara dön' starts at x470 (tab column) while all content rows start at x733, so the panel has two different left edges.",
+   "fix": "Set the menu buttons to x90–461 (24px both sides) or narrow the panel to x66–464; move 'Varsayınlara dön' to start at x733 (content edge) with 'Kapat' right edge at x1447, and give both a 28px gap above the panel's bottom border."
+  },
+  {
+   "where": "Panel headers: Ayarlar top edge vs the left menu panel top edge vs the 'Süren koşu' top edge",
+   "what": "Only the modal carries the bright cyan channel with V pips; the left menu panel is a plain dark edge and the save panel has a thin gray line — the signature element appears once. The 'Ayarlar' title is raw text on the line with no plate, at ~30px.",
+   "fix": "Give all three panels the identical 12px channel (#0E7490 groove, #22D3EE highlight, V pip every 48px, corner diamonds), and seat every title on a 40px light-stone plate (#CFD6E0) centered over the channel at 22px Eczar."
+  },
+  {
+   "where": "'Harita 1 · Dalga 12' (y697) and the stat numerals 1/4/810 in the save panel",
+   "what": "Set in Eczar serif at ~20px/28px, so game data is typographically equal to the 'Süren koşu' title, while the '1.00×' value and every label are Nunito — the screen has three number styles.",
+   "fix": "Reserve Eczar for RUNECRAFT / Ayarlar / Süren koşu only; set 'Harita 1 · Dalga 12' to Nunito 15px #9AA7BD and the stat numerals to Nunito 800 28px #FFFFFF, keeping labels Nunito 600 12px #9AA7BD."
+  },
+  {
+   "where": "Top-left currency HUD bar (x12–560, y18–60)",
+   "what": "A rounded flat pill with a progress bar and 'PROFİL 1' — 0-radius stone geometry and a cyan channel are used everywhere else, and gameplay chrome on a menu screen is exactly the dashboard read the user rejected.",
+   "fix": "Hide the HUD on menu/pause states (visible=false when scene is MainMenu or Pause); if it must persist, restyle to a 44px stone strip with square corners (border-radius 0), the 12px cyan top channel, and move 'PROFİL 1' into the left panel header under RUNECRAFT."
+  },
+  {
+   "where": "'Kayıt 2026-12-06 03:55' (y838, save panel)",
+   "what": "~11px #6B7280 on #0D1220 is about 3.2:1 — fails AA at that size — and it is timestamp explainer text under the stat tiles.",
+   "fix": "Delete it; if a save stamp is required, set it in Nunito 14px #9AA7BD (4.9:1) and move it up to sit on the same line as the 'Harita 1 · Dalga 12' subtitle, left-aligned to x1345."
+  }
+ ],
+ "top_fix": "Kill the overlaps first: while the Ayarlar modal is open, hide the left menu panel and the 'Süren koşu' card, then center the modal at x560–1360 with its height cut to 470px (y225–695) so the footer sits 28px under the last row — that single change removes the 164x215px panel collision, the 133px empty band and the 250px dead tab column at once."
+}

@@ -24,17 +24,7 @@ overwrites. The latest terrain source export is
 `tools/optimize_meshes.gd`. Rune/unit sources and their pipelines live in
 `production/runes/` and `production/units/`.
 
-UI art comes only from Penpot. Its JS generators, exported sheets and pull
-scripts live in `production/ui_design/`. From any working directory:
-
-```bash
-bash production/ui_design/pull_penpot_exports.sh
-bash production/ui_design/pull_penpot_sheets.sh kit5
-```
-
-These require the user's running Penpot Docker stack. They query export metadata
-and copy textures into `assets/ui/`. The existing sheets/layouts remain editable
-production sources. No abandoned Python UI generators are retained.
+UI art comes only from the RuneCraft 2D Factory (`tools/asset_factory_2d/`, JSON specifications). Penpot is retired (2026-11-29, archive in `production/archive/penpot_2026-11-29/`); legacy exports in `assets/ui/` stay until replaced by factory publications. Do not pull Penpot exports or sheets with the archived scripts for new art.
 
 Goxel's existing code, built entry point, dependencies and local patch remain in
 `production/voxel-tools/`. Project MCP/OpenCode path values point there at the

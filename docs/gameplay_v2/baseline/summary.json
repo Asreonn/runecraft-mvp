@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "mode": "full_campaign",
+  "override": "",
+  "engine_timeout_seconds": 1200,
+  "map_limit": 3,
+  "attempt_limit": 120,
+  "dt": 0.016666666666666666,
+  "early_stop": false,
+  "runs": [
+    {
+      "profile": "novice",
+      "seed": 3,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 5,
+      "wave": 22,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 12233.0666666619,
+        "stones": 1346.0
+      },
+      "spent": {
+        "mana": 11016.6632077842,
+        "stones": 508.0
+      },
+      "wallet": {
+        "mana": 1296.40345888238,
+        "stones": 858
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "novice",
+      "seed": 7,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 5,
+      "wave": 21,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 11510.2100000148,
+        "stones": 1239.0
+      },
+      "spent": {
+        "mana": 11247.8924715382,
+        "stones": 508.0
+      },
+      "wallet": {
+        "mana": 342.317528461777,
+        "stones": 751
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "novice",
+      "seed": 11,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 1,
+      "wave": 5,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 667.033333333267,
+        "stones": 2.0
+      },
+      "spent": {
+        "mana": 286.027730884033,
+        "stones": 17.0
+      },
+      "wallet": {
+        "mana": 461.005602449374,
+        "stones": 5
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "novice",
+      "seed": 19,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 4,
+      "wave": 20,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 10464.3333333291,
+        "stones": 1055.0
+      },
+      "spent": {
+        "mana": 9824.89468979399,
+        "stones": 334.0
+      },
+      "wallet": {
+        "mana": 719.438643539941,
+        "stones": 741
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "novice",
+      "seed": 23,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 5,
+      "wave": 22,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 11887.5666666574,
+        "stones": 1300.0
+      },
+      "spent": {
+        "mana": 11016.1212730892,
+        "stones": 508.0
+      },
+      "wallet": {
+        "mana": 951.445393577754,
+        "stones": 812
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "average",
+      "seed": 3,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 4,
+      "wave": 17,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 7189.50000000946,
+        "stones": 778.0
+      },
+      "spent": {
+        "mana": 7198.54001037929,
+        "stones": 773.0
+      },
+      "wallet": {
+        "mana": 70.9599896212544,
+        "stones": 25
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "average",
+      "seed": 7,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 5,
+      "wave": 21,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 11481.8100000147,
+        "stones": 1349.0
+      },
+      "spent": {
+        "mana": 11246.9390635836,
+        "stones": 1289.0
+      },
+      "wallet": {
+        "mana": 314.87093641645,
+        "stones": 80
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "average",
+      "seed": 11,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 4,
+      "wave": 20,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 10423.4333333344,
+        "stones": 1102.0
+      },
+      "spent": {
+        "mana": 10385.051181022,
+        "stones": 894.0
+      },
+      "wallet": {
+        "mana": 118.382152311655,
+        "stones": 228
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "average",
+      "seed": 19,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 4,
+      "wave": 18,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 7993.73333334562,
+        "stones": 985.0
+      },
+      "spent": {
+        "mana": 7952.18811654645,
+        "stones": 849.0
+      },
+      "wallet": {
+        "mana": 121.545216787351,
+        "stones": 156
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "average",
+      "seed": 23,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 5,
+      "wave": 22,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 12148.66666666,
+        "stones": 1426.0
+      },
+      "spent": {
+        "mana": 11843.6066375437,
+        "stones": 1281.0
+      },
+      "wallet": {
+        "mana": 385.060029122993,
+        "stones": 165
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "expert",
+      "seed": 3,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 4,
+      "wave": 17,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 8179.73333334073,
+        "stones": 861.0
+      },
+      "spent": {
+        "mana": 8062.90825553865,
+        "stones": 829.0
+      },
+      "wallet": {
+        "mana": 196.825077794749,
+        "stones": 52
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "expert",
+      "seed": 7,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 4,
+      "wave": 19,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 10867.0633333468,
+        "stones": 1177.0
+      },
+      "spent": {
+        "mana": 10850.9440411078,
+        "stones": 1161.0
+      },
+      "wallet": {
+        "mana": 96.1192922253211,
+        "stones": 36
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "expert",
+      "seed": 11,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 5,
+      "wave": 21,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 13414.2999999878,
+        "stones": 1313.0
+      },
+      "spent": {
+        "mana": 12559.0280369348,
+        "stones": 994.0
+      },
+      "wallet": {
+        "mana": 935.271963064821,
+        "stones": 339
+      },
+      "censored": false,
+      "fatal_count": 0
+    },
+    {
+      "profile": "expert",
+      "seed": 19,
+      "stop": "wall_time_cap",
+      "maps_won": [],
+      "map": 1,
+      "camp": 5,
+      "wave": 22,
+      "castle_hp": 6,
+      "earned": {
+        "mana": 15219.7666666407,
+        "stones": 1827.0
+      },
+      "spent": {
+        "mana": 15077.4353683001,
+        "stones": 1753.0
+      },
+      "wallet": {
+        "mana": 222.331298365153,
+        "stones": 94
+      },
+      "censored": true,
+      "fatal_count": 0
+    },
+    {
+      "profile": "expert",
+      "seed": 23,
+      "stop": "castle_lost",
+      "maps_won": [],
+      "map": 1,
+      "camp": 5,
+      "wave": 23,
+      "castle_hp": 0,
+      "earned": {
+        "mana": 15416.8333333041,
+        "stones": 1798.0
+      },
+      "spent": {
+        "mana": 15191.0089958697,
+        "stones": 1767.0
+      },
+      "wallet": {
+        "mana": 305.824337462435,
+        "stones": 51
+      },
+      "censored": false,
+      "fatal_count": 0
+    }
+  ]
+}

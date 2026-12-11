@@ -1,4 +1,5 @@
 # İki ağaç v3 — düğüm listesi (veriden üretildi: tools/meta/trees_v3_doc.py)
+> **SUPERSEDED ROWS:** `GA_first` artık yuva vermez ve `GA_slot3`–`GA_slot6` silindi — 6 yuva baştan açık (`DECISIONS.md`, eser yuvaları bölümü). Bu üretilmiş liste o karardan öncedir; `tools/meta/trees_v3_doc.py` ile yeniden üretilmelidir, elle düzeltilmez.
 
 Lütuf: 75 düğüm (65 satın alınabilir, 90 puan). Uzmanlık: 84 düğüm, 145 KRP toplam, tahsis tavanı 60.
 

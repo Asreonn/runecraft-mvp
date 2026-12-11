@@ -1,4 +1,5 @@
 # Performance pass (2026-11-01)
+> Historical: measurements under GL Compatibility, pre-Forward+ (desktop renderer switched 8 Nov; DECISIONS). Kept as dated history.
 
 The user reported heavy lag. Measured on this machine's **Intel UHD (Raptor Lake) iGPU**, GL Compatibility,
 1920×1080, `--demo --seed 3`, wave 1 running (`tools/perf_probe.gd`). The machine also has an RTX 4060; Godot's GL

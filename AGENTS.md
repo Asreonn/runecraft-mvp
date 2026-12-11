@@ -17,7 +17,7 @@ Log every user request and its status in **Turkish** in `TODO.md` (`[ ]`, `[~]`,
 - `docs/`: current design, overview, `reports/` and historical `research/`.
   Retain an image only when a document or test uses it.
 - `production/`: editable assets, specs, tileset/rune/unit pipelines,
-  `ui_design/` Penpot sources and pull scripts, `mesh_originals/`, exports,
+  `ui_design/` legacy UI glyph sources and asset receipts, `mesh_originals/`, exports,
   voxel tools, fixtures and the canonical `skills/rune-voxel-factory/`.
 - `work/<task>/`: disposable agent work copies; ignored by Git and Godot.
   Delete a task copy after Claude reviews and merges it.
@@ -36,10 +36,14 @@ green and compiler parity; implement generic event/family/carrier behavior,
 never rune-pair-specific code. Document deliberate runtime/reference differences
 (cell targeting and runtime scale) in `docs/DECISIONS.md`.
 
-UI artwork comes **only from Penpot**, through
-`production/ui_design/pull_penpot_exports.sh` or `pull_penpot_sheets.sh`.
+**UI design rules live in `docs/UI_RULES.md`** (1:1 scale, no overlaps, one material / type system / component set,
+layout, audit). Every UI change follows them; agents audit captures against them.
+
+UI artwork comes **only from the RuneCraft 2D Factory** (`tools/asset_factory_2d/`, JSON
+specifications; see `docs/asset_factory/`). Penpot is retired (2026-11-29, archive in
+`production/archive/penpot_2026-11-29/`); legacy exports in `assets/ui/` stay until replaced.
 Rune icons may render the approved game voxels using `tools/render_rune_icons.gd`.
-Do not replace the UI with procedural Python/drawn artwork. No drawn grid lines
+Do not draw ad-hoc UI art outside the factory (no one-off Python/GDScript drawing per screen). No drawn grid lines
 in gameplay. Camera pitch stays **45°**, diagonal yaw 45° + k·90°; Q/E turns
 smoothly between corners.
 
@@ -54,7 +58,7 @@ flattening. Preserve upstream voxel tools and their local patch.
 
 ## Agents and Git
 
-Claude reviews and merges agent work. Use Codex **gpt-6.1-sol** for complex code,
+Claude reviews and merges agent work. **Design is Claude's alone** (user, 2026-11-29): Claude makes every visual/UX design decision (layouts, materials, motion, component looks, sheet presentation); Codex/other agents only implement an approved Claude design exactly and report open visual questions instead of deciding them. Use Codex **gpt-6.1-sol** for complex code,
 **gpt-6-luna** for research/simple jobs, accounts **c1 / c2** in parallel for
 bounded tasks with acceptance criteria. Work copies go only in `work/<task>/`;
 do not edit another active task copy. No autonomous loops. Preserve other work;

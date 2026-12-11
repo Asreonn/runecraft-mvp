@@ -1,4 +1,5 @@
 # RuneCraft — Rün mekaniği ve sınırsız otomatik craft (v1 + Rune Mechanics v2, 2026-11-01)
+> **SUPERSEDED IN PART — supersession chain:** decision 16 (every graft works; incompatible grafts are not rejected) → economy v2 → BA18 depth + RuneKit vNext numbers (caps removed) → Crafting V4 modes → corrosion/water slot migrations → Wind catalogue. This file's §1 event model remains the mental model for graft semantics (including pickless legacy); its numbers/rules below are history — `DECISIONS.md` wins. Kept, not deleted.
 
 **Durum:** tasarım + çalışan referans uygulama + Godot oyunu · son güncelleme 2026-10-31 (revizyon)
 **Güncel kararlar:** [`DECISIONS.md`](DECISIONS.md) bu belgenin önüne geçer (kamera, Mana rünü, çarpansal Shop
@@ -11,8 +12,8 @@ fiyatları, grafting paradigması, okunabilirlik, gelecek kapsamı).
 **Sayıların kaynağı:**
 - Numaralar prototip içindir.
 - Denge `rules/python/balance.py` ile ölçülüp ayarlandı.
-- Davranış `tests/python/test_mechanics.py` ile doğrulandı (127/127; ekonomi testleri dahil).
-- Godot oyunu ile referans arasındaki farklar: Codex eşdeğerlik raporu (`docs/research/parity/REPORT_ebacc10.md`). Yalnızca referansta
+- Davranış `tests/python/run.sh` ile doğrulanır (eski yol `tests/python/test_mechanics.py` kaldırıldı).
+- Godot oyunu ile referans arasındaki farklar: Codex eşdeğerlik raporu (`docs/reports/parity/PARITY_REPORT.md`). Yalnızca referansta
   doğrulanan bir davranış, oyunda da doğrulanmış sayılmaz.
 
 ---

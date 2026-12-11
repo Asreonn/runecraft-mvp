@@ -1,0 +1,50 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The cyan rune studs run as a strip across the whole top edge instead of corner studs + side pips, and 'Ayarlar' sits small in an oversized flat dark bar — the header looks cheap.",
+  "fonts": "Nav buttons, section titles (Eczar all-caps), row labels (Nunito), and the '1.00x' readout use different typefaces/sizes/weights — fonts are inconsistent.",
+  "padding": "Right-column controls don't share one right edge, row labels don't share one left edge, row gaps are uneven, and content breaks the ≥12px inside-borders rule — margins/padding issues in Settings.",
+  "empty_space": "A large dark empty area sits below 'Kamera efektleri' down to the footer buttons, and the right column empties after the sliders — too much empty space.",
+  "dashboard": "A left nav rail plus a settings grid plus a flat header plus 'Varsayılanlara dön'/'Kapat' reads like a settings dashboard, not an in-game rune UI.",
+  "stock_controls": "Engine-default sliders, toggles, and the 'Türkçe' dropdown with flat tracks and default knobs sit on the stone panel — plain default controls look out of place."
+ },
+ "flaws": [
+  {
+   "where": "the top header bar behind the 'Ayarlar' title",
+   "what": "The cyan rune studs/pips are repeated as a continuous strip across the whole top edge instead of being limited to corner studs and side pips, and the bar is a flat dark rectangle, so the header reads as a cheap stock frame rather than carved granite; 'Ayarlar' is small inside an oversized bar.",
+   "fix": "Delete the repeated stud strip; keep one cyan corner stud at each corner and side pips only on the side edges; shrink the header so 'Ayarlar' (Eczar, ~24px) has ≥12px inside the border and give the bar a carved-stone bevel."
+  },
+  {
+   "where": "the 'OYNANIŞ' and 'KAMERA' section header rows",
+   "what": "The section titles are all-caps Eczar at a large display size (~20px) that competes with the panel title and looks like dashboard section banners, breaking 'a panel is its title plus the decision'.",
+   "fix": "Set section titles to Eczar all-caps at ~16px, inline with the cyan channel icon at 12px, vertically centered with the first row label, and remove the underline rule."
+  },
+  {
+   "where": "nav buttons ('Oyun'…'Veri'), section titles ('OYNANIŞ','KAMERA'), row labels ('Dil','Kamera hızı'), and the '1.00x' readout",
+   "what": "At least three typefaces/sizes are mixed — nav buttons one weight, section titles a serif all-caps at a larger size, row labels Nunito at another size, and the value readout in a different yellow size — so fonts are inconsistent.",
+   "fix": "Use one typographic scale: Eczar for titles only ('Ayarlar', section titles) and Nunito for everything else (nav buttons, labels, value readouts) at a single body size ~14px, readouts in gold."
+  },
+  {
+   "where": "the slider in the 'Camera speed' (Kamera hızı) row, the 'Hasar sayılan' and 'İlk karıştırmalar' sliders, the toggles, and the 'Türkçe' dropdown",
+   "what": "These are unstyled engine-default range/toggle/option controls — flat gradient tracks, default knobs, default dropdown arrow — that look like stock widgets dropped on the stone panel ('plain default controls look out of place').",
+   "fix": "Replace each with a carved light-stone control built from the gold primary-button component: a recessed 28px-tall stone track, gold fill to value, a stone knob; the dropdown as a stone button with a cyan chevron; all on the 40px row grid."
+  },
+  {
+   "where": "the right column of the Settings panel (dropdown, sliders, toggles, '1.00x') and row labels",
+   "what": "Right-column controls do not share one right edge ('Türkçe' floats near the border, '1.00x' floats right of its slider), row labels do not share one left edge with the section title, row gaps are uneven, and content does not keep ≥12px inside borders ('margins / padding issues in Settings').",
+   "fix": "Force one label left edge (panel_left + 16px) and one controls right edge (panel_right − 16px, never touching the border); fixed 40px row height, 12px vertical gap; '1.00x' sits immediately right of its slider on the same baseline in gold Nunito 14px."
+  },
+  {
+   "where": "the area below 'Kamera efektleri' down to the footer buttons and the right side after the sliders",
+   "what": "A large dark empty area fills the lower panel below the last settings row, and the right column empties out — 'too much empty space' and 'no large empty areas' is violated.",
+   "fix": "Fill the panel: add the missing settings rows (Graphics, Audio, Controls, Data) or reduce panel height so no dark area exceeds ~100px; keep footer buttons at bottom corners ≥12px inside borders."
+  },
+  {
+   "where": "the whole panel composition (left nav rail, settings grid, flat header, footer Reset/Close)",
+   "what": "The left rail of generic buttons plus a settings grid plus a flat header plus 'Varsayılanlara dön'/'Kapat' reads as a settings dashboard, not an in-game rune UI ('it looks like a dashboard, not a game').",
+   "fix": "Treat the panel as one carved-stone slab: cyan rune channel along the top edge (corner studs only), title inside the channel, section headers as carved labels within the slab, footer buttons as raised gold/red carved stones; remove the nav rail, separators, and dashboard grid."
+  }
+ ],
+ "top_fix": "Re-grid the Settings panel so rows share one label left edge and one controls right edge (≥12px inside borders, 40px rows, 12px gaps), fill the dead area below 'Kamera efektleri' by adding the missing settings rows or cutting panel height so no dark area exceeds ~100px, and place 'Varsayılanlara dön'/'Kapat' as raised gold/red carved-stone footer buttons at the bottom corners — one slab, no dashboard grid, no empty area."
+}

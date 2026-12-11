@@ -1,4 +1,5 @@
 # Tower classes, tower rarity and passive runes — design v1 (2026-11-02)
+> **SUPERSEDED:** Superseded by VN3 bodies (18 Nov) and VN3-2b passive removal. Kept solely to explain pre-v12 save validation/refund (`scripts/towers.gd` predicates). No live producer may create passives. Do not delete.
 
 Agreed with the user (TODO §O–Q). This document is the implementation contract.
 
@@ -151,7 +152,7 @@ An experiment's tower accepts `"class"`, `"rarity"` (rolled with the experiment 
   shape); partially specified or unknown v4 tower data is rejected. Unplaceable passive items remain in the saved
   recovery list, like unplaceable runes.
 
-## Display names (chosen 2026-11-02 from gpt-6-luna proposals, `docs/NAMES_PROPOSALS_gpt6luna.md`; ids unchanged)
+## Display names (chosen 2026-11-02 from gpt-6-luna proposals, `docs/research/names_v1/NAMES_PROPOSALS_gpt6luna.md`; ids unchanged)
 
 | id | EN | TR |
 |---|---|---|

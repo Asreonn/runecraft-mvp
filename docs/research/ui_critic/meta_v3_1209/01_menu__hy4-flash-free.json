@@ -1,0 +1,60 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The '12' hexagon at x=31-100 is still a thin gold chevron with a serif numeral, butted against the currency card with no cyan channel — it reads as a cheap emblem, not carved stone.",
+  "fonts": "Title is Eczar as specified, but all seven button labels and the header numbers are serif/slab, not Nunito — the two families were never applied to the right layers.",
+  "padding": "Panel uses ~26px side inset while the title is centered and rows are left-aligned at x=90; there is no single label column, and the 12px inset rule is not held on the title or header.",
+  "empty_space": "~44px of granite between the title baseline (~415) and DEVAM ET (474), plus ~55px of empty panel below ÇIKIŞ (851) to the panel bottom (906).",
+  "dashboard": "Seven uniform flat gradient rows in a dark rectangle with no rune channel, no studs and no scrim over the bright world read as a settings list, not a game menu.",
+  "stock_controls": "Rounded blue-gray (#8590a4) gradient buttons with default play triangles and a bare white gear look like stock widget controls, not light-stone carved buttons."
+ },
+ "flaws": [
+  {
+   "where": "the RUNECRAFT title at the top of the left panel",
+   "what": "Set at ~60px Eczar, spanning ~355px of the 420px panel and centered on x=276 while every button is left-aligned at x=90 — oversized and off the label column.",
+   "fix": "Reduce to 34px Eczar with 1px letter-spacing and left-align its start at x=116, the same left edge as the button labels."
+  },
+  {
+   "where": "top edge and corners of the granite menu panel (x=66-487, y=195)",
+   "what": "Bare dark rectangle with a 1px border; the required cyan rune channel, corner studs and side pips are absent, which is why it reads as a plain box.",
+   "fix": "Add a 4px cyan (#3fd0e0) rune channel inset 12px along the top edge and 6px cyan studs at each corner."
+  },
+  {
+   "where": "all seven menu buttons from DEVAM ET to ÇIKIŞ",
+   "what": "Flat blue-gray gradient rounded rectangles (#8590a4, 8px radius) — stock widget appearance, wrong colour for the specified light-stone carved button.",
+   "fix": "Rebuild as 44px light-stone (#d8cdbb) beveled plates: 8px inset top highlight, 2px dark bottom shadow, 6px radius."
+  },
+  {
+   "where": "button labels DEVAM ET / YENİ KOŞU / EĞİTİM / HESAP VE PROFİL / İNANÇ AĞACI / AYARLAR / ÇIKIŞ",
+   "what": "Rendered in a serif/slab face while Nunito is specified for everything except titles; inconsistent with the Eczar title.",
+   "fix": "Set all labels to Nunito SemiBold 18px in #2a2622."
+  },
+  {
+   "where": "the level badge at top-left (x=31-100, y=27-105)",
+   "what": "Thin gold-outline chevron with a serif '12', vertically misregistered with the currency card and visually colliding with it.",
+   "fix": "Replace with a 56px carved-stone hexagon with a cyan rune channel and a Nunito Bold 20px numeral, centered on the card's y=66 axis."
+  },
+  {
+   "where": "the currency rows '2 420' and '12' inside the header card",
+   "what": "~13px serif/monospace digits at low contrast on dark granite, crammed into ~18px rows with less than 12px clearance from the card border.",
+   "fix": "Use Nunito Bold 16px, 24px row height and 12px minimum padding from the card edge."
+  },
+  {
+   "where": "the right edge of the EĞİTİM button (~x=438, y=616)",
+   "what": "Stray orange dot floating inside the row with no meaning — an artifact that breaks the clean label column.",
+   "fix": "Delete it; if a notification is needed, use a 6px cyan pip at x=440 inside the 12px safe margin."
+  },
+  {
+   "where": "the icon column across the seven rows",
+   "what": "Three different icon systems in one stack: dark rounded-square play triangles, a gold circle '+' on the primary row, and a bare white gear on AYARLAR.",
+   "fix": "Use one 28px carved-stone icon socket at x=104-132 on every row with a 16px monochrome glyph — gold on the primary, cyan on the rest."
+  },
+  {
+   "where": "the empty granite below ÇIKIŞ and between title and first button",
+   "what": "Large dead areas: ~44px above DEVAM ET and ~55px below the last row, creating the 'dashboard list in a box' feel.",
+   "fix": "Cut the title-to-first-row gap to 20px and shrink the panel bottom to 8px below ÇIKIŞ (panel height ~660px instead of ~710px)."
+  }
+ ],
+ "top_fix": "Rebuild the seven menu rows as 44px light-stone (#d8cdbb) beveled buttons with one 28px icon socket at x=104 and Nunito SemiBold 18px labels, gold fill retained only on YENİ KOŞU and red only on ÇIKIŞ — this fixes the stock-widget look, the font inconsistency and the row alignment in a single construction change."
+}

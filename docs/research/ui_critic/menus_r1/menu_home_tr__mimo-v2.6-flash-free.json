@@ -1,0 +1,60 @@
+{
+ "score": 6,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Still two stacked title treatments: octagon logo (x236-336 / y215-310) over a second light-stone RUNECRAFT plate (y335-373), an offset dark disc behind the octagon reads as a misaligned duplicate, and the header band eats y167-417 (250px) of the panel.",
+  "fonts": "Three policies on one screen: left buttons are uppercase Nunito, the right panel's identical gold button is title case 'Devam Et', and the right header 'Süren koşu' is sentence-case serif while the left title is letter-spaced serif caps.",
+  "padding": "Right panel has no single rhythm: stat row sits 31px from the left border but 16px from the right, the timestamp starts at x1566 while tiles/button start at x1435, and vertical gaps are 22px (tile to date) vs 8px (date to button).",
+  "empty_space": "Left panel band x100-460 / y167-330 is bare dark stone around the logo (about 350x160px), while gaps in the button stack run 44px after the plate, 13-14px between buttons, 36px below CİKIS.",
+  "dashboard": "Right panel is a stat card, not a decision: three boxed Kale/Kule/Mana tiles plus a save timestamp plus a full-width button; the timestamp is explainer text the rules forbid.",
+  "stock_controls": "Top-left HUD strip (x40-560 / y18-57) is a leftover in-game widget: unfilled segmented progress track beside the gold '1' with no label, and its left edge sits 26px off the menu panel's edge (x40 vs x66)."
+ },
+ "flaws": [
+  {
+   "where": "left main-menu panel top edge (x66-486, y167) versus right panel (x1404-1854, y635)",
+   "what": "Two chrome systems in one screen: the right panel carries a cyan rune rule with diamond corner studs, the left panel's top edge is bare dark stone with no channel and no studs, so the main menu panel is the least branded object on screen.",
+   "fix": "Reuse the right panel's sprite on the left panel: a 4px #3FE0FF rune channel inset 12px from each top corner, plus 12px cyan studs at all four corners, drawn at 1:1 from the same source art."
+  },
+  {
+   "where": "gold primary buttons - DEVAM ET (x91-460, y417-460) and Devam Et (x1435-1828, y869-912)",
+   "what": "Two competing gold primaries on one screen, and the same component is set ALL CAPS on the left and title case on the right, so the eye cannot tell which action is the real entry.",
+   "fix": "Keep exactly one gold button: recolor the right panel's to light stone (fill #D8DCE6, label #2A2F3A, 1px #9AA3B4 border), and set every button label to Nunito 700 16px uppercase with 1px letter-spacing."
+  },
+  {
+   "where": "left panel header, octagon logo (x236-336, y215-310) and title plate (y335-373)",
+   "what": "Two header treatments stacked (logo + plate) with a stray offset disc behind the octagon, RUNECRAFT set at ~26px against 16px button labels (1.6x), and about 350x160px of empty stone above the plate.",
+   "fix": "Delete the disc, set the octagon to 64x64 centred at y196, move the plate to y272 with the title at 20px, and start the first button at y316 so the whole header is <=150px."
+  },
+  {
+   "where": "icon column of the left menu - play triangle on DEVAM ET (y417) and again on EGITIM (y540); house glyph on UZMANLIK AGACI (y723) vs plant glyph on LUTUF AGACI (y662)",
+   "what": "Duplicate icon for two different actions, and the two AĞAÇ rows use unrelated glyphs from different families, so the list has no scannable icon logic.",
+   "fix": "One 24x24 set, 2px stroke, single weight: play = DEVAM ET, open book = EGITIM, sapling = LUTUF AGACI, branching tree = UZMANLIK AGACI, person = HESAP VE PROFIL, gear = AYARLAR, door = CIKIS."
+  },
+  {
+   "where": "top-left HUD strip (x40-560, y18-57)",
+   "what": "In-game currency/XP widget left running on a menu screen: the track beside the gold '1' is an unfilled stock progress bar with no label, and the strip's left edge (x40) misses the menu panel's left edge (x66) by 26px.",
+   "fix": "Hide the strip in all menu states; if currency must be visible, move it into the right panel as one row starting at the shared x1420 content edge with a filled 8px #3FE0FF bar inside a 24px stone capsule."
+  },
+  {
+   "where": "right panel timestamp 'Kayit 2026-12-06 03:55' (x1566-1726, y833-846)",
+   "what": "Forbidden helper/explainer text at ~11px, grey #7A8299 on #0E1220 (about 3.2:1, under 4.5:1), and it starts at x1566 while the tiles and button start at x1435 - a 131px indent break in the row column.",
+   "fix": "Delete the line; if last-played time is required, render it as Nunito 600 13px #C9D1E6 inside the '1 Kale' tile, left-aligned to x1420, with 16px clearance above the button."
+  },
+  {
+   "where": "stat tiles row (x1435-1838) in the right panel",
+   "what": "Margins are asymmetric - 31px from the panel's left border, 16px from the right - and the values are inconsistently colored ('1' gold, '4' and '810' white), with three boxed cards producing the dashboard look the rules ban.",
+   "fix": "Set the row from x1420 to x1838 (16px inset both sides), three 130px tiles with 14px gaps, drop the card fills to a single 1px #2A3350 hairline on the panel background, and set all three values in Nunito 800 24px #FFD34D."
+  },
+  {
+   "where": "left panel vertical rhythm - plate to first button y373-417, button gaps y527-540 etc., panel bottom y900-936",
+   "what": "Three different vertical rhythms in one column: 44px after the header, 13-14px between buttons, 36px at the bottom; the header absorbs 250px while the eight buttons are crammed at 14px.",
+   "fix": "Uniform 12px gaps, first button 20px below the plate, 20px bottom padding, and pull the panel's bottom edge up to y860 so the stack stops floating in dead stone."
+  },
+  {
+   "where": "right panel rows - title 'Suren kosu' (centred, y655-677), tiles (x1435), timestamp (x1566), Devam Et (x1435)",
+   "what": "The panel abandons the one-left-edge rule: only the tiles and button share x1435, the header is centred and the timestamp is indented 131px, so four different horizontal anchors sit in a 450px panel.",
+   "fix": "Anchor every row to a single content edge at x1420 (16px inside the border): header left-aligned there, tiles and button spanning to x1838, timestamp removed or set flush at x1420."
+  }
+ ],
+ "top_fix": "Rebuild the left panel header as one unit - single 64x64 octagon at y196, one 20px title plate at y272, first button at y316 (header <=150px, ~100px reclaimed for the stack) - and stamp it with the right panel's cyan rune channel and corner studs so both panels come from the same 1:1 sprite set."
+}

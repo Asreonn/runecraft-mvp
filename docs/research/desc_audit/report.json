@@ -1,0 +1,1160 @@
+{
+ "fire": [
+  {
+   "model": "opencode-go/beam-contributor",
+   "flags": [
+    {
+     "ability": "fire_trail",
+     "lang": "tr",
+     "problem": "Missing target: the description never says which enemies the burning ground damages.",
+     "fix": "Yanan bir düşman yürürken arkasında ateş bırakır. Her ateş parçası {trail_dur} sn yanar ve üstündeki düşmanlara saniyede {trail_dps} Ateş hasarı verir."
+    },
+    {
+     "ability": "fire_trail",
+     "lang": "en",
+     "problem": "Missing target: the description never says which enemies the burning ground damages.",
+     "fix": "A burning enemy leaves fire behind it as it walks. Each patch burns for {trail_dur} s and deals {trail_dps} Fire damage per second to enemies standing on it."
+    },
+    {
+     "ability": "ember_splash",
+     "lang": "tr",
+     "problem": "Awkward Turkish: an inanimate ember cannot 'atlar' (jump); the verb does not describe the mechanic clearly.",
+     "fix": "Bir düşmandaki her {ember_every} Yanma tikinde bir köz yakındaki bir düşmana sıçrar. {ember_dmg} Ateş hasarı verir ve Yanma'yı da ona taşır."
+    }
+   ]
+  },
+  {
+   "model": "opencode-go/iceman-contributor-free",
+   "flags": [
+    {
+     "ability": "fire_trail",
+     "lang": "tr",
+     "problem": "Ateş parçasının kime hasar verdiği belirtilmemiş; oyuncu hasarın hangi düşmanlara uygulandığını anlayamaz.",
+     "fix": "Yanan düşman yürürken arkasında ateş bırakır. Her ateş parçası {trail_dur} sn yanar ve içindeki düşmanlara saniyede {trail_dps} Ateş hasarı verir."
+    },
+    {
+     "ability": "fire_trail",
+     "lang": "en",
+     "problem": "The target of the fire patch's damage is missing; the player cannot tell which enemies take the damage.",
+     "fix": "A burning enemy leaves fire behind it as it walks. Each patch burns for {trail_dur} s and deals {trail_dps} Fire damage per second to enemies inside it."
+    },
+    {
+     "ability": "ember_splash",
+     "lang": "tr",
+     "problem": "\"Yanma'yı da ona taşır\" ifadesi, Yanma'nın asıl düşmandan alınıp diğerine aktarıldığı (kaynak düşmanın Yanma'yı kaybettiği) gibi yanlış anlaşılabilir.",
+     "fix": "Bir düşmandaki her {ember_every} Yanma tikinde bir köz yakındaki bir düşmana atlar. {ember_dmg} Ateş hasarı verir ve o düşmana da Yanma uygular."
+    },
+    {
+     "ability": "ember_splash",
+     "lang": "en",
+     "problem": "\"Carries the Burn\" is ambiguous; it can be read as moving Burn off the original enemy instead of also applying it to the nearby enemy.",
+     "fix": "Every {ember_every} Burn ticks on an enemy, an ember jumps to a nearby enemy. It deals {ember_dmg} Fire damage and also applies Burn to that enemy."
+    }
+   ]
+  }
+ ],
+ "ice": [
+  {
+   "model": "openrouter/meta/muse-ember-1.1:free",
+   "flags": [
+    {
+     "ability": "chill",
+     "lang": "tr",
+     "problem": "'Kontrol direnci' bu rünün hiçbir yerinde açıklanmıyor ve 'bu orandan sonra uygulanır' oyuncuya direncin yavaşlatmayı nasıl etkileyeceğini anlatmıyor.",
+     "fix": "Her isabet hedefi {slow_dur} sn boyunca %{slow_pct} oranında yavaşlatır."
+    },
+    {
+     "ability": "chill",
+     "lang": "en",
+     "problem": "'Control resistance' is never explained anywhere in the ice rune, so a new player cannot tell what it is or how it changes the slow; the calculation-order clause is internal jargon.",
+     "fix": "Each hit slows the target by {slow_pct}% for {slow_dur} s."
+    }
+   ]
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "flags": [
+    {
+     "ability": "chill",
+     "lang": "tr",
+     "problem": "\"kontrol direnci\" jargonu rünede hiç açıklanmamış; TR \"bu orandan sonra uygulanır\" (sonra) derken EN \"before control resistance is applied\" (önce) diyor — sıralama çelişkisi; \"%{slow_pct}\" Türkçede yanlış biçim (doğrusu \"{slow_pct}%\").",
+     "fix": "Her isabet hedefi {slow_dur} sn boyunca {slow_pct}% yavaşlatır; yavaşlama kontrol direncinden önce hesaplanır."
+    },
+    {
+     "ability": "chill",
+     "lang": "en",
+     "problem": "\"control resistance\" jargon never explained in this rune; player has no context for what it is or how it modifies the slow.",
+     "fix": "Each hit slows the target by {slow_pct}% for {slow_dur} s, before control resistance reduces it."
+    },
+    {
+     "ability": "freeze",
+     "lang": "tr",
+     "problem": "\"Soğuk\" bir sayaç/oyun kaynağı gibi kullanılmış (\"Soğuk ekler\", \"Soğuk {cold_threshold} olunca\") ama rünede ne olduğunu açıklayan bir cümle yok; oyuncu \"Soğuk\"un ne olduğunu bilemez.",
+     "fix": "Her isabet Soğuk biriktirir. Soğuk {cold_threshold} olduğunda düşman en çok {freeze} sn donar; çözülünce {freeze_immunity} sn Donma bağışıklığı kazanır."
+    },
+    {
+     "ability": "freeze",
+     "lang": "en",
+     "problem": "\"Cold\" used as a stackable counter (\"adds Cold\", \"At {cold_threshold} Cold\") but never defined in the rune; player doesn't know what Cold is.",
+     "fix": "Each hit adds Cold stacks. At {cold_threshold} Cold stacks the enemy Freezes for up to {freeze} s, then gains {freeze_immunity} s Freeze immunity when it thaws."
+    },
+    {
+     "ability": "identity",
+     "lang": "tr",
+     "problem": "\"Soğuk\" açıklanmamış jargon; \"Sonra donan hedefin çevresindeki düşman grubunu vurur\" hangi yeteneğin tetiklediğini belirtmiyor (ice_shards mı frost_nova mı?) — tetik/hedef belirsiz.",
+     "fix": "Düşmanları yavaşlatır ve Soğuk biriktirerek dondurur. Bir düşman donduğunda Buz Parçaları ve Ayaz Halkası etki eder."
+    },
+    {
+     "ability": "identity",
+     "lang": "en",
+     "problem": "\"Cold\" unexplained; \"It then hits the group of enemies around a frozen target\" ambiguous — which ability triggers this? (Ice Shards? Frost Ring?) Missing trigger/target clarity.",
+     "fix": "Slows enemies and builds Cold stacks until they Freeze. When an enemy Freezes, Ice Shards and Frost Ring trigger."
+    },
+    {
+     "ability": "frost_nova",
+     "lang": "tr",
+     "problem": "\"temel süre\" tanımsız — Freeze süresi \"en çok {freeze} sn\" (değişken) olarak verilmiş; \"temel süre\" bu değişkenin maksimumu mu, uygulanan süre mi? Miktar belirsiz.",
+     "fix": "Bir düşman donunca {nova_r} karo içindeki diğer düşmanlar da donar. Donmaları, o düşmana uygulanan Donma süresinin yarısı kadar sürer."
+    },
+    {
+     "ability": "frost_nova",
+     "lang": "en",
+     "problem": "\"base duration\" undefined — Freeze duration is \"up to {freeze} s\" (variable); unclear whether base means the max {freeze} or the actual applied duration. Amount ambiguous.",
+     "fix": "When an enemy Freezes, other enemies within {nova_r} tiles Freeze too. Their Freeze lasts half the Freeze duration applied to the original target."
+    },
+    {
+     "ability": "chill",
+     "lang": "tr",
+     "problem": "Short description \"%{slow_pct}\" Turkish % formatting wrong (renders as \"%30\" instead of \"30%\"); same jargon \"kontrol direnci\" not explained.",
+     "fix": "{slow_dur} sn boyunca {slow_pct}% yavaşlatır"
+    }
+   ]
+  }
+ ],
+ "electric": [
+  {
+   "model": "opencode-go/beam-contributor",
+   "flags": [
+    {
+     "ability": "chain",
+     "lang": "tr",
+     "problem": "Awkward Turkish in the damage-scaling sentence; 'bir öncekinin ×{chain_power} katı güçle vurur' is not natural and obscures the multiplier.",
+     "fix": "İsabet en çok {chain} düşmana daha atlar. Her atlama bir öncekinden ×{chain_power} kat daha güçlü vurur."
+    },
+    {
+     "ability": "overload",
+     "lang": "tr",
+     "problem": "Literal/awkward wording: 'Elektrik temasları' and 'temel {shock} sn Sersemletme verir' are unnatural and unclear.",
+     "fix": "Elektrik vuruşları hedefte Yük biriktirir. Yük {charge_max} olunca boşalır; {discharge} Elektrik hasarı verir ve {shock} sn Sersemletme uygular."
+    },
+    {
+     "ability": "fork_arc",
+     "lang": "tr",
+     "problem": "Awkward Turkish in the percentage phrase; 'o sekmenin gücünün %{fork_frac_pct} kadarıyla' is unnatural.",
+     "fix": "Zincir her sekmede yakındaki başka bir düşmana, o sekmenin gücünün %{fork_frac_pct}'i kadar bir yan ark daha yollar."
+    }
+   ]
+  },
+  {
+   "model": "opencode-go/iceman-contributor-free",
+   "flags": [
+    {
+     "ability": "chain",
+     "lang": "tr",
+     "problem": "\"Güçle vurur\" ifadesi belirsiz; \"güç\" oyuncuya hasar mı yoksa başka bir şey mi ifade ediyor açıklanmıyor.",
+     "fix": "İsabet en çok {chain} düşmana daha atlar. Her atlama bir öncekinin verdiği hasarın ×{chain_power} katını verir."
+    },
+    {
+     "ability": "chain",
+     "lang": "en",
+     "problem": "\"As strong as the jump before it\" is ambiguous; a player cannot tell that \"strong\" refers to damage.",
+     "fix": "The hit jumps to up to {chain} more enemies. Each jump deals ×{chain_power} times the damage of the previous jump."
+    },
+    {
+     "ability": "overload",
+     "lang": "tr",
+     "problem": "\"Elektrik temasları\" belirsiz ve runedaki diğer ifadelerle (\"isabet\") tutarsız; ayrıca \"temel\" sersemletme süresi açıklanmayan bir değişkene işaret ediyor ve oyuncu için anlamsız.",
+     "fix": "Elektrik isabetleri hedefte Yük biriktirir. Yük {charge_max} olunca boşalır; hedefe {discharge} Elektrik hasarı verir ve hedefi {shock} sn sersemletir."
+    },
+    {
+     "ability": "overload",
+     "lang": "en",
+     "problem": "\"Base {shock} s Stun\" uses the unexplained word \"base\", implying a modifier the player is never told about, which makes the stun amount unclear.",
+     "fix": "Electric hits build Charge on the target. At {charge_max} Charge it discharges, dealing {discharge} Electric damage and Stunning that enemy for {shock} s."
+    },
+    {
+     "ability": "fork_arc",
+     "lang": "tr",
+     "problem": "\"O sekmenin gücünün\" ifadesi belirsiz; \"güç\"ün hasar anlamına geldiği açıklanmıyor.",
+     "fix": "Zincir her sekmede yakındaki başka bir düşmana, o sekmenin verdiği hasarın %{fork_frac_pct} kadarı kadar bir yan ark daha yollar."
+    },
+    {
+     "ability": "fork_arc",
+     "lang": "en",
+     "problem": "\"Of that jump's power\" is ambiguous; a player cannot tell that \"power\" refers to damage.",
+     "fix": "Each time Chain jumps, it also sends one arc to another nearby enemy for {fork_frac_pct}% of that jump's damage."
+    }
+   ]
+  }
+ ],
+ "poison": [
+  {
+   "model": "openrouter/meta/muse-ember-1.1:free",
+   "flags": [
+    {
+     "ability": "poison_tick",
+     "lang": "tr",
+     "problem": "'Tik' is unexplained jargon (also in the name 'Zehir Tiki') and the tick interval is never stated anywhere in the rune, so a player cannot tell how often the damage applies.",
+     "fix": "Her isabet {dur} sn süren bir Zehir yığını ekler; en çok {max_stacks} yığın birikebilir. Her yığın her saniye {dps} Zehir hasarı verir ve hedefin zırhının %{op_poison_armor_bypass_pct} kadarını yok sayar. Zehirli düşman %{heal_supp_pct} daha az iyileşir."
+    },
+    {
+     "ability": "poison_tick",
+     "lang": "en",
+     "problem": "'Tick' is never explained and the interval between ticks is never stated anywhere in the rune, so a player cannot tell how often the damage applies.",
+     "fix": "Each hit adds one Poison stack that lasts {dur} s, up to {max_stacks} stacks. Each stack deals {dps} Poison damage every second and ignores {op_poison_armor_bypass_pct}% of the target's armor. Poisoned enemies heal {heal_supp_pct}% less."
+    },
+    {
+     "ability": "toxic_stack",
+     "lang": "tr",
+     "problem": "No amount is given for how much each extra stack shortens the interval between damage ticks (and 'tik' is unexplained jargon), so the player cannot tell how much faster the damage becomes.",
+     "fix": "Zehir en çok {max_stacks} yığına çıkar. İlk yığından sonraki her yığın, hasar uygulamaları arasındaki süreyi %{tick_interval_reduction_pct} oranında kısaltır."
+    },
+    {
+     "ability": "toxic_stack",
+     "lang": "en",
+     "problem": "No amount is given for how much each extra stack shortens the time between damage ticks (and 'tick' is unexplained), so the player cannot tell how much faster the damage becomes.",
+     "fix": "Poison can build up to {max_stacks} stacks. Each stack after the first shortens the time between damage applications by {tick_interval_reduction_pct}%."
+    },
+    {
+     "ability": "corrosion",
+     "lang": "tr",
+     "problem": "'Yığınlar düştükçe' is a literal calque of 'stacks fall off'; it does not clearly say the stacks expire, so when the armor comes back is unclear in Turkish.",
+     "fix": "Bu Zehir’in her yığını düşmanın zırhından %{acid_shred_pct} eritir; yığınların süresi doldukça zırh geri gelir."
+    },
+    {
+     "ability": "contagion",
+     "lang": "tr",
+     "problem": "The range has no reference point ('within X tiles' of what is not stated), and 'karo' is an ambiguous/wrong word for a grid tile.",
+     "fix": "Bu kule kendi Zehrini taşıyan bir düşmanı öldürünce, ölen düşmanın {op_poison_contagion_range} kare çevresindeki en çok {contagion} düşman aynı Zehir yığınlarını kalan süreleriyle alır."
+    },
+    {
+     "ability": "contagion",
+     "lang": "en",
+     "problem": "The range has no reference point: 'within X tiles' of what is not stated, so the center of the spread (the dead enemy) is ambiguous.",
+     "fix": "When this tower kills an enemy carrying its Poison, up to {contagion} enemies within {op_poison_contagion_range} tiles of the dead enemy get copies of the same Poison stacks with the time they have left."
+    }
+   ]
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "flags": [
+    {
+     "ability": "identity",
+     "lang": "tr",
+     "problem": "Identity promises poison spreads on death (\"Öldüklerinde Zehir yayılır\") but that only happens with the Contagion ability. Misleads players into thinking spread is baseline.",
+     "fix": "Dayanıklı düşmanlarda Zehir birikir ve aldıkları iyileşme azalır. Contagion yeteneğiyle ölenler Zehir yayar."
+    },
+    {
+     "ability": "identity",
+     "lang": "en",
+     "problem": "Identity promises poison spreads on death (\"When they die, the Poison spreads\") but that only happens with the Contagion ability. Misleads players into thinking spread is baseline.",
+     "fix": "Poison builds up on tough enemies and cuts the healing they receive. With Contagion, the Poison spreads when they die."
+    },
+    {
+     "ability": "identity",
+     "lang": "tr",
+     "problem": "\"Dayanıklı düşmanlarda\" (on tough enemies) implies the mechanic only works on tanky enemies, but poison applies to any enemy hit.",
+     "fix": "Düşmanlarda Zehir birikir ve aldıkları iyileşme azalır. Contagion yeteneğiyle ölenler Zehir yayar."
+    },
+    {
+     "ability": "poison_tick",
+     "lang": "tr",
+     "problem": "Name \"Zehir Tiki\" uses \"Tik\" (tick) — technical jargon meaningless to players.",
+     "fix": "Zehir Hasarı"
+    },
+    {
+     "ability": "poison_tick",
+     "lang": "tr",
+     "problem": "Description uses \"tik\" / \"tikte\" (tick) never explained; tick interval not specified (missing amount).",
+     "fix": "Her isabet {dur} sn süren bir Zehir yığını ekler; en çok {max_stacks} yığın birikebilir. Her yığın saniyede {dps} Zehir hasarı verir ve hedefin zırhının %{op_poison_armor_bypass_pct} kadarını yok sayar. Zehirli düşman %{heal_supp_pct} daha az iyileşir."
+    },
+    {
+     "ability": "poison_tick",
+     "lang": "en",
+     "problem": "Description uses \"per tick\" never explained; tick interval not specified (missing amount).",
+     "fix": "Each hit adds one Poison stack that lasts {dur} s, up to {max_stacks} stacks. Each stack deals {dps} Poison damage per second and ignores {op_poison_armor_bypass_pct}% of the target's armor. Poisoned enemies heal {heal_supp_pct}% less."
+    },
+    {
+     "ability": "poison_tick",
+     "lang": "tr",
+     "problem": "Short description uses \"tik\" jargon; also \"tikте\" appears to have a typo (Cyrillic 'те').",
+     "fix": "Her yığın {dur} sn boyunca saniyede {dps} Zehir hasarı verir"
+    },
+    {
+     "ability": "poison_tick",
+     "lang": "en",
+     "problem": "Short description uses \"per tick\" jargon never explained.",
+     "fix": "Each stack: {dps} Poison damage per second for {dur} s"
+    },
+    {
+     "ability": "toxic_stack",
+     "lang": "tr",
+     "problem": "Description uses \"tik\" (tick) jargon never explained.",
+     "fix": "Zehir en çok {max_stacks} yığına çıkar. Her ek yığın hasar aralıklarını kısaltır."
+    },
+    {
+     "ability": "toxic_stack",
+     "lang": "en",
+     "problem": "Description uses \"ticks\" jargon never explained.",
+     "fix": "Poison can build up to {max_stacks} stacks. Each extra stack shortens the time between damage pulses."
+    },
+    {
+     "ability": "toxic_stack",
+     "lang": "tr",
+     "problem": "Short description uses \"tik\" jargon.",
+     "fix": "En çok {max_stacks} Zehir yığını; her ek yığın hasarı hızlandırır"
+    },
+    {
+     "ability": "toxic_stack",
+     "lang": "en",
+     "problem": "Short description uses \"ticks\" jargon.",
+     "fix": "Up to {max_stacks} Poison stacks; each extra stack speeds up the damage rate"
+    },
+    {
+     "ability": "corrosion",
+     "lang": "tr",
+     "problem": "Placeholder \"%{acid_shred_pct}\" with %% prefix breaks Turkish grammar (\"%50 eritir\" should be \"%50'yi eritir\" or \"%50 kadarını eritir\").",
+     "fix": "Bu Zehir'in her yığını düşmanın zırhından %{acid_shred_pct}'yi eritir; yığınlar düştükçe zırh geri gelir."
+    },
+    {
+     "ability": "corrosion",
+     "lang": "tr",
+     "problem": "Short description has same placeholder grammar issue.",
+     "fix": "Her Zehir yığını zırhtan %{acid_shred_pct}'yi eritir"
+    },
+    {
+     "ability": "resistant_toxin",
+     "lang": "tr",
+     "problem": "Name \"Kalıcı Zehir\" (Permanent Poison) contradicts EN \"Lingering Poison\" — \"kalıcı\" means permanent, \"lingering\" means lasts longer but expires.",
+     "fix": "Sürenen Zehir"
+    },
+    {
+     "ability": "resistant_toxin",
+     "lang": "tr",
+     "problem": "Placeholder \"%{persist_pct}\" with %% prefix breaks Turkish grammar (\"%50 kadarını\" should be \"%50'sini\" or \"%50 kadarı\").",
+     "fix": "Zehir yığın sınırındayken gelen yeni Zehir, en eski yığına tam süresinin %{persist_pct}'sini ekler. Yığın tam süresini aşmaz."
+    },
+    {
+     "ability": "resistant_toxin",
+     "lang": "tr",
+     "problem": "Short description has same placeholder grammar issue.",
+     "fix": "Sınırda en eski yığına tam sürenin %{persist_pct}'sini ekler"
+    }
+   ]
+  }
+ ],
+ "water": [
+  {
+   "model": "openrouter/particle-ai/particle-1:free",
+   "flags": [
+    {
+     "ability": "hydrostatic_head",
+     "lang": "tr",
+     "problem": "'Bu etkiyi taşıyan doğrudan isabetler' birebir çeviri ve oyuncuya hiçbir şey anlatmıyor: hangi isabetin etkiyi 'taşıdığı' belli değil (hasar bonusu isabete mi, ıslak düşmana mı bağlı?). 'her basınç' da birim vermiyor (puan mı, yığın mı?).",
+     "fix": "Islak düşmana yapılan doğrudan isabetler, o düşmandaki her basınç puanı için %{head_dmg_pct} fazla hasar verir."
+    },
+    {
+     "ability": "hydrostatic_head",
+     "lang": "en",
+     "problem": "'Direct hits with this effect' is ambiguous: it never says whose effect or that the effect is the pressure sitting on the target. The short line 'per pressure' also drops the unit that the description uses ('per point of pressure').",
+     "fix": "Direct hits on a Wet enemy deal {head_dmg_pct}% more damage per point of pressure (short: +{head_dmg_pct}% direct damage per point of pressure)."
+    },
+    {
+     "ability": "decompression",
+     "lang": "en",
+     "problem": "Never says what happens to the target's pressure after Decompression fires. pressure_wave then gives survivors {decomp_spread_head} pressure even though {wet_head_cap} is stated as the maximum, so the two entries contradict each other and the player cannot tell if pressure is spent or kept. TR has the same gap.",
+     "fix": "A direct hit on an enemy at full pressure ({wet_head_cap}) deals {op_decompression_head_bonus_pct}% more damage, drains that enemy's pressure to 0, and splashes {op_decompression_splash_frac_pct}% of that hit onto enemies within {decomp_r} tiles."
+    },
+    {
+     "ability": "decompression",
+     "lang": "tr",
+     "problem": "Toplam hasar tanımsız: %{op_decompression_head_bonus_pct} bonusunun Su Basıncı'nın basınç başına hasar bonusuna eklendiği mi yoksa onun yerine geçtiği mi söylenmiyor; oyuncu vuracağı hasarı hesaplayamıyor (aynı belirsizlik EN metninde de var).",
+     "fix": "Basınç dolu ({wet_head_cap}) bir düşmana doğrudan isabet, Su Basıncı bonusuna ek olarak %{op_decompression_head_bonus_pct} fazla hasar verir ve bu isabetin %{op_decompression_splash_frac_pct} kadarını {decomp_r} karo içindeki düşmanlara sıçratır."
+    },
+    {
+     "ability": "wet",
+     "lang": "tr",
+     "problem": "'Zincir ondan daha uzağa seker' cümlesindeki 'ondan' hem 'o düşmandan' hem 'ona kıyasla' diye okunuyor; oyuncu Zincir'in menzilinin mi uzadığını yoksa sekmenin hedeften uzağa mı gittiğini anlayamıyor.",
+     "fix": "İsabet düşmana {wet_dur} sn Islaklık verir: kontrol direnci düşer, ıslak düşmandan seken Zincir daha uzağa sıçrar ve düşman daha az Soğuk yığınıyla Donar. Sonraki Yanma daha kısa başlar ve Islaklığı tüketir."
+    },
+    {
+     "ability": "wet",
+     "lang": "en",
+     "problem": "All four modifiers lack any amount: control resistance 'drops', Chain goes 'farther', the enemy 'Freezes with fewer Cold stacks', the next Burn is 'shorter'. These are Soak's own bonuses, not values defined by another rune, so the player gets no 'how much' at all (TR identical).",
+     "fix": "A hit makes the enemy Wet for {wet_dur} s: control resistance drops by {wet_ctrl_res_pct}%, Chain jumps {wet_chain_extra_tiles} tile(s) farther from the wet enemy, and it Freezes with {wet_freeze_stacks_less} fewer Cold stacks. The next Burn starts {wet_burn_cut_pct}% shorter and uses up Wet."
+    }
+   ]
+  },
+  {
+   "model": "opencode-go/beam-contributor",
+   "flags": [
+    {
+     "ability": "wet",
+     "lang": "tr",
+     "problem": "Zincir, Soğuk yığını, Yanma, kontrol direnci ve Donma bu runede hiçbir yerde tanımlanmıyor; 'düşer/başlar' ifadeleri de doğal değil.",
+     "fix": "Bir isabet düşmanı {wet_dur} sn ıslatır: kontrol direnci azalır, Zincir (zincirleme saldırı) ondan daha uzağa seker ve daha az Soğuk yığınıyla (Donma birikimi) donar. Sonraki Yanma (ateş etkisi) daha kısa sürer ve Islaklığı tüketir."
+    },
+    {
+     "ability": "wet",
+     "lang": "en",
+     "problem": "Chain, Cold stacks, Burn, Freeze and control resistance are used but never explained anywhere in the rune.",
+     "fix": "A hit makes the enemy Wet for {wet_dur} s: control resistance (control/status resistance) drops, Chain (chaining attack) jumps farther from it, and it Freezes (freeze effect) with fewer Cold stacks (Frost buildup). The next Burn (fire effect) starts shorter and uses up Wet."
+    },
+    {
+     "ability": "hydrostatic_head",
+     "lang": "tr",
+     "problem": "'Bu etkiyi taşıyan doğrudan isabetler' ifadesi doğal değil ve etkinin kime uygulandığı belirsiz.",
+     "fix": "Islak düşmanda basınç birikir: 1’den başlar, her {wet_head_step_s} sn 1 artar, en çok {wet_head_cap} olur. Bu etki altındaki doğrudan isabetler her basınç için %{head_dmg_pct} fazla hasar verir."
+    },
+    {
+     "ability": "decompression",
+     "lang": "tr",
+     "problem": "'Basınç dolu' ifadesi doğal değil; tam basınç durumu daha açık söylenmeli.",
+     "fix": "Basınç doluyken ({wet_head_cap}) bir düşmana doğrudan isabet %{op_decompression_head_bonus_pct} fazla hasar verir ve bu isabetin %{op_decompression_splash_frac_pct} kadarını {decomp_r} karo içindeki düşmanlara sıçratır."
+    },
+    {
+     "ability": "pressure_wave",
+     "lang": "tr",
+     "problem": "Ulaşma etkisi Basınç Boşalması'na değil, onun yaydığı Basınç Dalgası'na aittir.",
+     "fix": "Basınç Dalgası {decomp_r} karo uzaklığa ulaşır. Sıçramadan sağ çıkan ıslak düşmanların basıncı {decomp_spread_head} artar."
+    },
+    {
+     "ability": "pressure_wave",
+     "lang": "en",
+     "problem": "The reach belongs to the Pressure Wave released by Decompression, not to Decompression itself.",
+     "fix": "The Pressure Wave reaches {decomp_r} tiles. Wet enemies that survive the splash gain {decomp_spread_head} pressure."
+    }
+   ]
+  }
+ ],
+ "stone": [
+  {
+   "model": "opencode-go/iceman-contributor-free",
+   "flags": [
+    {
+     "ability": "fragments",
+     "lang": "tr",
+     "problem": "\"Gücünün ... taşır\" ifadesi belirsiz ve tutarsız: rune başka yerlerde \"hasar\" terimini kullanıyor, \"güç\" tanımlı değil ve \"taşır\" parçanın hasar verdiğini açıkça söylemiyor.",
+     "fix": "Her vuruş yakındaki düşmanlara {frags} parça fırlatır. Her parça o vuruşun hasarının %{op_frags_frac_pct} kadarını verir."
+    },
+    {
+     "ability": "fragments",
+     "lang": "en",
+     "problem": "\"Power\" is vague and inconsistent with the rest of the rune, which uses \"damage\"; a player may not know if power means something different from damage.",
+     "fix": "Every hit throws {frags} shards at nearby enemies. Each shard deals {op_frags_frac_pct}% of that hit's damage."
+    }
+   ]
+  },
+  {
+   "model": "openrouter/meta/muse-ember-1.1:free",
+   "flags": [
+    {
+     "ability": "fragments",
+     "lang": "tr",
+     "problem": "Awkward literal Turkish: 'o vuruşun gücünün ... kadarını taşır' says a shard carries part of the hit's power instead of clearly stating the damage it deals.",
+     "fix": "Her parça, vuruş hasarının %{op_frags_frac_pct} kadarı hasar verir."
+    }
+   ]
+  }
+ ],
+ "light": [
+  {
+   "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "flags": [
+    {
+     "ability": "dazzle",
+     "lang": "tr",
+     "problem": "\"Kamaşma\" is an unexplained status-effect noun; players won't know what it does without reading the rest. EN uses the self-explanatory verb \"Blinds\".",
+     "fix": "Düşmanı {blind_dur} sn kör eder. Kontrol direncini {op_blind_control_resist_down_pct} puan, hareket hızını en çok {op_blind_slow_pct}% düşürür."
+    },
+    {
+     "ability": "dazzle",
+     "lang": "tr",
+     "problem": "\"Kontrol direnci\" (control resistance) is an unexplained game term; not defined anywhere in the rune.",
+     "fix": "Düşmanı {blind_dur} sn kör eder. Bayılma/bağlanma direncini {op_blind_control_resist_down_pct} puan, hareket hızını en çok {op_blind_slow_pct}% düşürür."
+    },
+    {
+     "ability": "dazzle",
+     "lang": "tr",
+     "problem": "% sign placed before placeholders (%{op_blind_control_resist_down_pct}, %{op_blind_slow_pct}) — will render as \"%50\" instead of \"50%\".",
+     "fix": "Düşmana {blind_dur} sn Körlük uygular. Kontrol direncini {op_blind_control_resist_down_pct} puan, hareket hızını en çok {op_blind_slow_pct}% düşürür."
+    },
+    {
+     "ability": "dazzle",
+     "lang": "tr",
+     "problem": "Short description misses \"en çok\" (up to) for slow amount present in long description.",
+     "fix": "{blind_dur} sn kontrol direncini düşürür ve en çok {op_blind_slow_pct}% yavaşlatır"
+    },
+    {
+     "ability": "pierce",
+     "lang": "tr",
+     "problem": "\"daha geçer\" is awkward/ungrammatical; \"en çok {pierce} düşmandan daha geçer\" reads as \"passes more than up to {pierce} enemies\".",
+     "fix": "Işın aynı hat üzerinde en çok {pierce} ek düşmanı geçer. Her sonraki vuruş, bir öncekinin gücünün {op_pierce_power_pct}% kadarıyla vurur."
+    },
+    {
+     "ability": "pierce",
+     "lang": "tr",
+     "problem": "% sign before placeholder (%{op_pierce_power_pct}) — will render as \"%50\" instead of \"50%\".",
+     "fix": "Işın aynı hat üzerinde en çok {pierce} ek düşmanı geçer. Her sonraki vuruş, bir öncekinin gücünün {op_pierce_power_pct}% kadarıyla vurur."
+    },
+    {
+     "ability": "prism",
+     "lang": "tr",
+     "problem": "% sign before placeholder (%{op_prism_frac_pct}) — will render as \"%50\" instead of \"50%\".",
+     "fix": "Vuruş, açılı olarak dağılan {prism} ışına ayrılır. Her ışın bir düşmana ilk vuruşun gücünün {op_prism_frac_pct}% kadarıyla vurabilir."
+    },
+    {
+     "ability": "illuminate",
+     "lang": "tr",
+     "problem": "\"Aydınlatma\" is an unexplained status-effect noun; EN uses \"Illumination\" but also the clear adjective \"lit\".",
+     "fix": "Her vuruş düşmanı {op_lit_dur} sn aydınlatır. Aydınlatılan düşman tüm kulelerden {lit_pct}% fazla hasar alır."
+    },
+    {
+     "ability": "illuminate",
+     "lang": "tr",
+     "problem": "% sign before placeholder (%{lit_pct}) in both long and short descriptions — will render as \"%50\" instead of \"50%\".",
+     "fix": "Her vuruş düşmana {op_lit_dur} sn Aydınlatma uygular. Aydınlatılan düşman tüm kulelerden {lit_pct}% fazla hasar alır."
+    },
+    {
+     "ability": "illuminate",
+     "lang": "tr",
+     "problem": "Short description uses plural \"düşmanlar\" while long description uses singular \"düşman\".",
+     "fix": "Aydınlatılan düşman {lit_pct}% fazla hasar alır"
+    }
+   ]
+  },
+  {
+   "model": "openrouter/particle-ai/particle-1:free",
+   "flags": [
+    {
+     "ability": "dazzle",
+     "lang": "tr",
+     "problem": "“Kontrol direnci” is an unexplained stat: a new player cannot tell what lowering it changes or why it matters.",
+     "fix": "Düşmana {blind_dur} sn Kamaşma uygular; kontrol direncini (yavaşlatma gibi kontrol etkilerine karşı direnç) {op_blind_control_resist_down_pct} puan, hareket hızını en çok %{op_blind_slow_pct} düşürür."
+    },
+    {
+     "ability": "dazzle",
+     "lang": "en",
+     "problem": "“Control resistance” is an unexplained stat, so the player cannot tell what lowering it affects.",
+     "fix": "Blinds the enemy for {blind_dur} s. Its control resistance (resistance to slows and other control effects) drops by {op_blind_control_resist_down_pct} points and its movement speed by up to {op_blind_slow_pct}%."
+    },
+    {
+     "ability": "pilecer THROUGH line",
+     "lang": "tr",
+     "problem": "The phrase “en çok {pierce} düşmandan daha geçer” is a literal rendering of “more enemies” and is grammatically broken; it reads as “passes through more than at most {pierce} enemies”.",
+     "fix": "Işın aynı hat üzerinde en fazla {pierce} ek düşmanın içinden geçer. Her sonraki vuruş, bir öncekinin gücünün %{op_pierce_power_pct} kadarını taşır."
+    },
+    {
+     "ability": "prism",
+     "lang": "tr",
+     "problem": "“ışına ayrılır” and “kadarıyla vurabilir” are awkward, unclear Turkish for splitting into beams and dealing a fraction of the hit's damage.",
+     "fix": "Vuruş, açılı olarak dağılan {prism} ışına bölünür. Her ışın, bir düşmana ilk vuruşun gücünün %{op_prism_frac_pct} kadarıyla hasar verebilir."
+    }
+   ]
+  }
+ ],
+ "blood": [
+  {
+   "model": "opencode-go/beam-contributor",
+   "flags": [
+    {
+     "ability": "intensity",
+     "lang": "tr",
+     "problem": "Awkward Turkish: 'İlk seviyenin üstündeki her seviye' is unnatural and hard to parse.",
+     "fix": "Düşman her karo gittiğinde yara yoğunluğu artar, en çok {max_int} olur. İlk seviyeden sonraki her seviye, temel Kanama hasarının %{op_bleed_int_step_pct} kadarını ekler."
+    }
+   ]
+  },
+  {
+   "model": "opencode-go/iceman-contributor-free",
+   "flags": [
+    {
+     "ability": "identity",
+     "lang": "tr",
+     "problem": "\"Bağlı düşmanlara\" ifadesi, önceden kurulmuş bir bağ varmış gibi yanlış anlaşılır; asıl hedef yakındaki kanayan başka bir düşmandır.",
+     "fix": "Hareket eden düşmanlar Kanama hasarı alır ve yaraları güçlenir. Hasarın bir kısmı yakındaki kanayan başka bir düşmana da verilir."
+    },
+    {
+     "ability": "identity",
+     "lang": "en",
+     "problem": "\"Linked enemies\" suggests a pre-existing link mechanic, but the actual target is a nearby bleeding enemy.",
+     "fix": "Moving enemies take Bleed damage and their wounds get stronger. Part of that damage also hits a nearby bleeding enemy."
+    },
+    {
+     "ability": "intensity",
+     "lang": "tr",
+     "problem": "Aynı şey için önce \"yoğunluk\" sonra \"seviye\" deniyor; oyuncu \"seviye\"nin neyi ifade ettiğini tek başına anlayamaz.",
+     "fix": "Düşman her karo gittiğinde yara yoğunluğu artar, en çok {max_int} olur. Başlangıç yoğunluğunun üzerindeki her yoğunluk, temel Kanama hasarının %{op_bleed_int_step_pct} kadarını ek hasar verir."
+    },
+    {
+     "ability": "intensity",
+     "lang": "en",
+     "problem": "The description switches from \"intensity\" to \"level\" for the same thing, which can confuse players reading this alone.",
+     "fix": "Every tile the enemy moves raises its wound intensity, up to {max_int}. Each intensity above the starting value adds {op_bleed_int_step_pct}% of the base Bleed damage."
+    },
+    {
+     "ability": "rupture",
+     "lang": "tr",
+     "problem": "\"Başlangıç yoğunluğuna döner\" ifadesi tek başına belirsiz; başlangıç yoğunluğunun ne olduğu bu açıklamada tanımlanmıyor.",
+     "fix": "Yara en yüksek yoğunluğa ulaşınca {rupture} Kan hasarıyla patlar. Sonra en düşük yoğunluğa geri döner."
+    },
+    {
+     "ability": "rupture",
+     "lang": "en",
+     "problem": "\"Starting intensity\" is not defined in this description alone, so the player cannot tell what value it returns to.",
+     "fix": "When the wound reaches its maximum intensity, it bursts for {rupture} Blood damage. Then it drops back to its lowest intensity."
+    },
+    {
+     "ability": "arterial_link",
+     "lang": "tr",
+     "problem": "\"Aktarır\" hasarın taşınıp asıl hedeften çıktığı anlamına gelebilir; aslında hasarın bir kısmı yakındaki düşmana da veriliyor. Ayrıca \"yakında\" ne kadar yakın olduğunu belirtmiyor.",
+     "fix": "Yakınındaki kanayan başka bir düşman varsa, her Kanama hasarı bu hasarın %{link_pct_pct} kadarını o düşmana da verir."
+    },
+    {
+     "ability": "arterial_link",
+     "lang": "en",
+     "problem": "\"Passes ... to that enemy\" can be read as transferring damage away from the original target instead of also dealing it. \"Nearby\" also gives no range.",
+     "fix": "If another bleeding enemy is nearby, each Bleed hit also deals {link_pct_pct}% of that damage to it."
+    },
+    {
+     "ability": "arterial_link",
+     "lang": "tr",
+     "problem": "Kısa açıklamadaki \"gider\" ifadesi de hasarın aktarıldığı (taşındığı) izlenimi veriyor.",
+     "fix": "Kanama hasarının %{link_pct_pct} kadarı yakındaki kanayan düşmana da verilir"
+    },
+    {
+     "ability": "arterial_link",
+     "lang": "en",
+     "problem": "The short description's \"goes to\" can be read as transferring damage instead of also dealing it.",
+     "fix": "{link_pct_pct}% of Bleed damage is also dealt to a nearby bleeding enemy"
+    }
+   ]
+  }
+ ],
+ "meteor": [
+  {
+   "model": "openrouter/meta/muse-ember-1.1:free",
+   "flags": [
+    {
+     "ability": "meteor_fragments",
+     "lang": "tr",
+     "problem": "Rune genelinde çarpma miktarı için 'hasar' kullanılırken burada tanımsız 'güç' kullanılıyor ve 'kadarıyla vurabilir' çevirisi doğal değil; parçaların aynı çarpma hasarının yüzdesini verip vermediği belirsiz.",
+     "fix": "Çarpma {frags} parçayı farklı yönlere savurur. Her parça, bir düşmana çarpma hasarının %{op_frags_frac_pct} kadarı kadar hasar verebilir."
+    },
+    {
+     "ability": "meteor_fragments",
+     "lang": "en",
+     "problem": "'Power' is never defined as the impact damage used everywhere else in this rune, so the percentage base may look like a separate undefined value.",
+     "fix": "An impact sends out {frags} fragments in different directions. Each one can hit an enemy for {op_frags_frac_pct}% of the impact damage."
+    },
+    {
+     "ability": "aftershock",
+     "lang": "en",
+     "problem": "The trigger anchor is missing: 'After {op_ring_delay} s' does not say after what, whereas the TR text explicitly specifies after the impact.",
+     "fix": "{op_ring_delay} s after the impact, a ring expands to {op_ring_r} tile(s), hitting enemies for {ring_pct}% of the impact's damage."
+    },
+    {
+     "ability": "meteor_shower",
+     "lang": "tr",
+     "problem": "'%{op_shower_frac_pct} güçte' ifadesi neyin yüzdesi olduğunu söylemiyor ve küçük meteorların düşmanlara hasar verdiği açıkça belirtilmiyor; miktarın ana meteor hasarına göre olduğu anlaşılamıyor.",
+     "fix": "Her ana meteor, çevresindeki düşmanlara ana meteorun hasarının %{op_shower_frac_pct} kadarı kadar hasar veren {minis} küçük meteor gönderir."
+    },
+    {
+     "ability": "meteor_shower",
+     "lang": "en",
+     "problem": "'At {op_shower_frac_pct}% power' never states percent of what or explicitly says the smaller meteors damage enemies, leaving the damage amount's base implicit.",
+     "fix": "Each main meteor sends {minis} smaller meteors into the surrounding area, each dealing {op_shower_frac_pct}% of the main meteor's damage to enemies around the impact."
+    }
+   ]
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "flags": [
+    {
+     "ability": "aftershock",
+     "lang": "tr",
+     "problem": "\"Çarpmadan\" means \"without hitting\" or \"before hitting\"; the ring triggers AFTER the impact.",
+     "fix": "Çarptıktan {op_ring_delay} sn sonra bir halka {op_ring_r} karoya genişler ve ulaştığı düşmanlara çarpma hasarının %{ring_pct} kadarını verir."
+    },
+    {
+     "ability": "meteor_fragments",
+     "lang": "tr",
+     "problem": "Short description uses \"çarpmadan\" (\"without hitting\") instead of \"on impact\".",
+     "fix": "Çarpma anında {frags} parça çevreye saçılır"
+    },
+    {
+     "ability": "meteor_area",
+     "lang": "tr",
+     "problem": "\"Karo\" is unexplained jargon (tile); \"kadarını verir\" is ungrammatical for percentages.",
+     "fix": "Çarpma, {area_r} birim kare içindeki diğer düşmanlara da hasarının %{area_frac_pct}'ını verir."
+    },
+    {
+     "ability": "meteor_fragments",
+     "lang": "tr",
+     "problem": "\"Çarpma gücü\" (impact power) contradicts other abilities' \"çarpma hasarı\" (impact damage); \"vurabilir\" implies a chance instead of guaranteed damage.",
+     "fix": "Çarpma {frags} parçayı farklı yönlere savurur. Her parça bir düşmana çarpar ve çarpma hasarının %{op_frags_frac_pct}'ını verir."
+    },
+    {
+     "ability": "meteor_strike",
+     "lang": "tr",
+     "problem": "\"Her {period} sn bir\" is awkward; \"sn\" abbreviation is unclear for new players.",
+     "fix": "Her {period} saniyede bir göktaşı düşer. {delay} saniye sonra yere iner ve {hit} çarpma hasarı verir."
+    },
+    {
+     "ability": "meteor_strike",
+     "lang": "tr",
+     "problem": "Short description uses abbreviated \"sn'de\" awkwardly.",
+     "fix": "Her {period} saniyede bir meteor düşer, tanesi {hit} çarpma hasarı verir"
+    },
+    {
+     "ability": "meteor_shower",
+     "lang": "tr",
+     "problem": "Word order \"%{op_shower_frac_pct} güçte {minis} küçük meteor\" is unnatural; \"güçte\" (at power) inconsistently mixes with damage terminology.",
+     "fix": "Her ana meteor çevresine {minis} küçük meteor gönderir, her biri çarpma hasarının %{op_shower_frac_pct}'ında."
+    }
+   ]
+  }
+ ],
+ "volcano": [
+  {
+   "model": "openrouter/particle-ai/particle-1:free",
+   "flags": [
+    {
+     "ability": "lava_blob",
+     "lang": "tr",
+     "problem": "Target is missing: the description says the volcano erupts and each blob deals damage, but never states that the blobs are thrown at enemies.",
+     "fix": "{life} sn süren bir volkan çıkarır. Volkan her {period} sn düşmanlara lav topu fırlatır ve her lav topu hedefe {lava} Lav hasarı verir."
+    },
+    {
+     "ability": "lava_blob",
+     "lang": "en",
+     "problem": "Target is missing: 'its blobs hit for {lava} Lava damage each' does not say what the blobs hit.",
+     "fix": "Raises a volcano for {life} s. It erupts every {period} s, throwing lava blobs at enemies; each blob deals {lava} Lava damage."
+    },
+    {
+     "ability": "splash",
+     "lang": "tr",
+     "problem": "Awkward and unclear Turkish: 'hasarının %{splash_frac_pct} kadarıyla sıçrar' does not clearly say the splash deals a percentage of the blob's damage.",
+     "fix": "Lav topu isabet ettiğinde {splash_r} karo içindeki en fazla {op_splash_max_targets} düşmana, lav topunun hasarının %{splash_frac_pct} kadarı kadar hasar sıçratır."
+    }
+   ]
+  },
+  {
+   "model": "opencode-go/beam-contributor",
+   "flags": [
+    {
+     "ability": "lava_blob",
+     "lang": "tr",
+     "problem": "Awkward Turkish: 'her {period} sn püskürür' should use the locative 'sn'de'.",
+     "fix": "{life} sn süren bir volkan çıkarır. Volkan her {period} sn'de püskürür ve her lav topu {lava} Lav hasarı verir."
+    },
+    {
+     "ability": "splash",
+     "lang": "tr",
+     "problem": "Awkward/unclear Turkish: 'hasarının %{splash_frac_pct} kadarıyla sıçrar' does not clearly state the splash damage amount.",
+     "fix": "Lav topu isabet edince {splash_r} karo içinde en çok {op_splash_max_targets} düşmana hasarının %{splash_frac_pct} kadarı sıçrar."
+    },
+    {
+     "ability": "heating_crater",
+     "lang": "tr",
+     "problem": "Short description uses the unexplained term 'adım' (step); the ramp interval is not stated there.",
+     "fix": "Püskürme hızı her {op_summon_ramp_every} sn'de %{ramp_pct} artar"
+    },
+    {
+     "ability": "heating_crater",
+     "lang": "en",
+     "problem": "Short description uses the unexplained term 'step'; the ramp interval is not stated there.",
+     "fix": "Eruption speed grows by {ramp_pct}% every {op_summon_ramp_every} s"
+    }
+   ]
+  }
+ ],
+ "golem": [
+  {
+   "model": "opencode-go/iceman-contributor-free",
+   "flags": [
+    {
+     "ability": "golem_punch",
+     "lang": "tr",
+     "problem": "Missing summon action. The EN says 'Summons a golem...' but the TR jumps straight to stats, so a player reading only this description does not learn that this ability creates the golem.",
+     "fix": "Önünde {hp} temel cana sahip bir golem çağırır; bu can dalga ve haritayla artar. Düşmanlar ona vurmazsa canı {decay_s} sn içinde tükenir. Golem düşmanlara doğru yürür ve her {op_summon_attack_s} sn'de bir yumruk atarak {punch} fiziksel hasar verir."
+    },
+    {
+     "ability": "ground_slam",
+     "lang": "en",
+     "problem": "'Grounded enemies' is jargon (unclear whether it means on-the-ground vs. knocked down), 'punch damage' does not state the amount in this description, and 'staggers' is inconsistent with quake_step's 'stunning' for the same effect.",
+     "fix": "Every {slam_every} punches, the golem slams the ground, dealing the golem's normal punch damage to enemies on the ground within {slam_r} tiles and briefly stopping them."
+    },
+    {
+     "ability": "ground_slam",
+     "lang": "tr",
+     "problem": "'Yumruk hasarı' does not state the amount in this description, and 'sersemletir' is used for the same effect that quake_step also calls 'sersemletir' while EN uses different terms ('staggers' vs 'stunning'), making the effect unclear.",
+     "fix": "Her {slam_every} yumrukta bir kez yeri sarsar; {slam_r} karo içindeki yerde yürüyen düşmanlara golem yumruğu kadar hasar verir ve onları kısa süre durdurur."
+    },
+    {
+     "ability": "quake_step",
+     "lang": "en",
+     "problem": "Missing damage amount ('damaging' gives no number), and 'stunning' is inconsistent with ground_slam's 'staggers' for the same TR term 'sersemletir', so the player cannot tell if it is the same effect.",
+     "fix": "A slam sends a shock wave {quake} tiles forward, dealing the golem's normal punch damage to enemies in its path and briefly stopping them."
+    },
+    {
+     "ability": "quake_step",
+     "lang": "tr",
+     "problem": "Missing damage amount ('hasar verir' gives no number), so a player cannot tell how strong the shock wave is.",
+     "fix": "Yer darbesi {quake} karo ileri bir şok dalgası gönderir. Dalga yoluna çıkan düşmanlara golem yumruğu kadar hasar verir ve onları kısa süre durdurur."
+    },
+    {
+     "ability": "intercept",
+     "lang": "en",
+     "problem": "'Holds its target' is ambiguous (does not clearly say the enemy is stopped in place), and 'briefly slows it' gives no duration.",
+     "fix": "A punch stops its target in place for up to {intercept} s and then slows it for a short time."
+    },
+    {
+     "ability": "intercept",
+     "lang": "tr",
+     "problem": "'Tutar' is ambiguous (does not clearly say the enemy is stopped in place), and 'kısa süre yavaşlatır' gives no duration.",
+     "fix": "Yumruk, hedefi en çok {intercept} sn yerinde durdurur ve ardından kısa süre yavaşlatır."
+    }
+   ]
+  },
+  {
+   "model": "openrouter/meta/muse-ember-1.1:free",
+   "flags": [
+    {
+     "ability": "ground_slam",
+     "lang": "en",
+     "problem": "'Grounded' is an undefined state: the description never says it means non-flying enemies, so it can also be read as enemies knocked down or rooted.",
+     "fix": "Every {slam_every} punches, a slam deals punch damage to enemies that are not flying within {slam_r} tiles and briefly staggers them."
+    },
+    {
+     "ability": "ground_slam",
+     "lang": "tr",
+     "problem": "'Yerdeki' sözcüğü, hedef kuralının uçmayan düşmanlar olduğunu açıkça söylemiyor; yere indirilmiş ya da yalnızca yerde bulunan düşmanlar anlamına da gelebilir.",
+     "fix": "Her {slam_every} yumrukta bir yer darbesi, {slam_r} karo içindeki uçmayan düşmanlara yumruk hasarı verir ve onları kısa süre sersemletir."
+    },
+    {
+     "ability": "ground_slam",
+     "lang": "tr",
+     "problem": "EN metindeki 'staggers' etkisi TR'de, quake_step'teki 'stunning' için kullanılan 'sersemletir' sözcüğüyle çevrilmiş; sendeletme ile sersemletme ayrımı kayboluyor.",
+     "fix": "Her {slam_every} yumrukta bir yer darbesi, {slam_r} karo içindeki yerdeki düşmanlara yumruk hasarı verir ve onları kısa süre sendeletir."
+    },
+    {
+     "ability": "quake_step",
+     "lang": "en",
+     "problem": "Şok dalgasının hasar miktarı ve türü belirtilmiyor; yalnızca hasar verdiği söyleniyor, yumruk hasarı olup olmadığı anlaşılmıyor.",
+     "fix": "A slam sends a shock wave {quake} tiles forward, dealing punch damage and briefly stunning enemies in its path."
+    },
+    {
+     "ability": "quake_step",
+     "lang": "tr",
+     "problem": "Şok dalgasının hasar miktarı ve türü belirtilmiyor; yalnızca hasar verdiği söyleniyor, yumruk hasarı olup olmadığı anlaşılmıyor.",
+     "fix": "Yer darbesi {quake} karo ileri bir şok dalgası gönderir. Dalga önündeki düşmanlara yumruk hasarı verir ve onları kısa süre sersemletir."
+    }
+   ]
+  }
+ ],
+ "hive": [
+  {
+   "model": "opencode-go/beam-contributor",
+   "flags": [
+    {
+     "ability": "beetle_bite",
+     "lang": "tr",
+     "problem": "\"Ana Kovan öncesinde\" is an unexplained developer-style reference that means nothing to a player.",
+     "fix": "Her böcek {op_summon_bite_s} sn arayla {bite} fiziksel hasar verir."
+    },
+    {
+     "ability": "beetle_bite",
+     "lang": "en",
+     "problem": "\"before Mother Hive\" is an unexplained reference that means nothing to a player.",
+     "fix": "Each bites for {bite} physical damage every {op_summon_bite_s} s."
+    },
+    {
+     "ability": "swarm_focus",
+     "lang": "tr",
+     "problem": "\"işaret sürdükçe\" is awkward Turkish.",
+     "fix": "Sürü, işaret sürdüğü sürece bu hedefe öncelik verir."
+    },
+    {
+     "ability": "mother_hive",
+     "lang": "tr",
+     "problem": "\"böcekleri ... ısırır\" has incorrect case/grammar; the beetles are the ones biting.",
+     "fix": "Kovan ayakta kaldıkça böcekler %{mother_speed_pct} daha hızlı ısırır."
+    }
+   ]
+  },
+  {
+   "model": "opencode-go/iceman-contributor-free",
+   "flags": [
+    {
+     "ability": "beetle_bite",
+     "lang": "tr",
+     "problem": "\"Ana Kovan öncesinde\" ifadesi, bu ründeki başka bir yeteneğin adını zaman/koşul gibi kullanıyor; oyuncu Ana Kovan'ın ne olduğunu ve bunun ne zaman değiştiğini anlayamaz.",
+     "fix": "Kovanın canı {decay_s} sn içinde tükenir. Önce {initial_beetles} böcek birlikte çıkar, kalanlar {op_summon_spawn_s} sn arayla gelir ve toplam en çok {beetles} böcek olur; her böcek {op_summon_bite_s} sn arayla {bite} fiziksel hasar verir."
+    },
+    {
+     "ability": "beetle_bite",
+     "lang": "en",
+     "problem": "\"before Mother Hive\" uses another ability's name as a condition without explaining it; a player cannot tell what Mother Hive means here or when it changes.",
+     "fix": "A hive’s health drains away over {decay_s} s. Its first {initial_beetles} beetles leave together and the rest follow every {op_summon_spawn_s} s up to {beetles} in all; each bites for {bite} physical damage every {op_summon_bite_s} s."
+    },
+    {
+     "ability": "swarm_focus",
+     "lang": "tr",
+     "problem": "Tetikleyici ve süre belirsiz: böcekler düşmanı ne zaman işaretliyor ve işaret ne kadar sürüyor? Oyuncu yeteneğin ne zaman devreye gireceğini anlayamaz.",
+     "fix": "Böcekler saldırdıkları bir düşmanı işaretler. İşaretli düşman ölünceye kadar sürü bu hedefe öncelik verir."
+    },
+    {
+     "ability": "swarm_focus",
+     "lang": "en",
+     "problem": "Missing trigger and duration: it never says when beetles mark an enemy or how long the mark lasts, so the player cannot tell when this activates or ends.",
+     "fix": "Beetles mark the enemy they are attacking. Until that marked enemy dies, the swarm attacks it first."
+    },
+    {
+     "ability": "swarm_relay",
+     "lang": "tr",
+     "problem": "\"Boştaki başka bir böcek\" durumu açıklanmıyor (başka bir düşmana mı saldırmıyor, beklemede mi?); oyuncu hangi böceğin çağrılacağını anlayamaz.",
+     "fix": "Bir böcek ilk ısırığını attığında, o an başka bir düşmana saldırmayan bir böcek aynı hedefi hemen ısırır."
+    },
+    {
+     "ability": "swarm_relay",
+     "lang": "en",
+     "problem": "\"Another free beetle\" is an unexplained state (not attacking anything, or just not on this target?); the player cannot tell which beetle will answer the call.",
+     "fix": "The first time a beetle bites, another beetle that is not attacking a different enemy bites the same target straight away."
+    },
+    {
+     "ability": "mother_hive",
+     "lang": "tr",
+     "problem": "Yer tutucu biçimi İngilizceyle tutarsız (`%{mother_speed_pct}` burada, İngilizcede `{mother_speed_pct}%`); değer yanlış gösterilebilir.",
+     "fix": "Kovan ayakta kaldıkça böcekleri {mother_speed_pct}% daha hızlı ısırır."
+    },
+    {
+     "ability": "mother_hive",
+     "lang": "tr",
+     "problem": "Kısa açıklamadaki yer tutucu biçimi de İngilizceyle tutarsız (`%{mother_speed_pct}`), değer yanlış gösterilebilir.",
+     "fix": "Böcekler {mother_speed_pct}% daha hızlı ısırır."
+    }
+   ]
+  }
+ ],
+ "mana": [
+  {
+   "model": "openrouter/meta/muse-ember-1.1:free",
+   "flags": [
+    {
+     "ability": "mana_siphon",
+     "lang": "tr",
+     "problem": "'Gelir bütçesi' açıklanmayan iç jargon; sınırın ne olduğu ve dönüşümün ne zaman duracağı oyuncuya söylenmiyor.",
+     "fix": "Mana oku {hit} hasar verir. Kazanç üst sınırına ulaşılmadıysa, eksilttiği canın %{siphon_pct} kadarını manaya çevirir."
+    },
+    {
+     "ability": "mana_siphon",
+     "lang": "en",
+     "problem": "'Income budget' is unexplained internal jargon; the text does not tell the player what limit applies or when conversion stops.",
+     "fix": "A mana bolt deals {hit} damage. Unless the mana gain limit has been reached, {siphon_pct}% of the health it removes turns into mana."
+    },
+    {
+     "ability": "harvest",
+     "lang": "tr",
+     "problem": "'Gelir bütçesi' açıklanmayan iç jargon; sınırın ne olduğu ve ödemenin ne zaman duracağı oyuncuya söylenmiyor.",
+     "fix": "İşaret {op_harvest_dur} sn sürer. Kazanç üst sınırına ulaşılmadıysa, herhangi bir kule o düşmanın canını bir sonraki kez eksilttiğinde {harvest} mana verir."
+    },
+    {
+     "ability": "harvest",
+     "lang": "en",
+     "problem": "'Income budget' is unexplained internal jargon; the text does not tell the player what limit applies or when payment stops.",
+     "fix": "The mark lasts {op_harvest_dur} s. Unless the mana gain limit has been reached, it pays {harvest} mana the next time any tower removes health from that enemy."
+    },
+    {
+     "ability": "mana_mark",
+     "lang": "tr",
+     "problem": "'Gelir bütçesi' açıklanmayan iç jargon; sınırın ne olduğu ve dönüşümün ne zaman duracağı oyuncuya söylenmiyor.",
+     "fix": "Düşmanı {mark_dur} sn işaretler. Kazanç üst sınırına ulaşılmadıysa, herhangi bir kulenin ondan eksilttiği canın %{mark_pct_pct} kadarı manaya dönüşür."
+    },
+    {
+     "ability": "mana_mark",
+     "lang": "en",
+     "problem": "'Income budget' is unexplained internal jargon; the text does not tell the player what limit applies or when conversion stops.",
+     "fix": "Marks the enemy for {mark_dur} s. Unless the mana gain limit has been reached, {mark_pct_pct}% of the health any tower removes from it becomes mana."
+    },
+    {
+     "ability": "crystallize",
+     "lang": "tr",
+     "problem": "'Mana taşı birikimine %{crystal_pct} ekler' ifadesinde yüzde, mevcut birikimin yüzdesi gibi okunuyor; bir Mana Taşı için gereken ilerlemenin yüzdesi olduğu belirtilmiyor. 'İşaretli ölüm' de bozuk bir kısaltma.",
+     "fix": "İşaretliyken ölen her düşman, bir Mana Taşı için gereken ilerlemeye %{crystal_pct} katkı ekler. İlerleme öldürmeler arasında korunur."
+    }
+   ]
+  },
+  {
+   "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "flags": [
+    {
+     "ability": "mana_siphon",
+     "lang": "tr",
+     "problem": "\"kadarını\" yanlış gramer; doğru kullanım \"kadarı\" (eşya tamlamasında ikincil çekim -i yok).",
+     "fix": "Mana oku {hit} hasar verir. Gelir bütçesi içinde, eksilttiği canın %{siphon_pct} kadarı manaya çevirir."
+    },
+    {
+     "ability": "mana_siphon",
+     "lang": "tr",
+     "problem": "Kısa açıklamadaki \"eksilen canın\" belirsiz: \"eksilen\" (kendi kendine azalan) mı, \"eksilttiği\" (oku ekseltti) mi? Oyuncu kimin canı eksildiğini anlamaz.",
+     "fix": "{hit} mana hasarı; eksilttiği canın %{siphon_pct} kadarı manaya döner"
+    },
+    {
+     "ability": "mana_siphon",
+     "lang": "tr",
+     "problem": "\"Gelir bütçesi\" terimi runede hiç açıklanmamış; oyuncu ne anlayamaz (bir tavan mı, bir hesaplama mı?). EN \"income budget\" aynı sorun.",
+     "fix": "Mana oku {hit} hasar verir. Kazanç limiti içinde, eksilttiği canın %{siphon_pct} kadarı manaya çevirir."
+    },
+    {
+     "ability": "mana_siphon",
+     "lang": "en",
+     "problem": "\"income budget\" term never explained in the rune; player cannot know what it limits.",
+     "fix": "A mana bolt deals {hit} damage. Within the gain limit, {siphon_pct}% of the health it removes turns into mana."
+    },
+    {
+     "ability": "harvest",
+     "lang": "tr",
+     "problem": "\"Gelir bütçesi\" yine açıklanmamış terim.",
+     "fix": "İşaret {op_harvest_dur} sn sürer. Kazanç limiti içinde, herhangi bir kule o düşmanın canını bir sonraki eksilttiğinde {harvest} mana verir."
+    },
+    {
+     "ability": "harvest",
+     "lang": "tr",
+     "problem": "\"bir sonraki kez eksilttiğinde\" yh Türkçe; \"bir sonraki eksilttiğinde\" veya \"sonraki vuruşunda canını eksilttiğinde\" doğal.",
+     "fix": "İşaret {op_harvest_dur} sn sürer. Kazanç limiti içinde, herhangi bir kule o düşmanın canını sonraki eksilttiğinde {harvest} mana verir."
+    },
+    {
+     "ability": "harvest",
+     "lang": "tr",
+     "problem": "\"İşaret\" neyi ifade ediyor belirsiz: Identity'de \"mana taşı kazancı için işaretler\" denilmiş, mana_mark ayrı bir işaret veriyor. Hangisi? Oyuncu ayırt edemez.",
+     "fix": "Mana İşareti {op_harvest_dur} sn sürer. Kazanç limiti içinde, herhangi bir kule o düşmanın canını sonraki eksilttiğinde {harvest} mana verir."
+    },
+    {
+     "ability": "harvest",
+     "lang": "en",
+     "problem": "\"income budget\" never explained; \"the mark\" ambiguous — which mark? Identity mentions marking for Mana Stone rewards; mana_mark applies a Mana Mark.",
+     "fix": "The Mana Mark lasts {op_harvest_dur} s. Within the gain limit, it pays {harvest} mana the next time any tower removes health from that enemy."
+    },
+    {
+     "ability": "mana_mark",
+     "lang": "tr",
+     "problem": "\"Gelir bütçesi\" açıklanmamış.",
+     "fix": "Düşmanı {mark_dur} sn işaretler. Kazanç limiti içinde, herhangi bir kulenin ondan eksilttiği canın {mark_pct_pct}% kadarı manaya dönüşür."
+    },
+    {
+     "ability": "mana_mark",
+     "lang": "tr",
+     "problem": "Türkçe yüzde işareti sayıdan SONRA gelir (\"25%\"); metinde \"%{mark_pct_pct}\" yazıyor → \"%25\" üretir. Doğru: \"{mark_pct_pct}%\"",
+     "fix": "Düşmanı {mark_dur} sn işaretler. Kazanç limiti içinde, herhangi bir kulenin ondan eksilttiği canın {mark_pct_pct}% kadarı manaya dönüşür."
+    },
+    {
+     "ability": "mana_mark",
+     "lang": "en",
+     "problem": "\"income budget\" never explained.",
+     "fix": "Marks the enemy for {mark_dur} s. Within the gain limit, {mark_pct_pct}% of the health any tower removes from it becomes mana."
+    },
+    {
+     "ability": "mana_echo",
+     "lang": "tr",
+     "problem": "\"karo\" oyuncuya \"kareli desen\" anlatır; kare/tile için \"kare\" veya \"birim kare\" kullanılır. \"{op_mark_echo_range} kare içinde\" net.",
+     "fix": "İşaretli düşman ölünce {op_mark_echo_range} kare içindeki en çok {echo} düşman yeni bir Mana İşareti alır."
+    },
+    {
+     "ability": "crystallize",
+     "lang": "tr",
+     "problem": "Yüzde işareti yine sayıdan önce: \"%{crystal_pct}\" → \"%25\". Türkçe \"{crystal_pct}%\" olmalı.",
+     "fix": "Her işaretli ölüm mana taşı birikimine {crystal_pct}% ekler. İlerleme öldürmeler arasında korunur."
+    }
+   ]
+  }
+ ],
+ "wind": [
+  {
+   "model": "opencode-go/beam-contributor",
+   "flags": [
+    {
+     "ability": "confluence",
+     "lang": "tr",
+     "problem": "Turkish 'isabet' is used as a location term but is never explained anywhere in the rune and reads as jargon to a new player.",
+     "fix": "Yol boyunca saldırının isabet ettiği noktanın {gather_radius} karo yakınındaki düşmanlar, o noktaya doğru en çok {gather_dist} karo çekilir."
+    }
+   ]
+  },
+  {
+   "model": "opencode-go/iceman-contributor-free",
+   "flags": [
+    {
+     "ability": "countercurrent",
+     "lang": "en",
+     "problem": "Missing trigger: the player is not told when the path current starts (on hit, on attack, passively?). The target is also ambiguous ('enemies' with no scope).",
+     "fix": "On hit, a path current lasts {current_dur} s and pushes enemies on the path backward by up to {current_dist} tiles every {current_tick_s} s."
+    },
+    {
+     "ability": "countercurrent",
+     "lang": "tr",
+     "problem": "Tetikleyici eksik: yol akımının ne zaman başladığı belirtilmemiş (isabette mi, saldırıda mı?). Hedef de belirsiz ('düşmanları' deniyor ama hangi düşmanlar olduğu açık değil).",
+     "fix": "İsabette bir yol akımı {current_dur} sn sürer ve her {current_tick_s} sn'de yol üzerindeki düşmanları en çok {current_dist} karo geri iter."
+    },
+    {
+     "ability": "countercurrent",
+     "lang": "en",
+     "problem": "Missing trigger and missing interval amount in the short text; the player cannot tell when it happens or how often it pushes.",
+     "fix": "On hit, pushes enemies on the path backward every {current_tick_s} s for {current_dur} s (up to {current_dist} tiles)."
+    },
+    {
+     "ability": "countercurrent",
+     "lang": "tr",
+     "problem": "Kısa metinde tetikleyici ve itme aralığı miktarı eksik; oyuncu bunun ne zaman olduğu ve ne sıklıkla ittiğini anlayamaz.",
+     "fix": "İsabette, {current_dur} sn boyunca her {current_tick_s} sn'de yol üzerindeki düşmanları en çok {current_dist} karo geri iter."
+    },
+    {
+     "ability": "vortex",
+     "lang": "en",
+     "problem": "Missing trigger and spawn location: the player is not told what creates the vortex or where it appears.",
+     "fix": "On hit, a vortex forms at the hit point and lasts {vortex_dur} s. Every {vortex_tick_s} s it pulls enemies up to {vortex_dist} tiles toward its centre and deals {vortex_frac_pct}% of the attack as damage."
+    },
+    {
+     "ability": "vortex",
+     "lang": "tr",
+     "problem": "Tetikleyici ve oluşum noktası eksik: girdabın neyle oluştuğu ve nerede belirdiği belirtilmemiş. Ayrıca 'uygular' ifadesi hasar verdiğini açıkça söylemiyor.",
+     "fix": "İsabette, isabet noktasında bir girdap oluşur ve {vortex_dur} sn sürer. Her {vortex_tick_s} sn'de düşmanları merkeze doğru en fazla {vortex_dist} karo çeker ve saldırının %{vortex_frac_pct}'i kadar hasar verir."
+    },
+    {
+     "ability": "vortex",
+     "lang": "tr",
+     "problem": "Kısa metinde tetikleyici eksik ve 'taşır' ifadesi belirsiz (ne taşıdığı/uyguladığı anlaşılmıyor; hasar olduğu açık değil).",
+     "fix": "İsabette bir girdap oluşturur: düşmanları merkeze çeker ve saldırının %{vortex_frac_pct}'i kadar hasar verir."
+    },
+    {
+     "ability": "vortex",
+     "lang": "en",
+     "problem": "Missing trigger in the short text, and 'carries' is vague (does not clearly say it deals damage).",
+     "fix": "On hit, creates a vortex that pulls enemies to its centre and deals {vortex_frac_pct}% of the attack as damage."
+    },
+    {
+     "ability": "wind_tunnel",
+     "lang": "en",
+     "problem": "Ambiguous origin and vague amount: 'back along the path' does not say back from where (the hit point), and 'power' does not clearly mean damage.",
+     "fix": "On hit, the attack runs {stream_length} tiles backward along the path from the hit point, dealing {stream_frac_pct}% of its damage. It hits each enemy it reaches once."
+    },
+    {
+     "ability": "wind_tunnel",
+     "lang": "tr",
+     "problem": "Başlangıç noktası belirsiz ve 'güçle' ifadesi muğlak: 'geriye' nerenin gerisi olduğu (isabet noktası) açık değil; 'güç' hasar anlamını net vermiyor.",
+     "fix": "İsabet noktasından saldırı, yol boyunca {stream_length} karo geriye %{stream_frac_pct} hasarla ilerler. Ulaştığı her düşmana bir kez vurur."
+    }
+   ]
+  }
+ ]
+}

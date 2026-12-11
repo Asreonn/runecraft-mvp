@@ -1,0 +1,55 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Still cheap: 'Ayarlar' is bare 20px Eczar sitting directly on the cyan channel, with 8 identical downward chevrons spaced ~120px across the top edge reading as a stock divider, not a rune nameplate.",
+  "fonts": "Still mixed: category buttons and bottom buttons are Eczar serif 22px/16px, row labels are Nunito 16px, '1.00×' is bold amber sans, the HUD mixes Nunito '0 KRP' with Eczar 'PROFİL 1', and the run panel mixes Eczar 'Süren koşu' with Nunito 'Kate/Kule/Mana'.",
+  "padding": "Settings rows share a left edge at x≈632, but their controls sit at x≈1424 (toggles), x≈1490 (dots) and x≈1462 (slider value) — no shared right edge; the left rail has ~477px dead space below 'Veri' and the section divider lines stop at x≈1010, ~80px short of the controls.",
+  "empty_space": "Left category rail from y≈330 to y≈807 is ~477px of empty granite; content below 'Kamera efektleri' (y≈667) to the bottom buttons (y≈795) is another ~128px of bare panel.",
+  "dashboard": "It reads as a form: seven flat label/value lines, two underlined section headers, a black <select> and a grey range line on unbroken dark granite; only the category bar and corner studs carry the game language.",
+  "stock_controls": "Two pure-white iOS pill toggles, a 3px grey slider with a white circular thumb, a flat black dropdown and two 8px grey dots are unmodified stock widgets with zero stone/rune treatment."
+ },
+ "flaws": [
+  {
+   "where": "'Hasar sayıları' and 'İlk karşılaşmalar' toggles, right column of the settings panel (x≈1424, y≈363 and y≈410)",
+   "what": "Two pure-white pill switches are the brightest objects in the panel; they are stock iOS widgets on a dark granite surface and share no visual language with the carved gold/stone buttons.",
+   "fix": "Replace both with 40×22px carved granite rockers: recessed track, 2px bevel, cyan-lit rune inset when ON, charcoal inset when OFF, no white pixels."
+  },
+  {
+   "where": "'Pencereden çıkınca duraklat' and 'Kenardan kaydırma' dots (x≈1490, y≈433 and y≈617)",
+   "what": "8px flat grey circles read as disabled LEDs, not controls; ON/OFF are indistinguishable and they sit 66px right of the toggle column, breaking the row grid.",
+   "fix": "Use 18×18px square stone checkboxes with a cyan rune tick, centered at x≈1424 on the same control axis as the toggles."
+  },
+  {
+   "where": "'Kamera hızı' slider row (track x≈1049–1415, y≈559; value '1.00×' at x≈1462)",
+   "what": "A 3px grey line and 14px white round thumb is an HTML range default with no stone channel; the amber value creates a third, ragged column outside both the label and control axes.",
+   "fix": "Rebuild as a 320×10px recessed granite channel with cyan fill to 50% and a 20px octagonal brass thumb; right-align '1.00×' at x≈1415 in Nunito 15px."
+  },
+  {
+   "where": "'Dil' value field (x≈1115–1411, y≈298–325)",
+   "what": "Flat near-black rectangle, 27px tall against a 48px row rhythm, tiny grey caret and no bevel or cyan edge — a stock <select>.",
+   "fix": "Use the carved light-stone field from the category buttons: 296×36px, 2px cyan top edge, 20px Eczar 'Türkçe', 20px brass chevron, vertically centered in the 48px row."
+  },
+  {
+   "where": "Left category rail of the settings dialog (x≈466–616)",
+   "what": "~477px of empty granite between 'Veri' (bottom y≈530) and 'Varsayılanlara dön' (top y≈795); also two gold primaries ('Oyun' and 'Kapat') plus the gold 'DEVAM ET' behind it compete for attention.",
+   "fix": "Move 'Varsayılanlara dön' up to y≈560 with a 24px gap under 'Veri', and replace the gold 'Oyun' fill with a 3px cyan underline tab so exactly one gold button remains visible."
+  },
+  {
+   "where": "Settings dialog top edge (y≈222–250) and title 'Ayarlar' (x≈920–1005)",
+   "what": "The 20px title is printed straight onto the cyan channel, interrupting it, and 8 identical arrowheads across the edge look like a copied divider ornament rather than runes.",
+   "fix": "Carve a 160×40px stone nameplate centered at x≈965, y≈232 with 24px Eczar and a 2px cyan underline; delete 6 chevrons, leaving one flanking glyph at each end."
+  },
+  {
+   "where": "Settings dialog vs main-menu panel (x≈447–486) and 'Süren koşu' panel (x≈1411–1483, y≈641–856)",
+   "what": "The dialog physically overlaps both panels: it clips the right ends of every main-menu button and the first stat card of the run panel, and there is no dimming to separate layers.",
+   "fix": "Resize/recenter the dialog to 800×600px at x≈560, y≈240, shift the run panel to x≥1500, and add a 50% black full-screen scrim behind it."
+  },
+  {
+   "where": "Section rules under 'OYNANIŞ' and 'KAMERA' (x≈680–1010, y≈282 and y≈526)",
+   "what": "Grey 1px lines end in a 4px diamond ~80px before the control column, so labels and their values are not grouped; the rune glyph is cyan but the rule is grey.",
+   "fix": "Extend a 2px cyan rule from the glyph to x≈1420 with no diamond end cap, or remove it entirely and use a 24px vertical section gap with the header in 14px Eczar small caps."
+  }
+ ],
+ "top_fix": "Rebuild the five stock controls: two 40×22px carved granite rockers, two 18×18px stone checkboxes, one 320×10px rune-filled slider with brass octagonal thumb and one 296×36px carved dropdown, all centered on a single control axis at x≈1424."
+}

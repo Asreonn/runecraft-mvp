@@ -1,0 +1,60 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The settings header is a thin cyan dashed line at y≈232 with eight repeated down-chevrons and rune ticks every ~90px plus end diamonds; 'Ayarlar' is a ~26px serif word centered in a 1037px strip. Decorative filler, not a crafted title bar.",
+  "fonts": "Four typefaces in one panel: Eczar for 'Ayarlar' and 'Ses Düzeyleri', Nunito for row labels, a pixel/mono face with glyph prefixes for 'SES'/'OYUN', and a condensed face for the '100%' values. The right 'Süren koşu' panel adds another serif weight.",
+  "padding": "'Sesi kapat' label sits at x≈733 while its control is at x≈1424 (~690px gap); the reset button is 275px below the last tab; right-panel stat labels are ~11px at ~3:1 contrast on near-black.",
+  "empty_space": "Settings content is blank from y≈660–810 (~150×730px) and the tab column is blank from y≈535–800 (~265×210px); the 'Süren koşu' panel has ~95px of dead space under its title.",
+  "dashboard": "Five identical full-width sliders reading 100%, a stat-card row, a save timestamp and a form footer make the screen read as a settings form rather than a game surface.",
+  "stock_controls": "Sliders are gray bars with white circular thumbs, mute is a bare gray radio dot, and the 'Veri' tab uses a floppy-disk icon."
+ },
+ "flaws": [
+  {
+   "where": "the settings panel lower third (content y≈660–810, tab column y≈535–800)",
+   "what": "~150px tall × 730px wide empty band under the last toggle and a ~265px empty stretch below the 'Veri' tab; reset and Kapat buttons are stranded at the bottom edge.",
+   "fix": "Cut panel height from ~636px to ~452px (bottom edge y≈674) and relocate both footer buttons to y≈612 with h=48, keeping a 16px inset from the new border."
+  },
+  {
+   "where": "the 'Sesi kapat' row in the Sound section (y≈608)",
+   "what": "Label at x≈733, control is an 8px gray dot at x≈1424 — a ~690px empty gap — and it is a different component from the pill toggle on the very next row.",
+   "fix": "Replace the dot with a 44×24px carved rune toggle (1px cyan border, radius 12, 18px cyan knob) at x≈1376,y≈596, right edge aligned to the value column x≈1420."
+  },
+  {
+   "where": "all five volume sliders in the Ses Düzeyleri block (x≈1047–1380, y≈314/363/414/464/513)",
+   "what": "Gray 6px track (#6f7278) on #1b1e26 gives ~2.6:1 contrast, white round thumbs, no tick marks, and every row reads 100%, so the control communicates nothing.",
+   "fix": "Use a 4px dark inset track with 20 one-pixel ticks, a 16px cyan diamond thumb with gold center, and set values to 85/70/90/60/75 with percentage text at 16px Nunito semibold right-aligned at x≈1450."
+  },
+  {
+   "where": "the 'SES'/'OYUN' section headers versus the 'Ayarlar' and 'Ses Düzeyleri' titles",
+   "what": "Pixel/mono face with rune glyph prefixes on section headers, Eczar on titles, Nunito on labels, condensed face on numbers — four typefaces in one panel.",
+   "fix": "Set section headers to Eczar 18px with 2px letter-spacing in #7de3ef, panel title to Eczar 20px, all labels and values to Nunito 16px, and delete the glyph prefixes."
+  },
+  {
+   "where": "the top cyan channel of the settings panel (y≈232, x≈455–1465)",
+   "what": "Eight down-chevron repeats and 'Y' glyphs every ~90px plus tiny end diamonds turn the header into a decorative strip; 'Ayarlar' is centered at ~26px inside it.",
+   "fix": "Draw one 4px solid cyan line from x=470 to x=1456 with two 8×8 corner studs, remove all chevrons and glyphs, and left-align 'Ayarlar' at Eczar 20px, x=733,y=242."
+  },
+  {
+   "where": "the 'ÇIKIŞ' button at the bottom of the left menu (y≈875)",
+   "what": "A 1px red outline on bare dark fill, while every other menu button is a light-stone carved face with an icon plate; the danger variant breaks the button component.",
+   "fix": "Give it the standard carved face with red-tinted stone #8c3b3b, 2px dark bevel, a 28px icon plate, and text #ff9a86 at 16px Nunito bold."
+  },
+  {
+   "where": "the 'Süren koşu' stat row (x≈1480–1835, y≈748–806)",
+   "what": "'1' is orange while '4' and '810' are white with no reason; 'Kate/Kule/Mana' labels are ~11px #9a9a9a on #1c1c22 (~3:1); 'Kayıt 2026-12-06 03:55' is a dashboard timestamp.",
+   "fix": "Set all numbers to Nunito 22px #f2e9d8, labels to 12px #c8c2b4, each stat box to 100×56px on a 130px pitch, and replace the timestamp with a 'DALGA 12' rune badge."
+  },
+  {
+   "where": "the 'Veri' tab icon and settings tab strip (x≈470–681, y≈497–537)",
+   "what": "A floppy-disk icon is a stock desktop artifact in a fantasy voxel game, and the active 'Ses' tab has only a gold fill with no link to the open panel.",
+   "fix": "Replace the floppy with a 24px carved scroll/rune-tablet icon; add a 3px cyan left bar to the active tab and a matching 3px cyan channel down the divider at x=710."
+  },
+  {
+   "where": "the top-left currency/profile bar (x≈25–565, y≈20–70)",
+   "what": "'0 KRP', the coin '1' and 'PROFİL 1' are ~14px with a 12px coin glyph on a 50px strip; the coin value has no readable label and the strip carries no rune channel.",
+   "fix": "Raise the bar to 56px, set text to Nunito 16px, put each value in a 24px carved icon plate with 12px padding, and add the same 4px cyan channel used on the panels."
+  }
+ ],
+ "top_fix": "Rebuild the settings panel on a single grid: height 452px, one label column at x=733, control column ending at x=1450, footer buttons at y≈612 — this removes both dead bands and the 690px mute-row gap in one structural change."
+}

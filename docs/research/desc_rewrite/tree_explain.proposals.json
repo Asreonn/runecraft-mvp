@@ -1,0 +1,776 @@
+{
+ "accepted": [
+  {
+   "id": "ui.st3_x_GR_fire",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Fire rune line: it burns enemies, and their burning movement and burn ticks spill onto enemies around them.",
+    "tr": "Ateş rününü açar: düşmanları yakar; yanan düşmanların hareketi ve yanma hasarı çevresindekilere sıçrar."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_water",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Water rune line: Water Strike soaks enemies, and soaked enemies build pressure until a Pressure Wave bursts out.",
+    "tr": "Su rününü açar: Su Vuruşu düşmanları ıslatır, ıslananlar basınç biriktirir ve dolunca Basınç Dalgası patlar."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_electric",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Electric rune line: hits chain through a group to build Charge, and it also reaches enemies outside the main chain.",
+    "tr": "Elektrik rününü açar: vuruşlar grupta zincirlenip Yük biriktirir, ana zincirin dışındaki düşmanlara da ulaşır."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_ice",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Ice rune line: slows enemies and builds Cold until they freeze, then hits the group of enemies around a frozen target.",
+    "tr": "Buz rününü açar: düşmanları yavaşlatıp donana kadar Soğuk biriktirir, sonra donan hedefin çevresindekileri vurur."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_poison",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Poison rune line: poison builds on tough enemies, cuts their healing, and spreads to others when they die.",
+    "tr": "Zehir rününü açar: zehir dayanıklı düşmanlarda birikir, aldıkları iyileşmeyi keser ve ölünce yayılır."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_stone",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Stone rune line: direct hits break armor, and shards and cracks reach more enemies.",
+    "tr": "Taş rününü açar: doğrudan vuruşlar zırhı kırar, kıymıklar ve çatlaklar daha çok düşmana ulaşır."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_wind",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Wind rune line: pulls enemies together on the road, then sends attacks along the path.",
+    "tr": "Rüzgâr rününü açar: yoldaki düşmanları bir araya toplar, sonra saldırıları yol boyunca gönderir."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_light",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Light rune line: beams pass through lines of enemies and make them take more damage from other towers.",
+    "tr": "Işık rününü açar: ışınlar düşman sıralarının içinden geçer ve düşmanları diğer kulelerin vuruşlarına karşı zayıflatır."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_blood",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Blood rune line: moving enemies bleed and their wounds deepen, and part of the damage passes to linked enemies.",
+    "tr": "Kan rününü açar: hareket eden düşmanlar kanar ve yaraları derinleşir, hasarın bir kısmı bağlı düşmanlara geçer."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_mana",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Mana rune line: damage you deal to enemies becomes mana, and marked enemies give Mana Stone rewards.",
+    "tr": "Mana rününü açar: düşmanlara verdiğin hasar manaya dönüşür, işaretli düşmanlar Mana Taşı ödülü verir."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_meteor",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Meteor rune line: meteors fall after a delay and hit groups, while craters and follow-up strikes reach more of them.",
+    "tr": "Meteor rününü açar: meteorlar gecikmeyle düşüp grupları vurur, kraterler ve ardıl vuruşlar daha fazlasına ulaşır."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_volcano",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Volcano rune line: a temporary volcano throws lava at groups and leaves damaging pools behind.",
+    "tr": "Volkan rününü açar: geçici bir volkan gruplara lav atar ve geride hasar veren birikintiler bırakır."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_golem",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Golem rune line: a summoned fighter holds enemies in place at the front and hits groups with slams.",
+    "tr": "Golem rününü açar: ön safta çağrılan bir savaşçı düşmanları yerinde tutar ve yere çarparak grupları vurur."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_hive",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Hive rune line: beetles focus one target together, and their kills hatch more beetles.",
+    "tr": "Kovan rününü açar: böcekler tek hedefe birlikte saldırır, öldürdüklerinden yeni böcekler çıkar."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_G4",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Runes can now be bought or combined up to grade 4, and each grade makes a rune stronger and adds a new ability.",
+    "tr": "Rünler artık 4. dereceye kadar alınıp birleştirilebilir; her derece rünü güçlendirir ve yeni bir yetenek ekler."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_G5",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Runes can now be bought or combined up to grade 5, and each grade makes a rune stronger and adds a new ability.",
+    "tr": "Rünler artık 5. dereceye kadar alınıp birleştirilebilir; her derece rünü güçlendirir ve yeni bir yetenek ekler."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_D2",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Lets a grafted rune carry its own grafted rune, two levels deep, so your combos chain further.",
+    "tr": "Aşılı bir rün de kendi aşısını taşıyabilir (2 kat derinlik); kombolar daha uzun zincirlenir."
+   }
+  },
+  {
+   "id": "ui.st3_x_GR_D3",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Lets your grafts go three levels deep, so a grafted rune can carry another grafted rune and combos chain further.",
+    "tr": "Aşılar 3 kat derine iner: aşılı rünün aşısı da aşı taşıyabilir; kombolar daha da uzar."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_hunter",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Hunter tower body: repeated hits on the same target keep getting stronger.",
+    "tr": "Avcı kule gövdesini açar: aynı hedefe ardışık atışlar güçlenir."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_ricochet",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Ricochet tower body: every shot bounces on to new targets.",
+    "tr": "Sekme kule gövdesini açar: her atış yeni hedeflere seker."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_prism",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Prism tower body: each shot is shared between its targets.",
+    "tr": "Prizma kule gövdesini açar: atış hedefler arasında paylaşılır."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_sentinel",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Sentinel tower body: it deals more damage the closer the enemy is to the castle.",
+    "tr": "Nöbetçi kule gövdesini açar: kaleye yaklaştıkça daha yüksek hasar."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_piercer",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Piercer tower body: shots pierce through several aligned targets.",
+    "tr": "Delici kule gövdesini açar: atış doğrultuda birden çok hedefi deler."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_rhythm",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Rhythm tower body: every 4th attack hits with a power multiplier.",
+    "tr": "Ritim kule gövdesini açar: her 4. saldırı güç çarpanıyla vurur."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_trapper",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Trapper tower body: it lays traps on path tiles automatically.",
+    "tr": "Tuzakçı kule gövdesini açar: yol karolarına otomatik tuzak bırakır."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_current",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Current tower body: the tile it hits gets a short, capped slow.",
+    "tr": "Akıntı kule gövdesini açar: vurduğu karoda kısa, sınırlı yavaşlatma bırakır."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_disruptor",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Disruptor tower body: it cuts healing and breaks armor, but never stacks on one target.",
+    "tr": "Bozucu kule gövdesini açar: iyileşmeyi ve zırhı kırar; tek hedefte istiflenmez."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_marker",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Marker tower body: the target it marks takes extra damage from every tower.",
+    "tr": "İşaretçi kule gövdesini açar: işaretlenen hedef tüm kulelerden daha çok hasar alır."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_resonance",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Resonance tower body: nearby towers attack faster, and the strongest aura wins.",
+    "tr": "Rezonans kule gövdesini açar: yakındaki kulelerin saldırı hızını artırır; en güçlü aura geçerli."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_bell",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the Bell tower body: every Nth attack echoes once.",
+    "tr": "Çan kule gövdesini açar: her N. atışta bir yankı saldırısı."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_harvest",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the attacking tower body Harvest: when an enemy dies in its range, it sends out a one-time death wave.",
+    "tr": "Hasat kule gövdesini açar: alanında ölen düşman tek seferlik ölüm dalgası bırakır."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_LEG",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Legendary tower bodies can now appear in shops and packs, with the strongest stat rolls.",
+    "tr": "Efsanevi kule gövdeleri artık dükkânlarda ve paketlerde çıkabilir, en güçlü istatistik değerleriyle."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_executioner",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the attacking tower body Executioner: it is stronger against targets below 40% HP, and its boss bonus is capped at +25%.",
+    "tr": "Cellat kule gövdesini açar: %40 canın altındaki hedefe karşı daha güçlü; boss bonusu en fazla +%25."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_B4",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Tower bodies can be upgraded up to grade 4 by combining two of the same body.",
+    "tr": "Kule gövdeleri artık 4. kademeye kadar yükseltilebilir; aynı gövdeden iki tanesini birleştirerek."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_B5",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Tower bodies can be upgraded up to grade 5 by combining two of the same body.",
+    "tr": "Kule gövdeleri artık 5. kademeye kadar yükseltilebilir; aynı gövdeden iki tanesini birleştirerek."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_core",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Core. Supporters don't attack; they strengthen attacking towers nearby, and this one covers a tight cluster.",
+    "tr": "Çekirdek destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Küçük bir kule grubunu destekler. Saldırı kulelerine yakın kur."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_horizon",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Horizon. Supporters don't attack; they strengthen attacking towers nearby, and this one covers a wide area with several attackers.",
+    "tr": "Ufuk destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Geniş bir alandaki kuleleri destekler. Birkaç saldırı kulesini kapsa."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_director",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Lodestone. Supporters don't attack; they strengthen attacking towers nearby, and this one works inside a cone.",
+    "tr": "Yön Taşı destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Koni içinde destek verir. Saldırı kulelerini koninin içinde tut."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_pulse",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Pulse. Supporters don't attack; they strengthen attacking towers nearby, and this one gives its support in bursts.",
+    "tr": "Nabız destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Aralıklarla destek verir. Saldırı kulelerini etki alanına yerleştir."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_annulus",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Ring Seal. Supporters don't attack; they strengthen attacking towers nearby, and this one supports the attackers inside a ring.",
+    "tr": "Çember Mührü destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Halka içinde destek verir. Saldırı kulelerini halkanın içine kur."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_twins",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Twins. Supporters don't attack; they strengthen attacking towers nearby, and this one covers a pair of towers.",
+    "tr": "İkiz destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Yakındaki saldırı kulelerini destekler. İki kuleyi menziline yerleştir."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_accumulator",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Accumulator. Supporters don't attack; they strengthen attacking towers nearby, and its support grows over time.",
+    "tr": "Biriktirici destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Desteği zamanla güçlenir. Kulelerini menzilinde tut."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_resonator",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Field Resonator. Supporters don't attack; they strengthen attacking towers, and this one links to towers that reach the road.",
+    "tr": "Alan Rezonatörü destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Saldırı kulelerine bağlanır. Menzili yola ulaşan kulelerin yanına kur."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_crossing",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Crossing. Supporters don't attack; they strengthen attacking towers, and this one acts where ranges overlap.",
+    "tr": "Kavşak destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Menzillerin kesiştiği yerde destek verir. Ortak bir yol kesimine kur."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_tracker",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Tracker. Supporters don't attack; they strengthen attacking towers, and this one follows a target for its support.",
+    "tr": "İz Sürücü destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Tek bir hedefi izler. Saldırı kulelerini kapsama alanında tut."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_weaver",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Weaver. Supporters don't attack; they strengthen attacking towers, and this one links towers into a chain that small gaps extend.",
+    "tr": "Bağ Dokuyucu destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Kuleleri birbirine bağlar. Zinciri uzatmak için aralarını yakın tut."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_sacrifice",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Sacrifice Monolith. Supporters don't attack; they strengthen the attacking towers near them, this one included.",
+    "tr": "Fedakârlık Monoliti destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Yakın kuleleri destekler. Saldırı kulelerinin yanına kur."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_threshold",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Threshold. Supporters don't attack; they strengthen attacking towers near them, and this one helps against low-health targets.",
+    "tr": "Eşik destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Düşük canda destek verir. Bitirici kulelerle kullan."
+   }
+  },
+  {
+   "id": "ui.st3_x_GT_support_constellation",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Unlocks the supporter tower body Constellation. Supporters don't attack; they strengthen attacking towers nearby, and this one works in a triangle.",
+    "tr": "Takımyıldız destekçi gövdesini açar. Destekçiler saldırmaz, yakındaki saldıran kuleleri güçlendirir. Üçgen içinde destek verir. Bağlı kuleleri yolun çevresine kur."
+   }
+  },
+  {
+   "id": "ui.st3_x_GA_first",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Common relics start dropping from bosses and structures, and each gives a passive bonus while you hold it. Adds simple economy relics.",
+    "tr": "Sıradan eserler patronlardan ve yapılardan düşmeye başlar; elinde tuttuğun sürece her biri pasif bonus verir. Basit ekonomi eserleri eklenir."
+   }
+  },
+  {
+   "id": "ui.st3_x_GA_slot7",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "You can hold 7 relics at the same time.",
+    "tr": "Aynı anda 7 eser taşıyabilirsin."
+   }
+  },
+  {
+   "id": "ui.st3_x_GA_slot8",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "You can hold 8 relics at the same time.",
+    "tr": "Aynı anda 8 eser taşıyabilirsin."
+   }
+  },
+  {
+   "id": "ui.st3_x_GA_rare",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Rare relics can now appear in relic offers.",
+    "tr": "Nadir eserler artık eser tekliflerinde çıkabilir."
+   }
+  },
+  {
+   "id": "ui.st3_x_GA_epic",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Epic relics can now appear in relic offers.",
+    "tr": "Destansı eserler artık eser tekliflerinde çıkabilir."
+   }
+  },
+  {
+   "id": "ui.st3_x_GA_legendary",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Legendary relics can now appear in relic offers.",
+    "tr": "Efsanevi eserler artık eser tekliflerinde çıkabilir."
+   }
+  },
+  {
+   "id": "ui.st3_x_GA_combat",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Adds combat relics to offers: damage, statuses and fields.",
+    "tr": "Tekliflere savaş eserlerini ekler: hasar, durum etkileri ve alanlar."
+   }
+  },
+  {
+   "id": "ui.st3_x_GA_fire",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Adds fire relics to offers: fire and burn effects.",
+    "tr": "Tekliflere ateş eserlerini ekler: ateş ve yanma etkileri."
+   }
+  },
+  {
+   "id": "ui.st3_x_GA_chain",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Adds chain relics to offers: chain and electric effects.",
+    "tr": "Tekliflere zincir eserlerini ekler: zincir ve elektrik etkileri."
+   }
+  },
+  {
+   "id": "ui.st3_x_GA_poison",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Adds poison relics to offers.",
+    "tr": "Tekliflere zehir eserlerini ekler."
+   }
+  },
+  {
+   "id": "ui.st3_x_GA_graft",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Adds graft relics to offers: relics tied to grafted runes.",
+    "tr": "Tekliflere aşı eserlerini ekler: aşılanmış rünlere bağlı eserler."
+   }
+  },
+  {
+   "id": "ui.st3_x_GA_tower",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Tower relics start appearing in your offers: things for tower bodies, slots and the armory.",
+    "tr": "Tekliflerinde artık kule eserleri çıkar: kule gövdesi, yuva ve cephanelik için olanlar."
+   }
+  },
+  {
+   "id": "ui.st3_x_GM_rune_trader",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "A new traveling merchant, the Rune Trader, shows up on maps and sells runes and rune packs.",
+    "tr": "Haritalarda yeni bir gezgin tüccar çıkar: Rün Tüccarı. Rün ve rün paketleri satar."
+   }
+  },
+  {
+   "id": "ui.st3_x_GM_tower_architect",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "A new traveling merchant, the Tower Architect, shows up on maps and sells tower bodies and packs.",
+    "tr": "Haritalarda yeni bir gezgin tüccar çıkar: Kule Mimarı. Kule gövdeleri ve paketleri satar."
+   }
+  },
+  {
+   "id": "ui.st3_x_GM_gambler",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "The Gambler, a new traveling merchant on maps, sells mixed packs of runes and bodies on a gamble.",
+    "tr": "Haritalarda yeni bir gezgin tüccar çıkar: Kumarbaz. İçinde ne çıkacağı belli olmayan karışık rün ve gövde paketleri satar."
+   }
+  },
+  {
+   "id": "ui.st3_x_GM_relic_dealer",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "The Relic Dealer, a new traveling merchant on maps, sells relics; you can buy one per visit.",
+    "tr": "Haritalarda yeni bir gezgin tüccar çıkar: Eser Satıcısı. Eser satar; her ziyarette bir tane alabilirsin."
+   }
+  },
+  {
+   "id": "ui.st3_x_GM_host1",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "One traveling merchant at a time can stay at the castle shop, so you can buy from it there.",
+    "tr": "Kale dükkânında aynı anda bir gezgin tüccar konaklayabilir; ondan orada alışveriş yapabilirsin."
+   }
+  },
+  {
+   "id": "ui.st3_x_GM_host2",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Two traveling merchants at a time can stay at the castle shop, so you can buy from them there.",
+    "tr": "Kale dükkânında artık aynı anda iki gezgin tüccar konaklayabilir; ikisinden de alışveriş yapabilirsin."
+   }
+  },
+  {
+   "id": "ui.st3_x_GF_targeting",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "You pick which enemy each tower aims at (first, strongest, closest...), set a default for the run and change many towers at once.",
+    "tr": "Her kulenin hangi düşmanı hedefleyeceğini seçersin (ilk, en güçlü, en yakın...), tur için varsayılan belirlersin ve birçok kuleyi birden değiştirirsin."
+   }
+  },
+  {
+   "id": "ui.st3_x_GF_reroll",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "You can pay to refresh a merchant's offers.",
+    "tr": "Bir tüccarın tekliflerini yenilemek için ödeme yapabilirsin."
+   }
+  },
+  {
+   "id": "ui.st3_x_GF_speed5",
+   "old": {
+    "en": "",
+    "tr": ""
+   },
+   "new": {
+    "en": "Adds a 5× game speed button.",
+    "tr": "Oyun hızı için 5× düğmesi eklenir."
+   }
+  }
+ ],
+ "rejected": [],
+ "unchanged": 0
+}

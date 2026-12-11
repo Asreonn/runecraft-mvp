@@ -1,0 +1,4086 @@
+{
+  "biomes": {
+    "mountain": {
+      "_rotation_consistency": {
+        "status": "PASS"
+      },
+      "tile:grass": {
+        "id": "grass",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/grass.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "solid L0",
+          "edge_south": "solid L0",
+          "edge_west": "solid L0"
+        },
+        "status": "PASS"
+      },
+      "tile:path_straight": {
+        "id": "path_straight",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/path_straight.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "solid L0",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_straight_specks": {
+        "id": "path_straight_specks",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/path_straight_specks.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            6,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "solid L0",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_corner": {
+        "id": "path_corner",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/path_corner.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "path",
+          "edge_south": "solid L0",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_t": {
+        "id": "path_t",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/path_t.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "path",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_cross": {
+        "id": "path_cross",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/path_cross.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "path",
+          "edge_south": "path",
+          "edge_west": "path",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_end": {
+        "id": "path_end",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/path_end.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "solid L0",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": "dead-end"
+        },
+        "status": "PASS"
+      },
+      "tile:river_straight": {
+        "id": "river_straight",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/river_straight.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "river",
+          "edge_south": "solid L0",
+          "edge_west": "river",
+          "water_route_connected": true,
+          "water_columns": 1300,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_corner": {
+        "id": "river_corner",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/river_corner.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "river",
+          "edge_east": "river",
+          "edge_south": "solid L0",
+          "edge_west": "solid L0",
+          "water_route_connected": true,
+          "water_columns": 1300,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_t": {
+        "id": "river_t",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/river_t.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "river",
+          "edge_east": "river",
+          "edge_south": "solid L0",
+          "edge_west": "river",
+          "water_route_connected": true,
+          "water_columns": 1612,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_cross": {
+        "id": "river_cross",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/river_cross.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "river",
+          "edge_east": "river",
+          "edge_south": "river",
+          "edge_west": "river",
+          "water_route_connected": true,
+          "water_columns": 1924,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_end": {
+        "id": "river_end",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/river_end.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "solid L0",
+          "edge_south": "river",
+          "edge_west": "solid L0",
+          "water_route_connected": "dead-end",
+          "water_columns": 988,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:bridge_crossing": {
+        "id": "bridge_crossing",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/bridge_crossing.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            8
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            13,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "river",
+          "edge_south": "path",
+          "edge_west": "river",
+          "land_route_connected": true,
+          "water_route_connected": true,
+          "water_columns": 1300,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:plateau_grass_l1": {
+        "id": "plateau_grass_l1",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/plateau_grass_l1.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            28
+          ],
+          "palette_indices": [
+            1,
+            4,
+            21,
+            25,
+            28
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              28
+            ]
+          },
+          "edge_north": "solid L1",
+          "edge_east": "solid L1",
+          "edge_south": "solid L1",
+          "edge_west": "solid L1"
+        },
+        "status": "PASS"
+      },
+      "tile:stairs_stone": {
+        "id": "stairs_stone",
+        "kind": "tile",
+        "file": "generated/biomes/mountain/tiles/stairs_stone.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            28
+          ],
+          "palette_indices": [
+            1,
+            4,
+            21,
+            25,
+            26,
+            28
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4,
+              28
+            ],
+            "rock": [
+              10,
+              16,
+              22,
+              28
+            ]
+          },
+          "edge_north": "solid L1",
+          "edge_east": "stepped (no contract)",
+          "edge_south": "solid L0",
+          "edge_west": "stepped (no contract)"
+        },
+        "status": "PASS"
+      },
+      "prop:mtn_crag_a": {
+        "id": "mtn_crag_a",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/mtn_crag_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            44,
+            44,
+            46
+          ],
+          "palette_indices": [
+            21,
+            22,
+            28,
+            37
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:mtn_crag_b": {
+        "id": "mtn_crag_b",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/mtn_crag_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            42,
+            42,
+            42
+          ],
+          "palette_indices": [
+            21,
+            22,
+            28,
+            37
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:deco_tree_pine_small_a": {
+        "id": "deco_tree_pine_small_a",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/deco_tree_pine_small_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            16,
+            16,
+            32
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:deco_tree_pine_small_b": {
+        "id": "deco_tree_pine_small_b",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/deco_tree_pine_small_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            18,
+            18,
+            28
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:deco_tree_pine_med_a": {
+        "id": "deco_tree_pine_med_a",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/deco_tree_pine_med_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            22,
+            22,
+            44
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:deco_tree_pine_med_b": {
+        "id": "deco_tree_pine_med_b",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/deco_tree_pine_med_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            26,
+            22,
+            40
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:deco_tree_pine_big_a": {
+        "id": "deco_tree_pine_big_a",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/deco_tree_pine_big_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            30,
+            30,
+            48
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:deco_tree_pine_big_b": {
+        "id": "deco_tree_pine_big_b",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/deco_tree_pine_big_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            34,
+            26,
+            44
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:mtn_cairn": {
+        "id": "mtn_cairn",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/mtn_cairn.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            16,
+            16,
+            24
+          ],
+          "palette_indices": [
+            20,
+            21,
+            22
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:mtn_boulder_a": {
+        "id": "mtn_boulder_a",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/mtn_boulder_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            24,
+            20,
+            16
+          ],
+          "palette_indices": [
+            20,
+            21,
+            22,
+            28
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:mtn_boulder_b": {
+        "id": "mtn_boulder_b",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/mtn_boulder_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            18,
+            16,
+            12
+          ],
+          "palette_indices": [
+            20,
+            21,
+            22,
+            28
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:mtn_bush_juniper_a": {
+        "id": "mtn_bush_juniper_a",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/mtn_bush_juniper_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            16,
+            14,
+            9
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:mtn_bush_juniper_b": {
+        "id": "mtn_bush_juniper_b",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/mtn_bush_juniper_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            12,
+            12,
+            8
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:mtn_bank_stones": {
+        "id": "mtn_bank_stones",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/mtn_bank_stones.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            10,
+            8,
+            7
+          ],
+          "palette_indices": [
+            20,
+            21,
+            22,
+            28
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:mtn_stone_pair": {
+        "id": "mtn_stone_pair",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/mtn_stone_pair.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            12,
+            10,
+            7
+          ],
+          "palette_indices": [
+            20,
+            21,
+            22
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:deco_flower_heather": {
+        "id": "deco_flower_heather",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/deco_flower_heather.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            8,
+            8,
+            5
+          ],
+          "palette_indices": [
+            30,
+            34,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:deco_grass_tiny": {
+        "id": "deco_grass_tiny",
+        "kind": "prop",
+        "file": "generated/biomes/mountain/props/deco_grass_tiny.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            6,
+            5,
+            4
+          ],
+          "palette_indices": [
+            32,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 2
+        },
+        "status": "PASS"
+      }
+    },
+    "glacier": {
+      "_rotation_consistency": {
+        "status": "PASS"
+      },
+      "tile:grass": {
+        "id": "grass",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/grass.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "solid L0",
+          "edge_south": "solid L0",
+          "edge_west": "solid L0"
+        },
+        "status": "PASS"
+      },
+      "tile:path_straight": {
+        "id": "path_straight",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/path_straight.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "solid L0",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_straight_specks": {
+        "id": "path_straight_specks",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/path_straight_specks.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            6,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "solid L0",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_corner": {
+        "id": "path_corner",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/path_corner.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "path",
+          "edge_south": "solid L0",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_t": {
+        "id": "path_t",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/path_t.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "path",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_cross": {
+        "id": "path_cross",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/path_cross.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "path",
+          "edge_south": "path",
+          "edge_west": "path",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_end": {
+        "id": "path_end",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/path_end.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "solid L0",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": "dead-end"
+        },
+        "status": "PASS"
+      },
+      "tile:river_straight": {
+        "id": "river_straight",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/river_straight.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "river",
+          "edge_south": "solid L0",
+          "edge_west": "river",
+          "water_route_connected": true,
+          "water_columns": 1300,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_corner": {
+        "id": "river_corner",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/river_corner.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "river",
+          "edge_east": "river",
+          "edge_south": "solid L0",
+          "edge_west": "solid L0",
+          "water_route_connected": true,
+          "water_columns": 1300,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_t": {
+        "id": "river_t",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/river_t.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "river",
+          "edge_east": "river",
+          "edge_south": "solid L0",
+          "edge_west": "river",
+          "water_route_connected": true,
+          "water_columns": 1612,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_cross": {
+        "id": "river_cross",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/river_cross.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "river",
+          "edge_east": "river",
+          "edge_south": "river",
+          "edge_west": "river",
+          "water_route_connected": true,
+          "water_columns": 1924,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_end": {
+        "id": "river_end",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/river_end.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "solid L0",
+          "edge_south": "river",
+          "edge_west": "solid L0",
+          "water_route_connected": "dead-end",
+          "water_columns": 988,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:bridge_crossing": {
+        "id": "bridge_crossing",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/bridge_crossing.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            8
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            13,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "river",
+          "edge_south": "path",
+          "edge_west": "river",
+          "land_route_connected": true,
+          "water_route_connected": true,
+          "water_columns": 1300,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:plateau_grass_l1": {
+        "id": "plateau_grass_l1",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/plateau_grass_l1.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            28
+          ],
+          "palette_indices": [
+            1,
+            4,
+            21,
+            25,
+            28
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              28
+            ]
+          },
+          "edge_north": "solid L1",
+          "edge_east": "solid L1",
+          "edge_south": "solid L1",
+          "edge_west": "solid L1"
+        },
+        "status": "PASS"
+      },
+      "tile:stairs_stone": {
+        "id": "stairs_stone",
+        "kind": "tile",
+        "file": "generated/biomes/glacier/tiles/stairs_stone.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            28
+          ],
+          "palette_indices": [
+            1,
+            4,
+            21,
+            25,
+            26,
+            28
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4,
+              28
+            ],
+            "rock": [
+              10,
+              16,
+              22,
+              28
+            ]
+          },
+          "edge_north": "solid L1",
+          "edge_east": "stepped (no contract)",
+          "edge_south": "solid L0",
+          "edge_west": "stepped (no contract)"
+        },
+        "status": "PASS"
+      },
+      "prop:ice_glacier_a": {
+        "id": "ice_glacier_a",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/ice_glacier_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            44,
+            44,
+            48
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:ice_glacier_b": {
+        "id": "ice_glacier_b",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/ice_glacier_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            42,
+            42,
+            42
+          ],
+          "palette_indices": [
+            28,
+            30,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:ice_spire_small": {
+        "id": "ice_spire_small",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/ice_spire_small.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            16,
+            16,
+            30
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:deco_tree_snow_small": {
+        "id": "deco_tree_snow_small",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/deco_tree_snow_small.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            18,
+            18,
+            30
+          ],
+          "palette_indices": [
+            33,
+            34,
+            35,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:ice_spire_tall": {
+        "id": "ice_spire_tall",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/ice_spire_tall.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            22,
+            22,
+            44
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:deco_tree_snow_med": {
+        "id": "deco_tree_snow_med",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/deco_tree_snow_med.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            24,
+            24,
+            42
+          ],
+          "palette_indices": [
+            33,
+            34,
+            35,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:ice_arch_monolith": {
+        "id": "ice_arch_monolith",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/ice_arch_monolith.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            32,
+            26,
+            44
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:deco_tree_snow_big": {
+        "id": "deco_tree_snow_big",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/deco_tree_snow_big.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            30,
+            30,
+            46
+          ],
+          "palette_indices": [
+            33,
+            34,
+            35,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:ice_block_a": {
+        "id": "ice_block_a",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/ice_block_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            22,
+            20,
+            16
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:ice_rock_frost": {
+        "id": "ice_rock_frost",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/ice_rock_frost.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            24,
+            20,
+            15
+          ],
+          "palette_indices": [
+            21,
+            28,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:ice_block_b": {
+        "id": "ice_block_b",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/ice_block_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            16,
+            14,
+            12
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:ice_drift_a": {
+        "id": "ice_drift_a",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/ice_drift_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            18,
+            14,
+            8
+          ],
+          "palette_indices": [
+            3,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 2
+        },
+        "status": "PASS"
+      },
+      "prop:ice_crystal_bush": {
+        "id": "ice_crystal_bush",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/ice_crystal_bush.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            14,
+            14,
+            11
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:ice_floe_bank": {
+        "id": "ice_floe_bank",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/ice_floe_bank.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            10,
+            8,
+            5
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:ice_shard_pair": {
+        "id": "ice_shard_pair",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/ice_shard_pair.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            10,
+            8,
+            8
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:deco_flower_frost": {
+        "id": "deco_flower_frost",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/deco_flower_frost.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            8,
+            8,
+            6
+          ],
+          "palette_indices": [
+            30,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:deco_grass_tiny": {
+        "id": "deco_grass_tiny",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/deco_grass_tiny.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            6,
+            6,
+            3
+          ],
+          "palette_indices": [
+            30,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 2
+        },
+        "status": "PASS"
+      },
+      "prop:v3_frost_pedestal": {
+        "id": "v3_frost_pedestal",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/v3_frost_pedestal.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            48,
+            48,
+            12
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:v3_frost_collar": {
+        "id": "v3_frost_collar",
+        "kind": "prop",
+        "file": "generated/biomes/glacier/props/v3_frost_collar.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            56,
+            56,
+            2
+          ],
+          "palette_indices": [
+            30,
+            31
+          ],
+          "floating_voxels": 0,
+          "colours": 2
+        },
+        "status": "PASS"
+      }
+    },
+    "canyon": {
+      "_rotation_consistency": {
+        "status": "PASS"
+      },
+      "tile:grass": {
+        "id": "grass",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/grass.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "solid L0",
+          "edge_south": "solid L0",
+          "edge_west": "solid L0"
+        },
+        "status": "PASS"
+      },
+      "tile:path_straight": {
+        "id": "path_straight",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/path_straight.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "solid L0",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_straight_specks": {
+        "id": "path_straight_specks",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/path_straight_specks.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            6,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "solid L0",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_corner": {
+        "id": "path_corner",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/path_corner.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "path",
+          "edge_south": "solid L0",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_t": {
+        "id": "path_t",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/path_t.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "path",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_cross": {
+        "id": "path_cross",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/path_cross.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "path",
+          "edge_south": "path",
+          "edge_west": "path",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_end": {
+        "id": "path_end",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/path_end.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "solid L0",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": "dead-end"
+        },
+        "status": "PASS"
+      },
+      "tile:river_straight": {
+        "id": "river_straight",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/river_straight.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "river",
+          "edge_south": "solid L0",
+          "edge_west": "river",
+          "water_route_connected": true,
+          "water_columns": 1300,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_corner": {
+        "id": "river_corner",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/river_corner.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "river",
+          "edge_east": "river",
+          "edge_south": "solid L0",
+          "edge_west": "solid L0",
+          "water_route_connected": true,
+          "water_columns": 1300,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_t": {
+        "id": "river_t",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/river_t.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "river",
+          "edge_east": "river",
+          "edge_south": "solid L0",
+          "edge_west": "river",
+          "water_route_connected": true,
+          "water_columns": 1612,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_cross": {
+        "id": "river_cross",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/river_cross.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "river",
+          "edge_east": "river",
+          "edge_south": "river",
+          "edge_west": "river",
+          "water_route_connected": true,
+          "water_columns": 1924,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_end": {
+        "id": "river_end",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/river_end.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "solid L0",
+          "edge_south": "river",
+          "edge_west": "solid L0",
+          "water_route_connected": "dead-end",
+          "water_columns": 988,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:bridge_crossing": {
+        "id": "bridge_crossing",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/bridge_crossing.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            8
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            13,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "river",
+          "edge_south": "path",
+          "edge_west": "river",
+          "land_route_connected": true,
+          "water_route_connected": true,
+          "water_columns": 1300,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:plateau_grass_l1": {
+        "id": "plateau_grass_l1",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/plateau_grass_l1.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            28
+          ],
+          "palette_indices": [
+            1,
+            4,
+            21,
+            25,
+            28
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              28
+            ]
+          },
+          "edge_north": "solid L1",
+          "edge_east": "solid L1",
+          "edge_south": "solid L1",
+          "edge_west": "solid L1"
+        },
+        "status": "PASS"
+      },
+      "tile:stairs_stone": {
+        "id": "stairs_stone",
+        "kind": "tile",
+        "file": "generated/biomes/canyon/tiles/stairs_stone.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            28
+          ],
+          "palette_indices": [
+            1,
+            4,
+            21,
+            25,
+            26,
+            28
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4,
+              28
+            ],
+            "rock": [
+              10,
+              16,
+              22,
+              28
+            ]
+          },
+          "edge_north": "solid L1",
+          "edge_east": "stepped (no contract)",
+          "edge_south": "solid L0",
+          "edge_west": "stepped (no contract)"
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_mesa_a": {
+        "id": "cyn_mesa_a",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_mesa_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            44,
+            44,
+            46
+          ],
+          "palette_indices": [
+            21,
+            25,
+            28,
+            34
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_mesa_b": {
+        "id": "cyn_mesa_b",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_mesa_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            42,
+            42,
+            40
+          ],
+          "palette_indices": [
+            21,
+            25,
+            28,
+            34
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_cactus_single": {
+        "id": "cyn_cactus_single",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_cactus_single.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            12,
+            12,
+            28
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_hoodoo_small": {
+        "id": "cyn_hoodoo_small",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_hoodoo_small.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            20,
+            18,
+            28
+          ],
+          "palette_indices": [
+            21,
+            25,
+            28,
+            34
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_cactus_arms": {
+        "id": "cyn_cactus_arms",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_cactus_arms.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            24,
+            12,
+            36
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:deco_tree_palm_med": {
+        "id": "deco_tree_palm_med",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/deco_tree_palm_med.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            28,
+            28,
+            40
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_hoodoo_big": {
+        "id": "cyn_hoodoo_big",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_hoodoo_big.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            32,
+            28,
+            42
+          ],
+          "palette_indices": [
+            21,
+            25,
+            28,
+            34
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_cactus_cluster": {
+        "id": "cyn_cactus_cluster",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_cactus_cluster.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            28,
+            24,
+            38
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_slab_a": {
+        "id": "cyn_slab_a",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_slab_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            24,
+            20,
+            14
+          ],
+          "palette_indices": [
+            21,
+            25,
+            28,
+            34
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_slab_b": {
+        "id": "cyn_slab_b",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_slab_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            18,
+            16,
+            10
+          ],
+          "palette_indices": [
+            21,
+            25,
+            28,
+            34
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_rock_arch": {
+        "id": "cyn_rock_arch",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_rock_arch.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            26,
+            14,
+            18
+          ],
+          "palette_indices": [
+            21,
+            25,
+            28,
+            34
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_bush_scrub_a": {
+        "id": "cyn_bush_scrub_a",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_bush_scrub_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            16,
+            14,
+            9
+          ],
+          "palette_indices": [
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_bush_scrub_b": {
+        "id": "cyn_bush_scrub_b",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_bush_scrub_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            12,
+            12,
+            8
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_oasis_reeds": {
+        "id": "cyn_oasis_reeds",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_oasis_reeds.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            8,
+            6,
+            12
+          ],
+          "palette_indices": [
+            30,
+            32,
+            37
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:cyn_stone_pair": {
+        "id": "cyn_stone_pair",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/cyn_stone_pair.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            12,
+            10,
+            6
+          ],
+          "palette_indices": [
+            20,
+            25,
+            28,
+            34
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:deco_flower_desert": {
+        "id": "deco_flower_desert",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/deco_flower_desert.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            7,
+            7,
+            4
+          ],
+          "palette_indices": [
+            35,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 2
+        },
+        "status": "PASS"
+      },
+      "prop:deco_grass_tiny": {
+        "id": "deco_grass_tiny",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/deco_grass_tiny.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            6,
+            5,
+            4
+          ],
+          "palette_indices": [
+            13,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 2
+        },
+        "status": "PASS"
+      },
+      "prop:v3_sandstone_pier": {
+        "id": "v3_sandstone_pier",
+        "kind": "prop",
+        "file": "generated/biomes/canyon/props/v3_sandstone_pier.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            48,
+            48,
+            10
+          ],
+          "palette_indices": [
+            1,
+            20,
+            25,
+            28
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      }
+    },
+    "volcanic": {
+      "_rotation_consistency": {
+        "status": "PASS"
+      },
+      "tile:grass": {
+        "id": "grass",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/grass.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "solid L0",
+          "edge_south": "solid L0",
+          "edge_west": "solid L0"
+        },
+        "status": "PASS"
+      },
+      "tile:path_straight": {
+        "id": "path_straight",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/path_straight.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "solid L0",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_straight_specks": {
+        "id": "path_straight_specks",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/path_straight_specks.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            6,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "solid L0",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_corner": {
+        "id": "path_corner",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/path_corner.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "path",
+          "edge_south": "solid L0",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_t": {
+        "id": "path_t",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/path_t.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "path",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_cross": {
+        "id": "path_cross",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/path_cross.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "path",
+          "edge_south": "path",
+          "edge_west": "path",
+          "land_route_connected": true
+        },
+        "status": "PASS"
+      },
+      "tile:path_end": {
+        "id": "path_end",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/path_end.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "solid L0",
+          "edge_south": "path",
+          "edge_west": "solid L0",
+          "land_route_connected": "dead-end"
+        },
+        "status": "PASS"
+      },
+      "tile:river_straight": {
+        "id": "river_straight",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/river_straight.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "river",
+          "edge_south": "solid L0",
+          "edge_west": "river",
+          "water_route_connected": true,
+          "water_columns": 1300,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_corner": {
+        "id": "river_corner",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/river_corner.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "river",
+          "edge_east": "river",
+          "edge_south": "solid L0",
+          "edge_west": "solid L0",
+          "water_route_connected": true,
+          "water_columns": 1300,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_t": {
+        "id": "river_t",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/river_t.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "river",
+          "edge_east": "river",
+          "edge_south": "solid L0",
+          "edge_west": "river",
+          "water_route_connected": true,
+          "water_columns": 1612,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_cross": {
+        "id": "river_cross",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/river_cross.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "river",
+          "edge_east": "river",
+          "edge_south": "river",
+          "edge_west": "river",
+          "water_route_connected": true,
+          "water_columns": 1924,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:river_end": {
+        "id": "river_end",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/river_end.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            4
+          ],
+          "palette_indices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            13,
+            15
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "solid L0",
+          "edge_east": "solid L0",
+          "edge_south": "river",
+          "edge_west": "solid L0",
+          "water_route_connected": "dead-end",
+          "water_columns": 988,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:bridge_crossing": {
+        "id": "bridge_crossing",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/bridge_crossing.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            8
+          ],
+          "palette_indices": [
+            1,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            13,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4
+            ],
+            "dirt": [
+              3
+            ],
+            "sand": [
+              4
+            ],
+            "water": [
+              1
+            ]
+          },
+          "edge_north": "path",
+          "edge_east": "river",
+          "edge_south": "path",
+          "edge_west": "river",
+          "land_route_connected": true,
+          "water_route_connected": true,
+          "water_columns": 1300,
+          "water_columns_blocked_below_z5": 0,
+          "water_layer_continuous": true
+        },
+        "status": "PASS"
+      },
+      "tile:plateau_grass_l1": {
+        "id": "plateau_grass_l1",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/plateau_grass_l1.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            28
+          ],
+          "palette_indices": [
+            1,
+            4,
+            21,
+            23,
+            28
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              28
+            ]
+          },
+          "edge_north": "solid L1",
+          "edge_east": "solid L1",
+          "edge_south": "solid L1",
+          "edge_west": "solid L1"
+        },
+        "status": "PASS"
+      },
+      "tile:stairs_stone": {
+        "id": "stairs_stone",
+        "kind": "tile",
+        "file": "generated/biomes/volcanic/tiles/stairs_stone.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            50,
+            50,
+            28
+          ],
+          "palette_indices": [
+            1,
+            4,
+            21,
+            23,
+            26,
+            28
+          ],
+          "floating_voxels": 0,
+          "full_base_layer": true,
+          "surface_heights": {
+            "grass": [
+              4,
+              28
+            ],
+            "rock": [
+              10,
+              16,
+              22,
+              28
+            ]
+          },
+          "edge_north": "solid L1",
+          "edge_east": "stepped (no contract)",
+          "edge_south": "solid L0",
+          "edge_west": "stepped (no contract)"
+        },
+        "status": "PASS"
+      },
+      "prop:vol_crag_a": {
+        "id": "vol_crag_a",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_crag_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            44,
+            44,
+            48
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:vol_crag_b": {
+        "id": "vol_crag_b",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_crag_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            42,
+            42,
+            42
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:vol_basalt_small": {
+        "id": "vol_basalt_small",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_basalt_small.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            18,
+            18,
+            28
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:vol_snag_small": {
+        "id": "vol_snag_small",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_snag_small.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            16,
+            16,
+            30
+          ],
+          "palette_indices": [
+            32,
+            34,
+            35,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:vol_basalt_tall": {
+        "id": "vol_basalt_tall",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_basalt_tall.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            24,
+            24,
+            42
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:vol_snag_med": {
+        "id": "vol_snag_med",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_snag_med.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            24,
+            18,
+            38
+          ],
+          "palette_indices": [
+            32,
+            34,
+            35,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:vol_obsidian_spire": {
+        "id": "vol_obsidian_spire",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_obsidian_spire.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            30,
+            30,
+            46
+          ],
+          "palette_indices": [
+            31,
+            32,
+            33,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:vol_basalt_cluster": {
+        "id": "vol_basalt_cluster",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_basalt_cluster.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            34,
+            30,
+            44
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:vol_vent_mound": {
+        "id": "vol_vent_mound",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_vent_mound.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            22,
+            22,
+            14
+          ],
+          "palette_indices": [
+            30,
+            32,
+            36,
+            37
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:vol_cinder_a": {
+        "id": "vol_cinder_a",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_cinder_a.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            22,
+            18,
+            14
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:vol_cinder_b": {
+        "id": "vol_cinder_b",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_cinder_b.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            16,
+            14,
+            10
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:vol_ember_cluster": {
+        "id": "vol_ember_cluster",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_ember_cluster.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            16,
+            14,
+            10
+          ],
+          "palette_indices": [
+            31,
+            32,
+            36,
+            37
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:vol_ash_mound": {
+        "id": "vol_ash_mound",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_ash_mound.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            14,
+            14,
+            8
+          ],
+          "palette_indices": [
+            30,
+            31,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:vol_lava_crystal": {
+        "id": "vol_lava_crystal",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_lava_crystal.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            8,
+            8,
+            10
+          ],
+          "palette_indices": [
+            32,
+            36,
+            37
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:vol_slag_pair": {
+        "id": "vol_slag_pair",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/vol_slag_pair.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            12,
+            10,
+            6
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:deco_flower_ember": {
+        "id": "deco_flower_ember",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/deco_flower_ember.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            7,
+            7,
+            4
+          ],
+          "palette_indices": [
+            32,
+            36,
+            37
+          ],
+          "floating_voxels": 0,
+          "colours": 3
+        },
+        "status": "PASS"
+      },
+      "prop:deco_grass_tiny": {
+        "id": "deco_grass_tiny",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/deco_grass_tiny.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            6,
+            5,
+            3
+          ],
+          "palette_indices": [
+            30,
+            35
+          ],
+          "floating_voxels": 0,
+          "colours": 2
+        },
+        "status": "PASS"
+      },
+      "prop:v3_basalt_pedestal": {
+        "id": "v3_basalt_pedestal",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/v3_basalt_pedestal.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            48,
+            48,
+            10
+          ],
+          "palette_indices": [
+            30,
+            31,
+            32,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 4
+        },
+        "status": "PASS"
+      },
+      "prop:v3_ember_collar": {
+        "id": "v3_ember_collar",
+        "kind": "prop",
+        "file": "generated/biomes/volcanic/props/v3_ember_collar.vox",
+        "errors": [],
+        "checks": {
+          "independent_parser": true,
+          "dimensions": [
+            56,
+            56,
+            2
+          ],
+          "palette_indices": [
+            32,
+            36
+          ],
+          "floating_voxels": 0,
+          "colours": 2
+        },
+        "status": "PASS"
+      }
+    }
+  },
+  "summary": {
+    "total": 133,
+    "pass": 133,
+    "fail": 0
+  }
+}

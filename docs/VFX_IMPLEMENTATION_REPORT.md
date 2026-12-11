@@ -1,4 +1,5 @@
 # VFX uygulama raporu (2026-11-08/09, `work/vfx_overhaul`)
+> **Dated report:** Counts below (13 runes / 47 abilities / 7 enemies / 6 classes) are the 8–9 Nov snapshot. VFX was rebuilt 22 Nov–3 Dec (DECISIONS); current counts live in `data/vfx_styles_v1.json` / `data/vfx_coverage_v1.json`. Kept as dated history.
 
 Ayrıntılı görev raporu, test toplamları ve açık maddeler: `work/vfx_overhaul/REPORT.md`. Bu belge kalıcı özettir.
 

@@ -1,0 +1,50 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "top bar mixes a hexagonal badge, two currency counters, 'Profil 1', a pill button and an X with no shared panel or consistent height — looks cheap and titles/elements compete for size",
+  "fonts": "'Sfirla', 'Profil 1' and the currency labels appear to use different weights/sizes with no clear title vs body distinction — Eczar vs Nunito not applied consistently",
+  "padding": "header elements sit flush against panel edges with uneven gaps; the X button hugs the top-right corner with no inner margin",
+  "empty_space": "the skill tree occupies only the middle band; the lower half and side margins are large empty dark areas",
+  "dashboard": "bare dark background, floating nodes, stock close button and default counters read like a dashboard, not a fantasy game UI",
+  "stock_controls": "top-right X close button and the grey 'Sfirla' pill are plain default widgets, out of place beside the stone/cyan theme"
+ },
+ "flaws": [
+  {
+   "where": "top-right close button (X)",
+   "what": "plain square stock button with a default X glyph and grey fill — a default OS window control dropped onto a fantasy screen",
+   "fix": "replace with a 44×44 px light-stone carved square button with cyan corner studs, X glyph centered, 4 px inner padding, matching the primary button material"
+  },
+  {
+   "where": "top-left header currency row (gold '2 420' and blue gem '12')",
+   "what": "two counters share a row but the blue gem value sits ~2 px lower than the gold baseline and the icon is crammed against the number with no consistent padding",
+   "fix": "set both counters on one 32 px baseline, left-align each with an 8 px gap between icon and value, same row height, vertically centered"
+  },
+  {
+   "where": "top-left 'Profil 1' line under the currency",
+   "what": "small grey secondary text with no hierarchy and low contrast against the dark panel, competing with the currency above it",
+   "fix": "set to Eczar serif 20 px, cyan rune colour, left-aligned with 12 px padding inside the header panel, subordinate to the currency row"
+  },
+  {
+   "where": "top-centre 'Sfirla' pill button",
+   "what": "light grey rounded-rectangle stock button with default white text — wrong material and weight for a fantasy UI",
+   "fix": "make it a light-stone carved primary button, gold variant, 210×48 px, Eczar 24 px title case, cyan glow on hover, carved bevel"
+  },
+  {
+   "where": "lower half below the skill-tree roots and upper side margins",
+   "what": "huge empty dark void — the tree floats in the middle band with nothing above or below, creating large empty areas",
+   "fix": "wrap the tree in a dark-granite panel bounded 12 px from all screen edges and add a bottom 'Profil 1' summary panel (stone, cyan top channel) filling the lower ~300 px instead of empty space"
+  },
+  {
+   "where": "skill-tree nodes across the centre",
+   "what": "nodes are mixed icon sizes and styles, several look like default stock icon buttons with no consistent component or rune styling",
+   "fix": "unify every node to a 48×48 px stone-carved circular node with a cyan rune ring, icon locked to 24 px centered, identical component reused everywhere"
+  },
+  {
+   "where": "whole-screen container",
+   "what": "no dark-granite stone panel, no cyan rune channel on the top edge, no corner studs or side pips — content floats on bare dark background and reads as a dashboard",
+   "fix": "place all content inside a dark-granite panel with a cyan rune channel along the top edge, cyan corner studs and side pips, keeping content ≥12 px inside the borders"
+  }
+ ],
+ "top_fix": "Wrap the entire screen in a dark-granite stone panel with a cyan rune channel on the top edge, cyan corner studs and side pips, sized to 1920×1080 so nothing floats on bare background, and keep all content ≥12 px inside the borders"
+}

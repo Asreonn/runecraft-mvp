@@ -1,0 +1,4591 @@
+[
+ {
+  "group": "artifact_start",
+  "id": "V3S_FLAME_CHAIN",
+  "name_en": "Flame Chain",
+  "desc_en": "Chain hits apply 1 burn stack.",
+  "name_tr": "Alevli Zincir",
+  "desc_tr": "Sekme isabetleri 1 yanma yığını uygular.",
+  "data": {
+   "axis": "tick",
+   "hook": "flame_chain"
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_WET_GROUND",
+  "name_en": "Wet Ground",
+  "desc_en": "The first 8 road tiles are a permanent wet field.",
+  "name_tr": "Islak Toprak",
+  "desc_tr": "Yolun ilk 8 karosu kalıcı ıslak alandır.",
+  "data": {
+   "axis": "conduct",
+   "hook": "wet_ground",
+   "params": {
+    "tiles": 8
+   }
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_EARLY_MASTER",
+  "name_en": "Early Master",
+  "desc_en": "Each map, your first tower starts with a G2 body and rune.",
+  "name_tr": "Erken Usta",
+  "desc_tr": "Her haritada ilk kulen G2 gövde ve G2 rünle başlar.",
+  "data": {
+   "axis": "general",
+   "hook": "early_master"
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_THREE_OATH",
+  "name_en": "Oath of Three",
+  "desc_en": "At most 3 towers; each deals × 1.8.",
+  "name_tr": "Üç Kule Yemini",
+  "desc_tr": "En çok 3 kule; her biri × 1,8 hasar.",
+  "data": {
+   "axis": "tower",
+   "mods": [
+    {
+     "stat": "tower_limit",
+     "kind": "set",
+     "value": 3
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": 0.8
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_CROWD",
+  "name_en": "Crowded Army",
+  "desc_en": "Tower prices grow × 1.08; towers deal × 0.85.",
+  "name_tr": "Kalabalık Ordu",
+  "desc_tr": "Kule fiyatı × 1,08 büyür; kuleler × 0,85 hasar.",
+  "data": {
+   "axis": "tower",
+   "hook": "crowd",
+   "params": {
+    "growth": 1.08
+   },
+   "mods": [
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": -0.15
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_ICE_HEART",
+  "name_en": "Ice Heart",
+  "desc_en": "Freeze threshold − 2; cold lasts twice as long.",
+  "name_tr": "Buz Kalbi",
+  "desc_tr": "Donma eşiği − 2; soğuk × 2 sürer.",
+  "data": {
+   "axis": "control",
+   "mods": [
+    {
+     "stat": "threshold_reduce",
+     "kind": "flat",
+     "value": 2
+    },
+    {
+     "stat": "status_duration",
+     "kind": "more",
+     "value": 1.0,
+     "filter": {
+      "status": "cold"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_POISON_MASTER",
+  "name_en": "Poison Master",
+  "desc_en": "Poison + 4 stacks; poison ticks × 0.8.",
+  "name_tr": "Zehir Ustası",
+  "desc_tr": "Zehir + 4 yığın; zehir tiki × 0,8.",
+  "data": {
+   "axis": "tick",
+   "mods": [
+    {
+     "stat": "dot_max_stacks",
+     "kind": "flat",
+     "value": 4,
+     "filter": {
+      "status": "poison"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": -0.2,
+     "filter": {
+      "dot": true,
+      "status": "poison"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_STORM_SEED",
+  "name_en": "Storm Seed",
+  "desc_en": "Electric + 3 bounces; bounce power loss × 1.2.",
+  "name_tr": "Fırtına Tohumu",
+  "desc_tr": "Elektrik + 3 sekme; sekme gücü kaybı × 1,2.",
+  "data": {
+   "axis": "chain",
+   "mods": [
+    {
+     "stat": "chain_bounces",
+     "kind": "flat",
+     "value": 3
+    }
+   ],
+   "hook": "storm_seed"
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_METEOR_CALLER",
+  "name_en": "Meteor Caller",
+  "desc_en": "Each map starts with a G2 meteor rune; meteors fall every × 0.8.",
+  "name_tr": "Meteorcu",
+  "desc_tr": "Her harita bir G2 meteor rünüyle başlar; meteor × 0,8 sürede düşer.",
+  "data": {
+   "axis": "summon",
+   "hook": "meteor_caller",
+   "mods": [
+    {
+     "stat": "attack_speed",
+     "kind": "more",
+     "value": 0.25,
+     "filter": {
+      "rune": "meteor"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_BLOOD_OATH",
+  "name_en": "Blood Oath",
+  "desc_en": "Castle 12 HP; all damage × 1.3.",
+  "name_tr": "Kan Yemini",
+  "desc_tr": "Kale 12 can; bütün hasar × 1,3.",
+  "data": {
+   "axis": "general",
+   "hook": "blood_oath",
+   "params": {
+    "castle_hp": 12
+   },
+   "mods": [
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": 0.3
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_TRADER",
+  "name_en": "Trader's Friend",
+  "desc_en": "+1 merchant can live in the castle; adding the first 3 merchants is free.",
+  "name_tr": "Tüccar Dostu",
+  "desc_tr": "Kaleye +1 tüccar yerleşebilir; ilk 3 tüccarı kaleye eklemek ücretsiz.",
+  "data": {
+   "axis": "economy",
+   "hook": "trader"
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_CRYSTAL_HEART",
+  "name_en": "Crystal Heart",
+  "desc_en": "One extra mana crystal on every map.",
+  "name_tr": "Kristal Kalp",
+  "desc_tr": "Her haritada bir ek mana kristali.",
+  "data": {
+   "axis": "economy",
+   "hook": "crystal_heart"
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_HEIGHTS",
+  "name_en": "Lord of Heights",
+  "desc_en": "+ 2 high-ground cells per map; + 2 range on high ground.",
+  "name_tr": "Yükseklerin Efendisi",
+  "desc_tr": "Her haritada + 2 yükselti hücresi; yükseltide + 2 menzil.",
+  "data": {
+   "axis": "position",
+   "hook": "heights"
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_SUPPORT_RING",
+  "name_en": "Support Ring",
+  "desc_en": "Support bodies cost no stones; at most 2 supports.",
+  "name_tr": "Destek Çemberi",
+  "desc_tr": "Destek gövdeleri taş tutmaz; en çok 2 destek.",
+  "data": {
+   "axis": "support",
+   "hook": "support_ring"
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_ASH_RITE",
+  "name_en": "Ash Rite",
+  "desc_en": "Enemies killed by burn give + 2 mana.",
+  "name_tr": "Kül Ayini",
+  "desc_tr": "Yanmayla ölen düşman + 2 mana.",
+  "data": {
+   "axis": "tick",
+   "hook": "ash_rite",
+   "params": {
+    "mana": 2
+   }
+  }
+ },
+ {
+  "group": "artifact_start",
+  "id": "V3S_DEEP_ROOT",
+  "name_en": "Deep Root",
+  "desc_en": "This run, graft depth goes 1 above your cap.",
+  "name_tr": "Derin Kök",
+  "desc_tr": "Bu koşu aşı derinliği tavanın + 1 üstüne çıkar.",
+  "data": {
+   "axis": "graft",
+   "hook": "deep_root"
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "L01",
+  "name_en": "Venomous Winter",
+  "name_tr": "Zehirli Kış",
+  "desc_en": "Every new Poison stack also adds {poison_chill} Cold; the base threshold is {cold_threshold} and Freeze lasts {cold_freeze_s} s. Poison can hold {poison_cap_bonus} more stacks, and all Freeze thresholds rise by {freeze_threshold_bonus}.",
+  "desc_tr": "Her yeni Zehir yığını ayrıca {poison_chill} Soğuk ekler; temel eşik {cold_threshold}, Donma süresi {cold_freeze_s} sn’dir. Zehir {poison_cap_bonus} yığın daha taşır ve tüm Donma eşikleri {freeze_threshold_bonus} artar.",
+  "v1_data": {
+   "kind": "combat",
+   "params": {
+    "poison_chill": 1,
+    "poison_cap_bonus": 2,
+    "freeze_threshold_bonus": 1,
+    "cold_threshold": 4,
+    "cold_freeze_s": 1.0
+   },
+   "counter": "artifact.chill"
+  },
+  "data": {
+   "axis": "control",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "L02",
+  "name_en": "Deep Winter",
+  "name_tr": "Derin Kış",
+  "desc_en": "Cold effects add ×{chill_cold_mult} as many stacks. The only exception is a transfer that carries a fixed number of stacks.",
+  "desc_tr": "Soğuk uygulamaları ×{chill_cold_mult} katı yığın ekler. Tek istisna, sabit yığın sayısı taşıyan aktarımlardır.",
+  "v1_data": {
+   "kind": "combat",
+   "params": {
+    "chill_cold_mult": 2
+   }
+  },
+  "data": {
+   "axis": "control",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "L03",
+  "name_en": "Broken Legion",
+  "name_tr": "Parçalı Lejyon",
+  "desc_en": "Summons from native and grafted runes come in groups of {summon_units}, each at ×{summon_scale_mult} size and ×{summon_damage_mult} damage. A group only appears if all of it fits within the tower’s {active_units_per_tower}-unit cap.",
+  "desc_tr": "Doğal ve aşılı rünlerin çağırdığı birimler {summon_units} birimlik gruplar hâlinde gelir; her biri ×{summon_scale_mult} boyutta ve ×{summon_damage_mult} hasarda. Grup ancak tamamı kulenin {active_units_per_tower} birimlik sınırına sığarsa çıkar.",
+  "v1_data": {
+   "kind": "combat",
+   "params": {
+    "summon_units": 3,
+    "summon_damage_mult": 0.67,
+    "summon_scale_mult": 0.85,
+    "active_units_per_tower": 24
+   }
+  },
+  "data": {
+   "axis": "summon",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "L04",
+  "name_en": "Shared Stacks",
+  "name_tr": "Ortak Yığınlar",
+  "desc_en": "Burn, Poison, Cold, Charge and Bleed count the target’s other active stacks, and Bleed intensity, when they check damage or thresholds. An effect still needs at least one stack of its own, and still uses its own cap where there is one.",
+  "desc_tr": "Yanma, Zehir, Soğuk, Yük ve Kanama, hasar ya da eşik hesabında hedefteki etkin yığınları ve Kanama yoğunluğunu birlikte sayar. Bir etkinin yine de kendi yığını olmalıdır ve varsa kendi sınırı geçerlidir.",
+  "v1_data": {
+   "kind": "combat",
+   "params": {
+    "share_stacks": true
+   }
+  },
+  "data": {
+   "axis": "tick",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "L05",
+  "name_en": "Death Garden",
+  "name_tr": "Ölüm Bahçesi",
+  "desc_en": "When an enemy dies with an eligible active status, it leaves a {garden_radius}-tile-radius field for {garden_dur} s that applies one of those statuses again, without its grafts. A death with a relic-copied status makes no field.",
+  "desc_tr": "Uygun etkin bir durumla ölen düşman, {garden_dur} sn boyunca {garden_radius} karo yarıçapında bir alan bırakır; alan bu durumlardan birini aşıları olmadan yeniden uygular. Eserle kopyalanmış bir durumla ölen düşman alan bırakmaz.",
+  "v1_data": {
+   "kind": "combat",
+   "params": {
+    "garden_dur": 2.0,
+    "garden_radius": 0.6
+   },
+   "counter": "artifact.garden"
+  },
+  "data": {
+   "axis": "area",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "E02",
+  "name_en": "Echo Seed",
+  "name_tr": "Yankı Tohumu",
+  "desc_en": "For each tower, every {echo_every}th eligible graft activation repeats once if the target survives and the event budget allows it. Each graft counts once per event context, and a repeat cannot trigger another repeat.",
+  "desc_tr": "Her kulede uygun aşı tetiklemelerinden her {echo_every}. olanı, hedef hayatta kalırsa ve olay bütçesi izin verirse bir kez tekrarlanır. Her aşı olay bağlamı başına bir kez sayılır ve bir tekrar yeni bir tekrar başlatamaz.",
+  "v1_data": {
+   "kind": "combat",
+   "params": {
+    "echo_every": 3
+   },
+   "counter": "artifact.echo_seed_repeat"
+  },
+  "data": {
+   "axis": "graft",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "E05",
+  "name_en": "Last Spark",
+  "name_tr": "Son Kıvılcım",
+  "desc_en": "When the last stack of a status runs out on a living enemy, the tower that applied that status last can attack at once. This works once per enemy and status, and each tower waits {spark_icd_s} s between uses.",
+  "desc_tr": "Yaşayan bir düşmanda bir durumun son yığını bitince, o durumu en son uygulayan kule hemen saldırabilir. Bu, düşman ve durum başına bir kez olur; her kulede {spark_icd_s} sn bekleme vardır.",
+  "v1_data": {
+   "kind": "combat",
+   "params": {
+    "spark_icd_s": 2.0
+   },
+   "counter": "artifact.spark"
+  },
+  "data": {
+   "axis": "chain",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "R02",
+  "name_en": "Long Breath",
+  "name_tr": "Uzun Nefes",
+  "desc_en": "Rune statuses that last a set time, along with Freeze and Stun, last ×{status_duration_mult} as long.",
+  "desc_tr": "Süreli rün durumları, Donma ve Sersemletme ×{status_duration_mult} kat daha uzun sürer.",
+  "v1_data": {
+   "kind": "combat",
+   "params": {
+    "status_duration_mult": 1.2
+   }
+  },
+  "data": {
+   "axis": "control",
+   "rarity": "common",
+   "params": {
+    "status_duration_mult": 1.5
+   }
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "R04",
+  "name_en": "Lasting Trace",
+  "name_tr": "Kalıcı İz",
+  "desc_en": "Every ground field lasts ×{field_duration_mult} as long.",
+  "desc_tr": "Tüm zemin alanları ×{field_duration_mult} kat daha uzun sürer.",
+  "v1_data": {
+   "kind": "combat",
+   "params": {
+    "field_duration_mult": 1.25
+   }
+  },
+  "data": {
+   "axis": "area",
+   "rarity": "common",
+   "params": {
+    "field_duration_mult": 1.6
+   }
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "R07",
+  "name_en": "Shared Target",
+  "name_tr": "Ortak Hedef",
+  "desc_en": "If another tower was the last to hit that enemy, and did so within the last {shared_target_window_s} s, a direct tower hit deals {shared_target_bonus_pct}% more damage. Each tower has a {shared_target_icd_s} s cooldown, and only direct hits from the original attack count.",
+  "desc_tr": "Hedefe {shared_target_window_s} sn içinde en son başka bir kule vurduysa, doğrudan bir kule vuruşu %{shared_target_bonus_pct} fazla hasar verir. Her kulenin {shared_target_icd_s} sn bekleme süresi vardır ve yalnız asıl saldırının doğrudan vuruşları sayılır.",
+  "v1_data": {
+   "kind": "combat",
+   "params": {
+    "shared_target_bonus": 0.1,
+    "shared_target_window_s": 2.0,
+    "shared_target_icd_s": 1.0
+   },
+   "counter": "artifact.shared_target"
+  },
+  "data": {
+   "axis": "position",
+   "params": {
+    "shared_target_bonus": 0.25
+   }
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "N25",
+  "name_en": "Elemental Covenant",
+  "name_tr": "Element Antlaşması",
+  "desc_en": "If a tower has grafted runes, each different extra rune family in its rune tree adds +{dmg_per_extra_family_pct}% damage. The family only counts if its grade is at least max(2, root grade - 1), and the total bonus is capped at +{max_bonus_pct}%.",
+  "desc_tr": "Aşılı rün taşıyan bir kulede her farklı ek rün ailesi +%{dmg_per_extra_family_pct} hasar ekler. Bir ailenin sayılması için derecesi en az maks(2, kök derece - 1) olmalı; toplam bonus +%{max_bonus_pct} ile sınırlı.",
+  "v1_data": {
+   "kind": "combat",
+   "params": {
+    "dmg_per_extra_family": 0.08,
+    "max_bonus": 0.4
+   }
+  },
+  "data": {
+   "axis": "graft",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "XUE10",
+  "name_en": "Storm Web",
+  "name_tr": "Fırtına Ağı",
+  "desc_en": "Adds {hops_add} jumps. Each jump beyond the second compounds an extra {decay_after_2_pct}% power loss per step past the second.",
+  "desc_tr": "Zincire {hops_add} sekme ekler. İkinciden sonraki sekmeler, ikinciyi aştıkları her adım için güçlerinin ek %{decay_after_2_pct} kadarını katlanarak kaybeder.",
+  "v1_data": {
+   "kind": "spec",
+   "params": {}
+  },
+  "data": {
+   "axis": "chain",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "XUF10",
+  "name_en": "Ash Legacy",
+  "name_tr": "Kül Mirası",
+  "desc_en": "When Burn kills an enemy, it leaves ash for {dur_s} s in a {radius_tiles}-tile radius, dealing ×{dps_frac} of that Burn’s damage per second. The first direct Fire hit on each enemy deals ×{first_fire_hit} damage.",
+  "desc_tr": "Yanma bir düşmanı öldürürse {dur_s} sn boyunca {radius_tiles} karo yarıçapında kül bırakır ve kül o Yanma’nın saniyelik hasarının {dps_frac} katını verir. Her düşmana ilk doğrudan Ateş isabeti ×{first_fire_hit} hasar verir.",
+  "v1_data": {
+   "kind": "spec",
+   "params": {}
+  },
+  "data": {
+   "axis": "area",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "XUP10",
+  "name_en": "Plague Doctrine",
+  "name_tr": "Salgın Öğretisi",
+  "desc_en": "Each active Poison record attempts to copy its full stack count to up to {targets} nearby enemies on death, and Poison ticks deal ×{tick_mult} damage. Copies cannot spread through this relic again.",
+  "desc_tr": "Ölümde her Zehir kaydı tüm yığınlarını yakındaki en çok {targets} düşmana aktarmaya çalışır ve Zehir tikleri ×{tick_mult} hasar verir. Kopyalar bu eserle yeniden yayılamaz.",
+  "v1_data": {
+   "kind": "spec",
+   "params": {}
+  },
+  "data": {
+   "axis": "tick",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "XUT04",
+  "name_en": "Path Cutter",
+  "name_tr": "Yol Kesici",
+  "desc_en": "A tower covering separate sections of the route marks enemies it hits in the first section. Its hits on those enemies in subsequent covered sections deal ×{hit} damage.",
+  "desc_tr": "Menzili yolun ayrı kesimlerine değen kule, ilk kesimde vurduğu düşmanları işaretler. Kule, aynı düşmanlara menzilindeki sonraki kesimlerde ×{hit} hasar verir.",
+  "v1_data": {
+   "kind": "spec",
+   "params": {}
+  },
+  "data": {
+   "axis": "position",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "XUT15",
+  "name_en": "Mixed Defense",
+  "name_tr": "Karma Savunma",
+  "desc_en": "A tower has ×{power} rune power if at least one tower of a different body type is within {tiles} tiles. Multiple neighbors give the same bonus.",
+  "desc_tr": "{tiles} karo içinde farklı gövdeli en az bir kule varsa rün gücü {power} ile çarpılır. Birden çok komşu aynı bonusu verir.",
+  "v1_data": {
+   "kind": "spec",
+   "params": {}
+  },
+  "data": {
+   "axis": "position",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "XUT20",
+  "name_en": "Field Base",
+  "name_tr": "Alan Üssü",
+  "desc_en": "Ground fields created by a tower have ×{radius} radius if another tower is within {tiles} tiles. Multiple neighbors give the same bonus.",
+  "desc_tr": "{tiles} karo içinde başka bir kule varsa kulenin ürettiği zemin alanlarının yarıçapı {radius} ile çarpılır. Birden çok komşu aynı bonusu verir.",
+  "v1_data": {
+   "kind": "spec",
+   "params": {}
+  },
+  "data": {
+   "axis": "position",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_keep",
+  "id": "XUT23",
+  "name_en": "Scattered Towers",
+  "name_tr": "Dağınık Kuleler",
+  "desc_en": "A tower has ×{far} rune power if every other tower is at least {far_tiles} tiles away, or ×{near} power if any is within {near_tiles} tiles.",
+  "desc_tr": "Diğer tüm kuleler en az {far_tiles} karo uzaktaysa kulenin rün gücü ×{far}, {near_tiles} karo içinde bir kule varsa ×{near} olur.",
+  "v1_data": {
+   "kind": "spec",
+   "params": {}
+  },
+  "data": {
+   "axis": "position",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_FAST_TICK",
+  "name_en": "Quick Tick",
+  "desc_en": "Every damage-over-time ticks 1.5× as often.",
+  "name_tr": "Hızlı Tik",
+  "desc_tr": "Bütün tikler × 1,5 sık işler.",
+  "data": {
+   "rarity": "rare",
+   "axis": "tick",
+   "mods": [
+    {
+     "stat": "dot_tick_rate",
+     "kind": "more",
+     "value": 0.5
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_DEEP_WOUND",
+  "name_en": "Deep Wound",
+  "desc_en": "Burn, poison and bleed hold 2 more stacks.",
+  "name_tr": "Derin Yara",
+  "desc_tr": "Yanma, zehir ve kanama + 2 yığın taşır.",
+  "data": {
+   "rarity": "common",
+   "axis": "tick",
+   "mods": [
+    {
+     "stat": "dot_max_stacks",
+     "kind": "flat",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_POISON_TRAIL",
+  "name_en": "Poison Trail",
+  "desc_en": "Poisoned enemies leave a poison trail for 2 s.",
+  "name_tr": "Zehir İzi",
+  "desc_tr": "Zehirli düşman 2 sn arkasında zehir izi bırakır.",
+  "data": {
+   "rarity": "rare",
+   "axis": "tick",
+   "hook": "poison_trail",
+   "params": {
+    "trail_s": 2.0,
+    "radius": 0.6
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_BLOOD_MOON",
+  "name_en": "Blood Moon",
+  "desc_en": "Bleed damage × 1.25.",
+  "name_tr": "Kan Ayı",
+  "desc_tr": "Kanama hasarı × 1,25.",
+  "data": {
+   "rarity": "common",
+   "axis": "tick",
+   "mods": [
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": 0.25,
+     "filter": {
+      "dot": true,
+      "status": "bleed"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_WIDE_RINGS",
+  "name_en": "Wide Rings",
+  "desc_en": "Every field and blast is 1.4× wider.",
+  "name_tr": "Geniş Halkalar",
+  "desc_tr": "Bütün alanlar ve patlamalar × 1,4 büyük.",
+  "data": {
+   "rarity": "rare",
+   "axis": "area",
+   "mods": [
+    {
+     "stat": "area_radius",
+     "kind": "more",
+     "value": 0.4
+    },
+    {
+     "stat": "field_radius",
+     "kind": "more",
+     "value": 0.4
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_GROWING_FIELD",
+  "name_en": "Growing Field",
+  "desc_en": "Ground fields grow 15 % per second (up to × 1.6).",
+  "name_tr": "Büyüyen Alan",
+  "desc_tr": "Zemin alanları her saniye % 15 büyür (en çok × 1,6).",
+  "data": {
+   "rarity": "epic",
+   "axis": "area",
+   "hook": "growing_field",
+   "params": {
+    "per_s": 0.15,
+    "cap": 1.6
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_HOT_GROUND",
+  "name_en": "Hot Ground",
+  "desc_en": "Enemies standing in a ground field take × 1.2 damage.",
+  "name_tr": "Kızgın Toprak",
+  "desc_tr": "Zemin alanındaki düşman × 1,2 hasar alır.",
+  "data": {
+   "rarity": "rare",
+   "axis": "area",
+   "hook": "hot_ground",
+   "params": {
+    "mult": 1.2
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_BRITTLE_ICE",
+  "name_en": "Brittle Ice",
+  "desc_en": "A frozen enemy takes × 2 from the first hit and thaws.",
+  "name_tr": "Kırılgan Buz",
+  "desc_tr": "Donmuş düşman ilk isabetten × 2 alır, donma biter.",
+  "data": {
+   "rarity": "rare",
+   "axis": "control",
+   "hook": "brittle_ice",
+   "params": {
+    "mult": 2.0
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_BLIND_AIM",
+  "name_en": "Blind Aim",
+  "desc_en": "Blinded enemies take × 1.25 damage.",
+  "name_tr": "Kör Nişan",
+  "desc_tr": "Kamaşmış düşman × 1,25 hasar alır.",
+  "data": {
+   "rarity": "common",
+   "axis": "control",
+   "hook": "blind_aim",
+   "params": {
+    "mult": 1.25
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_GROUNDING",
+  "name_en": "Grounding",
+  "desc_en": "Electric hits on wet enemies × 1.5.",
+  "name_tr": "Topraklama",
+  "desc_tr": "Islak düşmana elektrik isabeti × 1,5.",
+  "data": {
+   "rarity": "rare",
+   "axis": "conduct",
+   "hook": "grounding",
+   "params": {
+    "mult": 1.5
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_FLOOD_BED",
+  "name_en": "Flood Bed",
+  "desc_en": "Wet lasts twice as long.",
+  "name_tr": "Sel Yatağı",
+  "desc_tr": "Islaklık × 2 sürer.",
+  "data": {
+   "rarity": "common",
+   "axis": "conduct",
+   "mods": [
+    {
+     "stat": "status_duration",
+     "kind": "more",
+     "value": 1.0,
+     "filter": {
+      "status": "wet"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_STEAM",
+  "name_en": "Steam",
+  "desc_en": "A fire hit on a wet enemy consumes wet: a 1-tile steam burst + 1 burn.",
+  "name_tr": "Buharlaşma",
+  "desc_tr": "Islak düşmana ateş isabeti ıslaklığı tüketir: 1 karo buhar patlaması + 1 yanma.",
+  "data": {
+   "rarity": "epic",
+   "axis": "conduct",
+   "hook": "steam",
+   "params": {
+    "radius": 1.0
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_STORM_CLOUD",
+  "name_en": "Storm Cloud",
+  "desc_en": "Enemies gathered by wind count as conductive for 2 s.",
+  "name_tr": "Fırtına Bulutu",
+  "desc_tr": "Rüzgârın topladığı düşmanlar 2 sn iletken sayılır.",
+  "data": {
+   "rarity": "rare",
+   "axis": "conduct",
+   "hook": "storm_cloud",
+   "params": {
+    "s": 2.0
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_BOUNCE_MASTER",
+  "name_en": "Bounce Master",
+  "desc_en": "Every chain bounces 2 more times.",
+  "name_tr": "Sekme Ustası",
+  "desc_tr": "Bütün sekmeler + 2.",
+  "data": {
+   "rarity": "rare",
+   "axis": "chain",
+   "mods": [
+    {
+     "stat": "chain_bounces",
+     "kind": "flat",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_PIERCING_LIGHT",
+  "name_en": "Piercing Light",
+  "desc_en": "Beams and pierces reach 1 more target.",
+  "name_tr": "Delici Işık",
+  "desc_tr": "Işın ve delme + 1 hedef.",
+  "data": {
+   "rarity": "common",
+   "axis": "chain",
+   "mods": [
+    {
+     "stat": "body_targets",
+     "kind": "flat",
+     "value": 1,
+     "filter": {
+      "mechanic": [
+       "pierce"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_ECHO_ARC",
+  "name_en": "Echo Arc",
+  "desc_en": "The last bounce returns to the first target.",
+  "name_tr": "Yankılanan Ark",
+  "desc_tr": "Son sekme ilk hedefe geri seker.",
+  "data": {
+   "rarity": "rare",
+   "axis": "chain",
+   "hook": "echo_arc",
+   "params": {}
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_STAR_RAIN",
+  "name_en": "Star Rain",
+  "desc_en": "Meteors fall every × 0.75 of the time.",
+  "name_tr": "Gök Taşı Yağmuru",
+  "desc_tr": "Meteor × 0,75 sürede düşer.",
+  "data": {
+   "rarity": "rare",
+   "axis": "summon",
+   "mods": [
+    {
+     "stat": "attack_speed",
+     "kind": "more",
+     "value": 0.33,
+     "filter": {
+      "rune": "meteor"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_BOILING_LAVA",
+  "name_en": "Boiling Lava",
+  "desc_en": "Lava pools last × 1.5.",
+  "name_tr": "Kaynayan Lav",
+  "desc_tr": "Lav birikintisi × 1,5 sürer.",
+  "data": {
+   "rarity": "rare",
+   "axis": "summon",
+   "mods": [
+    {
+     "stat": "field_duration",
+     "kind": "more",
+     "value": 0.5,
+     "filter": {
+      "rune": "volcano"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_STONE_GIANT",
+  "name_en": "Stone Giant",
+  "desc_en": "Golem HP × 1.5, punch × 1.25.",
+  "name_tr": "Taş Dev",
+  "desc_tr": "Golem canı × 1,5, darbesi × 1,25.",
+  "data": {
+   "rarity": "common",
+   "axis": "summon",
+   "mods": [
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": 0.25,
+     "filter": {
+      "rune": "golem"
+     }
+    }
+   ],
+   "hook": "golem_hp",
+   "params": {
+    "hp_mult": 1.5
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_QUEEN_BEE",
+  "name_en": "Queen Bee",
+  "desc_en": "Hives hold 2 more beetles.",
+  "name_tr": "Ana Arı",
+  "desc_tr": "Kovan + 2 böcek.",
+  "data": {
+   "rarity": "rare",
+   "axis": "summon",
+   "hook": "hive_beetles",
+   "params": {
+    "add": 2
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_ROCK_BREAKER",
+  "name_en": "Rock Breaker",
+  "desc_en": "Armour shred × 1.5.",
+  "name_tr": "Kaya Kıran",
+  "desc_tr": "Zırh aşındırma × 1,5.",
+  "data": {
+   "rarity": "common",
+   "axis": "armor",
+   "mods": [
+    {
+     "stat": "status_power",
+     "kind": "more",
+     "value": 0.5,
+     "filter": {
+      "status": "shred"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_BARE_TARGET",
+  "name_en": "Bare Target",
+  "desc_en": "Enemies with no armour left take × 1.25.",
+  "name_tr": "Çıplak Hedef",
+  "desc_tr": "Zırhı 0'a inen düşman × 1,25 alır.",
+  "data": {
+   "rarity": "rare",
+   "axis": "armor",
+   "hook": "bare_target",
+   "params": {
+    "mult": 1.25
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_HEAVY_HAMMER",
+  "name_en": "Heavy Hammer",
+  "desc_en": "Every 3rd siege-body attack stuns 1 tile for 0.5 s.",
+  "name_tr": "Ağır Çekiç",
+  "desc_tr": "Kuşatma gövdelerinin her 3. saldırısı 1 karoda 0,5 sn sersemletir.",
+  "data": {
+   "rarity": "epic",
+   "axis": "armor",
+   "hook": "heavy_hammer",
+   "params": {
+    "every": 3,
+    "stun_s": 0.5,
+    "radius": 1.0
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_HIGH_TOWER",
+  "name_en": "High Tower",
+  "desc_en": "Towers on high ground deal + 20 % damage.",
+  "name_tr": "Yüksek Burç",
+  "desc_tr": "Yükseltideki kuleler + % 20 hasar.",
+  "data": {
+   "rarity": "common",
+   "axis": "position",
+   "hook": "high_tower",
+   "params": {
+    "mult": 1.2
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_DOCK_MASTER",
+  "name_en": "Dock Master",
+  "desc_en": "Towers on water deal + 10 % and wet for twice as long.",
+  "name_tr": "Rıhtım Ustası",
+  "desc_tr": "Su üstündeki kuleler + % 10 hasar, ıslatma × 2 sürer.",
+  "data": {
+   "rarity": "common",
+   "axis": "position",
+   "hook": "dock_master",
+   "params": {
+    "mult": 1.1,
+    "wet_mult": 2.0
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_MASTER_GRAFTER",
+  "name_en": "Master Grafter",
+  "desc_en": "Graft and combine fees − 30 %.",
+  "name_tr": "Usta Aşıcı",
+  "desc_tr": "Aşı ve birleştirme ücretleri − % 30.",
+  "data": {
+   "rarity": "common",
+   "axis": "graft",
+   "hook": "graft_fee",
+   "params": {
+    "mult": 0.7
+   }
+  }
+ },
+ {
+  "group": "artifact_new",
+  "id": "V3_SPOILS",
+  "name_en": "Spoils of War",
+  "desc_en": "Champion money rewards × 2.",
+  "name_tr": "Savaş Ganimeti",
+  "desc_tr": "Şampiyon para ödülü × 2.",
+  "data": {
+   "rarity": "epic",
+   "axis": "economy",
+   "hook": "spoils",
+   "params": {
+    "mult": 2.0
+   }
+  }
+ },
+ {
+  "group": "faith_root",
+  "id": "ROOT",
+  "name_en": "Centre",
+  "name_tr": "Merkez",
+  "desc_en": "Runes combine up to G3, graft depth 1. The tree's root: everything grows from here.",
+  "desc_tr": "Rünler G3'e kadar birleşir, aşı derinliği 1 kat. Ağacın kökü: her şey buradan büyür.",
+  "data": {
+   "kind": "root",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "cap",
+    "value": {
+     "max_rune_grade": 3,
+     "max_graft_depth": 1
+    }
+   },
+   "arm": "core"
+  }
+ },
+ {
+  "group": "faith_craft",
+  "id": "CRAFT_L1",
+  "name_en": "Combine Fee",
+  "name_tr": "Birleştirme Ücreti",
+  "desc_en": "Rune combine fee −4⁠%.",
+  "desc_tr": "Rün birleştirme ücreti −⁠%⁠4.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_combine_fee",
+     "kind": "inc",
+     "per_rank": -0.04
+    }
+   ],
+   "arm": "craft_left"
+  }
+ },
+ {
+  "group": "faith_craft",
+  "id": "CRAFT_L2",
+  "name_en": "Rune G4",
+  "name_tr": "Rün G4",
+  "desc_en": "Runes combine up to G4.",
+  "desc_tr": "Rünler G4'e kadar birleşir.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "cap",
+    "value": {
+     "max_rune_grade": 4
+    }
+   },
+   "arm": "craft_left"
+  }
+ },
+ {
+  "group": "faith_craft",
+  "id": "CRAFT_L3",
+  "name_en": "Graft Fee",
+  "name_tr": "Aşı Ücreti",
+  "desc_en": "Graft fee −3⁠%.",
+  "desc_tr": "Aşı ücreti −⁠%⁠3.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_graft_fee",
+     "kind": "inc",
+     "per_rank": -0.03
+    }
+   ],
+   "arm": "craft_left"
+  }
+ },
+ {
+  "group": "faith_craft",
+  "id": "CRAFT_L4",
+  "name_en": "Rune G5",
+  "name_tr": "Rün G5",
+  "desc_en": "Runes combine up to G5.",
+  "desc_tr": "Rünler G5'e kadar birleşir.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "cap",
+    "value": {
+     "max_rune_grade": 5
+    }
+   },
+   "arm": "craft_left"
+  }
+ },
+ {
+  "group": "faith_craft",
+  "id": "CRAFT_R1",
+  "name_en": "Graft Depth 2",
+  "name_tr": "Aşı Derinliği 2",
+  "desc_en": "Graft depth 2.",
+  "desc_tr": "Aşı derinliği 2 kat.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "cap",
+    "value": {
+     "max_graft_depth": 2
+    }
+   },
+   "arm": "craft_right"
+  }
+ },
+ {
+  "group": "faith_craft",
+  "id": "CRAFT_R2",
+  "name_en": "Body Combine Fee",
+  "name_tr": "Gövde Birleştirme Ücreti",
+  "desc_en": "Tower body combine fee −4⁠%.",
+  "desc_tr": "Kule gövdesi birleştirme ücreti −⁠%⁠4.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_body_combine_fee",
+     "kind": "inc",
+     "per_rank": -0.04
+    }
+   ],
+   "arm": "craft_right"
+  }
+ },
+ {
+  "group": "faith_craft",
+  "id": "CRAFT_R3",
+  "name_en": "Body G3",
+  "name_tr": "Gövde G3",
+  "desc_en": "Tower bodies combine up to G3.",
+  "desc_tr": "Kule gövdeleri G3'e kadar birleşir.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "cap",
+    "value": {
+     "max_body_grade": 3
+    }
+   },
+   "arm": "craft_right"
+  }
+ },
+ {
+  "group": "faith_craft",
+  "id": "CRAFT_R4",
+  "name_en": "Graft Depth 3",
+  "name_tr": "Aşı Derinliği 3",
+  "desc_en": "Graft depth 3.",
+  "desc_tr": "Aşı derinliği 3 kat.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "cap",
+    "value": {
+     "max_graft_depth": 3
+    }
+   },
+   "arm": "craft_right"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "FIRE_ROOT",
+  "name_en": "Fire",
+  "name_tr": "Ateş",
+  "desc_en": "Unlocks the Fire rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Ateş rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "root",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "fire"
+   },
+   "arm": "fire"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "FIRE_K1",
+  "name_en": "Burn Damage",
+  "name_tr": "Yanma Hasarı",
+  "desc_en": "Burn tick damage +6⁠%.",
+  "desc_tr": "Yanma tikinin hasarı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "dot": true,
+      "status": "burn"
+     }
+    }
+   ],
+   "arm": "fire"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "FIRE_K2",
+  "name_en": "Burn Tick Duration",
+  "name_tr": "Yanma Tik Süresi",
+  "desc_en": "Burn duration +6⁠%.",
+  "desc_tr": "Yanma süresi +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "dot_duration",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "status": "burn"
+     }
+    }
+   ],
+   "arm": "fire"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "FIRE_K3",
+  "name_en": "Burn Max Stacks",
+  "name_tr": "Yanma En Çok Yığın",
+  "desc_en": "Burn max stacks +1.",
+  "desc_tr": "Yanma en çok yığın sayısı +1.",
+  "data": {
+   "kind": "small",
+   "ranks": 2,
+   "effects": [
+    {
+     "stat": "dot_max_stacks",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "status": "burn"
+     }
+    }
+   ],
+   "arm": "fire"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "FIRE_N1",
+  "name_en": "Ember Burst",
+  "name_tr": "Köz Sıçraması",
+  "desc_en": "A burning enemy that dies spreads 2 Burn stacks to enemies within 1 tile.",
+  "desc_tr": "Yanan düşman ölünce 1 karo içindeki düşmanlara 2 yığın Yanma bulaşır.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_burn_death_splash",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "status": "burn"
+     },
+     "params": {
+      "radius_tiles": 1.0,
+      "stacks": 2
+     }
+    }
+   ],
+   "arm": "fire"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "FIRE_KEY",
+  "name_en": "Inferno",
+  "name_tr": "Cehennem",
+  "desc_en": "Burn no longer stacks: a single stack deals ×2.5 damage.",
+  "desc_tr": "Yanma artık yığılmaz: tek yığın ×2,5 hasar verir.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_burn_single_stack",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "status": "burn"
+     },
+     "params": {
+      "max_stacks": 1
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": 1.5,
+     "filter": {
+      "dot": true,
+      "status": "burn"
+     }
+    }
+   ],
+   "arm": "fire"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "ICE_ROOT",
+  "name_en": "Ice",
+  "name_tr": "Buz",
+  "desc_en": "Unlocks the Ice rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Buz rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "root",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "ice"
+   },
+   "arm": "ice"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "ICE_K1",
+  "name_en": "Slow Potency",
+  "name_tr": "Yavaşlatma Gücü",
+  "desc_en": "Slow strength +3⁠%.",
+  "desc_tr": "Yavaşlatma gücü +⁠%⁠3.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_slow_potency",
+     "kind": "inc",
+     "per_rank": 0.03,
+     "filter": {
+      "status": "slow"
+     }
+    }
+   ],
+   "arm": "ice"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "ICE_K2",
+  "name_en": "Ice Freeze Duration",
+  "name_tr": "Buz Donma Süresi",
+  "desc_en": "Ice hits' freeze duration +8⁠%.",
+  "desc_tr": "Buz vuruşlarının donma süresi +⁠%⁠8.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_freeze_duration",
+     "kind": "inc",
+     "per_rank": 0.08,
+     "filter": {
+      "element": "ice"
+     }
+    }
+   ],
+   "arm": "ice"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "ICE_K3",
+  "name_en": "Cold Stacks",
+  "name_tr": "Soğuk Yığını",
+  "desc_en": "Each ice hit adds +1 Cold stack.",
+  "desc_tr": "Her buz isabeti +1 Soğuk yığını ekler.",
+  "data": {
+   "kind": "small",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_cold_stacks_per_hit",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "status": "cold"
+     }
+    }
+   ],
+   "arm": "ice"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "ICE_N1",
+  "name_en": "Ice Shards",
+  "name_tr": "Buz Kırığı",
+  "desc_en": "A frozen enemy that dies bursts into 3 shards, each hitting for half.",
+  "desc_tr": "Donmuş düşman ölünce 3 buz parçası saçar; her biri isabetin yarısı kadar vurur.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_frozen_death_shards",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "element": "ice"
+     },
+     "params": {
+      "count": 3,
+      "hit_mult": 0.5
+     }
+    }
+   ],
+   "arm": "ice"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "ICE_KEY",
+  "name_en": "Absolute Zero",
+  "name_tr": "Mutlak Sıfır",
+  "desc_en": "Freeze needs 3 fewer Cold stacks; freezes last half as long.",
+  "desc_tr": "Donma eşiği 3 Soğuk yığını düşer; donma süresi yarıya iner.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "threshold_reduce",
+     "kind": "flat",
+     "per_rank": 3,
+     "filter": {
+      "status": "cold"
+     }
+    },
+    {
+     "stat": "v3_freeze_duration",
+     "kind": "more",
+     "per_rank": -0.5,
+     "filter": {
+      "element": "ice"
+     }
+    }
+   ],
+   "arm": "ice"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "WATER_ROOT",
+  "name_en": "Water",
+  "name_tr": "Su",
+  "desc_en": "Unlocks the Water rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Su rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "root",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "water"
+   },
+   "arm": "water"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "WATER_K1",
+  "name_en": "Wet Status Duration",
+  "name_tr": "Islaklık Durum Süresi",
+  "desc_en": "Wet duration +8⁠%.",
+  "desc_tr": "Islaklık süresi +⁠%⁠8.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "per_rank": 0.08,
+     "filter": {
+      "status": "wet"
+     }
+    }
+   ],
+   "arm": "water"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "WATER_K2",
+  "name_en": "Water Damage",
+  "name_tr": "Su Hasarı",
+  "desc_en": "Water runes' damage +6⁠%.",
+  "desc_tr": "Su rünlerinin hasarı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "water",
+      "dot": false
+     }
+    }
+   ],
+   "arm": "water"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "WATER_K3",
+  "name_en": "Water Pressure Mastery",
+  "name_tr": "Su Basıncı Ustalığı",
+  "desc_en": "Water runes' Water Pressure damage +15⁠%.",
+  "desc_tr": "Su rünlerinin Su Basıncı hasarı +⁠%⁠15.",
+  "data": {
+   "kind": "small",
+   "ranks": 2,
+   "effects": [
+    {
+     "stat": "v3_hydrostatic_head_damage",
+     "kind": "inc",
+     "per_rank": 0.15,
+     "filter": {
+      "rune": "water"
+     }
+    }
+   ],
+   "arm": "water"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "WATER_N1",
+  "name_en": "Pressure Wave",
+  "name_tr": "Basınç Dalgası",
+  "desc_en": "Water discharge radius ×1.4.",
+  "desc_tr": "Su boşalmasının yarıçapı ×1,4.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "area_radius",
+     "kind": "more",
+     "per_rank": 0.4,
+     "filter": {
+      "rune": "water"
+     }
+    }
+   ],
+   "arm": "water"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "WATER_KEY",
+  "name_en": "Flood",
+  "name_tr": "Sel",
+  "desc_en": "Every water hit soaks and leaves a Conductive trail; water damage ×0.6.",
+  "desc_tr": "Her su isabeti ıslatır ve İletken iz bırakır; su hasarı ×0,6.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_water_flood_trail",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "water"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": -0.4,
+     "filter": {
+      "rune": "water"
+     }
+    }
+   ],
+   "arm": "water"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "ELECTRIC_ROOT",
+  "name_en": "Electric",
+  "name_tr": "Elektrik",
+  "desc_en": "Unlocks the Electric rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Elektrik rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "root",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "electric"
+   },
+   "arm": "electric"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "ELECTRIC_K1",
+  "name_en": "Electric Damage",
+  "name_tr": "Elektrik Hasarı",
+  "desc_en": "Electric hits' damage +6⁠%.",
+  "desc_tr": "Elektrik vuruşlarının hasarı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "element": "electric",
+      "dot": false
+     }
+    }
+   ],
+   "arm": "electric"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "ELECTRIC_K2",
+  "name_en": "Electric Bounce Power",
+  "name_tr": "Elektrik Sekme Gücü",
+  "desc_en": "Electric hits' bounce power +4⁠%.",
+  "desc_tr": "Elektrik vuruşlarının sekme gücü +⁠%⁠4.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_chain_hop_power",
+     "kind": "inc",
+     "per_rank": 0.04,
+     "filter": {
+      "element": "electric"
+     }
+    }
+   ],
+   "arm": "electric"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "ELECTRIC_K3",
+  "name_en": "Bounces",
+  "name_tr": "Sekme",
+  "desc_en": "All bounces +1.",
+  "desc_tr": "Bütün sekme sayısı +1.",
+  "data": {
+   "kind": "small",
+   "ranks": 2,
+   "effects": [
+    {
+     "stat": "chain_bounces",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "electric"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "ELECTRIC_N1",
+  "name_en": "Forked Arc",
+  "name_tr": "Çatal Ark",
+  "desc_en": "Electricity's first bounce forks into two targets.",
+  "desc_tr": "Elektriğin ilk sekmesi iki hedefe çatallanır.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_chain_first_fork",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "element": "electric"
+     },
+     "params": {
+      "targets": 2
+     }
+    }
+   ],
+   "arm": "electric"
+  }
+ },
+ {
+  "group": "faith_rune_inner",
+  "id": "ELECTRIC_KEY",
+  "name_en": "Overload",
+  "name_tr": "Aşırı Yük",
+  "desc_en": "Bounces ×2; each bounce loses 30% power.",
+  "desc_tr": "Sekme sayısı ×2; her sekmenin gücü %30 düşer.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_chain_bounces_mult",
+     "kind": "more",
+     "per_rank": 1.0
+    },
+    {
+     "stat": "v3_chain_hop_power",
+     "kind": "more",
+     "per_rank": -0.3
+    }
+   ],
+   "arm": "electric"
+  }
+ },
+ {
+  "group": "faith_rune_axis",
+  "id": "AXIS_TICK_E1",
+  "name_en": "Tick Damage",
+  "name_tr": "Tik Hasarı",
+  "desc_en": "All ticks (burn, poison, bleed) damage +4⁠%.",
+  "desc_tr": "Bütün tiklerin (yanma, zehir, kanama) hasarı +⁠%⁠4.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.04,
+     "filter": {
+      "dot": true
+     }
+    }
+   ],
+   "arm": "axis_tick"
+  }
+ },
+ {
+  "group": "faith_rune_axis",
+  "id": "AXIS_TICK_E2",
+  "name_en": "Tick Duration",
+  "name_tr": "Tik Süresi",
+  "desc_en": "All tick durations +5⁠%.",
+  "desc_tr": "Bütün tik süreleri +⁠%⁠5.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "dot_duration",
+     "kind": "inc",
+     "per_rank": 0.05
+    }
+   ],
+   "arm": "axis_tick"
+  }
+ },
+ {
+  "group": "faith_rune_axis",
+  "id": "AXIS_AREA_E1",
+  "name_en": "Area Radius",
+  "name_tr": "Alan Yarıçapı",
+  "desc_en": "All area radius +4⁠%. All ground-field radius +4⁠%.",
+  "desc_tr": "Bütün alan yarıçapı +⁠%⁠4. Bütün zemin alanı yarıçapı +⁠%⁠4.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "area_radius",
+     "kind": "inc",
+     "per_rank": 0.04
+    },
+    {
+     "stat": "field_radius",
+     "kind": "inc",
+     "per_rank": 0.04
+    }
+   ],
+   "arm": "axis_area"
+  }
+ },
+ {
+  "group": "faith_rune_axis",
+  "id": "AXIS_AREA_E2",
+  "name_en": "Field Duration",
+  "name_tr": "Alan Süresi",
+  "desc_en": "All ground-field duration +5⁠%.",
+  "desc_tr": "Bütün zemin alanı süresi +⁠%⁠5.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "field_duration",
+     "kind": "inc",
+     "per_rank": 0.05
+    }
+   ],
+   "arm": "axis_area"
+  }
+ },
+ {
+  "group": "faith_rune_axis",
+  "id": "AXIS_CONTROL_E1",
+  "name_en": "Status Duration",
+  "name_tr": "Durum Süresi",
+  "desc_en": "All status durations +4⁠%.",
+  "desc_tr": "Bütün durum süreleri +⁠%⁠4.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "per_rank": 0.04
+    }
+   ],
+   "arm": "axis_control"
+  }
+ },
+ {
+  "group": "faith_rune_axis",
+  "id": "AXIS_CONTROL_E2",
+  "name_en": "Slow Potency",
+  "name_tr": "Yavaşlatma Gücü",
+  "desc_en": "Slow strength +3⁠%.",
+  "desc_tr": "Yavaşlatma gücü +⁠%⁠3.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_slow_potency",
+     "kind": "inc",
+     "per_rank": 0.03,
+     "filter": {
+      "status": "slow"
+     }
+    }
+   ],
+   "arm": "axis_control"
+  }
+ },
+ {
+  "group": "faith_rune_axis",
+  "id": "AXIS_CONDUCT_E1",
+  "name_en": "Electric vs Wet",
+  "name_tr": "Islağa Elektrik",
+  "desc_en": "Electric hits' damage to wet enemies +6⁠%.",
+  "desc_tr": "Elektrik vuruşlarının ıslak düşmanlara hasarı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_electric_vs_wet_damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "element": "electric"
+     }
+    }
+   ],
+   "arm": "axis_conduct"
+  }
+ },
+ {
+  "group": "faith_rune_axis",
+  "id": "AXIS_CONDUCT_E2",
+  "name_en": "Conductive Status Duration",
+  "name_tr": "İletkenlik Durum Süresi",
+  "desc_en": "Conductive duration +8⁠%.",
+  "desc_tr": "İletkenlik süresi +⁠%⁠8.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "per_rank": 0.08,
+     "filter": {
+      "status": "conductive"
+     }
+    }
+   ],
+   "arm": "axis_conduct"
+  }
+ },
+ {
+  "group": "faith_rune_axis",
+  "id": "AXIS_CHAIN_E1",
+  "name_en": "Chain & Pierce Power",
+  "name_tr": "Sekme ve Delme Gücü",
+  "desc_en": "All bounce and pierce power +4⁠%.",
+  "desc_tr": "Bütün sekme ve delme gücü +⁠%⁠4.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_chain_pierce_power",
+     "kind": "inc",
+     "per_rank": 0.04
+    }
+   ],
+   "arm": "axis_chain"
+  }
+ },
+ {
+  "group": "faith_rune_axis",
+  "id": "AXIS_CHAIN_E2",
+  "name_en": "Extra Target",
+  "name_tr": "Ek Hedef",
+  "desc_en": "Piercing towers' bolt pierced targets +1. Piercing rune hits pierce +1 more target.",
+  "desc_tr": "Delici kulelerin mermisi delip geçtiği hedef sayısı +1. Delen rün vuruşları +1 hedefi daha deler.",
+  "data": {
+   "kind": "small",
+   "ranks": 2,
+   "effects": [
+    {
+     "stat": "body_targets",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "mechanic": [
+       "pierce"
+      ]
+     }
+    },
+    {
+     "stat": "v3_rune_pierce_targets",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "axis_chain"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "BLOOD_M",
+  "name_en": "Blood",
+  "name_tr": "Kan",
+  "desc_en": "Unlocks the Blood rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Kan rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "blood"
+   },
+   "arm": "blood"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "BLOOD_K1",
+  "name_en": "Bleed Damage",
+  "name_tr": "Kanama Hasarı",
+  "desc_en": "Bleed tick damage +6⁠%.",
+  "desc_tr": "Kanama tikinin hasarı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "dot": true,
+      "status": "bleed"
+     }
+    }
+   ],
+   "arm": "blood"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "BLOOD_K2",
+  "name_en": "Bleed Intensity",
+  "name_tr": "Kanama Yoğunluğu",
+  "desc_en": "Bleed intensity +1.",
+  "desc_tr": "Kanama yoğunluğu +1.",
+  "data": {
+   "kind": "small",
+   "ranks": 2,
+   "effects": [
+    {
+     "stat": "v3_bleed_intensity_add",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "status": "bleed"
+     }
+    }
+   ],
+   "arm": "blood"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "BLOOD_N1",
+  "name_en": "Open Wound",
+  "name_tr": "Açık Yara",
+  "desc_en": "Rupture threshold −25%.",
+  "desc_tr": "Yırtılma eşiği %25 düşer.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_rupture_threshold_mult",
+     "kind": "more",
+     "per_rank": -0.25,
+     "filter": {
+      "rune": "blood"
+     }
+    }
+   ],
+   "arm": "blood"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "BLOOD_KEY",
+  "name_en": "Artery",
+  "name_tr": "Atardamar",
+  "desc_en": "Bleed only ticks while the enemy walks, but deals ×2 damage.",
+  "desc_tr": "Kanama yalnız düşman yürürken işler ama ×2 hasar verir.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_bleed_move_only",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "status": "bleed"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": 1.0,
+     "filter": {
+      "dot": true,
+      "status": "bleed"
+     }
+    }
+   ],
+   "arm": "blood"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "POISON_M",
+  "name_en": "Poison",
+  "name_tr": "Zehir",
+  "desc_en": "Unlocks the Poison rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Zehir rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "poison"
+   },
+   "arm": "poison"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "POISON_K1",
+  "name_en": "Poison Damage",
+  "name_tr": "Zehir Hasarı",
+  "desc_en": "Poison tick damage +6⁠%.",
+  "desc_tr": "Zehir tikinin hasarı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "dot": true,
+      "status": "poison"
+     }
+    }
+   ],
+   "arm": "poison"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "POISON_K2",
+  "name_en": "Poison Max Stacks",
+  "name_tr": "Zehir En Çok Yığın",
+  "desc_en": "Poison max stacks +1.",
+  "desc_tr": "Zehir en çok yığın sayısı +1.",
+  "data": {
+   "kind": "small",
+   "ranks": 2,
+   "effects": [
+    {
+     "stat": "dot_max_stacks",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "status": "poison"
+     }
+    }
+   ],
+   "arm": "poison"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "POISON_N1",
+  "name_en": "Plague",
+  "name_tr": "Salgın",
+  "desc_en": "A poisoned enemy that dies passes its Poison stacks to 2 nearby enemies.",
+  "desc_tr": "Zehirli düşman ölünce Zehir yığınları yakındaki 2 düşmana geçer.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "effect_flag",
+     "kind": "flag",
+     "value": "poison.plague",
+     "per_rank": 1,
+     "params": {
+      "targets": 2
+     }
+    }
+   ],
+   "arm": "poison"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "POISON_KEY",
+  "name_en": "Acid",
+  "name_tr": "Asit",
+  "desc_en": "Poison Shreds armour by 0.02 per stack; Poison damage ×0.7.",
+  "desc_tr": "Zehir her yığında zırhı 0,02 Aşındırır; Zehir hasarı ×0,7.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_poison_acid_shred",
+     "kind": "flat",
+     "per_rank": 0.02,
+     "filter": {
+      "status": "poison"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": -0.3,
+     "filter": {
+      "dot": true,
+      "status": "poison"
+     }
+    }
+   ],
+   "arm": "poison"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "VOLCANO_M",
+  "name_en": "Volcano",
+  "name_tr": "Volkan",
+  "desc_en": "Unlocks the Volcano rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Volkan rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "volcano"
+   },
+   "arm": "volcano"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "VOLCANO_K1",
+  "name_en": "Volcano Field Duration",
+  "name_tr": "Volkan Alan Süresi",
+  "desc_en": "Volcano runes' ground-field duration +6⁠%.",
+  "desc_tr": "Volkan rünlerinin zemin alanı süresi +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "field_duration",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "volcano"
+     }
+    }
+   ],
+   "arm": "volcano"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "VOLCANO_K2",
+  "name_en": "Volcano Damage",
+  "name_tr": "Volkan Hasarı",
+  "desc_en": "Volcano runes' damage +6⁠%.",
+  "desc_tr": "Volkan rünlerinin hasarı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "volcano"
+     }
+    }
+   ],
+   "arm": "volcano"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "VOLCANO_N1",
+  "name_en": "Double Eruption",
+  "name_tr": "Çift Püskürme",
+  "desc_en": "Volcanoes throw 1 more lava splash per call.",
+  "desc_tr": "Volkan her çağrıda 1 lav sıçraması daha atar.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_volcano_extra_splash",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "rune": "volcano"
+     }
+    }
+   ],
+   "arm": "volcano"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "VOLCANO_KEY",
+  "name_en": "Searing Crater",
+  "name_tr": "Kızgın Krater",
+  "desc_en": "Volcanoes become permanent; call interval ×2.",
+  "desc_tr": "Volkan kalıcı olur; çağrı aralığı ×2.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_volcano_permanent",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "volcano"
+     },
+     "params": {
+      "period_mult": 2.0
+     }
+    }
+   ],
+   "arm": "volcano"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "METEOR_M",
+  "name_en": "Meteor",
+  "name_tr": "Meteor",
+  "desc_en": "Unlocks the Meteor rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Meteor rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "meteor"
+   },
+   "arm": "meteor"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "METEOR_K1",
+  "name_en": "Meteor Period",
+  "name_tr": "Meteor Sıklığı",
+  "desc_en": "Meteor runes' strike interval −4⁠%.",
+  "desc_tr": "Meteor rünlerinin düşüş aralığı −⁠%⁠4.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_summon_period",
+     "kind": "inc",
+     "per_rank": -0.04,
+     "filter": {
+      "rune": "meteor"
+     }
+    }
+   ],
+   "arm": "meteor"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "METEOR_K2",
+  "name_en": "Meteor Area Radius",
+  "name_tr": "Meteor Alan Yarıçapı",
+  "desc_en": "Meteor runes' area radius +5⁠%.",
+  "desc_tr": "Meteor rünlerinin alan yarıçapı +⁠%⁠5.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "area_radius",
+     "kind": "inc",
+     "per_rank": 0.05,
+     "filter": {
+      "rune": "meteor"
+     }
+    }
+   ],
+   "arm": "meteor"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "METEOR_N1",
+  "name_en": "Aftershock",
+  "name_tr": "Artçı Halka",
+  "desc_en": "1 s after a meteor lands, a second ring bursts for half damage.",
+  "desc_tr": "Meteor düştükten 1 sn sonra yarım hasarlı ikinci bir halka patlar.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_meteor_aftershock_ring",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "meteor"
+     },
+     "params": {
+      "delay_s": 1.0,
+      "dmg_mult": 0.5
+     }
+    }
+   ],
+   "arm": "meteor"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "METEOR_KEY",
+  "name_en": "Sky Dome",
+  "name_tr": "Gök Kubbe",
+  "desc_en": "Meteors land on the densest spot and deal ×1.6 damage.",
+  "desc_tr": "Meteor en kalabalık noktaya düşer ve ×1,6 hasar verir.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_meteor_densest_target",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "meteor"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": 0.6,
+     "filter": {
+      "rune": "meteor"
+     }
+    }
+   ],
+   "arm": "meteor"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "GOLEM_M",
+  "name_en": "Golem",
+  "name_tr": "Golem",
+  "desc_en": "Unlocks the Golem rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Golem rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "golem"
+   },
+   "arm": "golem"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "GOLEM_K1",
+  "name_en": "Golem HP",
+  "name_tr": "Golem Canı",
+  "desc_en": "Golem runes' golem HP +10⁠%.",
+  "desc_tr": "Golem rünlerinin golem canı +⁠%⁠10.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_golem_hp",
+     "kind": "inc",
+     "per_rank": 0.1,
+     "filter": {
+      "rune": "golem"
+     }
+    }
+   ],
+   "arm": "golem"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "GOLEM_K2",
+  "name_en": "Golem Damage",
+  "name_tr": "Golem Hasarı",
+  "desc_en": "Golem runes' damage +6⁠%.",
+  "desc_tr": "Golem rünlerinin hasarı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "golem"
+     }
+    }
+   ],
+   "arm": "golem"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "GOLEM_N1",
+  "name_en": "Quake Step",
+  "name_tr": "Deprem Adımı",
+  "desc_en": "Every 3rd golem step Slows everything within 1.2 tiles.",
+  "desc_tr": "Golemin her 3. adımı 1,2 karo içini Yavaşlatır.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_golem_quake_step",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "golem"
+     },
+     "params": {
+      "every_steps": 3,
+      "radius_tiles": 1.2
+     }
+    }
+   ],
+   "arm": "golem"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "GOLEM_KEY",
+  "name_en": "Rock Wall",
+  "name_tr": "Kaya Duvar",
+  "desc_en": "Golems block the road; HP ×3, damage ×0.4.",
+  "desc_tr": "Golem yolu tıkar; canı ×3, hasarı ×0,4.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_golem_block_path",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "golem"
+     }
+    },
+    {
+     "stat": "v3_golem_hp",
+     "kind": "more",
+     "per_rank": 2.0,
+     "filter": {
+      "rune": "golem"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": -0.6,
+     "filter": {
+      "rune": "golem"
+     }
+    }
+   ],
+   "arm": "golem"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "STONE_M",
+  "name_en": "Stone",
+  "name_tr": "Taş",
+  "desc_en": "Unlocks the Stone rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Taş rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "stone"
+   },
+   "arm": "stone"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "STONE_K1",
+  "name_en": "Shred Potency",
+  "name_tr": "Aşındırma Gücü",
+  "desc_en": "Shred strength +8⁠%.",
+  "desc_tr": "Aşındırma gücü +⁠%⁠8.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_shred_potency",
+     "kind": "inc",
+     "per_rank": 0.08,
+     "filter": {
+      "status": "shred"
+     }
+    }
+   ],
+   "arm": "stone"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "STONE_K2",
+  "name_en": "Stone Fragments",
+  "name_tr": "Taş Kaya Parçası",
+  "desc_en": "Stone hits throw +1 more fragment.",
+  "desc_tr": "Taş isabeti +1 kaya parçası saçar.",
+  "data": {
+   "kind": "small",
+   "ranks": 2,
+   "effects": [
+    {
+     "stat": "v3_stone_fragments_add",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "rune": "stone"
+     }
+    }
+   ],
+   "arm": "stone"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "STONE_N1",
+  "name_en": "Fracture Line",
+  "name_tr": "Çatlak Hat",
+  "desc_en": "Cracks open between Shredded enemies, hitting for half.",
+  "desc_tr": "Aşınmış düşmanlar arasında çatlak açılır; isabetin yarısı kadar vurur.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_stone_fracture_arc",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "stone"
+     },
+     "params": {
+      "hit_mult": 0.5
+     }
+    }
+   ],
+   "arm": "stone"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "STONE_KEY",
+  "name_en": "Granite",
+  "name_tr": "Granit",
+  "desc_en": "Stone hits Stun for 0.4 s; stone towers attack ×0.7 as fast.",
+  "desc_tr": "Taş isabeti 0,4 sn Sersemletir; taş kulesinin saldırı hızı ×0,7.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_stone_hit_stun",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "stone"
+     },
+     "params": {
+      "stun_s": 0.4
+     }
+    },
+    {
+     "stat": "attack_speed",
+     "kind": "more",
+     "per_rank": -0.3,
+     "filter": {
+      "rune": "stone"
+     }
+    }
+   ],
+   "arm": "stone"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "HIVE_M",
+  "name_en": "Hive",
+  "name_tr": "Kovan",
+  "desc_en": "Unlocks the Hive rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Kovan rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "hive"
+   },
+   "arm": "hive"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "HIVE_K1",
+  "name_en": "Hive Damage",
+  "name_tr": "Kovan Hasarı",
+  "desc_en": "Hive runes' damage +6⁠%.",
+  "desc_tr": "Kovan rünlerinin hasarı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "hive"
+     }
+    }
+   ],
+   "arm": "hive"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "HIVE_K2",
+  "name_en": "Hive Beetles",
+  "name_tr": "Kovan Böcek",
+  "desc_en": "Hives release +1 more beetle.",
+  "desc_tr": "Kovan +1 böcek daha çıkarır.",
+  "data": {
+   "kind": "small",
+   "ranks": 2,
+   "effects": [
+    {
+     "stat": "v3_hive_beetles_add",
+     "kind": "flat",
+     "per_rank": 1,
+     "filter": {
+      "rune": "hive"
+     }
+    }
+   ],
+   "arm": "hive"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "HIVE_N1",
+  "name_en": "Swarm Focus",
+  "name_tr": "Sürü Odağı",
+  "desc_en": "Beetles focus one target and deal ×1.3 damage.",
+  "desc_tr": "Böcekler aynı hedefe saldırır ve ×1,3 hasar verir.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_hive_swarm_focus",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "hive"
+     },
+     "params": {
+      "dmg_mult": 1.3
+     }
+    }
+   ],
+   "arm": "hive"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "HIVE_KEY",
+  "name_en": "Mother Hive",
+  "name_tr": "Ana Kovan",
+  "desc_en": "Hives release one giant beetle: HP and bite ×4.",
+  "desc_tr": "Kovan tek bir dev böcek çıkarır: canı ve ısırığı ×4.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_hive_giant_beetle",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "hive"
+     },
+     "params": {
+      "count": 1,
+      "hp_mult": 4.0,
+      "dmg_mult": 4.0
+     }
+    }
+   ],
+   "arm": "hive"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "WIND_M",
+  "name_en": "Wind",
+  "name_tr": "Rüzgâr",
+  "desc_en": "Unlocks the Wind rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Rüzgâr rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "wind"
+   },
+   "arm": "wind"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "WIND_K1",
+  "name_en": "Wind Gather Radius",
+  "name_tr": "Rüzgâr Toplama Yarıçapı",
+  "desc_en": "Wind runes' gather radius +6⁠%.",
+  "desc_tr": "Rüzgâr rünlerinin toplama yarıçapı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "v3_wind_gather_radius",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "wind"
+     }
+    }
+   ],
+   "arm": "wind"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "WIND_K2",
+  "name_en": "Wind Damage",
+  "name_tr": "Rüzgâr Hasarı",
+  "desc_en": "Wind runes' damage +6⁠%.",
+  "desc_tr": "Rüzgâr rünlerinin hasarı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "wind"
+     }
+    }
+   ],
+   "arm": "wind"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "WIND_N1",
+  "name_en": "Wind Tunnel",
+  "name_tr": "Rüzgâr Tüneli",
+  "desc_en": "Enemies gathered by wind count as Wet for 1 s.",
+  "desc_tr": "Rüzgârın topladığı düşmanlar 1 sn Islak sayılır.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_wind_gather_wet",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "wind"
+     },
+     "params": {
+      "wet_s": 1.0
+     }
+    }
+   ],
+   "arm": "wind"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "WIND_KEY",
+  "name_en": "Tornado",
+  "name_tr": "Hortum",
+  "desc_en": "Gather strength ×2; wind damage ×0.5.",
+  "desc_tr": "Toplama gücü ×2; rüzgâr hasarı ×0,5.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_wind_gather_strength",
+     "kind": "more",
+     "per_rank": 1.0,
+     "filter": {
+      "rune": "wind"
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": -0.5,
+     "filter": {
+      "rune": "wind"
+     }
+    }
+   ],
+   "arm": "wind"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "MANA_M",
+  "name_en": "Mana",
+  "name_tr": "Mana",
+  "desc_en": "Unlocks the Mana rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Mana rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "mana"
+   },
+   "arm": "mana"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "MANA_K1",
+  "name_en": "Mana Income",
+  "name_tr": "Mana Geliri",
+  "desc_en": "Mana income +8⁠%.",
+  "desc_tr": "Mana geliri +⁠%⁠8.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "mana_income",
+     "kind": "inc",
+     "per_rank": 0.08
+    }
+   ],
+   "arm": "mana"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "MANA_K2",
+  "name_en": "Mana Damage",
+  "name_tr": "Mana Hasarı",
+  "desc_en": "Mana runes' damage +6⁠%.",
+  "desc_tr": "Mana rünlerinin hasarı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "mana"
+     }
+    }
+   ],
+   "arm": "mana"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "MANA_N1",
+  "name_en": "Crystallise",
+  "name_tr": "Kristalleşme",
+  "desc_en": "+3 mana when a Mana Marked enemy dies.",
+  "desc_tr": "Mana İşareti taşıyan düşman ölünce +3 mana.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_mana_mark_kill_bonus",
+     "kind": "flat",
+     "per_rank": 3,
+     "filter": {
+      "status": "mana_mark"
+     }
+    }
+   ],
+   "arm": "mana"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "MANA_KEY",
+  "name_en": "Mana Storm",
+  "name_tr": "Mana Fırtınası",
+  "desc_en": "Mana runes spend 5 mana per hit and deal ×2 damage.",
+  "desc_tr": "Mana rünü her vuruşta 5 mana harcar ve ×2 hasar verir.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_mana_storm_spend",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "mana"
+     },
+     "params": {
+      "mana_per_hit": 5
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "per_rank": 1.0,
+     "filter": {
+      "rune": "mana"
+     }
+    }
+   ],
+   "arm": "mana"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "LIGHT_M",
+  "name_en": "Light",
+  "name_tr": "Işık",
+  "desc_en": "Unlocks the Light rune: sold at the stall, usable in crafting.",
+  "desc_tr": "Işık rünü açılır: tezgâhta satılır, zanaatta kullanılır.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "rune_family",
+    "value": "light"
+   },
+   "arm": "light"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "LIGHT_K1",
+  "name_en": "Light Damage",
+  "name_tr": "Işık Hasarı",
+  "desc_en": "Light runes' damage +6⁠%.",
+  "desc_tr": "Işık rünlerinin hasarı +⁠%⁠6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "per_rank": 0.06,
+     "filter": {
+      "rune": "light"
+     }
+    }
+   ],
+   "arm": "light"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "LIGHT_K2",
+  "name_en": "Blind Status Duration",
+  "name_tr": "Kamaşma Durum Süresi",
+  "desc_en": "Blind duration +10⁠%.",
+  "desc_tr": "Kamaşma süresi +⁠%⁠10.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "per_rank": 0.1,
+     "filter": {
+      "status": "blind"
+     }
+    }
+   ],
+   "arm": "light"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "LIGHT_N1",
+  "name_en": "Prism",
+  "name_tr": "Prizma",
+  "desc_en": "Every 4th attack the beam splits into 3.",
+  "desc_tr": "Işın her 4. saldırıda 3 ışına bölünür.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_light_prism_split",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "light"
+     },
+     "params": {
+      "every": 4,
+      "beams": 3
+     }
+    }
+   ],
+   "arm": "light"
+  }
+ },
+ {
+  "group": "faith_rune_outer",
+  "id": "LIGHT_KEY",
+  "name_en": "Sun Spear",
+  "name_tr": "Güneş Mızrağı",
+  "desc_en": "The beam pierces endlessly through one line; no more Blind.",
+  "desc_tr": "Işın tek hedefi sonsuz deler; Kamaşma kalkar.",
+  "data": {
+   "kind": "keystone",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_light_infinite_pierce",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "rune": "light"
+     },
+     "params": {
+      "disable_blind": true
+     }
+    }
+   ],
+   "arm": "light"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCHANT_ROOT",
+  "name_en": "Merchants",
+  "name_tr": "Tüccarlar",
+  "desc_en": "The Tower Merchant can visit on maps.",
+  "desc_tr": "Kule Tüccarı haritalarda gelebilir.",
+  "data": {
+   "kind": "root",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "tower_merchant"
+   },
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_K1",
+  "name_en": "Castle Lodging",
+  "name_tr": "Kale Konağı",
+  "desc_en": "+1 merchant can live in the castle.",
+  "desc_tr": "Kaleye +1 tüccar yerleşebilir.",
+  "data": {
+   "kind": "small",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "resident_capacity",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_M1",
+  "name_en": "Rune Merchant",
+  "name_tr": "Rün Tüccarı",
+  "desc_en": "The Rune Merchant can visit on maps.",
+  "desc_tr": "Rün Tüccarı haritalarda gelebilir.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "rune_merchant"
+   },
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_K2",
+  "name_en": "Invitation",
+  "name_tr": "Kaleye Davet",
+  "desc_en": "Adding a merchant to the castle costs −5%.",
+  "desc_tr": "Tüccarı kaleye ekleme fiyatı −⁠%⁠5.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "trade_open_price",
+     "kind": "inc",
+     "per_rank": -0.05
+    }
+   ],
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_M2",
+  "name_en": "Packer",
+  "name_tr": "Paketçi",
+  "desc_en": "The Packer travelling merchant can visit.",
+  "desc_tr": "Paketçi gezgin tüccarı haritalarda gelebilir.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "packer"
+   },
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_K3",
+  "name_en": "Champion Chest",
+  "name_tr": "Şampiyon Sandığı",
+  "desc_en": "Champions leave +1 chest.",
+  "desc_tr": "Şampiyonlar +1 sandık bırakır.",
+  "data": {
+   "kind": "small",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "showcase_extra",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_K4",
+  "name_en": "Castle Lodging",
+  "name_tr": "Kale Konağı",
+  "desc_en": "+1 merchant can live in the castle.",
+  "desc_tr": "Kaleye +1 tüccar yerleşebilir.",
+  "data": {
+   "kind": "small",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "resident_capacity",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_M3",
+  "name_en": "Money Changer",
+  "name_tr": "Dövizci",
+  "desc_en": "The Money Changer can visit on maps.",
+  "desc_tr": "Dövizci haritalarda gelebilir.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "money_changer"
+   },
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_N1",
+  "name_en": "Old Friend",
+  "name_tr": "Eski Dost",
+  "desc_en": "One more travelling merchant comes every map.",
+  "desc_tr": "Her haritada bir gezgin tüccar daha gelir.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "extra_merchant",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_K5",
+  "name_en": "Prices",
+  "name_tr": "Fiyatlar",
+  "desc_en": "All merchant prices −2⁠%.",
+  "desc_tr": "Bütün tüccar fiyatları −⁠%⁠2.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "shop_price",
+     "kind": "inc",
+     "per_rank": -0.02
+    }
+   ],
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_K6",
+  "name_en": "Castle Lodging",
+  "name_tr": "Kale Konağı",
+  "desc_en": "+1 merchant can live in the castle.",
+  "desc_tr": "Kaleye +1 tüccar yerleşebilir.",
+  "data": {
+   "kind": "small",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "resident_capacity",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TOWER_ROOT",
+  "name_en": "Towers",
+  "name_tr": "Kuleler",
+  "desc_en": "Unlocks towers: Sentinel, Hunter.",
+  "desc_tr": "Açılan kuleler: Nöbetçi, Avcı.",
+  "data": {
+   "kind": "root",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body_group",
+    "value": [
+     "sentinel",
+     "hunter"
+    ]
+   },
+   "arm": "tower_root"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_MARK_K1",
+  "name_en": "Crit Chance",
+  "name_tr": "Kritik Şansı",
+  "desc_en": "Marksman towers (Hunter, Piercer, Executioner) crit chance +1⁠%.",
+  "desc_tr": "Nişancı kuleleri (Avcı, Delici, Cellat) kritik şansı +⁠%⁠1.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "crit_chance",
+     "kind": "flat",
+     "per_rank": 0.01,
+     "filter": {
+      "body": [
+       "hunter",
+       "piercer",
+       "executioner"
+      ]
+     }
+    }
+   ],
+   "arm": "tw_marksman"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_MARK_M1",
+  "name_en": "Piercer",
+  "name_tr": "Delici",
+  "desc_en": "Unlocks the Piercer tower: it appears at the stall and merchants.",
+  "desc_tr": "Delici kulesi açılır: tezgâhta ve tüccarlarda çıkar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "piercer"
+   },
+   "arm": "tw_marksman"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_MARK_K2",
+  "name_en": "Crit Damage",
+  "name_tr": "Kritik Hasarı",
+  "desc_en": "Marksman towers (Hunter, Piercer, Executioner) crit damage +5⁠%.",
+  "desc_tr": "Nişancı kuleleri (Avcı, Delici, Cellat) kritik hasarı +⁠%⁠5.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "crit_mult",
+     "kind": "flat",
+     "per_rank": 0.05,
+     "filter": {
+      "body": [
+       "hunter",
+       "piercer",
+       "executioner"
+      ]
+     }
+    }
+   ],
+   "arm": "tw_marksman"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_MARK_N1",
+  "name_en": "The Hunt",
+  "name_tr": "Avlanma",
+  "desc_en": "Marksman crits mark the target for 2 s; marked enemies take ×1.15 damage.",
+  "desc_tr": "Nişancı kulelerinin kritik isabeti hedefi 2 sn işaretler; işaretliye ×1,15 hasar.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_crit_hunt_mark",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "body": [
+       "hunter",
+       "piercer",
+       "executioner"
+      ]
+     },
+     "params": {
+      "dur_s": 2.0,
+      "dmg_mult": 1.15
+     }
+    }
+   ],
+   "arm": "tw_marksman"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_MARK_M2",
+  "name_en": "Executioner",
+  "name_tr": "Cellat",
+  "desc_en": "Unlocks the Executioner tower: it appears at the stall and merchants.",
+  "desc_tr": "Cellat kulesi açılır: tezgâhta ve tüccarlarda çıkar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "executioner"
+   },
+   "arm": "tw_marksman"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_MULTI_K1",
+  "name_en": "Attack Speed",
+  "name_tr": "Saldırı Hızı",
+  "desc_en": "Multi-shot towers (Ricochet, Prism, Current) attack speed +1.6⁠%.",
+  "desc_tr": "Çoklu atış kuleleri (Sekme, Prizma, Akım) saldırı hızı +⁠%⁠1,6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "attack_speed",
+     "kind": "inc",
+     "per_rank": 0.016,
+     "filter": {
+      "body": [
+       "ricochet",
+       "prism",
+       "current"
+      ]
+     }
+    }
+   ],
+   "arm": "tw_multi"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_MULTI_M1",
+  "name_en": "Ricochet",
+  "name_tr": "Sekme Gövdesi",
+  "desc_en": "Unlocks the Ricochet tower: it appears at the stall and merchants.",
+  "desc_tr": "Sekme kulesi açılır: tezgâhta ve tüccarlarda çıkar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "ricochet"
+   },
+   "arm": "tw_multi"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_MULTI_M2",
+  "name_en": "Prism",
+  "name_tr": "Prizma Gövdesi",
+  "desc_en": "Unlocks the Prism tower: it appears at the stall and merchants.",
+  "desc_tr": "Prizma kulesi açılır: tezgâhta ve tüccarlarda çıkar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "prism"
+   },
+   "arm": "tw_multi"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_MULTI_K2",
+  "name_en": "Attack Speed",
+  "name_tr": "Saldırı Hızı",
+  "desc_en": "Multi-shot towers (Ricochet, Prism, Current) attack speed +1.6⁠%.",
+  "desc_tr": "Çoklu atış kuleleri (Sekme, Prizma, Akım) saldırı hızı +⁠%⁠1,6.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "attack_speed",
+     "kind": "inc",
+     "per_rank": 0.016,
+     "filter": {
+      "body": [
+       "ricochet",
+       "prism",
+       "current"
+      ]
+     }
+    }
+   ],
+   "arm": "tw_multi"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_MULTI_M3",
+  "name_en": "Current",
+  "name_tr": "Akım",
+  "desc_en": "Unlocks the Current tower: it appears at the stall and merchants.",
+  "desc_tr": "Akım kulesi açılır: tezgâhta ve tüccarlarda çıkar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "current"
+   },
+   "arm": "tw_multi"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_MULTI_N1",
+  "name_en": "Flow",
+  "name_tr": "Akış",
+  "desc_en": "Multi-shot towers gain 5% speed per hit chain (up to 5 times).",
+  "desc_tr": "Çoklu atış kuleleri her isabet zincirinde %5 hızlanır (en çok 5 kez).",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_multi_flow_haste",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "body": [
+       "ricochet",
+       "prism",
+       "current"
+      ]
+     },
+     "params": {
+      "per_stack": 0.05,
+      "max_stacks": 5
+     }
+    }
+   ],
+   "arm": "tw_multi"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SIEGE_K1",
+  "name_en": "Rune Power",
+  "name_tr": "Rün Gücü",
+  "desc_en": "Siege towers (Sentinel, Bell, Trapper, Resonance) rune power +2⁠%.",
+  "desc_tr": "Kuşatma kuleleri (Nöbetçi, Çan, Kapan, Rezonans) rün gücü +⁠%⁠2.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "rune_power",
+     "kind": "inc",
+     "per_rank": 0.02,
+     "filter": {
+      "body": [
+       "sentinel",
+       "bell",
+       "trapper",
+       "resonance"
+      ]
+     }
+    }
+   ],
+   "arm": "tw_siege"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SIEGE_M1",
+  "name_en": "Bell",
+  "name_tr": "Çan",
+  "desc_en": "Unlocks the Bell tower: it appears at the stall and merchants.",
+  "desc_tr": "Çan kulesi açılır: tezgâhta ve tüccarlarda çıkar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "bell"
+   },
+   "arm": "tw_siege"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SIEGE_M2",
+  "name_en": "Trapper",
+  "name_tr": "Kapan",
+  "desc_en": "Unlocks the Trapper tower: it appears at the stall and merchants.",
+  "desc_tr": "Kapan kulesi açılır: tezgâhta ve tüccarlarda çıkar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "trapper"
+   },
+   "arm": "tw_siege"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SIEGE_K2",
+  "name_en": "Rune Power",
+  "name_tr": "Rün Gücü",
+  "desc_en": "Siege towers (Sentinel, Bell, Trapper, Resonance) rune power +2⁠%.",
+  "desc_tr": "Kuşatma kuleleri (Nöbetçi, Çan, Kapan, Rezonans) rün gücü +⁠%⁠2.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "rune_power",
+     "kind": "inc",
+     "per_rank": 0.02,
+     "filter": {
+      "body": [
+       "sentinel",
+       "bell",
+       "trapper",
+       "resonance"
+      ]
+     }
+    }
+   ],
+   "arm": "tw_siege"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SIEGE_M3",
+  "name_en": "Resonance",
+  "name_tr": "Rezonans",
+  "desc_en": "Unlocks the Resonance tower: it appears at the stall and merchants.",
+  "desc_tr": "Rezonans kulesi açılır: tezgâhta ve tüccarlarda çıkar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "resonance"
+   },
+   "arm": "tw_siege"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SIEGE_N1",
+  "name_en": "Tremor",
+  "name_tr": "Yer Sarsıntısı",
+  "desc_en": "Siege tower hits Slow for 0.3 s.",
+  "desc_tr": "Kuşatma kulelerinin isabeti 0,3 sn Yavaşlatır.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_siege_tremor_slow",
+     "kind": "flag",
+     "per_rank": 1,
+     "filter": {
+      "body": [
+       "sentinel",
+       "bell",
+       "trapper",
+       "resonance"
+      ]
+     },
+     "params": {
+      "dur_s": 0.3
+     }
+    }
+   ],
+   "arm": "tw_siege"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SPEC_K1",
+  "name_en": "Range",
+  "name_tr": "Menzil",
+  "desc_en": "Special towers (Marker, Rhythm, Harvest, Disruptor) range +0.5.",
+  "desc_tr": "Özel kuleler (İşaretçi, Ritim, Hasat, Bozucu) menzili +0,5.",
+  "data": {
+   "kind": "small",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "range",
+     "kind": "flat",
+     "per_rank": 0.5,
+     "filter": {
+      "body": [
+       "marker",
+       "rhythm",
+       "harvest",
+       "disruptor"
+      ]
+     }
+    }
+   ],
+   "arm": "tw_special"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SPEC_M1",
+  "name_en": "Marker",
+  "name_tr": "İşaretçi",
+  "desc_en": "Unlocks the Marker tower: it appears at the stall and merchants.",
+  "desc_tr": "İşaretçi kulesi açılır: tezgâhta ve tüccarlarda çıkar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "marker"
+   },
+   "arm": "tw_special"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SPEC_M2",
+  "name_en": "Rhythm",
+  "name_tr": "Ritim",
+  "desc_en": "Unlocks the Rhythm tower: it appears at the stall and merchants.",
+  "desc_tr": "Ritim kulesi açılır: tezgâhta ve tüccarlarda çıkar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "rhythm"
+   },
+   "arm": "tw_special"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SPEC_K2",
+  "name_en": "Rune Power",
+  "name_tr": "Rün Gücü",
+  "desc_en": "Special towers (Marker, Rhythm, Harvest, Disruptor) rune power +2⁠%.",
+  "desc_tr": "Özel kuleler (İşaretçi, Ritim, Hasat, Bozucu) rün gücü +⁠%⁠2.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "rune_power",
+     "kind": "inc",
+     "per_rank": 0.02,
+     "filter": {
+      "body": [
+       "marker",
+       "rhythm",
+       "harvest",
+       "disruptor"
+      ]
+     }
+    }
+   ],
+   "arm": "tw_special"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SPEC_M3",
+  "name_en": "Harvest",
+  "name_tr": "Hasat",
+  "desc_en": "Unlocks the Harvest tower: it appears at the stall and merchants.",
+  "desc_tr": "Hasat kulesi açılır: tezgâhta ve tüccarlarda çıkar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "harvest"
+   },
+   "arm": "tw_special"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SPEC_M4",
+  "name_en": "Disruptor",
+  "name_tr": "Bozucu",
+  "desc_en": "Unlocks the Disruptor tower: it appears at the stall and merchants.",
+  "desc_tr": "Bozucu kulesi açılır: tezgâhta ve tüccarlarda çıkar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body",
+    "value": "disruptor"
+   },
+   "arm": "tw_special"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SUP_M1",
+  "name_en": "Basic Supports",
+  "name_tr": "Temel Destekler",
+  "desc_en": "Unlocks towers: Core, Pulse.",
+  "desc_tr": "Açılan kuleler: Çekirdek, Nabız.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body_group",
+    "value": [
+     "support_core",
+     "support_pulse"
+    ]
+   },
+   "arm": "tw_support"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SUP_K1",
+  "name_en": "Support Potency",
+  "name_tr": "Destek Gücü",
+  "desc_en": "Support tower potency +2⁠%.",
+  "desc_tr": "Destek kulelerinin gücü +⁠%⁠2.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "support_potency",
+     "kind": "inc",
+     "per_rank": 0.02
+    }
+   ],
+   "arm": "tw_support"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SUP_M2",
+  "name_en": "Area Supports",
+  "name_tr": "Alan Destekleri",
+  "desc_en": "Unlocks towers: Horizon, Lodestone, Ring Seal.",
+  "desc_tr": "Açılan kuleler: Ufuk, Yön Taşı, Çember Mührü.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body_group",
+    "value": [
+     "support_horizon",
+     "support_director",
+     "support_annulus"
+    ]
+   },
+   "arm": "tw_support"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SUP_K2",
+  "name_en": "Support Potency",
+  "name_tr": "Destek Gücü",
+  "desc_en": "Support tower potency +2⁠%.",
+  "desc_tr": "Destek kulelerinin gücü +⁠%⁠2.",
+  "data": {
+   "kind": "small",
+   "ranks": 5,
+   "effects": [
+    {
+     "stat": "support_potency",
+     "kind": "inc",
+     "per_rank": 0.02
+    }
+   ],
+   "arm": "tw_support"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SUP_M3",
+  "name_en": "Accumulation",
+  "name_tr": "Birikim",
+  "desc_en": "Unlocks towers: Accumulator, Field Resonator, Twins.",
+  "desc_tr": "Açılan kuleler: Biriktirici, Alan Rezonatörü, İkiz.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body_group",
+    "value": [
+     "support_accumulator",
+     "support_resonator",
+     "support_twins"
+    ]
+   },
+   "arm": "tw_support"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SUP_N1",
+  "name_en": "Bond",
+  "name_tr": "Bağ",
+  "desc_en": "An attacker fed by two Support towers deals ×1.15 damage.",
+  "desc_tr": "İki Destek kulesi aynı saldırganı besliyorsa o saldırgan ×1,15 hasar verir.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_support_dual_bond",
+     "kind": "flag",
+     "per_rank": 1,
+     "params": {
+      "dmg_mult": 1.15
+     }
+    }
+   ],
+   "arm": "tw_support"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SUP_M4",
+  "name_en": "Mastery",
+  "name_tr": "Ustalık",
+  "desc_en": "Unlocks towers: Crossing, Tracker, Weaver.",
+  "desc_tr": "Açılan kuleler: Kavşak, İz Sürücü, Bağ Dokuyucu.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body_group",
+    "value": [
+     "support_crossing",
+     "support_tracker",
+     "support_weaver"
+    ]
+   },
+   "arm": "tw_support"
+  }
+ },
+ {
+  "group": "faith_tower",
+  "id": "TW_SUP_M5",
+  "name_en": "Legendary Supports",
+  "name_tr": "Efsane Destekler",
+  "desc_en": "Unlocks towers: Threshold, Sacrifice Monolith, Constellation.",
+  "desc_tr": "Açılan kuleler: Eşik, Fedakârlık Monoliti, Takımyıldız.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "body_group",
+    "value": [
+     "support_threshold",
+     "support_sacrifice",
+     "support_constellation"
+    ]
+   },
+   "arm": "tw_support"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EVENT_ROOT",
+  "name_en": "Events & Map",
+  "name_tr": "Olaylar ve Harita",
+  "desc_en": "Can appear on maps: rune spring, mana crystal.",
+  "desc_tr": "Haritalarda çıkabilir: rün pınarı, mana kristali.",
+  "data": {
+   "kind": "root",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "map_element",
+    "value": [
+     "rune_spring",
+     "mana_crystal"
+    ]
+   },
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_K1",
+  "name_en": "Start Mana",
+  "name_tr": "Başlangıç Manası",
+  "desc_en": "Start every run with +25 mana.",
+  "desc_tr": "Her koşuya +25 mana fazla başlarsın.",
+  "data": {
+   "kind": "small",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_start_mana",
+     "kind": "flat",
+     "per_rank": 25
+    }
+   ],
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_K2",
+  "name_en": "Castle HP",
+  "name_tr": "Kale Canı",
+  "desc_en": "The castle starts every run with +1 HP.",
+  "desc_tr": "Kale her koşuya +1 canla fazla başlar.",
+  "data": {
+   "kind": "small",
+   "ranks": 2,
+   "effects": [
+    {
+     "stat": "v3_castle_max_hp",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_M1",
+  "name_en": "Old Foundation & Rock Ridge",
+  "name_tr": "Eski Temel ve Kaya Sırtı",
+  "desc_en": "Can appear on maps: old foundation, rock ridge.",
+  "desc_tr": "Haritalarda çıkabilir: eski temel, kaya sırtı.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "map_element",
+    "value": [
+     "old_foundation",
+     "rock_ridge"
+    ]
+   },
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_K3",
+  "name_en": "Start Stones",
+  "name_tr": "Başlangıç Taşı",
+  "desc_en": "Start every run with +2 stones.",
+  "desc_tr": "Her koşuya +2 taş fazla başlarsın.",
+  "data": {
+   "kind": "small",
+   "ranks": 2,
+   "effects": [
+    {
+     "stat": "v3_start_stones",
+     "kind": "flat",
+     "per_rank": 2
+    }
+   ],
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_M2",
+  "name_en": "Temple Events",
+  "name_tr": "Tapınak Olayları",
+  "desc_en": "Temple letters start to arrive.",
+  "desc_tr": "Tapınak mektupları gelmeye başlar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "event_group",
+    "value": "temple"
+   },
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_K4",
+  "name_en": "Event Choice",
+  "name_tr": "Olay Seçeneği",
+  "desc_en": "+1 extra choice in castle letters: gather resources.",
+  "desc_tr": "Kale mektuplarında +1 ek seçenek: kaynak topla.",
+  "data": {
+   "kind": "small",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_event_extra_choice",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_M3",
+  "name_en": "Gate & Current Stone",
+  "name_tr": "Geçit ve Akım Taşı",
+  "desc_en": "Can appear on maps: gate, current stone.",
+  "desc_tr": "Haritalarda çıkabilir: geçit, akım taşı.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "map_element",
+    "value": [
+     "gate",
+     "current_stone"
+    ]
+   },
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_K5",
+  "name_en": "Start Mana",
+  "name_tr": "Başlangıç Manası",
+  "desc_en": "Start every run with +25 mana.",
+  "desc_tr": "Her koşuya +25 mana fazla başlarsın.",
+  "data": {
+   "kind": "small",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_start_mana",
+     "kind": "flat",
+     "per_rank": 25
+    }
+   ],
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_M4",
+  "name_en": "Mine & Blood Events",
+  "name_tr": "Maden ve Kan Olayları",
+  "desc_en": "Mine and Blood letters start to arrive.",
+  "desc_tr": "Maden ve Kan mektupları gelmeye başlar.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "event_group",
+    "value": [
+     "mine",
+     "blood"
+    ]
+   },
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_N1",
+  "name_en": "Seer",
+  "name_tr": "Kâhin",
+  "desc_en": "One more card in the champion's artifact offer.",
+  "desc_tr": "Şampiyonun eser teklifinde 1 kart daha.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_champion_artifact_choices",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_M5",
+  "name_en": "Elemental Terrain",
+  "name_tr": "Elemental Araziler",
+  "desc_en": "Can appear on maps: ash ground, elemental terrain.",
+  "desc_tr": "Haritalarda çıkabilir: kül toprağı, elemental araziler.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "map_element",
+    "value": [
+     "ash_ground",
+     "elemental_terrain"
+    ]
+   },
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_K6",
+  "name_en": "Castle HP",
+  "name_tr": "Kale Canı",
+  "desc_en": "The castle starts every run with +1 HP.",
+  "desc_tr": "Kale her koşuya +1 canla fazla başlar.",
+  "data": {
+   "kind": "small",
+   "ranks": 2,
+   "effects": [
+    {
+     "stat": "v3_castle_max_hp",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_K7",
+  "name_en": "Start Artifact Reroll",
+  "name_tr": "Başlangıç Eseri Yenileme",
+  "desc_en": "+1 reroll at the starting-artifact pick.",
+  "desc_tr": "Başlangıç eseri seçiminde +1 yenileme.",
+  "data": {
+   "kind": "small",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_start_artifact_rerolls",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_event",
+  "id": "EV_N2",
+  "name_en": "Height Lore",
+  "name_tr": "Yükseklik Bilgisi",
+  "desc_en": "Towers on high ground gain +1 range.",
+  "desc_tr": "Yükseltideki kuleler +1 menzil kazanır.",
+  "data": {
+   "kind": "notable",
+   "ranks": 1,
+   "effects": [
+    {
+     "stat": "v3_high_ground_range",
+     "kind": "flat",
+     "per_rank": 1
+    }
+   ],
+   "arm": "event"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_M4",
+  "name_en": "Gambler",
+  "name_tr": "Kumarbaz",
+  "desc_en": "The Gambler can visit on maps.",
+  "desc_tr": "Kumarbaz haritalarda gelebilir.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "gambler"
+   },
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_M5",
+  "name_en": "Priest",
+  "name_tr": "Rahip",
+  "desc_en": "The Priest can visit on maps.",
+  "desc_tr": "Rahip haritalarda gelebilir.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "priest"
+   },
+   "arm": "merchant"
+  }
+ },
+ {
+  "group": "faith_merchant",
+  "id": "MERCH_M6",
+  "name_en": "Blacksmith",
+  "name_tr": "Demirci",
+  "desc_en": "The Blacksmith can visit on maps.",
+  "desc_tr": "Demirci haritalarda gelebilir.",
+  "data": {
+   "kind": "mechanic",
+   "ranks": 1,
+   "effects": [],
+   "unlock": {
+    "type": "merchant",
+    "value": "blacksmith"
+   },
+   "arm": "merchant"
+  }
+ }
+]

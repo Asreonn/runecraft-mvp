@@ -1,0 +1,611 @@
+{
+ "accepted": [
+  {
+   "id": "ui.artifact_C01_desc",
+   "old": {
+    "en": "Claim one supply per map: {mana} mana, {stones} Mana Stones, or a random G{rune_grade} rune.",
+    "tr": "Her haritada bir ikmal seç: {mana} mana, {stones} mana taşı veya rastgele bir G{rune_grade} rün."
+   },
+   "new": {
+    "en": "Take one supply on each map: {mana} mana, {stones} Mana Stones or a random G{rune_grade} rune.",
+    "tr": "Her haritada bir ikmal seç: {mana} mana, {stones} mana taşı ya da rastgele bir G{rune_grade} rün."
+   }
+  },
+  {
+   "id": "ui.artifact_C01_short",
+   "old": {
+    "en": "One supply choice per map",
+    "tr": "Harita başına bir erzak seçimi"
+   },
+   "new": {
+    "en": "One supply choice per map",
+    "tr": "Her haritada tek ikmal seçimi"
+   }
+  },
+  {
+   "id": "ui.artifact_C02_desc",
+   "old": {
+    "en": "Shop runes, tower purchases and merchant stock cost {merchant_discount_pct}% less, rounded to the nearest mana with a minimum of {min_price}. The Artifact Keeper is excluded.",
+    "tr": "Dükkândaki rünler, kule alımları ve tüccar ürünleri %{merchant_discount_pct} ucuzlar ve fiyat en yakın tam manaya yuvarlanır, en az {min_price} mana olur. Eser Bekçisi bu indirimin dışındadır."
+   },
+   "new": {
+    "en": "Runes in the shop, tower purchases and merchant stock cost {merchant_discount_pct}% less, with prices rounded to the nearest mana and never below {min_price}. The Artifact Keeper is excluded from this discount.",
+    "tr": "Dükkândaki rünler, kule alımları ve tüccar ürünleri %{merchant_discount_pct} daha ucuzlar. Fiyatlar en yakın tam manaya yuvarlanır ve {min_price} mananın altına inmez; Eser Bekçisi bu indirimin dışındadır."
+   }
+  },
+  {
+   "id": "ui.artifact_C02_desc_roads",
+   "old": {
+    "en": "Traveling merchants' stock costs {traveling_discount_pct}% less (minimum {min_price}) and they stay {traveling_waves_add} wave longer. Castle shop prices are unchanged.",
+    "tr": "Gezgin tüccarların ürünleri %{traveling_discount_pct} ucuzlar (en az {min_price}) ve {traveling_waves_add} dalga daha uzun kalırlar. Kale dükkânının fiyatları değişmez."
+   },
+   "new": {
+    "en": "Travelling merchants' stock costs {traveling_discount_pct}% less, never below {min_price}, and they stay {traveling_waves_add} wave longer. Castle shop prices do not change.",
+    "tr": "Gezgin tüccarların ürünleri %{traveling_discount_pct} daha ucuzlar; fiyatlar en az {min_price} mana olur ve tüccarlar {traveling_waves_add} dalga daha kalır. Kale dükkânının fiyatları değişmez."
+   }
+  },
+  {
+   "id": "ui.artifact_C02_short",
+   "old": {
+    "en": "{merchant_discount_pct}% off shop and merchant prices",
+    "tr": "Dükkân ve tüccar fiyatlarında %{merchant_discount_pct} indirim"
+   },
+   "new": {
+    "en": "{merchant_discount_pct}% off shop and merchant prices",
+    "tr": "Dükkân ve tüccarda %{merchant_discount_pct} indirim"
+   }
+  },
+  {
+   "id": "ui.artifact_C03_desc",
+   "old": {
+    "en": "The first tower built on each map attacks ×{attack_speed_mult} as fast while this relic is held, provided it was held when the tower was built. Selling the tower ends the bonus for that map.",
+    "tr": "Her haritada ilk kule inşa edilirken eser eldeyse kule, eser elde kaldığı sürece ×{attack_speed_mult} saldırı hızı kazanır. Kule satılırsa o haritadaki bonus sona erer."
+   },
+   "new": {
+    "en": "On each map, the first tower you build attacks ×{attack_speed_mult} as fast while you hold this relic, but only if you held it when you built the tower. Selling that tower ends the bonus for that map.",
+    "tr": "Her haritada kurduğun ilk kulenin saldırı hızı, eser elindeyken ×{attack_speed_mult} olur. Bu bonus için eseri kuleyi kurarken de elinde tutmuş olman gerekir; kuleyi satarsan o haritadaki bonus biter."
+   }
+  },
+  {
+   "id": "ui.artifact_C03_desc_roads",
+   "old": {
+    "en": "The first tower built beside each road while this relic is held attacks ×{roads_attack_speed_mult} as fast while the relic stays held.",
+    "tr": "Eser eldeyken her yolun yanına kurulan ilk kule, eser elde kaldıkça ×{roads_attack_speed_mult} saldırı hızı kazanır."
+   },
+   "new": {
+    "en": "While you hold this relic, the first tower you build beside each road attacks ×{roads_attack_speed_mult} as fast as long as you keep holding the relic.",
+    "tr": "Eser elindeyken her yolun yanına kurduğun ilk kule, eser elinde kaldıkça ×{roads_attack_speed_mult} saldırı hızına sahip olur."
+   }
+  },
+  {
+   "id": "ui.artifact_C03_short",
+   "old": {
+    "en": "First tower on each map attacks ×{attack_speed_mult} as fast",
+    "tr": "Haritanın ilk kulesi ×{attack_speed_mult} saldırı hızı kazanır"
+   },
+   "new": {
+    "en": "First tower on each map attacks ×{attack_speed_mult} as fast",
+    "tr": "Her haritanın ilk kulesi ×{attack_speed_mult} hızla saldırır"
+   }
+  },
+  {
+   "id": "ui.artifact_C04_desc",
+   "old": {
+    "en": "Each camp boss defeated while this relic is held pays {boss_stones} extra Mana Stones.",
+    "tr": "Eser eldeyken yenilen her kamp şampiyonu {boss_stones} ek mana taşı verir."
+   },
+   "new": {
+    "en": "While you hold this relic, each camp boss you defeat gives {boss_stones} extra Mana Stones.",
+    "tr": "Eser elindeyken yendiğin her kamp şampiyonu {boss_stones} ek mana taşı verir."
+   }
+  },
+  {
+   "id": "ui.artifact_C04_desc_roads",
+   "old": {
+    "en": "Each camp champion defeated while this relic is held pays {stones_per_attack} Mana Stones for every attack its camp had.",
+    "tr": "Eser eldeyken yenilen her kamp şampiyonu, kampının yaptığı her saldırı başına {stones_per_attack} mana taşı verir."
+   },
+   "new": {
+    "en": "While you hold this relic, each camp champion you defeat gives {stones_per_attack} Mana Stones for every attack its camp made.",
+    "tr": "Eser elindeyken yendiğin her kamp şampiyonu, kampının yaptığı her saldırı için {stones_per_attack} mana taşı verir."
+   }
+  },
+  {
+   "id": "ui.artifact_R01_desc",
+   "old": {
+    "en": "Each camp boss defeated while this relic is held adds {graft_discount_per_boss_pct} percentage points to the graft discount, up to {max_discount_pct}%. The fee is rounded to the nearest mana, with a minimum of {min_fee}.",
+    "tr": "Eser eldeyken yenilen her kamp şampiyonu aşı indirimini {graft_discount_per_boss_pct} yüzde puan artırır, indirim en çok %{max_discount_pct} olur. Ücret en yakın tam manaya yuvarlanır ve {min_fee} mananın altına düşmez."
+   },
+   "new": {
+    "en": "While you hold this relic, each camp boss you defeat adds {graft_discount_per_boss_pct} percentage points to the graft discount, up to {max_discount_pct}%. The graft fee rounds to the nearest mana and never goes below {min_fee}.",
+    "tr": "Eser elindeyken yendiğin her kamp şampiyonu, aşı indirimine {graft_discount_per_boss_pct} yüzde puan ekler; indirim en çok %{max_discount_pct} olur. Aşı ücreti en yakın tam manaya yuvarlanır ve {min_fee} mananın altına inmez."
+   }
+  },
+  {
+   "id": "ui.artifact_R02_desc",
+   "old": {
+    "en": "Timed rune statuses, Freeze and Stun last ×{status_duration_mult} as long.",
+    "tr": "Süreli rün durumları, Donma ve Sersemletme süresi {status_duration_mult} ile çarpılır."
+   },
+   "new": {
+    "en": "Rune statuses that last a set time, along with Freeze and Stun, last ×{status_duration_mult} as long.",
+    "tr": "Süreli rün durumları, Donma ve Sersemletme ×{status_duration_mult} kat daha uzun sürer."
+   }
+  },
+  {
+   "id": "ui.artifact_R03_desc",
+   "old": {
+    "en": "Copies a ground field onto up to {field_cells_add} following path tiles, excluding path currents and vortex fields. Copies made by this relic stop there, and fields made by other relics qualify only if they come from Death Garden.",
+    "tr": "Yol akımları ve girdaplar dışındaki zemin alanları yolun sonraki en çok {field_cells_add} karosuna kopyalanır. Kopyalar daha ileri yayılmaz ve başka eserlerden yalnız Ölüm Bahçesi’nin ürettiği alanlar kopyalanabilir."
+   },
+   "new": {
+    "en": "This relic copies a ground field onto up to {field_cells_add} path tiles ahead, but not path currents or vortex fields. Its copies do not spread further, and fields from other relics only qualify if Death Garden made them.",
+    "tr": "Bu eser bir zemin alanını ilerideki en çok {field_cells_add} yol karosuna kopyalar; yol akımlarını ve girdap alanlarını kopyalamaz. Eserin kopyaları daha ileri yayılmaz; başka eserlerin alanları yalnız Ölüm Bahçesi’nden geliyorsa kopyalanabilir."
+   }
+  },
+  {
+   "id": "ui.artifact_R04_desc",
+   "old": {
+    "en": "Every ground field lasts ×{field_duration_mult} as long.",
+    "tr": "Tüm zemin alanlarının süresi {field_duration_mult} ile çarpılır."
+   },
+   "new": {
+    "en": "Every ground field lasts ×{field_duration_mult} as long.",
+    "tr": "Tüm zemin alanları ×{field_duration_mult} kat daha uzun sürer."
+   }
+  },
+  {
+   "id": "ui.artifact_R05_desc",
+   "old": {
+    "en": "Tower sales refund at least {tower_sell_refund_pct}% of the lower of the original cost and current rebuild price, rounded down.",
+    "tr": "Kule satışı, ilk fiyat ile güncel yeniden inşa fiyatının düşük olanı üzerinden en az %{tower_sell_refund_pct} iade verir. İade aşağı yuvarlanır."
+   },
+   "new": {
+    "en": "When you sell a tower, you get back at least {tower_sell_refund_pct}% of the lower of its original cost and its current rebuild price. The refund rounds down.",
+    "tr": "Bir kuleyi sattığında, ilk maliyeti ile güncel yeniden inşa fiyatından düşük olanının en az %{tower_sell_refund_pct} kadarını geri alırsın. İade aşağı yuvarlanır."
+   }
+  },
+  {
+   "id": "ui.artifact_R05_short",
+   "old": {
+    "en": "Selling towers refunds at least {tower_sell_refund_pct}%",
+    "tr": "Kule satışı en az %{tower_sell_refund_pct} iade sağlar"
+   },
+   "new": {
+    "en": "Selling towers refunds at least {tower_sell_refund_pct}%",
+    "tr": "Kule satınca en az %{tower_sell_refund_pct} geri alırsın"
+   }
+  },
+  {
+   "id": "ui.artifact_R06_desc",
+   "old": {
+    "en": "The castle recovers up to {castle_heal} HP each time a camp boss is defeated.",
+    "tr": "Kamp şampiyonu yenildiğinde kale en çok {castle_heal} eksik canını geri kazanır."
+   },
+   "new": {
+    "en": "Each time a camp boss is defeated, the castle regains up to {castle_heal} health.",
+    "tr": "Her kamp şampiyonu yenildiğinde kale en çok {castle_heal} can geri kazanır."
+   }
+  },
+  {
+   "id": "ui.artifact_R06_short",
+   "old": {
+    "en": "Camp bosses restore up to {castle_heal} castle HP",
+    "tr": "Kamp şampiyonu yenilince kaleye en çok {castle_heal} can"
+   },
+   "new": {
+    "en": "Camp bosses restore up to {castle_heal} castle health",
+    "tr": "Her kamp şampiyonu kaleye en çok {castle_heal} can verir"
+   }
+  },
+  {
+   "id": "ui.artifact_R07_desc",
+   "old": {
+    "en": "A direct tower hit deals {shared_target_bonus_pct}% more damage if another tower last hit that enemy within {shared_target_window_s} s. Each tower has a {shared_target_icd_s} s cooldown, and only direct hits from the original attack qualify.",
+    "tr": "Hedefe son {shared_target_window_s} sn içinde başka bir kule vurduysa doğrudan kule isabeti %{shared_target_bonus_pct} fazla hasar verir. Yalnız ilk saldırının doğrudan vuruşları geçerlidir ve kule başına {shared_target_icd_s} sn bekleme vardır."
+   },
+   "new": {
+    "en": "If another tower was the last to hit that enemy, and did so within the last {shared_target_window_s} s, a direct tower hit deals {shared_target_bonus_pct}% more damage. Each tower has a {shared_target_icd_s} s cooldown, and only direct hits from the original attack count.",
+    "tr": "Hedefe {shared_target_window_s} sn içinde en son başka bir kule vurduysa, doğrudan bir kule vuruşu %{shared_target_bonus_pct} fazla hasar verir. Her kulenin {shared_target_icd_s} sn bekleme süresi vardır ve yalnız asıl saldırının doğrudan vuruşları sayılır."
+   }
+  },
+  {
+   "id": "ui.artifact_R07_short",
+   "old": {
+    "en": "Alternating tower hits can deal +{shared_target_bonus_pct}% damage",
+    "tr": "Farklı kulelerin peş peşe vuruşu +%{shared_target_bonus_pct} hasar verebilir"
+   },
+   "new": {
+    "en": "Towers hit in turn: +{shared_target_bonus_pct}% damage",
+    "tr": "Kuleler sırayla vurursa +%{shared_target_bonus_pct} hasar"
+   }
+  },
+  {
+   "id": "ui.artifact_R08_desc",
+   "old": {
+    "en": "Each merchant’s first pack purchase on each map offers {extra_options} extra choices. The number of picks stays the same.",
+    "tr": "Her haritada her tüccardan alınan ilk paket {extra_options} ek seçenek sunar. Seçim hakkı aynı kalır."
+   },
+   "new": {
+    "en": "On each map, the first pack you buy from each merchant offers {extra_options} extra choices. You still pick the same number of times.",
+    "tr": "Her haritada her tüccardan aldığın ilk paket {extra_options} ek seçenek sunar. Seçim hakkın aynı kalır."
+   }
+  },
+  {
+   "id": "ui.artifact_E01_desc",
+   "old": {
+    "en": "When an enemy dies with multiple distinct statuses, it copies one to the nearest unshielded enemy within {mirage_radius} tiles, at {mirage_frac_pct}% of its remaining time and stacks, rounding stacks up. Deaths involving a relic-copied status cannot trigger the transfer.",
+    "tr": "Birden çok farklı durumla ölen düşman, {mirage_radius} karo içindeki en yakın kalkansız düşmana bunlardan birini kalan sürenin ve yığınların %{mirage_frac_pct} kadarıyla aktarır ve yığınları yukarı yuvarlar. Eserle kopyalanmış bir durum varken ölüm bu aktarımı başlatamaz."
+   },
+   "new": {
+    "en": "When an enemy with several different statuses dies, it passes one of them to the nearest unshielded enemy within {mirage_radius} tiles, and the copy keeps {mirage_frac_pct}% of the remaining time and stacks, with stacks rounded up. A death involving a relic-copied status cannot trigger the transfer.",
+    "tr": "Birden çok farklı durumu olan bir düşman öldüğünde, bunlardan birini {mirage_radius} karo içindeki en yakın kalkansız düşmana geçirir; kopya, kalan sürenin ve yığınların %{mirage_frac_pct} kadarını korur ve yığınları yukarı yuvarlar. Eserle kopyalanmış bir durum içeren ölümler bu aktarımı başlatamaz."
+   }
+  },
+  {
+   "id": "ui.artifact_E01_short",
+   "old": {
+    "en": "A dying enemy passes on one of several statuses",
+    "tr": "Ölen düşman birden çok durumdan birini aktarır"
+   },
+   "new": {
+    "en": "An enemy with several statuses passes one on when it dies",
+    "tr": "Ölen düşman birden çok durumdan birini aktarır"
+   }
+  },
+  {
+   "id": "ui.artifact_E02_desc",
+   "old": {
+    "en": "Each tower repeats every {echo_every}th eligible graft activation once if the target survives and the event budget allows it. Each graft counts once per event context, and repeats cannot trigger more repeats.",
+    "tr": "Her kule, hedef hayattaysa ve olay bütçesi yeterliyse her {echo_every}. uygun aşı tetiklenmesini bir kez tekrarlar. Olay bağlamı başına her aşı bir kez sayılır ve tekrarlar yeni tekrar başlatamaz."
+   },
+   "new": {
+    "en": "For each tower, every {echo_every}th eligible graft activation repeats once if the target survives and the event budget allows it. Each graft counts once per event context, and a repeat cannot trigger another repeat.",
+    "tr": "Her kulede uygun aşı tetiklemelerinden her {echo_every}. olanı, hedef hayatta kalırsa ve olay bütçesi izin verirse bir kez tekrarlanır. Her aşı olay bağlamı başına bir kez sayılır ve bir tekrar yeni bir tekrar başlatamaz."
+   }
+  },
+  {
+   "id": "ui.artifact_E02_short",
+   "old": {
+    "en": "Repeats every {echo_every}th eligible graft activation",
+    "tr": "Her {echo_every}. uygun aşı tetiklenmesi tekrarlanır"
+   },
+   "new": {
+    "en": "Every {echo_every}th eligible graft activation repeats",
+    "tr": "Her {echo_every}. uygun aşı tetiklemesi tekrarlanır"
+   }
+  },
+  {
+   "id": "ui.artifact_E03_desc",
+   "old": {
+    "en": "When an eligible ground field on the path expires, it reappears one tile ahead at ×{echo_dur_mult} duration and ×{echo_power_mult} power. Fields created by this echo or Death Garden cannot echo.",
+    "tr": "Yolda süresi dolan uygun bir alan, bir sonraki karoda ×{echo_dur_mult} süre ve ×{echo_power_mult} güçle yeniden oluşur. Yol Yankısı ve Ölüm Bahçesi’nin oluşturduğu alanlar yankılanamaz."
+   },
+   "new": {
+    "en": "When an eligible ground field on the path expires, it reappears one tile ahead with ×{echo_dur_mult} duration and ×{echo_power_mult} power. Fields made by this echo or by Death Garden cannot echo.",
+    "tr": "Yolda süresi dolan uygun bir alan, bir karo ileride ×{echo_dur_mult} süre ve ×{echo_power_mult} güçle yeniden belirir. Bu yankının ya da Ölüm Bahçesi’nin oluşturduğu alanlar yankılanamaz."
+   }
+  },
+  {
+   "id": "ui.artifact_E03_short",
+   "old": {
+    "en": "Expiring fields echo onto the next path tile",
+    "tr": "Süresi dolan alan bir sonraki yol karosunda yankılanır"
+   },
+   "new": {
+    "en": "Fields that expire echo onto the next tile of the path",
+    "tr": "Süresi dolan alanlar bir sonraki yol karosuna yankılanır"
+   }
+  },
+  {
+   "id": "ui.artifact_E04_desc",
+   "old": {
+    "en": "Every {bosses_per_reward} camp bosses defeated while this relic is held queues a choice from up to {offer_count} relics.",
+    "tr": "Eser eldeyken yenilen her {bosses_per_reward} kamp şampiyonu, en çok {offer_count} tekliften bir eser seçme hakkı biriktirir."
+   },
+   "new": {
+    "en": "While you hold this relic, every {bosses_per_reward} camp bosses you defeat gives you one choice from up to {offer_count} relics.",
+    "tr": "Bu eser elindeyken yendiğin her {bosses_per_reward} kamp şampiyonu, sana en çok {offer_count} eser arasından bir seçim hakkı kazandırır."
+   }
+  },
+  {
+   "id": "ui.artifact_E05_desc",
+   "old": {
+    "en": "When the last stack of a status on a living enemy expires, the tower that last applied that status can attack immediately. This can happen once per enemy and status, with a {spark_icd_s} s cooldown per tower.",
+    "tr": "Yaşayan düşmanda bir durumun son yığını sona erdiğinde o durumu son uygulayan kulenin saldırısı hazır olur. Düşman ve durum başına bir kez çalışır, kule başına {spark_icd_s} sn bekleme vardır."
+   },
+   "new": {
+    "en": "When the last stack of a status runs out on a living enemy, the tower that applied that status last can attack at once. This works once per enemy and status, and each tower waits {spark_icd_s} s between uses.",
+    "tr": "Yaşayan bir düşmanda bir durumun son yığını bitince, o durumu en son uygulayan kule hemen saldırabilir. Bu, düşman ve durum başına bir kez olur; her kulede {spark_icd_s} sn bekleme vardır."
+   }
+  },
+  {
+   "id": "ui.artifact_E05_short",
+   "old": {
+    "en": "Expiring stacks can ready a tower’s attack",
+    "tr": "Süresi dolan yığınlar kulenin saldırısını hazırlayabilir"
+   },
+   "new": {
+    "en": "The last stack expiring can ready a tower’s attack",
+    "tr": "Yığın bitince kule hemen saldırabilir"
+   }
+  },
+  {
+   "id": "ui.artifact_L01_desc",
+   "old": {
+    "en": "Each new Poison stack applies {poison_chill} Cold toward a base threshold of {cold_threshold} and a {cold_freeze_s} s Freeze. Poison can hold {poison_cap_bonus} more stacks and all Freeze thresholds rise by {freeze_threshold_bonus}.",
+    "tr": "Her yeni Zehir yığını {poison_chill} Soğuk uygular, temel eşik {cold_threshold} ve Donma süresi {cold_freeze_s} sn’dir. Zehir yığın sınırı {poison_cap_bonus}, tüm Donma eşikleri {freeze_threshold_bonus} artar."
+   },
+   "new": {
+    "en": "Every new Poison stack also adds {poison_chill} Cold; the base threshold is {cold_threshold} and Freeze lasts {cold_freeze_s} s. Poison can hold {poison_cap_bonus} more stacks, and all Freeze thresholds rise by {freeze_threshold_bonus}.",
+    "tr": "Her yeni Zehir yığını ayrıca {poison_chill} Soğuk ekler; temel eşik {cold_threshold}, Donma süresi {cold_freeze_s} sn’dir. Zehir {poison_cap_bonus} yığın daha taşır ve tüm Donma eşikleri {freeze_threshold_bonus} artar."
+   }
+  },
+  {
+   "id": "ui.artifact_L02_desc",
+   "old": {
+    "en": "Cold applications add ×{chill_cold_mult} as many stacks, except transfers with a fixed stack count.",
+    "tr": "Soğuk uygulamaları {chill_cold_mult} katı yığın ekler. Sabit yığın sayısıyla yapılan aktarımlar bu çarpanın dışındadır."
+   },
+   "new": {
+    "en": "Cold effects add ×{chill_cold_mult} as many stacks. The only exception is a transfer that carries a fixed number of stacks.",
+    "tr": "Soğuk uygulamaları ×{chill_cold_mult} katı yığın ekler. Tek istisna, sabit yığın sayısı taşıyan aktarımlardır."
+   }
+  },
+  {
+   "id": "ui.artifact_L02_short",
+   "old": {
+    "en": "Applies ×{chill_cold_mult} Cold",
+    "tr": "×{chill_cold_mult} Soğuk uygular"
+   },
+   "new": {
+    "en": "Cold effects apply ×{chill_cold_mult} stacks",
+    "tr": "Soğuk uygulamaları ×{chill_cold_mult} kat yığın ekler"
+   }
+  },
+  {
+   "id": "ui.artifact_L03_desc",
+   "old": {
+    "en": "Native and grafted rune summons appear in groups of {summon_units} at ×{summon_scale_mult} size and ×{summon_damage_mult} damage each. A group only spawns if the tower can fit all of it within its {active_units_per_tower}-unit cap.",
+    "tr": "Doğal ve aşılı rün çağrıları ×{summon_scale_mult} boyut ve ×{summon_damage_mult} hasarda {summon_units} birim çıkarır. Grup ancak kulenin {active_units_per_tower} birimlik sınırına tamamı sığarsa gelir."
+   },
+   "new": {
+    "en": "Summons from native and grafted runes come in groups of {summon_units}, each at ×{summon_scale_mult} size and ×{summon_damage_mult} damage. A group only appears if all of it fits within the tower’s {active_units_per_tower}-unit cap.",
+    "tr": "Doğal ve aşılı rünlerin çağırdığı birimler {summon_units} birimlik gruplar hâlinde gelir; her biri ×{summon_scale_mult} boyutta ve ×{summon_damage_mult} hasarda. Grup ancak tamamı kulenin {active_units_per_tower} birimlik sınırına sığarsa çıkar."
+   }
+  },
+  {
+   "id": "ui.artifact_L04_desc",
+   "old": {
+    "en": "Burn, Poison, Cold, Charge and Bleed pool the target’s active stacks and Bleed intensity for damage or threshold checks. An effect must have stacks of its own and still uses its own cap where applicable.",
+    "tr": "Yanma, Zehir, Soğuk, Yük ve Kanama hasar veya eşik hesabında hedefteki etkin yığınları ve Kanama yoğunluğunu birlikte sayar. Etkinin kendi yığını olmalıdır ve varsa kendi sınırı uygulanır."
+   },
+   "new": {
+    "en": "Burn, Poison, Cold, Charge and Bleed count the target’s other active stacks, and Bleed intensity, when they check damage or thresholds. An effect still needs at least one stack of its own, and still uses its own cap where there is one.",
+    "tr": "Yanma, Zehir, Soğuk, Yük ve Kanama, hasar ya da eşik hesabında hedefteki etkin yığınları ve Kanama yoğunluğunu birlikte sayar. Bir etkinin yine de kendi yığını olmalıdır ve varsa kendi sınırı geçerlidir."
+   }
+  },
+  {
+   "id": "ui.artifact_L04_short",
+   "old": {
+    "en": "Stacking statuses draw on other active stacks",
+    "tr": "Birikimli durumlar diğer etkin yığınları da sayar"
+   },
+   "new": {
+    "en": "Stacking statuses also count other active stacks",
+    "tr": "Birikimli durumlar diğer etkin yığınları da sayar"
+   }
+  },
+  {
+   "id": "ui.artifact_L05_desc",
+   "old": {
+    "en": "A death with an eligible active status leaves a {garden_radius}-tile-radius field for {garden_dur} s that reapplies one such status without its grafts. Deaths involving a relic-copied status cannot create a garden.",
+    "tr": "Uygun bir etkin durumla ölen düşman, {garden_dur} sn boyunca {garden_radius} karo yarıçapında bir alan bırakır ve alan bu durumlardan birini aşıları olmadan uygular. Eserle kopyalanmış bir durum varken ölüm bahçe oluşturamaz."
+   },
+   "new": {
+    "en": "When an enemy dies with an eligible active status, it leaves a {garden_radius}-tile-radius field for {garden_dur} s that applies one of those statuses again, without its grafts. A death with a relic-copied status makes no field.",
+    "tr": "Uygun etkin bir durumla ölen düşman, {garden_dur} sn boyunca {garden_radius} karo yarıçapında bir alan bırakır; alan bu durumlardan birini aşıları olmadan yeniden uygular. Eserle kopyalanmış bir durumla ölen düşman alan bırakmaz."
+   }
+  },
+  {
+   "id": "ui.artifact_S01_desc",
+   "old": {
+    "en": "While held, this relic opens up to {unlock_slots} extra slots in the tower armory.",
+    "tr": "Elde tutulduğu sürece kule cephaneliğinde en çok {unlock_slots} ek yuva açar."
+   },
+   "new": {
+    "en": "While you hold it, this relic opens up to {unlock_slots} extra slots in the tower armory.",
+    "tr": "Elindeyken kule cephaneliğinde en çok {unlock_slots} ek yuva açar."
+   }
+  },
+  {
+   "id": "ui.artifact_S02_desc",
+   "old": {
+    "en": "Each camp boss drops a random G{boss_rune_grade} rune from unlocked families, within the account’s grade cap. If the rune cannot fit, the boss pays {full_bag_mana} mana instead.",
+    "tr": "Her kamp şampiyonu açık ailelerden, hesap sınırını aşmadan rastgele bir G{boss_rune_grade} rün düşürür. Rün envantere sığmazsa şampiyon {full_bag_mana} mana verir."
+   },
+   "new": {
+    "en": "Every camp boss drops a random G{boss_rune_grade} rune from your unlocked families, as long as it stays within your account’s grade cap. If the rune does not fit, the boss gives {full_bag_mana} mana instead.",
+    "tr": "Her kamp şampiyonu, açtığın ailelerden rastgele bir G{boss_rune_grade} rün düşürür; rün hesabının derece sınırı içinde kalır. Rün envantere sığmazsa şampiyon yerine {full_bag_mana} mana verir."
+   }
+  },
+  {
+   "id": "ui.artifact_S03_desc",
+   "old": {
+    "en": "Offsets up to {inventory_unlock} inventory slots locked by curses. If there are no curse locks, each camp boss pays {boss_stones_unlocked} extra Mana Stone(s).",
+    "tr": "Lanetlerin kilitlediği en çok {inventory_unlock} envanter yuvasını açar. Lanet kilidi yoksa her kamp şampiyonu {boss_stones_unlocked} ek mana taşı verir."
+   },
+   "new": {
+    "en": "Cancels up to {inventory_unlock} inventory slots locked by curses. If there are no curse locks, every camp boss gives {boss_stones_unlocked} extra Mana Stone(s).",
+    "tr": "Lanetlerin kilitlediği en çok {inventory_unlock} envanter yuvasını serbest bırakır. Lanetli kilit yoksa her kamp şampiyonu {boss_stones_unlocked} ek mana taşı verir."
+   }
+  },
+  {
+   "id": "ui.artifact_S03_short",
+   "old": {
+    "en": "Offsets up to {inventory_unlock} cursed inventory locks",
+    "tr": "En çok {inventory_unlock} lanetli envanter kilidini açar"
+   },
+   "new": {
+    "en": "Frees {inventory_unlock} inventory slots from curse locks",
+    "tr": "En çok {inventory_unlock} lanetli envanter kilidini açar"
+   }
+  },
+  {
+   "id": "ui.artifact_S04_desc",
+   "old": {
+    "en": "Adds {castle_hp_add} to the castle’s maximum HP while held and restores that much HP when acquired.",
+    "tr": "Elde tutulduğu sürece azami kale canına {castle_hp_add} ekler ve alındığında o kadar can yeniler."
+   },
+   "new": {
+    "en": "While you hold it, adds {castle_hp_add} to the castle’s maximum HP, and restores that much HP when you get it.",
+    "tr": "Elindeyken kalenin azami canına {castle_hp_add} ekler ve alındığında o kadar can yeniler."
+   }
+  },
+  {
+   "id": "ui.artifact_S05_desc",
+   "old": {
+    "en": "Multiplies passive mana income and the mana paid for unused preparation time by {mana_regen_mult}.",
+    "tr": "Pasif mana gelirini ve kullanılmayan hazırlık süresinin mana ödülünü {mana_regen_mult} ile çarpar."
+   },
+   "new": {
+    "en": "Multiplies your passive mana income by {mana_regen_mult}. It also multiplies the mana you get for unused preparation time by the same amount.",
+    "tr": "Pasif mana gelirini {mana_regen_mult} ile çarpar. Kullanmadığın hazırlık süresi karşılığı verilen manayı da aynı oranda çarpar."
+   }
+  },
+  {
+   "id": "ui.artifact_S05_desc_roads",
+   "old": {
+    "en": "Multiplies the mana paid for each cleared wave by {wave_clear_mult}.",
+    "tr": "Temizlenen her dalganın mana ödülünü {wave_clear_mult} ile çarpar."
+   },
+   "new": {
+    "en": "Multiplies the mana you get for each cleared wave by {wave_clear_mult}.",
+    "tr": "Temizlenen her dalga için verilen manayı {wave_clear_mult} ile çarpar."
+   }
+  },
+  {
+   "id": "ui.artifact_N10_desc",
+   "old": {
+    "en": "Unlocks one-way mana-to-stone exchange in the castle: starts at {base_mana} mana, rises by +{step_mana} per use, up to {max_per_wave} per wave. Immune to discounts.",
+    "tr": "Kalede tek yönlü mana-taş dönüşümü açar: {base_mana} manadan başlar, her kullanımda +{step_mana} artar, dalga başı en fazla {max_per_wave} kez. İndirimlerden muaftır."
+   },
+   "new": {
+    "en": "Unlocks a one-way mana-to-stone exchange in the castle: it starts at {base_mana} mana, and each use costs +{step_mana} more, up to {max_per_wave} per wave. Discounts do not apply.",
+    "tr": "Kalede tek yönlü mana-taş dönüşümü açar: {base_mana} manayla başlar, her kullanımda +{step_mana} artar, dalga başına en çok {max_per_wave} kez yapılır. İndirimler işlemez."
+   }
+  },
+  {
+   "id": "ui.artifact_N10_short",
+   "old": {
+    "en": "Castle converts {base_mana}+ mana to 1 stone (max {max_per_wave}/wave)",
+    "tr": "Kalede {base_mana}+ mana 1 taşa dönüşür (en çok {max_per_wave}/dalga)"
+   },
+   "new": {
+    "en": "Castle turns {base_mana}+ mana into 1 stone, {max_per_wave}/wave",
+    "tr": "Kalede {base_mana}+ mana 1 taşa döner (en çok {max_per_wave}/dalga)"
+   }
+  },
+  {
+   "id": "ui.artifact_N15_desc",
+   "old": {
+    "en": "Allows combining two different tower bodies of the same grade in the armory, raising the chosen target body by +{grade_step} grade and consuming the donor.",
+    "tr": "Cephanelikte aynı derecedeki iki farklı kule gövdesinin birleştirilmesini sağlar; seçilen hedef gövde +{grade_step} derece yükselir, verici gövde harcanır."
+   },
+   "new": {
+    "en": "In the armory, you can combine two different tower bodies of the same grade. The body you pick goes up +{grade_step} grade, and the other body is used up.",
+    "tr": "Cephanelikte aynı derecedeki iki farklı kule gövdesini birleştirebilirsin. Seçtiğin gövde +{grade_step} derece yükselir, diğer gövde harcanır."
+   }
+  },
+  {
+   "id": "ui.artifact_N15_short",
+   "old": {
+    "en": "Combine two different same-grade bodies (+{grade_step} grade)",
+    "tr": "Aynı dereceli iki farklı gövdeyi birleştir (+{grade_step} derece)"
+   },
+   "new": {
+    "en": "Combine two different same-grade tower bodies (+{grade_step} grade)",
+    "tr": "Aynı derecedeki iki farklı gövdeyi birleştir (+{grade_step} derece)"
+   }
+  },
+  {
+   "id": "ui.artifact_N18_desc",
+   "old": {
+    "en": "Every road structure or traveling merchant discovered by exploring while held grants 1 Trade Favour (max {max_favours}). Buying any merchant offer (never the Mint exchange) spends 1 Favour for {discount_pct}% off (rounded down, min 1). Watchtower reveals do not count.",
+    "tr": "Bu eser takılıyken keşifle açılan her yol yapısı veya gezgin tüccar 1 Ticaret İyiliği verir (en fazla {max_favours}). Bir tüccar teklifi (Darphane hariç) alınınca 1 İyilik harcanır ve fiyat %{discount_pct} düşer (aşağı yuvarlanır, en az 1). Gözcü Kulesi açılışları sayılmaz."
+   },
+   "new": {
+    "en": "While you hold it, each road structure or traveling merchant you discover by exploring gives 1 Trade Favour (max {max_favours}); Watchtower reveals don't count. Buying any merchant offer (never the Mint exchange) spends 1 Favour and cuts the price by {discount_pct}% (rounded down, at least 1).",
+    "tr": "Takılıyken keşifle bulduğun her yol yapısı ya da gezgin tüccar 1 Ticaret İyiliği verir (en fazla {max_favours}); Gözcü Kulesi açılışları sayılmaz. Bir tüccar teklifini alınca (Darphane hariç) 1 İyilik harcanır ve fiyat %{discount_pct} düşer (aşağı yuvarlanır, en az 1)."
+   }
+  },
+  {
+   "id": "ui.artifact_N18_desc_roads",
+   "old": {
+    "en": "Every road structure or traveling merchant discovered by exploring while held grants 1 Trade Favour (max {max_favours}). Buying any merchant offer (never the Mint exchange) spends 1 Favour for {discount_pct}% off (rounded down, min 1). Watchtower reveals do not count.",
+    "tr": "Bu eser takılıyken keşifle açılan her yol yapısı veya gezgin tüccar 1 Ticaret İyiliği verir (en fazla {max_favours}). Bir tüccar teklifi (Darphane hariç) alınınca 1 İyilik harcanır ve fiyat %{discount_pct} düşer (aşağı yuvarlanır, en az 1). Gözcü Kulesi açılışları sayılmaz."
+   },
+   "new": {
+    "en": "While you hold it, each road structure or traveling merchant you discover by exploring gives 1 Trade Favour (max {max_favours}); Watchtower reveals don't count. Buying any merchant offer (never the Mint exchange) spends 1 Favour and cuts the price by {discount_pct}% (rounded down, at least 1).",
+    "tr": "Takılıyken keşifle bulduğun her yol yapısı ya da gezgin tüccar 1 Ticaret İyiliği verir (en fazla {max_favours}); Gözcü Kulesi açılışları sayılmaz. Bir tüccar teklifini alınca (Darphane hariç) 1 İyilik harcanır ve fiyat %{discount_pct} düşer (aşağı yuvarlanır, en az 1)."
+   }
+  },
+  {
+   "id": "ui.artifact_N18_short",
+   "old": {
+    "en": "Road finds grant Trade Favours (max {max_favours}): -{discount_pct}% on merchant offers",
+    "tr": "Yol keşifleri Ticaret İyiliği verir (en çok {max_favours}): tüccarlarda -%{discount_pct}"
+   },
+   "new": {
+    "en": "Road finds give Trade Favours (max {max_favours}): -{discount_pct}% at merchants",
+    "tr": "Yol keşifleri Ticaret İyiliği verir (en çok {max_favours}); tüccarda -%{discount_pct}"
+   }
+  },
+  {
+   "id": "ui.artifact_N25_desc",
+   "old": {
+    "en": "Towers with grafted runes gain +{dmg_per_extra_family_pct}% damage for each distinct extra rune family in their tree with grade at least max(2, root grade - 1), up to +{max_bonus_pct}%.",
+    "tr": "Aşılı rün taşıyan kuleler, rün ağacındaki en az maks(2, kök derece - 1) dereceli her farklı ek rün ailesi için +%{dmg_per_extra_family_pct} hasar kazanır (en fazla +%{max_bonus_pct})."
+   },
+   "new": {
+    "en": "If a tower has grafted runes, each different extra rune family in its rune tree adds +{dmg_per_extra_family_pct}% damage. The family only counts if its grade is at least max(2, root grade - 1), and the total bonus is capped at +{max_bonus_pct}%.",
+    "tr": "Aşılı rün taşıyan bir kulede her farklı ek rün ailesi +%{dmg_per_extra_family_pct} hasar ekler. Bir ailenin sayılması için derecesi en az maks(2, kök derece - 1) olmalı; toplam bonus +%{max_bonus_pct} ile sınırlı."
+   }
+  },
+  {
+   "id": "ui.artifact_N25_short",
+   "old": {
+    "en": "+{dmg_per_extra_family_pct}% dmg per qualifying extra family (max +{max_bonus_pct}%)",
+    "tr": "Koşulu sağlayan her ek aile için +%{dmg_per_extra_family_pct} hasar (en çok +%{max_bonus_pct})"
+   },
+   "new": {
+    "en": "+{dmg_per_extra_family_pct}% damage for each extra family that counts (up to +{max_bonus_pct}%)",
+    "tr": "Sayılan her ek rün ailesi için +%{dmg_per_extra_family_pct} hasar (en çok +%{max_bonus_pct})"
+   }
+  },
+  {
+   "id": "ui.artifact_L06_desc",
+   "old": {
+    "en": "Adds {extra_offers} extra Royal Offer to the castle and every active traveling merchant without replacing existing stock.",
+    "tr": "Mevcut stokları değiştirmeden kaleye ve her aktif gezgin tüccara {extra_offers} ek Kraliyet Teklifi ekler."
+   },
+   "new": {
+    "en": "The castle and every active traveling merchant get {extra_offers} extra Royal Offer. Nothing in their existing stock is replaced.",
+    "tr": "Kale ve her etkin gezgin tüccar {extra_offers} ek Kraliyet Teklifi alır. Var olan stokların hiçbiri değişmez."
+   }
+  },
+  {
+   "id": "ui.artifact_L06_short",
+   "old": {
+    "en": "Every active merchant gains +{extra_offers} extra Royal Offer",
+    "tr": "Her aktif tüccara +{extra_offers} ek Kraliyet Teklifi eklenir"
+   },
+   "new": {
+    "en": "Every active merchant gets {extra_offers} extra Royal Offer",
+    "tr": "Her etkin tüccar {extra_offers} ek Kraliyet Teklifi alır"
+   }
+  }
+ ],
+ "rejected": [],
+ "unchanged": 14
+}

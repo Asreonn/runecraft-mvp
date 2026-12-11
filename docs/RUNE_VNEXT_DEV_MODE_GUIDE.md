@@ -26,7 +26,7 @@ Each section header folds open/closed. **Hide panel** leaves only the badge and 
 | Section | Controls | What to verify |
 |---|---|---|
 | View & simulation | Fog, Path overlay, Placement cells, Tower ranges, Damage numbers, Event IDs above targets, Slow motion, Record telemetry; Pause / Resume / Step 1 frame; speed ×0.25 ×1 ×2 ×3 ×6 | Step advances exactly one frame while paused |
-| Resources & items | Grant rune (rune, grade 1–5, count); Grant all 13 runes (G5); Grant tower body (class, rarity); Grant passive (id, tier); Add artifact; Clear temporary effects | Items appear in the real inventory/armory; the shop sells with the unlimited wallet |
+| Resources & items | Grant rune (rune, grade 1–5, count); Grant all 14 runes (G5); Grant tower body (class, rarity); Add artifact; Clear temporary effects | Items appear in the real inventory/armory; the shop sells with the unlimited wallet |
 | Rune / graft builder | Example builds; editable recipe; Host ability + Donor rune/grade/ability → **Add graft**; preview; tower class/rarity; **Build tower with this rune**, **Put on selected tower**, **Grant to inventory**, Copy/Paste recipe; Attack speed ×, Damage × → **Apply to selected tower**; Remove selected / all towers | The preview is the compiled graph combat runs: transforms, counts ("2 meteors"), N / N0 → R and the per-contact multiplier |
 | Wave Lab (campaign waves) | Map, Camp, Wave, Run seed → **Preview source wave**; overrides (count, count ×, simultaneous group, interval, duration, subwaves, HP ×, enemy damage ×, armor, speed ×, healing ×, control resist, difficulty ×, boss auto/on/off, composition `kind:weight,…`, entry distance); **Run original wave** / **Run customized wave**; Pause, Resume, Step, Stop, Restart same seed, Clear all enemies, Reset test | The label reads e.g. **Map 3 / Camp 2 / Wave 8** with the source composition, boss flag, map seed, count multiplier and the camp's route stage; live progress shows spawned / alive / killed / leaked / remaining / bosses and the outcome |
 | Unit spawner & benchmarks | Enemy type, number, path distance, Invulnerable dummy, Stand still; Spawn; benchmarks Single boss, 3 targets, 10 targets, 25 crowded, Healing test, Freeze / bleed conflict, Large load (500) | 500 requested = 500 spawned (progress line) |
@@ -55,5 +55,4 @@ Each section header folds open/closed. **Hide panel** leaves only the badge and 
   own scratch campaign state; the Wave Lab sets that scratch state to the selected map/seed while it spawns.
 - The original camp **position** is described (camp number = route stage, camp 1 nearest the castle); enemies enter
   on the test map's own route. Composition, HP, scaling and boss flags are the real ones.
-- Ability glyphs for the 18 new vNext abilities fall back to the closest existing Penpot glyph until their own
-  icons are drawn in Penpot (see the implementation report).
+- Ability icons come from the RuneCraft 2D Factory (`tools/asset_factory_2d/`); Penpot is retired (2026-11-29) — the old Penpot glyph fallback note is void. See the implementation report for the dated snapshot.

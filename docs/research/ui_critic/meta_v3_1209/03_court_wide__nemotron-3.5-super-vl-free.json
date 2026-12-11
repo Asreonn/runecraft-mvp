@@ -1,0 +1,55 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Top-right Zanaat/Tüccar bar is a flat dark rounded rectangle with no stone texture, no cyan rune channel, no corner studs; title text is too big (~32px) and crowds the shortcut key chips.",
+  "fonts": "Section titles RÜNLER/KULELER/ESERLER use Nunito bold all-caps instead of Eczar serif; buttons and labels mix different weights; no consistent Eczar-for-titles / Nunito-for-everything-else split.",
+  "padding": "Hex grids start at different x-positions per section (no shared left edge or label column); the 0/24 counters float far right with an unconnected dotted leader line; content sits closer than 12px inside panel borders in places.",
+  "empty_space": "Roughly the bottom 200px of the right panel is empty dark space; hex slots are empty dark placeholders; large empty areas violate the no-large-empty-areas rule.",
+  "dashboard": "The entire right sidebar is a generic flat dark rounded rectangle with hex grids; it reads as a dashboard/inventory UI, not the game's dark granite stone + cyan rune channel visual language.",
+  "stock_controls": "Hamburger menu icon, 'c'/'B' shortcut key badges, and the '»' chevron on Dalgayı başlat are plain default stock widgets that clash with the carved stone button style."
+ },
+ "flaws": [
+  {
+   "where": "Top-right player header bar (Zanaat / Tüccar with shortcut keys)",
+   "what": "Flat dark rounded rectangle with no stone texture, no cyan rune channel on the top edge, no corner studs; Eczar title at ~32px is too big and crowds the shortcut badges.",
+   "fix": "Rebuild as a 44px-tall dark granite panel with a 2px cyan rune channel along the top edge, 14px cyan corner studs at all four corners, Eczar serif title at 22px, and Nunito shortcut chips as 22x22 stone squares with a 1px cyan border."
+  },
+  {
+   "where": "Section titles RÜNLER, KULELER, ESERLER in the right panel",
+   "what": "Set in Nunito bold all-caps instead of Eczar serif; inconsistent with the button/label font weight, breaking the font rule.",
+   "fix": "All three section titles in Eczar serif 20px regular; all labels and buttons in Nunito 14px regular; remove all-caps tracking on section titles."
+  },
+  {
+   "where": "Right panel hex grid rows under each section",
+   "what": "Hex grids start at different x-positions per section (no shared left edge or single label column); the 0/24 counters sit far right with a floating dotted leader line; section headers do not align left with the grid below.",
+   "fix": "Single label column at x=40px for every row; all hex grids left-aligned at x=110px; replace the dotted leader with a flush-right counter at the panel's inner right edge with 12px padding; 12px minimum padding inside panel borders."
+  },
+  {
+   "where": "Bottom of the right panel below the ESERLER hex row",
+   "what": "~200px of empty dark panel space; hex slots are empty dark placeholders creating large empty areas.",
+   "fix": "Trim panel height to content + 12px bottom padding; fill empty hex slots with a locked state (50% opacity dark hex with 1px cyan ring) instead of empty holes."
+  },
+  {
+   "where": "Entire right sidebar panel",
+   "what": "Generic flat dark rounded rectangle with hex grids looks like a dashboard, not dark granite stone + cyan rune channel; no corner studs, no side pips, buttons look like stock flat rectangles.",
+   "fix": "Rebuild panel from dark granite stone texture; add 2px cyan rune channel on the top edge, 14px cyan corner studs at four corners, 8px cyan side pips every 40px along vertical edges; light-stone carved buttons with gold fill (#FFD700) for primary ÜRET and red fill (#C0392B) for danger İptal."
+  },
+  {
+   "where": "Top-right hamburger menu icon and shortcut badges c / B; » chevron on Dalgayı başlat",
+   "what": "Plain default stock widgets (hamburger, OS-style key caps, stock chevron) that look out of place against carved stone buttons.",
+   "fix": "Replace hamburger with a light-stone carved 36x36px menu button with a carved rune icon; shortcut badges as 22x22 stone chips with 1px cyan border and Nunito 12px key letter; Dalgayı başlat as a gold primary carved stone button, 200x44px."
+  },
+  {
+   "where": "Top center wave bar (speed buttons 1x/2x/3x and wave 1 hex)",
+   "what": "Wave hexagon 1 is vertically misaligned with the speed button row; elements do not share one left edge or baseline; looks like separate stock widgets slapped together.",
+   "fix": "Align all top-bar elements to one baseline at y=22px inside the bar; center the wave hex on the same baseline; 12px padding inside the top bar; single left edge starting at x=620px."
+  },
+  {
+   "where": "ÜRET and İptal toggle buttons at top of right panel",
+   "what": "Grey flat stock toggle buttons with no carved stone treatment and no gold/red fill distinction for primary vs danger.",
+   "fix": "Make ÜRET a light-stone carved button with gold fill (#FFD700) and İptal with red fill (#C0392B), both 160x44px, Nunito 14px bold, 2px darker stone bevel."
+  }
+ ],
+ "top_fix": "Rebuild the right sidebar panel as a dark granite stone panel with a 2px cyan rune channel on the top edge, 14px cyan corner studs, 8px side pips every 40px, and light-stone carved buttons (gold for ÜRET, red for İptal) instead of the flat dark dashboard rectangle."
+}

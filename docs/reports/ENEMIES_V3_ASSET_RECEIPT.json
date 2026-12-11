@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-04",
+  "source": "Claude main tree 2D Factory exports explicitly supplied by TASK NOTE; byte-for-byte copy, no artwork generated",
+  "status_ids": [
+    "blessed",
+    "marching"
+  ],
+  "tower_icon_ids": [
+    "icon.ui.st_stopped",
+    "icon.ui.st_slowed_fire"
+  ],
+  "files": [
+    {
+      "asset_id": "icon.ui.st_blessed",
+      "scale": "1",
+      "path": "assets/ui/f2d/icon.ui.st_blessed/default.png",
+      "sha256": "d186e9ae651498badf9e9f51e44bb0eb5a897f13370a374a047f79352b1da70c",
+      "bytes": 485
+    },
+    {
+      "asset_id": "icon.ui.st_blessed",
+      "scale": "2",
+      "path": "assets/ui/f2d/icon.ui.st_blessed/default@2x.png",
+      "sha256": "e425cc26d6608e880d60afa1957b2994ec65e4393b8c73b8ec07bccb4973aa5f",
+      "bytes": 960
+    },
+    {
+      "asset_id": "icon.ui.st_marching",
+      "scale": "1",
+      "path": "assets/ui/f2d/icon.ui.st_marching/default.png",
+      "sha256": "433e5f80cd987cbc6b5363a9bf53cb224bce189246110f05ef082a8c2f4a631d",
+      "bytes": 308
+    },
+    {
+      "asset_id": "icon.ui.st_marching",
+      "scale": "2",
+      "path": "assets/ui/f2d/icon.ui.st_marching/default@2x.png",
+      "sha256": "42f5d77fd93888e4739b7f21819948b143c644a163895f5399e6eb499a02f49f",
+      "bytes": 570
+    },
+    {
+      "asset_id": "icon.ui.st_stopped",
+      "scale": "1",
+      "path": "assets/ui/f2d/icon.ui.st_stopped/default.png",
+      "sha256": "77a76ac5409c72a3f9536817612fc3039894ceeefb7cb4ee4d87e77e0c0451d4",
+      "bytes": 556
+    },
+    {
+      "asset_id": "icon.ui.st_stopped",
+      "scale": "2",
+      "path": "assets/ui/f2d/icon.ui.st_stopped/default@2x.png",
+      "sha256": "1df96c28839e3623b54be9de56f6e64e58caae0f9872d6d319f8599aac525895",
+      "bytes": 1065
+    },
+    {
+      "asset_id": "icon.ui.st_slowed_fire",
+      "scale": "1",
+      "path": "assets/ui/f2d/icon.ui.st_slowed_fire/default.png",
+      "sha256": "3670ab3933b0c6448e5d1e6561cb89f35d929f89b7b31d40d1f82e6cd9733eb5",
+      "bytes": 420
+    },
+    {
+      "asset_id": "icon.ui.st_slowed_fire",
+      "scale": "2",
+      "path": "assets/ui/f2d/icon.ui.st_slowed_fire/default@2x.png",
+      "sha256": "9b121d30cfaa7acba0ca7712f7e7ed2a60e7a321e314ff65610ceccba6c81372",
+      "bytes": 825
+    }
+  ],
+  "status_skin_source_sha256": "baa1ab3ef23c47a033e9921daede552db19f9393863f650439d99fb42164b9a7"
+}

@@ -1,0 +1,70 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "partly fixed — Ayarlar now has a proper cyan rune channel, but the menu panel's header is still a plain band with a flat octagon emblem and a 28 px RUNECRAFT plate; three title sizes coexist (RUNECRAFT 28 / Ayarlar 26 / Süren koşu 22 px)",
+  "fonts": "unfixed — Eczar still sets the body line 'Harita 1 · Dalga 12' and the stat numbers 1/4/810, and the primary labels mix Nunito Bold 16 sentence case with 14 px uppercase",
+  "padding": "unfixed — section headers are indented 24 px off the row-label column, value widgets sit 25 px from the right border while toggles sit 50 px, and 140 px of unused height sits above the button row",
+  "empty_space": "unfixed — a 719x140 px void under 'Azaltılmış hareket' plus a 250-565 px dead gap between every label and its value widget",
+  "dashboard": "unfixed — six label-left / value-right rows separated by a ~500 px void is an OS settings list, not a game panel; no row icons, no rune motif in the content column",
+  "stock_controls": "unfixed — 'FPS sınırı', 'Grafik kalitesi' and 'Ölçekleme' are stock engine OptionButtons and the three toggles are stock CheckButton dots"
+ },
+ "flaws": [
+  {
+   "where": "settings dialog (left border x=443) over the main-menu panel (x=66-483)",
+   "what": "the two panel rects intersect by 40 px, so the dialog clips the right end of all eight menu buttons (DEVAM ET through ÇIKIŞ) — a hard break of the no-overlap rule",
+   "fix": "move the dialog's left border to x=503 for a 20 px gap, or swap the menu column out while the modal is open; never render two panels whose rects intersect"
+  },
+  {
+   "where": "settings content column, region x=731-1450 / y=630-770, below the 'Azaltılmış hareket' row",
+   "what": "719x140 px of empty panel (about 17% of the dialog) between the last row and the 'Varsayılanlara dön' / 'Kapat' row",
+   "fix": "cut the panel height by 124 px: bottom border y=840 -> y=716, with the button row top placed 24 px under the last row's bottom edge (y=632)"
+  },
+  {
+   "where": "the three dropdowns (x=1110-1450: FPS sınırı, Grafik kalitesi, Ölçekleme) and the three toggle dots (x≈1425)",
+   "what": "these are the only unthemed elements on screen — default engine OptionButton (flat #1B2233 box, 1 px border, generic chevron) and default CheckButton dot (14 px grey circle), clashing with the carved stone everywhere else",
+   "fix": "rebuild both as the stone component family: dropdown = 34 px tall #C9D2DC plate with a 2 px #8C97A6 bevel and a gold ▾ in a 24x24 inset slot; toggle = 44x22 rune track #233047 with an 18 px #35E0E8 knob"
+  },
+  {
+   "where": "right edge of the settings rows: dropdown chevrons end at x=1450, toggle dots end at x≈1425, 'Kapat' ends at x=1450",
+   "what": "value widgets do not share one right edge — the toggles are staggered ~25 px left of the dropdowns, giving two different right insets (25 px vs 50 px) against the border at x=1475",
+   "fix": "right-align every value widget to a single line at x=1438 (37 px inset): shift the toggle centers +13 px right, keep dropdowns and Kapat ending at 1438"
+  },
+  {
+   "where": "top edge of the left main-menu panel (y=160, x=66-483)",
+   "what": "the signature cyan rune channel is missing — it only appears on Ayarlar (y=222) and Süren koşu (y=645), so the largest panel reads as a plainer, different skin",
+   "fix": "run the standard 6 px #35E0E8 rune channel with diamond end-caps across x=66-483 at y=160-166, identical to the Ayarlar header strip"
+  },
+  {
+   "where": "'Süren koşu' panel: body line 'Harita 1 · Dalga 12' (y=697) and the stat numbers 1 / 4 / 810",
+   "what": "Eczar serif is used for body/data text although the spec reserves it for titles, and panel titles sit at three different sizes (RUNECRAFT 28 px, Ayarlar 26 px, Süren koşu 22 px) — the fonts-are-inconsistent complaint is still live",
+   "fix": "set 'Harita 1 · Dalga 12' to Nunito 16 px #E6EDF5 and the three numbers to Nunito Bold 24 px; force every panel title to one size: Eczar 24 px"
+  },
+  {
+   "where": "all six settings rows, gap between the label text (ends x≈810-860) and the value widget (starts x=1110)",
+   "what": "250-565 px of dead horizontal space per row across a 719 px content column — the label/void/value split is exactly the dashboard layout the user rejected, and no row carries an icon",
+   "fix": "shrink the content column: move the panel's right border from x=1475 to x=1291 (content width 719 -> 560) so the 260 px value column leaves a label-to-value gap of at most 180 px, and add a 24 px rune glyph gutter per row"
+  },
+  {
+   "where": "the three primary actions: 'Kapat' (x=1253-1450), 'Devam Et' (x=1432-1820), highlighted 'DEVAM ET' (x=90-460)",
+   "what": "three different gold fills (#F7D45C, #C9A24A, #B8933F) and two label conventions (Nunito Bold 16 sentence case vs 14 px uppercase) — the primary button is not one component",
+   "fix": "one primary component everywhere: 44 px tall plate filled #F5C542, 2 px #8A6A16 border, Nunito Bold 16 px #20180A sentence-case label, pressed state #D9A931 only"
+  },
+  {
+   "where": "section headers 'EKRAN' (glyph x=731, text x=755) and 'GRAFİK' vs row labels (x=731)",
+   "what": "the rune glyph pushes the section title 24 px right of the row-label column, so the content area has two left edges instead of one shared label column",
+   "fix": "move the glyph into a 24 px gutter at x=707 and start the header text at x=731, exactly on the row-label column; keep header text at Nunito Bold 14 px uppercase like the rows"
+  },
+  {
+   "where": "'Varsayılanlara dön' button (x=467-681, y=792-828) vs the red 'ÇIKIŞ' button (x=90-460, y=852-890)",
+   "what": "a destructive reset is styled as an inert grey stone plate while only ÇIKIŞ uses the red danger token, and its 14 px label is smaller than the 16 px 'Kapat' — the red=danger rule is applied to one of two destructive controls",
+   "fix": "restyle it with the danger component already used by ÇIKIŞ: fill #2A1214, 2 px #C0392B border, label #E86B60 Nunito Bold 16 px, 44 px tall to match Kapat"
+  },
+  {
+   "where": "'Süren koşu' panel, timestamp 'Kayıt 2026-12-06 03:55' (y=839) and stat labels 'Kale / Kule / Mana' (≈11 px)",
+   "what": "the timestamp is explainer/helper text banned by the no-helper-text rule and sits at ~3.2:1 contrast (#6B7280 on #101726); the stat labels are below a readable 12 px at #8B95A7",
+   "fix": "delete the timestamp line (24 px of reclaimed height, move the 'Devam Et' button up by 24 px); raise stat labels to Nunito 13 px #C6D2E0 for ≥4.5:1"
+  }
+ ],
+ "top_fix": "Remove the 40 px panel overlap: the settings dialog must not intersect the menu column — set its left border to x=503 (20 px clear gap) or replace the menu column while it is open, then re-run every panel through the rule that no two rects may intersect."
+}

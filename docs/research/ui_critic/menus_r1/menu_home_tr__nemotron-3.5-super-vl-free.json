@@ -1,0 +1,50 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Left-panel title 'RUNECRAFT' sits in a thin grey stock capsule (~16px tall) with corner brackets that cramp the Eczar title; the header reads like a cheap asset-store badge.",
+  "fonts": "Right panel mixes four scales — 'Süren köşü' ~20px, 'Harita 1 · Dalga 12' ~16px, stat labels 'Kale/Kule/Mana' ~11px caps, values '1/4/810' ~22px — and the left buttons use yet another weight; no Eczar/Nunito system anywhere.",
+  "padding": "Left menu buttons run full panel width with icon-to-text gap drifting row to row and ~60px of empty dark space below 'ÇIKIŞ'; rows do not keep one shared left edge and label column.",
+  "empty_space": "Right panel has an ~110px empty dark band between the stat row and 'Devam Et', plus dead space around the date line; left panel top has ~40px dead space above 'RUNECRAFT'.",
+  "dashboard": "Right panel shows three separate bordered stat cards (Kale 1 / Kule 4 / Mana 810) like an analytics dashboard instead of a carved stone rune tablet; no cyan corner studs, side pips, or top rune channel.",
+  "stock_controls": "Top bar '0 KRP | 1 | PROFİL 1' is a thin dark stock bar with a generic person icon and default font; menu icons (+/play/person/gear) look like default engine controls."
+ },
+ "flaws": [
+  {
+   "where": "Left panel header, the 'RUNECRAFT' title capsule",
+   "what": "A thin grey stock capsule ~16px tall with corner brackets cramps the Eczar title; it reads as a cheap asset-store badge, not a carved stone header.",
+   "fix": "Replace it with a 44px-tall carved stone header bar spanning the panel width minus 24px, a cyan rune channel along its top edge, 'RUNECRAFT' in Eczar 26px centered, 12px vertical padding inside."
+  },
+  {
+   "where": "Right panel text ('Süren köşü', subtitle, stat labels and values)",
+   "what": "Four unrelated sizes/weights — title ~20px, subtitle ~16px, labels 'Kale/Kule/Mana' ~11px caps, values '1/4/810' ~22px — plus the left buttons in another weight; fonts are inconsistent, no Eczar/Nunito system.",
+   "fix": "One type system everywhere: titles Eczar 22px, subtitles Nunito 14px, stat values Nunito Bold 24px, labels Nunito 12px uppercase, buttons Nunito 16px."
+  },
+  {
+   "where": "Right panel middle band between the stat row and 'Devam Et'",
+   "what": "The stat boxes float above ~110px of empty dark space before the button, with more dead space around the date line — too much empty area and a dashboard, not a game.",
+   "fix": "Stack the three stats vertically in one carved column on the left half (16px row gap), put 'Devam Et' directly beneath with a 16px gap, delete the empty band; keep all content ≥12px inside borders."
+  },
+  {
+   "where": "Top resource bar '0 KRP | 1 | PROFİL 1'",
+   "what": "A thin dark stock bar with a generic person icon and default font — a plain default control that looks out of place next to the carved stone panels.",
+   "fix": "Replace with a carved light-stone pill bar 34px tall with a cyan top channel; Nunito 14px resources with a gold accent on the primary value, 'PROFİL 1' in Eczar 14px pill, 10px horizontal padding inside each pill."
+  },
+  {
+   "where": "Left panel menu buttons (icons and 'ÇIKIŞ')",
+   "what": "Icons (+/play/person/leaf/house/gear) look like stock engine icons and the icon-to-text gap drifts row to row; danger 'ÇIKIŞ' differs only by outline, so hierarchy is weak.",
+   "fix": "Swap stock icons for carved rune icons 22px with a 6px gap to text, uniform 14px horizontal padding on all buttons sharing one left edge; make 'ÇIKIŞ' red fill with white text, keep gold 'DEVAM ET' as primary fill."
+  },
+  {
+   "where": "Right panel container",
+   "what": "Three separate bordered stat cards with no cyan corner studs, side pips, or top rune channel — it breaks the visual language and looks like a dashboard.",
+   "fix": "One carved dark-granite panel with 4px cyan corner studs and 3px side pips at mid-edges, a cyan rune channel along the top edge, stats carved as a single column, not separate cards."
+  },
+  {
+   "where": "Left panel top above 'RUNECRAFT'",
+   "what": "~40px of empty dark space around the 60px rune sigil — too much empty area and the header feels lost.",
+   "fix": "Reduce the sigil to 40px inside a 52px carved stone circle at top-center, run the cyan top channel behind it, and start the 'RUNECRAFT' header 20px below."
+  }
+ ],
+ "top_fix": "Rebuild the left-panel header as a 44px carved stone bar with a cyan top rune channel and 'RUNECRAFT' in Eczar 26px centered with 12px vertical padding — the first thing the player sees and the source of the 'cheap header / title too big' complaint."
+}

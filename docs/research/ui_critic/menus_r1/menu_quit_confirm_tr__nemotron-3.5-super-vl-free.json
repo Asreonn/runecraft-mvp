@@ -1,0 +1,55 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Upheld — the top strip is a detached cheap default bar starting at the screen edge; no cyan channel, no corner studs.",
+  "fonts": "Upheld — three competing title sizes (Eczar ~34pt, ~26pt, Nunito ~20pt) across two panels; no shared scale.",
+  "padding": "Upheld — buttons and rows have no consistent inner padding; varying icon widths break the one-label-column rule.",
+  "empty_space": "Upheld — ~897px empty band between the panels plus empty bands inside panels; large empty areas.",
+  "dashboard": "Upheld — UI reads as two floating dashboard cards (header strip + stat card) on a background, not a game shell.",
+  "stock_controls": "Upheld — flat yellow pills and grey rectangles look like default engine widgets, not carved light-stone buttons."
+ },
+ "flaws": [
+  {
+   "where": "top header strip 0 KRP | 1 | PROFİL 1 (x=13-570, y=17-58)",
+   "what": "detached cheap default full-width dark bar starting at the screen edge x=13 while the left panel starts at x=58; no cyan top channel or corner studs; reads as a floating dashboard HUD strip.",
+   "fix": "merge into the left panel family — same dark stone panel, left edge at x=58, 4px cyan channel along the top edge, 4px cyan corner studs, sitting directly above RUNECRAFT as one header unit."
+  },
+  {
+   "where": "panel titles RUNECRAFT (left, y~330) and Süren koşu / Harita 1 · Dalga 12 (right, y~625-650)",
+   "what": "titles too big and inconsistent — about 34pt Eczar versus about 26pt versus about 20pt Nunito, three competing scales on two panels; breaks hierarchy.",
+   "fix": "single title scale — all panel titles Eczar Bold 24pt with 0.4 letter spacing; section line Nunito SemiBold 16pt; apply identically on both panels."
+  },
+  {
+   "where": "left panel grey rows YENİ KÖŞÜ through AYARLAR (x=68-485, y~466-778)",
+   "what": "plain flat light-grey rectangles with a thin border — default-looking stock buttons, no carved stone bevel, no gold or red metal rim; varying icon widths so labels do not share one label column.",
+   "fix": "carved light-stone button component — 40px tall, 3px bevel highlight top and left plus 3px shadow bottom and right, fixed 34px icon box so every label starts at x=112 (one label column); primary DEVAM ET gold fill plus 2px gold rim; danger row red fill plus 2px red rim."
+  },
+  {
+   "where": "right panel stat area 1 Kale / 4 Kule / 810 Mana plus timestamp Kayıt 2026-12-06 03:55 (x=1480-1832, y~715-835)",
+   "what": "dashboard stat card — three same-size boxes for unequal values (1 versus 810) plus a dim helper timestamp line the rules forbid; a readout, not a title-plus-decision panel.",
+   "fix": "collapse to title-plus-decision — one Nunito SemiBold 16pt section line Harita 1 · Dalga 12, a single row of pill badges Kale 1, Kule 4, Mana 810 at 28px tall, and delete the timestamp line."
+  },
+  {
+   "where": "right panel Devam Et button (x=1440-1832, y~850-892)",
+   "what": "flat yellow rounded pill — plain default control with no stone carving, no cyan corner studs; looks like a stock widget pasted on.",
+   "fix": "carved light-stone primary button — gold fill, 2px gold rim, 3px bevel, fixed 44px tall, cyan corner studs matching the panel, Nunito SemiBold 18pt centered."
+  },
+  {
+   "where": "band between left panel right edge x~498 and right panel left edge x~1395, plus area above the right panel y~165-593",
+   "what": "about 897px empty voxel band and a floating card — large empty area; two floating dashboard cards on a background, dashboard not a game.",
+   "fix": "place the right panel directly beside the left panel with a 30px gutter (left edge x=528), top-aligned at y=165 and bottom-matched at y=945 so both panels form one continuous UI band with no inter-panel gap and no floating card."
+  },
+  {
+   "where": "bottom of the left panel below OYUNDAN ÇIKILSIN MI? (y~884-945)",
+   "what": "about 60px empty dark band inside the left panel bottom and empty areas inside panels; violates no large empty areas.",
+   "fix": "shrink the left panel height to end 20px below the last button (y~904) so no empty band remains inside any panel."
+  },
+  {
+   "where": "header values 0 KRP / 1 and stat labels Kale / Kule / Mana (14pt grey on dark)",
+   "what": "low-contrast 14pt grey text on dark background, below 4.5:1, unreadable at 1080 and pure dashboard helper info.",
+   "fix": "header values Nunito SemiBold 16pt pure white; stat labels Nunito SemiBold 14pt stone-white; remove all helper-only lines."
+  }
+ ],
+ "top_fix": "merge the detached top header into the left panel as one stone panel with a 4px cyan top channel, 4px cyan corner studs, and left edge aligned to x=58, sitting directly above RUNECRAFT so the header is one game-shell unit instead of a cheap floating dashboard strip."
+}

@@ -1,0 +1,65 @@
+{
+ "score": 6,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Light silver pill with thin cyan corner ticks instead of the panels' dark granite + 4px rune channel + 8px studs; carries a 130px empty dark track and 175px of dead space after 'PROFİL 1'.",
+  "fonts": "Eczar and Nunito are swapped across the same roles: left 'DEVAM ET' is Nunito 15px caps, right 'Devam Et' is Eczar 20px title case; 'Harita 1 • Dalga 12' at ~24px outranks the ~22px game title.",
+  "padding": "'RUNECRAFT' plaque sits 40px inside the left panel while every row sits 21px inside — 19px off one left edge; vertical bands between emblem, plaque, rows and bottom border are 28/44/31px instead of 12px.",
+  "empty_space": "Header has ~175px blank after the profile label; left panel has a 44px band between title and first row; the right card has a dead band between the stat tiles and the button.",
+  "dashboard": "Three flat dark rounded 'card' tiles, a tiny grey timestamp line, and centred symmetric composition read as a stats widget, not a game panel.",
+  "stock_controls": "Unlabelled empty dark bar beside the gold '1', generic 8px-radius rounded stat tiles, and plain dark square icon tiles are default widget forms."
+ },
+ "flaws": [
+  {
+   "where": "top-left header, dark bar right of the gold '1' (x≈150–280, y≈36–52)",
+   "what": "Unlabelled, unfilled dark rounded track: no value, no maximum, no rune styling; 130px of a 540px header consumed by an empty stock progress bar.",
+   "fix": "Replace with a 96x28 carved counter chip (#1B2330 fill, 3px #1A2536 border, 6px cyan corner studs) holding a 20px Eczar gold '1'; delete the track or fill 60px with #35D6E0."
+  },
+  {
+   "where": "top-left header, region after 'PROFİL 1' (x≈375–550)",
+   "what": "~175px of empty grey bar; header is ~540px wide for ~350px of content.",
+   "fix": "Shrink the header to x=24–395 (~371px) with 12px inner padding, or fill x=380–540 with a second carved chip; allow no gap larger than 12px."
+  },
+  {
+   "where": "top-left header frame",
+   "what": "Silver-grey pill (#A8B6C6 border) with cyan only as thin corner ticks — a different component from the dark granite panels' 4px cyan rune top channel and 8px studs.",
+   "fix": "Rebuild as granite strip: #161C28 fill, 4px #2FD3DE rune channel on the top edge, 8px cyan studs at both ends, 12px content inset, 6px corner radius matching the menu panel."
+  },
+  {
+   "where": "the two gold 'Devam Et' buttons: left menu row 1 and bottom of the 'Süren koşu' card",
+   "what": "Same primary component uses Nunito 15px uppercase 'DEVAM ET' on the left and Eczar 20px title case 'Devam Et' on the right, and two gold primaries compete on one screen.",
+   "fix": "Keep one primary: left button 376x44 gold with Nunito 16px bold uppercase; convert the card button to a 396x40 light-stone secondary labeled 'KOŞUYA DÖN' in Nunito 14px uppercase."
+  },
+  {
+   "where": "'Süren koşu' card headline 'Harita 1 • Dalga 12' (y≈690–715)",
+   "what": "Eczar ~24px mixed case is larger than the 'RUNECRAFT' title (~22px); secondary status outranks primary identity and clashes with the all-caps menu.",
+   "fix": "Set the headline to Eczar 18px with 0.5px tracking; set 'Süren koşu' to Nunito 13px uppercase #9FB6C6 with an 8px gap above."
+  },
+  {
+   "where": "three stat tiles in the 'Süren koşu' card: '1 Kate', '4 Kule', '810 Mana'",
+   "what": "Flat #262B3B rounded rectangles with 8px radius, no rune channel, no studs, no carved border, grey 12px lowercase labels at ~3:1 contrast — generic dashboard cards.",
+   "fix": "Use 116x68 carved tiles: 3px #101720 border, 2px cyan top rune line, 6px corner studs; number Eczar 26px #F2F7FA, label Nunito 11px bold uppercase #C8D8E4 with 1px tracking."
+  },
+  {
+   "where": "'Kayıt 2026-12-06 03:55' line in the 'Süren koşu' card (y≈838)",
+   "what": "Helper/explainer text in #7A8699 on #151A24 (~3.5:1), violating 'title plus decision only' and adding a 26px dead band above the button.",
+   "fix": "Delete the line; if the save date is needed, add a fourth stat tile labeled 'TARİH' / '06.12.26' in Nunito 11px uppercase #C8D8E4."
+  },
+  {
+   "where": "left panel, 'RUNECRAFT' plaque vs the eight menu rows",
+   "what": "Plaque starts at x≈108 (40px inset), rows start at x≈89 (21px inset): 19px off a shared left edge, so the label column shifts too.",
+   "fix": "Set both to a 20px inset: plaque x=88–468 (381x36), rows x=88–468, 28x28 icon tiles at x=96, labels at x=136."
+  },
+  {
+   "where": "left panel vertical rhythm: emblem → plaque → first row → bottom border",
+   "what": "Emblem bottom y≈310 to plaque y≈338 = 28px; plaque bottom y≈374 to first button y≈418 = 44px; last button y≈904 to border y≈935 = 31px — 2–4x the required 12px, with a 96px emblem dominating the top.",
+   "fix": "Shrink the emblem to 64x64 inline left of the 381x36 plaque, start the first row at y≈300, and cap every vertical gap at 12px."
+  },
+  {
+   "where": "'ÇIKIŞ' danger button label in the left panel",
+   "what": "Dark red text (#B23B42) on dark red fill (#5C242A), ~2.8:1, versus the high-contrast gold and stone rows.",
+   "fix": "Set fill #6E252C, 2px #E06A6A border, and label #F6E9E9 in Nunito 16px bold uppercase."
+  }
+ ],
+ "top_fix": "Rebuild the header as a 371x54 granite strip (#161C28, 4px #2FD3DE top rune channel, 8px studs, 12px inset) and replace the empty 130px bar with one 96x28 carved counter chip — this removes the cheap header, the stock progress track, and the 175px dead band in a single change."
+}

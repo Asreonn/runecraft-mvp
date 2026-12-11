@@ -1,0 +1,80 @@
+{
+ "score": 5,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The 542×52 strip at x=28–564, y=18–70 is a light-grey bevel with no granite inset, and an unlabelled 98px dark bar at x=177–275 sits between the gold '1' counter and 'PROFİL 1'; '0' is Eczar 20px and 'KRP' is Nunito 11px inside the same chip, so it reads as a debug HUD, not a rune header.",
+  "fonts": "Typefaces are assigned by widget instead of role: keycaps 'W','S','1','C','Alt' are Eczar serif bold while 'Home' and 'Tab' in the same 118×36 component are Nunito sans bold; the header counter mixes Eczar '0' with Nunito 'KRP' in one 60px chip.",
+  "padding": "The control column has five different right edges (radio x=1424, toggle x=1434, section rule x=1442, dropdown x=1454, slider value x=1455), and the settings modal at x=444 clips the right 18px of the menu's gold 'DEVAM ET' button (x=88–462).",
+  "empty_space": "Settings Data tab leaves 225px of bare granite between the last row (y=570) and footer buttons (y=795); the account screen spends 384px (y=606–990) on five empty '+ YENİ PROFİL' cards and 186px (y=354–540) on five blank rows in SON İŞLEMLER.",
+  "dashboard": "Game tab is a label-plus-control list with three zero counters, five zero-value DENEYİM rows and five placeholder profile cards; there is no reward, state change or game-facing decision on screen, so the panel reads as a settings table.",
+  "stock_controls": "The Camera speed slider at x=1045–1390, y=557 is a flat grey/black HTML range with a 12px round white thumb; Hasar sayıları and Kamera efektleri are default iOS switches, and Pencereden çıkınca duraklat and Kenardan kaydırma are default 12px radio dots."
+ },
+ "flaws": [
+  {
+   "where": "Top-left header strip, x=28–564, y=18–70",
+   "what": "Unlabelled 98×20 segmented dark bar at x=177–275 between the coin '1' and 'PROFİL 1'; 4px silver bevel, no cyan channel, and Eczar '0' plus Nunito 'KRP' share one chip.",
+   "fix": "Delete the 98px bar; rebuild as a 542×52 granite strip with 8px inset, 2px cyan top channel, coin as 16px gold octagon + '1' Eczar 20px, and 'KRP' Nunito 12px in a separate chip with 12px spacing."
+  },
+  {
+   "where": "Ayarlar panel top edge, y=234, x=444–1480",
+   "what": "The rune channel is a flat 2px cyan line with five identical 12px Y glyphs at 125px pitch and two cyan diamonds at the ends; it is drawn onto the granite with no recess and is only 11px above the 24px 'Ayarlar' title.",
+   "fix": "Replace with an 8px-deep recessed channel #0B2B33, a 1px #5FE0F0 top highlight, four distinct 8px runes at 160px pitch, 10×10 chamfered end studs, and a 220px title break at x=850–1070."
+  },
+  {
+   "where": "Settings modal over left menu, x=444–486",
+   "what": "The modal starts at x=444 and hides the right 18px of the menu's gold 'DEVAM ET' button (x=88–462), cutting off its right stud and bevel; no scrim or z-offset separates the two panels.",
+   "fix": "Move the settings panel to x=500, redraw the menu button at x=88–440, and put a full-viewport rgba(4,8,16,0.55) scrim behind the modal with a 14px gap to the menu edge."
+  },
+  {
+   "where": "Kamera hızı slider, Game tab, x=1045–1390, y=557",
+   "what": "A 345px flat grey/black stock range track with a 12px round white thumb at x=1162, no cyan fill and no bevel, directly below carved gold buttons; '1.00×' is bare gold Nunito at x=1412.",
+   "fix": "Use a 6px carved channel #0E1620 with a 1px inset shadow, #4FD8E8 fill from x=1045 to the thumb, a 14×14 octagonal gold thumb with a 2px dark bevel, and a right-aligned 70px value column ending at x=1454."
+  },
+  {
+   "where": "Booleans and dropdowns, Game tab, y=295–666",
+   "what": "Four control languages in one panel: 28×16 white iOS toggles at y=364 and y=658, 12px grey radio dots at y=463 and y=608, dark native dropdowns with bare chevrons at y=314, and the custom slider.",
+   "fix": "Use one 28×16 carved toggle for all four booleans (track #1A2430, 12px #E8B44A knob, 2px cyan ON glow) and rebuild dropdowns as 340×40 carved plates with a 12px rune chevron."
+  },
+  {
+   "where": "Right control edge, Game and Data tabs, x=1424–1455",
+   "what": "Anchors are x=1424 for radios, x=1434 for toggles, x=1442 for section rules, x=1454 for dropdowns and x=1455 for the slider value, so rows do not share one edge despite the 12px-inset rule.",
+   "fix": "Snap every control to one right edge x=1454: dropdowns x=1114–1454, toggles and radios centred at x=1440, values right-aligned to x=1454, section rules x=733–1454."
+  },
+  {
+   "where": "Settings footer area, Data tab y=570–795",
+   "what": "225px of empty granite between 'Profili sıfırla' (y=536–570) and the footer buttons (y=795–833); the Game tab leaves 135px and the Display tab 175px because panel height is fixed at 634px.",
+   "fix": "Size the panel per tab: Data y=221–690 with footer y=630, Game y=221–755 with footer y=695, Display y=221–735 with footer y=675; keep a 24px bottom inset and 12px button inset."
+  },
+  {
+   "where": "PANELLER section divider, Controls tab, x=1130–1442, y=542",
+   "what": "The 1px rule starts at x=1130, under the title text (x=1135–1217), so the header reads as underlined; the KAMERA rule above starts 20px after its title at x=855.",
+   "fix": "Start the rule at title right edge + 16px = x=1233, end at x=1442 with an 8px diamond cap, matching the KAMERA header's spacing."
+  },
+  {
+   "where": "Keycap row, Controls tab, x=952–1450",
+   "what": "Single-character caps (W,S,A,D,Q,E,N,1,2,3,5,C,B,Alt,Esc) use Eczar serif bold, while 'Home' and 'Tab' in the same 118×36 component use Nunito sans bold.",
+   "fix": "Set all keycaps to Nunito SemiBold 15px with 0.5px letter-spacing on a 118×36 carved plate with a 2px bevel and 4px text inset."
+  },
+  {
+   "where": "PROFİLLER grid, account panel, x=545–1417, y=606–990",
+   "what": "Five 422×186 cards contain only a 40×40 cyan '+' and a 15px Eczar 'YENİ PROFİL' label, leaving roughly 60px empty above and below; the first card uses 12px-inset top-left content, so one grid mixes centred and left-aligned layouts.",
+   "fix": "Keep one 422×186 '+ YENİ PROFİL' card at x=995–1417, y=606–792, shrink the panel bottom to y=812, and fill the freed area with a 2×4 grid of 64×64 rune slots at 12px gutters."
+  },
+  {
+   "where": "SON İŞLEMLER column, account panel, x=1225–1870, y=354–540",
+   "what": "Five empty 38px bars with no text, icon or value form a 186px blank block that pushes the panel down to y=1044.",
+   "fix": "Delete the five rows; put one centred 240×40 inset plate with 'Henüz işlem yok' in Nunito 14px, or let İLERLEME span x=545–1870."
+  },
+  {
+   "where": "Quit action, left menu button, y=855–895",
+   "what": "Clicking ÇIKIŞ only relabels the same button to 'OYUNDAN ÇIKILSIN MI?'; no dialog appears and there is no cancel choice, so a destructive action has no explicit decision.",
+   "fix": "Open a 480×200 granite modal at x=720, y=440 with an 18px Eczar title and two 200×44 buttons: 'EVET, ÇIK' red #7E2B2B at x=748 and 'VAZGEÇ' stone at x=972, both with 12px inset."
+  },
+  {
+   "where": "Pause screen, hint plate x=706–1218, y=983–1050",
+   "what": "Two lines of helper copy sit outside the pause panel while the world is dimmed but the HUD (speed buttons, Zanaat/Tüccar, currency) stays bright, splitting focus in a modal state.",
+   "fix": "Delete the hint plate and apply a rgba(4,8,16,0.6) scrim over all 1920×1080 including the HUD, leaving only the 512×312 pause panel at full brightness."
+  }
+ ],
+ "top_fix": "Rebuild every settings control from one carved rune component set — a 6px cyan-filled channel with a 14px octagonal thumb for sliders, a 28×16 gold toggle for booleans, and 340×40 carved dropdown plates — then snap all of them to a single right edge x=1454 with 12px insets. That removes the stock-widget look and the five misaligned anchors in one pass."
+}

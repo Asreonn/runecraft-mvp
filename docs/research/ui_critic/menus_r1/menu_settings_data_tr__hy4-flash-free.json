@@ -1,0 +1,65 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Still broken. The top-left currency/profile bar spans x24–564 while the menu panel starts at x66 — a 42px left-edge mismatch — and '0 KRP' / '1' use a condensed mono face absent from the two-font system.",
+  "fonts": "Partly applied only. Eczar titles and Nunito body exist, but the header strip uses a third face, section-header rune glyphs start at x742 against labels at x735, and the run panel mixes 24px and 30px numerals in one stat row.",
+  "padding": "Not fixed. Section glyphs drift 7px from the label column; the settings divider stops at y775 while the footer button extends to y835; the section rule's diamond ends 2px from the panel border instead of 12px inside it.",
+  "empty_space": "Worst remaining issue. Settings panel is ~636px tall for three rows: ~240px blank under 'Profil sıfırla' (y570–795) and ~260px blank under 'Veri' in the tab rail (y535–795).",
+  "dashboard": "It reads as a form: two-column label/control table, three rule-divided section headers, no rune-channel art in the content field, and a status timestamp. No game affordance anywhere in the body.",
+  "stock_controls": "Unchanged. 'Otomatik kayıt sayısı' is a default browser select (dark rounded box + tiny white chevron) and both booleans are stock iOS pills — none carries the carved-stone bevel, corner studs, or cyan rune detailing used elsewhere."
+ },
+ "flaws": [
+  {
+   "where": "'Ayarlar' title on the settings panel top edge, y≈228–244",
+   "what": "The 26px Eczar title is printed directly on the cyan rune channel at y≈232; the channel line and its downward arrow glyphs pass through the text. Zero clearance, hard overlap.",
+   "fix": "Move the title down 18px to y=250 with a 24px Eczar baseline at y≈270 so it clears the channel by 12px."
+  },
+  {
+   "where": "Settings content below 'Profil sıfırla' (right column, y≈570–795) and tab rail below 'Veri' (y≈535–795)",
+   "what": "Two large empty areas totalling ~500px of dead panel; a 636px-tall board built for three rows, which is the main driver of the 'dashboard' read.",
+   "fix": "Rebuild the settings board at 416px tall (y220–636) and place the footer row at y=584–624 with 12px bottom padding."
+  },
+  {
+   "where": "'Otomatik kayıt sayısı' value control, x1110–1457 y295–335",
+   "what": "Plain dark rounded rectangle with a 6px white chevron — a stock HTML select. No bevel, no cyan corner studs, no rune glyph; it contradicts every carved-stone button on screen.",
+   "fix": "Replace with the carved light-stone button component at 347×40: 2px #E8D8A8 top bevel, #6B6254 face, Nunito Bold 18px gold '5', 6px cyan pips at x1116 and x1451, 12px rune chevron glyph."
+  },
+  {
+   "where": "Boolean toggles for 'Oyun günlüğü ve telemetri' (x1415–1450, y355–372) and 'Test sesleri' (y451–468)",
+   "what": "Stock white/gray iOS pill switches, 35×17px — half the 40px row height, so they float off-centre and share no material language with the panel.",
+   "fix": "Swap both for a 40×22 carved-stone toggle: 2px #E8D8A8 bevel, #35D7E8 rune-groove fill in the on state, 18×18 gold bevelled square thumb, centred at x1410–1450."
+  },
+  {
+   "where": "'Süren koşu' panel (x1443–1875, y642–935) overlapping the settings board (right edge x1485)",
+   "what": "The panels overlap 42px horizontally and ~214px vertically; the run panel's top-left corner and its first cyan rune marker are buried behind the settings panel.",
+   "fix": "Move the run panel to x=1497 with width 411px so its right edge lands at 1908, leaving 12px gaps on both sides."
+  },
+  {
+   "where": "First stat cell '1 / Kate' in the 'Süren koşu' panel, x≈1485–1510 y760–790",
+   "what": "The numeral '1' and the cyan downward rune marker at x≈1490 y765 occupy the same pixels; the value is masked and the 'Kate' label is clipped by the cell edge.",
+   "fix": "Shift the stat trio right 16px to start at x=1501, using 124px cells with 12px gaps and Nunito Bold 28px #F2E6C8 values."
+  },
+  {
+   "where": "Section headers 'KAYIT VE GÜNLÜK', 'GELİŞTİRİCİ', 'PROFİL' (glyph x742) versus row labels (x735)",
+   "what": "7px left-edge drift between the two columns the design rules say must share one edge; the rule's diamond tip also ends at x1483, only 2px from the panel border instead of 12px inside.",
+   "fix": "Set glyph and label left edges to x=735 and end each section rule at x=1450."
+  },
+  {
+   "where": "Danger buttons 'Çıkış' (x95–463, y857–897) and 'Profil sıfırla' (x1117–1450, y531–570)",
+   "what": "Two destructive actions rendered as incompatible components: one a thin dark-red outline with dark fill, the other a bright red filled plate with white text. Same action class, two languages.",
+   "fix": "Use one carved danger component for both: 2px #B23A3A bevel, #5A1A1A fill, Nunito Bold 16px #F5D9D9 label, 6px red corner studs, 12px inner padding."
+  },
+  {
+   "where": "Header bar top-left, x24–564 y18–70",
+   "what": "Left edge is 42px off the menu panel's x66; '0 KRP', '1', 'PROFİL 1' use a condensed monospace face outside the Eczar/Nunito system, and the bar floats 93px above the panel with no connector.",
+   "fix": "Rebuild at x66–488 (422px wide), set all three labels to Nunito SemiBold 16px, and add a 4px cyan rune spine from y70 down to the panel top at y163."
+  },
+  {
+   "where": "'Kayıt 2026-12-06 03.55' in the 'Süren koşu' panel, y≈865",
+   "what": "13px gray text (~#7A8290 on #14161C) at roughly 3:1 contrast — unreadable at 1:1 scale — and it is the only non-actionable line on the panel, exactly the helper text the brief forbids.",
+   "fix": "Delete the timestamp; if status display is required, set Nunito Medium 15px #B9C6D4 and place it 12px above the panel's bottom border."
+  }
+ ],
+ "top_fix": "Rebuild the settings board at 416px tall (y220–636) on one 40px row grid with a shared x735 label edge and x1110 control edge, swap the select and both pills for the carved-stone components, and drop the title off the rune channel — one pass removes the empty space, the stock widgets, the alignment drift, and the title collision."
+}

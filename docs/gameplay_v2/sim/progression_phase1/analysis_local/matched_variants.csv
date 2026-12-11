@@ -1,0 +1,2 @@
+match,control,treatment,map_reached_delta,total_waves_cleared_delta,xp_earned_delta,total_scouts_delta,artifact_offers_delta,artifact_taken_delta,mana_end_delta,stones_end_delta,towers_final_delta,supporters_final_delta
+"('phase1_overlay', 73121, 'fresh/balanced', 'advanced', 'adaptive_generalist', 'improved')",default,flat_growth118,0,0,4,-3,0,0,-26.30000000000001,-8,-2,0

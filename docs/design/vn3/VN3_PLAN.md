@@ -1,4 +1,5 @@
 # VN3 — Uygulama planı ve Faz 0 denetimi (Claude, 2026-11-18)
+> **SUPERSEDED IN PART — 19 Kas.** K1: kulenin kendi temel atışı yoktur; gövde hasarı `rune_mult` olur, rünsüz kule ateş etmez (`DECISIONS.md`, VN3 K1 değişikliği). K8 para birimi: V1 rün tekleri mana ile kalır; V2 tekleri N8 kuruyla taş olur (`DECISIONS.md`, QOL-N). Bu dosya VN3 tasarım kaydı olarak kalır; K1/K8 metinlerinden uygulama yapılmaz.
 
 Kaynak spesifikasyonlar (değiştirilmeden kullanılır): `RuneCraft_Kule_Govdeleri_Kodeksi_V2.md`,
 `RuneCraft_Tuccar_Ekonomi_Tasarimi_V2.md` (bu klasörde). Kullanıcının VN3 görev metni ek kararları verir;

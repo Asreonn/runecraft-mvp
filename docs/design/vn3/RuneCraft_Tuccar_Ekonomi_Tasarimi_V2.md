@@ -1,4 +1,5 @@
 # RuneCraft — Tüccarlar, Seçmeli Paketler ve Ortak Nadirlik Sistemi V2
+> **SUPERSEDED IN PART:** (1) Kumarbaz boş riski ödeme öncesi **gösterilmez** — gizli oran kullanıcı tercihiyle kalıcı kuraldır (`DECISIONS.md`, gizli oran bölümü). (2) v3 sandık/kumar ağaç tavanının üstünde G5 açabilir (`DECISIONS.md`, 9 Ara sandık bölümü). (3) Hesap/KRP + önkoşul (F2/F3) ve koşu sonu paneli (F5) uygulandı. Aşağıdaki görünür-risk / "G5 çıkmaz" satırları tarih olarak kalır.
 **Durum:** tasarım spesifikasyonu; fiyat/olasılık test edilmemiş başlangıç değerleridir. 2026-11-18.  
 **V1'in yerini alır.** V1'deki sabit “3 G1 al” paketleri ve Kumarbazın yalnız iki tip tek-ödüllü paketi geçersizdir.
 

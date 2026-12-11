@@ -1,0 +1,45 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Confirmed. The 'DURAKLATILDI' header is all-caps Eczar at ~28px sitting on a flat near-black band with only four tiny 4px cyan corner studs and no full top-edge rune channel; it looks cheap and the title is too big.",
+  "fonts": "Confirmed. Title uses Eczar while button labels ('Devam et', 'Ayarlar', 'Çıkış') use mismatched sizes and weights with no single Nunito scale; the centered gold primary differs from the danger button.",
+  "padding": "Partially confirmed. Rows share left/right edges but column widths mismatch (left ~230px vs right ~215px) and the bottom gap (~65px) breaks the even >= 12px-inside-borders rule.",
+  "empty_space": "Confirmed. ~65px of empty dark granite sits below the last button row down to the panel bottom edge — a large empty area.",
+  "dashboard": "Confirmed. Flat rounded-rectangle buttons on a centered dark modal read as a generic dashboard overlay, not a carved stone game panel.",
+  "stock_controls": "Confirmed. All six buttons use a uniform default bevel and corner radius (stock widget look) instead of carved light-stone buttons with bevel highlight and inner shadow."
+ },
+ "flaws": [
+  {
+   "where": "pause-panel header 'DURAKLATILDI' at the top edge",
+   "what": "all-caps Eczar title ~28px on a flat near-black band with only four 4px cyan corner studs and no full top-edge rune channel — a cheap modal header whose title is too big and crushes button hierarchy",
+   "fix": "set the title to Eczar 20px mixed-case 'Duraklatıldı' inside a 44px-tall carved light-stone header bar with the cyan rune channel running the full top edge and 12px inner padding"
+  },
+  {
+   "where": "button labels 'Devam et', 'Ayarlar', 'Oyunu kaydet', 'Oyunu yükle', 'Ana menü', 'Çıkış'",
+   "what": "no consistent Nunito scale — 'Devam et' is centered and larger/bolder than 'Çıkış', weights differ per button, so fonts are inconsistent and the primary reads like a default widget",
+   "fix": "render every label in Nunito 16px left-aligned inside carved buttons; reserve Eczar 20px for the title only"
+  },
+  {
+   "where": "all six buttons in the panel",
+   "what": "uniform default rounded-rectangle fills with a flat bevel and identical corner radius — plain stock controls that look out of place and make it a dashboard, not a game",
+   "fix": "replace with a carved light-stone button component: 44px tall, 2px bevel highlight on top and left edges, inner shadow, 12px horizontal padding; gold #D4A017 for primary, red #A32A2A for danger"
+  },
+  {
+   "where": "bottom of the pause panel below the last row ('Ana menü' / 'Çıkış')",
+   "what": "~65px of empty dark granite between the last row (~y=638) and the panel bottom (~y=703) — a large empty area that violates the no-large-empty-areas rule",
+   "fix": "trim the panel height so it ends ~24px below the last row (or add a bottom secondary row), keeping all content >= 12px inside borders"
+  },
+  {
+   "where": "primary button 'Devam et'",
+   "what": "same 45px height as every secondary button and full-width centered like a default dialog — no visual hierarchy, so the primary action does not command attention",
+   "fix": "make 'Devam et' 56px tall gold primary; keep secondaries at 44px light stone"
+  },
+  {
+   "where": "header text 'DURAKLATILDI' on the panel",
+   "what": "light-gray title (~#B0B0B0) on near-black (~#1A1A1A) at roughly 4.5:1 or weaker, plus noisy tiny cyan corner studs — poor readability and contrast",
+   "fix": "set the title to pure white #FFFFFF on the header bar for >= 7:1 contrast and drop the decorative corner-stud noise"
+  }
+ ],
+ "top_fix": "replace the six stock rounded-rectangle buttons with a carved light-stone button component (44px tall, 2px top/left bevel highlight, inner shadow, 12px horizontal padding; gold #D4A017 primary 'Devam et' at 56px tall, red #A32A2A danger 'Çıkış', every label Nunito 16px left-aligned) and trim the panel to end ~24px below the last row"
+}

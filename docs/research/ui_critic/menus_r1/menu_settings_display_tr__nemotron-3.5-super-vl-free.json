@@ -1,0 +1,45 @@
+{
+ "score": 4,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "Confirmed: the settings panel title \"Ayarlar\" is oversized and the EKRAN/GRAFİK section heads use a different size/treatment than the panel title, so there is no single title scale and the header reads as cheap.",
+  "fonts": "Confirmed: Eczar serif and Nunito are not applied by role — panel title is a large serif, section heads are small all-caps Nunito, body labels and values mix sizes, so fonts are inconsistent across the menu.",
+  "padding": "Confirmed: right-edge settings controls (toggle dot, \"60\" spinbox, dropdowns) sit flush against the panel border, well under 12 px inside, and the bottom button row is detached from the content.",
+  "empty_space": "Confirmed: every settings row leaves 300–660 px of empty dark panel between its left label and its far-right control, plus ~150 px empty above the bottom buttons and ~70 px below them.",
+  "dashboard": "Confirmed: the settings rows are laid out as metric rows with far-right values, and the right panel stacks big Kale/Kule/Mana counters — an analytics dashboard, not in-game UI.",
+  "stock_controls": "Confirmed: the \"FPS sınırı\" \"60\" spinbox and the row toggle dots are unthemed default widgets with no stone carving or cyan accent, so they look like stock controls out of place."
+ },
+ "flaws": [
+  {
+   "where": "settings panel right column, rows Tam ekran / FPS sınırı / FPS'i göster / Grafik kalitesi / Ölçekleme",
+   "what": "each label is left-aligned (~x 718) but its control is placed at a different x (toggle dot ~x 1390, \"60\" spinbox ~x 1100-1330, dropdowns ~x 1180-1390), leaving 300-660 px of empty dark panel per row; that is a dashboard metric layout, not compact decision rows, and it breaks the one-label-column rule and the no-large-empty-areas rule.",
+   "fix": "collapse to a single control column: right-align all labels to x 700, left-align every control at x 716 (16 px fixed gap), give each row one height, delete the far-right control column, and cap the content width so no row holds more than ~200 px of empty space."
+  },
+  {
+   "where": "settings row \"FPS sınırı\"",
+   "what": "the value \"60\" sits in a plain dark-gray default spinbox/input with no stone carving, no cyan accent and no hover state — an unthemed engine widget that looks out of place next to the carved light-stone buttons (user complaint: plain default controls).",
+   "fix": "replace the default spinbox with a stone-carved numeric stepper matching the light-stone buttons (height ~38 px, light-stone face, gold primary state, cyan 2 px focus ring, +/- arrows carved in the same stone)."
+  },
+  {
+   "where": "panel title \"Ayarlar\" and section heads \"EKRAN\" / \"GRAFİK\"",
+   "what": "titles are too big and inconsistent: \"Ayarlar\" is a large centered serif while \"EKRAN\"/\"GRAFİK\" are small all-caps Nunito, breaking the Eczar-for-titles / Nunito-for-body rule and making the header look cheap (user complaints: header cheap, titles too big, fonts inconsistent).",
+   "fix": "apply one title system: panel title \"Ayarlar\" in Eczar at 30 px, section heads \"EKRAN\"/\"GRAFİK\" in Eczar at 20 px with a cyan 2 px rune underline, all body labels and values in Nunito 16 px; remove all-caps Nunito titles."
+  },
+  {
+   "where": "bottom of settings panel, buttons \"Varsayılanlara dön\" and \"Kapat\"",
+   "what": "the last content row ends at ~y 585 but the buttons start at ~y 742, leaving ~150 px of empty dark panel above them, and the panel runs to ~y 852 leaving ~70 px empty below the buttons — large empty areas and a detached button row (user complaints: too much empty space, padding issues).",
+   "fix": "anchor the button row directly below the last content row with a 24 px gap (buttons at ~y 609-647) and shrink the panel height to content height + 24 px bottom padding (panel bottom ~y 671)."
+  },
+  {
+   "where": "right-side panel \"Süren koşu\"",
+   "what": "it stacks three big metric counters (Kale 1 / Kule 4 / Mana 810) with the numbers far larger than any title, reading like analytics; that is literally a dashboard, not in-game UI (user complaint: looks like a dashboard, not a game).",
+   "fix": "replace the counter stack with a single carved-stone status strip: one row at Nunito 16 px showing an icon, \"Harita 1 · Dalga 12\" and small mana/kule reads, with nothing larger than body text; demote or drop the \"Kayıt 2026-12-06 03:55\" timestamp to 12 px."
+  },
+  {
+   "where": "settings panel right edge / panel border",
+   "what": "the rightmost controls (\"60\" spinbox, dropdown arrows, toggle dots) end nearly flush against the panel border, under 12 px inside, violating the keep-content >= 12 px inside borders rule (user complaint: margins/padding issues in Settings).",
+   "fix": "set a 24 px right content margin so the rightmost control (dropdown arrow) ends at least 24 px inside the panel edge, and apply the same 24 px margin to the left label column."
+  }
+ ],
+ "top_fix": "Collapse the settings right column into one label column with every control at a fixed 16 px gap (labels right-aligned to x 700, controls left-aligned at x 716), delete all far-right controls, and cap row width so no settings row holds more than ~200 px of empty space — this single construction change removes the dashboard metric layout, the big empty areas, and the inconsistent control placement at once."
+}

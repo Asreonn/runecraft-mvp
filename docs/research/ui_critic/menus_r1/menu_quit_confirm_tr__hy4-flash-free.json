@@ -1,0 +1,75 @@
+{
+ "score": 6,
+ "verdict": "no-ship",
+ "user_complaints": {
+  "header": "The 542x56 bar at x24,y16 uses a chrome bevel and a 110x16 black value box after the gold coin; the RUNECRAFT plaque at x108,y337 is a silver bevel 18px right of the x90 button column with 26px caps.",
+  "fonts": "Eczar is used for titles AND for the eight row labels, the 28px stat numerals and the 22px PROFİL 1; Nunito is relegated to 12-16px metadata (KRP, Kate/Kule/Mana, Kayıt). The brief reserves Eczar for titles only.",
+  "padding": "Left panel: 22px row gaps but 45px between the title plaque and the first button and 43px below the exit row; plaque left edge x108 vs x90 buttons. Right panel: 35px from cards to timestamp and 28px below the button.",
+  "empty_space": "917px of the 1920px width between the menu panel (ends x488) and the run panel (starts x1405) is bare terrain; inside the run panel 53px separates the stat cards from the action button.",
+  "dashboard": "The Süren koşu panel is a centered analytics card: three 123x65 number tiles, a grey Kayıt timestamp and a full-width action row, with no left-aligned label column.",
+  "stock_controls": "The seven secondary rows are 376x40 silver chrome gradient bars with 1px bevels; the 110x16 black box beside the coin is an empty input-field shape; the two Devam Et bars are flat HTML-style gold gradients with a brown icon chip on one."
+ },
+ "flaws": [
+  {
+   "where": "top-left resource bar, the value box after the gold coin (x170-280, y33-50)",
+   "what": "A 110x16 pure-black rectangle with square corners and no granite texture reads as an unfilled HTML input or progress track; it is the only stock-widget fill on screen.",
+   "fix": "Replace it with a 40x40 granite token: 2px #C79A1E border, 24px coin glyph, Nunito SemiBold 20px numeral on #1B2130."
+  },
+  {
+   "where": "top-left resource bar, the PROFİL 1 cluster (x293-400, y33-52)",
+   "what": "PROFİL 1 is 22px bold Eczar while KRP 34px to its left is 12px Nunito — a 10px size gap and two families inside one 56px-tall control.",
+   "fix": "Set every label in this bar to Nunito SemiBold 18px with tabular numerals; reserve Eczar for panel titles."
+  },
+  {
+   "where": "top edge of the main menu panel (x68-488, y164-940)",
+   "what": "The largest granite panel has no cyan rune channel and no corner studs, while the smaller Süren koşu panel has both — the signature element appears on only one of two panels.",
+   "fix": "Add a 4px #3FD0E4 channel 12px below the panel top with 3px rune ticks every 24px, plus 8px cyan studs at all four corners and 6px side pips at y=552."
+  },
+  {
+   "where": "RUNECRAFT title plaque (x108-446, y337-373)",
+   "what": "A light silver beveled banner — a different material from the granite panel — sits 18px right of the button column at x90 and carries 26px serif caps, the largest text in the file.",
+   "fix": "Delete the plaque; render RUNECRAFT in Eczar 22px, letter-spacing 2px, #4FD8E8, left edge x90, 20px below the emblem, with a 2px cyan rule 376px wide beneath it."
+  },
+  {
+   "where": "the seven secondary rows of the left menu (x90-466, y480-830)",
+   "what": "376x40 light-grey chrome gradient bars with 1px silver bevels and 30x30 dark icon chips are default web buttons, not carved stone.",
+   "fix": "Rebuild as carved light-stone buttons: #D8D2C4 fill, 2px inset #8A7F6B border, 6px radius, 44px height, 24px white rune glyph in a flat 24px chip, Nunito SemiBold 18px #2A2E38 label at x144."
+  },
+  {
+   "where": "both Devam Et buttons: left panel y418-458 and right panel y866-910",
+   "what": "Same action, two components: 40px vs 44px height, amber outline vs gold gradient with diamond pips, 30x30 brown icon chip vs no icon.",
+   "fix": "Use one 44px primary component in both places: #F2B830 to #D89A18 vertical gradient, 2px #FFE08A border, 6px radius, Eczar 20px #2A2110 label, identical 24px rune chip."
+  },
+  {
+   "where": "Süren koşu panel header (x1570-1690, y646-716)",
+   "what": "Süren koşu is 26px Eczar and Harita 1 • Dalga 12 is 24px Eczar — a 2px difference — and both are centered, so the subtitle competes with the title and nothing shares the x90 menu left edge.",
+   "fix": "Set the title to Eczar 22px #4FD8E8 left-aligned at x1433 and the subtitle to Nunito 16px #A9B4C2 on that same x1433 edge, 12px below."
+  },
+  {
+   "where": "band between the stat cards and the button in the Süren koşu panel (y813-866)",
+   "what": "A single 14px grey line Kayıt 2026-12-06 03:55 occupies 53px of dead band — helper text the brief forbids — with 23px above it and 15px below.",
+   "fix": "Delete the timestamp line; move the button to top y829 (16px under the cards) and cut the panel height from 298px to 258px so bottom padding stays 14px."
+  },
+  {
+   "where": "the three stat cards (x1433-1556, 1573-1695, 1712-1827; y748-813)",
+   "what": "28px serif numerals over 14px grey #9AA3B5 labels on #242938 tiles; the third tile is 115px wide versus 123px for the first two, breaking the grid by 8px.",
+   "fix": "Make all three cards 123x65; give each a 20px rune icon and a 16px Nunito SemiBold #E8EDF4 label on one left-aligned row at x1449, with the 28px Eczar numeral right-aligned at x1540 in #F2B830."
+  },
+  {
+   "where": "menu row right ends (x440-455, y438 / 562 / 810)",
+   "what": "Three of eight rows carry a stray amber dot and five carry none — an unresolved state marker that reads as a rendering artifact on otherwise identical buttons.",
+   "fix": "Remove all three dots, or add a 6px #4FD8E4 pip at x450 on every one of the eight rows."
+  },
+  {
+   "where": "OYUNDAN ÇIKILSIN MI? row (x90-466, y852-896)",
+   "what": "A 2px red outline on a light-grey chrome fill with the same 30x30 dark chip as secondary rows; the label is the only question in the UI and the fill gives it no danger weight.",
+   "fix": "Fill the 44px row with solid #8E2B2B, 2px #D9544D border, 6px radius, Nunito SemiBold 18px #F5E9E9 label reading ÇIKIŞ, and a 24px door glyph chip."
+  },
+  {
+   "where": "center of the screen (x488-1405)",
+   "what": "917px of the 1920px width between the two UI clusters is empty grass and one zigzag wall; the run panel floats in the bottom-right with no compositional anchor.",
+   "fix": "Move the Süren koşu panel to x520-973, y164 so it butts against the menu panel's right edge, or add a 120px-tall granite rune banner across x520-1370 at y820."
+  }
+ ],
+ "top_fix": "Replace all ten buttons (eight menu rows, both Devam Et bars, the exit row) with one 44px carved-stone component: #D8D2C4 fill, 2px inset #8A7F6B border, 6px radius, 24px rune-glyph chip, Nunito SemiBold 18px label at a shared x+54 inset, #F2B830 gold for primary and solid #8E2B2B for danger."
+}

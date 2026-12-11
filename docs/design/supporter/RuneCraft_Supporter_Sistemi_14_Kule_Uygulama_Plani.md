@@ -1,4 +1,5 @@
 # RuneCraft — Supporter Sistemi ve 14 Yeni Kule Gövdesi
+> **SUPERSEDED IN PART:** Supporter v1 is implemented (`docs/design/supporter/SUPPORTER_V1.md` is the implementation report; this plan file is history). Jolt/supporter timer state is **not** saved (DECISIONS, supporter section) — any "must persist in save" text below is void. Slot renames: poison G3 `heal_suppression` → corrosion (9 Dec), water slot migration (DECISIONS).
 ## Uygulama planı / geliştiriciye görev sözleşmesi — 23 Kasım 2026
 
 > **Durum:** ONAYLANAN TASARIM KARARLARI + ÖNERİLEN UYGULAMA PLANI. Bu dosya kodun yazıldığını veya sayıların dengelendiğini iddia etmez.
