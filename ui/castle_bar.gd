@@ -1,6 +1,6 @@
 extends Control
 ## The castle's HP above the castle in the game world (user, 2026-11-02: HP is a real gauge, so it belongs on the castle;
-## mana and stones are counters in the top left). HUD v3 (user 29 Nov chose option B): the castle medallion — an octagon
+## mana and stones are counters in the top left). HUD v3 (user 29 Nov chose option B): the castle medallion — a chamfered square (11 Dec; an octagon before)
 ## with the castle sigil and the HP number; the HP drains along its border. Under 30 % the sigil and number turn red.
 ## Follows the castle on screen every frame; hidden while the castle is off screen.
 
@@ -30,13 +30,13 @@ func setup(g) -> void:
 	ring = V3.PolyProgress.new(spec, Tokens.color("color.red.400"))
 	bar.add_child(ring)
 	sigil = Parts.picture(Kit.icon_tight("ui", "castle", Tokens.color("color.bone.100")), Vector2(18, 18))
-	sigil.position = Vector2(side * 0.5 - 9, 11)
+	sigil.position = Vector2(side * 0.5 - 9, side * 0.5 - 18.0)
 	bar.add_child(sigil)
 	caption = Parts.label("", "batch_d.type.number", "color.text.number")
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	caption.position = Vector2(0, 28)
+	caption.position = Vector2(0, side * 0.5 - 1.0)
 	caption.size = Vector2(side, 22)
-	caption.add_theme_font_size_override("font_size", 17)
+	caption.add_theme_font_size_override("font_size", 15)
 	bar.add_child(caption)
 
 

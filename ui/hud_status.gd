@@ -59,15 +59,16 @@ func _init(h) -> void:
 
 func _top_left() -> void:
 	## HUD v3 "keeper": a granite band (named for the existing layout audits) with two readout wells — mana + rate,
-	## stones + the run's HRP (added by hud_run_meta) — and the hexagon level medallion over its left end.
+	## stones + the run's HRP (added by hud_run_meta) — and the level medallion inside its left end (11 Dec: a
+	## chamfered square that sits in the band, which now starts at the 24 px screen margin like the letter under it).
 	var V3 := preload("res://ui/hudv3_parts.gd")
-	var plaque := V3.band("ResourcesPlaqueV8", Rect2(84, V3.BAND_Y, 268, V3.BAND_H))   # user 29 Nov: hug the readouts
+	var plaque := V3.band("ResourcesPlaqueV8", Rect2(24, V3.BAND_Y, 328, V3.BAND_H))   # user 29 Nov: hug the readouts
 	resources_plaque = plaque
 	hud.root.add_child(plaque)
 	# wells sit 12 px inside the band (clear of its groove; user 29 Nov: "mana bar overlaps the border")
-	var mana_well := V3.well(Rect2(36, 12, 220, 24))
+	var mana_well := V3.well(Rect2(96, 12, 220, 24))
 	plaque.add_child(mana_well)
-	stone_well = V3.well(Rect2(36, 40, 220, 24))
+	stone_well = V3.well(Rect2(96, 40, 220, 24))
 	plaque.add_child(stone_well)
 	var skin := preload("res://ui/skin.gd")
 	for pair in [[mana_well, "rune/resource__icon__mana"], [stone_well, "rune/resource__icon__mana-stone"]]:
@@ -149,7 +150,7 @@ func _layout_wave_buttons() -> void:
 
 func _top_center() -> void:
 	## HUD v3 "wave crest": one granite band (WavePlaque, 700×76) centred on x = 960 — five carved speed keys on its
-	## left wing, the boss pip + up to three enemy cells on its right wing — the octagon wave medallion (number, "/ N",
+	## left wing, the boss pip + up to three enemy cells on its right wing — the wave medallion (a chamfered square since 11 Dec) (number, "/ N",
 	## wave progress along its border) over its centre, and Start wave hanging 16 px under it.
 	var V3 := preload("res://ui/hudv3_parts.gd")
 	wave_plaque = V3.band("WavePlaque", Rect2(610, V3.BAND_Y, 700, V3.BAND_H))
@@ -254,17 +255,17 @@ func _top_center() -> void:
 	hud.wave_lbl = Parts.label("", "batch_d.type.heading", "color.text.number")
 	hud.wave_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hud.wave_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	hud.wave_lbl.position = Vector2(0, 12)
-	hud.wave_lbl.size = Vector2(side, 44)
+	hud.wave_lbl.position = Vector2(0, side * 0.5 - 26.0)
+	hud.wave_lbl.size = Vector2(side, 36)
 	hud.wave_lbl.add_theme_font_override("font", Tokens.font("panel_title"))
-	hud.wave_lbl.add_theme_font_size_override("font_size", 30)
+	hud.wave_lbl.add_theme_font_size_override("font_size", 26)
 	wave_medal.add_child(hud.wave_lbl)
 	wave_total = Parts.label("", "label_small", "color.text.primary")
 	wave_total.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	wave_total.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	wave_total.position = Vector2(0, 61)
+	wave_total.position = Vector2(0, side * 0.5 + 6.0)
 	wave_total.size = Vector2(side, 18)
-	wave_total.add_theme_font_size_override("font_size", 13)
+	wave_total.add_theme_font_size_override("font_size", 12)
 	wave_medal.add_child(wave_total)
 
 	hud.next_row = Control.new()

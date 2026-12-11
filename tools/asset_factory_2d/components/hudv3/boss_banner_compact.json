@@ -15,7 +15,6 @@
     "h": 54,
     "corner": 10
    },
-   "shadow": "@elevation.panel",
    "transform": {
     "translate": [
      18,

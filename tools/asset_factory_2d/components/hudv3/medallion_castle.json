@@ -3,26 +3,19 @@
  "kind": "component",
  "version": "1.0.0",
  "size": {
-  "w": 68,
-  "h": 68
+  "w": 60,
+  "h": 60
  },
  "layers": [
   {
-   "type": "regular_polygon",
-   "cx": 34.0,
-   "cy": 36.5,
-   "r": 30,
-   "n": 8,
-   "rotation": -67.5,
-   "fill": "@hudv3.kit.alpha_shadow"
-  },
-  {
-   "type": "regular_polygon",
-   "cx": 34.0,
-   "cy": 34.0,
-   "r": 30,
-   "n": 8,
-   "rotation": -67.5,
+   "type": "rect",
+   "x": 4,
+   "y": 4,
+   "w": 52,
+   "h": 52,
+   "corner": {
+    "chamfer": 8
+   },
    "fill": {
     "type": "linear",
     "from": [
@@ -46,152 +39,46 @@
    },
    "stroke": {
     "color": "@hudv3.kit.ink_900",
-    "width": 2.2
+    "width": 2,
+    "align": "inside"
    }
   },
   {
-   "type": "regular_polygon",
-   "cx": 34.0,
-   "cy": 34.0,
-   "r": 27.6,
-   "n": 8,
-   "rotation": -67.5,
-   "fill": "none",
-   "stroke": {
-    "color": "@hudv3.kit.stone_100",
-    "width": 0.9,
-    "opacity": 0.5
-   }
+   "type": "rect",
+   "x": 6.4,
+   "y": 6.4,
+   "w": 47.2,
+   "h": 47.2,
+   "corner": {
+    "chamfer": 6.594
+   },
+   "fill": "@hudv3.kit.night_900"
   },
   {
-   "type": "regular_polygon",
-   "cx": 34.0,
-   "cy": 34.0,
-   "r": 24.8,
-   "n": 8,
-   "rotation": -67.5,
+   "type": "rect",
+   "x": 11.6,
+   "y": 11.6,
+   "w": 36.8,
+   "h": 36.8,
+   "corner": {
+    "chamfer": 3.548
+   },
    "fill": "@hudv3.kit.night_700",
    "stroke": {
     "color": "@hudv3.kit.ink_900",
-    "width": 1.8
+    "width": 1.2
    }
   },
   {
-   "type": "regular_polygon",
-   "cx": 34.0,
-   "cy": 34.0,
-   "r": 22.6,
-   "n": 8,
-   "rotation": -67.5,
-   "fill": "none",
+   "type": "line",
+   "x1": 14,
+   "y1": 5.4,
+   "x2": 46,
+   "y2": 5.4,
    "stroke": {
-    "color": "@hudv3.kit.stone_500",
-    "width": 0.8,
-    "opacity": 0.4
-   }
-  },
-  {
-   "type": "regular_polygon",
-   "cx": 44.486,
-   "cy": 8.686,
-   "r": 2.4,
-   "n": 4,
-   "rotation": -90,
-   "fill": "@hudv3.kit.stone_100",
-   "stroke": {
-    "color": "@hudv3.kit.ink_900",
-    "width": 0.8
-   }
-  },
-  {
-   "type": "regular_polygon",
-   "cx": 59.314,
-   "cy": 23.514,
-   "r": 2.4,
-   "n": 4,
-   "rotation": -90,
-   "fill": "@hudv3.kit.stone_100",
-   "stroke": {
-    "color": "@hudv3.kit.ink_900",
-    "width": 0.8
-   }
-  },
-  {
-   "type": "regular_polygon",
-   "cx": 59.314,
-   "cy": 44.486,
-   "r": 2.4,
-   "n": 4,
-   "rotation": -90,
-   "fill": "@hudv3.kit.stone_100",
-   "stroke": {
-    "color": "@hudv3.kit.ink_900",
-    "width": 0.8
-   }
-  },
-  {
-   "type": "regular_polygon",
-   "cx": 44.486,
-   "cy": 59.314,
-   "r": 2.4,
-   "n": 4,
-   "rotation": -90,
-   "fill": "@hudv3.kit.stone_100",
-   "stroke": {
-    "color": "@hudv3.kit.ink_900",
-    "width": 0.8
-   }
-  },
-  {
-   "type": "regular_polygon",
-   "cx": 23.514,
-   "cy": 59.314,
-   "r": 2.4,
-   "n": 4,
-   "rotation": -90,
-   "fill": "@hudv3.kit.stone_100",
-   "stroke": {
-    "color": "@hudv3.kit.ink_900",
-    "width": 0.8
-   }
-  },
-  {
-   "type": "regular_polygon",
-   "cx": 8.686,
-   "cy": 44.486,
-   "r": 2.4,
-   "n": 4,
-   "rotation": -90,
-   "fill": "@hudv3.kit.stone_100",
-   "stroke": {
-    "color": "@hudv3.kit.ink_900",
-    "width": 0.8
-   }
-  },
-  {
-   "type": "regular_polygon",
-   "cx": 8.686,
-   "cy": 23.514,
-   "r": 2.4,
-   "n": 4,
-   "rotation": -90,
-   "fill": "@hudv3.kit.stone_100",
-   "stroke": {
-    "color": "@hudv3.kit.ink_900",
-    "width": 0.8
-   }
-  },
-  {
-   "type": "regular_polygon",
-   "cx": 23.514,
-   "cy": 8.686,
-   "r": 2.4,
-   "n": 4,
-   "rotation": -90,
-   "fill": "@hudv3.kit.stone_100",
-   "stroke": {
-    "color": "@hudv3.kit.ink_900",
-    "width": 0.8
+    "color": "@hudv3.kit.stone_100",
+    "width": 1.0,
+    "opacity": 0.5
    }
   }
  ],

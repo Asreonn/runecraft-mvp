@@ -272,3 +272,50 @@ Still on the old look (drawn in GDScript or legacy Penpot textures; each needs a
 
 - **Q8. Tabs over the right panel:** A) keys fill the band with an 8 px inset (done; the band's rim stays
   visible), B) no band, the two tabs and the menu key run edge to edge across the 472×76 area.
+
+## Round 5: designer pass on shapes, ornaments and shadows (asrin, 11 Dec 17:37)
+
+asrin: the hexagons and octagons in the top bars, the panels' border decorations and the shadows under elements
+look bad; look at it as a UI designer.
+
+### Critique of round 4 (my own work)
+
+1. **Shape soup in the top bar.** One strip mixed a hexagon (level), octagons (wave, enemy cells, castle), rectangles
+   (speed keys) and, under it, hexagon artifacts. Nothing tied them together; the eye reads noise, not a system.
+2. **Medallions broke the band.** The wave octagon (88 px) stuck 6 px out of the 76 px band, and the level hexagon
+   hung off the band's left end. The crossing edges looked like a mistake, not a crest.
+3. **Stuck-on ornaments.** Cyan corner studs, side pips, a diamond cap every 480 px on the title rule, four rivets on
+   every button and diamonds on every toast. At 1:1 they are 3 to 6 px specks that compete with the content and say
+   nothing about hierarchy.
+4. **Muddy shadows.** Offset drop shadows under buttons, keys, tiles, toasts, cells, slots and medallions doubled the
+   ink edge into a dirty smear, most visibly on the bright map. The band's soft shadow showed only in my mocks (the
+   runtime PNG clips it), so the mocks also misrepresented the game.
+5. **Too many concentric rims.** The band had four lines (ink edge, stone rim, hairline, inner line); it read busy.
+
+### What changed
+
+| Part | Round 5 |
+|---|---|
+| band, slab | ink edge, one stone rim, a faint top light, one inner line; no shadow |
+| channel (title rule) | plain engraved line, continuous when tiled (no diamond caps) |
+| button, key | flat face, 1 px top light, 3 px bottom lip; no rivets, no shadow, no inner rim |
+| tile, toast, cell | ink edge + one rim; toast keeps only its 3 px accent bar; cell is now a chamfered square |
+| medallion_level / wave / castle | 45-degree chamfered squares (60 / 60 / 52 px) with a dark groove for the progress track; they sit inside the band |
+| rune / tower / relic slot, altar, stage, boss banner | offset shadow layer removed (shapes and grade frames unchanged) |
+
+Code (UI only, untested here because Godot cannot run):
+- `ui/hudv3_parts.gd`: `MEDALLION` specs are chamfered squares; `PolyProgress` traces a chamfered square when the spec
+  has `chamfer`; `dress()` no longer adds the corner studs and side pips.
+- `ui/hud_status.gd`, `ui/meta_keeper.gd`: the keeper band starts at the 24 px screen margin (x 24, w 328, wells at
+  x 96) so the level square sits inside it and lines up with the letter under it; wave number and "/ N" placed
+  relative to the medallion size (Eczar 26 / Nunito 12).
+- `ui/castle_bar.gd`: sigil and HP number placed relative to the smaller square.
+
+Still on the old look (unchanged from round 4's list): code-drawn slots in slot.gd and friends, Penpot slot, card and
+grade-bead textures, resource icons, the slider knob's diamond, the artifact hexagon (Q7).
+
+Pictures: `topbar5_before_after.png`, `kit5_parts.png`, `mock5_hud_craft.png`, `mock5_inventory.png`,
+`mock5_decision.png`, `mock5_menus.png` (mockups from the published PNGs, not game captures).
+
+Checks: factory unittests 92 run, same 8 baseline errors; `tools/verify_layout.py` same 8 baseline errors; manifest
+288 ids, 0 missing files. `tests/run.sh` and `tools/import_check.sh` not run (no Godot).

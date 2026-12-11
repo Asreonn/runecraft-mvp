@@ -28,32 +28,9 @@
   {
    "type": "rect",
    "x": 0,
-   "y": 1.5,
-   "w": "$param.w",
-   "h": {
-    "$calc": [
-     "-",
-     "$param.h",
-     1.5
-    ]
-   },
-   "corner": {
-    "chamfer": 8
-   },
-   "fill": "@hudv3.kit.alpha_shadow"
-  },
-  {
-   "type": "rect",
-   "x": 0,
    "y": 0,
    "w": "$param.w",
-   "h": {
-    "$calc": [
-     "-",
-     "$param.h",
-     1.5
-    ]
-   },
+   "h": "$param.h",
    "corner": {
     "chamfer": 8
    },
@@ -79,7 +56,7 @@
     "$calc": [
      "-",
      "$param.h",
-     7.5
+     7
     ]
    },
    "corner": {
@@ -89,143 +66,49 @@
   },
   {
    "type": "line",
-   "x1": 8.6,
-   "y1": 3.6,
+   "x1": 8,
+   "y1": 3.3,
    "x2": {
     "$calc": [
      "-",
      "$param.w",
-     8.6
+     8
     ]
    },
-   "y2": 3.6,
+   "y2": 3.3,
    "stroke": {
     "color": "@hudv3.kit.stone_50",
     "width": 1.2,
-    "opacity": 0.75
-   }
-  },
-  {
-   "type": "line",
-   "x1": 7.4,
-   "y1": 5.8,
-   "x2": {
-    "$calc": [
-     "-",
-     "$param.w",
-     7.4
-    ]
-   },
-   "y2": 5.8,
-   "stroke": {
-    "color": "@hudv3.kit.stone_50",
-    "width": 2.2,
-    "opacity": 0.21000000000000002
+    "opacity": 0.7
    }
   },
   {
    "type": "rect",
-   "x": 4.6,
-   "y": 5.2,
+   "x": 2,
+   "y": 2,
    "w": {
     "$calc": [
      "-",
      "$param.w",
-     9.2
+     4
     ]
    },
    "h": {
     "$calc": [
      "-",
      "$param.h",
-     12.8
+     7
     ]
    },
    "corner": {
-    "chamfer": 4.6
+    "chamfer": 6.6
    },
    "fill": "none",
    "stroke": {
     "color": "@hudv3.kit.stone_500",
     "width": 1.0,
-    "opacity": 0.7
+    "opacity": 0.55
    }
-  },
-  {
-   "type": "regular_polygon",
-   "cx": 9,
-   "cy": 9.4,
-   "r": 1.9,
-   "n": 4,
-   "rotation": -90,
-   "fill": "@hudv3.kit.stone_500",
-   "opacity": 0.8999999999999999
-  },
-  {
-   "type": "regular_polygon",
-   "cx": {
-    "$calc": [
-     "-",
-     "$param.w",
-     9
-    ]
-   },
-   "cy": 9.4,
-   "r": 1.9,
-   "n": 4,
-   "rotation": -90,
-   "fill": "@hudv3.kit.stone_500",
-   "opacity": 0.8999999999999999
-  },
-  {
-   "type": "regular_polygon",
-   "cx": 9,
-   "cy": {
-    "$calc": [
-     "+",
-     {
-      "$calc": [
-       "-",
-       "$param.h",
-       12.4
-      ]
-     },
-     0
-    ]
-   },
-   "r": 1.9,
-   "n": 4,
-   "rotation": -90,
-   "fill": "@hudv3.kit.stone_500",
-   "opacity": 0.8999999999999999
-  },
-  {
-   "type": "regular_polygon",
-   "cx": {
-    "$calc": [
-     "-",
-     "$param.w",
-     9
-    ]
-   },
-   "cy": {
-    "$calc": [
-     "+",
-     {
-      "$calc": [
-       "-",
-       "$param.h",
-       12.4
-      ]
-     },
-     0
-    ]
-   },
-   "r": 1.9,
-   "n": 4,
-   "rotation": -90,
-   "fill": "@hudv3.kit.stone_500",
-   "opacity": 0.8999999999999999
   }
  ],
  "states": {
@@ -233,18 +116,12 @@
   "primary": {
    "layers": [
     {
-     "$replace": 1,
+     "$replace": 0,
      "type": "rect",
      "x": 0,
      "y": 0,
      "w": "$param.w",
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       1.5
-      ]
-     },
+     "h": "$param.h",
      "corner": {
       "chamfer": 8
      },
@@ -256,7 +133,7 @@
      }
     },
     {
-     "$replace": 2,
+     "$replace": 1,
      "type": "rect",
      "x": 2,
      "y": 2,
@@ -271,7 +148,7 @@
       "$calc": [
        "-",
        "$param.h",
-       7.5
+       7
       ]
      },
      "corner": {
@@ -280,181 +157,26 @@
      "fill": "@hudv3.kit.gold_200"
     },
     {
-     "$replace": 3,
+     "$replace": 2,
      "type": "line",
-     "x1": 8.6,
-     "y1": 3.6,
+     "x1": 8,
+     "y1": 3.3,
      "x2": {
       "$calc": [
        "-",
        "$param.w",
-       8.6
+       8
       ]
      },
-     "y2": 3.6,
+     "y2": 3.3,
      "stroke": {
       "color": "@hudv3.kit.gold_50",
       "width": 1.2,
-      "opacity": 0.75
-     }
-    },
-    {
-     "$replace": 4,
-     "type": "line",
-     "x1": 7.4,
-     "y1": 5.8,
-     "x2": {
-      "$calc": [
-       "-",
-       "$param.w",
-       7.4
-      ]
-     },
-     "y2": 5.8,
-     "stroke": {
-      "color": "@hudv3.kit.gold_50",
-      "width": 2.2,
-      "opacity": 0.21000000000000002
-     }
-    },
-    {
-     "$replace": 5,
-     "type": "rect",
-     "x": 4.6,
-     "y": 5.2,
-     "w": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9.2
-      ]
-     },
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       12.8
-      ]
-     },
-     "corner": {
-      "chamfer": 4.6
-     },
-     "fill": "none",
-     "stroke": {
-      "color": "@hudv3.kit.gold_500",
-      "width": 1.0,
       "opacity": 0.7
      }
     },
     {
-     "$replace": 6,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": 9.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.gold_500",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 7,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": 9.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.gold_500",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 8,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       0
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.gold_500",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 9,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       0
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.gold_500",
-     "opacity": 0.8999999999999999
-    }
-   ]
-  },
-  "primary_hover": {
-   "layers": [
-    {
-     "$replace": 1,
-     "type": "rect",
-     "x": 0,
-     "y": 0,
-     "w": "$param.w",
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       1.5
-      ]
-     },
-     "corner": {
-      "chamfer": 8
-     },
-     "fill": "@hudv3.kit.gold_600",
-     "stroke": {
-      "color": "@hudv3.kit.ink_900",
-      "width": 2,
-      "align": "inside"
-     }
-    },
-    {
-     "$replace": 2,
+     "$replace": 3,
      "type": "rect",
      "x": 2,
      "y": 2,
@@ -469,7 +191,57 @@
       "$calc": [
        "-",
        "$param.h",
-       7.5
+       7
+      ]
+     },
+     "corner": {
+      "chamfer": 6.6
+     },
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.gold_500",
+      "width": 1.0,
+      "opacity": 0.55
+     }
+    }
+   ]
+  },
+  "primary_hover": {
+   "layers": [
+    {
+     "$replace": 0,
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": "$param.w",
+     "h": "$param.h",
+     "corner": {
+      "chamfer": 8
+     },
+     "fill": "@hudv3.kit.gold_600",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 2,
+      "align": "inside"
+     }
+    },
+    {
+     "$replace": 1,
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       4
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       7
       ]
      },
      "corner": {
@@ -478,169 +250,64 @@
      "fill": "@hudv3.kit.gold_50"
     },
     {
-     "$replace": 3,
+     "$replace": 2,
      "type": "line",
-     "x1": 8.6,
-     "y1": 3.6,
+     "x1": 8,
+     "y1": 3.3,
      "x2": {
       "$calc": [
        "-",
        "$param.w",
-       8.6
+       8
       ]
      },
-     "y2": 3.6,
+     "y2": 3.3,
      "stroke": {
       "color": "@hudv3.kit.bone_50",
       "width": 1.2,
-      "opacity": 0.75
+      "opacity": 0.7
      }
     },
     {
-     "$replace": 4,
-     "type": "line",
-     "x1": 7.4,
-     "y1": 5.8,
-     "x2": {
-      "$calc": [
-       "-",
-       "$param.w",
-       7.4
-      ]
-     },
-     "y2": 5.8,
-     "stroke": {
-      "color": "@hudv3.kit.bone_50",
-      "width": 2.2,
-      "opacity": 0.21000000000000002
-     }
-    },
-    {
-     "$replace": 5,
+     "$replace": 3,
      "type": "rect",
-     "x": 4.6,
-     "y": 5.2,
+     "x": 2,
+     "y": 2,
      "w": {
       "$calc": [
        "-",
        "$param.w",
-       9.2
+       4
       ]
      },
      "h": {
       "$calc": [
        "-",
        "$param.h",
-       12.8
+       7
       ]
      },
      "corner": {
-      "chamfer": 4.6
+      "chamfer": 6.6
      },
      "fill": "none",
      "stroke": {
       "color": "@hudv3.kit.gold_300",
       "width": 1.0,
-      "opacity": 0.7
+      "opacity": 0.55
      }
-    },
-    {
-     "$replace": 6,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": 9.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.gold_300",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 7,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": 9.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.gold_300",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 8,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       0
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.gold_300",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 9,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       0
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.gold_300",
-     "opacity": 0.8999999999999999
     }
    ]
   },
   "primary_pressed": {
    "layers": [
     {
-     "$replace": 1,
+     "$replace": 0,
      "type": "rect",
      "x": 0,
      "y": 0,
      "w": "$param.w",
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       1.5
-      ]
-     },
+     "h": "$param.h",
      "corner": {
       "chamfer": 8
      },
@@ -652,7 +319,7 @@
      }
     },
     {
-     "$replace": 2,
+     "$replace": 1,
      "type": "rect",
      "x": 2,
      "y": 4,
@@ -667,7 +334,7 @@
       "$calc": [
        "-",
        "$param.h",
-       7.5
+       5
       ]
      },
      "corner": {
@@ -676,151 +343,52 @@
      "fill": "@hudv3.kit.gold_300"
     },
     {
-     "$replace": 3,
+     "$replace": 2,
      "type": "line",
-     "x1": 8.6,
-     "y1": 5.6,
+     "x1": 8,
+     "y1": 5.3,
      "x2": {
       "$calc": [
        "-",
        "$param.w",
-       8.6
+       8
       ]
      },
-     "y2": 5.6,
+     "y2": 5.3,
      "stroke": {
       "color": "@hudv3.kit.gold_200",
       "width": 1.2,
-      "opacity": 0.75
+      "opacity": 0.7
      }
     },
     {
-     "$replace": 4,
-     "type": "line",
-     "x1": 7.4,
-     "y1": 7.8,
-     "x2": {
-      "$calc": [
-       "-",
-       "$param.w",
-       7.4
-      ]
-     },
-     "y2": 7.8,
-     "stroke": {
-      "color": "@hudv3.kit.gold_200",
-      "width": 2.2,
-      "opacity": 0.21000000000000002
-     }
-    },
-    {
-     "$replace": 5,
+     "$replace": 3,
      "type": "rect",
-     "x": 4.6,
-     "y": 7.2,
+     "x": 2,
+     "y": 4,
      "w": {
       "$calc": [
        "-",
        "$param.w",
-       9.2
+       4
       ]
      },
      "h": {
       "$calc": [
        "-",
        "$param.h",
-       12.8
+       5
       ]
      },
      "corner": {
-      "chamfer": 4.6
+      "chamfer": 6.6
      },
      "fill": "none",
      "stroke": {
       "color": "@hudv3.kit.gold_600",
       "width": 1.0,
-      "opacity": 0.7
+      "opacity": 0.55
      }
-    },
-    {
-     "$replace": 6,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": 11.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.gold_600",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 7,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": 11.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.gold_600",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 8,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       2
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.gold_600",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 9,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       2
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.gold_600",
-     "opacity": 0.8999999999999999
     }
    ]
   },
@@ -828,7 +396,7 @@
   "secondary_hover": {
    "layers": [
     {
-     "$replace": 2,
+     "$replace": 1,
      "type": "rect",
      "x": 2,
      "y": 2,
@@ -843,7 +411,7 @@
       "$calc": [
        "-",
        "$param.h",
-       7.5
+       7
       ]
      },
      "corner": {
@@ -852,120 +420,40 @@
      "fill": "@hudv3.kit.stone_100"
     },
     {
-     "$replace": 5,
+     "$replace": 3,
      "type": "rect",
-     "x": 4.6,
-     "y": 5.2,
+     "x": 2,
+     "y": 2,
      "w": {
       "$calc": [
        "-",
        "$param.w",
-       9.2
+       4
       ]
      },
      "h": {
       "$calc": [
        "-",
        "$param.h",
-       12.8
+       7
       ]
      },
      "corner": {
-      "chamfer": 4.6
+      "chamfer": 6.6
      },
      "fill": "none",
      "stroke": {
       "color": "@hudv3.kit.stone_300",
       "width": 1.0,
-      "opacity": 0.7
+      "opacity": 0.55
      }
-    },
-    {
-     "$replace": 6,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": 9.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.stone_300",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 7,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": 9.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.stone_300",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 8,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       0
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.stone_300",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 9,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       0
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.stone_300",
-     "opacity": 0.8999999999999999
     }
    ]
   },
   "secondary_pressed": {
    "layers": [
     {
-     "$replace": 2,
+     "$replace": 1,
      "type": "rect",
      "x": 2,
      "y": 4,
@@ -980,7 +468,7 @@
       "$calc": [
        "-",
        "$param.h",
-       7.5
+       5
       ]
      },
      "corner": {
@@ -989,577 +477,26 @@
      "fill": "@hudv3.kit.stone_300"
     },
     {
-     "$replace": 3,
+     "$replace": 2,
      "type": "line",
-     "x1": 8.6,
-     "y1": 5.6,
+     "x1": 8,
+     "y1": 5.3,
      "x2": {
       "$calc": [
        "-",
        "$param.w",
-       8.6
+       8
       ]
      },
-     "y2": 5.6,
+     "y2": 5.3,
      "stroke": {
       "color": "@hudv3.kit.stone_200",
       "width": 1.2,
-      "opacity": 0.75
-     }
-    },
-    {
-     "$replace": 4,
-     "type": "line",
-     "x1": 7.4,
-     "y1": 7.8,
-     "x2": {
-      "$calc": [
-       "-",
-       "$param.w",
-       7.4
-      ]
-     },
-     "y2": 7.8,
-     "stroke": {
-      "color": "@hudv3.kit.stone_200",
-      "width": 2.2,
-      "opacity": 0.21000000000000002
-     }
-    },
-    {
-     "$replace": 5,
-     "type": "rect",
-     "x": 4.6,
-     "y": 7.2,
-     "w": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9.2
-      ]
-     },
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       12.8
-      ]
-     },
-     "corner": {
-      "chamfer": 4.6
-     },
-     "fill": "none",
-     "stroke": {
-      "color": "@hudv3.kit.stone_500",
-      "width": 1.0,
       "opacity": 0.7
      }
-    },
-    {
-     "$replace": 6,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": 11.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.stone_500",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 7,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": 11.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.stone_500",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 8,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       2
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.stone_500",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 9,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       2
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.stone_500",
-     "opacity": 0.8999999999999999
-    }
-   ]
-  },
-  "danger": {
-   "layers": [
-    {
-     "$replace": 1,
-     "type": "rect",
-     "x": 0,
-     "y": 0,
-     "w": "$param.w",
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       1.5
-      ]
-     },
-     "corner": {
-      "chamfer": 8
-     },
-     "fill": "@hudv3.kit.ink_900",
-     "stroke": {
-      "color": "@hudv3.kit.ink_900",
-      "width": 2,
-      "align": "inside"
-     }
-    },
-    {
-     "$replace": 2,
-     "type": "rect",
-     "x": 2,
-     "y": 2,
-     "w": {
-      "$calc": [
-       "-",
-       "$param.w",
-       4
-      ]
-     },
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       7.5
-      ]
-     },
-     "corner": {
-      "chamfer": 6.6
-     },
-     "fill": "@hudv3.kit.red_900"
     },
     {
      "$replace": 3,
-     "type": "line",
-     "x1": 8.6,
-     "y1": 3.6,
-     "x2": {
-      "$calc": [
-       "-",
-       "$param.w",
-       8.6
-      ]
-     },
-     "y2": 3.6,
-     "stroke": {
-      "color": "@hudv3.kit.red_400",
-      "width": 1.2,
-      "opacity": 0.75
-     }
-    },
-    {
-     "$replace": 4,
-     "type": "line",
-     "x1": 7.4,
-     "y1": 5.8,
-     "x2": {
-      "$calc": [
-       "-",
-       "$param.w",
-       7.4
-      ]
-     },
-     "y2": 5.8,
-     "stroke": {
-      "color": "@hudv3.kit.red_400",
-      "width": 2.2,
-      "opacity": 0.21000000000000002
-     }
-    },
-    {
-     "$replace": 5,
-     "type": "rect",
-     "x": 4.6,
-     "y": 5.2,
-     "w": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9.2
-      ]
-     },
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       12.8
-      ]
-     },
-     "corner": {
-      "chamfer": 4.6
-     },
-     "fill": "none",
-     "stroke": {
-      "color": "@hudv3.kit.red_400",
-      "width": 1.0,
-      "opacity": 0.7
-     }
-    },
-    {
-     "$replace": 6,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": 9.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.red_400",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 7,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": 9.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.red_400",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 8,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       0
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.red_400",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 9,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       0
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.red_400",
-     "opacity": 0.8999999999999999
-    }
-   ]
-  },
-  "danger_hover": {
-   "layers": [
-    {
-     "$replace": 1,
-     "type": "rect",
-     "x": 0,
-     "y": 0,
-     "w": "$param.w",
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       1.5
-      ]
-     },
-     "corner": {
-      "chamfer": 8
-     },
-     "fill": "@hudv3.kit.ink_900",
-     "stroke": {
-      "color": "@hudv3.kit.ink_900",
-      "width": 2,
-      "align": "inside"
-     }
-    },
-    {
-     "$replace": 2,
-     "type": "rect",
-     "x": 2,
-     "y": 2,
-     "w": {
-      "$calc": [
-       "-",
-       "$param.w",
-       4
-      ]
-     },
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       7.5
-      ]
-     },
-     "corner": {
-      "chamfer": 6.6
-     },
-     "fill": "@hudv3.kit.red_700"
-    },
-    {
-     "$replace": 3,
-     "type": "line",
-     "x1": 8.6,
-     "y1": 3.6,
-     "x2": {
-      "$calc": [
-       "-",
-       "$param.w",
-       8.6
-      ]
-     },
-     "y2": 3.6,
-     "stroke": {
-      "color": "@hudv3.kit.red_300",
-      "width": 1.2,
-      "opacity": 0.75
-     }
-    },
-    {
-     "$replace": 4,
-     "type": "line",
-     "x1": 7.4,
-     "y1": 5.8,
-     "x2": {
-      "$calc": [
-       "-",
-       "$param.w",
-       7.4
-      ]
-     },
-     "y2": 5.8,
-     "stroke": {
-      "color": "@hudv3.kit.red_300",
-      "width": 2.2,
-      "opacity": 0.21000000000000002
-     }
-    },
-    {
-     "$replace": 5,
-     "type": "rect",
-     "x": 4.6,
-     "y": 5.2,
-     "w": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9.2
-      ]
-     },
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       12.8
-      ]
-     },
-     "corner": {
-      "chamfer": 4.6
-     },
-     "fill": "none",
-     "stroke": {
-      "color": "@hudv3.kit.red_300",
-      "width": 1.0,
-      "opacity": 0.7
-     }
-    },
-    {
-     "$replace": 6,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": 9.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.red_300",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 7,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": 9.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.red_300",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 8,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       0
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.red_300",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 9,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       0
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.red_300",
-     "opacity": 0.8999999999999999
-    }
-   ]
-  },
-  "danger_pressed": {
-   "layers": [
-    {
-     "$replace": 1,
-     "type": "rect",
-     "x": 0,
-     "y": 0,
-     "w": "$param.w",
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       1.5
-      ]
-     },
-     "corner": {
-      "chamfer": 8
-     },
-     "fill": "@hudv3.kit.ink_900",
-     "stroke": {
-      "color": "@hudv3.kit.ink_900",
-      "width": 2,
-      "align": "inside"
-     }
-    },
-    {
-     "$replace": 2,
      "type": "rect",
      "x": 2,
      "y": 4,
@@ -1574,7 +511,57 @@
       "$calc": [
        "-",
        "$param.h",
-       7.5
+       5
+      ]
+     },
+     "corner": {
+      "chamfer": 6.6
+     },
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_500",
+      "width": 1.0,
+      "opacity": 0.55
+     }
+    }
+   ]
+  },
+  "danger": {
+   "layers": [
+    {
+     "$replace": 0,
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": "$param.w",
+     "h": "$param.h",
+     "corner": {
+      "chamfer": 8
+     },
+     "fill": "@hudv3.kit.ink_900",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 2,
+      "align": "inside"
+     }
+    },
+    {
+     "$replace": 1,
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       4
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       7
       ]
      },
      "corner": {
@@ -1583,169 +570,250 @@
      "fill": "@hudv3.kit.red_900"
     },
     {
-     "$replace": 3,
+     "$replace": 2,
      "type": "line",
-     "x1": 8.6,
-     "y1": 5.6,
+     "x1": 8,
+     "y1": 3.3,
      "x2": {
       "$calc": [
        "-",
        "$param.w",
-       8.6
+       8
       ]
      },
-     "y2": 5.6,
+     "y2": 3.3,
      "stroke": {
-      "color": "@hudv3.kit.red_700",
+      "color": "@hudv3.kit.red_400",
       "width": 1.2,
-      "opacity": 0.75
+      "opacity": 0.7
      }
     },
     {
-     "$replace": 4,
-     "type": "line",
-     "x1": 7.4,
-     "y1": 7.8,
-     "x2": {
-      "$calc": [
-       "-",
-       "$param.w",
-       7.4
-      ]
-     },
-     "y2": 7.8,
-     "stroke": {
-      "color": "@hudv3.kit.red_700",
-      "width": 2.2,
-      "opacity": 0.21000000000000002
-     }
-    },
-    {
-     "$replace": 5,
+     "$replace": 3,
      "type": "rect",
-     "x": 4.6,
-     "y": 7.2,
+     "x": 2,
+     "y": 2,
      "w": {
       "$calc": [
        "-",
        "$param.w",
-       9.2
+       4
       ]
      },
      "h": {
       "$calc": [
        "-",
        "$param.h",
-       12.8
+       7
       ]
      },
      "corner": {
-      "chamfer": 4.6
+      "chamfer": 6.6
      },
      "fill": "none",
      "stroke": {
       "color": "@hudv3.kit.red_400",
       "width": 1.0,
+      "opacity": 0.55
+     }
+    }
+   ]
+  },
+  "danger_hover": {
+   "layers": [
+    {
+     "$replace": 0,
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": "$param.w",
+     "h": "$param.h",
+     "corner": {
+      "chamfer": 8
+     },
+     "fill": "@hudv3.kit.ink_900",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 2,
+      "align": "inside"
+     }
+    },
+    {
+     "$replace": 1,
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       4
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       7
+      ]
+     },
+     "corner": {
+      "chamfer": 6.6
+     },
+     "fill": "@hudv3.kit.red_700"
+    },
+    {
+     "$replace": 2,
+     "type": "line",
+     "x1": 8,
+     "y1": 3.3,
+     "x2": {
+      "$calc": [
+       "-",
+       "$param.w",
+       8
+      ]
+     },
+     "y2": 3.3,
+     "stroke": {
+      "color": "@hudv3.kit.red_300",
+      "width": 1.2,
       "opacity": 0.7
      }
     },
     {
-     "$replace": 6,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": 11.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.red_400",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 7,
-     "type": "regular_polygon",
-     "cx": {
+     "$replace": 3,
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "w": {
       "$calc": [
        "-",
        "$param.w",
-       9
+       4
       ]
      },
-     "cy": 11.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.red_400",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 8,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": {
+     "h": {
       "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       2
+       "-",
+       "$param.h",
+       7
       ]
      },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.red_400",
-     "opacity": 0.8999999999999999
+     "corner": {
+      "chamfer": 6.6
+     },
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.red_300",
+      "width": 1.0,
+      "opacity": 0.55
+     }
+    }
+   ]
+  },
+  "danger_pressed": {
+   "layers": [
+    {
+     "$replace": 0,
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": "$param.w",
+     "h": "$param.h",
+     "corner": {
+      "chamfer": 8
+     },
+     "fill": "@hudv3.kit.ink_900",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 2,
+      "align": "inside"
+     }
     },
     {
-     "$replace": 9,
-     "type": "regular_polygon",
-     "cx": {
+     "$replace": 1,
+     "type": "rect",
+     "x": 2,
+     "y": 4,
+     "w": {
       "$calc": [
        "-",
        "$param.w",
-       9
+       4
       ]
      },
-     "cy": {
+     "h": {
       "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       2
+       "-",
+       "$param.h",
+       5
       ]
      },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.red_400",
-     "opacity": 0.8999999999999999
+     "corner": {
+      "chamfer": 6.6
+     },
+     "fill": "@hudv3.kit.red_900"
+    },
+    {
+     "$replace": 2,
+     "type": "line",
+     "x1": 8,
+     "y1": 5.3,
+     "x2": {
+      "$calc": [
+       "-",
+       "$param.w",
+       8
+      ]
+     },
+     "y2": 5.3,
+     "stroke": {
+      "color": "@hudv3.kit.red_700",
+      "width": 1.2,
+      "opacity": 0.7
+     }
+    },
+    {
+     "$replace": 3,
+     "type": "rect",
+     "x": 2,
+     "y": 4,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       4
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       5
+      ]
+     },
+     "corner": {
+      "chamfer": 6.6
+     },
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.red_400",
+      "width": 1.0,
+      "opacity": 0.55
+     }
     }
    ]
   },
   "disabled": {
    "layers": [
     {
-     "$replace": 1,
+     "$replace": 0,
      "type": "rect",
      "x": 0,
      "y": 0,
      "w": "$param.w",
-     "h": {
-      "$calc": [
-       "-",
-       "$param.h",
-       1.5
-      ]
-     },
+     "h": "$param.h",
      "corner": {
       "chamfer": 8
      },
@@ -1757,7 +825,7 @@
      }
     },
     {
-     "$replace": 2,
+     "$replace": 1,
      "type": "rect",
      "x": 2,
      "y": 2,
@@ -1772,7 +840,7 @@
       "$calc": [
        "-",
        "$param.h",
-       7.5
+       7
       ]
      },
      "corner": {
@@ -1781,18 +849,18 @@
      "fill": "@hudv3.kit.stone_500"
     },
     {
-     "$replace": 3,
+     "$replace": 2,
      "type": "line",
-     "x1": 8.6,
-     "y1": 3.6,
+     "x1": 8,
+     "y1": 3.3,
      "x2": {
       "$calc": [
        "-",
        "$param.w",
-       8.6
+       8
       ]
      },
-     "y2": 3.6,
+     "y2": 3.3,
      "stroke": {
       "color": "@hudv3.kit.stone_300",
       "width": 1.2,
@@ -1800,132 +868,33 @@
      }
     },
     {
-     "$replace": 4,
-     "type": "line",
-     "x1": 7.4,
-     "y1": 5.8,
-     "x2": {
-      "$calc": [
-       "-",
-       "$param.w",
-       7.4
-      ]
-     },
-     "y2": 5.8,
-     "stroke": {
-      "color": "@hudv3.kit.stone_300",
-      "width": 2.2,
-      "opacity": 0.0
-     }
-    },
-    {
-     "$replace": 5,
+     "$replace": 3,
      "type": "rect",
-     "x": 4.6,
-     "y": 5.2,
+     "x": 2,
+     "y": 2,
      "w": {
       "$calc": [
        "-",
        "$param.w",
-       9.2
+       4
       ]
      },
      "h": {
       "$calc": [
        "-",
        "$param.h",
-       12.8
+       7
       ]
      },
      "corner": {
-      "chamfer": 4.6
+      "chamfer": 6.6
      },
      "fill": "none",
      "stroke": {
       "color": "@hudv3.kit.stone_700",
       "width": 1.0,
-      "opacity": 0.7
+      "opacity": 0.55
      }
-    },
-    {
-     "$replace": 6,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": 9.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.stone_700",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 7,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": 9.4,
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.stone_700",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 8,
-     "type": "regular_polygon",
-     "cx": 9,
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       0
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.stone_700",
-     "opacity": 0.8999999999999999
-    },
-    {
-     "$replace": 9,
-     "type": "regular_polygon",
-     "cx": {
-      "$calc": [
-       "-",
-       "$param.w",
-       9
-      ]
-     },
-     "cy": {
-      "$calc": [
-       "+",
-       {
-        "$calc": [
-         "-",
-         "$param.h",
-         12.4
-        ]
-       },
-       0
-      ]
-     },
-     "r": 1.9,
-     "n": 4,
-     "rotation": -90,
-     "fill": "@hudv3.kit.stone_700",
-     "opacity": 0.8999999999999999
     }
    ]
   }

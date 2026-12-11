@@ -39,7 +39,7 @@ func _init(h) -> void:
 
 
 func build() -> void:
-	## HUD v3: the level lives in the keeper's hexagon medallion; XP fills along its own border (kept fill + this
+	## HUD v3: the level lives in the keeper's level medallion (a chamfered square since 11 Dec); XP fills along its own border (kept fill + this
 	## run's projected gain as a ghost). The HRP gain sits in the stones well of the keeper band.
 	var V3 := preload("res://ui/hudv3_parts.gd")
 	var spec: Dictionary = V3.MEDALLION.medallion_level
@@ -124,7 +124,7 @@ func progress() -> Dictionary:
 	return {"info": info, "settled": settled, "pending": pending, "hrp": hrp}
 
 
-## Run v3 (user 8 Dec): the hexagon shows the Faith level; its border fills toward the next level. Faith is credited
+## Run v3 (user 8 Dec): the level medallion shows the Faith level; its border fills toward the next level. Faith is credited
 ## live on every kill (scripts/run_v3.gd earn_faith), so there is no pending part.
 func _faith_progress(acc) -> Dictionary:
 	var RunV3 := preload("res://scripts/run_v3.gd")

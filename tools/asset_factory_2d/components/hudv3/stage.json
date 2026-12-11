@@ -13,8 +13,7 @@
     "w": 300,
     "h": 172,
     "corner": 14
-   },
-   "shadow": "@elevation.panel"
+   }
   },
   {
    "type": "rect",

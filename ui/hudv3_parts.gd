@@ -15,10 +15,12 @@ const CY := 66.0
 const BAND_Y := 28.0
 const BAND_H := 76.0
 
+## 11 Dec (user: the top-bar hexagons and octagons look bad): every medallion is the kit's 45-degree chamfered square,
+## sized to sit inside the 76 px band (half-size r, chamfer in px); the track runs in its groove 5 px in.
 const MEDALLION := {
-	"medallion_level": {"r": 38.0, "sides": 6, "rot": -90.0},
-	"medallion_wave": {"r": 44.0, "sides": 8, "rot": -67.5},
-	"medallion_castle": {"r": 30.0, "sides": 8, "rot": -67.5},
+	"medallion_level": {"r": 30.0, "sides": 4, "rot": 0.0, "chamfer": 9.0},
+	"medallion_wave": {"r": 30.0, "sides": 4, "rot": 0.0, "chamfer": 9.0},
+	"medallion_castle": {"r": 26.0, "sides": 4, "rot": 0.0, "chamfer": 8.0},
 }
 
 
@@ -91,11 +93,15 @@ class PolyProgress extends Control:
 	var color := Color.WHITE
 	var ghost_color := Color(1, 1, 1, 0.45)
 	var width := 4.5
+	var chamfer := -1.0     # >= 0: a chamfered square of half-size `radius` (the track), else a regular polygon
 
 	func _init(spec: Dictionary, tint: Color) -> void:
 		sides = int(spec.sides)
 		radius = float(spec.r) - 5.0
 		rot = float(spec.rot)
+		if spec.has("chamfer"):
+			# the same 45-degree cut, moved 5 px in: it shortens by 5 * (2 - sqrt 2)
+			chamfer = maxf(0.0, float(spec.chamfer) - 5.0 * (2.0 - sqrt(2.0)))
 		color = tint
 		ghost_color = Color(tint, 0.47)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -115,6 +121,15 @@ class PolyProgress extends Control:
 	func _trace() -> PackedVector2Array:
 		var c := size * 0.5
 		var pts := PackedVector2Array()
+		if chamfer >= 0.0:
+			# clockwise from the top edge's midpoint, like the octagon before it
+			var h := radius
+			var q := chamfer
+			for p in [Vector2(0, -h), Vector2(h - q, -h), Vector2(h, -h + q), Vector2(h, h - q), Vector2(h - q, h),
+					Vector2(-h + q, h), Vector2(-h, h - q), Vector2(-h, -h + q), Vector2(-h + q, -h)]:
+				pts.append(c + p)
+			pts.append(pts[0])
+			return pts
 		for k in sides:
 			var ang := deg_to_rad(rot + 360.0 * k / sides)
 			pts.append(c + Vector2(cos(ang), sin(ang)) * radius)
@@ -181,8 +196,8 @@ static func set_button_kind(b: Button, kind: String) -> void:
 	b.set_meta("hudv3_button", kind)
 
 
-## Dress a modal body (concept "slab + channel + keystones"): small cyan studs on the four corners, the cyan
-## rune channel along the top edge (factory strip, tiled), cyan pips on the side midpoints. Everything is anchored,
+## Dress a modal body: the engraved title rule along the top edge (factory strip, tiled; 11 Dec: the corner studs
+## and side pips are gone). Everything is anchored,
 ## so it follows the panel when it resizes. `channel_inset_right` keeps the channel clear of a close key.
 ## A panel that clips its contents (clip_contents) gets the dress as a sibling that follows its rect instead, so the
 ## keystones that straddle the corners are never cut.
@@ -239,25 +254,8 @@ static func dress(panel: Control, channel := true, channel_inset_right := 0.0) -
 				ch.offset_left = 0.0; ch.offset_right = -24.0 - channel_inset_right
 			root.add_child(ch)
 		panel.set_meta("v3_dress_root", root)
-	for c in [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]:
-		var k := TextureRect.new()
-		k.name = "Keystone"
-		k.texture = Kit.tex("hudv3.keystone", "stud")      # small cyan corner stud on the frame (30 Nov)
-		k.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		k.anchor_left = c.x; k.anchor_right = c.x; k.anchor_top = c.y; k.anchor_bottom = c.y
-		var ox := 6.0 if c.x == 0.0 else -34.0
-		var oy := 6.0 if c.y == 0.0 else -34.0
-		k.offset_left = ox; k.offset_right = ox + 28.0; k.offset_top = oy; k.offset_bottom = oy + 28.0
-		root.add_child(k)
-	for side in [0.0, 1.0]:
-		var p := TextureRect.new()
-		p.name = "Pip"
-		p.texture = Kit.tex("hudv3.keystone", "pip")
-		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		p.anchor_left = side; p.anchor_right = side; p.anchor_top = 0.5; p.anchor_bottom = 0.5
-		var x := 4.0 if side == 0.0 else -14.0
-		p.offset_left = x; p.offset_right = x + 28.0; p.offset_top = -7.0; p.offset_bottom = 21.0
-		root.add_child(p)
+	# 11 Dec (user: the border decorations look bad): no stuck-on corner studs or side pips; the frame's own
+	# 45-degree corners are the ornament.
 
 
 ## The HUD v3 granite body (30 Nov: the user likes the textured stone everywhere, only softer / less dense) as a

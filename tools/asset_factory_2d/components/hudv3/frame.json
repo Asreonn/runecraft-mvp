@@ -42,8 +42,7 @@
     "color": "@hudv3.kit.ink_900",
     "width": 2,
     "align": "inside"
-   },
-   "shadow": "@elevation.panel"
+   }
   },
   {
    "type": "rect",
@@ -752,8 +751,7 @@
       "color": "@hudv3.kit.ink_900",
       "width": 2,
       "align": "inside"
-     },
-     "shadow": "@elevation.panel"
+     }
     },
     {
      "$replace": 1,
