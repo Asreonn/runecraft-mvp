@@ -331,6 +331,12 @@ static func generate(seed_value: int, modifiers: Dictionary = {}, map_index: int
 	else:
 		_decorate_biome_map(props, apron_props, seed_value, element_cells_set, biome_decor)
 
+	# Unlike regular decor, the ash markers belong to the road element.
+	if not no_terrain and gen3 and "ash_ground" in v3_req.get("elements_open", []):
+		var ash := _place_ash_ground(path, river_set, props, reserved, cfg.elements.types.ash_ground, seed_value)
+		if not ash.is_empty():
+			elements.append({"type": "ash_ground", "cells": ash})
+
 	# 11. Final sorted buildable list and v3 terrain summaries.
 	var buildable: Array[Vector2i] = []
 	for cell: Vector2i in _sorted_cells(buildable_set):
@@ -1461,6 +1467,32 @@ static func _place_element_props(elements: Array[Dictionary], road_set: Dictiona
 				_place_v3_prop(ec, prop_id, rng.randi_range(0, 3), props, reserved)
 
 
+static func _place_ash_ground(path: Array, river: Dictionary, props: Array[Dictionary],
+		reserved: Dictionary, spec: Dictionary, seed_value: int) -> Array[Vector2i]:
+	var size := int(spec.cells)
+	var starts: Array[int] = []
+	for start in range(1, path.size() - size - 3):
+		var clear := true
+		for i in range(start, start + size):
+			var from_castle: Vector2i = path[i] - path.back()
+			if river.has(path[i]) or reserved.has(path[i]) or maxi(absi(from_castle.x), absi(from_castle.y)) <= 3:
+				clear = false
+				break
+		if clear: starts.append(start)
+	var cells: Array[Vector2i] = []
+	if starts.is_empty(): return cells
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_value, "ash_ground"])
+	var start := starts[rng.randi_range(0, starts.size() - 1)]
+	var decor: Dictionary = RunV3.biome_def("volcanic").get("decor", {})
+	for i in size:
+		var cell: Vector2i = path[start + i]
+		cells.append(cell)
+		if _place_biome_prop(cell, str(spec.models[i % spec.models.size()]), false, 0, props, reserved, rng, 0, decor):
+			props[-1]["ash_ground"] = true
+	return cells
+
+
 static func _place_elements(kind: String, v3_req: Dictionary, strip_rect: Rect2i, buildable_set: Dictionary,
 		road_set: Dictionary, river_set: Dictionary, water_buildable: Array[Vector2i], raised: Dictionary,
 		stairs: Dictionary, blocked_set: Dictionary, camp_halo: Dictionary, large: Dictionary,
@@ -1469,7 +1501,8 @@ static func _place_elements(kind: String, v3_req: Dictionary, strip_rect: Rect2i
 	var types_cfg: Dictionary = ecfg.types
 	var all_types: Array[String] = []
 	for k in types_cfg:
-		all_types.append(str(k))
+		if str(k) != "ash_ground": # Road elements are placed separately; keep the legacy pool and RNG intact.
+			all_types.append(str(k))
 	all_types.sort()
 
 	var open_types: Array[String] = []

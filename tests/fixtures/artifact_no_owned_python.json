@@ -1,41 +1,41 @@
 [
   {
-    "applications": 23,
+    "applications": 22,
     "birth.delivered_at_birth": 0,
     "birth.delivered_first_contact": 0,
     "birth.pending": 0,
     "bleed_forced": 0.0,
     "bleed_walk": 0.0,
     "by_cause": {
-      "burn_tick": 19.082745110338266,
-      "hit": 62.099999999999994,
-      "poison_tick": 33.25,
-      "trail": 30.60000000000001
+      "burn_tick": 19.846054914751797,
+      "hit": 63.48,
+      "poison_tick": 33.95,
+      "trail": 28.960000000000008
     },
     "by_element": {
-      "fire": 111.78274511033824,
-      "poison": 33.25
+      "fire": 112.28605491475177,
+      "poison": 33.95
     },
     "by_tower": {
-      "0": 145.0327451103383
+      "0": 146.23605491475183
     },
     "clear_time": null,
     "contagion": 0,
-    "damage": 145.0327451103383,
-    "damage_capped": 143.40000000000003,
+    "damage": 146.23605491475183,
+    "damage_capped": 143.4,
     "discharges": 0,
-    "dmg.fire": 111.78274511033824,
-    "dmg.poison": 33.25,
+    "dmg.fire": 112.28605491475177,
+    "dmg.poison": 33.95,
     "fields": {
       "fire_trail": 1
     },
     "fields_from": {
       "burn": 1
     },
-    "first_kill": 5.85,
+    "first_kill": 5.55,
     "frozen": 0,
     "hops": {},
-    "hp_hits": 25,
+    "hp_hits": 24,
     "kills": 1,
     "leaked": 0,
     "mana": 6.0,
@@ -57,15 +57,14 @@
     "ruptures": 0,
     "shards": 0,
     "spread_status": 0,
-    "status.burn": 3,
+    "status.burn": 2,
     "status.poison": 3,
     "statuses": {
-      "burn": 3,
+      "burn": 2,
       "poison": 3
     },
     "stones": 1,
     "summons": {},
-    "threshold.burn": 1,
     "tick.burn": 3,
     "tick.poison": 2
   },

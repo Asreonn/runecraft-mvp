@@ -1642,7 +1642,9 @@ func effect_lines(eff: Dictionary, event_id: String, card_idx: int) -> Array:
 		"free_dismantle":
 			return [{"text": T.t("ev3_fx_free_dismantle"), "tone": "gain", "icon": icon}]
 		"merchant_chest":
-			return [{"text": T.t("ev3_fx_merchant_chest", {"what": T.t("bz3_chest_" + ("rune" if str(eff.get("kind", "body")) == "rune" else ("artifact" if str(eff.get("kind", "")) == "artifact" else "tower")))}), "tone": "gain", "icon": icon}]
+			var kind_key := {"rune": "bz3_chest_rune", "artifact": "bz3_chest_artifact", "gamble": "bz4_gamble_name"}
+			var label := T.t(str(kind_key.get(str(eff.get("kind", "body")), "bz3_chest_tower")))
+			return [{"text": T.t("ev3_fx_merchant_chest", {"what": label}), "tone": "gain", "icon": icon}]
 		"rune_category":
 			return [{"text": T.t("ev3_fx_rune_category", {"what": T.t("bz4_cat_" + str(eff.get("category", "")))}), "tone": "gain", "icon": icon}]
 		"pack":

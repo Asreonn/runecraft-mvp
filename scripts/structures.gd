@@ -144,6 +144,8 @@ func setup() -> void:
 	refresh()
 
 func dispose() -> void:
+	if game.artifacts != null and game.artifacts.offer_requested.is_connected(_on_artifact_offer_requested):
+		game.artifacts.offer_requested.disconnect(_on_artifact_offer_requested)
 	if is_open(): game.set_menu_pause(false, "structure")
 	if dressing != null: dressing.dispose()
 
@@ -226,7 +228,7 @@ func open_run_start() -> bool:
 
 
 func _tier_view(d: Dictionary) -> Dictionary:
-	var out := {"title": T.t("v3_tier_title"), "line": T.t("v3_tier_line"), "options": [], "cancel": false, "archetype": "relic",
+	var out := {"title": T.t("v3_tier_title"), "line": "", "options": [], "cancel": false, "archetype": "relic",
 		"is_tier": true, "confirm_text": T.t("ev3_choose")}
 	for k in int(d.max) + 1:
 		var desc := T.t("v3_tier_desc", {"hp": roundi((pow(float(RunV3.cfg().tier.hp_growth), k) - 1.0) * 100.0),
@@ -247,7 +249,7 @@ func open_start_artifact() -> bool:
 
 
 func _start_view() -> Dictionary:
-	var out := {"title": T.t("v3_start_title"), "line": T.t("v3_start_line"), "options": [], "cancel": false,
+	var out := {"title": T.t("v3_start_title"), "line": "", "options": [], "cancel": false,
 		"archetype": "relic", "is_start": true, "confirm_text": T.t("ev3_choose")}
 	for id in game.v3_state().start_offers:
 		var row: Dictionary = Artifacts.data().artifacts.get(str(id), {})
@@ -266,7 +268,7 @@ func _start_view() -> Dictionary:
 ## Run v3 seal choice (K2): two seals for the next map in this decision panel ("seal" mode); no cancel.
 func open_seal() -> bool:
 	if is_open(): return false
-	_open({"mode": "seal"})
+	_open({"mode": "seal", "seals": game.v3_seal_offers().duplicate(true)})
 	return true
 
 
@@ -278,9 +280,10 @@ func _seal_view() -> Dictionary:
 	var camp_count := (minfo.get("camps", []) as Array).size()
 	var v3s: Dictionary = game.v3_state()
 	var start_tier := int(v3s.get("start_tier", 0))
-	var out := {"title": T.t("v3_seal_title"), "line": T.t("v3_seal_line", {"n": next_idx}),
+	var out := {"title": T.t("v3_seal_title"), "line": "",
 		"options": [], "cancel": false, "archetype": "relic", "is_seal": true, "confirm_text": T.t("ev3_choose")}
-	for seal: Dictionary in game.v3_seal_offers():
+	var offers: Array = meta().decision.seals if meta().decision.get("seals") is Array else game.v3_seal_offers()
+	for seal: Dictionary in offers:
 		var mods_raw: Array = seal.get("mods", [])
 		var t_add := int(seal.get("tier_add", 0))
 		var total_tier := RunV3.tier(next_idx, t_add, start_tier)
@@ -927,7 +930,10 @@ func _choose(index: int, d: Dictionary) -> bool:
 		_close()
 		return true
 	if d.mode == "seal":
+		var offers: Array = d.seals if d.get("seals") is Array else game.v3_seal_offers()
+		if index < 0 or index >= offers.size(): return false
 		game.v3_state()["seal_pick"] = index
+		game.v3_state()["seal_picked"] = offers[index].duplicate(true)
 		game.v3_state()["seal_chosen_for"] = str(int(game.campaign.run.map_index) + 1)
 		_close()                                       # closing on the final wave runs complete_map -> travel
 		return true
@@ -1315,7 +1321,7 @@ func decision_view() -> Dictionary:
 		var incoming: String = str(d.curses.front())
 		out.archetype = "replace"
 		out.title = T.t("artifact_replace_title")
-		out.line = T.t("artifact_replace_line", {"name": curse_title(incoming)})
+		out.line = ""
 		out.confirm_text = T.t("artifact_replace_confirm")
 		out.incoming = _curse_option(incoming)
 		out.default_option = maxi(0, game.artifacts.lowest_rarity_slot())
@@ -1372,7 +1378,7 @@ func decision_view() -> Dictionary:
 					out.options.back().disabled = mreason != "" or no_replacement
 		else:
 			out.title = T.t("artifact_replace_title")
-			out.line = T.t("artifact_replace_line", {"name": T.t("artifact_" + str(d.picked) + "_name")})
+			out.line = ""
 			out.cancel_text = T.t("artifact_back")
 			out.confirm_text = T.t("artifact_replace_confirm")
 			out.incoming = {"label": T.t("artifact_" + str(d.picked) + "_name"), "icon": Artifacts.data().artifacts[d.picked].icon,
@@ -1562,7 +1568,7 @@ func decision_view() -> Dictionary:
 					"deficit_mana": dm, "deficit_stones": ds,
 					"icon": "rune/resource__icon__mana", "disabled": game.mana < float(quote.mana) or game.stones < int(quote.stones)})
 				if not _curse_candidates().is_empty() and reward_pool("cave", int(s.depth)).any(func(entry): return entry.kind in ["curse", "cursed_cache"]):
-					out.options.back().risk = T.t("structure_curse_risk")
+					out.options.back().label = T.t("structure_descend_risk", {"n": int(s.depth) + 1})
 		"caravan":
 			out.confirm_text = T.t("structure_caravan_open")
 			out.options.append({"label": T.t("structure_search")})

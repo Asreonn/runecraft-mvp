@@ -183,7 +183,7 @@ static func area_impact_v4(cb, p: Dictionary, P: Dictionary, carry: Array, targe
 			cb.count("prop.AreaImpact.hit")
 			_deliver_hit(cb, deferred, p, "area", area_carry, subs, natives, e, c, ctx)
 		if stagger_dur > 0.0 and _is_alive(e):
-			var sd: float = cb.control_dur(e, stagger_dur * e.control_factor())
+			var sd: float = cb.stun_dur(e, stagger_dur, p, ctx)
 			e.stun_until = maxf(e.stun_until, cb.game.now + sd)
 			cb.count("stun.ground_slam")
 			if sd > 0.0:
@@ -213,10 +213,10 @@ static func pierce_v4(cb, p: Dictionary, P: Dictionary, carry: Array, target, po
 	var subs: Array = p.get("slots", {}).get("pierce", [])
 	var next := 0
 	var bm = cb.game.get("mods") if cb.game != null else null
-	var fctx := {"rune": str(p.get("rune", "")), "element": el}
+	var fctx := {"rune": str(p.get("rune", "")), "element": el, "mechanic": "pierce"}
 	var max_n := int(P.get("n", 1))
-	if bm != null and bm.any("v3_rune_pierce_targets"):
-		max_n += int(bm.flat("v3_rune_pierce_targets", fctx))
+	if bm != null:
+		max_n += int(bm.flat("body_targets", fctx) + bm.flat("v3_rune_pierce_targets", fctx))
 	if bm != null and bm.has_entry("v3_light_infinite_pierce", fctx):
 		max_n = 999
 		cb.count("v3.light_infinite_pierce")
@@ -241,7 +241,7 @@ static func pierce_v4(cb, p: Dictionary, P: Dictionary, carry: Array, target, po
 		c["dir"] = dir
 		var hit_pos: Vector3 = e.global_position
 		cb.game.vfx.link(prev_pos, hit_pos, el, "ışın deler")
-		_deliver_hit(cb, deferred, p, "pierce", carry, subs, natives, e, c, ctx)
+		_deliver_hit(cb, deferred, p, "pierce", carry, cb.CombatPropagators.with_support(cb, p, subs, c, e), natives, e, c, ctx)
 		prev_pos = hit_pos
 
 

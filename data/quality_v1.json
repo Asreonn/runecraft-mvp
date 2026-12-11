@@ -2,20 +2,6 @@
   "version": 1,
   "provisional": true,
   "source": "docs/design/vn3/RuneCraft_Tuccar_Ekonomi_Tasarimi_V2.md sections 2-6 (2026-11-18); roll contract shared with docs/design/vn3/RuneCraft_Kule_Govdeleri_Kodeksi_V2.md section 9. First-pass balance numbers, not measured; calibrate against real stone income and VN2 results.",
-  "ranks": [
-    "common",
-    "uncommon",
-    "rare",
-    "epic",
-    "legendary"
-  ],
-  "grade_labels": [
-    "G1",
-    "G2",
-    "G3",
-    "G4",
-    "G5"
-  ],
   "levels": 5,
   "kinds": {
     "grade": {
@@ -254,10 +240,6 @@
     "tower": 1.2,
     "artifact": 1.0
   },
-  "small_merchant_markup_range": [
-    1.0,
-    1.15
-  ],
   "gambler": {
     "risk_discount": 0.85,
     "blank_chance": {
@@ -325,11 +307,6 @@
       "pack_slots": 3,
       "max_format": "5to2"
     }
-  },
-  "merchant_meta": {
-    "join_cost_stones": 150,
-    "max_active_merchants": 2,
-    "note": "Per-visit stock; no free unlimited refresh. Join cost is a provisional placeholder."
   },
   "formulas": {
     "roll_weight": "w[r] = base_weights[kind][r] * background_bias[bg][r] * (1 + level_slope*(level-1)*r) * q**r * eligible[r]; q = pack_quality q, except kind=pack_rarity where q = 1",

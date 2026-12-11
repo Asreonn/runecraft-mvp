@@ -224,7 +224,7 @@ func socket(t, idx: int) -> bool:
 	var inv := _inv()
 	if t == null or idx < 0 or idx >= inv.size() or not _is_rune(inv[idx]):
 		return false
-	var old = t.rune
+	var old = t.inventory_rune()
 	var target := idx
 	if old != null and not game.inv_open(idx):
 		target = game.first_free_inv()
@@ -249,7 +249,7 @@ func socket_output(t) -> bool:
 			return false
 		last_crafted = null
 		return true
-	var old = t.rune
+	var old = t.inventory_rune()
 	if not _is_rune(game.craft.output):
 		return false
 	if old != null and not put(old):
@@ -264,7 +264,7 @@ func unsocket(t) -> bool:
 		return false
 	if t == null or t.rune == null:
 		return false
-	if not put(t.rune):
+	if not put(t.inventory_rune()):
 		return _full()
 	t.set_rune(null)
 	return true # put() revisions the inventory; set_rune() revisions the tower
@@ -337,14 +337,15 @@ func _combined_mana(a: Dictionary, b: Dictionary, fee: int) -> int:
 func tower_combine_ok(t, node) -> bool:
 	if t == null or not is_instance_valid(t) or t.rune == null or not _is_rune(node) or Towers.is_body(node):
 		return false
-	if not Towers.same_item(t.rune, node) or int(t.rune.grade) >= 5:
+	var socketed = t.inventory_rune()
+	if not Towers.same_item(socketed, node) or int(socketed.grade) >= 5:
 		return false
 	# only the very same rune (same grafts too): a different tree on the same root is a replacement, not a combine
-	if game.rl.canonical(t.rune) != game.rl.canonical(node):
+	if game.rl.canonical(socketed) != game.rl.canonical(node):
 		return false
-	if game.unlocks != null and int(t.rune.grade) >= game.unlocks.rune_grade_cap():
+	if game.unlocks != null and int(socketed.grade) >= game.unlocks.rune_grade_cap():
 		return false
-	if t.rune.get("root_replacement") != null and node.get("root_replacement") != null:
+	if socketed.get("root_replacement") != null and node.get("root_replacement") != null:
 		return false
 	return true
 
@@ -358,15 +359,16 @@ func combine_on_tower(t, idx: int) -> bool:
 	var node = game.craft.output if from_output else (inv[idx] if idx < inv.size() else null)
 	if not tower_combine_ok(t, node):
 		return false
-	var out := _merged(t.rune, node)
+	var socketed = t.inventory_rune()
+	var out := _merged(socketed, node)
 	if not graft_slots_open(out, out.grafts):
 		return _inactive_graft()
-	var fee: int = game.combine_fee(int(t.rune.grade))
+	var fee: int = game.combine_fee(int(socketed.grade))
 	if game.mana < fee:
 		game.notify_key("msg_combine_cost", T.t("msg_combine_cost", {"n": fee}))
 		return false
 	game.mana -= fee
-	out["paid_mana"] = _combined_mana(t.rune, node, fee)
+	out["paid_mana"] = _combined_mana(socketed, node, fee)
 	if from_output:
 		game.craft.output = null
 	else:
@@ -704,7 +706,7 @@ func craft() -> bool:
 		return false
 	if game.meta != null: game.meta.on_craft(c.base, c.pending)    # F3 stat: cross-family craft (G5 gate)
 	game.mana -= fee
-	if fee > 0 and game.has_method("v3_use_coupon") and game.v3_coupon_mult() < 1.0: game.v3_use_coupon()   # run v3 graft coupon
+	if game.has_method("v3_use_coupon") and game.v3_coupon_mult() < 1.0: game.v3_use_coupon()
 	_inv()[slots[0]] = result
 	_return_runes(back, slots.slice(1))
 	last_crafted = result

@@ -954,35 +954,6 @@ func _v3_stall_card(g, line: Dictionary, replacing: bool, compact := false) -> C
 		card = btn
 	holder.add_child(card)
 
-	# Hover-only "−" remove badge (D3: never X — X only closes panels; no right-click-only actions)
-	if not replacing:
-		var rm := Button.new()
-		rm.name = "RemoveLineBadge"
-		rm.focus_mode = Control.FOCUS_NONE
-		rm.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		rm.tooltip_text = T.t("bz3_remove_badge_tip")
-		rm.position = Vector2(74, 4)
-		rm.size = Vector2(20, 20)
-		rm.z_index = 4
-		rm.visible = false
-		for st in ["normal", "hover", "pressed", "disabled", "focus"]:
-			rm.add_theme_stylebox_override(st, Kit.box("hudv3.key", "hover" if st == "hover" else "default"))
-		rm.icon = Kit.icon_tight("ui", "minus", preload("res://ui/tokens.gd").color("color.red.300"), 1)
-		rm.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		rm.expand_icon = true
-		rm.add_theme_constant_override("icon_max_width", 12)
-		rm.pressed.connect(func():
-			if g.merchants.v3_remove_line(id):
-				_v3_sig = ""
-				refresh())
-		holder.add_child(rm)
-		var sync_rm := func():
-			if is_instance_valid(holder) and is_instance_valid(rm):
-				rm.visible = holder.get_global_rect().has_point(holder.get_global_mouse_position())
-		card.mouse_entered.connect(func(): rm.visible = true)
-		card.mouse_exited.connect(func(): sync_rm.call_deferred())
-		rm.mouse_entered.connect(func(): rm.visible = true)
-		rm.mouse_exited.connect(func(): sync_rm.call_deferred())
 	return holder
 
 
@@ -1016,20 +987,25 @@ func _v3_chest_meta(item_or_sc: Dictionary) -> Dictionary:
 	var kind := "rune" if raw_kind == "rune" else ("artifact" if raw_kind == "artifact" else "tower")
 	var raw_sz := str(item_or_sc.get("size", "small"))
 	var tier := "mega" if raw_sz == "mega" else ("big" if raw_sz in ["large", "big"] else "small")
-	var cfg_all: Dictionary = preload("res://scripts/bazaar_v3.gd").cfg()
-	var table: Dictionary = cfg_all.get("prices", {}).get({"rune": "rune_packs", "artifact": "artifact_packs"}.get(kind, "packs"), {})
-	var spec: Dictionary = table.get(raw_sz, {})
+	var bazaar := preload("res://scripts/bazaar_v3.gd")
+	var spec: Dictionary = bazaar.pack_definition(raw_kind, raw_sz)
 	var rarity := str(item_or_sc.get("rarity", spec.get("rarity", "common")))
 	if not M.QUALITIES.has(rarity):
 		rarity = "common"
 	var shown := int(item_or_sc.get("shown", spec.get("shown", 4)))
 	var kept := int(item_or_sc.get("kept", spec.get("kept", 1)))
-	var curse_chance := float(item_or_sc.get("curse_chance", spec.get("curse_chance", 0.0)))
+	var curse_chance: float = bazaar.pack_curse_chance(spec, raw_sz)
+	var band: PackedStringArray = []
+	var weights: Dictionary = spec.get("rarity_weights", {})
+	for quality in M.QUALITIES:
+		if float(weights.get(quality, 0)) > 0.0:
+			band.append(T.t("rarity_" + quality))
 	var tex_state := "%s_%s_%s" % [kind, tier, rarity]
 	var render_state := "%s_%s" % [kind, {"small": "s", "big": "l", "mega": "m"}.get(tier, "s")]   # 3D chests v4
-	var chest_name := T.t({"rune": "bz3_chest_rune", "artifact": "bz3_chest_artifact"}.get(kind, "bz3_chest_tower"))
+	var chest_name := T.t({"rune": "bz3_chest_rune", "artifact": "bz3_chest_artifact",
+		"gamble": "bz4_gamble_name"}.get(raw_kind, "bz3_chest_tower"))
 	return {"kind": kind, "tier": tier, "rarity": rarity, "shown": shown, "kept": kept,
-		"curse_chance": curse_chance, "tex_state": tex_state, "render_state": render_state, "name": chest_name}
+		"curse_chance": curse_chance, "band": band, "tex_state": tex_state, "render_state": render_state, "name": chest_name}
 
 
 func _v3_chest_tip(meta: Dictionary) -> String:
@@ -1037,9 +1013,10 @@ func _v3_chest_tip(meta: Dictionary) -> String:
 	var rcol := M.colour(str(meta.rarity)).to_html(false)
 	var out := "[font_size=%d][b][i][color=#%s]%s[/color][/i][/b][/font_size]" % [
 		Tokens.font_size("card_title"), Tokens.color("color.bone.50").to_html(false), str(meta.name)]
-	out += "\n[color=#%s]%s[/color] · %s" % [
-		rcol, T.t("bz3_chest_min_rarity", {"rarity": T.t("rarity_" + str(meta.rarity))}),
-		T.t("bz3_chest_pick", {"shown": int(meta.shown), "kept": int(meta.kept)})]
+	out += "\n" + T.t("bz3_chest_pick", {"shown": int(meta.shown), "kept": int(meta.kept)})
+	if not meta.band.is_empty():
+		out += " · [color=#%s]%s[/color]" % [
+			rcol, T.t("bz3_chest_min_rarity", {"band": " / ".join(meta.band)})]
 	if float(meta.curse_chance) > 0.0:
 		out += "\n[color=#FF9EA8]%s[/color]" % T.t("bz3_chest_curse", {"pct": roundi(float(meta.curse_chance) * 100.0)})
 	return out
@@ -1180,35 +1157,6 @@ func _v3_chest_card(g, entry: Dictionary, replacing: bool, compact := false) -> 
 				hud.pack_stage.sync()
 				refresh())
 
-	if is_line and not replacing:
-		var line_id := str(entry.line.id)
-		var rm := Button.new()
-		rm.name = "RemoveLineBadge"
-		rm.focus_mode = Control.FOCUS_NONE
-		rm.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		rm.tooltip_text = T.t("bz3_remove_badge_tip")
-		rm.position = Vector2(110, 4)
-		rm.size = Vector2(20, 20)
-		rm.z_index = 4
-		rm.visible = false
-		for st in ["normal", "hover", "pressed", "disabled", "focus"]:
-			rm.add_theme_stylebox_override(st, Kit.box("hudv3.key", "hover" if st == "hover" else "default"))
-		rm.icon = Kit.icon_tight("ui", "minus", Tokens.color("color.red.300"), 1)
-		rm.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		rm.expand_icon = true
-		rm.add_theme_constant_override("icon_max_width", 12)
-		rm.pressed.connect(func():
-			if g.merchants.v3_remove_line(line_id):
-				_v3_sig = ""
-				refresh())
-		holder.add_child(rm)
-		var sync_rm := func():
-			if is_instance_valid(holder) and is_instance_valid(rm):
-				rm.visible = holder.get_global_rect().has_point(holder.get_global_mouse_position())
-		btn.mouse_entered.connect(func(): rm.visible = true)
-		btn.mouse_exited.connect(func(): sync_rm.call_deferred())
-		rm.mouse_entered.connect(func(): rm.visible = true)
-		rm.mouse_exited.connect(func(): sync_rm.call_deferred())
 	return holder
 
 
@@ -1678,7 +1626,7 @@ func refresh() -> void:
 	recruit_button.visible = show_recruit
 	var recruit_why: String = ms.recruit_reason(merchant_id)
 	RU.update_cost_button(recruit_button, T.t("merchant_join"), str(ms.recruit_cost()), true, recruit_why != "")
-	recruit_button.tooltip_text = T.t(recruit_why) if recruit_why != "" else ""
+	recruit_button.tooltip_text = T.t(recruit_why, {"n": ms.host_limit()}) if recruit_why != "" else ""
 
 	var v2_ident: Dictionary = ms.traveling.get(merchant_id, {}).get("v2", {}) if merchant_id != "castle" else {}
 	_level_chip.visible = not castle and v2_ident is Dictionary and not v2_ident.is_empty()
@@ -1690,17 +1638,20 @@ func refresh() -> void:
 			var b: Panel = _level_blocks[bi]
 			b.add_theme_stylebox_override("panel", RU.flat_box(RU.GOLD if bi < lit_blocks else Color("#1D2030"), Color("#141520"), 2, Vector4.ZERO, 1))
 		_level_label.text = T.t("merchant_level", {"n": lvl})
-	lifetime.tooltip_text = T.t("merchant_keeper_line") if ms.is_keeper(merchant_id) else ""
-	var restock_val := str(ms.restock_in(merchant_id)) if (not castle and recruited) else ("1" if castle else "")
-	if restock_val == "" and not castle and ms.traveling.has(merchant_id):
-		var m_rec: Dictionary = ms.traveling[merchant_id]
-		if m_rec.has("waves_left"):
-			restock_val = str(maxi(1, int(m_rec.waves_left)))
-		elif m_rec.has("leaves_wave"):
-			restock_val = str(maxi(1, int(m_rec.leaves_wave) - int(hud.game.wave)))
-		else:
-			restock_val = str(maxi(1, int(ms.restock_in(merchant_id))))
-	lifetime.text = T.t("merchant_keeper_short") if ms.is_keeper(merchant_id) else restock_val
+	var waves_left: int = ms.remaining_waves(merchant_id) if not castle and not recruited else 0
+	var restock: int = ms.restock_in(merchant_id) if recruited else 0
+	if ms.is_keeper(merchant_id):
+		lifetime.text = T.t("merchant_keeper_short")
+		lifetime.tooltip_text = T.t("merchant_keeper_line", {"n": waves_left})
+	elif castle:
+		lifetime.text = ""
+		lifetime.tooltip_text = ""
+	elif recruited:
+		lifetime.text = str(restock)
+		lifetime.tooltip_text = T.t("merchant_restock_in", {"n": restock})
+	else:
+		lifetime.text = str(waves_left)
+		lifetime.tooltip_text = T.t("merchant_leaves", {"n": waves_left})
 	lifetime.get_parent().visible = lifetime.text != ""
 
 	var stock: Array = ms.offers_for(merchant_id)

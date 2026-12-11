@@ -1368,11 +1368,6 @@
        "pierce"
       ]
      }
-    },
-    {
-     "stat": "v3_rune_pierce_targets",
-     "kind": "flat",
-     "per_rank": 1
     }
    ],
    "unlock": null,
@@ -4576,8 +4571,7 @@
    "unlock": {
     "type": "map_element",
     "value": [
-     "ash_ground",
-     "elemental_terrain"
+     "ash_ground"
     ]
    },
    "start_open": false,

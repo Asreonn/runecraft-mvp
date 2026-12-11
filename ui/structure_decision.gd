@@ -589,10 +589,6 @@ func refresh() -> void:
 		_silence_label.visible = not sil_txt.is_empty()
 
 	var rows: Array = view.get("options", [])
-	if archetype == "depth" and not rows.is_empty() and rows[0].has("risk"):
-		line_label.text = str(rows[0].risk)
-		line_label.visible = true
-		line_label.add_theme_color_override("font_color", RU.BAD)
 	_direct_cave = (archetype == "depth" and rows.size() == 1 and not bool(rows[0].get("hrp", false)))
 
 	var can_close := bool(view.get("cancel", false))
@@ -1899,6 +1895,7 @@ func _altar_feature(view: Dictionary) -> void:
 		var tip_str := "[b][color=#FF9EA8]%s[/color][/b]\n" % T.t("structure_curse_pool_title") + "\n".join(pool.map(func(x): return "• " + str(x)))
 		_bind_rich_tip(curse_pill, tip_str)
 	right.add_child(curse_pill)
+	curse_pill.visible = not pool.is_empty()
 
 ## Incoming relic strip for non-boss Relic Replace: hexagonal RelicSocket + name + full Keywords effect.
 func _incoming_relic_feature(view: Dictionary) -> void:
@@ -1985,7 +1982,7 @@ func _reward_chip(r: Dictionary) -> Control:
 				hb.add_child(rv)
 				chip.mouse_filter = Control.MOUSE_FILTER_STOP
 				_bind_rich_tip(chip, game.hud.tips.tip_for(item))
-			var sub := T.t("structure_blessed_tag") + " ×1,5" if kind == "blessed_rune" else ""
+			var sub := T.t("structure_blessed_tag") + " ×" + RU.fmt_dec(float(game.structures.data().blessing.multiplier), 2).rstrip("0").rstrip(".,") if kind == "blessed_rune" else ""
 			hb.add_child(_chip_stack(str(r.get("name", "")), RU.GOLD_HI if kind == "blessed_rune" else RU.GOOD, sub, RU.TEXT_DIM, 16))
 		"body":
 			if item is Dictionary and item.has("tower"):

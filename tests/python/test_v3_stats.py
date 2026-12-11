@@ -271,7 +271,18 @@ class TestV3StatsAndArtifacts(unittest.TestCase):
         self.assertIsNotNone(g1.towers[0].entity)
         self.assertGreater(g1.towers[0].entity["max_hp"], g0.towers[0].entity["max_hp"])
         self.assertGreater(g1.stats.get("v3.golem_block_path", 0), 0)
-        self.assertGreater(g1.stats.get("v3.golem_quake_step", 0), 0)
+        golem = g1.towers[0].entity
+        enemy = g1.enemies[0]
+        golem.update(x=enemy.x, target=enemy, step_acc=0.0, v3_quake_steps=0)
+        before = g1.stats.get("v3.golem_quake_step", 0)
+        for _ in range(4):
+            golem["cd"] = 0.0
+            g1.towers[0].update_golem(0.01)
+        self.assertEqual(g1.stats.get("v3.golem_quake_step", 0), before)
+        golem["x"] = enemy.x - 3.5
+        for _ in range(65):
+            g1.towers[0].update_golem(0.05)
+        self.assertGreater(g1.stats.get("v3.golem_quake_step", 0), before)
 
         # HIVE_K2 (v3_hive_beetles_add), HIVE_N1 (v3_hive_swarm_focus), HIVE_KEY (v3_hive_giant_beetle)
         h0 = _make_world(["hive1"], hp=500.0, count=2, spacing=0.3, seconds=8.0)

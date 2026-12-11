@@ -3172,6 +3172,14 @@ rapor `docs/research/effect_audit_2026-12-11/`): 144 OK, 13 bekleyen düzeltmeyl
   ×1,5 süre, yalnız `v3_map.gen ≥ 3` haritalarda); biyoma bağlı elemental araziler sonraki iş (MAPS.md §2.3).
 - Kale tezgâhının yalnız sıradan ürün satması kuraldır, eksiklik değildir.
 
+### Etki denetimi — çalışma kopyası uygulaması
+
+- Alan ve durum süreleri ile isabet, tik ve eşik hasarı aynı koşullarda hesaplanır. Godot yol alanları şerit ve gerçek
+  rota geometrisi üzerinde çalışır. Python referansı tek boyutlu rota üyeliğini kullanır. Godot'a özgü gövde
+  mekanikleri, Kül Toprağı konumu, su üstü ve yükselti konumu Python referansında modellenmez.
+- İlk kule eseri, takılı gövde ve rünün etkin derecesini yükseltir. Envantere dönen eşyanın asıl derecesi korunur.
+  Kayıtlardaki isteğe bağlı derece alanları asıl dereceyi taşır. Önceki kayıtlarda bulunan dereceler korunur.
+
 ## İnceleme sonrası açık tasarım kararları (Claude, 11 Aralık 2026)
 
 Codex'in "ürün/tasarım kararı" diye bıraktığı bulgular (`docs/research/game_review_2026-12-10/`):

@@ -283,7 +283,8 @@ func mods_status_params(o: Dictionary, p: Dictionary, ctx: Dictionary, target = 
 		"native": int(o.get("depth", 0)) == 0 and not bool(ctx.get("mini_attack", false)), "dot": s in CombatStatuses.DOTS}
 	var q: Dictionary = p.duplicate()
 	if s in CombatStatuses.DOTS:
-		if m != null and q.has("dur"): q.dur = float(q.dur) * m.value("dot_duration", 1.0, c)
+		if m != null and q.has("dur"):
+			q.dur = float(q.dur) * m.value("dot_duration", 1.0, c) * m.value("status_duration", 1.0, c)
 		if m != null: q["extra_max_stacks"] = int(q.get("extra_max_stacks", 0)) + int(m.flat("dot_max_stacks", c))
 	else:
 		if q.has("dur"):
@@ -318,19 +319,34 @@ func mods_status_params(o: Dictionary, p: Dictionary, ctx: Dictionary, target = 
 	return support.status_params(o, q, ctx, target) if support.active else q
 
 
-const AREA_FAMILIES := ["AreaImpact", "Ring", "ExpandingRing", "TravelingWave", "ScatteredImpacts", "MeteorFall", "Wave"]
+const AREA_FAMILIES := ["AreaImpact", "Ring", "ExpandingRing", "TravelingWave", "ScatteredImpacts", "MeteorFall", "Wave", "Aura"]
 
-## Area propagator params with the build's area_radius applied to `r` (the params dict itself when none applies).
+## Timed control can be emitted directly by a propagator, without an ApplyStatus op.
+func status_duration(o: Dictionary, ctx: Dictionary, status: String, dur: float) -> float:
+	var m = game.get("mods")
+	if m == null or not m.any("status_duration"):
+		return dur
+	var c := BuildMods.op_ctx(o, ctx)
+	c.status = status
+	return dur * m.value("status_duration", 1.0, c)
+
+
+func area_radius_factor(rune: String, family: String) -> float:
+	var m = game.get("mods")
+	return m.value("area_radius", 1.0, {"rune": rune, "family": family}) if m != null else 1.0
+
+
+## Scale the footprint of an area propagator without changing its authored params.
 func mods_area_params(p: Dictionary) -> Dictionary:
 	var P: Dictionary = p.params
-	var m = game.get("mods")
-	if m == null or not m.any("area_radius") or not p.family in AREA_FAMILIES or not P.has("r"):
+	if not p.family in AREA_FAMILIES:
 		return P
-	var f: float = m.value("area_radius", 1.0, {"rune": str(p.get("rune", "")), "family": str(p.family)})
+	var f := area_radius_factor(str(p.get("rune", "")), str(p.family))
 	if f == 1.0:
 		return P
 	var q: Dictionary = P.duplicate()
-	q.r = float(P.r) * f
+	for key in ["r", "length", "width", "front_width"] if p.family in ["Wave", "TravelingWave"] else ["r"]:
+		if q.has(key): q[key] = float(q[key]) * f
 	count("mods.area_radius")
 	return q
 
@@ -638,13 +654,15 @@ func apply_payload(payload: Array, e, ctx: Dictionary, event_pos: Variant = null
 				ctx["_vfx_ab"] = str(o.abilities[0]) if not o.get("abilities", []).is_empty() else ""
 				ctx["_vfx_gr"] = int(o.get("grade", 1))
 				if V3Artifacts.RunV3.active(game):            # run v3 artifacts keyed on target state / tower position
-					hit_amount *= V3Artifacts.hit_mult(self, e, ctx, str(o.params.element))
+					hit_amount *= V3Artifacts.direct_hit_mult(self, e, str(o.params.element))
 				if not V3Terrain.data(game).is_empty():      # run v3: current stone x electric-on-wet, water towers wet on hit
 					hit_amount *= V3Terrain.hit_mult(game, int(ctx.tower), e, str(o.params.element))
 					V3Terrain.on_hit(self, e, ctx)
 				var final_hit := hit_amount * crit_mult
 				var was_wet_for_steam: bool = str(o.params.element) == "fire" and bool(e.has("wet")) and V3Artifacts.has(game, "V3_STEAM") and not bool(ctx.get("v3_steam_burst", false))
 				deal(e, final_hit, o.params.element, ctx, float(o.params.get("armor_bypass", 0.0)), crit_mult > 1.0)
+				if e.alive and bm != null and bm.any("v3_siege_tremor_slow"):
+					V3Artifacts.on_siege_hit(self, e, ctx)
 				if was_wet_for_steam:
 					V3Artifacts.on_fire_hit_wet(self, e, o, final_hit, ctx)
 				if orune == "stone":
@@ -966,6 +984,7 @@ func deal(e, amount: float, element: String, ctx: Dictionary, armor_bypass: floa
 	if support.active and support.sup_tids.has(int(ctx.get("tower", -1))):
 		count("support.invariant.blocked_damage", amount)       # a supporter never deals damage (plan §1.2)
 		return
+	amount *= V3Artifacts.damage_mult(self, e, ctx)
 	amount *= 1.0 - e.effective_armor() * (1.0 - clampf(armor_bypass, 0.0, 1.0))
 	if support.active:
 		amount *= support.damage_factor(e, amount, element, ctx)   # ally amp × enemy vulnerability; share credited support.<tid>
@@ -1207,6 +1226,7 @@ func kill(e, ctx: Dictionary) -> void:
 	# (mana stone potential, one reward identity per enemy) and death watches (OnDeath). Spread copies start new
 	# lineages but keep their owner; a host status spreads only when the death is attributed to it (marks: any death).
 	var crystal_best = null
+	var crystal_chance := 0.0
 	var spreads: Array = []
 	var echoes: Array = []
 	var watches: Array = []
@@ -1225,8 +1245,10 @@ func kill(e, ctx: Dictionary) -> void:
 			spreads.append([key, v])
 		if int(p.get("echo_n", 0)) > 0 and owned:
 			echoes.append([key, v])
-		if float(p.get("crystal_chance", 0.0)) > 0.0 and owned and (crystal_best == null or float(p.crystal_chance) > float(crystal_best.op.params.crystal_chance)):
+		var chance := float(p.get("crystal_chance", 0.0))
+		if owned and chance > crystal_chance:
 			crystal_best = v
+			crystal_chance = chance
 	if _spec() != null:
 		_fire_death(e, ctx)
 	_poison_death(e)
@@ -1252,8 +1274,8 @@ func kill(e, ctx: Dictionary) -> void:
 		run_event(w.slots.get("then", []), null, e.tile_pos(), wc)
 	if crystal_best != null:
 		var ckey := "%d|%s" % [int(crystal_best.tower), str(crystal_best.op.get("node", crystal_best.op.uid))]
-		crystal_acc[ckey] = float(crystal_acc.get(ckey, 0.0)) + float(crystal_best.op.params.crystal_chance)
-		count("crystal.chance", float(crystal_best.op.params.crystal_chance))
+		crystal_acc[ckey] = float(crystal_acc.get(ckey, 0.0)) + crystal_chance
+		count("crystal.chance", crystal_chance)
 		if float(crystal_acc[ckey]) >= 1.0 - 1e-9:
 			crystal_acc[ckey] = float(crystal_acc[ckey]) - 1.0
 			count("crystal.stone")
@@ -1314,14 +1336,15 @@ func _burn_drop_trail(e, v: Dictionary, bp: Dictionary, event_budget = null) -> 
 		"element": str(v.get("element", "fire")), "tower": v.tower, "artifact_child": v.get("artifact_child", false),
 		"source": str(v.op.get("uid", "r")), "next_tick": game.now + 0.3,
 	}.merged(field_event_data(v.op))
-	CombatFields.drop_strip(self, strip_key, e.tile_pos(), tr, float(bp.trail_dur), tf, event_budget)
+	var factors := CombatFields.field_factors(self, {"tower": v.tower}, str(v.op.get("rune", "fire")), "fire_trail")
+	CombatFields.drop_strip(self, strip_key, e.tile_pos(), tr * factors.x, float(bp.trail_dur) * factors.y, tf, event_budget)
 
 func _grant_trailing(e, o: Dictionary, ctx: Dictionary) -> void:
 	if _shield_delivery(e, ctx):
 		count("shield.blocked_status")
 		return
 	var key: String = "trailing|" + o.uid
-	var dur: float = effects.duration(float(o.params.get("dur", 1.0)))
+	var dur: float = effects.duration(status_duration(o, ctx, "trailing", float(o.params.get("dur", 1.0))))
 	count("status.trailing")
 	var el := visual_element(o, ctx)
 	var cur = e.st.get(key)
@@ -1355,15 +1378,9 @@ func _drop_trailing_strip(e, v: Dictionary, event_budget = null) -> void:
 		var params: Dictionary = n.duplicate()
 		params.erase("family")
 		nat.append({"family": n.family, "uid": o.uid + ".native." + n.family, "params": params, "slots": {}})
-	var rm: float = CombatFields.SpecTowers.field_radius(game, int(v.tower)) if SpecCombat.spec_of(self) != null else 1.0
-	if rm != 1.0: count("tower.field_base")
-	var fdur := float(p.dur)
-	var bm = game.get("mods") if game != null else null
-	if bm != null and (bm.any("field_radius") or bm.any("field_duration")):
-		var fc := {"rune": str(o.get("rune", "")), "kind": str(p.get("kind", ""))}
-		rm *= bm.value("field_radius", 1.0, fc)
-		fdur *= bm.value("field_duration", 1.0, fc)
-		count("mods.field")
+	var factors := CombatFields.field_factors(self, ctx, str(o.get("rune", "")), str(p.kind))
+	var rm := factors.x
+	var fdur := float(p.dur) * factors.y
 	var gspec = game.get("spec") if game != null else null
 	var default_tick: float = float(gspec.reference.get("field_tick_s", 1.0)) if gspec is Dictionary and gspec.has("reference") else 1.0
 	var interval := float(p.get("tick_interval", default_tick))
@@ -1382,6 +1399,10 @@ func _drop_trailing_strip(e, v: Dictionary, event_budget = null) -> void:
 
 func freeze(e, o: Dictionary, dur: float, ctx: Dictionary, nova: bool) -> void:
 	CombatStatuses.freeze(self, e, o, dur, ctx, nova)
+
+func stun_dur(e, d: float, o: Dictionary = {}, ctx: Dictionary = {}) -> float:
+	return control_dur(e, effects.duration(status_duration(o, ctx, "stun", d)) * e.control_factor())
+
 
 func control_dur(e, d: float) -> float:
 	return CombatStatuses.control_dur(self, e, d)
@@ -1518,12 +1539,15 @@ func _after_move(e, dist: float, forced: bool, event_budget = null, route_ctx: D
 			if (v.last_drop_pos as Vector2).distance_to(e.tile_pos()) >= CombatFields.STRIP_POINT_STEP:
 				_trailing_drop(e, v)
 		# Open Wound (Blood G3, native or transform): walking keeps any DoT unit of this status open longer.
-		if e.st.has(key) and key.get_slice("|", 0) in DOTS and float(v.op.params.get("wound_ext", 0.0)) > 0.0 and not forced:
+		if e.st.has(key) and key.get_slice("|", 0) in DOTS and v.has("op") and not forced:
+			var wound_ext := float(v.get("support_params", {}).get("wound_ext", v.op.params.get("wound_ext", 0.0)))
+			if wound_ext <= 0.0:
+				continue
 			v.wacc = float(v.get("wacc", 0.0)) + dist
 			while float(v.wacc) >= 1.0:
 				v.wacc = float(v.wacc) - 1.0
 				for i in v.stack_left.size():
-					v.stack_left[i] = float(v.stack_left[i]) + float(v.op.params.wound_ext)
+					v.stack_left[i] = float(v.stack_left[i]) + wound_ext
 				v.left = _max_left(v)
 				count("wound.extend")
 				var wound_ctx := ctx_new(int(v.tower), int(v.gen), null, 1.0, str(v.get("element", "")))

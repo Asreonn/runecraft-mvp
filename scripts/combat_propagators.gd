@@ -56,17 +56,10 @@ static func propagate(cb, p: Dictionary, carry: Array, target, pos: Vector2, ctx
 	if p.family == "Pierce":
 		for state in retarget_states(cb, carry, ctx):
 			visited.merge(state.visited)
-	var tx: Array = cb.support.transform_ops(p, ctx, target) if cb.support != null and cb.support.active else []
-	var tx_slot: String = {"Pierce": "pierce", "MeteorFall": "impact", "PathGather": "gather",
-		"PathStream": "pass", "InvokeNativeAttack": "attack", "MultiImpact": "mini"}.get(p.family, "")
-	if not tx.is_empty() and tx_slot != "":
-		p = p.duplicate(false)
-		p.slots = p.slots.duplicate(false)
-		p.slots[tx_slot] = p.slots.get(tx_slot, []) + tx
 	var natives := build_natives(p)
 	var subs := slot_children(p)
-	if tx_slot == "" and p.family != "ChainTransfer":
-		subs += tx
+	if not p.family in ["ChainTransfer", "Pierce", "MeteorFall", "PathGather", "PathStream", "InvokeNativeAttack", "MultiImpact"]:
+		subs = with_support(cb, p, subs, ctx, target)
 	var deferred: Array = []
 	var el := carry_element(carry, natives, ctx)
 	match p.family:
@@ -114,9 +107,9 @@ static func propagate(cb, p: Dictionary, carry: Array, target, pos: Vector2, ctx
 			else:
 				_relay(cb, P, carry, target, pos, ctx, natives, subs, el, scale)
 		"MeteorFall":
-			_meteor_fall(cb, p, natives, target, pos, ctx)
+			_meteor_fall(cb, p, P, target, pos, ctx)
 		"Aura":
-			CombatStatuses.apply_aura(cb, p, pos, ctx)
+			CombatStatuses.apply_aura(cb, p, pos, ctx, P)
 			if not subs.is_empty():
 				var ac: Dictionary = cb.child_ctx(ctx, ctx.gen + 1, float(ctx.power))
 				ac["intent_via"] = ""
@@ -150,13 +143,12 @@ static func _chain_transfer(cb, p: Dictionary, P: Dictionary, carry: Array, targ
 	if reaction.is_empty() and bm != null and bm.any("v3_chain_hop_power"):
 		base = clampf(bm.value("v3_chain_hop_power", base, fctx), 0.05, 1.5)
 	if reaction.is_empty() and V3Artifacts.has(cb.game, "V3S_STORM_SEED"):
-		base = maxf(0.05, 1.0 - (1.0 - base) * 1.2)
+		base = maxf(0.05, 1.0 - (1.0 - base) * V3Artifacts.param("V3S_STORM_SEED", "loss_mult", 1.2))
 	var cp_mult: float = float(bm.value("v3_chain_pierce_power", 1.0, fctx)) if reaction.is_empty() and bm != null and bm.any("v3_chain_pierce_power") else 1.0
 	var cstate := {}
 	var left := hops
 	var k := 0
 	var refunds := 0
-	var tx: Array = cb.support.transform_ops(p, ctx, target) if reaction.is_empty() and cb.support != null and cb.support.active else []
 	while left > 0:
 		k += 1
 		if cur == null:
@@ -196,8 +188,8 @@ static func _chain_transfer(cb, p: Dictionary, P: Dictionary, carry: Array, targ
 			c["intent_chain"] = true
 		cb.game.vfx.link(cur.global_position, n.global_position, el, (str(p.get("verb", "")) if str(p.get("verb", "")) != "" else "seker"))
 		var jump: Array = p.slots.get("jump", [])
-		if not tx.is_empty():
-			jump = jump + tx
+		if reaction.is_empty():
+			jump = with_support(cb, p, jump, c, n)
 		if not free.is_empty():
 			cb.support.run_event_kids(free, n, c)
 		if float(m.seal) > 0.0 and not jump.is_empty():
@@ -224,7 +216,7 @@ static func _chain_transfer(cb, p: Dictionary, P: Dictionary, carry: Array, targ
 				fc = contact_ctx(cb, fc, "chain", fn.eid)
 				fc["dir"] = (fn.tile_pos() - cur.tile_pos()).normalized()
 				cb.game.vfx.link(cur.global_position, fn.global_position, el, "çatal ark")
-				transfer(cb, deferred, carry, jump, fn, fc)
+				transfer(cb, deferred, carry, with_support(cb, p, p.slots.get("jump", []), fc, fn), fn, fc)
 				V3Artifacts.on_chain_hit(cb, fn, p, fc)
 		cur = n
 	# V3_ECHO_ARC: the last bounce returns to the first target.
@@ -238,9 +230,7 @@ static func _chain_transfer(cb, p: Dictionary, P: Dictionary, carry: Array, targ
 		cb.count("prop.ChainTransfer.hit")
 		cb.count("v3.echo_arc")
 		cb.game.vfx.link(last_hop_target.global_position, first_target.global_position, el, "yankı")
-		var ejump: Array = p.slots.get("jump", [])
-		if not tx.is_empty():
-			ejump = ejump + tx
+		var ejump := with_support(cb, p, p.slots.get("jump", []), ec, first_target)
 		transfer(cb, deferred, carry, ejump, first_target, ec)
 		V3Artifacts.on_chain_hit(cb, first_target, p, ec)
 
@@ -311,14 +301,15 @@ static func _multi_impact(cb, p: Dictionary, P: Dictionary, carry: Array, pos: V
 		var sgn := 1.0 if i % 2 == 0 else -1.0
 		var off := Vector2(float(P.spread) * sgn * (1 + i / 2), float(P.spread) * 0.5 * -sgn)
 		var at := pos + off
-		cb.game.vfx.mini_meteor(Vector3(at.x * 2.0, 0.0, at.y * 2.0))
+		var radius: float = SummonRuntime.METEOR_VICTIM_RADIUS * cb.area_radius_factor("meteor", "MeteorFall")
+		cb.game.vfx.mini_meteor(Vector3(at.x * 2.0, 0.0, at.y * 2.0), "impact", radius)
 		cb.count("meteor.mini_impact")
-		var n = cb.nearest(at, visited, 0.45)
+		var n = cb.nearest(at, visited, radius)
 		if n == null:
 			continue
 		visited[n.eid] = true
 		var c: Dictionary = cb.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac) * scale)
-		transfer(cb, deferred, carry, p.slots.get("mini", []), n, contact_ctx(cb, c, "mini_impact", n.eid))
+		transfer(cb, deferred, carry, with_support(cb, p, p.slots.get("mini", []), c, n), n, contact_ctx(cb, c, "mini_impact", n.eid))
 
 
 static func _fork(cb, p: Dictionary, P: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionary,
@@ -364,7 +355,7 @@ static func _line_or_wave(cb, p: Dictionary, P: Dictionary, carry: Array, target
 			cb.count("prop.%s.hit" % p.family)
 			transfer(cb, deferred, carry, subs, n, contact_ctx(cb, c, "line_wave", n.eid), true, natives, ctx)
 			if p.family == "Wave" and float(P.get("stun", 0.0)) > 0.0 and n.alive:
-				var wsd: float = cb.control_dur(n, float(P.stun) * n.control_factor())
+				var wsd: float = cb.stun_dur(n, float(P.stun), p, ctx)
 				n.stun_until = maxf(n.stun_until, cb.game.now + wsd)
 				cb.count("stun.wave")
 				if wsd > 0.0:
@@ -440,7 +431,7 @@ static func _volley(cb, P: Dictionary, carry: Array, pos: Vector2, ctx: Dictiona
 
 
 static func _invoke_native_attack(cb, p: Dictionary, target, pos: Vector2, ctx: Dictionary) -> void:
-	var attack_ops: Array = p.slots.get("attack", [])
+	var attack_ops := with_support(cb, p, p.slots.get("attack", []), ctx, target)
 	if attack_ops.is_empty():
 		return
 	cb.count("native_attack.invoke")
@@ -486,32 +477,15 @@ static func _relay(cb, P: Dictionary, carry: Array, target, pos: Vector2, ctx: D
 		cb.run_event(subs, target, pos, rsc)
 
 
-static func _meteor_fall(cb, p: Dictionary, _natives: Array, target, pos: Vector2, ctx: Dictionary) -> void:
-	var P: Dictionary = p.params
+static func _meteor_fall(cb, p: Dictionary, P: Dictionary, target, pos: Vector2, ctx: Dictionary) -> void:
+	var radius := float(P.get("r", SummonRuntime.METEOR_VICTIM_RADIUS * cb.area_radius_factor("meteor", "MeteorFall")))
 	var impact: Array = p.slots.get("impact", [])
 	var tw := int(ctx.tower)
 	var epoch: int = cb._epoch(tw)
 	var mc: Dictionary = cb.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.get("frac", 1.0)))
 	mc["element"] = cb.visual_element(p, ctx, "impact")
 	var fall_delay: float = float(P.delay) + SpecCombat.late_graft(cb, p, mc)
-	var aim_target = target
-	var bm_mt = cb.game.get("mods") if cb.game != null else null
-	if bm_mt != null and bm_mt.has_entry("v3_meteor_densest_target", {"rune": "meteor"}):
-		var best_e = null
-		var best_c := -1
-		var alive_list: Array = cb.alive()
-		for cand in alive_list:
-			if (cand.tile_pos() - pos).length() > 4.0: continue
-			var cnt := 0
-			for other in alive_list:
-				if (other.tile_pos() - cand.tile_pos()).length() <= 1.2:
-					cnt += 1
-			if cnt > best_c:
-				best_c = cnt
-				best_e = cand
-		if best_e != null:
-			aim_target = best_e
-			cb.count("v3.meteor_densest_target")
+	var aim_target = V3Artifacts.meteor_target(cb, target, pos)
 	var base: Vector2 = SummonRuntime.meteor_lead_tile(cb.game, aim_target, pos, fall_delay)
 	for i in int(P.n):
 		var ang := TAU * float(i) / maxf(1.0, float(P.n)) + float(int(ctx.tower) % 7) * 0.37
@@ -519,32 +493,39 @@ static func _meteor_fall(cb, p: Dictionary, _natives: Array, target, pos: Vector
 		var off := Vector2(cos(ang), sin(ang)) * dist
 		var at := base + off
 		cb.count("meteor.graft.scheduled")
-		cb.pressure_count(p, ctx, cb.area_targets_now(SummonRuntime.METEOR_VICTIM_RADIUS))
+		cb.pressure_count(p, ctx, cb.area_targets_now(radius))
 		var vis: bool = cb.meteor_visuals < cb.METEOR_VISUAL_BUDGET
 		var w := Vector3(at.x * 2.0, 0.0, at.y * 2.0)
 		if vis:
 			cb.meteor_visuals += 1
-			cb.game.vfx.meteor(w, fall_delay, func(): pass, str(mc.element))
+			cb.game.vfx.meteor(w, fall_delay, func(): pass, str(mc.element), radius)
 		cb.schedule(fall_delay, func():
 			if vis:
 				cb.meteor_visuals = maxi(0, cb.meteor_visuals - 1)
 			if cb._epoch(tw) != epoch:
 				cb.count("meteor.graft.cancelled")
 				return
-			cb.game.vfx.mini_meteor(w, str(mc.element))
-			var victim = cb.nearest(at, {}, SummonRuntime.METEOR_VICTIM_RADIUS)
+			cb.game.vfx.mini_meteor(w, str(mc.element), radius)
+			var victim = cb.nearest(at, {}, radius)
 			cb.count("meteor.graft.impact" if victim != null else "meteor.graft.miss")
 			var lc := mc.duplicate(false)
 			lc["pressure_counted"] = true
 			var muid: String = cb.next_hit_uid("meteor", victim.eid if victim != null else -1)
 			lc["hit_uid"] = muid
 			lc["valid_hit_uid"] = muid
-			cb.run_event(impact, victim, at, lc)
+			cb.run_event(with_support(cb, p, impact, lc, victim), victim, at, lc)
 			V3Artifacts.on_meteor_impact(cb, at, impact, lc, tw)
 		)
 
 
 # ------------------------------------------------------------------ shared propagation helpers
+
+static func with_support(cb, op: Dictionary, ops: Array, ctx: Dictionary, target) -> Array:
+	if cb.support == null or not cb.support.active:
+		return ops
+	var tx: Array = cb.support.transform_ops(op, ctx, target)
+	return ops if tx.is_empty() else ops + tx
+
 
 static func contact_ctx(cb, ctx: Dictionary, tag: String, eid: int) -> Dictionary:
 	var contact := ctx.duplicate(false)

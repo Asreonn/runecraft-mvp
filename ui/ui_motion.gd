@@ -155,10 +155,6 @@ static func pop(c: Control, amount := 0.08) -> void:
 		c.set_meta("motion_pop", ft)
 		ft.tween_property(c, "modulate", Color(1, 1, 1, c.modulate.a), POP)
 		return
-	c.scale = base * (1.0 + amount)
-	var tw: Tween = c.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	c.set_meta("motion_pop", tw)
-	tw.tween_property(c, "scale", base, POP)
 
 static func pulse(c: Control, col: Color) -> void:
 	pop(c, 0.06)

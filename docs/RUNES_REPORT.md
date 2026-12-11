@@ -1,5 +1,4 @@
 # RuneCraft — Rünler, aşılar ve mekanikler (inceleme raporu)
-> **Stale generated snapshot:** Predates Wind and carries the old "package of all open abilities" model sentence (§1.1). Regenerate with `python3 tools/rune_report.py` (generator sentence fixed in Batch 2); until then this file is history, not the current spec.
 
 Kaynak: `data/rune_mechanics_v1.json` (oyunun ve Python referansının okuduğu tek mekanik spec). Bütün sayılar spec'ten otomatik alındı (`python3 tools/rune_report.py`); elle yazılmış sayı yok. Karo = 2 birim; süreler saniye. Notlar/öneriler için her bölümün altında boş satır bırakıldı.
 
@@ -10,7 +9,7 @@ Kaynak: `data/rune_mechanics_v1.json` (oyunun ve Python referansının okuduğu 
 ## 1. Genel mekanikler
 
 ### 1.1 Model (tek cümle)
-Her yetenek bir **olay** üretir. Bir aşı o olaya abone olur; olay her olduğunda verici rün, **kendi grade'inde açık** yeteneklerini bir paket olarak o olayın hedefine ve taşıyıcısına uygular. Kodda rün çiftine özel kural yoktur; 13. rün bir JSON girdisidir.
+Her yetenek bir **olay** üretir. Bir aşı o olaya abone olur; olay her olduğunda verici rün, **yalnız seçilmiş yeteneği ve onun alt ağacını** ev sahibinin elementine, durumuna, taşıyıcısına ve soyuna uyarlayarak uygular (seçimsiz eski verici her açık yeteneği ayrı seçim gibi taşır). Kodda rün çiftine özel kural yoktur; her rün bir JSON girdisidir.
 
 **İlkeler (spec `principles`):**
 - V4 (2026-11-22): 3 distinct crafting modes — Mode A MECHANIC_FUSION (G2-G5, host element/payload), Mode B NATIVE_ATTACK (G1, full donor native attack at actual item grade + G1 subtree only), Mode C ROOT_REPLACEMENT (same-family prepared A replaces B's root, never A+B).

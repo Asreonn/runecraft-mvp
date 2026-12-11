@@ -145,6 +145,10 @@ func joined(id: String) -> bool:
 func recruit_cost() -> int:
 	return int(Pools.data().recruitment.stones)
 
+func host_limit() -> int:
+	return game.unlocks.merchant_host_limit(V2_MAX_JOINED) if game.unlocks != null else V2_MAX_JOINED
+
+
 func recruit_reason(id: String) -> String:
 	if is_keeper(id): return "merchant_keeper_no_join"
 	if not pending.is_empty():
@@ -160,7 +164,7 @@ func recruit_reason(id: String) -> String:
 				n += 1
 				if str(traveling[k].get("v2", {}).get("type", "")) == str(traveling[id].v2.type):
 					return "merchant_join_same_type"
-		var cap: int = game.unlocks.merchant_host_limit(V2_MAX_JOINED) if game.unlocks != null else V2_MAX_JOINED
+		var cap := host_limit()
 		if cap <= 0:
 			return "merchant_join_locked"           # ST3: Grace Castle Hosting
 		if n >= cap:

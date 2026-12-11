@@ -597,6 +597,8 @@ static func text(id: String, suffix: String) -> String:
 			if v3:
 				var override = preload("res://scripts/v3_artifacts.gd").param_override(id, str(param_key))
 				if override != null: value = override
+			if g != null and g.get("artifacts") != null and g.artifacts.has(id) and not data().artifacts.get(id, {}).get("v3_only", false):
+				value = preload("res://scripts/meta/spec_artifacts.gd").scale(g, g.artifacts.ids(), id, str(param_key), value)
 			if value is int or value is float:
 				values[param_key] = _number(float(value))
 				values[str(param_key) + "_pct"] = _number(float(value) * 100.0)

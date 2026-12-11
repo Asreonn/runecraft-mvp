@@ -21,10 +21,6 @@ const FAMILY_TINT := {"fire": Color("#FF9A3C"), "ice": Color("#A6E2F7"), "electr
 const ICON_FG := Color("#ECE6D6")
 
 
-static func family_tint(rune_id: String, fallback: Color = ICON_FG) -> Color:
-	return FAMILY_TINT.get(rune_id, fallback)
-
-
 static var _fonts: Dictionary = {}
 
 

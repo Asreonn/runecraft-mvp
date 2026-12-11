@@ -229,7 +229,7 @@ static func gather(cb, op: Dictionary, _target, _pos: Vector2, ctx: Dictionary, 
 		if absf(planned_delta(cb, e, requested, c)) <= EPS:
 			cb.count("prop.PathGather.move_rejected")
 			continue
-		var subs: Array = op.slots.get("gather", [])
+		var subs: Array = cb.CombatPropagators.with_support(cb, op, op.slots.get("gather", []), c, e)
 		var pre: Array = subs.filter(func(o): return str(o.params.get("event_phase", "")) in ["before_force_move", "pre_damage", "pre_tick_damage"])
 		if absf(requested) > EPS and not cb._shield_delivery(e, c) and not pre.is_empty():
 			cb.run_event(pre, e, e.tile_pos(), c)
@@ -327,20 +327,28 @@ static func step_streams(cb, dt: float) -> void:
 			c.power = float(c.power) * pm
 			c["route_carry_base_power"] = float(s.carry_base_power) * pm
 			mark_pressure(c, s.op)
-			deliver(cb, s.op, s.carry, s.op.slots.get("pass", []), e, c)
+			deliver(cb, s.op, s.carry, cb.CombatPropagators.with_support(cb, s.op, s.op.slots.get("pass", []), c, e), e, c)
 		if cur >= float(s.length) - EPS: cb.route_streams.erase(s)
 
 
 static func make_field(cb, pos: Vector2, op: Dictionary, ctx: Dictionary) -> void:
+	cb.make_field(pos, op, ctx)
+
+
+static func make_route_field(cb, pos: Vector2, op: Dictionary, p: Dictionary, ctx: Dictionary, base_r: float, factors: Vector2) -> void:
 	if cb.lineage_blocked(op, ctx): return
 	if not has_route(ctx):
 		cb.count("field.no_route")
 		return
-	var p: Dictionary = op.params
 	var interval := maxf(EPS, float(p.get("tick_interval", 1.0)))
-	var field := {"pos": pos, "r": float(p.get("r", p.get("route_radius", 1.0))), "route_radius": float(p.get("route_radius", p.get("r", 1.0))),
+	var radius := float(p.get("route_radius", p.get("r", 1.0))) * factors.x
+	# Supporter patches scale r, while route delivery uses the authored route radius.
+	if p.has("r") and op.params.has("r") and float(op.params.r) > 0.0 and p.has("route_radius"):
+		radius *= float(p.r) / float(op.params.r)
+	var duration := float(p.dur) * factors.y
+	var field := {"pos": pos, "r": radius, "route_radius": radius, "vis_base_r": base_r,
 		"element": str(p.get("element", "wind")), "shape": "route_band", "anchor_s": float(ctx.path_s), "route_id": str(ctx.route_id), "route_curve": ctx.get("route_curve"), "route_flow": p.route_flow.duplicate(),
-		"left": float(p.dur), "dur": float(p.dur), "native": [], "subs": op.slots.get(str(p.get("tick_slot", "field")), []),
+		"left": duration, "dur": duration, "native": [], "subs": op.slots.get(str(p.get("tick_slot", "field")), []),
 		"gen": int(ctx.gen), "kind": str(p.kind), "tower": int(ctx.tower), "epoch": cb._epoch(int(ctx.tower)),
 		"next_tick": cb.game.now + interval, "tick_interval": interval, "tick_index": 0,
 		"source": str(op.uid), "picked": true, "power": float(ctx.power), "expand": 0.0, "op": op,

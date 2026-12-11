@@ -58,4 +58,3 @@ static func skin_screen_button(button: Button, key: String, pressed_key := "") -
 	var kind := "gold" if key in ["craft_penpot", "start_penpot"] else "stone"
 	skin_button(button, kind)
 	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	button.set_meta("penpot_face", key)

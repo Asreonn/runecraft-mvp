@@ -32,7 +32,7 @@ func run(g, t) -> void:
 		for op in g.rl.walk(c.ops):
 			if int(op.depth) == 1:
 				t.check(preview.contains(g.rl.op_text(op)), "%s preview is the actual compiled picked field" % lang)
-		t.check(preview.contains("while it walks" if lang == "en" else "yürüdükçe") and preview.contains("frozen" if lang == "en" else "donmuşken"), "%s picked trail follows walking and frozen target" % lang)
+		t.check(preview.to_lower().contains("while walking" if lang == "en" else "yürüdükçe") and preview.contains("frozen" if lang == "en" else "donmuşken"), "%s picked trail follows walking and frozen target" % lang)
 		t.check(preview.contains("no limit" if lang == "en" else "sınırı yok"), "%s vNext: no field cooldown or cap" % lang)
 		var before: Dictionary = g.rl.to_json(c)
 		g.rl.describe(c); g.rl.rune_summary(c)

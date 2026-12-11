@@ -300,6 +300,20 @@ func range_tiles() -> float:
 
 
 var ui_version := 0
+var early_master_rune_grade := 0
+var early_master_body_grade := 0
+
+
+func inventory_rune():
+	if rune == null or early_master_rune_grade == 0:
+		return rune
+	var item: Dictionary = rune.duplicate(true)
+	item.grade = early_master_rune_grade
+	return item
+
+
+func inventory_body_grade() -> int:
+	return early_master_body_grade if early_master_body_grade > 0 else body_grade
 
 
 func set_rune(node, prepared_program: Dictionary = {}) -> void:
@@ -307,6 +321,7 @@ func set_rune(node, prepared_program: Dictionary = {}) -> void:
 	cleanup()                        # the old rune's volcano / golem / hive / beetles leave with it
 	rune_gen += 1
 	rune = node
+	early_master_rune_grade = 0
 	orbit.visible = not is_building()   # a drag preview never outlives a rune change
 	for ch in orbit.get_children():
 		orbit.remove_child(ch)
@@ -320,8 +335,12 @@ func set_rune(node, prepared_program: Dictionary = {}) -> void:
 		support_program = {}
 		_support_changed()
 		return
-	if V3Artifacts.consume_early_master_rune(game, self) and int(rune.get("grade", 1)) < 2:
-		rune["grade"] = 2
+	var boost_grade := int(V3Artifacts.param("V3S_EARLY_MASTER", "grade", 2.0))
+	if V3Artifacts.consume_early_master_rune(game, self) and int(rune.get("grade", 1)) < boost_grade:
+		early_master_rune_grade = int(rune.get("grade", 1))
+		rune = rune.duplicate(true)
+		rune["grade"] = boost_grade
+		prepared_program = {}
 	compiled = game.rl.compile_recipe(rune) if prepared_program.is_empty() else prepared_program
 	_support_program()
 	_support_changed()
@@ -413,8 +432,11 @@ func configure(cls: String, quality: String, rolled: Dictionary = {}) -> void:
 
 ## VN3: make this tower a body (its own basic attack, APS, mechanic). Legacy class multipliers and rolls stop applying.
 func configure_body(id: String, grade: int) -> void:
-	if V3Artifacts.consume_early_master_body(game, self) and grade < 2:
-		grade = 2
+	early_master_body_grade = 0
+	var boost_grade := int(V3Artifacts.param("V3S_EARLY_MASTER", "grade", 2.0))
+	if V3Artifacts.consume_early_master_body(game, self) and grade < boost_grade:
+		early_master_body_grade = grade
+		grade = boost_grade
 	body_id = id
 	body_grade = clampi(grade, 1, 5)
 	body_attacks = 0
@@ -801,26 +823,11 @@ func _bolt(from: Vector3, t, el: String, ops: Array, ctx: Dictionary, g: int, re
 
 
 func _meteor_pick():
-	var bm = game.get("mods") if game != null else null
-	if bm != null and bm.has_entry("v3_meteor_densest_target", {"rune": "meteor"}):
-		var tg := in_range()
-		if not tg.is_empty():
-			var alive_all: Array = game.combat.alive()
-			var best = tg[0]
-			var best_cnt := -1
-			for cand in tg:
-				var cnt := 0
-				var cp: Vector2 = cand.tile_pos()
-				for other in alive_all:
-					if (other.tile_pos() - cp).length() <= 1.2:
-						cnt += 1
-				if cnt > best_cnt:
-					best_cnt = cnt
-					best = cand
-			game.combat.count("v3.meteor_densest_target")
-			target = best
-			return best
-	return pick()
+	var candidates := in_range()
+	if candidates.is_empty():
+		return null
+	target = V3Artifacts.meteor_target(game.combat, pick(), Vector2.ZERO, candidates)
+	return target
 
 
 func _meteor(t) -> void:
@@ -830,12 +837,13 @@ func _meteor(t) -> void:
 	var g := rune_gen
 	var ctx := root_ctx()
 	var ops := hit_ops
-	game.vfx.meteor(lead, float(P.delay), Callable())      # L4: view only; the impact is scheduled below
+	var radius: float = SummonRuntime.METEOR_VICTIM_RADIUS * game.combat.area_radius_factor("meteor", "MeteorFall")
+	game.vfx.meteor(lead, float(P.delay), Callable(), "impact", radius)      # L4: view only; the impact is scheduled below
 	game.combat.schedule(float(P.delay), func():
 		if not is_instance_valid(self) or g != rune_gen:
 			return
 		var at := Vector2(lead.x, lead.z) * 0.5
-		var n = game.combat.nearest(at, {}, SummonRuntime.METEOR_VICTIM_RADIUS)
+		var n = game.combat.nearest(at, {}, radius)
 		game.combat.count("meteor.native.impact" if n != null else "meteor.native.miss")
 		game.combat.run_event(ops, n, at, ctx)
 		V3Artifacts.on_meteor_impact(game.combat, at, ops, ctx, tid)
@@ -978,7 +986,6 @@ func _golem(dt: float, attack_dt: float = -1.0) -> void:
 		_begin_attack()
 		entity.cd = float(P.attack_s) / (game.pace("attack_speed") * attack_speed()) * game.combat.aura_interval(tid, entity.pos) + carry(entity.cd, attack_dt)
 		entity.n += 1
-		V3Artifacts.on_golem_step(game.combat, entity, Vector2(entity.pos.x, entity.pos.z) * 0.5, tid, 1)
 		game.vfx.punch(n)
 		var ctx := root_ctx()
 		if not SummonRuntime.ground_slam(game.combat, entity, summon, hit_ops, t, ctx):

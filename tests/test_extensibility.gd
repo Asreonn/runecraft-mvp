@@ -8,7 +8,6 @@ const Combat := preload("res://scripts/combat.gd")
 const CombatPropagators := preload("res://scripts/combat_propagators.gd")
 const Bodies := preload("res://scripts/bodies.gd")
 const BodyView := preload("res://scripts/body_view.gd")
-const Style := preload("res://ui/style.gd")
 const Account := preload("res://scripts/meta/account.gd")
 const Describe := preload("res://scripts/rune_describe.gd")
 
@@ -97,7 +96,6 @@ func run(game, t) -> void:
 	t.check(not desc.is_empty() and desc.contains("Solar"), "synthetic rune describe works", desc.left(80))
 	t.check(not summary.is_empty(), "synthetic rune summary works")
 	t.check(game.rune_colors("solar").has("core"), "synthetic rune color lookup falls back safely")
-	t.check(Style.family_tint("solar") == Style.ICON_FG, "Style.family_tint falls back safely for synthetic rune")
 
 	# Execute synthetic rune + grafted donor in real combat
 	var tower = t.build(game)

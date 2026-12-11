@@ -68,7 +68,12 @@ class Effects:
 
     @staticmethod
     def real(v):
-        return int(v.get('stacks', v.get('int', 0))) if v.get('left', 0) > 0 else 0
+        if v.get('left', 0) <= 0:
+            return 0
+        stacks = int(v.get('stacks', v.get('int', 0)))
+        if getattr(v.get('op'), 'params', {}).get('status') == 'bleed':
+            stacks += max(0, int(v.get('int', 1)) - 1)
+        return stacks
 
     def shared_total(self, e):
         return sum(self.real(v) for v in e.st.values())
@@ -102,7 +107,9 @@ class Effects:
                            dict(status='cold', per_hit=p['poison_chill'], threshold=p['cold_threshold'],
                                 freeze=p['cold_freeze_s'], artifact_child=v.get('artifact_child',False)), '',1,0,[])
                 for _ in range(added):
-                    if e.alive: self.w.apply_status(e,chill,ctx)
+                    if not e.alive: break
+                    uid = self.w.next_hit_uid("artifact.chill", e.id)
+                    self.w.apply_status(e, chill, replace(ctx, hit_uid=uid, valid_hit_uid=uid))
                 self.count('artifact.chill', added)
 
     def count(self, key, n=1):
@@ -131,7 +138,7 @@ class Effects:
 
     def graft(self,o,target,ctx):
         if o.params.get('mini') and not self.w.can_spawn(ctx.tower): return
-        if not self.has('E02') or o.depth<=0 or ctx.artifact_repeat or ctx.budget.get('artifact_repeating') or ctx.gen>=self.w.bud.get('max_generation_hard', 1 << 40): return
+        if not self.has('E02') or o.depth<=0 or ctx.artifact_repeat or ctx.budget.get('artifact_repeating') or ctx.budget['left'] <= 0 or ctx.gen>=self.w.bud.get('max_generation_hard', 1 << 40): return
         node=o.uid.rsplit('.',1)[0] if '.' in o.uid else o.uid
         if node in ctx.artifact_grafts:
             ctx.artifact_grafts[node][0].append(o)
@@ -205,7 +212,13 @@ class Effects:
         if family=='frozen':op.params=dict(status='cold',per_hit=1,threshold=1,freeze=rec['left']/self.param('R02','status_duration_mult',1.0),artifact_child=True)
         if self.has('L05'):
             dur=self.param('L05','garden_dur')
-            self.w.add_field(Field(e.x,self.param('L05','garden_radius'),dur,[op],[],ctx.gen+1,'artifact_garden',owner,
+            seed_op = copy.deepcopy(op)
+            if 'dur' in seed_op.params:
+                seed_op.params['dur'] = rec['left'] / self.param('R02', 'status_duration_mult', 1.0)
+            tags = {"rune": str(seed_op.rune), "kind": "artifact_garden"}
+            radius = self.param('L05', 'garden_radius') * self.w.mods.value("field_radius", 1.0, tags)
+            dur *= self.w.mods.value("field_duration", 1.0, tags)
+            self.w.add_field(Field(e.x,radius,dur,[seed_op],[],ctx.gen+1,'artifact_garden',owner,
                                    next_tick=self.w.t,artifact_child=True),'artifact_garden',event_budget=ctx.budget)
             self.count('artifact.garden')
         if self.has('E01') and len(snap)>=2:

@@ -129,7 +129,7 @@ static func ground_slam(cb, unit: Dictionary, summon: Dictionary, attack: Array,
 		hit["valid_hit_uid"] = uid
 		cb.run_event(ops, enemy, pos, hit)
 		if stagger > 0.0 and enemy.alive:
-			var admitted: float = cb.control_dur(enemy, stagger * enemy.control_factor())
+			var admitted: float = cb.stun_dur(enemy, stagger, summon, hit)
 			if admitted > 0.0:
 				enemy.stun_until = maxf(enemy.stun_until, cb.game.now + admitted)
 				cb.count("stun.ground_slam")

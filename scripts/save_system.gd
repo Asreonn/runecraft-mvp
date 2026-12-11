@@ -42,6 +42,8 @@ func serialize() -> Dictionary:
 			"paid": int(t.get_meta("paid", 0)), "serial": t.tid, "name_index": t.name_index, "class": t.tower_class,
 			"rarity": t.rarity, "rolls": t.rolls.duplicate(true), "passives": [],
 			"attacks": t.attacks, "body": t.body_id, "grade": t.body_grade})
+		if t.early_master_rune_grade > 0: tw.back()["early_master_rune_grade"] = t.early_master_rune_grade
+		if t.early_master_body_grade > 0: tw.back()["early_master_body_grade"] = t.early_master_body_grade
 		if t.artifact_echo_count > 0: tw.back()["artifact_echo_count"] = t.artifact_echo_count
 		if t.target_policy != "first": tw.back()["policy"] = t.target_policy      # F7 (absent = first, the old rule)
 		if t.role() == "supporter": tw.back()["support_mode"] = t.support_mode   # Supporter (absent = default ally)
@@ -607,6 +609,8 @@ func _commit(state: Dictionary) -> void:
 			tw.configure_body(str(t.body), int(t.get("grade", 1)))
 		if rune != null:
 			tw.set_rune(rune, placement.program)
+		tw.early_master_rune_grade = clampi(int(t.get("early_master_rune_grade", 0)), 0, 1)
+		tw.early_master_body_grade = clampi(int(t.get("early_master_body_grade", 0)), 0, 1)
 		tw.artifact_echo_count = maxi(0, int(t.get("artifact_echo_count", 0)))
 		tw.attacks = maxi(0, int(t.get("attacks", 0)))   # Echo rhythm continues; older saves start at 0 (never earlier)
 		tw.crit_serial = maxi(0, int(t.get("crit_serial", 0)))   # ST3: the crit roll sequence never restarts on load

@@ -420,7 +420,7 @@ func _add_prop(p: Dictionary, tree_cells: Dictionary = {}, path_cells: Dictionar
 		if maxi(absi(dc.x), absi(dc.y)) <= CASTLE_CLEAR:
 			return
 	var id := str(p.id)
-	var rel := _prop_rel(id)
+	var rel := "props/biomes/volcanic/%s.glb" % id if p.get("ash_ground", false) else _prop_rel(id)
 	var xf := WB.prop_xform(p)
 	var decor: Dictionary = _biome_def.get("decor", {})
 	var reeds_id: String = str(decor.get("reeds", "deco_reeds")) if biome_id != "meadow" else "deco_reeds"
@@ -428,7 +428,7 @@ func _add_prop(p: Dictionary, tree_cells: Dictionary = {}, path_cells: Dictionar
 	if not is_tree_prop:
 		# View-only lawn simplicity pass (map data & saves unchanged): keep the prime road build corridor and open
 		# lawn calm and free of stray small specks; retain organic clumps in meadow patches (pv >= 0.68) and forest edges.
-		if not p.large and id != reeds_id:
+		if not p.large and id != reeds_id and not p.get("ash_ground", false):
 			if _near_set(p.cell, path_cells):
 				return
 			var deg_f := _tree_neighbors(p.cell, tree_cells)

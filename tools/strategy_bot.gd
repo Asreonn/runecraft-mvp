@@ -43,9 +43,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var GameScript = load("res://scripts/game.gd")
 	GameScript.new_runs_roads = use_roads
-	GameScript.new_runs_layout_v4 = true
 	GameScript.new_runs_all_unlocked = true
-	GameScript.new_runs_supporters = true
 	seed(run_seed)
 
 	var scene: Node = load("res://main.tscn").instantiate()

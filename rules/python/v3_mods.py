@@ -50,8 +50,12 @@ def v3_artifact_param(aid: str, key: str, fallback: float = 0.0) -> float:
 def v3_artifact_mod_entries(ids) -> list:
     out = []
     for aid in ids or ():
-        for m in v3_artifact_entry(str(aid)).get("mods", []):
-            out.append(dict(m))
+        artifact = v3_artifact_entry(str(aid))
+        for row in artifact.get("mods", []):
+            mod = dict(row)
+            if "value_param" in mod:
+                mod["value"] = float(artifact["params"][mod["value_param"]]) - float(mod.get("value_base", 0.0))
+            out.append(mod)
     return out
 
 
@@ -241,16 +245,19 @@ def v3_hit_mult(world, e, element: str) -> float:
         m *= v3_artifact_param("V3_BLIND_AIM", "mult", 1.25)
     if "V3_GROUNDING" in arts and element == "electric" and e.has("wet"):
         m *= v3_artifact_param("V3_GROUNDING", "mult", 1.5)
-    if "V3_BARE_TARGET" in arts and e.effective_armor() <= 0.001:
-        m *= v3_artifact_param("V3_BARE_TARGET", "mult", 1.25)
-    if "V3_HOT_GROUND" in arts:
-        for f in getattr(world, "fields", ()):
-            if not getattr(f, "route_flow", None) and world.field_contains(f, e):
-                m *= v3_artifact_param("V3_HOT_GROUND", "mult", 1.2)
-                break
     if "V3_BRITTLE_ICE" in arts and (world.t < e.frozen_until or e.has("frozen")):
         m *= v3_artifact_param("V3_BRITTLE_ICE", "mult", 2.0)
         e.frozen_until = -1.0
         for k in [k for k in e.st if (k[0] if isinstance(k, tuple) else str(k).split("|")[0]) == "frozen"]:
             e.st.pop(k, None)
     return m
+
+
+def v3_damage_mult(world, e) -> float:
+    arts = world.artifacts
+    mult = 1.0
+    if "V3_BARE_TARGET" in arts and e.effective_armor() <= 0.001:
+        mult *= v3_artifact_param("V3_BARE_TARGET", "mult", 1.25)
+    if "V3_HOT_GROUND" in arts and any(world.field_contains(f, e) for f in world.fields):
+        mult *= v3_artifact_param("V3_HOT_GROUND", "mult", 1.2)
+    return mult

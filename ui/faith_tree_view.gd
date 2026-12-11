@@ -467,12 +467,14 @@ func _value_line(n: Dictionary, r: int) -> String:
 		var k := str(e.get("kind", "inc"))
 		if k not in ["inc", "more", "flat"]: continue
 		var v := float(e.get("per_rank", 0.0))
-		var as_pct := k != "flat" or str(e.stat) in ["crit_chance", "crit_mult"]
+		var as_pct := k != "flat"
+		var as_points := str(e.stat) == "crit_chance"
 		var fmt := func(x: float) -> String:
-			if as_pct:
+			if as_pct or as_points:
 				var q := String.num(absf(snappedf(x * 100.0, 0.1)), 1).trim_suffix(".0").replace(".", "," if T.lang == "tr" else ".")
+				if as_points: return T.t("ft_percentage_points", {"n": ("+" if x >= 0.0 else "−") + q})
 				return ("+" if x >= 0.0 else "−") + (("\u2060%\u2060" + q) if T.lang == "tr" else (q + "\u2060%"))
-			return ("+" if x >= 0.0 else "−") + String.num(absf(x), 2).trim_suffix(".0").trim_suffix(".00")
+			return ("+" if x >= 0.0 else "−") + String.num(absf(x), 2).trim_suffix(".0").replace(".", "," if T.lang == "tr" else ".")
 		var now: String = fmt.call(v * r)
 		var nxt: String = fmt.call(v * mini(r + 1, ranks))
 		return T.t("ft_now_next", {"now": now, "next": nxt}) if r < ranks else T.t("ft_now_next", {"now": now, "next": "—"})
@@ -532,7 +534,7 @@ func _show_tip(id: String, at: Vector2) -> void:
 	var kind_key := "ft_kind_" + str(n.kind)
 	if T.has(kind_key): out += "  [color=#%s]%s[/color]" % [INK_DIM.to_html(false), T.t(kind_key)]
 	var desc_key := "ft_%s_desc" % id
-	if T.has(desc_key): out += "\n" + T.t(desc_key)
+	if T.has(desc_key): out += "\n" + T.t(desc_key, FT.description_values(n))
 	if ranks > 1:
 		out += "\n[color=#%s]%s · %s[/color]" % [GOLD.to_html(false), T.t("ft_rank", {"a": r, "b": ranks}), _value_line(n, r)]
 	var cost := FT.next_cost(id, r)

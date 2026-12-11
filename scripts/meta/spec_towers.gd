@@ -127,10 +127,11 @@ static func _own_s(game, t, route: Curve3D = null) -> float:
 ## Road intervals [s0, s1] inside the tower's range, in road order (cached per tower).
 static func segments(game, t, route: Curve3D = null) -> Array:
 	var key := "road_segments" if route == null else "road_segments_%d" % route.get_instance_id()
-	if t.has_meta(key):
-		return t.get_meta(key)
-	var out: Array = []
 	var r: float = t.range_tiles()
+	var cached = t.get_meta(key, {})
+	if cached is Dictionary and is_equal_approx(float(cached.get("range", -1.0)), r):
+		return cached.segments
+	var out: Array = []
 	var L := road_len(game, route)
 	var s := 0.0
 	var inside := false
@@ -141,7 +142,7 @@ static func segments(game, t, route: Curve3D = null) -> Array:
 		if inn: out[-1][1] = s
 		inside = inn
 		s += 0.25
-	t.set_meta(key, out)
+	t.set_meta(key, {"range": r, "segments": out})
 	return out
 
 

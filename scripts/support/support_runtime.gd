@@ -98,7 +98,7 @@ func potency(s) -> float:
 	var m = cb.game.get("mods")
 	if m != null and m.any("support_potency"):
 		k = m.value("support_potency", k, {"body": s.body_id})
-	return k
+	return k * preload("res://scripts/meta/spec_towers.gd").power(cb.game, s)
 
 
 ## Tags an attacker really produces (rune tags, statuses, op families' mechanic tags, its body mechanic).

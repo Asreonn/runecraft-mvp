@@ -64,7 +64,12 @@ func status_params(o: Dictionary) -> Dictionary:
 	return p
 
 static func real(v: Dictionary) -> int:
-	return int(v.get("stacks", v.get("int", 0))) if float(v.get("left", 0)) > 0 else 0
+	if float(v.get("left", 0.0)) <= 0.0:
+		return 0
+	var stacks := int(v.get("stacks", v.get("int", 0)))
+	if v.get("op", {}).get("params", {}).get("status", "") == "bleed":
+		stacks += maxi(0, int(v.get("int", 1)) - 1)
+	return stacks
 
 func shared_total(e) -> int:
 	var total := 0
@@ -98,7 +103,11 @@ func applied(e, o: Dictionary, ctx: Dictionary, before: int) -> void:
 				"params": {"status": "cold", "per_hit": int(p.poison_chill), "threshold": int(p.cold_threshold),
 				"freeze": float(p.cold_freeze_s), "artifact_child": bool(v.get("artifact_child", false))}}
 			for _i in added:
-				if e.alive: combat.apply_status(e, chill, ctx)
+				if not e.alive: break
+				var contact: Dictionary = combat.child_ctx(ctx, int(ctx.gen), float(ctx.power))
+				contact.hit_uid = combat.next_hit_uid("artifact.chill", int(e.eid))
+				contact.valid_hit_uid = contact.hit_uid
+				combat.apply_status(e, chill, contact)
 			combat.count("artifact.chill", added)
 
 func expiring(e, key: String, v: Dictionary) -> void:
@@ -113,6 +122,7 @@ func expiring(e, key: String, v: Dictionary) -> void:
 	sparks[guard] = true
 	spark_icd[tower] = game.now + float(param(game, "E05", "spark_icd_s"))
 	owner.timer = 0.0
+	owner.body_timer = 0.0
 	combat.count("artifact.spark")
 
 func hit_bonus(e, ctx: Dictionary) -> float:
@@ -128,9 +138,9 @@ func hit_bonus(e, ctx: Dictionary) -> float:
 	return bonus
 
 func graft(o: Dictionary, target, ctx: Dictionary) -> void:
-	if not has(game,"E02") or not o.has("family") or not o.has("params"): return
+	if not o.has("family") or not o.has("params") or int(o.get("depth", 0)) <= 0: return
 	if o.params.get("mini", 0) and not combat.minis.can_spawn(int(ctx.tower)): return
-	if not has(game, "E02") or ctx.get("artifact_repeat", false) or ctx.budget.get("artifact_repeating", false) or int(ctx.budget.left) < 0 or int(ctx.gen) >= int(combat.BUD.max_generation_hard): return
+	if not has(game, "E02") or ctx.get("artifact_repeat", false) or ctx.budget.get("artifact_repeating", false) or int(ctx.budget.left) <= 0 or int(ctx.gen) >= int(combat.BUD.max_generation_hard): return
 	if not ctx.has("artifact_grafts"):
 		ctx.artifact_grafts = {}
 		ctx.artifact_repeats = []
@@ -251,8 +261,15 @@ func death(e, snap: Array, ctx: Dictionary) -> void:
 		op.params = {"status":"cold", "per_hit":1, "threshold":1, "freeze":float(rec.left) / float(param(game,"R02","status_duration_mult",1.0)), "artifact_child":true}
 	if has(game, "L05"):
 		var dur := float(param(game, "L05", "garden_dur"))
-		combat.add_field({"pos": e.tile_pos(), "r": float(param(game, "L05", "garden_radius")), "left": dur, "dur": dur,
-			"native": [op], "subs": [], "gen": int(ctx.gen) + 1, "kind": "artifact_garden", "tower": owner,
+		var base_r := float(param(game, "L05", "garden_radius"))
+		var factors: Vector2 = combat.CombatFields.field_factors(combat, {"tower": owner}, str(op.get("rune", "")), "artifact_garden")
+		var radius := base_r * factors.x
+		dur *= factors.y
+		var seed_op := op.duplicate(true)
+		if seed_op.params.has("dur"):
+			seed_op.params.dur = float(rec.left) / float(param(game, "R02", "status_duration_mult", 1.0))
+		combat.add_field({"pos": e.tile_pos(), "r": radius, "expand": radius, "vis_base_r": base_r, "left": dur, "dur": dur,
+			"native": [seed_op], "subs": [], "gen": int(ctx.gen) + 1, "kind": "artifact_garden", "tower": owner,
 			"next_tick": game.now, "artifact_child": true}, ctx.budget)
 		combat.count("artifact.garden")
 	if has(game, "E01") and snap.size() >= 2:

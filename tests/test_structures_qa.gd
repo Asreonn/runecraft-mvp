@@ -89,7 +89,8 @@ func _test_cave(g, t) -> void:
 	t.check(is_equal_approx(g.mana, wallet), "qa cave wallet survives save/load", "before=%s after=%s" % [str(wallet), str(g.mana)])
 	t.check(c.is_open() and str(c.meta().decision.get("mode", "")) == "structure", "qa cave open offer survives save/load")
 	var view: Dictionary = c.decision_view()
-	t.check(view.options.size() == 1 and str(view.options[0].label) == Session.T.t("structure_descend", {"n": 4}), "qa cave next-depth offer is depth 4 after load")
+	var depth_labels := [Session.T.t("structure_descend", {"n": 4}), Session.T.t("structure_descend_risk", {"n": 4})]
+	t.check(view.options.size() == 1 and str(view.options[0].label) in depth_labels, "qa cave next-depth offer is depth 4 after load")
 	var before: float = g.mana
 	t.check(c.choose(0), "qa cave depth 4 commits once after load")
 	t.check(int(s.depth) == 4 and s.history.size() == 4, "qa cave depth 4 records exactly once after load")

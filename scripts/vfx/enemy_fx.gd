@@ -145,13 +145,6 @@ func portal_pair(a: Vector3, b: Vector3, dur: float) -> int:
 	return id
 
 
-func portal_close(id: int) -> void:
-	var key: String = str(_portals.get(id, ""))
-	if key != "":
-		_release_timed(key, false)
-	_refresh_deadline()
-
-
 func portal_jump(_enemy: Node3D, a: Vector3, b: Vector3) -> void:
 	if not kit.cosmetics:
 		return

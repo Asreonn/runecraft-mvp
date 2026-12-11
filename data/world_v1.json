@@ -43,9 +43,6 @@
     "placement": "equal_route",
     "minimum_distance": 24
   },
-  "fog": {
-    "towers_target_explored_only": true
-  },
   "campaign": {
     "ramp": {
       "per_wave": {

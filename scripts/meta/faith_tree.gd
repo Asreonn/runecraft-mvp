@@ -5,6 +5,7 @@ extends RefCounted
 ## entries (game.sync_build), owned unlocks become the run's content unlocks (game.gd, run v3 only).
 ## State: account.data.v3.tree = {"ranks": {id: n}, "new_mechanics": int}.
 
+const T := preload("res://ui/i18n.gd")
 const PATH := "res://data/meta/faith_tree_v1.json"
 const RunV3 := preload("res://scripts/run_v3.gd")
 static var _data: Dictionary = {}
@@ -245,3 +246,37 @@ static func migrate(account) -> bool:
 	RunV3.faith_store(account).rights_used = int(RunV3.faith_store(account).rights_used) + granted
 	if account.has_method("persistent") and account.persistent(): account.save()
 	return true
+
+
+## Descriptions use the same per-rank values and flag parameters as mod_entries().
+static func description_values(n: Dictionary) -> Dictionary:
+	var vals := {}
+	var effects: Array = n.get("effects", [])
+	for i in effects.size():
+		var effect: Dictionary = effects[i]
+		var prefix := "e%d_" % i
+		var v := float(effect.get("per_rank", 0.0))
+		var sign_text := "+" if v >= 0.0 else "−"
+		vals[prefix + "value"] = _description_number(v)
+		vals[prefix + "factor"] = _description_number(1.0 + v)
+		vals[prefix + "flat"] = sign_text + _description_number(absf(v))
+		vals[prefix + "pct"] = sign_text + (("%" + _description_number(absf(v) * 100.0)) if T.lang == "tr" else (_description_number(absf(v) * 100.0) + "%"))
+		var points := _description_number(absf(v) * 100.0)
+		vals[prefix + "pp"] = T.t("ft_percentage_points", {"n": (sign_text + points) if effect.stat == "crit_chance" else points})
+		var params: Dictionary = effect.get("params", {})
+		if effect.stat == "effect_flag":
+			params = preload("res://scripts/meta/spec_effects.gd").params_of_effect(str(effect.get("value", ""))).merged(params, true)
+		for key in params:
+			var param = params[key]
+			if param is float or param is int:
+				vals[prefix + str(key)] = _description_number(float(param))
+				vals[prefix + str(key) + "_pct"] = _description_number(float(param) * 100.0)
+	if n.get("unlock") is Dictionary and n.unlock.get("type") == "map_element" and "ash_ground" in n.unlock.get("value", []):
+		var spec: Dictionary = load("res://scripts/world/strip_gen.gd").config().elements.types.ash_ground
+		vals["ash_duration"] = _description_number(float(spec.field_duration_mult))
+	return vals
+
+
+static func _description_number(v: float) -> String:
+	var value := ("%.3f" % v).rstrip("0").rstrip(".")
+	return value.replace(".", ",") if T.lang == "tr" else value

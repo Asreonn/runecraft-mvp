@@ -18,14 +18,6 @@ static func color(id: String) -> Color:
 	return Color.MAGENTA
 
 
-static func px(id: String) -> float:
-	var value: Variant = _token_value(id)
-	if value is float or value is int:
-		return float(value)
-	_invalid(id, "number")
-	return 0.0
-
-
 static func font(role: String) -> Font:
 	var id: String = _role_id(role)
 	return _font(id, _typography(id))

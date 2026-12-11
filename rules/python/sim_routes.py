@@ -270,13 +270,16 @@ def make_field(w, x, o, ctx, Field):
     anchor = ctx.path_s if ctx.path_s is not None else x
     interval = max(0.05, float(P.get("tick_interval", 0.5)))
     radius = float(P.get("route_radius", P.get("r", 0.5)))
-    # 1D equivalent of the anchor cell; identity does not depend on a target's
-    # later position inside that same cell.
+    tags = {"rune": str(getattr(o, "rune", "")), "kind": str(P["kind"])}
+    radius *= w.mods.value("field_radius", 1.0, tags)
+    duration = float(P["dur"]) * w.mods.value("field_duration", 1.0, tags)
+    # Route fields refresh by owner, authored source, and anchor cell.
     anchor_cell = floor(anchor + 0.5)
     for f in w.fields:
         if f.route_flow is not None and (f.tower, f.source_uid, f.kind, f.anchor_cell, f.route_id) == (ctx.tower, o.uid, P["kind"], anchor_cell, ctx.route_id):
-            refresh_dur = float(P["dur"]) * float(w.effects.param("R04", "field_duration_mult", 1.0))
+            refresh_dur = duration * float(w.effects.param("R04", "field_duration_mult", 1.0))
             f.left = max(f.left, refresh_dur)
+            f.dur = max(f.dur, refresh_dur)
             f.route_expires_at = max(f.route_expires_at, w.t + refresh_dur)
             count(w, "route.field.refresh")
             return
@@ -284,8 +287,8 @@ def make_field(w, x, o, ctx, Field):
     base.propagation_lineage = ctx.propagation_lineage | {o.uid}
     payload = ctx.route_payload if ctx.route_payload is not None else ctx.carried
     carry = route_payload(w, payload) if P.get("carry_host", False) else []
-    f = Field(anchor, radius, float(P["dur"]), w._natives(o), o.slots.get(P.get("tick_slot", "field"), []),
-              ctx.gen, P["kind"], ctx.tower, dur=float(P["dur"]), next_tick=w.t + interval,
+    f = Field(anchor, radius, duration, w._natives(o), o.slots.get(P.get("tick_slot", "field"), []),
+              ctx.gen, P["kind"], ctx.tower, dur=duration, next_tick=w.t + interval,
               tick_interval=interval, power=ctx.power, picked=True, source_uid=o.uid,
               route_flow=dict(P["route_flow"]), anchor_s=anchor, anchor_cell=anchor_cell, route_id=ctx.route_id,
               route_ctx=base, route_carry=carry, route_op=o, route_epoch=w.mini_owner_epochs.get(ctx.tower, 0),
@@ -303,6 +306,7 @@ def step_fields(w, dt):
             continue
         f.left = f.route_expires_at - w.t
         expires_at = f.route_expires_at
+        w.grow_field(f, max(0.0, min(w.t, expires_at) - max(w.t - dt, f.route_created_at)))
         while f in w.fields and f.next_tick <= min(w.t, expires_at) + EPS:
             f.route_tick += 1
             f.next_tick += f.tick_interval

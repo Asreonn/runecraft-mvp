@@ -318,10 +318,6 @@
     },
     "max_new_mechanics_between_runs": 1
   },
-  "curses": {
-    "maps": 2,
-    "pack_chance": 0.2
-  },
   "seals": {
     "count": 2,
     "tier_add_weights": {

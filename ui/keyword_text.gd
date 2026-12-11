@@ -53,12 +53,12 @@ const EXTRA_KEYWORDS := {
 	"tier": {
 		"en": {
 			"name": "Tier",
-			"definition": "Enemy power step. Each Tier multiplies enemy HP by ×1.55 and count by ×1.10; Mana and Faith rewards grow too.",
+			"definition": "Each Tier multiplies enemy HP by ×{hp} and enemy count by ×{count}. Mana and Faith rewards also grow.",
 			"aliases": ["Tier", "Tiers", "T1", "T2", "T3", "T4", "T5"]
 		},
 		"tr": {
 			"name": "Kademe",
-			"definition": "Düşmanların güç basamağı. Her Kademe düşman canını ×1,55, sayısını ×1,10 yapar; Mana ve İnanç ödülleri de artar.",
+			"definition": "Her Kademe düşman canını ×{hp}, sayısını ×{count} yapar. Mana ve İnanç ödülleri de artar.",
 			"aliases": ["Kademe", "Kademesi", "T1", "T2", "T3", "T4", "T5"]
 		},
 		"color": "#F2C14E",
@@ -200,6 +200,16 @@ static func glossary() -> Dictionary:
 			for k in EXTRA_KEYWORDS:
 				if k == "tier" or not data.keywords.has(k):
 					data.keywords[k] = EXTRA_KEYWORDS[k]
+			var tier: Dictionary = data.keywords.tier.duplicate(true)
+			var cfg: Dictionary = preload("res://scripts/run_v3.gd").cfg().tier
+			for lang in ["en", "tr"]:
+				var hp := str(float(cfg.hp_growth))
+				var count := str(float(cfg.count_growth))
+				if lang == "tr":
+					hp = hp.replace(".", ",")
+					count = count.replace(".", ",")
+				tier[lang].definition = str(tier[lang].definition).format({"hp": hp, "count": count})
+			data.keywords.tier = tier
 	return data.keywords
 
 static func color(id: String) -> String:

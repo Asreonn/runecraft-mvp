@@ -18,7 +18,3 @@ static func keep(m: Material) -> void:
 		b.depth_draw_mode, b.blend_mode, int(b.fixed_size)]
 	if not _kept.has(key):
 		_kept[key] = b.duplicate()
-
-
-static func count() -> int:
-	return _kept.size()

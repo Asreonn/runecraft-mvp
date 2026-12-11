@@ -178,7 +178,9 @@ func _caves(g, t) -> void:
 		if not t.check(seed_found >= 0 and c._roll_reward(id, "2/1/0").kind == kind, "seeded depth 3 can roll " + kind):
 			return
 		var curses: int = g.structure_run.curses.size()
-		t.check(c.interact(id) and c.decision_view().options[0].has("risk"), "third descent displays a curse warning before purchase")
+		# the warning lives in the descend button's own label (no helper line; effect_fixes text pass, 11 Dec 2026)
+		t.check(c.interact(id) and str(c.decision_view().options[0].get("label", "")) == preload("res://ui/i18n.gd").t("structure_descend_risk", {"n": 3}),
+			"third descent displays a curse warning before purchase")
 		t.check(c.choose(0) and state.history.back().rewards[0].kind == kind and g.structure_run.curses.size() == curses
 			and state.bag.any(func(reward): return reward.kind == "curse"), "descent bags the seeded " + kind)
 		t.check(c.choose(0) and c.cancel() and g.structure_run.curses.size() == curses + 1,

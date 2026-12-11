@@ -13,7 +13,8 @@
     "short": "En çok {max_stacks} Zehir yığını; her ek yığın hasarı sıklaştırır"
    },
    "corrosion": {
-    "desc": "Bu Zehir’in her yığını düşmanın zırhından %{acid_shred_pct} eritir; yığınların süresi doldukça zırh geri gelir."
+    "desc": "Her Zehir yığını, süresi dolana kadar zırhı {acid_shred_pct} yüzde puan azaltır.",
+    "short": "Her Zehir yığını zırhı {acid_shred_pct} yüzde puan azaltır"
    },
    "contagion": {
     "desc": "Bu kule kendi Zehrini taşıyan bir düşmanı öldürünce, ölen düşmanın {op_poison_contagion_range} karo çevresindeki en çok {contagion} düşman aynı Zehir yığınlarını kalan süreleriyle alır."
@@ -69,6 +70,9 @@
    },
    "prism": {
     "desc": "Vuruş, açılı olarak dağılan {prism} ışına bölünür. Her ışın bir düşmana ilk vuruşun %{op_prism_frac_pct} gücüyle vurur."
+   },
+   "dazzle": {
+    "desc": "Işık isabetleri {blind_dur} sn Kamaşma uygular, kontrol direncini düşürür ve düşmanı en çok %{op_blind_slow_pct_pct} yavaşlatır."
    }
   },
   "blood": {
@@ -140,7 +144,7 @@
     "desc": "Bir böcek ilk kez ısırdığında, o an başka bir düşmana saldırmayan bir böcek aynı hedefi hemen ısırır."
    },
    "mother_hive": {
-    "desc": "Kovan ayakta kaldıkça böcekler %{mother_speed_pct} daha hızlı ısırır."
+    "desc": "Kovan ayaktayken böcekler ısırıklar arasında %{mother_speed_pct} daha az bekler."
    }
   },
   "mana": {
@@ -173,7 +177,8 @@
     "short": "Up to {max_stacks} Poison stacks; each extra stack makes the damage land more often"
    },
    "corrosion": {
-    "desc": "Each stack of this Poison melts {acid_shred_pct}% off the target's armor; the armor returns as the stacks expire."
+    "desc": "Each Poison stack removes {acid_shred_pct} percentage points of armor until it expires.",
+    "short": "Armor −{acid_shred_pct} percentage points per Poison stack"
    },
    "contagion": {
     "desc": "When this tower kills an enemy carrying its Poison, up to {contagion} enemies within {op_poison_contagion_range} tiles of the dead enemy get copies of the same Poison stacks with the time they have left."
@@ -255,6 +260,9 @@
    },
    "swarm_relay": {
     "desc": "When a beetle bites for the first time, another beetle that is not attacking a different enemy bites the same target straight away."
+   },
+   "mother_hive": {
+    "desc": "While the hive stands, beetles wait {mother_speed_pct}% less between bites."
    }
   },
   "mana": {
@@ -269,6 +277,11 @@
    },
    "crystallize": {
     "desc": "Each enemy that dies while marked adds {crystal_pct}% toward a Mana Stone. The progress is kept between kills."
+   }
+  },
+  "light": {
+   "dazzle": {
+    "desc": "Light hits Blind enemies for {blind_dur} s, lowering control resistance and slowing them by up to {op_blind_slow_pct_pct}%."
    }
   }
  }

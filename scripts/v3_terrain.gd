@@ -48,6 +48,15 @@ static func _terrain(game, key: String) -> Array:
 	return v if v is Array else []
 
 
+## Ash ground affects fields centered on the road section or on a neighboring tile.
+static func field_duration_mult(game, center: Vector2) -> float:
+	var ash: Array = _cells(game, "ash_ground")
+	if ash.is_empty():
+		return 1.0
+	var spec: Dictionary = preload("res://scripts/world/strip_gen.gd").config().elements.types.ash_ground
+	return float(spec.field_duration_mult) if _near(ash, Vector2(center.x, -center.y), float(spec.adjacent_tiles)) else 1.0
+
+
 ## Rune power of a tower (rune spring).
 static func power_mult(game, t) -> float:
 	if data(game).is_empty() or t == null: return 1.0
@@ -73,7 +82,7 @@ static func range_add(game, t) -> float:
 		if bm != null and bm.any("v3_high_ground_range"):
 			bonus += bm.flat("v3_high_ground_range")
 		if preload("res://scripts/v3_artifacts.gd").has(game, "V3S_HEIGHTS"):
-			bonus += 2.0
+			bonus += preload("res://scripts/v3_artifacts.gd").param("V3S_HEIGHTS", "range_add", 2.0)
 	if data(game).is_empty():
 		return bonus
 	var night := 0.0

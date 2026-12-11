@@ -126,17 +126,21 @@ func _spawn_one(o: Dictionary, target, pos: Vector2, ctx: Dictionary, index: int
 		# a meteor call (Legion's native meteor) is one falling meteor, not a standing unit
 		pending_meteors[tower] = int(pending_meteors.get(tower, 0)) + 1
 		var lead := at
-		if target != null and is_instance_valid(target):
-			lead = RoadRoute.actor_point(game, target, target.s + target.base_speed * target.speed_factor(game.now) * float(P.get("delay", 0.8)) * 0.9)
+		var aim = V3Artifacts.meteor_target(combat, target, Vector2(at.x, at.z) * 0.5)
+		if aim != null and is_instance_valid(aim):
+			lead = RoadRoute.actor_point(game, aim, aim.s + aim.base_speed * aim.speed_factor(game.now) * float(P.get("delay", 0.8)) * 0.9)
 		lead = game.cell_world(game.wb.world_to_cell(lead))
 		var call := {"element": element, "tower": tower, "power": source_power, "lineage": lineage,
 			"non_decompressive": ctx.get("non_decompressive", false)}
-		game.vfx.meteor(lead, float(P.get("delay", 0.8)), Callable(), element)   # L4: view only
+		var radius: float = SummonRuntime.METEOR_VICTIM_RADIUS * combat.area_radius_factor("meteor", "MeteorFall")
+		game.vfx.meteor(lead, float(P.get("delay", 0.8)), Callable(), element, radius)   # L4: view only
 		combat.schedule(float(P.get("delay", 0.8)), func():
 			if int(owner_epochs.get(tower, 0)) != epoch: return
 			pending_meteors[tower] = maxi(0, int(pending_meteors.get(tower, 0)) - 1)
 			var tp := Vector2(lead.x, lead.z) * 0.5
-			combat.run_event(nat, combat.nearest(tp, {}, SummonRuntime.METEOR_VICTIM_RADIUS), tp, attack_ctx(call))
+			var impact_ctx := attack_ctx(call)
+			combat.run_event(nat, combat.nearest(tp, {}, radius), tp, impact_ctx)
+			V3Artifacts.on_meteor_impact(combat, tp, nat, impact_ctx, tower)
 		)
 		return
 	var m := {"element": element, "power": source_power, "epoch": epoch, "kind": kind, "tower": tower, "left": float(P.get("life", 6.0)), "cd": 0.4,
@@ -160,7 +164,9 @@ func _spawn_one(o: Dictionary, target, pos: Vector2, ctx: Dictionary, index: int
 			combat.ability_sound(o, null, Vector2(m.pos.x, m.pos.z) * 0.5, ctx, "command")
 			m.bpos = m.pos + Vector3(0, 0.6, 0)
 			# HIVE_KEY giant beetle looks giant (×4 HP/damage; effect audit 11 Dec 2026: it spawned at normal size)
-			m.bug = _node(m, "summons/bug.glb", m.bpos, 0.8 * SCALE * visual_scale * (float(giant_p.get("scale", 1.6)) if giant else 1.0), true)
+			m["giant"] = giant
+			m["beetle_scale"] = 0.8 * SCALE * visual_scale * (float(giant_p.get("scale", 1.6)) if giant else 1.0)
+			m.bug = _node(m, "summons/bug.glb", m.bpos, m.beetle_scale, true)
 			# a grafted hive brings its whole swarm: one more beetle per extra count
 			var total_b := maxi(1, int(giant_p.get("count", 1))) if giant else int(P.get("beetles", 1)) + V3Artifacts.hive_beetle_bonus(game)
 			for b in maxi(0, total_b - 1):
@@ -188,7 +194,7 @@ func spawn_helper(o: Dictionary, pos: Vector2, ctx: Dictionary) -> void:
 		"left": float(P.get("life", 4.0)), "cd": 0.0, "t": null, "nat": o.slots.get("attack", []), "P": P, "bug": null,
 		"op": o, "n": 0, "extra": 0, "children": [], "mark": null, "born": game.now, "lineage": lineage, "node": null,
 		"pos": at, "bpos": at + Vector3(0, 0.6, 0), "non_decompressive": ctx.get("non_decompressive", false)}
-	m.bug = _node(m, "summons/bug.glb", m.bpos, 0.7 * SCALE, true)
+	m.bug = _node(m, "summons/bug.glb", m.bpos, 0.7 * SCALE * combat.effects.summon_scale(), true)
 	list.append(m)
 
 
@@ -196,7 +202,7 @@ func _add_beetle(hive: Dictionary, p: Vector3, offspring: bool) -> void:
 	var child: Dictionary = {"element": hive.get("element", "physical"), "power": hive.power, "kind": "hive", "tower": hive.tower, "cd": 0.0, "t": null,
 		"nat": hive.nat, "P": hive.P, "op": hive.op, "n": 0, "node": hive.node, "pos": hive.pos,
 		"bpos": p, "hive": hive, "offspring": offspring, "lineage": hive.lineage, "non_decompressive": hive.get("non_decompressive", false)}
-	child["bug"] = _node(child, "summons/bug.glb", p, 0.8 * SCALE, true)
+	child["bug"] = _node(child, "summons/bug.glb", p, float(hive.beetle_scale), true)
 	child["pending_birth"] = combat.birth_pending(hive.op, Vector2(p.x, p.z) * 0.5, combat.ctx_new(int(hive.tower), 0, null, float(hive.power), str(child.element)))
 	hive.children.append(child)
 
@@ -206,6 +212,11 @@ static func carry(t: float, dt: float) -> float:
 
 static func ramp_mult(P: Dictionary, age: float) -> float:
 	return SummonRuntime.ramp_mult(P, age)
+
+func volcano_params() -> Dictionary:
+	var mods = game.get("mods")
+	return mods.entry_params("v3_volcano_permanent", {"rune": "volcano"}) if mods != null else {}
+
 
 func step(dt: float) -> void:
 	if list.is_empty():
@@ -218,7 +229,8 @@ func step(dt: float) -> void:
 			alive = SummonRuntime.decay(m, dt)
 			game.vfx.summon_health(m.get("health_node", m.node), float(m.hp) / float(m.max_hp), false)
 		else:
-			m.left -= dt
+			if m.kind != "volcano" or volcano_params().is_empty():
+				m.left -= dt
 			alive = m.left > 0.0
 		m.cd -= dt
 		if not alive:
@@ -229,7 +241,7 @@ func step(dt: float) -> void:
 		match m.kind:
 			"volcano":
 				if m.cd <= 0.0:
-					var interval: float = float(P.period) / _speed(int(m.tower)) / ramp_mult(P, game.now - float(m.born)) * combat.aura_interval(int(m.tower), m.pos)
+					var interval: float = float(P.period) * float(volcano_params().get("period_mult", 1.0)) / _speed(int(m.tower)) / ramp_mult(P, game.now - float(m.born)) * combat.aura_interval(int(m.tower), m.pos)
 					m.cd = interval + carry(m.cd, dt)
 					var reach_sq := float(P.reach) * float(P.reach)
 					var near: Array = []
@@ -356,8 +368,6 @@ func _strike(m: Dictionary, t, relay_ctx: Dictionary = {}) -> void:
 		combat.first_contact(m, t, combat.ctx_new(int(home.tower), 0, null, float(home.power), str(home.get("element", ""))))
 	var was_alive: bool = t.alive
 	m.n = int(m.get("n", 0)) + 1
-	if m.kind == "golem":
-		V3Artifacts.on_golem_step(combat, m, SummonRuntime.unit_tile_pos(m), int(m.tower), 1)
 	var P: Dictionary = home.P
 	var slammed: bool = m.kind == "golem" and SummonRuntime.ground_slam(combat, m, m.op, m.nat, t, ctx)
 	if not slammed:
@@ -376,7 +386,7 @@ func _strike(m: Dictionary, t, relay_ctx: Dictionary = {}) -> void:
 			var origin: Vector2 = SummonRuntime.unit_tile_pos(m) if not relay_ctx.is_empty() else t.tile_pos()
 			combat.run_event(m.nat, t, origin, extra)
 	# Reproduction: a kill grows the swarm by one beetle; offspring never reproduce again (lineage, T11).
-	if (m.kind == "hive") and float(P.get("brood", 0)) > 0 and was_alive and not t.alive and not m.get("offspring", false) and can_spawn(int(m.tower), 1):
+	if (m.kind == "hive") and float(P.get("brood", 0)) > 0 and was_alive and not t.alive and not home.get("giant", false) and not m.get("offspring", false) and can_spawn(int(m.tower), 1):
 		home.extra = int(home.get("extra", 0)) + 1
 		combat.count("unit.hive.reproduce")
 		combat.ability_sound(home.op, t, t.tile_pos(), ctx, "birth")
@@ -385,7 +395,7 @@ func _strike(m: Dictionary, t, relay_ctx: Dictionary = {}) -> void:
 
 ## Golem Intercept: the touched enemy is held (control-resisted) and slowed for a moment.
 func hold(t, dur: float, tower := -1, uid := "", source := {}, state := {}, power := 1.0) -> void:
-	var d: float = combat.control_dur(t, dur * t.control_factor())
+	var d: float = combat.stun_dur(t, dur, source)
 	if d > 0.0:
 		t.stun_until = maxf(t.stun_until, game.now + d)
 		t.st["slow|intercept"] = {"op": {"uid": "intercept", "params": {"status": "slow"}}, "pct": 0.3, "left": 1.0}
@@ -413,7 +423,7 @@ func quake(gp: Vector2, t, length: float, native: Array, ctx: Dictionary, uid :=
 			hit["valid_hit_uid"] = contact_uid
 			combat.run_event(native, enemy, gp, hit)
 			if enemy.alive:
-				var qd: float = combat.control_dur(enemy, 0.3 * enemy.control_factor())
+				var qd: float = combat.stun_dur(enemy, 0.3, {}, hit)
 				if qd > 0.0:
 					enemy.stun_until = maxf(enemy.stun_until, game.now + qd)
 					combat.count("stun.quake")

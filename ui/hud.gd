@@ -1234,15 +1234,3 @@ func close_menu() -> void:
 func _unhandled_input(_event: InputEvent) -> void:
 	if menu_open or (structure_decision != null and structure_decision.visible):
 		get_viewport().set_input_as_handled()
-
-
-## Rün Dili kiti sekmeleri (Argon, 20 Kas): Zanaat = tab-craft, diğer her sekme = tab-merchant; doku yoksa eski tab12.
-func _rune_tab(key: String, face: String) -> StyleBox:
-	var rk := "rune/button__%s__%s" % ["tab-craft" if key == "craft" else "tab-merchant", face]
-	if Assets.exists("res://assets/ui/%s.png" % rk):
-		var sb = UISkin.box(rk, Vector4(52, 18, 52, 22), Vector4(14, 6, 14, 6))
-		# 222x66 @1x = 8 pad + 44 face + 6 depth + 8 pad: hang the 6px depth lip cleanly below the 44px tab face.
-		sb.expand = Vector4(8, 8, 8, 14)
-		sb.tile_center_x = true
-		return sb
-	return V8.box("tab12_" + face, 14)

@@ -13,7 +13,6 @@ func run(_game: Node, t: SceneTree) -> void:
 	var values: Dictionary = parsed
 	t.check(values.has("type.body") and values.has("type.story"), "ships title and body roles")
 	t.check(Tokens.color("material.granite.groove_light").to_html() == "78809866", "RGBA preserves alpha")
-	t.check(Tokens.px("panel.main.padding") == 24.0, "dimension exposed as pixels")
 	for id: String in values:
 		if not id.begins_with("type."):
 			continue

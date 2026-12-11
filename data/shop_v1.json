@@ -118,8 +118,6 @@
   },
   "prices": {
     "placeholder": true,
-    "passive_base": "tower_cost",
-    "tower_base": "tower_cost",
     "quality_mult": {
       "common": 1,
       "uncommon": 1.4,
@@ -127,12 +125,6 @@
       "epic": 3,
       "legendary": 4
     },
-    "body_mult": {
-      "epic": 3,
-      "legendary": 4
-    },
-    "currency": "stones",
-    "base_tower_buys": 0,
     "passive_mult": 1.0,
     "passive_mult_note": "VN3-2b: kept (value 1.0) only so the pre-v12 save migration's refund quote and the old-escrow settle stay byte-identical to the shipped quote; no live product uses it.",
     "note": "Placeholder: former 40 mana small pack maps to one base tower cost in mana stone; no balance tuning."
@@ -183,7 +175,6 @@
     "note": "AV2/AV11 (user 2026-11-05): 16 tower + 16 passive cells, the last 8 of each locked until a later unlock method (game.unlock_slots). VN3-2b: the passive cells are gone with the passive system; the tower kind keeps its 16-cell cap and the legacy 'passive' count only round-trips in saves."
   },
   "inventory": {
-    "size": 24,
     "unlocked": 24,
     "note": "AV11: lockable rune cells (all 24 open; user 2026-11-05 removed the 8 extra rune cells). game.unlock_slots('inv', n) is the hook."
   }

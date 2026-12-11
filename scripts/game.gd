@@ -1590,10 +1590,18 @@ func v3_seal_offers() -> Array:
 
 
 func v3_pick_seal() -> Dictionary:
-	var offers := v3_seal_offers()
-	var i := clampi(int(v3_state().get("seal_pick", 0)), 0, offers.size() - 1)
-	v3_state().erase("seal_pick")
-	return offers[i]
+	var v := v3_state()
+	var picked = v.get("seal_picked")
+	v.erase("seal_picked")
+	var index := int(v.get("seal_pick", 0))
+	v.erase("seal_pick")
+	if picked is Dictionary:
+		return picked
+	# Older pending saves have only the index and the displayed offer list.
+	var cached = v.get("seal_offers", {})
+	var for_map := str(int(campaign.run.map_index) + 1)
+	var offers: Array = cached.seals if cached is Dictionary and str(cached.get("for", "")) == for_map and cached.get("seals") is Array and not cached.seals.is_empty() else v3_seal_offers()
+	return offers[clampi(index, 0, offers.size() - 1)]
 
 
 func v3_apply_seal(seal: Dictionary) -> void:
@@ -1604,24 +1612,29 @@ func v3_apply_seal(seal: Dictionary) -> void:
 	castle_max = preload("res://scripts/v3_artifacts.gd").castle_max_hp(self)
 
 
-## Run v3 graft coupon (bazaar / events ledger): the next graft costs half. Consumed by do_craft when a fee was paid.
-func v3_coupon_mult() -> float:
-	if not RunV3.active(self) or not campaign.run.get("v3") is Dictionary: return 1.0
+## One currently active coupon per successful craft, including crafts with a zero fee.
+func _v3_active_coupon() -> Dictionary:
+	if not RunV3.active(self) or not campaign.run.get("v3") is Dictionary: return {}
 	for e in campaign.run.v3.get("ledger", []):
-		if e is Dictionary and str(e.get("type", "")) == "graft_coupon": return 1.0 - float(e.get("params", {}).get("discount", 0.5))
-	return 1.0
+		if e is Dictionary and str(e.get("type", "")) == "graft_coupon":
+			var p: Dictionary = e.get("params", {})
+			if not bool(p.get("starts_next_map", false)) and int(p.get("count", 1)) > 0:
+				return e
+	return {}
+
+
+func v3_coupon_mult() -> float:
+	var coupon := _v3_active_coupon()
+	return 1.0 if coupon.is_empty() else 1.0 - float(coupon.params.get("discount", 0.5))
 
 
 func v3_use_coupon() -> void:
-	if not RunV3.active(self) or not campaign.run.get("v3") is Dictionary: return
+	var coupon := _v3_active_coupon()
+	if coupon.is_empty(): return
 	var ledger: Array = campaign.run.v3.get("ledger", [])
-	for i in ledger.size():
-		if ledger[i] is Dictionary and str(ledger[i].get("type", "")) == "graft_coupon":
-			var p: Dictionary = ledger[i].get("params", {})
-			var left := int(p.get("count", 1)) - 1
-			if left <= 0: ledger.remove_at(i)
-			else: p["count"] = left
-			return
+	var left := int(coupon.params.get("count", 1)) - 1
+	if left <= 0: ledger.erase(coupon)
+	else: coupon.params["count"] = left
 
 
 ## Run v3 map end (K13, K41): only mana and stones carry. Every tower, rune and body on this map is returned as a share
@@ -2396,7 +2409,7 @@ func build_range(c: Vector2i) -> float:
 
 func body_range(item: Dictionary, c: Vector2i) -> float:
 	if Bodies.role(str(item.get("tower", ""))) == "supporter":     # supporter: its coverage reach (build preview)
-		return preload("res://scripts/support/support_data.gd").reach(str(item.tower))
+		return preload("res://scripts/support/support_data.gd").reach(str(item.tower)) + (mods.flat("support_radius") if mods != null else 0.0)
 	var cls: Dictionary = Towers.data().classes.get(str(item.tower), {})
 	var r: float = tower_range(cell_level(c))
 	# VN3 (v2 bodies): no body range modifiers; the cell level sets the base range
@@ -2407,7 +2420,9 @@ func body_range(item: Dictionary, c: Vector2i) -> float:
 	# TW_SPEC_K1, EV_N2, V3S_HEIGHTS).
 	var body := str(item.get("tower", ""))
 	if mods != null and mods.any("range"):
-		r = mods.value("range", r, {"body": body, "mechanic": Bodies.mechanic(body) if body != "" else "", "rune": ""})
+		var placed = tower_at_cell(c)
+		var rune_id := str(placed.rune.rune) if placed != null and placed.rune != null else ""
+		r = mods.value("range", r, {"body": body, "mechanic": Bodies.mechanic(body) if body != "" else "", "rune": rune_id})
 	r += V3Terrain.range_add(self, {"cell": c})
 	if events != null: r += events.ledger_delta("tower_range")
 	return maxf(0.0, r)
@@ -2864,7 +2879,7 @@ func sell_tower(t) -> bool:
 	var refund: int = economy.tower_refund(t)
 	runlog.add("sell", {"tid": int(t.tid), "body": str(t.body_id), "recipe": runlog.recipe(t.rune), "refund": refund})
 	if t.rune != null:
-		inv_put(t.rune)
+		inv_put(t.inventory_rune())
 		t.set_rune(null)
 	stones += refund
 	if vfx != null:
@@ -3309,13 +3324,13 @@ func recover_tower(tid: int) -> Dictionary:
 	if armory_free_slots("tower") < 1 or (t.rune != null and store.free_slots() < 1):
 		notify_key("msg_inv_full", T.t("msg_inv_full"))
 		return {}
-	var item := {"tower": str(t.body_id), "grade": int(t.body_grade), "paid": int(t.get_meta("paid", 0))}
+	var item := {"tower": str(t.body_id), "grade": t.inventory_body_grade(), "paid": int(t.get_meta("paid", 0))}
 	if t.role() == "supporter":
 		item["support_mode"] = str(t.support_mode)
 	if not store.put_armory(item):
 		return {}
 	if t.rune != null:
-		inv_put(t.rune)
+		inv_put(t.inventory_rune())
 		t.set_rune(null)
 	runlog.add("dismantle", {"tid": tid, "body": item.tower, "grade": item.grade})
 	t.cleanup()
@@ -3577,8 +3592,8 @@ func _v2_body_action(item: Dictionary, t, c: Vector2i) -> String:
 	if preload("res://scripts/v3_artifacts.gd").support_cap_reached(self, str(item.tower), t): return ""
 	if t == null:
 		return "place" if wb.buildable.has(c) and merchants.at_cell(c) == "" and not tower_cap_reached(false) else ""
-	if t.body_id == str(item.tower) and t.body_grade == int(item.grade):
-		return "merge" if t.body_grade < 5 and (unlocks == null or t.body_grade < unlocks.body_grade_cap()) else ""
+	if t.body_id == str(item.tower) and t.inventory_body_grade() == int(item.grade):
+		return "merge" if t.inventory_body_grade() < 5 and (unlocks == null or t.inventory_body_grade() < unlocks.body_grade_cap()) else ""
 	return "swap"       # the consumed item frees its own cell for the returning body
 
 
@@ -3606,10 +3621,10 @@ func use_tower_body(idx: int, c: Vector2i) -> bool:
 				if t.role() == "supporter":
 					t.set_support_mode(str(item.get("support_mode", "ally")))
 			"merge":
-				t.configure_body(t.body_id, t.body_grade + 1)
+				t.configure_body(t.body_id, t.inventory_body_grade() + 1)
 				t.set_meta("paid", int(t.get_meta("paid", 0)) + int(item.get("paid", 0)))
 			"swap":
-				var old := {"tower": t.body_id, "grade": t.body_grade, "paid": int(t.get_meta("paid", 0))} if t.body_id != "" else {}
+				var old := {"tower": t.body_id, "grade": t.inventory_body_grade(), "paid": int(t.get_meta("paid", 0))} if t.body_id != "" else {}
 				if not old.is_empty() and t.role() == "supporter":
 					old["support_mode"] = str(t.support_mode)
 				armory[idx] = old if not old.is_empty() else null

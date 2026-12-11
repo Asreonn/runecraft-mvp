@@ -13,8 +13,6 @@ func _run() -> void:
 	var a := OS.get_cmdline_user_args()
 	for i in a.size():
 		if a[i] == "--out" and i + 1 < a.size(): out = a[i + 1]
-	var G = load("res://scripts/game.gd")
-	G.new_runs_layout_v2 = true
 	var scene = load("res://main.tscn").instantiate()
 	root.add_child(scene)
 	for f in 5: await process_frame

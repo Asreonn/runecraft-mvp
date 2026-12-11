@@ -6,6 +6,7 @@ const CombatRoutes := preload("res://scripts/combat_routes.gd")
 const SpecTowers := preload("res://scripts/meta/spec_towers.gd")
 const SpecCombat := preload("res://scripts/meta/spec_combat.gd")
 const V3Artifacts := preload("res://scripts/v3_artifacts.gd")
+const V3Terrain := preload("res://scripts/v3_terrain.gd")
 
 const STRIP_POINT_STEP := 0.18
 
@@ -79,7 +80,7 @@ static func drop_strip(cb, strip_key: String, pos: Vector2, r: float, dur: float
 	for x in cb.fields:
 		if bool(x.get("strip", false)) and str(x.get("strip_key", "")) == strip_key:
 			var raw_dur := maxf(0.001, float(x.get("raw_dur", dur)))
-			var eff_dur := dur * (float(x.dur) / raw_dur)
+			var eff_dur := dur * (float(x.get("prepared_dur", x.dur)) / raw_dur) * V3Terrain.field_duration_mult(cb.game, cellv(pos))
 			var pts: Array = x.points
 			if pts.is_empty() or (pts[-1].pos as Vector2).distance_to(pos) >= STRIP_POINT_STEP:
 				pts.append({"pos": pos, "t": now, "exp": now + eff_dur})
@@ -129,11 +130,15 @@ static func field_event_data(o: Dictionary) -> Dictionary:
 
 static func make_field(cb, pos: Vector2, o: Dictionary, ctx: Dictionary) -> void:
 	var p: Dictionary = o.params
+	var base_r := float(p.get("route_radius", p.get("r", 0.5)))
 	if cb.get("support") != null and cb.support.active:
 		p = cb.support.patch_params(o, p, ctx)          # supporter field extension (×duration / ×radius)
+	var factors := field_factors(cb, ctx, str(o.get("rune", "")), str(p.kind))
 	if p.has("route_flow"):
-		CombatRoutes.make_field(cb, pos, o, ctx)
+		CombatRoutes.make_route_field(cb, pos, o, p, ctx, base_r, factors)
 		return
+	var rm: float = factors.x
+	var fdur := float(p.dur) * factors.y
 	var picked: bool = p.get("delivery", "") == "event_position"
 	var tick_slot: String = str(p.get("tick_slot", "field"))
 	var tick_carrier: String = str(o.get("slot_meta", {}).get(tick_slot, {}).get("carrier", tick_slot))
@@ -142,21 +147,12 @@ static func make_field(cb, pos: Vector2, o: Dictionary, ctx: Dictionary) -> void
 	for n in p.get("native", []):
 		var params: Dictionary = n.duplicate()
 		params.erase("family")
-		nat.append({"family": n.family, "uid": o.uid + ".native." + n.family, "params": params, "slots": {}})
-	var rm: float = SpecTowers.field_radius(cb.game, int(ctx.tower)) if SpecCombat.spec_of(cb) != null else 1.0     # F7 UT20
-	if rm != 1.0: cb.count("tower.field_base")
-	var fdur := float(p.dur)
-	var bm = cb.game.get("mods") if cb.game != null else null
-	if bm != null and (bm.any("field_radius") or bm.any("field_duration")):     # ST3 Area & Ground / Long Trail
-		var fc := {"rune": str(o.get("rune", "")), "kind": str(p.get("kind", ""))}
-		rm *= bm.value("field_radius", 1.0, fc)
-		fdur *= bm.value("field_duration", 1.0, fc)
-		cb.count("mods.field")
+		nat.append({"family": n.family, "uid": o.uid + ".native." + n.family, "rune": o.get("rune", ""), "grade": o.get("grade", 1), "depth": o.get("depth", 0), "params": params, "slots": {}})
 	var gspec = cb.game.get("spec") if cb.game != null else null
 	var default_tick: float = float(gspec.reference.get("field_tick_s", 1.0)) if gspec is Dictionary and gspec.has("reference") else 1.0
 	var interval := float(p.get("tick_interval", default_tick))
-	add_field(cb, {"pos": pos, "r": float(p.r) * rm, "vis_base_r": float(p.r), "left": fdur, "dur": fdur, "native": nat,
-		"expand": float(p.get("expanded", 0.0)) * rm if rm == 1.0 else maxf(float(p.get("expanded", 0.0)), float(p.r) * rm), "subs": subs,
+	add_field(cb, {"pos": pos, "r": float(p.r) * rm, "vis_base_r": base_r, "left": fdur, "dur": fdur, "native": nat,
+		"expand": maxf(float(p.get("expanded", 0.0)) * rm, float(p.r) * rm if float(p.r) * rm > base_r else 0.0), "subs": subs,
 		"gen": int(ctx.gen), "kind": p.kind, "tower": ctx.tower, "next_tick": cb.game.now + interval, "tick_interval": interval,
 		"element": cb.visual_element(o, ctx), "picked": picked, "source": o.uid, "power": float(ctx.power) if picked else 1.0,
 		"field_charge_cap": maxi(0, int(p.get("field_charge_cap", 0))), "field_charge": 0, "field_discharged": false,
@@ -164,12 +160,32 @@ static func make_field(cb, pos: Vector2, o: Dictionary, ctx: Dictionary) -> void
 		"non_decompressive": ctx.get("non_decompressive", false), "artifact_child": ctx.get("artifact_child", false), "artifact_status_mult": ctx.get("artifact_status_mult", 1.0)}.merged(field_event_data(o)), ctx.budget)
 
 
+static func field_factors(cb, ctx: Dictionary, rune: String, kind: String) -> Vector2:
+	var radius := SpecTowers.field_radius(cb.game, int(ctx.tower)) if SpecCombat.spec_of(cb) != null else 1.0
+	var duration := 1.0
+	if radius != 1.0: cb.count("tower.field_base")
+	var bm = cb.game.get("mods")
+	if bm != null and (bm.any("field_radius") or bm.any("field_duration")):
+		var tags := {"rune": rune, "kind": kind}
+		radius *= bm.value("field_radius", 1.0, tags)
+		duration *= bm.value("field_duration", 1.0, tags)
+		cb.count("mods.field")
+	return Vector2(radius, duration)
+
+
 static func add_field(cb, f: Dictionary, event_budget = null) -> void:
 	if bool(f.get("strip", false)) and (bool(f.get("r03_child", false)) or not (f.get("points") is Array) or (f.points as Array).is_empty()):
 		f.erase("strip")
 		f.erase("points")
 		f.erase("strip_key")
+	if not f.get("ash_ground_prepared", false):
+		var ash_mult := V3Terrain.field_duration_mult(cb.game, f.pos)
+		f.left = float(f.left) * ash_mult
+		f.dur = float(f.dur) * ash_mult
+		f["ash_ground_prepared"] = true
 	cb.effects.prepare_field(f)
+	if f.get("strip", false):
+		f["prepared_dur"] = float(f.dur) / V3Terrain.field_duration_mult(cb.game, f.pos)
 	if not f.has("base_r"):
 		f["base_r"] = float(f.get("r", 0.5))
 	if f.has("route_flow"):
@@ -262,10 +278,37 @@ static func native_amount(f: Dictionary) -> float:
 
 
 static func ash_field(cb, pos: Vector2, r: float, dur: float, dps: float, tower: int, expand: float, why: String) -> void:
+	var factors := field_factors(cb, {"tower": tower}, "fire", "ash")
+	var base_r := r
+	# Fire Trail's ash inherits the already scaled strip width.
+	if why != "burn.ash_trail":
+		r *= factors.x
+		expand *= factors.x
+	dur *= factors.y
 	var nat: Array = [{"family": "Damage", "uid": "spec.ash", "params": {"amount": dps, "element": "fire"}, "slots": {}}] if dps > 0.0 else []
 	add_field(cb, {"pos": pos, "r": r, "left": dur, "dur": dur, "native": nat, "subs": [], "gen": 0, "kind": "ash",
-		"element": "fire", "tower": tower, "expand": expand, "next_tick": cb.game.now + 0.3})
+		"element": "fire", "tower": tower, "expand": expand, "vis_base_r": base_r, "next_tick": cb.game.now + 0.3})
 	cb.count(why)
+
+
+static func grow_field(cb, f: Dictionary, dt: float) -> void:
+	if dt <= 0.0 or not V3Artifacts.has(cb.game, "V3_GROWING_FIELD"):
+		return
+	var base_r := float(f.base_r)
+	var cap_r := base_r * V3Artifacts.param("V3_GROWING_FIELD", "cap", 1.6)
+	var next_r := minf(cap_r, float(f.r) + base_r * V3Artifacts.param("V3_GROWING_FIELD", "per_s", 0.15) * dt)
+	if next_r <= float(f.r):
+		return
+	f.r = next_r
+	if f.has("route_flow"):
+		f.route_radius = next_r
+	else:
+		var prev_expand := float(f.get("expand", 0.0))
+		f.expand = maxf(prev_expand, next_r)
+		if prev_expand <= 0.0: cb.membership.invalidate()
+	if bool(f.get("strip", false)):
+		_sync_strip_bounds(f)
+	cb.count("v3.growing_field")
 
 
 static func update_fields(cb, dt: float) -> void:
@@ -275,6 +318,8 @@ static func update_fields(cb, dt: float) -> void:
 	var touched := {}
 	for f in cb.fields.duplicate():
 		if f.has("route_flow"):
+			var lived := minf(cb.game.now, float(f.expires_at)) - maxf(cb.game.now - dt, float(f.created_at))
+			grow_field(cb, f, lived)
 			CombatRoutes.step_field(cb, f, dt)
 			continue
 		var is_strip := bool(f.get("strip", false))
@@ -306,21 +351,7 @@ static func update_fields(cb, dt: float) -> void:
 			if str(f.kind) == "fire_trail" and SpecCombat.fx(cb, "burn.ash_trail"):
 				ash_field(cb, f.pos, float(f.r), SpecCombat.fxp(cb, "burn.ash_trail", "dur_s", 1.5), native_amount(f) * SpecCombat.fxp(cb, "burn.ash_trail", "dps_frac", 0.3), int(f.tower), float(f.get("expand", 0.0)), "burn.ash_trail")
 			continue
-		if V3Artifacts.has(cb.game, "V3_GROWING_FIELD") and dt > 0.0:
-			if not f.has("base_r"):
-				f["base_r"] = float(f.r)
-			var base_r := float(f.base_r)
-			var cap_r := base_r * V3Artifacts.param("V3_GROWING_FIELD", "cap", 1.6)
-			var next_r := minf(cap_r, float(f.r) + base_r * V3Artifacts.param("V3_GROWING_FIELD", "per_s", 0.15) * dt)
-			if next_r > float(f.r):
-				var prev_expand := float(f.get("expand", 0.0))
-				f.r = next_r
-				f.expand = maxf(prev_expand, next_r)
-				if prev_expand <= 0.0 and float(f.expand) > 0.0:
-					cb.membership.invalidate()
-				if is_strip:
-					_sync_strip_bounds(f)
-				cb.count("v3.growing_field")
+		grow_field(cb, f, dt)
 		if cb.game.now + 0.0001 >= f.next_tick:
 			f.next_tick = maxf(f.next_tick, cb.game.now - dt) + float(f.get("tick_interval", 1.0))
 			# display only (5 Dec): the field's own v3 ability look (fire puddle, lava pool…) pulses on every tick

@@ -41,9 +41,3 @@ func _notification(what: int) -> void:
 			if _inst.is_valid():
 				RenderingServer.free_rid(_inst)
 				_inst = RID()
-
-
-## Explicit ground plane for this shadow (towers on plateaus); default is the actor origin + the ground lift.
-func set_ground(y: float) -> void:
-	if _inst.is_valid():
-		RenderingServer.instance_geometry_set_shader_parameter(_inst, "ground_y", y)

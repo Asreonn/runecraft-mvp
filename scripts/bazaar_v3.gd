@@ -157,10 +157,8 @@ func _open_v3_pack(item: Dictionary, source_merchant: String, source_offer: Stri
 		return {}
 	# Pack curse rule (BALANCE.md §6): large and mega packs have 0.20 chance that 1 shown card is cursed
 	# (one grade or one rarity higher + a visible curse from the 8-curse table, maps_left = 2).
-	var pc_cfg: Dictionary = cfg().pack_curses
-	var curse_sizes: Array = pc_cfg.sizes
-	var curse_chance := float(pdef.get("curse_chance", pc_cfg.chance if size in curse_sizes else 0.0))
-	if size in curse_sizes and curse_chance > 0.0 and rng.randf() < curse_chance:
+	var curse_chance := pack_curse_chance(pdef, size)
+	if curse_chance > 0.0 and rng.randf() < curse_chance:
 		var eligible: Array = options.filter(_curse_upgrade_available)
 		if not eligible.is_empty():
 			_apply_curse_to_option(eligible[rng.randi_range(0, eligible.size() - 1)], kind, rng)
@@ -182,13 +180,22 @@ func _open_v3_pack(item: Dictionary, source_merchant: String, source_offer: Stri
 ## The price/roll table of a pack kind ("body" | "rune" | "artifact").
 
 
-func _pack_table(kind: String) -> Dictionary:
+static func _pack_table(kind: String) -> Dictionary:
 	var pr: Dictionary = cfg().prices
 	match kind:
 		"rune": return pr.rune_packs
 		"artifact": return pr.get("artifact_packs", {})
 		"gamble": return config().get("gamble", {})
 	return pr.packs
+
+
+static func pack_definition(kind: String, size: String) -> Dictionary:
+	return _pack_table(kind).get(size, {})
+
+
+static func pack_curse_chance(pdef: Dictionary, size: String) -> float:
+	var rule: Dictionary = cfg().pack_curses
+	return float(pdef.get("curse_chance", rule.chance)) if size in rule.sizes and not pdef.is_empty() else 0.0
 
 
 ## Artifact packs (user 9 Dec 2026): N unowned artifacts from one narrow rarity band, keep one.
@@ -522,7 +529,7 @@ func _pack_meta(item: Dictionary) -> Dictionary:
 		"kept": kept,
 		"picks": kept,
 		"min_rarity": min_rarity,
-		"curse_chance": float(pdef.get("curse_chance", 0.0)),
+		"curse_chance": pack_curse_chance(pdef, size),
 	}
 
 
@@ -739,12 +746,12 @@ func capacity() -> int:
 		if entry is Dictionary and str(entry.get("type", "")) == "resident_capacity":
 			extra += int((entry.get("params", {}) as Dictionary).get("delta", 1))
 	if _has_artifact("V3S_TRADER"):
-		extra += 1                                      # Trader's Friend (v4): one more resident
+		extra += int(V3Artifacts.param("V3S_TRADER", "capacity", 1.0))
 	return int(config().merchant.resident_capacity) + extra
 
 
 func _trader_free_open_available() -> bool:
-	return _has_artifact("V3S_TRADER") and _free_opens_used < int(config().merchant.trader_free_opens)
+	return _has_artifact("V3S_TRADER") and _free_opens_used < int(V3Artifacts.param("V3S_TRADER", "free_recruits", 3.0))
 
 
 func has_resident(type: String) -> bool:
@@ -898,7 +905,7 @@ func _available(m: Dictionary, p: Dictionary) -> bool:
 func _product_price(m: Dictionary, p: Dictionary) -> int:
 	if p.line_type == "exchange":
 		var base := int(m.rate) + int(config().professions[m.type].step_mana) * int(m.get("exchange_used", 0))
-		return maxi(1, roundi(base * (1.0 if m in _residents else float(config().merchant.buy_once_mult))))
+		return maxi(1, roundi(base * _shop_price_mult() * (1.0 if m in _residents else float(config().merchant.buy_once_mult))))
 	if p.line_type == "dismantle" and bool(m.get("free_dismantle", false)):
 		return 0
 	var premium := 1.0 if m in _residents else float(config().merchant.buy_once_mult)
@@ -944,7 +951,7 @@ func _price(kind: String, item: Dictionary, castle: bool, mult := 1.0) -> int:
 
 
 func _resident_price(m: Dictionary) -> int:
-	if _has_artifact("V3S_TRADER") and _free_opens_used < int(config().merchant.trader_free_opens):
+	if _has_artifact("V3S_TRADER") and _free_opens_used < int(V3Artifacts.param("V3S_TRADER", "free_recruits", 3.0)):
 		return 0
 	return _price("resident", {"type": m.type}, false)
 

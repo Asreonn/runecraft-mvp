@@ -88,11 +88,12 @@ class ArtifactTests(unittest.TestCase):
         for _ in range(3): w.run_event([damage(1)],e,e.x,ctx())
         self.assertEqual(w.stats['damage'],40);self.assertEqual(w.towers[0].artifact_echo_count,3)
         ROWS['E02']=dict(damage=w.stats['damage'],count=w.towers[0].artifact_echo_count,repeats=w.stats['artifact.echo_seed_repeat'])
-        denied=ctx();denied.budget['left']=0;w.run_event([damage(1)],e,e.x,denied);self.assertEqual(w.towers[0].artifact_echo_count,4)
+        denied=ctx();denied.budget['left']=0;w.run_event([damage(1)],e,e.x,denied);self.assertEqual(w.towers[0].artifact_echo_count,3)
         w.towers[0].artifact_echo_count=2;one=ctx();one.budget['left']=1
         w.run_event([damage(1)],e,e.x,one);self.assertEqual(w.stats['damage'],60);self.assertEqual(one.budget['left'],0)
+        self.assertEqual(w.towers[0].artifact_echo_count,2)
         shield=op('poison');shield.depth=1;e.shield=10
-        w.run_event([shield],e,e.x,ctx());self.assertEqual(w.towers[0].artifact_echo_count,3)
+        w.run_event([shield],e,e.x,ctx());self.assertEqual(w.towers[0].artifact_echo_count,2)
         grouped=world(['E02']);target=grouped.enemies[0]
         companion=damage(1);companion.uid='fixture.other'
         for _ in range(3): grouped.run_event([damage(1),companion],target,target.x,ctx())
@@ -194,7 +195,8 @@ class ArtifactTests(unittest.TestCase):
         # SUMMON-REWORK (DECISION.md, 2026-12-03): only the hive3 row was refreshed
         # for the approved initial pair. Playtest 2026-12-09 (G2/H14): only row 0
         # (fire3{burn:[poison3]}) was refreshed for continuous fire_trail strips.
-        # The other four frozen rows stay unchanged.
+        # The fire row also includes the no-artifact combat already shipped in repo_base.
+        # The other five frozen rows stay unchanged.
         # No-artifact defaults must continue matching explicit artifacts=[].
         legacy=[{k:v for k,v in row.items() if not k.startswith("golem.") and k != "route.walked"} for row in actual]
         self.assertEqual(json.loads(json.dumps(legacy)),json.loads(baseline.read_text()))

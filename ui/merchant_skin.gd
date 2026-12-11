@@ -163,7 +163,11 @@ static func _support_text(id: String) -> String:
 			"pulse":
 				v = {"period": exact_number(float(clock.get("period_s", 0.0))), "window": exact_number(float(clock.get("window_s", 0.0)))}
 			"dwell":
-				v = {"start": exact_number(float(clock.get("start", 0.0))), "max": exact_number(float(clock.get("max", 0.0)))}
+				v = {
+					"start": exact_number(float(clock.get("start", 0.0))),
+					"max": exact_number(float(clock.get("max", 0.0))),
+					"ramp": exact_number(float(clock.get("ramp_s", 0.0))),
+				}
 			"threshold":
 				v = {"pct": exact_number(float(clock.get("hp_below", 0.0)) * 100.0)}
 		text += "\n" + T.t("support_clock_" + kind, v)

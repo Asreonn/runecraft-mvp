@@ -36,8 +36,7 @@
   "merchant": {
     "base_count": 1,
     "resident_capacity": 1,
-    "buy_once_mult": 1.25,
-    "trader_free_opens": 3
+    "buy_once_mult": 1.25
   },
   "professions": {
     "tower_merchant": {

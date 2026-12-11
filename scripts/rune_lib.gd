@@ -318,7 +318,7 @@ func validate(n: Dictionary) -> Dictionary:
 	for ab in n.grafts:
 		var a = r.ability_by_id.get(ab)
 		if a == null:
-			return _error("unknown_ability", _t("unknown_ability", {"rune": n.rune, "ability": _repr(ab)}))
+			return _error("unknown_ability", _t("unknown_ability", {"rune": rune_name(n.rune), "ability": _repr(ab)}))
 		if a.grade > n.grade:
 			return _error("locked_on_receiver", _t("locked_receiver", {"rune": rune_name(n.rune), "grade": n.grade, "ability": ability_name(n.rune, a.id), "unlock": gde(a.grade)}))
 		for k in n.grafts[ab]:

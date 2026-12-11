@@ -108,7 +108,7 @@ class Enemy:
         for s in ("poison", "burn", "bleed", "imprint"):          # Corrosion rides on any DoT host (user 9 Dec 2026)
             for v in self.get(s):
                 if float(v.get("left", 1.0)) > 0.0:
-                    per = max(float(v.get("acid_shred", 0.0)), live_acid if s == "poison" else 0.0)
+                    per = float(v.get("acid_shred", 0.0)) + (live_acid if s == "poison" else 0.0)
                     if per > 0.0:
                         acid += per * int(v.get("stacks", 1))
         return min(self.armor_cap, max(0.0, base_armor + self.strongest_status_value("armor_up") - shred - acid))
@@ -167,6 +167,7 @@ class Field:
     route_epoch: int = 0
     route_tick: int = 0
     route_expires_at: float = 0.0
+    route_created_at: float = 0.0
     base_r: float = 0.0
     strip: bool = False
     strip_key: str = ""
@@ -453,7 +454,7 @@ class World(CombatStatuses):
             if abs(other.x - e.x) <= r:
                 self.deal(other, hit_amount, "fire", sc, cause="v3_steam")
                 if other.alive:
-                    self.apply_status(other, burn_op, sc, 1)
+                    self.apply_status(other, burn_op, sc, int(v3_mods.v3_artifact_param("V3_STEAM", "burn_stacks", 1)))
 
     def on_burn_death_splash(self, e: Enemy, ctx: Ctx):
         bm = getattr(self, "mods", None)
@@ -533,7 +534,7 @@ class World(CombatStatuses):
             return
         if e.alive and bm.has_entry("v3_stone_hit_stun", {"rune": "stone"}):
             sp = bm.entry_params("v3_stone_hit_stun", {"rune": "stone"})
-            sd = self.control_dur(e, float(sp.get("stun_s", 0.4)) * e.control_factor())
+            sd = self.stun_dur(e, float(sp.get("stun_s", 0.4)), o, ctx)
             if sd > 0.0:
                 e.stun_until = max(e.stun_until, self.t + sd)
                 self.stats["v3.stone_hit_stun"] = self.stats.get("v3.stone_hit_stun", 0) + 1
@@ -583,7 +584,7 @@ class World(CombatStatuses):
         b_op = resolver.Op(uid="v3s.flame_chain.burn", family="ApplyStatus",
                            params={"status": "burn", "dps": dps, "dur": 3.0, "max_stacks": 3, "interval": 1.0, "element": "fire"},
                            rune="fire", grade=int(g), depth=0, abilities=[])
-        self.apply_status(e, b_op, ctx, 1)
+        self.apply_status(e, b_op, ctx, int(v3_mods.v3_artifact_param("V3S_FLAME_CHAIN", "burn_stacks", 1)))
         self.stats["v3.flame_chain"] = self.stats.get("v3.flame_chain", 0) + 1
 
     def on_meteor_impact(self, at: float, ops: list, ctx: Ctx):
@@ -593,19 +594,26 @@ class World(CombatStatuses):
         mp = bm.entry_params("v3_meteor_aftershock_ring", {"rune": "meteor"})
         delay = float(mp.get("delay_s", 1.0))
         mult = float(mp.get("dmg_mult", 0.5))
-        dmg = 17.0
+        dmg = 0.0
         r = 1.0
         for o in ops:
-            if o.family == "Damage" and int(getattr(o, "depth", 0)) == 0:
-                dmg = float(o.params.get("amount", dmg))
+            if o.rune != "meteor":
+                continue
+            if o.family == "Damage":
+                dmg = max(dmg, float(o.params["amount"]) * self.mods_damage(o, ctx, False))
             elif o.family == "AreaImpact" and "r" in o.params:
                 r = float(o.params["r"])
+        if dmg <= 0.0:
+            return
         if bm.any("area_radius"):
             r = bm.value("area_radius", r, {"rune": "meteor", "family": "Ring"})
         final_dmg = dmg * float(ctx.power) * mult
         sc = self.child_ctx(ctx, ctx.gen + 1, 1.0)
         sc.non_decompressive = True
+        epoch = self.mini_owner_epochs.get(ctx.tower, 0)
         def shock(at=at, r=r, final_dmg=final_dmg, sc=sc):
+            if self.mini_owner_epochs.get(ctx.tower, 0) != epoch:
+                return
             for other in list(self.alive()):
                 if abs(other.x - at) <= r:
                     self.deal(other, final_dmg, "impact", sc, cause="v3_meteor_aftershock")
@@ -858,6 +866,10 @@ class World(CombatStatuses):
         return 0.0
 
     def ash_field(self, x, r, dur, dps, tower, why):
+        tags = {"rune": "fire", "kind": "ash"}
+        if why != "burn.ash_trail":
+            r *= self.mods.value("field_radius", 1.0, tags)
+        dur *= self.mods.value("field_duration", 1.0, tags)
         nat = [_dmg_op(dps, "fire", "ash")] if dps > 0 else []
         self.add_field(Field(x, r, dur, nat, [], 0, "ash", tower, dur=dur, next_tick=self.t + 0.3), "spec")
         self.stats[why] = self.stats.get(why, 0) + 1
@@ -876,8 +888,10 @@ class World(CombatStatuses):
             return
         if "burn.ash_crown" in fx and not self.in_field_kind(e, "ash_crown"):
             c = fx["burn.ash_crown"]
-            d = float(c.get("dur_s", 2.0))
-            self.add_field(Field(e.x, float(c.get("radius_tiles", 1.0)), d, [], [], 0, "ash_crown", anyb["tower"], dur=d, next_tick=self.t + 0.3), "spec")
+            tags = {"rune": "fire", "kind": "ash_crown"}
+            d = float(c.get("dur_s", 2.0)) * self.mods.value("field_duration", 1.0, tags)
+            r = float(c.get("radius_tiles", 1.0)) * self.mods.value("field_radius", 1.0, tags)
+            self.add_field(Field(e.x, r, d, [], [], 0, "ash_crown", anyb["tower"], dur=d, next_tick=self.t + 0.3), "spec")
             self.stats["burn.ash_crown"] = self.stats.get("burn.ash_crown", 0) + 1
         if "burn.ash_legacy" in fx and killer is not None:
             a = fx["burn.ash_legacy"]
@@ -1049,6 +1063,9 @@ class World(CombatStatuses):
         self.stats["control.resisted"] = self.stats.get("control.resisted", 0.0) + (d - eff)
         return eff
 
+    def stun_dur(self, e: Enemy, d: float, op=None, ctx=None) -> float:
+        return self.control_dur(e, self.effects.duration(self.status_duration(op or {}, ctx, "stun", d)) * e.control_factor())
+
     # -- realized pressure
     def area_targets_now(self, r: float) -> float:
         return 1.0 + float(self.vnext.get("pressure", {}).get("crowd_density", 0.6)) * math.pi * r * r
@@ -1175,10 +1192,7 @@ class World(CombatStatuses):
                 continue
             if f not in self.fields:
                 continue
-            if v3_mods.has_art(self, "V3_GROWING_FIELD"):
-                grow = v3_mods.v3_artifact_param("V3_GROWING_FIELD", "per_s", 0.15)
-                cap = v3_mods.v3_artifact_param("V3_GROWING_FIELD", "cap", 1.6)
-                f.r = min(f.base_r * cap, f.r + f.base_r * grow * dt)
+            self.grow_field(f, dt)
             self.sync_field(f)
             if self.t + 1e-9 >= f.next_tick:
                 f.next_tick = self.t + f.tick_interval
@@ -1373,6 +1387,10 @@ class World(CombatStatuses):
         lineage = set(ctx.lineage)
         lineage.add(str(o.uid))
         if kind == "meteor":
+            if self.mods.has_entry("v3_meteor_densest_target", {"rune": "meteor"}):
+                target = self.pick_densest_target([e for e in self.alive() if abs(e.x - pos) <= 4.0]) or target
+                if target is not None:
+                    x = target.x
             self.pending_meteors[ctx.tower] = self.pending_meteors.get(ctx.tower, 0) + 1
             delay = float(p.get("delay", 0.8))
             lead = x + (self.cur_speed(target) * delay * 0.9 if target is not None else 0.0)
@@ -1382,8 +1400,10 @@ class World(CombatStatuses):
                 if self.mini_owner_epochs.get(ctx.tower, 0) != epoch:
                     return
                 self.pending_meteors[ctx.tower] = max(0, self.pending_meteors.get(ctx.tower, 0) - 1)
-                victim = self.nearest(lead, within=0.45)
-                self.run_event(nat, victim, lead, self.attack_ctx(call))
+                victim = self.nearest(lead, within=0.45 * self.area_radius_factor("meteor", "MeteorFall"))
+                impact_ctx = self.attack_ctx(call)
+                self.run_event(nat, victim, lead, impact_ctx)
+                self.on_meteor_impact(lead, nat, impact_ctx)
             self.later(delay, land)
             return
         life = float(p.get("life", 6.0))
@@ -1398,9 +1418,12 @@ class World(CombatStatuses):
         if kind == "golem":
             golem_defense.start(self, m, p, o.slots.get("incoming", []), o.slots.get("intercept", []))
         elif kind == "hive":
-            summon_decay.start(m, SPEC, life)
             bm = getattr(self, "mods", None)
-            giant = bm is not None and bm.has_entry("v3_hive_giant_beetle", {"rune": "hive"})
+            m["giant"] = bm is not None and bm.has_entry("v3_hive_giant_beetle", {"rune": "hive"})
+            if m["giant"]:
+                giant = bm.entry_params("v3_hive_giant_beetle", {"rune": "hive"})
+                m["max_hp"] = SPEC["summon_decay"]["hive_hp"] * float(giant.get("hp_mult", 4.0))
+            summon_decay.start(m, SPEC, life)
             total_b = self.spawn_bodies(o)
             for _ in range(max(0, total_b - 1)):
                 self._add_beetle(m, False)
@@ -1469,13 +1492,15 @@ class World(CombatStatuses):
         return ctx
 
     def update_minis(self, dt):
+        volcano = self.mods.entry_params("v3_volcano_permanent", {"rune": "volcano"})
         for m in list(self.minis):
             if m["kind"] == "golem":
                 alive = golem_defense.decay(self, m, dt)
             elif m["kind"] == "hive":
                 alive = summon_decay.step(m, dt)
             else:
-                m["left"] -= dt
+                if m["kind"] != "volcano" or not volcano:
+                    m["left"] -= dt
                 alive = m["left"] > 0
             m["cd"] -= dt
             if not alive:
@@ -1495,7 +1520,7 @@ class World(CombatStatuses):
                     age = self.t - float(m.get("born", self.t))
                     ramp = float(P.get("ramp", 0.0))
                     ramp_mult = 1.0 if ramp <= 0 else (1.0 + ramp * math.floor(age / max(0.1, float(P.get("ramp_every", 2.0)))))
-                    interval = float(P.get("period", 1.5)) / self.tower_speed(m["tower"]) / ramp_mult * self.aura_interval(m["tower"], m["x"], unit=m)
+                    interval = float(P.get("period", 1.5)) * float(volcano.get("period_mult", 1.0)) / self.tower_speed(m["tower"]) / ramp_mult * self.aura_interval(m["tower"], m["x"], unit=m)
                     m["cd"] = interval
                     near = sim_geometry.focus_prioritize(
                         [e for e in self.alive() if abs(e.x - m["x"]) <= float(P.get("reach", 3.0))], m["x"])
@@ -1575,20 +1600,18 @@ class World(CombatStatuses):
             self.run_event(m["nat"], t, origin, ctx, carrier="entity_attack")
         if m["kind"] == "golem" and float(P.get("intercept", 0)) > 0 and t.alive:
             self.hold_enemy(t, float(P["intercept"]), m, int(m["tower"]), float(ctx.power), m["o"])
-        if m["kind"] == "golem":
-            self.on_golem_step(m, int(m["tower"]), 1)
         if m["kind"] == "hive" and float(P.get("relay", 0)) > 0 and m["n"] == 1 and t.alive:
             others = [b for b in [home] + home.get("children", []) if b is not m]
             if others:
                 self.stats["unit.hive.relay"] = self.stats.get("unit.hive.relay", 0) + 1
                 self.run_event(m["nat"], t, m["x"] if relay_ctx is not None else t.x, self.attack_ctx(home, relay_ctx=relay_ctx), carrier="entity_attack")
-        if m["kind"] == "hive" and float(P.get("brood", 0)) > 0 and was_alive and not t.alive and not m.get("offspring", False) and self.can_spawn(int(m["tower"]), 1):
+        if m["kind"] == "hive" and float(P.get("brood", 0)) > 0 and was_alive and not t.alive and not home.get("giant", False) and not m.get("offspring", False) and self.can_spawn(int(m["tower"]), 1):
             home["extra"] = home.get("extra", 0) + 1
             self.stats["unit.hive.reproduce"] = self.stats.get("unit.hive.reproduce", 0) + 1
             self._add_beetle(home, offspring=True)
 
     def hold_enemy(self, t, dur: float, state=None, tower=0, power=1.0, source=None):
-        d = self.control_dur(t, dur * t.control_factor())
+        d = self.stun_dur(t, dur, source)
         if d > 0.0:
             t.stun_until = max(t.stun_until, self.t + d)
             t.st["slow|intercept"] = {"op": resolver.Op(uid="intercept", family="ApplyStatus", params={"status": "slow"}, rune="", grade=1, depth=0, abilities=[]), "pct": 0.3, "left": 1.0}
@@ -1613,7 +1636,7 @@ class World(CombatStatuses):
             child = replace(ctx, hit_uid=uid, valid_hit_uid=uid)
             self.run_event(ops, enemy, pos, child, carrier="impact_area")
             if duration > 0.0 and enemy.alive:
-                stagger = self.control_dur(enemy, duration * enemy.control_factor())
+                stagger = self.stun_dur(enemy, duration, ctx=ctx)
                 if stagger > 0.0:
                     enemy.stun_until = max(enemy.stun_until, self.t + stagger)
                     self.stats["stun.ground_slam"] = self.stats.get("stun.ground_slam", 0) + 1
@@ -1629,7 +1652,7 @@ class World(CombatStatuses):
                 uid = self.next_hit_uid("quake", enemy.id)
                 self.run_event(native, enemy, gx, replace(ctx, hit_uid=uid, valid_hit_uid=uid), carrier="impact_area")
                 if enemy.alive:
-                    enemy.stun_until = max(enemy.stun_until, self.t + self.control_dur(enemy, 0.3 * enemy.control_factor()))
+                    enemy.stun_until = max(enemy.stun_until, self.t + self.stun_dur(enemy, 0.3, ctx=ctx))
 
     def tower_speed(self, tower: int) -> float:
         base = 1.0 + max((self.cadence_bonus(ramp) for (owner, _), ramp in self.cadence_ramps.items()
@@ -2084,6 +2107,7 @@ class World(CombatStatuses):
     def deal(self, e: Enemy, amount, element, ctx: Ctx, cause="", armor_bypass=0.0):
         if not e.alive or amount <= 0:
             return
+        amount *= v3_mods.v3_damage_mult(self, e)
         amount *= self.consume_prime(e, element, ctx.tower)
         amount *= 1.0 - e.effective_armor() * (1.0 - min(1.0, max(0.0, armor_bypass)))
         amount *= 1.0 + max((v["pct"] for v in e.get("lit") if v.get("left", 1.0) > 0.0), default=0.0)
@@ -2290,6 +2314,7 @@ class World(CombatStatuses):
 
         # vNext death mechanics: contagion spread, crystal, death_watch
         crystal_best = None
+        crystal_chance = 0.0
         spreads = []
         watches = []
         for key, v in list(e.st.items()):
@@ -2297,7 +2322,7 @@ class World(CombatStatuses):
                 continue
             k_str = key if isinstance(key, str) else "|".join(str(x) for x in key)
             s = k_str.split("|")[0]
-            p = v["op"].params
+            p = dict(v["op"].params, **v.get("support_params", {}))
             mark = (s == "mana_mark")
             owned = mark or self._attributed(k_str, v, ctx)
             if s == "death_watch":
@@ -2305,8 +2330,9 @@ class World(CombatStatuses):
                 continue
             if (int(p.get("contagion_n", 0)) > 0 or int(p.get("echo_n", 0)) > 0) and owned:
                 spreads.append((k_str, v))
-            if float(p.get("crystal_chance", 0.0)) > 0.0 and owned and (crystal_best is None or float(p["crystal_chance"]) > float(crystal_best["op"].params["crystal_chance"])):
-                crystal_best = v
+            chance = float(p.get("crystal_chance", 0.0))
+            if owned and chance > crystal_chance:
+                crystal_best, crystal_chance = v, chance
 
         if self.spec_fx:
             self.fire_death(e, ctx)
@@ -2331,7 +2357,7 @@ class World(CombatStatuses):
 
         if crystal_best is not None:
             ckey = f"{crystal_best['tower']}|{crystal_best['op'].params.get('node', crystal_best['op'].uid)}"
-            chance = float(crystal_best["op"].params["crystal_chance"])
+            chance = crystal_chance
             self.crystal_acc[ckey] = self.crystal_acc.get(ckey, 0.0) + chance
             self.stats["crystal.chance"] = self.stats.get("crystal.chance", 0.0) + chance
             if self.crystal_acc[ckey] >= 1.0 - 1e-9:
@@ -2356,7 +2382,7 @@ class World(CombatStatuses):
         if self.mods.any("v3_freeze_duration"):
             el = str(o.params.get("element", "ice" if str(getattr(o, "rune", "")) == "ice" or str(o.params.get("status", "")) == "cold" else ""))
             dur = self.mods.value("v3_freeze_duration", float(dur), {"rune": str(getattr(o, "rune", "ice")), "element": el})
-        dur = self.control_dur(e, self.effects.duration(dur) * e.control_factor())
+        dur = self.control_dur(e, self.effects.duration(self.status_duration(o, ctx, "frozen", dur)) * e.control_factor())
         if dur <= 0.0:
             return False
         e.frozen_until = max(e.frozen_until, self.t + dur)
@@ -2391,7 +2417,9 @@ class World(CombatStatuses):
         if self.wide_trail.pop(v["tower"], False):      # F7 UF09 flame wave: this strip is wide
             tr *= float(self.spec_fx.get("burn.flame_wave", {}).get("trail_radius", 1.5))
             self.stats["burn.flame_wave.trail"] = self.stats.get("burn.flame_wave.trail", 0) + 1
-        tdur = float(bp["trail_dur"])
+        tags = {"rune": str(v["op"].rune), "kind": "fire_trail"}
+        tr *= self.mods.value("field_radius", 1.0, tags)
+        tdur = float(bp["trail_dur"]) * self.mods.value("field_duration", 1.0, tags)
         strip_key = f"fire_trail|{int(v['tower'])}|{e.id}|{v['op'].uid}"
         self.drop_strip(
             strip_key, e.x, tr, tdur,
@@ -2532,7 +2560,7 @@ class World(CombatStatuses):
         if pre:
             self.stats["phase.pre_tick_damage"] = self.stats.get("phase.pre_tick_damage", 0) + len(pre)
             self.run_event(pre, e, e.x, root)
-        max_cap = self.dot_max_stacks(p) + (self.effects.param("L01", "poison_cap_bonus", 0) if s == "poison" else 0)
+        max_cap = max(self.dot_max_stacks(p), int(v.get("max_st", 0)))
         if s == "burn" and self.mods.has_entry("v3_burn_single_stack", {"status": "burn"}):
             max_cap = 1
         stacks = self.effects.effective(e, int(v["stacks"]), max_cap)
@@ -2631,12 +2659,15 @@ class World(CombatStatuses):
             elif s == "trailing" and e.alive and not forced:
                 if abs(e.x - float(v["last_drop"])) >= 0.18:
                     self.trailing_drop(e, v)
-            if key in e.st and s in DOTS and float(v["op"].params.get("wound_ext", 0.0)) > 0.0 and not forced:
+            if key in e.st and s in DOTS and v.get("op") is not None and not forced:
+                wound_ext = float(v.get("support_params", {}).get("wound_ext", v["op"].params.get("wound_ext", 0.0)))
+                if wound_ext <= 0.0:
+                    continue
                 v["wacc"] = float(v.get("wacc", 0.0)) + dist
                 while float(v["wacc"]) >= 1.0:
                     v["wacc"] -= 1.0
                     for i in range(len(v["stack_left"])):
-                        v["stack_left"][i] += float(v["op"].params["wound_ext"])
+                        v["stack_left"][i] += wound_ext
                     v["left"] = self._max_left(v)
                     self.stats["wound.extend"] = self.stats.get("wound.extend", 0) + 1
                     ws = v["op"].slots.get("wound", [])
@@ -2700,7 +2731,7 @@ class World(CombatStatuses):
             self.stats["shield_blocked_statuses"] = self.stats.get("shield_blocked_statuses", 0) + 1
             return
         key = f"trailing|t{ctx.tower}|{o.uid}"
-        dur = self.effects.duration(float(o.params.get("dur", 1.0)))
+        dur = self.effects.duration(self.status_duration(o, ctx, "trailing", float(o.params.get("dur", 1.0))))
         cur = e.st.get(key)
         if cur:
             cur["left"] = max(cur["left"], dur)
@@ -2728,9 +2759,9 @@ class World(CombatStatuses):
         dur = float(p["dur"])
         fctx = {"rune": str(getattr(o, "rune", "")), "element": str(p.get("element", "")), "kind": str(p.get("kind", ""))}
         if self.mods.any("field_radius"):
-            r = self.mods.value("field_radius", r, fctx)
+            r = r * self.mods.value("field_radius", 1.0, fctx)
         if self.mods.any("field_duration"):
-            dur = self.mods.value("field_duration", dur, fctx)
+            dur = dur * self.mods.value("field_duration", 1.0, fctx)
         strip_key = f"trailing|{int(v['tower'])}|{e.id}|{o.uid}"
         self.drop_strip(
             strip_key, e.x, r, dur,
@@ -2773,6 +2804,12 @@ class World(CombatStatuses):
         self.add_field(f, origin, event_budget=event_budget)
         return f
 
+    def grow_field(self, f, dt):
+        if v3_mods.has_art(self, "V3_GROWING_FIELD"):
+            grow = v3_mods.v3_artifact_param("V3_GROWING_FIELD", "per_s", 0.15)
+            cap = v3_mods.v3_artifact_param("V3_GROWING_FIELD", "cap", 1.6)
+            f.r = min(f.base_r * cap, f.r + f.base_r * grow * dt)
+
     def make_field(self, x, o, ctx: Ctx):
         if o.params.get("route_flow"):
             return sim_routes.make_field(self, x, o, ctx, Field)
@@ -2785,9 +2822,9 @@ class World(CombatStatuses):
         dur = float(p["dur"])
         fctx = {"rune": str(getattr(o, "rune", "")), "element": str(p.get("element", "")), "kind": str(p.get("kind", ""))}
         if self.mods.any("field_radius"):
-            r = self.mods.value("field_radius", r, fctx)
+            r = r * self.mods.value("field_radius", 1.0, fctx)
         if self.mods.any("field_duration"):
-            dur = self.mods.value("field_duration", dur, fctx)
+            dur = dur * self.mods.value("field_duration", 1.0, fctx)
         self.add_field(Field(
             x, r, dur, nat, subs, ctx.gen, p["kind"], ctx.tower,
             dur=dur, next_tick=self.t + interval, tick_interval=interval, power=ctx.power,
@@ -2809,6 +2846,7 @@ class World(CombatStatuses):
         if f.route_flow is not None:
             f.anchor_s = f.x
             f.anchor_cell = math.floor(f.x + 0.5)
+            f.route_created_at = self.t
             f.route_expires_at = self.t + f.left
             if f.next_tick <= self.t + 1e-9:
                 f.next_tick = self.t + f.tick_interval
@@ -3108,15 +3146,14 @@ class World(CombatStatuses):
     def _fragment_target(self, pos: float, visited: set, i: int, n: int, radial: bool):
         return self.nearest(pos, exclude=visited, within=1.0, prefer="focus")
 
-    def _meteor_fall(self, p, natives: list, target, pos: float, ctx: Ctx):
-        P = p.params
+    def _meteor_fall(self, p, P, target, pos: float, ctx: Ctx):
         impact = p.slots.get("impact", [])
         tw = ctx.tower
         epoch = self.mini_owner_epochs.setdefault(tw, 0)
         mc = self.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.get("frac", 1.0)))
         n_meteors = int(P.get("n", 1))
         spread = float(P.get("spread", 0.0))
-        r = 0.45
+        r = float(P.get("r", 0.45 * self.area_radius_factor("meteor", "MeteorFall")))
         delay = float(P.get("delay", 0.5)) + self.late_graft(p, mc)
         # aim where the target will be when the meteor lands (same 0.9 lead as a native meteor call)
         aim_target = target
@@ -3147,8 +3184,18 @@ class World(CombatStatuses):
                 self.on_meteor_impact(at, impact, lc)
             self.later(delay, on_land)
 
+    def area_radius_factor(self, rune, family):
+        return self.mods.value("area_radius", 1.0, {"rune": rune, "family": family})
+
     def propagate(self, p, carry, target, pos, ctx: Ctx):
         fam, P = p.family, p.params
+        if fam in ("AreaImpact", "Ring", "ExpandingRing", "TravelingWave", "ScatteredImpacts", "MeteorFall", "Wave", "Aura"):
+            factor = self.area_radius_factor(p.rune, fam)
+            if factor != 1.0:
+                P = dict(P)
+                for key in ("r", "length", "width", "front_width") if fam in ("Wave", "TravelingWave") else ("r",):
+                    if key in P:
+                        P[key] *= factor
         if not self._every_due(p, target, ctx):
             return
         self.stats[f"prop.{fam}.run"] = self.stats.get(f"prop.{fam}.run", 0) + 1
@@ -3320,8 +3367,6 @@ class World(CombatStatuses):
             c = self.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.get("frac", 1.0)) * scale)
             area_carry = self._status_copies(carry, float(P.get("status_dur_mult", 1.0)), str(P.get("fallback_status", "")), p, ctx.host_carry)
             ar = float(P.get("r", 1.0))
-            if self.mods.any("area_radius"):
-                ar = self.mods.value("area_radius", ar, {"rune": str(getattr(p, "rune", "")), "element": el})
             for n in self.alive():
                 inside = abs(n.x - pos) <= ar
                 if not inside and n.id not in visited:
@@ -3354,7 +3399,7 @@ class World(CombatStatuses):
             for i in range(int(P.get("n", 1))):
                 px = pos + float(P.get("spread", 0.5)) * (1 if i % 2 == 0 else -1) * (1 + i // 2)
                 self.stats["meteor.mini_impact"] = self.stats.get("meteor.mini_impact", 0) + 1
-                n = self.nearest(px, exclude=visited, within=0.45)
+                n = self.nearest(px, exclude=visited, within=0.45 * self.area_radius_factor("meteor", "MeteorFall"))
                 if n is None:
                     continue
                 visited.add(n.id)
@@ -3394,7 +3439,7 @@ class World(CombatStatuses):
                     contact = self.contact_ctx(c, n.id, fam.lower())
                     transfer(carry, subs, n, contact, native_ctx=ctx)
                     if fam == "Wave" and float(P.get("stun", 0.0)) > 0.0 and n.alive:
-                        n.stun_until = max(n.stun_until, self.t + self.control_dur(n, float(P["stun"]) * n.control_factor()))
+                        n.stun_until = max(n.stun_until, self.t + self.stun_dur(n, float(P["stun"]), p, ctx))
         elif fam == "Ring":
             epoch = self.mini_owner_epochs.setdefault(ctx.tower, 0)
             rc = self.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.get("frac", 1.0)) * scale)
@@ -3491,9 +3536,9 @@ class World(CombatStatuses):
             else:
                 self.relay_event(p, carry, target, pos, ctx, natives, subs)
         elif fam == "MeteorFall":
-            self._meteor_fall(p, natives, target, pos, ctx)
+            self._meteor_fall(p, P, target, pos, ctx)
         elif fam == "Aura":
-            self.add_aura(p, pos, ctx)
+            self.add_aura(replace(p, params=P), pos, ctx)
             if target is not None and subs:
                 self.run_event(subs, target, target.x, self.child_ctx(ctx, ctx.gen + 1, float(ctx.power)))
 
@@ -3676,7 +3721,7 @@ class Tower:
                     w.stats["summons"]["meteor"] = w.stats["summons"].get("meteor", 0) + 1
 
                     def impact(land=land):
-                        n = w.nearest(land, within=0.45)
+                        n = w.nearest(land, within=0.45 * w.area_radius_factor("meteor", "MeteorFall"))
                         rc = self.root_ctx()
                         w.run_event(self.hit_ops, n, land, rc, carrier="impact_hit")
                         w.on_meteor_impact(land, self.hit_ops, rc)
@@ -3788,7 +3833,6 @@ class Tower:
                 w.run_event(attack_ops, t, g["x"], self.root_ctx("punch"), carrier="entity_attack")
             if float(P.get("intercept", 0)) > 0 and t.alive:
                 w.hold_enemy(t, float(P["intercept"]), g, self.id, 1.0, self.summon)
-            w.on_golem_step(g, self.id, 1)
 
     def update_hive(self, dt):
         w, P = self.w, self.summon.params

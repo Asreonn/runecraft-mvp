@@ -91,18 +91,22 @@
         {
           "stat": "dot_tick_rate",
           "kind": "more",
-          "value": 0.5
+          "value_param": "tick_rate_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Hızlı Tik",
-        "Bütün tikler × 1,5 sık işler."
+        "Zamanla hasar tikleri ×{tick_rate_mult} sık işler."
       ],
       "en": [
         "Quick Tick",
-        "Every damage-over-time ticks 1.5× as often."
+        "Damage-over-time ticks ×{tick_rate_mult} as often."
       ],
-      "icon": "f2d:artifact.v3_fast_tick"
+      "icon": "f2d:artifact.v3_fast_tick",
+      "params": {
+        "tick_rate_mult": 1.5
+      }
     },
     "V3_DEEP_WOUND": {
       "rarity": "common",
@@ -111,18 +115,21 @@
         {
           "stat": "dot_max_stacks",
           "kind": "flat",
-          "value": 2
+          "value_param": "extra_stacks"
         }
       ],
       "tr": [
         "Derin Yara",
-        "Yanma, zehir ve kanama + 2 yığın taşır."
+        "Zamanla hasar etkileri {extra_stacks} yığın fazla taşır."
       ],
       "en": [
         "Deep Wound",
-        "Burn, poison and bleed hold 2 more stacks."
+        "Damage-over-time effects hold {extra_stacks} more stacks."
       ],
-      "icon": "f2d:artifact.v3_deep_wound"
+      "icon": "f2d:artifact.v3_deep_wound",
+      "params": {
+        "extra_stacks": 2
+      }
     },
     "V3_POISON_TRAIL": {
       "rarity": "rare",
@@ -134,11 +141,11 @@
       },
       "tr": [
         "Zehir İzi",
-        "Zehirli düşman 2 sn arkasında zehir izi bırakır."
+        "Zehirli düşmanlar Zehri yeniden uygulayan, {trail_s} sn süren bir iz bırakır."
       ],
       "en": [
         "Poison Trail",
-        "Poisoned enemies leave a poison trail for 2 s."
+        "Poisoned enemies leave a {trail_s} s trail that reapplies their Poison."
       ],
       "icon": "f2d:artifact.v3_poison_trail"
     },
@@ -149,22 +156,26 @@
         {
           "stat": "damage",
           "kind": "more",
-          "value": 0.25,
           "filter": {
             "dot": true,
             "status": "bleed"
-          }
+          },
+          "value_param": "damage_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Kan Ayı",
-        "Kanama hasarı × 1,25."
+        "Kanama tikleri ×{damage_mult} hasar verir."
       ],
       "en": [
         "Blood Moon",
-        "Bleed damage × 1.25."
+        "Bleed ticks deal ×{damage_mult} damage."
       ],
-      "icon": "f2d:artifact.v3_blood_moon"
+      "icon": "f2d:artifact.v3_blood_moon",
+      "params": {
+        "damage_mult": 1.25
+      }
     },
     "V3_WIDE_RINGS": {
       "rarity": "rare",
@@ -173,23 +184,28 @@
         {
           "stat": "area_radius",
           "kind": "more",
-          "value": 0.4
+          "value_param": "radius_mult",
+          "value_base": 1
         },
         {
           "stat": "field_radius",
           "kind": "more",
-          "value": 0.4
+          "value_param": "radius_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Geniş Halkalar",
-        "Bütün alanlar ve patlamalar × 1,4 büyük."
+        "Alan ve zemin alanı yarıçapları ×{radius_mult} genişler."
       ],
       "en": [
         "Wide Rings",
-        "Every field and blast is 1.4× wider."
+        "Areas and ground fields are ×{radius_mult} wider."
       ],
-      "icon": "f2d:artifact.v3_wide_rings"
+      "icon": "f2d:artifact.v3_wide_rings",
+      "params": {
+        "radius_mult": 1.4
+      }
     },
     "V3_GROWING_FIELD": {
       "rarity": "epic",
@@ -201,11 +217,11 @@
       },
       "tr": [
         "Büyüyen Alan",
-        "Zemin alanları her saniye % 15 büyür (en çok × 1,6)."
+        "Zemin alanları saniyede ilk yarıçapının %{per_s_pct} kadarıyla, en çok ×{cap} büyür."
       ],
       "en": [
         "Growing Field",
-        "Ground fields grow 15 % per second (up to × 1.6)."
+        "Ground fields grow by {per_s_pct}% of their starting radius each second, up to ×{cap}."
       ],
       "icon": "f2d:artifact.v3_growing_field"
     },
@@ -218,11 +234,11 @@
       },
       "tr": [
         "Kızgın Toprak",
-        "Zemin alanındaki düşman × 1,2 hasar alır."
+        "Zemin alanındaki düşmanlar ×{mult} hasar alır."
       ],
       "en": [
         "Hot Ground",
-        "Enemies standing in a ground field take × 1.2 damage."
+        "Enemies in a ground field take ×{mult} damage."
       ],
       "icon": "f2d:artifact.v3_hot_ground"
     },
@@ -235,11 +251,11 @@
       },
       "tr": [
         "Kırılgan Buz",
-        "Donmuş düşman ilk isabetten × 2 alır, donma biter."
+        "Donmuş düşmana ilk doğrudan isabet ×{mult} hasar verir ve donmayı çözer."
       ],
       "en": [
         "Brittle Ice",
-        "A frozen enemy takes × 2 from the first hit and thaws."
+        "The first direct hit on a frozen enemy deals ×{mult} damage and thaws it."
       ],
       "icon": "f2d:artifact.v3_brittle_ice"
     },
@@ -252,11 +268,11 @@
       },
       "tr": [
         "Kör Nişan",
-        "Kamaşmış düşman × 1,25 hasar alır."
+        "Doğrudan isabetler kamaşmış düşmanlara ×{mult} hasar verir."
       ],
       "en": [
         "Blind Aim",
-        "Blinded enemies take × 1.25 damage."
+        "Direct hits deal ×{mult} damage to blinded enemies."
       ],
       "icon": "f2d:artifact.v3_blind_aim"
     },
@@ -269,11 +285,11 @@
       },
       "tr": [
         "Topraklama",
-        "Islak düşmana elektrik isabeti × 1,5."
+        "Doğrudan Elektrik isabetleri ıslak düşmanlara ×{mult} hasar verir."
       ],
       "en": [
         "Grounding",
-        "Electric hits on wet enemies × 1.5."
+        "Direct Electric hits deal ×{mult} damage to wet enemies."
       ],
       "icon": "f2d:artifact.v3_grounding"
     },
@@ -284,36 +300,41 @@
         {
           "stat": "status_duration",
           "kind": "more",
-          "value": 1.0,
           "filter": {
             "status": "wet"
-          }
+          },
+          "value_param": "duration_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Sel Yatağı",
-        "Islaklık × 2 sürer."
+        "Islaklık ×{duration_mult} uzun sürer."
       ],
       "en": [
         "Flood Bed",
-        "Wet lasts twice as long."
+        "Wet lasts ×{duration_mult} as long."
       ],
-      "icon": "f2d:artifact.v3_flood_bed"
+      "icon": "f2d:artifact.v3_flood_bed",
+      "params": {
+        "duration_mult": 2.0
+      }
     },
     "V3_STEAM": {
       "rarity": "epic",
       "axis": "conduct",
       "hook": "steam",
       "params": {
-        "radius": 1.0
+        "radius": 1.0,
+        "burn_stacks": 1
       },
       "tr": [
-        "Buharlaşma",
-        "Islak düşmana ateş isabeti ıslaklığı tüketir: 1 karo buhar patlaması + 1 yanma."
+        "Buhar",
+        "Ateş isabeti Islaklığı tüketir, {radius} karo içinde aynı hasarı verir ve {burn_stacks} Yanma yığını ekler."
       ],
       "en": [
         "Steam",
-        "A fire hit on a wet enemy consumes wet: a 1-tile steam burst + 1 burn."
+        "Fire hits consume Wet, repeat their damage within {radius} tile, and apply {burn_stacks} Burn stack."
       ],
       "icon": "f2d:artifact.v3_steam"
     },
@@ -326,11 +347,11 @@
       },
       "tr": [
         "Fırtına Bulutu",
-        "Rüzgârın topladığı düşmanlar 2 sn iletken sayılır."
+        "Rüzgârın çektiği düşmanlar {s} sn Islak ve İletken olur."
       ],
       "en": [
         "Storm Cloud",
-        "Enemies gathered by wind count as conductive for 2 s."
+        "Enemies pulled by Wind become Wet and Conductive for {s} s."
       ],
       "icon": "f2d:artifact.v3_storm_cloud"
     },
@@ -341,18 +362,21 @@
         {
           "stat": "chain_bounces",
           "kind": "flat",
-          "value": 2
+          "value_param": "extra_bounces"
         }
       ],
       "tr": [
         "Sekme Ustası",
-        "Bütün sekmeler + 2."
+        "Rün zincirleri ve gövde sekmeleri {extra_bounces} kez daha seker."
       ],
       "en": [
         "Bounce Master",
-        "Every chain bounces 2 more times."
+        "Rune chains and ricochets gain {extra_bounces} jumps."
       ],
-      "icon": "f2d:artifact.v3_bounce_master"
+      "icon": "f2d:artifact.v3_bounce_master",
+      "params": {
+        "extra_bounces": 2
+      }
     },
     "V3_PIERCING_LIGHT": {
       "rarity": "common",
@@ -361,23 +385,26 @@
         {
           "stat": "body_targets",
           "kind": "flat",
-          "value": 1,
           "filter": {
             "mechanic": [
               "pierce"
             ]
-          }
+          },
+          "value_param": "extra_targets"
         }
       ],
       "tr": [
         "Delici Işık",
-        "Işın ve delme + 1 hedef."
+        "Delen rün isabetleri ve kule atışları {extra_targets} hedef daha deler."
       ],
       "en": [
         "Piercing Light",
-        "Beams and pierces reach 1 more target."
+        "Piercing rune hits and tower shots pierce {extra_targets} more target."
       ],
-      "icon": "f2d:artifact.v3_piercing_light"
+      "icon": "f2d:artifact.v3_piercing_light",
+      "params": {
+        "extra_targets": 1
+      }
     },
     "V3_ECHO_ARC": {
       "rarity": "rare",
@@ -386,11 +413,11 @@
       "params": {},
       "tr": [
         "Yankılanan Ark",
-        "Son sekme ilk hedefe geri seker."
+        "Son sekme ilk hedefi bir sonraki sekmenin gücüyle tekrar vurur."
       ],
       "en": [
         "Echo Arc",
-        "The last bounce returns to the first target."
+        "The last jump also hits the first target at the next jump’s power."
       ],
       "icon": "f2d:artifact.v3_echo_arc"
     },
@@ -401,21 +428,25 @@
         {
           "stat": "attack_speed",
           "kind": "more",
-          "value": 0.33,
           "filter": {
             "rune": "meteor"
-          }
+          },
+          "value_param": "attack_speed_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Gök Taşı Yağmuru",
-        "Meteor × 0,75 sürede düşer."
+        "Meteor kuleleri ×{attack_speed_mult} hızla saldırır."
       ],
       "en": [
         "Star Rain",
-        "Meteors fall every × 0.75 of the time."
+        "Meteor towers attack ×{attack_speed_mult} as fast."
       ],
-      "icon": "f2d:artifact.v3_star_rain"
+      "icon": "f2d:artifact.v3_star_rain",
+      "params": {
+        "attack_speed_mult": 1.33
+      }
     },
     "V3_BOILING_LAVA": {
       "rarity": "rare",
@@ -424,21 +455,25 @@
         {
           "stat": "field_duration",
           "kind": "more",
-          "value": 0.5,
           "filter": {
             "rune": "volcano"
-          }
+          },
+          "value_param": "duration_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Kaynayan Lav",
-        "Lav birikintisi × 1,5 sürer."
+        "Lav havuzları ×{duration_mult} uzun sürer."
       ],
       "en": [
         "Boiling Lava",
-        "Lava pools last × 1.5."
+        "Lava pools last ×{duration_mult} as long."
       ],
-      "icon": "f2d:artifact.v3_boiling_lava"
+      "icon": "f2d:artifact.v3_boiling_lava",
+      "params": {
+        "duration_mult": 1.5
+      }
     },
     "V3_STONE_GIANT": {
       "rarity": "common",
@@ -447,23 +482,25 @@
         {
           "stat": "damage",
           "kind": "more",
-          "value": 0.25,
           "filter": {
             "rune": "golem"
-          }
+          },
+          "value_param": "damage_mult",
+          "value_base": 1
         }
       ],
       "hook": "golem_hp",
       "params": {
-        "hp_mult": 1.5
+        "hp_mult": 1.5,
+        "damage_mult": 1.25
       },
       "tr": [
         "Taş Dev",
-        "Golem canı × 1,5, darbesi × 1,25."
+        "Golem canı ×{hp_mult}, darbe hasarı ×{damage_mult}."
       ],
       "en": [
         "Stone Giant",
-        "Golem HP × 1.5, punch × 1.25."
+        "Golem HP ×{hp_mult}, punch damage ×{damage_mult}."
       ],
       "icon": "f2d:artifact.v3_stone_giant"
     },
@@ -476,11 +513,11 @@
       },
       "tr": [
         "Ana Arı",
-        "Kovan + 2 böcek."
+        "Kovanlar en çok {add} böcek fazla taşır."
       ],
       "en": [
         "Queen Bee",
-        "Hives hold 2 more beetles."
+        "Hives hold up to {add} more beetles."
       ],
       "icon": "f2d:artifact.v3_queen_bee"
     },
@@ -491,21 +528,25 @@
         {
           "stat": "status_power",
           "kind": "more",
-          "value": 0.5,
           "filter": {
             "status": "shred"
-          }
+          },
+          "value_param": "potency_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Kaya Kıran",
-        "Zırh aşındırma × 1,5."
+        "Zırh aşınması ×{potency_mult}."
       ],
       "en": [
         "Rock Breaker",
-        "Armour shred × 1.5."
+        "Armor shred ×{potency_mult}."
       ],
-      "icon": "f2d:artifact.v3_rock_breaker"
+      "icon": "f2d:artifact.v3_rock_breaker",
+      "params": {
+        "potency_mult": 1.5
+      }
     },
     "V3_BARE_TARGET": {
       "rarity": "rare",
@@ -516,11 +557,11 @@
       },
       "tr": [
         "Çıplak Hedef",
-        "Zırhı 0'a inen düşman × 1,25 alır."
+        "Zırhsız düşmanlar ×{mult} hasar alır."
       ],
       "en": [
         "Bare Target",
-        "Enemies with no armour left take × 1.25."
+        "Unarmored enemies take ×{mult} damage."
       ],
       "icon": "f2d:artifact.v3_bare_target"
     },
@@ -535,11 +576,11 @@
       },
       "tr": [
         "Ağır Çekiç",
-        "Kuşatma gövdelerinin her 3. saldırısı 1 karoda 0,5 sn sersemletir."
+        "Her {every} kuşatma saldırısında {radius} karo içindeki düşmanları {stun_s} sn sersemlet."
       ],
       "en": [
         "Heavy Hammer",
-        "Every 3rd siege-body attack stuns 1 tile for 0.5 s."
+        "Every {every} siege attacks, stun enemies within {radius} tile for {stun_s} s."
       ],
       "icon": "f2d:artifact.v3_heavy_hammer"
     },
@@ -551,12 +592,12 @@
         "mult": 1.2
       },
       "tr": [
-        "Yüksek Burç",
-        "Yükseltideki kuleler + % 20 hasar."
+        "Yüksek Kule",
+        "Yükseltideki kuleler ×{mult} hasar verir."
       ],
       "en": [
         "High Tower",
-        "Towers on high ground deal + 20 % damage."
+        "Towers on high ground deal ×{mult} damage."
       ],
       "icon": "f2d:artifact.v3_high_tower"
     },
@@ -570,11 +611,11 @@
       },
       "tr": [
         "Rıhtım Ustası",
-        "Su üstündeki kuleler + % 10 hasar, ıslatma × 2 sürer."
+        "Su üstündeki kuleler ×{mult} hasar verir. Uyguladıkları Islaklık ×{wet_mult} uzun sürer."
       ],
       "en": [
         "Dock Master",
-        "Towers on water deal + 10 % and wet for twice as long."
+        "Towers on water deal ×{mult} damage. Their Wet lasts ×{wet_mult} as long."
       ],
       "icon": "f2d:artifact.v3_dock_master"
     },
@@ -587,11 +628,11 @@
       },
       "tr": [
         "Usta Aşıcı",
-        "Aşı ve birleştirme ücretleri − % 30."
+        "Aşı, rün ve gövde birleştirme ücretleri ×{mult}."
       ],
       "en": [
         "Master Grafter",
-        "Graft and combine fees − 30 %."
+        "Graft, rune and body combine fees ×{mult}."
       ],
       "icon": "f2d:artifact.v3_master_grafter"
     },
@@ -604,11 +645,11 @@
       },
       "tr": [
         "Savaş Ganimeti",
-        "Şampiyon para ödülü × 2."
+        "Şampiyon mana ve taş ödülleri ×{mult}."
       ],
       "en": [
         "Spoils of War",
-        "Champion money rewards × 2."
+        "Champion mana and stone rewards ×{mult}."
       ],
       "icon": "f2d:artifact.v3_spoils"
     }
@@ -619,13 +660,16 @@
       "hook": "flame_chain",
       "tr": [
         "Alevli Zincir",
-        "Sekme isabetleri 1 yanma yığını uygular."
+        "Sekme isabetleri {burn_stacks} Yanma yığını ekler."
       ],
       "en": [
         "Flame Chain",
-        "Chain hits apply 1 burn stack."
+        "Chain hits apply {burn_stacks} Burn stack."
       ],
-      "icon": "f2d:artifact.v3s_flame_chain"
+      "icon": "f2d:artifact.v3s_flame_chain",
+      "params": {
+        "burn_stacks": 1
+      }
     },
     "V3S_WET_GROUND": {
       "axis": "conduct",
@@ -635,11 +679,11 @@
       },
       "tr": [
         "Islak Toprak",
-        "Yolun ilk 8 karosu kalıcı ıslak alandır."
+        "Her kamp yolunun ilk {tiles} karosu ıslak kalır."
       ],
       "en": [
         "Wet Ground",
-        "The first 8 road tiles are a permanent wet field."
+        "The first {tiles} tiles of each camp road stay wet."
       ],
       "icon": "f2d:artifact.v3s_wet_ground"
     },
@@ -648,13 +692,16 @@
       "hook": "early_master",
       "tr": [
         "Erken Usta",
-        "Her haritada ilk kulen G2 gövde ve G2 rünle başlar."
+        "Her haritadaki ilk kulenin gövdesi ve rünü takılıyken G{grade}’ye yükselir."
       ],
       "en": [
         "Early Master",
-        "Each map, your first tower starts with a G2 body and rune."
+        "Your first tower each map brings its body and rune up to G{grade} while equipped."
       ],
-      "icon": "f2d:artifact.v3s_early_master"
+      "icon": "f2d:artifact.v3s_early_master",
+      "params": {
+        "grade": 2
+      }
     },
     "V3S_THREE_OATH": {
       "axis": "tower",
@@ -662,44 +709,51 @@
         {
           "stat": "tower_limit",
           "kind": "set",
-          "value": 3
+          "value_param": "tower_limit"
         },
         {
           "stat": "damage",
           "kind": "more",
-          "value": 0.8
+          "value_param": "damage_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Üç Kule Yemini",
-        "En çok 3 kule; her biri × 1,8 hasar."
+        "En çok {tower_limit} kule. Her biri ×{damage_mult} hasar verir."
       ],
       "en": [
         "Oath of Three",
-        "At most 3 towers; each deals × 1.8."
+        "At most {tower_limit} towers. Each deals ×{damage_mult} damage."
       ],
-      "icon": "f2d:artifact.v3s_three_oath"
+      "icon": "f2d:artifact.v3s_three_oath",
+      "params": {
+        "tower_limit": 3,
+        "damage_mult": 1.8
+      }
     },
     "V3S_CROWD": {
       "axis": "tower",
       "hook": "crowd",
       "params": {
-        "growth": 1.08
+        "growth": 1.08,
+        "damage_mult": 0.85
       },
       "mods": [
         {
           "stat": "damage",
           "kind": "more",
-          "value": -0.15
+          "value_param": "damage_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Kalabalık Ordu",
-        "Kule fiyatı × 1,08 büyür; kuleler × 0,85 hasar."
+        "Gövde fiyatı her alımda ×{growth} büyür. Kuleler ×{damage_mult} hasar verir."
       ],
       "en": [
         "Crowded Army",
-        "Tower prices grow × 1.08; towers deal × 0.85."
+        "Body prices grow ×{growth} per buy. Towers deal ×{damage_mult} damage."
       ],
       "icon": "f2d:artifact.v3s_crowd"
     },
@@ -709,26 +763,31 @@
         {
           "stat": "threshold_reduce",
           "kind": "flat",
-          "value": 2
+          "value_param": "threshold_reduction"
         },
         {
           "stat": "status_duration",
           "kind": "more",
-          "value": 1.0,
           "filter": {
             "status": "cold"
-          }
+          },
+          "value_param": "cold_duration_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Buz Kalbi",
-        "Donma eşiği − 2; soğuk × 2 sürer."
+        "Soğuk ve Yük eşikleri en çok {threshold_reduction} düşer. Soğuk ×{cold_duration_mult} uzun sürer."
       ],
       "en": [
         "Ice Heart",
-        "Freeze threshold − 2; cold lasts twice as long."
+        "Cold and Charge thresholds fall by up to {threshold_reduction}. Cold lasts ×{cold_duration_mult} as long."
       ],
-      "icon": "f2d:artifact.v3s_ice_heart"
+      "icon": "f2d:artifact.v3s_ice_heart",
+      "params": {
+        "threshold_reduction": 2,
+        "cold_duration_mult": 2.0
+      }
     },
     "V3S_POISON_MASTER": {
       "axis": "tick",
@@ -736,30 +795,35 @@
         {
           "stat": "dot_max_stacks",
           "kind": "flat",
-          "value": 4,
           "filter": {
             "status": "poison"
-          }
+          },
+          "value_param": "extra_stacks"
         },
         {
           "stat": "damage",
           "kind": "more",
-          "value": -0.2,
           "filter": {
             "dot": true,
             "status": "poison"
-          }
+          },
+          "value_param": "damage_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Zehir Ustası",
-        "Zehir + 4 yığın; zehir tiki × 0,8."
+        "Zehir {extra_stacks} yığın fazla taşır. Zehir tikleri ×{damage_mult} hasar verir."
       ],
       "en": [
         "Poison Master",
-        "Poison + 4 stacks; poison ticks × 0.8."
+        "Poison holds {extra_stacks} more stacks. Poison ticks deal ×{damage_mult} damage."
       ],
-      "icon": "f2d:artifact.v3s_poison_master"
+      "icon": "f2d:artifact.v3s_poison_master",
+      "params": {
+        "extra_stacks": 4,
+        "damage_mult": 0.8
+      }
     },
     "V3S_STORM_SEED": {
       "axis": "chain",
@@ -767,19 +831,23 @@
         {
           "stat": "chain_bounces",
           "kind": "flat",
-          "value": 3
+          "value_param": "extra_bounces"
         }
       ],
       "hook": "storm_seed",
       "tr": [
         "Fırtına Tohumu",
-        "Elektrik + 3 sekme; sekme gücü kaybı × 1,2."
+        "Zincir ve gövde sekmeleri {extra_bounces} artar. Zincirin sekme başına güç kaybı ×{loss_mult}."
       ],
       "en": [
         "Storm Seed",
-        "Electric + 3 bounces; bounce power loss × 1.2."
+        "Chains and ricochets gain {extra_bounces} jumps. Chain power loss ×{loss_mult} per jump."
       ],
-      "icon": "f2d:artifact.v3s_storm_seed"
+      "icon": "f2d:artifact.v3s_storm_seed",
+      "params": {
+        "loss_mult": 1.2,
+        "extra_bounces": 3
+      }
     },
     "V3S_METEOR_CALLER": {
       "axis": "summon",
@@ -788,42 +856,49 @@
         {
           "stat": "attack_speed",
           "kind": "more",
-          "value": 0.25,
           "filter": {
             "rune": "meteor"
-          }
+          },
+          "value_param": "attack_speed_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Meteorcu",
-        "Her harita bir G2 meteor rünüyle başlar; meteor × 0,8 sürede düşer."
+        "Her haritada bir G{grade} Meteor rünü al. Meteor kuleleri ×{attack_speed_mult} hızla saldırır."
       ],
       "en": [
         "Meteor Caller",
-        "Each map starts with a G2 meteor rune; meteors fall every × 0.8."
+        "Get a G{grade} Meteor rune on each map. Meteor towers attack ×{attack_speed_mult} as fast."
       ],
-      "icon": "f2d:artifact.v3s_meteor_caller"
+      "icon": "f2d:artifact.v3s_meteor_caller",
+      "params": {
+        "grade": 2,
+        "attack_speed_mult": 1.25
+      }
     },
     "V3S_BLOOD_OATH": {
       "axis": "general",
       "hook": "blood_oath",
       "params": {
-        "castle_hp": 12
+        "castle_hp": 12,
+        "damage_mult": 1.3
       },
       "mods": [
         {
           "stat": "damage",
           "kind": "more",
-          "value": 0.3
+          "value_param": "damage_mult",
+          "value_base": 1
         }
       ],
       "tr": [
         "Kan Yemini",
-        "Kale 12 can; bütün hasar × 1,3."
+        "Kalenin temel canı {castle_hp}. Kule hasarı ×{damage_mult}."
       ],
       "en": [
         "Blood Oath",
-        "Castle 12 HP; all damage × 1.3."
+        "Castle base HP {castle_hp}. Tower damage ×{damage_mult}."
       ],
       "icon": "f2d:artifact.v3s_blood_oath"
     },
@@ -832,52 +907,66 @@
       "hook": "trader",
       "tr": [
         "Tüccar Dostu",
-        "Kaleye +1 tüccar yerleşebilir; ilk 3 tüccarı kaleye eklemek ücretsiz."
+        "Kale tüccar kapasitesi +{capacity}. İlk {free_recruits} yerleştirme ücretsiz."
       ],
       "en": [
         "Trader's Friend",
-        "+1 merchant can live in the castle; adding the first 3 merchants is free."
+        "Castle merchant capacity +{capacity}. The first {free_recruits} recruits are free."
       ],
-      "icon": "f2d:artifact.v3s_trader"
+      "icon": "f2d:artifact.v3s_trader",
+      "params": {
+        "capacity": 1,
+        "free_recruits": 3
+      }
     },
     "V3S_CRYSTAL_HEART": {
       "axis": "economy",
       "hook": "crystal_heart",
       "tr": [
         "Kristal Kalp",
-        "Her haritada bir ek mana kristali."
+        "Her haritada {extra_crystals} ek mana kristali."
       ],
       "en": [
         "Crystal Heart",
-        "One extra mana crystal on every map."
+        "{extra_crystals} extra mana crystal on each map."
       ],
-      "icon": "f2d:artifact.v3s_crystal_heart"
+      "icon": "f2d:artifact.v3s_crystal_heart",
+      "params": {
+        "extra_crystals": 1
+      }
     },
     "V3S_HEIGHTS": {
       "axis": "position",
       "hook": "heights",
       "tr": [
         "Yükseklerin Efendisi",
-        "Her haritada + 2 yükselti hücresi; yükseltide + 2 menzil."
+        "Her haritada {high_cells} ek yükselti karosu. Yükseltide menzil +{range_add}."
       ],
       "en": [
         "Lord of Heights",
-        "+ 2 high-ground cells per map; + 2 range on high ground."
+        "{high_cells} extra high-ground cells each map. Range +{range_add} on high ground."
       ],
-      "icon": "f2d:artifact.v3s_heights"
+      "icon": "f2d:artifact.v3s_heights",
+      "params": {
+        "high_cells": 2,
+        "range_add": 2
+      }
     },
     "V3S_SUPPORT_RING": {
       "axis": "support",
       "hook": "support_ring",
       "tr": [
         "Destek Çemberi",
-        "Destek gövdeleri taş tutmaz; en çok 2 destek."
+        "Destek gövdeleri taş tutmaz. En çok {support_limit} destek kulesi yerleştir."
       ],
       "en": [
         "Support Ring",
-        "Support bodies cost no stones; at most 2 supports."
+        "Support bodies cost no stones. Place at most {support_limit} supporter towers."
       ],
-      "icon": "f2d:artifact.v3s_support_ring"
+      "icon": "f2d:artifact.v3s_support_ring",
+      "params": {
+        "support_limit": 2
+      }
     },
     "V3S_ASH_RITE": {
       "axis": "tick",
@@ -887,11 +976,11 @@
       },
       "tr": [
         "Kül Ayini",
-        "Yanmayla ölen düşman + 2 mana."
+        "Yanmayla ölen düşmanlar +{mana} mana verir."
       ],
       "en": [
         "Ash Rite",
-        "Enemies killed by burn give + 2 mana."
+        "Burn kills give +{mana} mana."
       ],
       "icon": "f2d:artifact.v3s_ash_rite"
     },
@@ -900,13 +989,16 @@
       "hook": "deep_root",
       "tr": [
         "Derin Kök",
-        "Bu koşu aşı derinliği tavanın + 1 üstüne çıkar."
+        "Aşı derinliği sınırını {depth_add} aşabilir."
       ],
       "en": [
         "Deep Root",
-        "This run, graft depth goes 1 above your cap."
+        "Graft depth can exceed your limit by {depth_add}."
       ],
-      "icon": "f2d:artifact.v3s_deep_root"
+      "icon": "f2d:artifact.v3s_deep_root",
+      "params": {
+        "depth_add": 1
+      }
     }
   },
   "weights": {

@@ -13,6 +13,16 @@ const HILL_BUSHES: Array[String] = ["deco_bush_block_a", "deco_bush_block_b", "d
 static func generate(seed: int, w: int = 64, h: int = 64, apron: int = 6, structures_enabled: bool = true, modifiers: Dictionary = {}, map_index := 1) -> Dictionary:
 	if bool(modifiers.get("run_v3", false)):
 		var strip := StripGen.generate(seed, modifiers, map_index)
+		var request: Dictionary = modifiers.get("v3_map", {})
+		if int(request.get("gen", 1)) >= 3 and int(request.get("extra_mana_crystals", 0)) > 0:
+			# The legacy generator's receipt counts requested extras whenever any crystal exists.
+			# Compare with the same RNG input and no extra placement to derive the actual count.
+			var without_extra := modifiers.duplicate(true)
+			without_extra.v3_map.erase("extra_mana_crystals")
+			var base := StripGen.generate(seed, without_extra, map_index)
+			var count_crystal := func(el): return el.type == "mana_crystal"
+			strip.v3.extra_mana_crystals_applied = maxi(0, strip.v3.elements.filter(count_crystal).size()
+				- base.v3.elements.filter(count_crystal).size())
 		# run v3 (İP 3): the strip's camps and routes in road_net shape, so the roads director runs unchanged
 		strip["road_net"] = preload("res://scripts/world/strip_net.gd").build(strip, map_index, seed)
 		return strip

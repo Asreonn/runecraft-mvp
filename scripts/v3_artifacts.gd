@@ -58,7 +58,11 @@ static func rarity(id: String, fallback: String) -> String:
 static func mod_entries(ids: Array) -> Array:
 	var out: Array = []
 	for id in ids:
-		for m in entry(str(id)).get("mods", []):
+		var artifact := entry(str(id))
+		for mod: Dictionary in artifact.get("mods", []):
+			var m := mod.duplicate(false)
+			if m.has("value_param"):
+				m.value = float(artifact.params[m.value_param]) - float(m.get("value_base", 0.0))
 			out.append(m)
 	return out
 
@@ -79,21 +83,35 @@ static func param(id: String, key: String, fallback: float = 0.0) -> float:
 	return _p(id, key, fallback)
 
 
-## Direct-hit multiplier from target state / tower position (Kızgın Toprak, Kırılgan Buz, Kör Nişan, Topraklama,
-## Çıplak Hedef, Yüksek Burç, Rıhtım Ustası).
+## Combined multiplier for callers pricing a direct hit outside the damage pipeline.
 static func hit_mult(cb, e, ctx: Dictionary, element: String) -> float:
+	return damage_mult(cb, e, ctx) * direct_hit_mult(cb, e, element)
+
+
+## Hit-triggered effects are evaluated only on direct payloads.
+static func direct_hit_mult(cb, e, element: String) -> float:
 	var game = cb.game
 	var owned := _owned(game)
 	if owned.is_empty(): return 1.0
 	var m := 1.0
 	if "V3_BLIND_AIM" in owned and e.has("blind"): m *= _p("V3_BLIND_AIM", "mult", 1.25)
 	if "V3_GROUNDING" in owned and element == "electric" and e.has("wet"): m *= _p("V3_GROUNDING", "mult", 1.5)
-	if "V3_BARE_TARGET" in owned and float(e.effective_armor()) <= 0.001: m *= _p("V3_BARE_TARGET", "mult", 1.25)
-	if "V3_HOT_GROUND" in owned and _in_field(cb, e): m *= _p("V3_HOT_GROUND", "mult", 1.2)
 	if "V3_BRITTLE_ICE" in owned and (cb.game.now < float(e.frozen_until) or e.has("frozen")):
 		m *= _p("V3_BRITTLE_ICE", "mult", 2.0)
 		e.frozen_until = -1.0
 		e.st.erase(_status_key(e, "frozen"))          # the first hit shatters the freeze
+	return m
+
+
+## These modifiers describe all damage, including ticks, rupture and threshold bursts.
+static func damage_mult(cb, e, ctx: Dictionary) -> float:
+	var game = cb.game
+	var owned := _owned(game)
+	if owned.is_empty(): return 1.0
+	var m := 1.0
+	if "V3_BARE_TARGET" in owned and float(e.effective_armor()) <= 0.001: m *= _p("V3_BARE_TARGET", "mult", 1.25)
+	if "V3_HOT_GROUND" in owned and _in_field(cb, e): m *= _p("V3_HOT_GROUND", "mult", 1.2)
+	if not ("V3_HIGH_TOWER" in owned or "V3_DOCK_MASTER" in owned): return m
 	var t = cb.tower_owner(int(ctx.get("tower", -1)))
 	if t != null:
 		if "V3_HIGH_TOWER" in owned and (int(game.cell_level(t.cell)) > 0 or preload("res://scripts/v3_terrain.gd").on_high(game, t.cell)):
@@ -112,7 +130,7 @@ static func _status_key(e, s: String) -> String:
 static func _in_field(cb, e) -> bool:
 	var CF = preload("res://scripts/combat_fields.gd")
 	for f in cb.fields:
-		if f is Dictionary and not f.has("route_flow") and CF.inside_field(f, e):
+		if f is Dictionary and CF.inside_field(f, e):
 			return true
 	return false
 
@@ -186,7 +204,7 @@ static func start_stones(game) -> int:
 
 ## Extra graft depth allowed by V3S_DEEP_ROOT (+1 above cap).
 static func graft_depth_bonus(game) -> int:
-	return 1 if has(game, "V3S_DEEP_ROOT") else 0
+	return int(_p("V3S_DEEP_ROOT", "depth_add", 1.0)) if has(game, "V3S_DEEP_ROOT") else 0
 
 
 ## V3S_SUPPORT_RING: at most 2 supporter towers placed on the map.
@@ -202,7 +220,7 @@ static func support_cap_reached(game, body_id: String, target_tower = null) -> b
 	for t in game.towers:
 		if is_instance_valid(t) and t.role() == "supporter":
 			count += 1
-	return count >= 2
+	return count >= int(_p("V3S_SUPPORT_RING", "support_limit", 2.0))
 
 
 ## Extra beetles per hive from v3_hive_beetles_add + V3_QUEEN_BEE.
@@ -230,9 +248,9 @@ static func golem_hp_mult(game) -> float:
 ## Strip-map modifier patch: extra mana crystal (V3S_CRYSTAL_HEART) and +2 high-ground cells (V3S_HEIGHTS).
 static func patch_map_modifier(game, mod: Dictionary) -> Dictionary:
 	if has(game, "V3S_CRYSTAL_HEART"):
-		mod["extra_mana_crystals"] = int(mod.get("extra_mana_crystals", 0)) + 1
+		mod["extra_mana_crystals"] = int(mod.get("extra_mana_crystals", 0)) + int(_p("V3S_CRYSTAL_HEART", "extra_crystals", 1.0))
 	if has(game, "V3S_HEIGHTS"):
-		mod["extra_high_cells"] = int(mod.get("extra_high_cells", 0)) + 2
+		mod["extra_high_cells"] = int(mod.get("extra_high_cells", 0)) + int(_p("V3S_HEIGHTS", "high_cells", 2.0))
 	return mod
 
 
@@ -329,39 +347,53 @@ static func grant_meteor_caller(game) -> void:
 		return
 	if bool(game.artifacts.map_state.get("meteor_caller_given", false)):
 		return
-	if game.store.put({"rune": "meteor", "grade": 2, "grafts": {}}):
+	if game.store.put({"rune": "meteor", "grade": int(_p("V3S_METEOR_CALLER", "grade", 2.0)), "grafts": {}}):
 		game.artifacts.map_state["meteor_caller_given"] = true
 
 
-## V3S_CRYSTAL_HEART: add one extra mana_crystal to map.v3.elements if strip_gen did not already add it.
+## Fall back to unused buildable cells for crystals the strip generator could not place.
 static func ensure_extra_crystal(game) -> void:
-	if game == null or game.get("map") == null or not (game.map.get("v3") is Dictionary):
-		return
-	if game.get("artifacts") != null and bool(game.artifacts.map_state.get("crystal_heart_placed", false)):
+	if game == null or game.get("map") == null or not (game.map.get("v3") is Dictionary) or game.get("wb") == null:
 		return
 	var v3m: Dictionary = game.map.v3
-	if int(v3m.get("extra_mana_crystals_applied", 0)) > 0:
-		if game.get("artifacts") != null:
-			game.artifacts.map_state["crystal_heart_placed"] = true
+	var applied := maxi(0, int(v3m.get("extra_mana_crystals_applied", 0)))
+	var wanted := int(_p("V3S_CRYSTAL_HEART", "extra_crystals", 1.0))
+	if applied >= wanted:
 		return
 	var used := {}
 	for el in v3m.get("elements", []):
 		for c in el.get("cells", []):
 			used[Vector2i(c)] = true
-	var pick := Vector2i(9999, 9999)
-	if game.get("wb") != null and game.wb.get("buildable") is Dictionary:
-		for c in game.wb.buildable:
-			var cv := Vector2i(c)
-			if not used.has(cv):
-				pick = cv
-				break
-	if pick.x != 9999:
-		if not v3m.has("elements") or not (v3m.elements is Array):
+	var saved: Array = game.artifacts.map_state.get("crystal_heart_cells", [])
+	var candidates: Array = []
+	for coord in saved:
+		if coord is Array and coord.size() == 2:
+			candidates.append(Vector2i(int(coord[0]), int(coord[1])))
+	candidates.append_array(game.wb.buildable.keys())
+	var cells: Array = []
+	for pick: Vector2i in candidates:
+		if used.has(pick) or not game.wb.buildable.has(pick) or Vector2(pick - game.map.castle).length() <= 5.0:
+			continue
+		if not v3m.has("elements"):
 			v3m["elements"] = []
 		v3m.elements.append({"type": "mana_crystal", "cells": [pick]})
-		v3m["extra_mana_crystals_applied"] = 1
-		if game.get("artifacts") != null:
-			game.artifacts.map_state["crystal_heart_placed"] = true
+		used[pick] = true
+		game.map.buildable.erase(pick)
+		game.wb.buildable.erase(pick)
+		game.wb.buildable_all.erase(pick)
+		var foot := Vector2i(38, 38)
+		var prop := {"cell": pick, "id": "v3_mana_crystal", "rot": 0, "anchor": (Vector2i(50, 50) - foot) / 2,
+			"foot": foot, "level": int(game.cell_level(pick)), "large": true}
+		game.map.props.append(prop)
+		if game.wb.terrain != null and game.wb.terrain.ready_for_play:
+			game.wb.terrain._add_prop(prop)
+		cells.append([pick.x, pick.y])
+		applied += 1
+		if applied >= wanted:
+			break
+	v3m["extra_mana_crystals_applied"] = applied
+	if not cells.is_empty():
+		game.artifacts.map_state["crystal_heart_cells"] = cells
 
 
 ## V3S_HEIGHTS: add 2 extra high-ground cells to map.v3.terrain.high if strip_gen did not already add them.
@@ -371,7 +403,8 @@ static func ensure_extra_high_cells(game) -> void:
 	if game.get("artifacts") != null and bool(game.artifacts.map_state.get("heights_added", false)):
 		return
 	var v3m: Dictionary = game.map.v3
-	if int(v3m.get("extra_high_cells_applied", 0)) >= 2:
+	var high_cells := int(_p("V3S_HEIGHTS", "high_cells", 2.0))
+	if int(v3m.get("extra_high_cells_applied", 0)) >= high_cells:
 		if game.get("artifacts") != null:
 			game.artifacts.map_state["heights_added"] = true
 		return
@@ -381,7 +414,7 @@ static func ensure_extra_high_cells(game) -> void:
 			var cv := Vector2i(c)
 			if int(game.cell_level(cv)) == 0:
 				added.append(cv)
-				if added.size() >= 2:
+				if added.size() + int(v3m.get("extra_high_cells_applied", 0)) >= high_cells:
 					break
 	if not added.is_empty():
 		if not v3m.has("terrain") or not (v3m.terrain is Dictionary):
@@ -389,7 +422,7 @@ static func ensure_extra_high_cells(game) -> void:
 		if not v3m.terrain.has("high") or not (v3m.terrain.high is Array):
 			v3m.terrain["high"] = []
 		v3m.terrain.high.append(added)
-		v3m["extra_high_cells_applied"] = added.size()
+		v3m["extra_high_cells_applied"] = int(v3m.get("extra_high_cells_applied", 0)) + added.size()
 		if game.get("artifacts") != null:
 			game.artifacts.map_state["heights_added"] = true
 
@@ -427,10 +460,9 @@ static func drop_poison_trail(cb, e, v: Dictionary, event_budget = null) -> void
 		return
 	var r := _p("V3_POISON_TRAIL", "radius", 0.6)
 	var dur := _p("V3_POISON_TRAIL", "trail_s", 2.0)
-	var bm = cb.game.get("mods")
-	if bm != null:
-		r *= bm.value("field_radius", 1.0, {"rune": "poison", "kind": "poison_trail"})
-		dur *= bm.value("field_duration", 1.0, {"rune": "poison", "kind": "poison_trail"})
+	var factors := preload("res://scripts/combat_fields.gd").field_factors(cb, {"tower": v.tower}, "poison", "poison_trail")
+	r *= factors.x
+	dur *= factors.y
 	var parent_uid := str(v.op.get("uid", "poison"))
 	while parent_uid.ends_with(".v3_trail"):
 		parent_uid = parent_uid.left(parent_uid.length() - 9)
@@ -479,7 +511,7 @@ static func on_fire_hit_wet(cb, e, o: Dictionary, hit_amount: float, ctx: Dictio
 		if (n.tile_pos() - center).length() <= r:
 			cb.deal(n, hit_amount, "fire", sc)
 			if n.alive:
-				cb.apply_status(n, burn_op, sc, 1)
+				cb.apply_status(n, burn_op, sc, int(_p("V3_STEAM", "burn_stacks", 1.0)))
 
 
 ## FIRE_N1 (v3_burn_death_splash): burning death applies `stacks` burn within `radius_tiles`.
@@ -569,7 +601,7 @@ static func on_stone_hit(cb, e, o: Dictionary, hit_amount: float, ctx: Dictionar
 	var fctx := {"rune": "stone"}
 	if e.alive and bm.has_entry("v3_stone_hit_stun", fctx):
 		var sp: Dictionary = bm.entry_params("v3_stone_hit_stun", fctx)
-		var sd: float = cb.control_dur(e, float(sp.get("stun_s", 0.4)) * e.control_factor())
+		var sd: float = cb.stun_dur(e, float(sp.get("stun_s", 0.4)), o, ctx)
 		if sd > 0.0:
 			e.stun_until = maxf(e.stun_until, cb.game.now + sd)
 			if cb.game.get("vfx") != null: cb.game.vfx.stun(e)
@@ -609,11 +641,12 @@ static func on_water_hit(cb, e, o: Dictionary, ctx: Dictionary) -> void:
 		"params": {"status": "conductive", "dur": 3.0, "element": "water"}, "slots": {}}
 	if e.alive:
 		cb.apply_status(e, wet_op, ctx)
-	var r: float = 0.6 * float(bm.value("field_radius", 1.0, {"rune": "water", "kind": "conductive_trail"}))
-	var dur: float = 3.0 * float(bm.value("field_duration", 1.0, {"rune": "water", "kind": "conductive_trail"}))
+	var factors := preload("res://scripts/combat_fields.gd").field_factors(cb, ctx, "water", "conductive_trail")
+	var r := 0.6 * factors.x
+	var dur := 3.0 * factors.y
 	cb.add_field({"pos": e.tile_pos(), "r": r, "left": dur, "dur": dur, "native": [wet_op, cond_op], "subs": [],
 		"gen": int(ctx.gen), "kind": "conductive_trail", "element": "water", "tower": int(ctx.tower),
-		"expand": r, "next_tick": cb.game.now + 0.4, "tick_interval": 0.5, "artifact_child": true}, ctx.budget)
+		"expand": r, "vis_base_r": 0.6, "next_tick": cb.game.now + 0.4, "tick_interval": 0.5, "artifact_child": true}, ctx.budget)
 	cb.count("v3.water_flood_trail")
 
 
@@ -626,11 +659,33 @@ static func on_chain_hit(cb, n, p: Dictionary, ctx: Dictionary) -> void:
 	var dps := float(fire_grades.get(g, {}).get("burn_dps", 4.0))
 	var burn_op := {"family": "ApplyStatus", "uid": "v3s.flame_chain.burn", "rune": "fire", "grade": int(p.get("grade", 1)), "depth": 0,
 		"params": {"status": "burn", "element": "fire", "dps": dps, "dur": 3.0, "max_stacks": 3}, "slots": {}}
-	cb.apply_status(n, burn_op, ctx, 1)
+	cb.apply_status(n, burn_op, ctx, int(_p("V3S_FLAME_CHAIN", "burn_stacks", 1.0)))
 	cb.count("v3.flame_chain")
 
 
-## METEOR_N1 (v3_meteor_aftershock_ring): schedule a second ring 1 s after impact at x0.5 damage.
+## Meteor aim uses the same density ranking for native, grafted and Legion impacts.
+static func meteor_target(cb, fallback, pos: Vector2, candidates: Array = []):
+	var bm = cb.game.get("mods")
+	if bm == null or not bm.has_entry("v3_meteor_densest_target", {"rune": "meteor"}):
+		return fallback
+	var enemies: Array = cb.alive()
+	var best = null
+	var best_count := -1
+	var options := candidates if not candidates.is_empty() else enemies.filter(func(e): return e.tile_pos().distance_to(pos) <= 4.0)
+	for candidate in options:
+		var crowd := 0
+		for other in enemies:
+			if other.tile_pos().distance_to(candidate.tile_pos()) <= 1.2:
+				crowd += 1
+		if crowd > best_count:
+			best = candidate
+			best_count = crowd
+	if best != null:
+		cb.count("v3.meteor_densest_target")
+	return best if best != null else fallback
+
+
+## METEOR_N1: schedule the aftershock from the meteor's own compiled impact damage.
 static func on_meteor_impact(cb, at: Vector2, ops: Array, ctx: Dictionary, tower_id: int) -> void:
 	var bm = cb.game.get("mods") if cb.game != null else null
 	if bm == null or not bm.has_entry("v3_meteor_aftershock_ring", {"rune": "meteor"}):
@@ -638,13 +693,17 @@ static func on_meteor_impact(cb, at: Vector2, ops: Array, ctx: Dictionary, tower
 	var p: Dictionary = bm.entry_params("v3_meteor_aftershock_ring", {"rune": "meteor"})
 	var delay_s := float(p.get("delay_s", 1.0))
 	var mult := float(p.get("dmg_mult", 0.5))
-	var dmg := 17.0
+	var dmg := 0.0
 	var r := 1.0
 	for o in ops:
-		if str(o.get("family", "")) == "Damage" and int(o.get("depth", 0)) == 0:
-			dmg = float(o.params.amount)
-		elif str(o.get("family", "")) == "AreaImpact" and o.params.has("r"):
+		if str(o.get("rune", "")) != "meteor":
+			continue
+		if str(o.family) == "Damage":
+			dmg = maxf(dmg, float(o.params.amount) * cb.mods_damage(o, ctx, false))
+		elif str(o.family) == "AreaImpact" and o.params.has("r"):
 			r = float(o.params.r)
+	if dmg <= 0.0:
+		return
 	if bm.any("area_radius"):
 		r *= bm.value("area_radius", 1.0, {"rune": "meteor", "family": "Ring"})
 	var final_dmg := dmg * float(ctx.get("power", 1.0)) * mult
@@ -686,6 +745,19 @@ static func on_golem_step(cb, unit: Dictionary, pos: Vector2, tower_id: int, ste
 			cb.apply_status(e, slow_op, ctx)
 
 
+static func on_siege_hit(cb, e, ctx: Dictionary) -> void:
+	var owner = cb.tower_owner(int(ctx.tower))
+	if owner == null:
+		return
+	var config: Dictionary = cb.game.mods.entry_params("v3_siege_tremor_slow", {"body": str(owner.body_id)})
+	if config.is_empty():
+		return
+	var op := {"family": "ApplyStatus", "uid": "v3.siege_tremor", "slots": {},
+		"params": {"status": "slow", "pct": float(config.get("slow_pct", 0.3)), "dur": float(config.get("dur_s", 0.3))}}
+	cb.apply_status(e, op, ctx)
+	cb.count("v3.siege_tremor_slow")
+
+
 ## V3_HEAVY_HAMMER: every 3rd siege-body attack stuns enemies within 1 tile for 0.5 s.
 const SIEGE_BODIES := ["sentinel", "bell", "trapper", "resonance"]
 static func on_heavy_hammer(cb, t, e, ctx: Dictionary) -> void:
@@ -694,7 +766,8 @@ static func on_heavy_hammer(cb, t, e, ctx: Dictionary) -> void:
 	if bool(ctx.get("body_echo", false)) or bool(ctx.get("body_secondary", false)):
 		return
 	var every := maxi(1, int(_p("V3_HEAVY_HAMMER", "every", 3.0)))
-	if int(t.body_attacks) <= 0 or int(t.body_attacks) % every != 0:
+	var attack_number := int(ctx.get("body_attack_number", 0))
+	if attack_number <= 0 or attack_number % every != 0:
 		return
 	var stun_s := _p("V3_HEAVY_HAMMER", "stun_s", 0.5)
 	var r := _p("V3_HEAVY_HAMMER", "radius", 1.0)
@@ -704,7 +777,7 @@ static func on_heavy_hammer(cb, t, e, ctx: Dictionary) -> void:
 	cb.count("v3.heavy_hammer")
 	for n in cb.alive():
 		if (n.tile_pos() - center).length() <= r:
-			var sd: float = cb.control_dur(n, stun_s * n.control_factor())
+			var sd: float = cb.stun_dur(n, stun_s, {}, ctx)
 			if sd > 0.0:
 				n.stun_until = maxf(n.stun_until, cb.game.now + sd)
 				if cb.game.get("vfx") != null: cb.game.vfx.stun(n)

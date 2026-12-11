@@ -719,7 +719,7 @@ func effective_armor() -> float:
 	for s in ["poison", "burn", "bleed", "imprint"]:          # Corrosion rides on any DoT host (user 9 Dec 2026)
 		for pv in get_all(s):
 			if float(pv.get("left", 1.0)) > 0.0:
-				var ps := maxf(per_stack if s == "poison" else 0.0, float(pv.get("acid_shred", 0.0)))   # = rules/python/sim.py
+				var ps := (per_stack if s == "poison" else 0.0) + float(pv.get("acid_shred", 0.0))   # = rules/python/sim.py
 				if ps > 0.0:
 					acid += float(int(pv.get("stacks", 0))) * ps
 	return clampf(armor + _strongest_status_value("armor_up") - maxf(reduction, sup_armor) - acid, 0.0, armor_cap)

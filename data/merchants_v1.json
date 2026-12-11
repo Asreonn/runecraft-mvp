@@ -2,14 +2,11 @@
   "version": 1,
   "provisional": true,
   "recruitment": {
-    "rule": "paid_join",
     "stones": 48
   },
-  "consignment_stone_budget": "legacy_visit",
   "archetypes": {
     "castle": {
       "name_key": "merchant_castle",
-      "icon": "icon_shop",
       "enabled": false,
       "product_mix": {
         "pack": 4
@@ -37,7 +34,6 @@
     },
     "tower_smith": {
       "name_key": "merchant_tower_smith",
-      "icon": "icon_cl_siege",
       "enabled": true,
       "product_mix": {
         "pack": 4,
@@ -66,7 +62,6 @@
     },
     "runesmith": {
       "name_key": "merchant_runesmith",
-      "icon": "icon_mana",
       "enabled": true,
       "product_mix": {
         "pack": 4,
@@ -95,7 +90,6 @@
     },
     "charm_seller": {
       "name_key": "merchant_charm_seller",
-      "icon": "icon_shop",
       "enabled": true,
       "product_mix": {
         "pack": 4,
@@ -126,7 +120,6 @@
     },
     "pack_trader": {
       "name_key": "merchant_pack_trader",
-      "icon": "icon_pk_tower_any",
       "enabled": true,
       "product_mix": {
         "pack": 4,
@@ -159,7 +152,6 @@
     },
     "artifact_keeper": {
       "name_key": "merchant_artifact_keeper",
-      "icon": "icon_pa_harvest",
       "enabled": true,
       "product_mix": {
         "artifact": 1
@@ -182,7 +174,6 @@
       "pack_kinds": "all",
       "requires_artifacts": true,
       "spawn_chance": 0.06,
-      "recruitable": false,
       "prices": {
         "epic": 150,
         "legendary": 300

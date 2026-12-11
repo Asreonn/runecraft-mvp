@@ -87,7 +87,7 @@ func _clear_arts(g, ids: Array) -> void:
 
 
 func run(g, t) -> void:
-	# ---- 0. Catalogue hygiene: zero pending artifacts, all 54 v3_* stats present ----
+	# ---- 0. Catalogue hygiene and the shared pierce entry ----
 	t.context = "v3_stats/catalogue"
 	var pending: Array = []
 	for grp in ["keep", "new", "start"]:
@@ -103,7 +103,8 @@ func run(g, t) -> void:
 			var st := str(eff.get("stat", ""))
 			if st.begins_with("v3_"):
 				all_v3_stats[st] = true
-	t.check(all_v3_stats.size() == 54, "faith_tree_v1.json defines 54 v3_* stats", str(all_v3_stats.size()))
+	t.check(all_v3_stats.size() == 53 and not all_v3_stats.has("v3_rune_pierce_targets"),
+		"faith_tree_v1.json uses the unified body_targets stat for pierce", str(all_v3_stats.size()))
 
 	# Setup Run v3 mode on a fresh memory account
 	g.account = Account.memory()
@@ -469,7 +470,7 @@ func run(g, t) -> void:
 	lp_c1["dir"] = dir_v
 	g.combat.run_event(g.rl.compile_recipe("light3").ops, es[0], es[0].tile_pos(), lp_c1)
 	var pr1: float = V.stat(g, "prop.Pierce.hit")
-	t.check(pr0 == 1.0 and pr1 == 3.0, "v3_rune_pierce_targets adds pierce targets", "%.0f -> %.0f" % [pr0, pr1])
+	t.check(pr0 == 1.0 and pr1 == 3.0, "body_targets adds pierce targets to the rune", "%.0f -> %.0f" % [pr0, pr1])
 
 	V.reset(g)
 	es = V.enemies(g, 6, s_near, 0.35, 1e6)
@@ -573,7 +574,19 @@ func run(g, t) -> void:
 	t.check(ghp1 > ghp0, "v3_golem_hp increases golem max HP", "%.1f -> %.1f" % [ghp0, ghp1])
 	t.check(V.stat(g, "v3.golem_block_path") > 0.0 and is_equal_approx(es[0].s, s_block0),
 		"v3_golem_block_path blocks enemy movement", "stat=%.0f s=%.3f->%.3f" % [V.stat(g, "v3.golem_block_path"), s_block0, es[0].s])
-	t.check(V.stat(g, "v3.golem_quake_step") > 0.0, "v3_golem_quake_step slows nearby enemies on every 3rd step", str(V.stat(g, "v3.golem_quake_step")))
+	var quake_before := V.stat(g, "v3.golem_quake_step")
+	tw.entity.pos = es[0].global_position
+	tw.entity.target = es[0]
+	tw.entity["v3_walk_acc"] = 0.0
+	tw.entity["v3_quake_steps"] = 0
+	for _i in 4:
+		tw.entity.cd = 0.0
+		tw._golem(0.01)
+	t.check(V.stat(g, "v3.golem_quake_step") == quake_before, "v3_golem_quake_step ignores stationary punches")
+	tw.entity.pos = es[0].global_position + Vector3(7.0, 0, 0)
+	for _i in 65:
+		tw._golem(0.05)
+	t.check(V.stat(g, "v3.golem_quake_step") > quake_before, "v3_golem_quake_step fires after three tiles actually walked")
 	tw.cleanup()
 
 	# Hive: v3_hive_beetles_add (HIVE_K2), v3_hive_swarm_focus (HIVE_N1), v3_hive_giant_beetle (HIVE_KEY)

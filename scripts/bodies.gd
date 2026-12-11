@@ -280,8 +280,11 @@ static func attack(t, target, echo: bool, power := 1.0) -> void:
 			var f := float(value(bid, "falloff", G, 0.7))
 			var bm_b = t.game.get("mods") if t.game != null else null
 			var n_bounces := int(value(bid, "bounces", G, 1)) + _extra_targets(t, m, target)
-			if bm_b != null and bm_b.any("v3_chain_bounces_mult"):
-				n_bounces = maxi(1, roundi(bm_b.value("v3_chain_bounces_mult", float(n_bounces))))
+			if bm_b != null:
+				var tags := _target_tags(t, m)
+				n_bounces += int(bm_b.flat("chain_bounces", tags))
+				n_bounces = maxi(1, roundi(bm_b.value("v3_chain_bounces_mult", float(n_bounces), tags)))
+				f = bm_b.value("v3_chain_hop_power", f, tags)
 			var cp_b: float = float(bm_b.value("v3_chain_pierce_power", 1.0)) if bm_b != null and bm_b.any("v3_chain_pierce_power") else 1.0
 			for k in n_bounces:
 				var nxt = _nearest(t, from, float(value(bid, "range", G, 1.8)), hit)
@@ -328,7 +331,17 @@ static func _extra_targets(t, mech: String, target = null) -> int:
 	var sup := int(t.game.combat.support.body_extra(t.tid, mech, target)) if t.game != null and t.game.combat != null and t.game.combat.get("support") != null else 0
 	if sup != 0:
 		t.game.combat.count("support.body_extra.%s" % mech)
-	return (int(bm.flat("body_targets", {"mechanic": mech})) if bm != null else 0) + sup      # + supporter extension (+1 bounce…)
+	if bm == null:
+		return sup
+	var tags := _target_tags(t, mech)
+	var extra := int(bm.flat("body_targets", tags))
+	if mech == "pierce":
+		extra += int(bm.flat("v3_rune_pierce_targets", tags))
+	return extra + sup
+
+
+static func _target_tags(t, mech: String) -> Dictionary:
+	return {"mechanic": mech, "body": str(t.body_id), "rune": str(t.rune.get("rune", t.rune.get("id", ""))) if t.rune is Dictionary else "", "element": _el(t)}
 
 
 ## Deliver one hit: the projectile/beam flight (shared VFX), then the body payload + the rune event on arrival.
@@ -350,6 +363,7 @@ static func _hit(t, e, power: float, echo: bool, secondary := false) -> void:
 		power *= float(custom_mult.call(t, e, power, echo))
 	var ctx: Dictionary = t.root_ctx()
 	ctx.power = float(ctx.power) * power
+	ctx["body_attack_number"] = int(t.body_attacks)
 	if echo:
 		ctx["body_echo"] = true
 	if secondary and m != "traps":
@@ -424,11 +438,7 @@ static func _on_hit_effects(t, e, ctx: Dictionary) -> void:
 			var custom_hit: Callable = custom_mechanics.get(m, {}).get("on_hit", Callable())
 			if custom_hit.is_valid():
 				custom_hit.call(t, e, ctx)
-	var bm_s = t.game.get("mods") if t.game != null else null
-	if e.alive and bm_s != null and bm_s.has_entry("v3_siege_tremor_slow", {"body": bid}):
-		var dur_s := float(bm_s.entry_params("v3_siege_tremor_slow", {"body": bid}).get("dur_s", 0.3))
-		cb.apply_status(e, _status_op("slow", {"pct": 0.3, "dur": dur_s}, "v3.siege_tremor"), ctx)
-		cb.count("v3.siege_tremor_slow")
+
 
 
 static func _status_op(status: String, params: Dictionary, uid: String) -> Dictionary:

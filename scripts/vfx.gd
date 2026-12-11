@@ -236,10 +236,6 @@ func portal_pair(a: Vector3, b: Vector3, dur: float) -> int:
 	return enemy_fx.portal_pair(a, b, dur)
 
 
-func portal_close(id: int) -> void:
-	enemy_fx.portal_close(id)
-
-
 func portal_jump(e: Node3D, a: Vector3, b: Vector3) -> void:
 	enemy_fx.portal_jump(e, a, b)
 
@@ -1055,7 +1051,7 @@ func shard(from: Vector3, target, i: int, el := "ice", to := Vector3.ZERO) -> vo
 		"lob": 0.6, "cb": Callable(), "trail": [], "c": c, "hot": col(el, "hot"), "el": el, "spin": true, "style": e2, "wake_acc": 0.0, "kind": "shard", "soft_hit": true})
 
 
-func meteor(at: Vector3, delay: float, cb: Callable, el := "impact") -> void:
+func meteor(at: Vector3, delay: float, cb: Callable, el := "impact", radius := 0.45) -> void:
 	var trail: Dictionary = Styles.data().get("movers", {}).get("meteor", {})
 	var rock := GLB.instance(summon_variant("summons/meteor_rock_v2.glb", el))
 	rock.scale = Vector3.ONE * 0.8 * CONTACT_SCALE * 0.5 * SUMMON_VIEW_SCALE * METEOR_VIEW_SCALE
@@ -1075,23 +1071,23 @@ func meteor(at: Vector3, delay: float, cb: Callable, el := "impact") -> void:
 		"trail_style": str(trail.get("trail_style", "fire")) if el == "impact" else _el(el), "trail_length": float(trail.get("trail_length", TRAIL_LENGTH)),
 		"trail_width": float(trail.get("trail_width", 0.25 * CONTACT_SCALE))})
 	if kit != null and kit.cosmetics:
-		# Landing telegraph: the meteor strikes the enemy nearest its cell centre within 0.45 tiles (0.9 world units).
+		# Landing telegraph: match the landing footprint in world units.
 		var tg: Dictionary = Styles.element(_el(el)).get("telegraph", {})
 		var c := Styles.color(_el(el), str(tg.get("color", "core")))
 		var gp := Vector3(at.x, kit.ground_y(at), at.z)
 		if tg.has("body"):
 			# VFX critic r12: opaque deep-magenta disc under the additive leading ring (white only as the thin ring)
 			var cdisc := Styles.color(_el(el), str(tg.body))
-			kit.ground_soft.decal(kit.time, gp, 0.0, 1.8, maxf(delay, 0.05), 10 + Kit.GROUND_ADD.telegraph, kit.rng.randf(), Color(cdisc.r, cdisc.g, cdisc.b, float(tg.get("alpha", 0.85))))
-		kit.ground.decal(kit.time, gp, 0.0, 1.8, maxf(delay, 0.05), Kit.GROUND_ADD.telegraph, kit.rng.randf(), Color(c.r, c.g, c.b, float(tg.get("hdr", 1.2))))
+			kit.ground_soft.decal(kit.time, gp, 0.0, radius * 4.0, maxf(delay, 0.05), 10 + Kit.GROUND_ADD.telegraph, kit.rng.randf(), Color(cdisc.r, cdisc.g, cdisc.b, float(tg.get("alpha", 0.85))))
+		kit.ground.decal(kit.time, gp, 0.0, radius * 4.0, maxf(delay, 0.05), Kit.GROUND_ADD.telegraph, kit.rng.randf(), Color(c.r, c.g, c.b, float(tg.get("hdr", 1.2))))
 
 
-func mini_meteor(at: Vector3, el := "impact") -> void:
+func mini_meteor(at: Vector3, el := "impact", radius := 0.45) -> void:
 	if kit != null and kit.cosmetics:
-		kit.play(Styles.layers(_el(el), "area"), Vector3(at.x, kit.ground_y(at), at.z), _el(el), {"mode": "area", "R": 0.45, "intensity": 0.7})
+		kit.play(Styles.layers(_el(el), "area"), Vector3(at.x, kit.ground_y(at), at.z), _el(el), {"mode": "area", "R": radius, "intensity": 0.7})
 	elif kit == null:
 		enemy_particles(at + Vector3(0, 0.3 * CONTACT_SCALE, 0), col(el, "hot"), col(el), 10, 2.4, 0.09, 0.45)
-		flash(at, col(el), 0.45, 0.35)
+		flash(at, col(el), radius, 0.35)
 
 
 func _summon_el(rel: String, element := "") -> String:
@@ -1414,10 +1410,12 @@ func field_start(f: Dictionary) -> void:
 	blob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	blob.rotation.y = float(int(f.fid) % 4) * PI * 0.5
 	root.add_child(blob)
-	root.scale = Vector3(0.3, 1, 0.3)
+	var base_r := maxf(0.1, float(f.get("vis_base_r", f.get("base_r", f.get("r", 0.5)))))
+	var initial_scale := clampf(float(f.get("r", base_r)) / base_r, 0.25, 4.0)
+	root.scale = Vector3(0.3 * initial_scale, 1, 0.3 * initial_scale)
 	add_child(root)
 	var pop_tw := create_tween()
-	pop_tw.tween_property(root, "scale", Vector3.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	pop_tw.tween_property(root, "scale", Vector3(initial_scale, 1, initial_scale), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	# R13: a single pooled mesh of separated tapered flames persists for the whole
 	# fire/ash-crown lifetime. No late atlas frame can turn it back into flat paint.
 	var extra_mats: Array = []
@@ -1446,8 +1444,7 @@ func field_start(f: Dictionary) -> void:
 			bubble.set_meta("field_card", true)
 	# vis_base_r = the field's radius before radius modifiers (combat_fields.make_field): the blob then shows the
 	# area/field radius bonus too (effect audit 11 Dec 2026, AXIS_AREA_E1 / XUT20: hitbox grew, disc stayed 1 tile).
-	var base_r := maxf(0.1, float(f.get("vis_base_r", f.get("base_r", f.get("r", 0.5)))))
-	field_nodes[int(f.fid)] = {"node": root, "mat": m, "f": f, "extra_mats": extra_mats, "base_r": base_r, "last_grow": 1.0, "pop_tween": pop_tw}
+	field_nodes[int(f.fid)] = {"node": root, "mat": m, "f": f, "extra_mats": extra_mats, "base_r": base_r, "last_grow": initial_scale, "pop_tween": pop_tw}
 	if kit != null and kit.cosmetics:
 		kit.play(Styles.event("field_" + str(f.kind)), root.position, element, {"mode": "world"})     # toon flipbook opener per field kind
 		field_tick_fx(f)                                                                             # v3 ability look at once
@@ -1616,35 +1613,8 @@ func _route_field_start(f: Dictionary) -> void:
 	mat.set_shader_parameter("field_mode", 3 if str(f.route_flow.mode) == "converge" else 2)
 	mat.set_shader_parameter("flow_direction", -1.0)
 	mat.set_shader_parameter("seed", float(int(f.fid) % 97) * 0.731)
-	var end: float = curve.get_baked_length() * 0.5
-	var lo := maxf(0.0, float(f.anchor_s) - float(f.route_radius))
-	var hi := minf(end, float(f.anchor_s) + float(f.route_radius))
-	mat.set_shader_parameter("flow_anchor", (float(f.anchor_s) - lo) / maxf(hi - lo, 0.001))
-	var count := maxi(1, ceili((hi - lo) / 0.15))
-	var vertices := PackedVector3Array()
-	var uvs := PackedVector2Array()
-	var indices := PackedInt32Array()
-	for i in range(count + 1):
-		var s := lerpf(lo, hi, float(i) / float(count))
-		var at: Vector3 = game.path_point(s, curve) + Vector3(0, 0.05, 0)
-		var tangent: Vector3 = game.path_point(minf(end, s + 0.04), curve) - game.path_point(maxf(0.0, s - 0.04), curve)
-		var side := Vector3(-tangent.z, 0, tangent.x).normalized() * 0.7
-		vertices.append(at - side - root.position)
-		vertices.append(at + side - root.position)
-		uvs.append(Vector2(float(i) / float(count), 0))
-		uvs.append(Vector2(float(i) / float(count), 1))
-		if i > 0:
-			var k := i * 2
-			indices.append_array(PackedInt32Array([k - 2, k, k - 1, k - 1, k, k + 1]))
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
-	arrays[Mesh.ARRAY_TEX_UV] = uvs
-	arrays[Mesh.ARRAY_INDEX] = indices
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var strip := MeshInstance3D.new()
-	strip.mesh = mesh
+	strip.mesh = _route_field_mesh(f, curve, root.position, mat)
 	strip.material_override = mat
 	strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(strip)
@@ -1672,11 +1642,42 @@ func _route_field_start(f: Dictionary) -> void:
 		funnel.name = "VortexFunnel"
 		funnel.scale = Vector3(1.0, 1.3, 1.0)
 		funnel.set_meta("field_card", true)
-	field_nodes[int(f.fid)] = {"node": root, "mat": mat, "f": f, "flow": {"acc": 0.45}, "extra_mats": extra_mats}
+	field_nodes[int(f.fid)] = {"node": root, "mat": mat, "f": f, "flow": {"acc": 0.45}, "extra_mats": extra_mats, "route_mesh": strip, "route_mesh_radius": float(f.route_radius)}
 	if str(f.route_flow.mode) == "converge":
 		event("tornado", root.position, el)
 	else:
 		event("field_route_current", root.position, el)
+
+
+func _route_field_mesh(f: Dictionary, curve: Curve3D, origin: Vector3, mat: ShaderMaterial) -> ArrayMesh:
+	var end: float = curve.get_baked_length() * 0.5
+	var lo := maxf(0.0, float(f.anchor_s) - float(f.route_radius))
+	var hi := minf(end, float(f.anchor_s) + float(f.route_radius))
+	mat.set_shader_parameter("flow_anchor", (float(f.anchor_s) - lo) / maxf(hi - lo, 0.001))
+	var count := maxi(1, ceili((hi - lo) / 0.15))
+	var vertices := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for i in range(count + 1):
+		var s := lerpf(lo, hi, float(i) / float(count))
+		var at: Vector3 = game.path_point(s, curve) + Vector3(0, 0.05, 0)
+		var tangent: Vector3 = game.path_point(minf(end, s + 0.04), curve) - game.path_point(maxf(0.0, s - 0.04), curve)
+		var side := Vector3(-tangent.z, 0, tangent.x).normalized() * 0.7
+		vertices.append(at - side - origin)
+		vertices.append(at + side - origin)
+		uvs.append(Vector2(float(i) / float(count), 0))
+		uvs.append(Vector2(float(i) / float(count), 1))
+		if i > 0:
+			var k := i * 2
+			indices.append_array(PackedInt32Array([k - 2, k, k - 1, k - 1, k, k + 1]))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
 
 
 ## One interior pulse of a route field: flow cards on the kit clock, inside the true band.
@@ -1918,7 +1919,15 @@ func _process_inner(dt: float) -> void:
 		(fn.mat as ShaderMaterial).set_shader_parameter("sim_time", game.now if bool(fn.get("strip", false)) else (float(f.dur) - float(f.left)))
 		if bool(fn.get("strip", false)):
 			_rebuild_strip_mesh(fn)
-		elif not f.has("route_flow") and f.has("r"):
+		elif f.has("route_flow"):
+			var radius := float(f.route_radius)
+			if not is_equal_approx(radius, float(fn.route_mesh_radius)):
+				var curve: Curve3D = f.get("route_curve")
+				if curve == null: curve = game.wb.curve
+				var band: MeshInstance3D = fn.route_mesh
+				band.mesh = _route_field_mesh(f, curve, (fn.node as Node3D).position, fn.mat)
+				fn.route_mesh_radius = radius
+		elif f.has("r"):
 			var br := maxf(0.1, float(f.get("vis_base_r", f.get("base_r", fn.get("base_r", float(f.r))))))
 			var gr := clampf(float(f.r) / br, 0.25, 4.0)
 			if absf(gr - float(fn.get("last_grow", 1.0))) > 0.005:

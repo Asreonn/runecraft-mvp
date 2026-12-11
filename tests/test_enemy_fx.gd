@@ -20,7 +20,7 @@ func run(g, t) -> void:
 	var pos: Vector3 = enemy.global_position
 
 	t.check(t.require_api(v, ["enemy_aura", "enemy_aura_stop", "aura_mark", "zone", "portal_pair",
-		"portal_close", "portal_jump", "tower_stop", "tower_slow", "cast_pose", "raise",
+		"portal_jump", "tower_stop", "tower_slow", "cast_pose", "raise",
 		"split_burst", "first_hit_curl"], "enemy VFX facade"), "all Enemy V3 facade methods exist")
 	t.check(Styles.data().get("enemy_fx", {}).size() >= 14, "enemy effects have a dedicated data style block")
 	t.check(v.enemy_aura(enemy, "blessed", 2.0), "blessed aura starts")
@@ -51,12 +51,11 @@ func run(g, t) -> void:
 	var portal_id := v.portal_pair(pos, pos + Vector3(2.0, 0.0, 0.0), 0.8)
 	t.check(portal_id > 0 and int(v.enemy_fx.stats().portals) == 1, "portal pair returns an active id")
 	v.portal_jump(enemy, pos, pos + Vector3(2.0, 0.0, 0.0))
-	v.portal_close(portal_id)
-	t.check(int(v.enemy_fx.stats().portals) == 0, "portal close releases both doorway rings")
 	var expiring_portal := v.portal_pair(pos, pos + Vector3(2.0, 0.0, 0.0), 0.2)
 	t.check(expiring_portal > 0, "portal duration is accepted")
+	var open_before: int = int(v.enemy_fx.stats().portals)   # the 0.8 s pair above is still open
 	_advance(v, 0.25)
-	t.check(int(v.enemy_fx.stats().portals) == 0, "portal pair expires on the VFX clock")
+	t.check(int(v.enemy_fx.stats().portals) == open_before - 1, "portal pair expires on the VFX clock")
 
 	t.check(v.tower_stop(tower, 0.3), "tower stop snaps on a clock face")
 	t.check(int(v.enemy_fx.stats().tower_stops) == 1, "clock visuals stay active for the stop duration")
@@ -92,7 +91,6 @@ func run(g, t) -> void:
 		v.zone(pos, "oil", 1.5, 0.4)
 		var id := v.portal_pair(pos, pos + Vector3(1.5, 0.0, 0.0), 0.3)
 		v.portal_jump(enemy, pos, pos + Vector3(1.5, 0.0, 0.0))
-		v.portal_close(id)
 		v.tower_stop(tower, 0.2)
 		v.tower_slow(tower, true)
 		v.tower_slow(tower, false)

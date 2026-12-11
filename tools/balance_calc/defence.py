@@ -161,7 +161,7 @@ def effect_examples():
         "high_tower_hit_mult_on_high_ground": new["V3_HIGH_TOWER"]["params"]["mult"],
         "castle_hp": M.RUN["run"]["castle_hp"],
         "blood_oath_castle_hp": oath["params"]["castle_hp"],
-        "blood_oath_damage_mult": 1 + next(mod["value"] for mod in oath["mods"] if mod["stat"] == "damage"),
+        "blood_oath_damage_mult": oath["params"]["damage_mult"],
         "stone_giant_golem_hp_mult": new["V3_STONE_GIANT"]["params"]["hp_mult"],
     }
 

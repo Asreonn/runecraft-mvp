@@ -433,7 +433,8 @@ func update_wave(shown_wave: int, lost: bool) -> void:
 		var first := str(g.events.pending()[0]) if waiting else ""
 		if waiting and first != _letter_id:          # a new letter: title + slide in from the left edge
 			var v: Dictionary = g.events.view(first)
-			event_letter.text = "%s — %s" % [T.t("ev3_letter"), str(v.get("title", ""))]
+			event_letter.text = T.t("ev3_letter")
+			event_letter.tooltip_text = str(v.get("title", ""))
 			event_letter.position.x = -LETTER_W
 			event_letter.create_tween().tween_property(event_letter, "position:x", LETTER_X, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		_letter_id = first
@@ -582,10 +583,10 @@ func enemy_tip(kind: String) -> String:
 	if float(st.shield) > 0.0:
 		row.append("%s %s" % [T.t("inspect_l_shield"), RU.fmt_dec(float(st.shield), 0)])
 	if float(st.armor) > 0.0:
-		row.append("%s %%%s" % [T.t("inspect_l_armor"), RU.fmt_dec(float(st.armor) * 100.0, 0)])
+		row.append(T.t("inspect_armor", {"n": RU.fmt_dec(float(st.armor) * 100.0, 0)}))
 	row.append("%s %s" % [T.t("inspect_l_speed"), RU.fmt_dec(float(st.speed), 1)])
 	if float(st.control_resist) > 0.0:
-		row.append("%s %%%s" % [T.t("inspect_l_resist"), RU.fmt_dec(float(st.control_resist) * 100.0, 0)])
+		row.append(T.t("inspect_resist", {"n": RU.fmt_dec(float(st.control_resist) * 100.0, 0)}))
 	out += "\n[color=#%s]%s[/color]" % [muted, "  ·  ".join(row)]
 	out += "\n\n" + str(info.desc)
 	return out

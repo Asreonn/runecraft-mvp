@@ -155,9 +155,6 @@ def area_impact_v4(w, p, P, carry, target, pos, ctx, deferred, visited, natives,
     stagger_dur = float(P.get("stagger_dur", 0.0))
     max_targets = int(P.get("max_targets", 0))
     r = float(P["r"])
-    bm = getattr(w, "mods", None)
-    if bm is not None and bm.any("area_radius"):
-        r = bm.value("area_radius", r, {"rune": str(getattr(p, "rune", "")), "element": el})
     c = w.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.get("frac", 0.6)) * scale)
     area_carry = carry if float(P.get("frac", 0.0)) > 0.0 or P.get("carry_status", False) else []
     candidates = [e for e in w.alive() if abs(e.x - pos) <= r
@@ -178,7 +175,7 @@ def area_impact_v4(w, p, P, carry, target, pos, ctx, deferred, visited, natives,
             _count(w, "prop.AreaImpact.hit")
             _deliver_hit(w, deferred, p, "area", area_carry, subs, natives, e, c, ctx)
         if stagger_dur > 0.0 and _is_alive(e):
-            sd = w.control_dur(e, stagger_dur * e.control_factor())
+            sd = w.stun_dur(e, stagger_dur, p, ctx)
             if sd > 0.0:
                 e.stun_until = max(e.stun_until, w.t + sd)
                 _count(w, "stun.ground_slam")
@@ -203,8 +200,9 @@ def pierce_v4(w, p, P, carry, target, pos, ctx, deferred, visited, natives, scal
     bm = getattr(w, "mods", None)
     rune_id = str(getattr(p, "rune", ""))
     max_n = int(P.get("n", 1))
-    if bm is not None and bm.any("v3_rune_pierce_targets"):
-        max_n = int(bm.value("v3_rune_pierce_targets", float(max_n), {"rune": rune_id, "element": el}))
+    if bm is not None:
+        tags = {"rune": rune_id, "element": el, "mechanic": "pierce"}
+        max_n += int(bm.flat("body_targets", tags) + bm.flat("v3_rune_pierce_targets", tags))
     if bm is not None and rune_id == "light" and bm.has_entry("v3_light_infinite_pierce", {"rune": "light"}):
         max_n = 999
     pierce_pow = float(P.get("power", 1.0))

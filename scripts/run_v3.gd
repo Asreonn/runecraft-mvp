@@ -21,8 +21,11 @@ static func active(game) -> bool:
 	return game != null and game.get("campaign") != null and enabled(game.campaign.run)
 
 
-static func enabled(run: Dictionary) -> bool:
-	return bool(run.get("modifiers", {}).get("run_v3", false))
+static func enabled(run) -> bool:
+	if not run is Dictionary:
+		return false
+	var mods = run.get("modifiers")
+	return mods is Dictionary and bool(mods.get("run_v3", false))
 
 
 static func map_count() -> int:

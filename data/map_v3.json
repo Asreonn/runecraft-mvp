@@ -103,6 +103,12 @@
     },
     "min_spacing": 2,
     "types": {
+      "ash_ground": {
+        "cells": 4,
+        "adjacent_tiles": 1.0,
+        "field_duration_mult": 1.5,
+        "models": ["vol_ash_mound", "vol_cinder_a", "vol_cinder_b"]
+      },
       "rune_spring": {
         "cells": 1,
         "build_on": false,

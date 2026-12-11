@@ -192,7 +192,7 @@ class CombatStatuses:
         p = v["op"].params
         v["int"] = 1
         self.stats["rupture"] = self.stats.get("rupture", 0) + 1
-        self.deal(e, float(p.get("rupture", 0.0)) * self.pressure_hit(v["op"], ctx), str(v.get("element", "blood")), ctx)
+        self.deal(e, float(p.get("rupture", 0.0)) * self.pressure_hit(v["op"], ctx) * self.mods_damage(v["op"], ctx, True), str(v.get("element", "blood")), ctx)
         rs = v["op"].slots.get("rupture", [])
         if rs and e.alive:
             self.run_event(rs, e, e.x, self.child_ctx(ctx, ctx.gen, 1.0))
@@ -222,10 +222,7 @@ class CombatStatuses:
         bm = getattr(self, "mods", None)
         if s == "burn" and bm is not None and bm.has_entry("v3_burn_single_stack", {"status": "burn"}):
             max_st = 1
-        acid_shred = 0.0
-        if s == "poison" and bm is not None and bm.any("v3_poison_acid_shred"):
-            acid_shred = float(bm.flat("v3_poison_acid_shred", {"status": "poison"}))
-        acid_shred = max(acid_shred, float(p.get("acid_shred", 0.0) or 0.0))   # Corrosion (poison G3) on any DoT host
+        acid_shred = float(p.get("acid_shred", 0.0) or 0.0)
         add = max(1, stacks)
         sm = crit.stack_mult(self, o, ctx) if getattr(self, "crit_on", False) else 1.0      # ST3 this application's crit
         if cur is None:
@@ -233,7 +230,7 @@ class CombatStatuses:
             timers = [dur] * n
             cur = {
                 "op": canon, "dps": float(p.get("dps", 0.0)), "per_tile": float(p.get("per_tile", 0.0)),
-                "stack_left": timers, "stack_mult": [sm] * n, "stacks": n, "left": dur, "int": 1, "rate": self.tick_rate(ctx.tower, o),
+                "stack_left": timers, "stack_mult": [sm] * n, "stacks": n, "max_st": max_st, "left": dur, "int": 1, "rate": self.tick_rate(ctx.tower, o),
                 "gen": ctx.gen, "tower": ctx.tower, "spread": False, "ticks": 0, "acc": 0.0, "wacc": 0.0,
                 "non_decompressive": ctx.non_decompressive,
                 "last_drop": e.x, "last_drop_t": self.t, "element": self.dot_element(p), "power": 1.0,
@@ -298,6 +295,12 @@ class CombatStatuses:
             self.poison_mark(e, cur, max_st)
         return dur
 
+    def status_duration(self, o, ctx: Ctx, status: str, dur: float) -> float:
+        import v3_mods
+        tags = v3_mods.op_ctx(o, ctx)
+        tags["status"] = status
+        return dur * self.mods.value("status_duration", 1.0, tags)
+
     def mods_status_params(self, o, p: dict, ctx: Ctx) -> dict:
         import v3_mods
         bm = getattr(self, "mods", None)
@@ -314,13 +317,13 @@ class CombatStatuses:
                 "electric" if s in ("charge", "conductive") else ("light" if s in ("blind", "lit") else c["element"])))
             )
         if s in DOTS:
-            if bm is not None and bm.any("dot_duration") and "dur" in out:
-                out["dur"] = bm.value("dot_duration", float(out["dur"]), c)
-            if bm is not None and bm.any("dot_max_stacks") and "max_stacks" in out:
-                out["max_stacks"] = max(1, int(round(bm.value("dot_max_stacks", float(out["max_stacks"]), c))))
+            if bm is not None and "dur" in out:
+                out["dur"] *= bm.value("dot_duration", 1.0, c) * bm.value("status_duration", 1.0, c)
+            if bm is not None and bm.any("dot_max_stacks"):
+                out["extra_max_stacks"] = int(out.get("extra_max_stacks", 0)) + int(bm.flat("dot_max_stacks", c))
         else:
             if bm is not None and bm.any("status_duration") and "dur" in out:
-                out["dur"] = bm.value("status_duration", float(out["dur"]), c)
+                out["dur"] *= bm.value("status_duration", 1.0, c)
             if "dur" in out and getattr(self, "crit_on", False):
                 out["dur"] *= crit.status_dur_mult(self, o, ctx, s)
             if dock_wet and "dur" in out:
@@ -436,7 +439,7 @@ class CombatStatuses:
                     self.run_event(ss, e, e.x, self.host_ctx(ctx, o))
         elif s in ("cold", "charge"):
             cur["stacks"] += int(p.get("per_hit", 1)) if s == "cold" else 1
-            cur["left"] = self.effects.duration(4.0)
+            cur["left"] = self.effects.duration(self.status_duration(o, ctx, s, 4.0) if s == "cold" else 4.0)
             if s == "cold":
                 self.cold_threshold(e, o, p, ctx, cur)
             else:
@@ -472,8 +475,7 @@ class CombatStatuses:
         self.deal(e, float(p.get("burst", 0.0)) * self.pressure_hit(o, ctx), str(p.get("element", "electric")), ctx)
         if e.alive:
             if p.get("stun", 0.0) > 0:
-                duration = self.effects.duration(float(p["stun"])) * e.control_factor()
-                e.stun_until = max(e.stun_until, self.t + self.control_dur(e, duration))
+                e.stun_until = max(e.stun_until, self.t + self.stun_dur(e, float(p["stun"]), o, ctx))
             if o.slots.get("discharge"):
                 self.run_event(o.slots["discharge"], e, e.x, self.host_ctx(ctx, o))
 
@@ -498,7 +500,9 @@ class CombatStatuses:
         rec["count"] = 0
         self.stats["rupture"] = self.stats.get("rupture", 0) + 1
         self.stats["threshold.counter"] = self.stats.get("threshold.counter", 0) + 1
-        amount = float(p.get("burst", 0.0)) * self.pressure_hit(o, ctx)
+        is_bleed = p.get("counter_kind") == "rupture"
+        damage_op = replace(o, params=dict(p, status="bleed")) if is_bleed else o
+        amount = float(p.get("burst", 0.0)) * self.pressure_hit(o, ctx) * self.mods_damage(damage_op, ctx, is_bleed)
         self.deal(e, amount, str(p.get("element", "arcane")), ctx)
         if e.alive and o.slots.get("rupture"):
             self.run_event(o.slots["rupture"], e, e.x, self.host_ctx(ctx, o))
@@ -629,7 +633,7 @@ class CombatStatuses:
                 ward["members"].discard(e.id)
             elif e.id not in ward["members"]:
                 ward["members"].add(e.id)
-                duration = self.control_dur(e, ward["hold_dur"] * e.control_factor())
+                duration = self.stun_dur(e, ward["hold_dur"])
                 if duration > 0:
                     e.stun_until = max(e.stun_until, self.t + duration)
                     self.stats["intercept.hold"] = self.stats.get("intercept.hold", 0) + 1

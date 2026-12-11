@@ -1405,20 +1405,22 @@ func _unhandled_key_input(event: InputEvent) -> void:
 static func uses_v3_transition(saved, new_run_v3: bool, tutorial: bool) -> bool:
 	if tutorial: return false
 	if saved == null: return new_run_v3
-	return preload("res://scripts/run_v3.gd").enabled(saved.get("run", {}))
+	return saved is Dictionary and preload("res://scripts/run_v3.gd").enabled(saved.get("run"))
 
 
 ## D10 (H21): In Run v3, menu -> game opens the single unified V3Transition screen (never the old loading_screen).
 func _enter_game(path: String) -> void:
 	var GameScript := preload("res://scripts/game.gd")
-	var run_d: Dictionary = GameScript.pending_load.get("run", {}) if GameScript.pending_load != null else {}
+	var run_d = GameScript.pending_load.get("run", {}) if GameScript.pending_load is Dictionary else {}
 	var run_v3 := preload("res://scripts/run_v3.gd")
 	var use_v3 := uses_v3_transition(GameScript.pending_load, GameScript.new_runs_v3, GameScript.tutorial_requested)
 	if use_v3:
 		var map_idx := maxi(1, int(run_d.get("map_index", 1)))
 		var biome_def: Dictionary = {}
 		if GameScript.pending_load != null:
-			var bid := run_v3.biome_for_map(run_d.get("v3", {}).get("biomes", []), map_idx)
+			var details = run_d.get("v3")
+			var biomes = details.get("biomes") if details is Dictionary else null
+			var bid := run_v3.biome_for_map(biomes if biomes is Array else [], map_idx)
 			biome_def = run_v3.biome_def(bid)
 		preload("res://ui/v3_transition.gd").open_root(get_tree(), map_idx, {}, biome_def)
 	else:

@@ -304,7 +304,7 @@ func _input(event: InputEvent) -> void:
 	if not visible or not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var k: int = (event as InputEventKey).keycode
-	var last_choice := KEY_3 if phase == "pick" else KEY_9
+	var last_choice := KEY_9
 	if k >= KEY_1 and k <= last_choice and k - KEY_1 < cards.size():
 		_select(k - KEY_1)
 	elif k in [KEY_ENTER, KEY_KP_ENTER] and selected >= 0:

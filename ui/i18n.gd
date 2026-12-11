@@ -50,7 +50,7 @@ static func t(key: String, vals: Dictionary = {}) -> String:
 	var s: String = str(_ui.get(key, key))
 	var resolved := vals.duplicate()
 	if key.begins_with("artifact_") and (key.ends_with("_desc") or key.ends_with("_short")):
-		var aid := key.trim_prefix("artifact_").get_slice("_", 0)
+		var aid := key.trim_prefix("artifact_").trim_suffix("_desc").trim_suffix("_short")
 		var catalog: Dictionary = load("res://scripts/artifacts.gd").data().get("artifacts", {})
 		var data: Dictionary = catalog.get(aid, {})
 		var params: Dictionary = data.get("params", {})

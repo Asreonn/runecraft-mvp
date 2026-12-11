@@ -2,12 +2,6 @@
   "version": 1,
   "provisional": true,
   "slots": 8,
-  "rarity_weights": {
-    "common": 60,
-    "rare": 30,
-    "epic": 10,
-    "legendary": 0
-  },
   "artifacts": {
     "C01": {
       "rarity": "common",

@@ -107,7 +107,11 @@ static func fire_death(cb, e, ctx: Dictionary) -> void:
 	if fx(cb, "burn.ash_crown") and not cb._in_field_kind(e, "ash_crown"):
 		var r := fxp(cb, "burn.ash_crown", "radius_tiles", 1.0)
 		var d := fxp(cb, "burn.ash_crown", "dur_s", 2.0)
-		cb.add_field({"pos": e.tile_pos(), "r": r, "left": d, "dur": d, "native": [], "subs": [], "gen": 0, "kind": "ash_crown",
+		var factors: Vector2 = cb.CombatFields.field_factors(cb, {"tower": int(any.tower)}, "fire", "ash_crown")
+		var base_r := r
+		r *= factors.x
+		d *= factors.y
+		cb.add_field({"pos": e.tile_pos(), "r": r, "vis_base_r": base_r, "left": d, "dur": d, "native": [], "subs": [], "gen": 0, "kind": "ash_crown",
 			"tower": int(any.tower), "expand": r, "next_tick": cb.game.now + 0.3})
 		cb.count("burn.ash_crown")
 	if fx(cb, "burn.ash_legacy") and killer != null:
