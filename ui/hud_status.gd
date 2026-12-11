@@ -38,6 +38,7 @@ const DOUBLE_GAP := 6.0
 var wave_ring: Control
 var wave_total: Label
 var _kinds_shown: Array = []
+var _speed_shown := -1          # index of the stop the tempo rail's gem sits on (-1 = not laid out yet)
 var boss_banner: Control
 var boss_gems: Array = []
 var boss_name: Label
@@ -155,18 +156,18 @@ func _top_center() -> void:
 	var V3 := preload("res://ui/hudv3_parts.gd")
 	wave_plaque = V3.band("WavePlaque", Rect2(610, V3.BAND_Y, 700, V3.BAND_H))
 	hud.root.add_child(wave_plaque)
-	# 11 Dec (user): the speeds are one joined control, a trough with flush segments, centred in the left wing
-	# (x 142, where the four keys sat); the 5x segment joins it once unlocked and the trough grows to fit.
-	speed_track = V3.segment_track("SpeedTrack", Vector2.ZERO, 4)
+	# 11 Dec (user): the speeds are one joined control centred in the left wing (x 142, where the four keys sat).
+	# Round 9 (user: "1x–5x much more distinct"): a tempo rail — groove lit up to a cyan gem on the chosen stop;
+	# the 5x stop joins it once unlocked and the rail grows to fit.
+	speed_track = V3.tempo_rail("SpeedTrack", ["1×", "2×", "3×", "5×"])
 	wave_plaque.add_child(speed_track)
 	for i in SPEEDS.size():
-		var b: Button = V3.segment(i, ["1×", "2×", "3×", "5×"][i])
+		var b: Button = speed_track.get_node("Stop%d" % i)
 		b.pressed.connect(func(): hud.game.set_speed(SPEEDS[i]))
 		b.name = ["Speed1", "Speed2", "Speed3", "Speed5"][i]
 		if i == 3:
 			b.visible = hud.game.speed5_open()
 		hud.ctrl_btns.append(b)
-		speed_track.add_child(b)
 	_fit_speed_track()
 	# right wing: boss pip, then the enemy cells (hud.next_mix keeps only enemy cells: 1–3 children)
 	boss_pip = Control.new()
@@ -449,22 +450,26 @@ func update_wave(shown_wave: int, lost: bool) -> void:
 
 
 func update_speed() -> void:
-	var V3 := preload("res://ui/hudv3_parts.gd")
 	var active: int = SPEEDS.find(float(int(hud.game.speed))) if not is_equal_approx(hud.game.speed, 5.0) else 3
-	for i in hud.ctrl_btns.size():
-		var b: Button = hud.ctrl_btns[i]
-		if bool(b.get_meta("hudv3_active", false)) != (i == active):
-			V3.set_active(b, i == active)
 	var unlocked: bool = hud.game.speed5_open()
 	if hud.ctrl_btns[3].visible != unlocked:
 		hud.ctrl_btns[3].visible = unlocked
+	if active != _speed_shown or speed_track.size.x != _rail_w(unlocked):
+		_speed_shown = active
 		_fit_speed_track()
+
+
+func _rail_w(unlocked: bool) -> float:
+	var V3 := preload("res://ui/hudv3_parts.gd")
+	return ((4 if unlocked else 3) - 1) * V3.RAIL_GAP + V3.RAIL_KNOB
 
 
 func _fit_speed_track() -> void:
 	var V3 := preload("res://ui/hudv3_parts.gd")
-	var n := 4 if hud.ctrl_btns[3].visible else 3
-	speed_track.size = V3.segment_track_size(n)
+	var active: int = maxi(0, _speed_shown)
+	V3.layout_tempo_rail(speed_track, hud.ctrl_btns, active)
+	for i in hud.ctrl_btns.size():
+		hud.ctrl_btns[i].set_meta("hudv3_active", i == active)
 	speed_track.position = Vector2(roundf(142.0 - speed_track.size.x * 0.5), roundf(38.0 - speed_track.size.y * 0.5))
 
 

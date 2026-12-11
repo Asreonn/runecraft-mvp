@@ -385,3 +385,48 @@ asrin asked to put the new UI into the game for real, with the layout changes, n
 5. Merchant with 1, 2 and 3+ traveling stalls: switcher shows and lights the right stall; with 1 stall it is hidden.
 
 Checks here: factory unit tests 92 run, the same 8 baseline errors; `tools/verify_layout.py` the same 8 baseline errors.
+
+## Round 9: tempo rail, craft recipe readout, rune inspector, skill tree (asrin, 11 Dec 22:13)
+
+asrin asked for a much more distinct 1x–5x control, a craft section that shows what is selected, which runes are grafted and what each brings, a capture of the rune inspector with real structure, and a mockup of the skill tree mix built from the game's data. Godot cannot run here, so the inspector and tree pictures are mockups built from the code's geometry and the game's own data files, not captures.
+
+### 1x–5x: tempo rail (wired)
+
+- `mock9_speed_options.png`: today's joined segments, option A (tempo rail) and option B (chevron segments), each at 1x and at 5x.
+- **Option A, wired into the game** (`ui/hud_status.gd`, `ui/hudv3_parts.gd` `tempo_rail` / `layout_tempo_rail` / `set_stop`): a groove with one faceted stop per speed, 62 px apart; the groove is lit cyan from the first stop to the chosen one, and a cut cyan gem (52 px) with the number sits on the chosen stop. The stops stay Buttons named `Speed1`…`Speed5` in `hud.ctrl_btns`, so speed keys, tests and the 5x unlock work as before; the rail grows from 3 to 4 stops when 5x opens. Centred at x 142 of the WavePlaque, 12 px inside the band at top and bottom.
+- New factory parts: `hudv3.speed_groove` (nine-slice, default / lit), `hudv3.speed_stop` (38 px, default / hover / pressed / passed), `hudv3.speed_knob` (52 px, default / hover). Selection is a light, not a yellow frame.
+- **Open question (two options)**: A (wired) reads as a distance and is the most distinct; B keeps the joined segments and adds chevrons, closer to today's shape. Capture: `mock9_speed_options.png`. My pick is A.
+
+### Craft: recipe readout under the circle (mock)
+
+- `mock9_craft_info.png` (Ice Needle socket selected), `mock9_craft_info_empty.png` (empty Freeze socket selected).
+- The round 7 circle stays (altar, one socket per ability, graft arcs outside). Under it, a recipe readout: the rune on the altar (Ice IV, 3 of 4 open sockets filled), then one row per ability (`hudv3.recipe_row`, new nine-slice part with default / hover / selected / locked). Each row shows the ability, its grade, and either the grafted rune with what it brings in that rune's colour (+ Fire Trail, + Chain, + Soak) and its own sockets as small diamonds, or "Empty", or a lock with the grade that opens it. The selected socket's row opens to a second line with the effect in the game's own words and numbers, for example "4 s fire trails, 2 damage/s".
+- To make room, the inventory under it becomes one grid with tabs: Runes 15/24, Towers 2/8, Relics 4/8.
+- Not wired yet: the readout needs `craft_table.gd` to lay out rows under the circle. This is the next pass once asrin approves the layout.
+
+### Rune inspector (mock)
+
+- `mock9_rune_inspector.png` (rune picked), `mock9_rune_inspector_picked.png` (Ice Needle picked).
+- Same panel as `ui/rune_inspector.gd` (1060 x 670, icon 76, title, graph left, plaque 360 wide right). The graph: host in the middle, a spoke to each ability, the grafted rune past its ability, and that rune's own grafts on an arc further out.
+- The plaque gets sections instead of one block of text: What it does, Abilities (grafted or open, with the lock grade), Grafted runes (each with what it adds and where), and Numbers at this grade (hit, slow, freeze, shards). With an ability picked: its effect, the rune grafted into it and what it brings, then the runes inside that rune.
+
+### Skill tree mix (mock)
+
+- `mock9_skill_tree.png` (fit view), `mock9_skill_tree_zoom.png` (close zoom with the node card).
+- Every stone is at its real position from `data/meta/spec_v3.json` and `grace_v3.json` (x stretched 1.35 like the game), sized by tier, with the trunk, boughs and branches drawn as in `ui/meta_trees_view.gd`: gold when owned, cyan when buyable, stone otherwise. Category titles sit at the outer tips; names come from `scripts/locale/en.json`.
+- Top bar: level, XP, Grace points and completion on the left; End run, HRP spent / budget, Reset all, Fit and close on the right.
+- Node card: Rapid Decay (keystone, Decay & Tick, 3 HRP): what it does, what it needs, what it cannot be combined with (Heavy Decay), the build before and after, and Allocate. The selected stone shows a cyan light.
+- The owned stones are an example build.
+
+### Checks
+
+- Factory unit tests: 92 run, the same 8 baseline errors. `tools/verify_layout.py`: the same 8 baseline errors. Manifest: 296 ids, 0 missing files.
+- Not run here: `bash tests/run.sh` and `tools/import_check.sh` (Godot). The tempo rail is untested GDScript.
+
+### To test on asrin's PC
+
+1. `bash tests/run.sh -- --only f2d`, then the full `bash tests/run.sh`.
+2. `bash tools/import_check.sh` for `hudv3.speed_groove`, `speed_stop`, `speed_knob`, `recipe_row`.
+3. In game: click each speed stop and press the speed keys; the gem and the lit groove must follow. Unlock 5x and check the rail grows without touching the wave medallion.
+
+Scripts: `scripts/gen_v9.py`, `speed9.py`, `craft9.py`, `inspector9.py`, `tree9.py`, `gdata.py`, `pub9.sh`.

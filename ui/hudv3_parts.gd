@@ -102,6 +102,99 @@ static func segment_track_size(count: int) -> Vector2:
 	return Vector2(SEG_PAD * 2.0 + count * SEG_W + maxi(0, count - 1) * SEG_GAP, SEG_H + SEG_PAD * 2.0)
 
 
+## Tempo rail (11 Dec, duet polish round 9, user: "1x–5x much more distinct and polished"): a lit groove with one
+## faceted stop per speed and a cut cyan gem riding on the chosen stop. The groove is lit from the first stop to the
+## gem, so the tempo reads as a distance, not as one more row of keys. Stops are Buttons (hover / pressed faces);
+## the gem and its number are decoration over the active stop (mouse ignored, the stop under it still clicks).
+const RAIL_GAP := 62.0
+const RAIL_STOP := 38.0
+const RAIL_KNOB := 52.0
+const RAIL_GROOVE_H := 16.0
+
+
+static func tempo_rail(node_name: String, labels: Array) -> Control:
+	var rail := Control.new()
+	rail.name = node_name
+	rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var groove := Panel.new()
+	groove.name = "Groove"
+	groove.add_theme_stylebox_override("panel", Kit.box("hudv3.speed_groove"))
+	groove.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rail.add_child(groove)
+	var lit := Panel.new()
+	lit.name = "GrooveLit"
+	lit.add_theme_stylebox_override("panel", Kit.box("hudv3.speed_groove", "lit"))
+	lit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rail.add_child(lit)
+	for i in labels.size():
+		var b := Button.new()
+		b.name = "Stop%d" % i
+		b.text = str(labels[i])
+		b.focus_mode = Control.FOCUS_NONE
+		b.size = Vector2(RAIL_STOP, RAIL_STOP)
+		b.add_theme_font_override("font", Tokens.font("batch_d.type.number"))
+		b.add_theme_font_size_override("font_size", 13)
+		set_stop(b, false)
+		rail.add_child(b)
+	var knob := TextureRect.new()
+	knob.name = "Knob"
+	knob.texture = Kit.tex("hudv3.speed_knob")
+	knob.size = Vector2(RAIL_KNOB, RAIL_KNOB)
+	knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rail.add_child(knob)
+	var num := Label.new()
+	num.name = "KnobLabel"
+	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	num.size = Vector2(RAIL_KNOB, RAIL_KNOB)
+	num.add_theme_font_override("font", Tokens.font("batch_d.type.number"))
+	num.add_theme_font_size_override("font_size", 17)
+	num.add_theme_color_override("font_color", Tokens.color("color.ink.900"))
+	num.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	knob.add_child(num)
+	return rail
+
+
+## passed = a stop the groove light already runs through (left of the gem).
+static func set_stop(b: Button, passed: bool) -> void:
+	var faces := {"normal": "passed" if passed else "default", "hover": "hover", "pressed": "pressed",
+		"hover_pressed": "pressed", "disabled": "default", "focus": "default"}
+	for state in faces:
+		b.add_theme_stylebox_override(state, Kit.box("hudv3.speed_stop", faces[state]))
+	for c in ["font_color", "font_focus_color"]:
+		b.add_theme_color_override(c, Tokens.color("color.bone.100"))
+	for c in ["font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(c, Tokens.color("color.bone.50"))
+
+
+## Lays out the visible stops (n) and moves the gem onto `active`; returns the rail's size.
+static func layout_tempo_rail(rail: Control, stops: Array, active: int) -> Vector2:
+	var shown: Array = stops.filter(func(b): return b.visible)
+	var n := shown.size()
+	var y := RAIL_KNOB * 0.5
+	var x0 := RAIL_KNOB * 0.5
+	for i in n:
+		var b: Button = shown[i]
+		b.position = Vector2(roundf(x0 + i * RAIL_GAP - RAIL_STOP * 0.5), roundf(y - RAIL_STOP * 0.5))
+		set_stop(b, i < active)
+		b.modulate.a = 0.0 if i == active else 1.0     # the gem covers it; the button still takes the click
+	var span := maxf(0.0, (n - 1) * RAIL_GAP)
+	var groove: Panel = rail.get_node("Groove")
+	groove.position = Vector2(roundf(x0 - 4.0), roundf(y - RAIL_GROOVE_H * 0.5))
+	groove.size = Vector2(span + 8.0, RAIL_GROOVE_H)
+	var lit: Panel = rail.get_node("GrooveLit")
+	lit.visible = active > 0
+	lit.position = groove.position
+	lit.size = Vector2(active * RAIL_GAP + 8.0, RAIL_GROOVE_H)
+	var knob: TextureRect = rail.get_node("Knob")
+	var a := clampi(active, 0, maxi(0, n - 1))
+	knob.position = Vector2(roundf(x0 + a * RAIL_GAP - RAIL_KNOB * 0.5), 0.0)
+	if n > 0:
+		(knob.get_node("KnobLabel") as Label).text = (shown[a] as Button).text
+	rail.size = Vector2(span + RAIL_KNOB, RAIL_KNOB)
+	return rail.size
+
+
 static func segment(index: int, text: String, icon_name := "") -> Button:
 	var b := key(Rect2(SEG_PAD + index * (SEG_W + SEG_GAP), SEG_PAD, SEG_W, SEG_H), text, icon_name)
 	b.set_meta("hudv3_seg", true)

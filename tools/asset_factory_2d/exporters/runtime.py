@@ -80,6 +80,17 @@ def selections(service):
     yield Selection("hudv3.speed_track", margins=(12, 10, 12, 10))
     for state in ("default", "hover", "pressed", "active"):
         yield Selection("hudv3.speed_seg", state, state, margins=(8, 8, 8, 8))
+    # Tempo rail (Claude, 11 Dec, duet polish round 9, asrin: "1x 5x much more distinct"): a groove (nine-slice, lit
+    # up to the chosen stop), one octagon stop per speed and the cyan gem knob on the chosen one. Numbers are labels.
+    for state in ("default", "lit"):
+        yield Selection("hudv3.speed_groove", state, state, margins=(8, 6, 8, 6))
+    for state in ("default", "hover", "pressed", "passed"):
+        yield Selection("hudv3.speed_stop", state, state)
+    for state in ("default", "hover"):
+        yield Selection("hudv3.speed_knob", state, state)
+    # Recipe rows (Claude, 11 Dec, duet polish round 9): one row per ability of the rune on the altar; selected = cyan light.
+    for state in ("default", "hover", "selected", "locked"):
+        yield Selection("hudv3.recipe_row", state, state, margins=(8, 8, 8, 8))
     # Loot reveal (Claude, 11 Dec, duet polish round 7, asrin: a clean glow, no rays): the rarity glow behind the chest
     # (320), behind each card (240) and on a merchant chest tile (96), and the rarity edge on a face-down 98x134 card. 1:1, never scaled.
     for rarity in ("common", "uncommon", "rare", "epic", "legendary"):
