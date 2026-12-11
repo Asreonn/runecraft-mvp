@@ -174,6 +174,7 @@ static func _support_text(id: String) -> String:
 	return text
 
 
-## Penpot "Merchant / panel": block stone frame, moss on top, glowing rune stones in the corners (sheet merchant8).
+## The shared HUD v3 panel body (round 4, asrin 11 Dec: one panel look everywhere), same 24 px content padding as the
+## old Penpot "Merchant / panel" frame it replaces.
 static func panel_box() -> StyleBox:
-	return V8.box("panel8", 24)
+	return preload("res://ui/hudv3_parts.gd").body_like(V8.box("panel8", 24))

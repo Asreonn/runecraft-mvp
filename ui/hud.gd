@@ -385,14 +385,17 @@ func _right_panel() -> void:
 	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	right_panel.add_child(panel)
-	# HUD v3: the tabs are two carved keys in a granite band exactly the panel's width (472), on the top row's centre
-	# line; the active tab is gold. D2: 8 px inside the band's inner frame groove (x = 16), 8 px between tabs and
-	# before the menu key (x = 404), equal width (186 px); icon 14 px from inner left, hotkey 12 px from inner right.
+	# HUD v3: the tabs are two carved keys in a granite band exactly the panel's width (472); the active tab is gold.
+	# Round 4 (asrin 11 Dec: "the tabs above the side panel should fill that area"): the keys fill the band, 8 px
+	# inside its outer edge (just inside the rim), 8 px between tabs and before the menu key (x = 412), 60 px tall,
+	# equal width (194 px); icon 14 px from inner left, hotkey 12 px from inner right, both centred vertically.
 	var band := _top_keys()
-	const BAND_INNER := 16.0
+	const BAND_INNER := 8.0
 	const MENU_W := 52.0
-	const MENU_X := PANEL_W - BAND_INNER - MENU_W     # 404.0
-	const TAB_W := (MENU_X - TAB_GAP - BAND_INNER - TAB_GAP) * 0.5  # 186.0
+	const MENU_X := PANEL_W - BAND_INNER - MENU_W     # 412.0
+	const TAB_W := (MENU_X - TAB_GAP - BAND_INNER - TAB_GAP) * 0.5  # 194.0
+	const TAB_Y := BAND_INNER
+	var tab_h: float = preload("res://ui/hudv3_parts.gd").BAND_H - 2.0 * BAND_INNER    # 60.0
 	var i := 0
 	for key in ["craft", "shop"]:
 		var button := Button.new()
@@ -400,8 +403,8 @@ func _right_panel() -> void:
 		button.toggle_mode = true
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		button.position = Vector2(BAND_INNER + i * (TAB_W + TAB_GAP), 16)
-		button.size = Vector2(TAB_W, 44)
+		button.position = Vector2(BAND_INNER + i * (TAB_W + TAB_GAP), TAB_Y)
+		button.size = Vector2(TAB_W, tab_h)
 		button.pressed.connect(func(): tab_pressed(key))
 		for state in ["normal", "hover", "disabled"]:
 			button.add_theme_stylebox_override(state, Kit.box("hudv3.key", "hover" if state == "hover" else "default"))
@@ -409,7 +412,7 @@ func _right_panel() -> void:
 			button.add_theme_stylebox_override(state, Kit.box("hudv3.key", "active"))
 		var glyph := preload("res://ui/f2d_controls.gd").picture(Kit.icon_tight("ui", "hammer" if key == "craft" else "scales", Tokens.color("color.bone.50")), Vector2(22, 22))
 		glyph.name = "TabIcon"
-		glyph.position = Vector2(17, 11)               # 14 px from the key's 3 px inner bevel
+		glyph.position = Vector2(17, roundf((tab_h - 22.0) * 0.5))   # 14 px from the key's 3 px inner bevel
 		button.add_child(glyph)
 		var caption := Label.new()
 		caption.name = "TabCaption"
@@ -418,7 +421,7 @@ func _right_panel() -> void:
 		caption.add_theme_font_size_override("font_size", 21)
 		caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		caption.position = Vector2(45, 0)
-		caption.size = Vector2(TAB_W - 45.0 - 42.0, 44)
+		caption.size = Vector2(TAB_W - 45.0 - 42.0, tab_h)
 		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(caption)
 		var hotkey := Label.new()
@@ -430,7 +433,7 @@ func _right_panel() -> void:
 		hotkey.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		hotkey.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		hotkey.position = Vector2(TAB_W - 15.0 - 24.0, 0)  # 12 px from the key's 3 px inner bevel
-		hotkey.size = Vector2(24, 44)
+		hotkey.size = Vector2(24, tab_h)
 		hotkey.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(hotkey)
 		var paint := func(on: bool):
@@ -1079,8 +1082,9 @@ func _build_menu() -> void:
 	menu_button.expand_icon = true
 	menu_button.add_theme_constant_override("icon_max_width", 24)
 	menu_button.name = "MenuButton"
-	menu_button.position = Vector2(404, 16)
-	menu_button.size = Vector2(52, 44)
+	var V3P := preload("res://ui/hudv3_parts.gd")
+	menu_button.position = Vector2(PANEL_W - 8.0 - 52.0, 8.0)          # round 4: fills the band like the tabs
+	menu_button.size = Vector2(52, V3P.BAND_H - 16.0)
 	_top_keys().add_child(menu_button)
 	menu_layer = CanvasLayer.new()
 	menu_layer.layer = 80

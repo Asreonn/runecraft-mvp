@@ -3,60 +3,86 @@
  "kind": "component",
  "version": "1.0.0",
  "size": {
-  "w": 240,
+  "w": 480,
   "h": 14
  },
  "layers": [
   {
    "type": "line",
-   "x1": 0,
-   "y1": 7,
-   "x2": 50,
-   "y2": 7,
+   "x1": 10,
+   "y1": 6.4,
+   "x2": 480,
+   "y2": 6.4,
    "stroke": {
-    "color": "@batch_c.palette.rune_cyan",
+    "color": "@hudv3.kit.ink_900",
     "width": 1.6
-   }
-  },
-  {
-   "type": "path",
-   "d": "M60 2 L60 12 M56 2 L60 6 L64 2",
-   "fill": "none",
-   "stroke": {
-    "color": "@batch_c.palette.rune_cyan_hot",
-    "width": 1.8
    }
   },
   {
    "type": "line",
-   "x1": 70,
-   "y1": 7,
-   "x2": 170,
-   "y2": 7,
+   "x1": 10,
+   "y1": 8.2,
+   "x2": 480,
+   "y2": 8.2,
    "stroke": {
-    "color": "@batch_c.palette.rune_cyan",
-    "width": 1.6
-   }
-  },
-  {
-   "type": "path",
-   "d": "M176 2 L180 12 L184 2 M177 7 L183 7",
-   "fill": "none",
-   "stroke": {
-    "color": "@batch_c.palette.rune_cyan_hot",
-    "width": 1.8
+    "color": "@hudv3.kit.stone_700",
+    "width": 1.0,
+    "opacity": 0.9
    }
   },
   {
    "type": "line",
-   "x1": 190,
-   "y1": 7,
-   "x2": 240,
-   "y2": 7,
+   "x1": 10,
+   "y1": 7.3,
+   "x2": 480,
+   "y2": 7.3,
    "stroke": {
-    "color": "@batch_c.palette.rune_cyan",
-    "width": 1.6
+    "color": "@hudv3.kit.rune_teal",
+    "width": 0.8,
+    "opacity": 0.55
    }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 5,
+   "cy": 7.3,
+   "r": 4.6,
+   "n": 4,
+   "rotation": -90,
+   "fill": {
+    "type": "linear",
+    "from": [
+     0,
+     0
+    ],
+    "to": [
+     0,
+     1
+    ],
+    "stops": [
+     {
+      "position": 0,
+      "color": "@hudv3.kit.stone_300"
+     },
+     {
+      "position": 1,
+      "color": "@hudv3.kit.stone_700"
+     }
+    ]
+   },
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 1.1
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 5,
+   "cy": 7.3,
+   "r": 1.7,
+   "n": 4,
+   "rotation": -90,
+   "fill": "@hudv3.kit.rune_cyan"
   }
  ],
  "states": {
@@ -77,10 +103,10 @@
   ],
   "minimum_scale": 0.85,
   "preview_bleed": [
-   4,
-   4,
-   4,
-   4
+   6,
+   6,
+   6,
+   6
   ]
  }
 }

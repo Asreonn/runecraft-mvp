@@ -4063,6 +4063,78 @@
       "red_500": {
         "$type": "color",
         "$value": "{color.red.500}"
+      },
+      "green_400": {
+        "$type": "color",
+        "$value": "{color.green.400}"
+      },
+      "amber_400": {
+        "$type": "color",
+        "$value": "{color.amber.400}"
+      },
+      "gold_900": {
+        "$type": "color",
+        "$value": "{color.gold.900}"
+      },
+      "ink_800": {
+        "$type": "color",
+        "$value": "{color.ink.800}"
+      },
+      "family_fire": {
+        "$type": "color",
+        "$value": "{color.family.fire}"
+      },
+      "family_ice": {
+        "$type": "color",
+        "$value": "{color.family.ice}"
+      },
+      "family_electric": {
+        "$type": "color",
+        "$value": "{color.family.electric}"
+      },
+      "family_poison": {
+        "$type": "color",
+        "$value": "{color.family.poison}"
+      },
+      "family_water": {
+        "$type": "color",
+        "$value": "{color.family.water}"
+      },
+      "family_stone": {
+        "$type": "color",
+        "$value": "{color.family.stone}"
+      },
+      "family_light": {
+        "$type": "color",
+        "$value": "{color.family.light}"
+      },
+      "family_blood": {
+        "$type": "color",
+        "$value": "{color.family.blood}"
+      },
+      "family_meteor": {
+        "$type": "color",
+        "$value": "{color.family.meteor}"
+      },
+      "family_volcano": {
+        "$type": "color",
+        "$value": "{color.family.volcano}"
+      },
+      "family_golem": {
+        "$type": "color",
+        "$value": "{color.family.golem}"
+      },
+      "family_hive": {
+        "$type": "color",
+        "$value": "{color.family.hive}"
+      },
+      "family_mana": {
+        "$type": "color",
+        "$value": "{color.family.mana}"
+      },
+      "family_wind": {
+        "$type": "color",
+        "$value": "{color.family.wind}"
       }
     }
   },

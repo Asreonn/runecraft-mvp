@@ -8,60 +8,342 @@
  },
  "layers": [
   {
-   "ref": "primitive.material.lightstone",
-   "params": {
-    "w": 28,
-    "h": 28,
-    "corner": 7
+   "type": "regular_polygon",
+   "cx": 14,
+   "cy": 14.8,
+   "r": 9.5,
+   "n": 4,
+   "rotation": -90,
+   "fill": "@hudv3.kit.alpha_shadow"
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 14,
+   "cy": 14,
+   "r": 9.5,
+   "n": 4,
+   "rotation": -90,
+   "fill": {
+    "type": "linear",
+    "from": [
+     0,
+     0
+    ],
+    "to": [
+     0,
+     1
+    ],
+    "stops": [
+     {
+      "position": 0,
+      "color": "@hudv3.kit.stone_300"
+     },
+     {
+      "position": 1,
+      "color": "@hudv3.kit.stone_700"
+     }
+    ]
+   },
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 1.4
    }
   },
   {
-   "type": "path",
-   "d": "M14 7 L21 14 L14 21 L7 14 Z",
-   "fill": "@batch_c.palette.rune_cyan"
+   "type": "polygon",
+   "points": [
+    [
+     6.1,
+     14
+    ],
+    [
+     14,
+     6.1
+    ],
+    [
+     21.9,
+     14
+    ]
+   ],
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.stone_100",
+    "width": 0.9,
+    "opacity": 0.55
+   }
   },
   {
-   "type": "path",
-   "d": "M14 10 L18 14 L14 18 L10 14 Z",
-   "fill": "@batch_c.palette.rune_cyan_hot"
+   "type": "regular_polygon",
+   "cx": 14,
+   "cy": 14,
+   "r": 4.2,
+   "n": 4,
+   "rotation": -90,
+   "fill": "@hudv3.kit.rune_teal_dark",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 0.9
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 14,
+   "cy": 14,
+   "r": 3.1,
+   "n": 4,
+   "rotation": -90,
+   "fill": "@hudv3.kit.rune_cyan",
+   "glow": {
+    "blur": 2.2,
+    "color": "@hudv3.kit.rune_cyan_hot"
+   }
   }
  ],
  "states": {
   "default": {},
-  "pip": {
-   "layers": [
-    {
-     "type": "path",
-     "d": "M5 1 L9 7 L5 13 L1 7 Z",
-     "fill": "@batch_c.palette.rune_cyan"
-    },
-    {
-     "type": "path",
-     "d": "M5 4 L7 7 L5 10 L3 7 Z",
-     "fill": "@batch_c.palette.rune_cyan_hot"
-    }
-   ]
-  },
   "stud": {
    "layers": [
     {
-     "type": "path",
-     "d": "M14 7 L21 14 L14 21 L7 14 Z",
-     "fill": "@batch_e.palette.night_900",
+     "$replace": 0,
+     "type": "regular_polygon",
+     "cx": 14,
+     "cy": 14.8,
+     "r": 6.6,
+     "n": 4,
+     "rotation": -90,
+     "fill": "@hudv3.kit.alpha_shadow"
+    },
+    {
+     "$replace": 1,
+     "type": "regular_polygon",
+     "cx": 14,
+     "cy": 14,
+     "r": 6.6,
+     "n": 4,
+     "rotation": -90,
+     "fill": {
+      "type": "linear",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0,
+       1
+      ],
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.stone_300"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.stone_700"
+       }
+      ]
+     },
      "stroke": {
-      "color": "@batch_e.palette.ink_900",
-      "width": 1.5
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.4
      }
     },
     {
-     "type": "path",
-     "d": "M14 9.5 L18.5 14 L14 18.5 L9.5 14 Z",
-     "fill": "@batch_c.palette.rune_cyan"
+     "$replace": 2,
+     "type": "polygon",
+     "points": [
+      [
+       9.0,
+       14
+      ],
+      [
+       14,
+       9.0
+      ],
+      [
+       19.0,
+       14
+      ]
+     ],
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_100",
+      "width": 0.9,
+      "opacity": 0.55
+     }
     },
     {
-     "type": "path",
-     "d": "M14 12 L16 14 L14 16 L12 14 Z",
-     "fill": "@batch_c.palette.rune_cyan_hot"
+     "$replace": 3,
+     "type": "regular_polygon",
+     "cx": 14,
+     "cy": 14,
+     "r": 3.0,
+     "n": 4,
+     "rotation": -90,
+     "fill": "@hudv3.kit.rune_teal_dark",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 0.9
+     }
+    },
+    {
+     "$replace": 4,
+     "type": "regular_polygon",
+     "cx": 14,
+     "cy": 14,
+     "r": 1.9,
+     "n": 4,
+     "rotation": -90,
+     "fill": "@hudv3.kit.rune_cyan",
+     "glow": {
+      "blur": 2.2,
+      "color": "@hudv3.kit.rune_cyan_hot"
+     }
+    }
+   ]
+  },
+  "pip": {
+   "layers": [
+    {
+     "$replace": 0,
+     "type": "polygon",
+     "points": [
+      [
+       5,
+       0.8
+      ],
+      [
+       9.4,
+       7
+      ],
+      [
+       5,
+       13.2
+      ],
+      [
+       0.6,
+       7
+      ]
+     ],
+     "fill": {
+      "type": "linear",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0,
+       1
+      ],
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.stone_300"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.stone_700"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.1
+     }
+    },
+    {
+     "$replace": 1,
+     "type": "polygon",
+     "points": [
+      [
+       5,
+       4.6
+      ],
+      [
+       6.8,
+       7
+      ],
+      [
+       5,
+       9.4
+      ],
+      [
+       3.2,
+       7
+      ]
+     ],
+     "fill": "@hudv3.kit.rune_cyan"
+    },
+    {
+     "$replace": 2,
+     "type": "polygon",
+     "points": [
+      [
+       5,
+       4.6
+      ],
+      [
+       6.8,
+       7
+      ],
+      [
+       5,
+       9.4
+      ],
+      [
+       3.2,
+       7
+      ]
+     ],
+     "fill": "@hudv3.kit.rune_cyan",
+     "opacity": 0
+    },
+    {
+     "$replace": 3,
+     "type": "polygon",
+     "points": [
+      [
+       5,
+       4.6
+      ],
+      [
+       6.8,
+       7
+      ],
+      [
+       5,
+       9.4
+      ],
+      [
+       3.2,
+       7
+      ]
+     ],
+     "fill": "@hudv3.kit.rune_cyan",
+     "opacity": 0
+    },
+    {
+     "$replace": 4,
+     "type": "polygon",
+     "points": [
+      [
+       5,
+       4.6
+      ],
+      [
+       6.8,
+       7
+      ],
+      [
+       5,
+       9.4
+      ],
+      [
+       3.2,
+       7
+      ]
+     ],
+     "fill": "@hudv3.kit.rune_cyan",
+     "opacity": 0
     }
    ]
   }
@@ -81,10 +363,10 @@
   ],
   "minimum_scale": 0.85,
   "preview_bleed": [
-   4,
-   4,
-   4,
-   4
+   6,
+   6,
+   6,
+   6
   ]
  }
 }

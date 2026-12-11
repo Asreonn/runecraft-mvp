@@ -16,13 +16,116 @@
  },
  "layers": [
   {
-   "ref": "primitive.material.granite",
-   "params": {
-    "w": "$param.w",
-    "h": "$param.h",
-    "corner": 10
+   "type": "rect",
+   "x": 0,
+   "y": 0,
+   "w": "$param.w",
+   "h": "$param.h",
+   "corner": {
+    "chamfer": 10
+   },
+   "fill": {
+    "type": "speckle",
+    "base": "@hudv3.kit.night_600",
+    "colors": [
+     "@hudv3.kit.night_450",
+     "@hudv3.kit.night_800",
+     "@hudv3.kit.night_500"
+    ],
+    "tile": 64,
+    "count": "@material.granite.density",
+    "size": 2,
+    "seed": 77,
+    "opacity": 0.35
+   },
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 2,
+    "align": "inside"
    },
    "shadow": "@elevation.panel"
+  },
+  {
+   "type": "rect",
+   "x": 3,
+   "y": 3,
+   "w": {
+    "$calc": [
+     "-",
+     "$param.w",
+     6
+    ]
+   },
+   "h": {
+    "$calc": [
+     "-",
+     "$param.h",
+     6
+    ]
+   },
+   "corner": {
+    "chamfer": 8.5
+   },
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.stone_700",
+    "width": 2.2
+   }
+  },
+  {
+   "type": "rect",
+   "x": 4.6,
+   "y": 4.6,
+   "w": {
+    "$calc": [
+     "-",
+     "$param.w",
+     9.2
+    ]
+   },
+   "h": {
+    "$calc": [
+     "-",
+     "$param.h",
+     9.2
+    ]
+   },
+   "corner": {
+    "chamfer": 7.6
+   },
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.stone_500",
+    "width": 0.8,
+    "opacity": 0.4
+   }
+  },
+  {
+   "type": "rect",
+   "x": 6.6,
+   "y": 6.6,
+   "w": {
+    "$calc": [
+     "-",
+     "$param.w",
+     13.2
+    ]
+   },
+   "h": {
+    "$calc": [
+     "-",
+     "$param.h",
+     13.2
+    ]
+   },
+   "corner": {
+    "chamfer": 6.2
+   },
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 1.4
+   }
   }
  ],
  "states": {
@@ -57,10 +160,10 @@
   ],
   "minimum_scale": 0.85,
   "preview_bleed": [
-   4,
-   4,
-   4,
-   4
+   6,
+   6,
+   6,
+   6
   ]
  },
  "params": {

@@ -148,6 +148,9 @@ def selections(service):
     lights = tuple(f"{shape}_{kind}" for shape in ("rune", "tower", "relic")
                    for kind in ("hover", "selected", "drop_ok", "drop_bad", "new"))
     yield from sized("hudv3.slot_light", lights, (48, 64, 84), 48)
+    # Rune family wash for the well (round 4, asrin 11 Dec): over the slot, under the rune icon.
+    yield from sized("hudv3.rune_tint", ("fire", "ice", "electric", "poison", "water", "stone", "light", "blood", "meteor",
+                                         "volcano", "golem", "hive", "mana", "wind"), (48, 64, 84), 48)
     for state in ("g1", "g2", "g3", "g4", "g5"):
         yield Selection("hudv3.grade_tab", state, state)
     for state in ("default", "charged"):

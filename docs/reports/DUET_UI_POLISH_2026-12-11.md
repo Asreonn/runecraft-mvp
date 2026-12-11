@@ -195,3 +195,80 @@ parts and the code's geometry.
 
 - **Q7. Artifact socket shape:** asrin's note says artifacts are octagons too; the game draws them as pointy-top
   hexagons. A) keep the hexagon (published; artifacts read apart from towers at a glance), B) octagon like towers.
+
+## Round 4 (asrin, 11 Dec 16:56): one design language for every panel
+
+asrin asked for clearer G1/G2, rune wells in the rune's colour, better top panels, new headers and buttons, the
+new panel shape everywhere, full-width tabs over the right panel, and a named list so nothing stays on the old
+look. Godot still cannot run in this container, so the pictures are mockups built from the published PNGs with
+the code's own geometry, not captures.
+
+### How it reaches every screen
+
+The game builds almost every panel, key and button from a handful of factory parts (`Kit.box("hudv3.band")`,
+`V3.dress`, `V3.title`, `V3.button`, `V3.key`, `hudv3.well`, `hudv3.toast`). Round 4 re-skins those parts **in
+place**: same ids, sizes, nine-slice margins and content margins, so every screen below changes with no code
+change. Centre slices are flat (no vertical gradients), so a part drawn taller than its source does not band.
+
+| Part | New look | Kept |
+| --- | --- | --- |
+| `hudv3.band` (every panel body) | round-2 frame: ink edge, stone rim, hairline, inner groove, speckled granite | 160×96, margins 16, content 12 |
+| `hudv3.slab` | same frame, deep night, no speckle | 160×96, margins 16 |
+| `hudv3.channel` (title rule) | engraved double rule with a teal line and a diamond cap at the title gap; meets as a centre knot when there is no title | 14 px tall; widened to 480 so it repeats less |
+| `hudv3.keystone` stud / pip | stone diamond with a cyan core (frame corners) | same boxes and anchors |
+| `hudv3.button` (all states) | chamfered plate: ink edge, flat face, top bevel, bottom lip, inner rim, four corner rivets; pressed drops 2 px | 160×44, margins 16/14, content 18/6, text colours |
+| `hudv3.key` (tabs, speed, menu, close) | dark carved key in the frame language; gold when active | 48×44, margins 10/8 |
+| `hudv3.well`, `hudv3.price` | engraved inset with top shadow and bottom lip | margins 8 |
+| `hudv3.tile` | small frame; hover lighter rim; selected is a cyan border light; sold darker | 98×134, margins 14 |
+| `hudv3.toast` (event letter, notices) | frame with an accent bar and two accent diamonds per state | margins 16/14, content-left 46 |
+| `hudv3.cell`, medallions (level, wave, castle) | stone rim, night well, vertex rivets | sizes and radii (the Faith progress line still fits) |
+| `hudv3.rune_slot`, `hudv3.tower_slot` | G1 now dark and plain; G2 bright steel corner bands with backing | sizes 48/64/84 and 48/64 |
+| `hudv3.rune_tint` (new) | the rune family's colour washed into the well, one state per family (14), 48/64/84 | drawn over the slot, under the icon |
+
+Two small code changes, not run in Godot:
+
+- `ui/hud.gd`: the Craft / Merchant tabs fill the top-right band: 8 px inset, 194×60 each, the menu key 52×60
+  at x 412; icon, caption and hotkey centre on the taller key.
+- `ui/merchant_skin.gd`: `panel_box()` (the pack-stage discard question) now uses the shared band body instead
+  of the old Penpot `panel8` frame, with the same 24 px padding.
+
+### Named inventory
+
+Moves to the new look through the re-skin (no code change):
+
+- **Top HUD:** keeper band (Faith level hexagon, mana well, mana-stone well), wave crest (speed keys, boss cell,
+  enemy cells, wave octagon, Start wave, double wave, gate button), castle medallion, TopKeys band and its tabs.
+- **Right panel:** body (`PanelArt`), craft page buttons and wells, merchant page tiles, prices, wells and toasts.
+- **Notices:** event letter (castle letter), toasts.
+- **Structure decisions** (`structure_decision.gd`): structure, boss reveal, Seraph, artifact offers, starting
+  tier ("Başlangıç Kademesi"), Mysterious Cave, Abandoned Caravan; body, title, option tiles, wells, buttons.
+- **Panels:** tower card, rune inspector, tower details, damage panel, damage report, faith tree, relic reward,
+  run end, settings, pause menu (menu modal), meta menu run card, pack stage and its discard question, expanded
+  craft graph.
+- **Every button** made through `V3.button` or `V8.skin_button`, and every key made through `V3.key`.
+
+Still on the old look (drawn in GDScript or legacy Penpot textures; each needs a code swap and a Godot run):
+
+- Rune and tower slots and grade trims: `slot.gd`, `rune_icon.gd` (`draw_grade_trim`), `card_v8.gd`,
+  `craft_table.gd`, `rune_tree.gd`, `arena_slot_v8.gd`. The replacement parts are published: `hudv3.rune_slot`,
+  `tower_slot`, `relic_slot`, `slot_light`, `grade_tab`, `rune_tint`.
+- Penpot textures still loaded: `rune/slot__armory__empty`, `slot__inventory__empty`, `slot__locked`,
+  `slot__tower__plate__r-common`, `panel__card__normal/hover/selected/disabled`, `card__grade-beads__g1–g5`,
+  `meta__emblem`, `pack__die__idle`, VFX glyph / ring / core flash.
+- Resource icons `rune/resource__icon__mana`, `mana-stone`, `krp`, `relic`, `enemy`, `wave` (about 70 uses;
+  these are icons, not frames).
+- Settings sliders and switch, and the structure diorama well (`hudv3.stage`), keep the round-3 look.
+
+### Pictures
+
+- `duet_ui_polish_2026-12-11/kit4_before.png`: the live parts before round 4.
+- `kit4_parts.png`: every re-skinned part and state, plus G1–G5 and the rune colour wells.
+- `mock4_hud_craft.png`: top HUD, full-width tabs, craft page, event letter, a toast.
+- `mock4_inventory.png`: rune wells in the rune's colour, selected and new states, wrong-slot light.
+- `mock4_decision.png`: structure decision (starting tier) and the sell confirm.
+- `mock4_menus.png`: pause menu and settings in the same frame.
+
+### Open question (round 4)
+
+- **Q8. Tabs over the right panel:** A) keys fill the band with an 8 px inset (done; the band's rim stays
+  visible), B) no band, the two tabs and the menu key run edge to edge across the 472×76 area.

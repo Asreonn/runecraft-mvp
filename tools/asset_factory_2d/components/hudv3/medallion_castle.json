@@ -10,11 +10,11 @@
   {
    "type": "regular_polygon",
    "cx": 34.0,
-   "cy": 37.0,
+   "cy": 36.5,
    "r": 30,
    "n": 8,
    "rotation": -67.5,
-   "fill": "@batch_e.paint.shadow_40"
+   "fill": "@hudv3.kit.alpha_shadow"
   },
   {
    "type": "regular_polygon",
@@ -36,60 +36,162 @@
     "stops": [
      {
       "position": 0,
-      "color": "@batch_e.palette.gold_50"
-     },
-     {
-      "position": 0.5,
-      "color": "@batch_e.palette.gold_200"
+      "color": "@hudv3.kit.stone_300"
      },
      {
       "position": 1,
-      "color": "@batch_e.palette.gold_300"
+      "color": "@hudv3.kit.stone_700"
      }
     ]
    },
    "stroke": {
-    "color": "@batch_e.palette.ink_900",
-    "width": 2.4
+    "color": "@hudv3.kit.ink_900",
+    "width": 2.2
    }
   },
   {
    "type": "regular_polygon",
    "cx": 34.0,
    "cy": 34.0,
-   "r": 25,
+   "r": 27.6,
    "n": 8,
    "rotation": -67.5,
    "fill": "none",
    "stroke": {
-    "color": "@batch_e.palette.ink_900",
-    "width": 7
+    "color": "@hudv3.kit.stone_100",
+    "width": 0.9,
+    "opacity": 0.5
    }
   },
   {
    "type": "regular_polygon",
    "cx": 34.0,
    "cy": 34.0,
-   "r": 25,
+   "r": 24.8,
+   "n": 8,
+   "rotation": -67.5,
+   "fill": "@hudv3.kit.night_700",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 1.8
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 34.0,
+   "cy": 34.0,
+   "r": 22.6,
    "n": 8,
    "rotation": -67.5,
    "fill": "none",
    "stroke": {
-    "color": "@batch_e.palette.night_800",
-    "width": 4.5
+    "color": "@hudv3.kit.stone_500",
+    "width": 0.8,
+    "opacity": 0.4
    }
   },
   {
    "type": "regular_polygon",
-   "cx": 34.0,
-   "cy": 34.0,
-   "r": 20,
-   "n": 8,
-   "rotation": -67.5,
-   "fill": "@batch_e.palette.night_800",
+   "cx": 44.486,
+   "cy": 8.686,
+   "r": 2.4,
+   "n": 4,
+   "rotation": -90,
+   "fill": "@hudv3.kit.stone_100",
    "stroke": {
-    "color": "@batch_e.palette.gold_500",
-    "width": 1.3
+    "color": "@hudv3.kit.ink_900",
+    "width": 0.8
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 59.314,
+   "cy": 23.514,
+   "r": 2.4,
+   "n": 4,
+   "rotation": -90,
+   "fill": "@hudv3.kit.stone_100",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 0.8
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 59.314,
+   "cy": 44.486,
+   "r": 2.4,
+   "n": 4,
+   "rotation": -90,
+   "fill": "@hudv3.kit.stone_100",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 0.8
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 44.486,
+   "cy": 59.314,
+   "r": 2.4,
+   "n": 4,
+   "rotation": -90,
+   "fill": "@hudv3.kit.stone_100",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 0.8
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 23.514,
+   "cy": 59.314,
+   "r": 2.4,
+   "n": 4,
+   "rotation": -90,
+   "fill": "@hudv3.kit.stone_100",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 0.8
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 8.686,
+   "cy": 44.486,
+   "r": 2.4,
+   "n": 4,
+   "rotation": -90,
+   "fill": "@hudv3.kit.stone_100",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 0.8
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 8.686,
+   "cy": 23.514,
+   "r": 2.4,
+   "n": 4,
+   "rotation": -90,
+   "fill": "@hudv3.kit.stone_100",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 0.8
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 23.514,
+   "cy": 8.686,
+   "r": 2.4,
+   "n": 4,
+   "rotation": -90,
+   "fill": "@hudv3.kit.stone_100",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 0.8
    }
   }
  ],
@@ -111,10 +213,10 @@
   ],
   "minimum_scale": 0.85,
   "preview_bleed": [
-   4,
-   4,
-   4,
-   4
+   6,
+   6,
+   6,
+   6
   ]
  },
  "params": {}
