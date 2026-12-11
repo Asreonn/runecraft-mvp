@@ -1,10 +1,16 @@
 {
   "id": "icon.ui.check",
   "kind": "icon",
-  "version": "1.0.0",
-  "size": {"w": "@craft.geometry.sigil_canvas", "h": "@craft.geometry.sigil_canvas"},
+  "version": "2.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
   "params": {
-    "tone": {"type": "string", "default": "ink"},
+    "tone": {
+      "type": "string",
+      "default": "ink"
+    },
     "color": {
       "type": "color",
       "default": {
@@ -18,31 +24,57 @@
         ]
       }
     },
-    "scale": {"type": "number", "default": 1}
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
   },
   "layers": [
     {
       "type": "group",
-      "layers": [
-        {
-          "type": "path",
-          "d": "M-8 0 L-2 6 L9 -6",
-          "fill": "none",
-          "transform": {"scale": "$param.scale"},
-          "stroke": {
-            "color": "$param.color",
-            "width": {"$calc": ["/", "@craft.geometry.sigil_width", "$param.scale"]},
-            "join": "round",
-            "cap": "round"
-          }
-        }
-      ],
       "transform": {
         "translate": [
-          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]},
-          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
         ]
-      }
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M11.17 -11.83 L-5.00 4.34 L-7.20 2.14 L-11.17 -1.83 L-16.83 3.83 L-10.36 10.29 L-7.20 13.46 L14.63 -8.37 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M16.83 -6.17 L14.63 -8.37 L-7.20 13.46 L-5.00 15.66 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
     }
   ]
 }

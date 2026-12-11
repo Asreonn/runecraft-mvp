@@ -27,8 +27,11 @@ const MAX_ICONS := 4
 ## atlas order (cell index = position); prime/imprint share mana_mark
 const ICON_KEYS := ["bleed", "blind", "burn", "charge", "cold", "lit", "mana_mark", "poison", "shred", "slow", "stun", "wet",
 	"blessed", "marching"]
-## enemy-side positive statuses (ENEMIES_V3 §3, area supports): icons from the 2D Factory (`icon.ui.st_<key>`), not Penpot
-const FACTORY_ICONS := {"blessed": "st_blessed", "marching": "st_marching"}
+## Every status badge comes from the 2D Factory (`icon.ui.st_<key>`, 45-degree badge set, Duet icon redesign 2026-12-11);
+## the Penpot icon_st_* PNGs are only a fallback when a factory sigil is missing.
+const FACTORY_ICONS := {"bleed": "st_bleed", "blind": "st_blind", "burn": "st_burn", "charge": "st_charge", "cold": "st_cold",
+	"lit": "st_lit", "mana_mark": "st_mana_mark", "poison": "st_poison", "shred": "st_shred", "slow": "st_slow", "stun": "st_stun",
+	"wet": "st_wet", "blessed": "st_blessed", "marching": "st_marching"}
 const ATLAS_CELL := 64
 
 var mat: ShaderMaterial
@@ -311,7 +314,7 @@ func _atlas() -> ImageTexture:
 			var tex: Texture2D = preload("res://ui/f2d.gd").icon_tight("ui", FACTORY_ICONS[ICON_KEYS[i]], Color.WHITE, 3)
 			if tex != null:
 				src = tex.get_image()
-		else:
+		if src == null:
 			src = Assets.png("res://assets/ui/icon_st_%s.png" % ICON_KEYS[i])
 		if src == null:
 			continue

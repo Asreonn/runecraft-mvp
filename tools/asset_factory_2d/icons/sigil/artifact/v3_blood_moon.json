@@ -1,7 +1,7 @@
 {
   "id": "icon.sigil.artifact.v3_blood_moon",
   "kind": "icon",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "size": {
     "w": "@craft.geometry.sigil_canvas",
     "h": "@craft.geometry.sigil_canvas"
@@ -32,52 +32,6 @@
   "layers": [
     {
       "type": "group",
-      "layers": [
-        {
-          "type": "path",
-          "d": "M2 -8 A8 8 0 1 0 2 8 A6 6 0 1 1 2 -8 Z M7 -1 Q9 2 7 4 Q5 2 7 -1 Z",
-          "fill": "none",
-          "transform": {
-            "scale": "$param.scale"
-          },
-          "stroke_pair": {
-            "groove": {
-              "color": "@batch_c.palette.ink_900",
-              "width": {
-                "$calc": [
-                  "/",
-                  "@craft.geometry.sigil_groove",
-                  "$param.scale"
-                ]
-              },
-              "join": "round",
-              "cap": "round"
-            },
-            "offset": [
-              0,
-              {
-                "$calc": [
-                  "/",
-                  "@craft.geometry.sigil_engrave",
-                  "$param.scale"
-                ]
-              }
-            ],
-            "inlay": {
-              "color": "$param.color",
-              "width": {
-                "$calc": [
-                  "/",
-                  "@craft.geometry.sigil_width",
-                  "$param.scale"
-                ]
-              },
-              "join": "round",
-              "cap": "round"
-            }
-          }
-        }
-      ],
       "transform": {
         "translate": [
           {
@@ -95,7 +49,37 @@
             ]
           }
         ]
-      }
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M-16.00 6.63 L-12.88 9.75 L-8.83 13.80 L4.43 13.80 L9.73 8.49 L10.13 7.13 L11.49 6.73 L12.63 5.60 L11.12 5.16 L9.98 6.30 L7.53 6.30 L7.93 4.93 L9.97 4.33 L9.63 3.17 L8.47 2.83 L7.87 4.87 L5.83 5.47 L6.07 6.30 L5.03 6.30 L7.87 7.13 L8.27 8.50 L1.82 8.50 L-5.50 1.18 L-5.50 1.18 L-7.70 -1.02 L-7.70 -11.38 L-3.08 -16.00 L-6.63 -16.00 L-16.00 -6.63 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M-6.63 16.00 L6.63 16.00 L16.00 6.63 L16.00 4.68 L12.18 8.50 L9.73 8.50 L9.73 8.49 L4.43 13.80 L-8.83 13.80 Z",
+                "M14.00 6.00 L12.63 5.60 L11.49 6.73 Z",
+                "M10.13 4.87 L9.97 4.33 L7.93 4.93 L7.53 6.30 L9.98 6.30 L11.12 5.16 Z",
+                "M9.00 1.00 L8.47 2.83 L9.63 3.17 Z",
+                "M4.00 6.00 L5.03 6.30 L6.07 6.30 L5.83 5.47 Z",
+                "M-5.50 -9.18 L1.32 -16.00 L-3.08 -16.00 L-7.70 -11.38 L-7.70 -1.02 L-5.50 1.18 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
     }
   ]
 }

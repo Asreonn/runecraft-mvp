@@ -430,3 +430,38 @@ asrin asked for a much more distinct 1x–5x control, a craft section that shows
 3. In game: click each speed stop and press the speed keys; the gem and the lit groove must follow. Unlock 5x and check the rail grows without touching the wave medallion.
 
 Scripts: `scripts/gen_v9.py`, `speed9.py`, `craft9.py`, `inspector9.py`, `tree9.py`, `gdata.py`, `pub9.sh`.
+
+## Round 10: icon redesign (all non-3D icons)
+
+asrin (19:35Z): redesign every icon that is not a 3D render; then (19:47Z) "more icons" and "all runes' 5 mechanics each".
+
+**Icon language.** Solid 45-degree silhouettes (octagons instead of circles), engraved cuts (evenodd holes), and a carved
+shade: the shape minus itself shifted 2.2 px up-left, drawn at 50 % alpha. Icons stay white, so `F2D.icon()` tinting keeps
+working and the shade survives because it lives in alpha. Geometry is authored with shapely booleans in
+`scripts/icons10/` (`iconlib.py`, `motifs.py`, one generator per set) and written into the factory specs
+(`version 2.0.0`, params unchanged). Style A (carved shade) is used; style B (flat) is one constant (`SHADE = 1.0`).
+
+**What changed.**
+- `icons/sigil/ability`: all 70 rune mechanics (14 runes × 5), each family sharing a motif (flame, flake, bolt, drop, wave,
+  rock, star, blood drop, meteor, volcano, fist, beetle, crystal, gust). Sheet: `icons10_runes.png`.
+- `icons/ui`: the 54 existing UI icons redrawn, plus 51 new ones the old PNG set had and the factory lacked: 16 status
+  badges (diamond with the motif cut out, readable at 12 px), 6 class icons, 14 tower glyphs, 2 passives and nouns
+  (shop, enemy, stone, tower, coin, chest, map, sword, star, heart, clock, book, scroll, flag, key, hourglass). Sheet:
+  `icons10_ui.png`.
+- `icons/sigil/artifact`: all 71 relics (v1, v3, v3 start oaths). Sheet: `icons10_artifact.png`.
+- Published: 246 icon ids into `assets/ui/f2d/` (manifest 296 → 347 ids, 0 missing files).
+- `ui/skin.gd`: `UISkin.tex()` resolves every legacy `icon_*` name (all 141 PNGs under `assets/ui/`) to its factory sigil
+  (`legacy_f2d()`), falling back to the PNG if a sigil is missing. Ability migrations (push, backflow, wave,
+  heal_suppression) map to their v4 ids.
+- `scripts/vfx/status_skin.gd`: the enemy status-badge atlas takes all 14 badges from the factory (PNG only as fallback).
+  Presentation only; no gameplay logic touched.
+
+**Checks.** Factory unittests 92 run, 8 errors, 1 skipped (baseline). `verify_layout.py` same 8 baseline errors.
+`tests/run.sh -- --only f2d` and `import_check.sh` need Godot and were not run here.
+
+**PC test list.** Ability cards and craft arcs show the new mechanic icons; relic sockets and merchant show new relics;
+skill tree branch icons (tree_text ICONS use legacy names, now redirected); enemy status badges above enemies read at far
+zoom (new diamond badges, white through the badge shader); class and tower icons wherever `icon_cl_*`/`icon_tw_*` appear.
+
+**Open question.** Icon style: A carved shade (used, my pick) or B flat silhouette (`icons10_style_ab.png`). Speed control
+(round 9) is still open: tempo rail (wired, my pick) or chevron segments.

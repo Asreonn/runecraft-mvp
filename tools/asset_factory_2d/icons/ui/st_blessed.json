@@ -1,7 +1,7 @@
 {
   "id": "icon.ui.st_blessed",
   "kind": "icon",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "size": {
     "w": "@craft.geometry.sigil_canvas",
     "h": "@craft.geometry.sigil_canvas"
@@ -32,28 +32,6 @@
   "layers": [
     {
       "type": "group",
-      "layers": [
-        {
-          "type": "path",
-          "d": "M0 7 C-7 3 -7 -4 0 -8 C7 -4 7 3 0 7 Z M0 7 V-3 M0 1 L-3 -2 M0 1 L3 -2",
-          "fill": "none",
-          "transform": {
-            "scale": "$param.scale"
-          },
-          "stroke": {
-            "color": "$param.color",
-            "width": {
-              "$calc": [
-                "/",
-                "@craft.geometry.sigil_width",
-                "$param.scale"
-              ]
-            },
-            "join": "round",
-            "cap": "round"
-          }
-        }
-      ],
       "transform": {
         "translate": [
           {
@@ -71,7 +49,36 @@
             ]
           }
         ]
-      }
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M-15.56 -2.26 L-15.56 2.26 L-7.81 10.01 L-4.46 13.36 L0.06 13.36 L13.36 0.06 L13.36 -4.46 L13.36 -4.46 L3.41 -14.41 L2.26 -15.56 L-2.26 -15.56 Z",
+                "M0.00 8.25 L-1.36 2.42 L-2.20 6.05 L-3.34 1.14 L-8.25 0.00 L-4.62 -0.84 L-10.45 -2.20 L-3.76 -3.76 L-2.20 -10.45 L-0.84 -4.62 L0.00 -8.25 L1.14 -3.34 L6.05 -2.20 L2.42 -1.36 L8.25 0.00 L1.56 1.56 L1.56 1.56 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M-2.26 15.56 L2.26 15.56 L15.56 2.26 L15.56 -2.26 L13.36 -4.46 L13.36 0.06 L0.06 13.36 L-4.46 13.36 Z",
+                "M-1.56 1.56 L-3.34 1.14 L-2.20 6.05 L-1.36 2.42 Z",
+                "M-1.56 -1.56 L-0.84 -4.62 L-2.20 -10.45 L-3.76 -3.76 L-10.45 -2.20 L-4.62 -0.84 Z",
+                "M1.56 -1.56 L2.42 -1.36 L6.05 -2.20 L1.14 -3.34 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
     }
   ]
 }
