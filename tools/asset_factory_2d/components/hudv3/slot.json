@@ -1,0 +1,1813 @@
+{
+ "id": "component.hudv3.slot",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": "$param.s",
+  "h": "$param.s",
+  "min": [
+   32,
+   32
+  ],
+  "max": [
+   128,
+   128
+  ]
+ },
+ "layers": [
+  {
+   "type": "regular_polygon",
+   "cx": {
+    "$calc": [
+     "/",
+     "$param.s",
+     2
+    ]
+   },
+   "cy": {
+    "$calc": [
+     "/",
+     "$param.s",
+     2
+    ]
+   },
+   "r": {
+    "$calc": [
+     "-",
+     {
+      "$calc": [
+       "*",
+       "$param.s",
+       0.5412
+      ]
+     },
+     0.6
+    ]
+   },
+   "n": 8,
+   "rotation": -67.5,
+   "fill": "@hudv3.kit.alpha_shadow",
+   "transform": {
+    "translate": [
+     0,
+     1.5
+    ]
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": {
+    "$calc": [
+     "/",
+     "$param.s",
+     2
+    ]
+   },
+   "cy": {
+    "$calc": [
+     "/",
+     "$param.s",
+     2
+    ]
+   },
+   "r": {
+    "$calc": [
+     "-",
+     {
+      "$calc": [
+       "*",
+       "$param.s",
+       0.5412
+      ]
+     },
+     0.6
+    ]
+   },
+   "n": 8,
+   "rotation": -67.5,
+   "fill": {
+    "type": "linear",
+    "from": [
+     0,
+     0
+    ],
+    "to": [
+     0,
+     1
+    ],
+    "stops": [
+     {
+      "position": 0,
+      "color": "@hudv3.kit.stone_300"
+     },
+     {
+      "position": 1,
+      "color": "@hudv3.kit.stone_700"
+     }
+    ]
+   },
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 1.6
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": {
+    "$calc": [
+     "/",
+     "$param.s",
+     2
+    ]
+   },
+   "cy": {
+    "$calc": [
+     "/",
+     "$param.s",
+     2
+    ]
+   },
+   "r": {
+    "$calc": [
+     "-",
+     {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "*",
+         "$param.s",
+         0.5412
+        ]
+       },
+       0.6
+      ]
+     },
+     4.2
+    ]
+   },
+   "n": 8,
+   "rotation": -67.5,
+   "fill": {
+    "type": "radial",
+    "stops": [
+     {
+      "position": 0,
+      "color": "@hudv3.kit.night_700"
+     },
+     {
+      "position": 1,
+      "color": "@hudv3.kit.night_900"
+     }
+    ]
+   },
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 1.2
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": {
+    "$calc": [
+     "/",
+     "$param.s",
+     2
+    ]
+   },
+   "cy": {
+    "$calc": [
+     "/",
+     "$param.s",
+     2
+    ]
+   },
+   "r": {
+    "$calc": [
+     "-",
+     {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "*",
+         "$param.s",
+         0.5412
+        ]
+       },
+       0.6
+      ]
+     },
+     4.6
+    ]
+   },
+   "n": 8,
+   "rotation": -67.5,
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.night_450",
+    "width": 1,
+    "opacity": 0.5
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": {
+    "$calc": [
+     "/",
+     "$param.s",
+     2
+    ]
+   },
+   "cy": {
+    "$calc": [
+     "/",
+     "$param.s",
+     2
+    ]
+   },
+   "r": {
+    "$calc": [
+     "*",
+     "$param.s",
+     0.085
+    ]
+   },
+   "n": 4,
+   "rotation": -90,
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.stone_700",
+    "width": 1.1
+   },
+   "opacity": 0.7
+  }
+ ],
+ "states": {
+  "default": {},
+  "filled": {
+   "layers": [
+    {
+     "$replace": 2,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.2
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.night_500"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.night_800"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.2
+     }
+    },
+    {
+     "$replace": 4,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "*",
+       "$param.s",
+       0.085
+      ]
+     },
+     "n": 4,
+     "rotation": -90,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_700",
+      "width": 1.1
+     },
+     "opacity": 0
+    }
+   ]
+  },
+  "hover": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "*",
+         "$param.s",
+         0.5412
+        ]
+       },
+       0.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "linear",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0,
+       1
+      ],
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.stone_100"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.stone_500"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.6
+     }
+    },
+    {
+     "$replace": 3,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_300",
+      "width": 1,
+      "opacity": 0.55
+     }
+    }
+   ]
+  },
+  "selected": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "*",
+         "$param.s",
+         0.5412
+        ]
+       },
+       0.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "linear",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0,
+       1
+      ],
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.stone_500"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.stone_700"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.rune_cyan",
+      "width": 2
+     },
+     "glow": {
+      "blur": 2.5,
+      "color": "@hudv3.kit.rune_cyan_hot"
+     }
+    },
+    {
+     "$replace": 3,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.rune_cyan",
+      "width": 1,
+      "opacity": 0.6
+     }
+    }
+   ]
+  },
+  "locked": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "*",
+         "$param.s",
+         0.5412
+        ]
+       },
+       0.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "linear",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0,
+       1
+      ],
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.night_400"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.night_600"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.6
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.2
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": "@hudv3.kit.night_900",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.2
+     }
+    },
+    {
+     "$replace": 4,
+     "type": "rect",
+     "x": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "/",
+         "$param.s",
+         2
+        ]
+       },
+       {
+        "$calc": [
+         "*",
+         "$param.s",
+         0.16
+        ]
+       }
+      ]
+     },
+     "y": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "/",
+         "$param.s",
+         2
+        ]
+       },
+       1.5
+      ]
+     },
+     "w": {
+      "$calc": [
+       "*",
+       "$param.s",
+       0.32
+      ]
+     },
+     "h": 3,
+     "corner": {
+      "radius": 1.5
+     },
+     "fill": "@hudv3.kit.night_400"
+    }
+   ]
+  },
+  "drop_ok": {
+   "layers": [
+    {
+     "$replace": 3,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.rune_cyan",
+      "width": 1.6,
+      "opacity": 0.85
+     },
+     "glow": {
+      "blur": 2,
+      "color": "@hudv3.kit.rune_cyan"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.2
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.rune_teal_dark"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.night_900"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.2
+     }
+    }
+   ]
+  },
+  "drop_bad": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "*",
+         "$param.s",
+         0.5412
+        ]
+       },
+       0.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "linear",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0,
+       1
+      ],
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.red_700"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.red_900"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.red_400",
+      "width": 1.8
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.2
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.red_900"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.night_900"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.2
+     }
+    }
+   ]
+  },
+  "new": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "*",
+         "$param.s",
+         0.5412
+        ]
+       },
+       0.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "linear",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0,
+       1
+      ],
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.gold_200"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.gold_500"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.6
+     },
+     "glow": {
+      "blur": 2.5,
+      "color": "@hudv3.kit.gold_50"
+     }
+    },
+    {
+     "$replace": 4,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "*",
+       "$param.s",
+       0.085
+      ]
+     },
+     "n": 4,
+     "rotation": -90,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_700",
+      "width": 1.1
+     },
+     "opacity": 0
+    },
+    {
+     "$replace": 2,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.2
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.night_500"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.night_800"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.2
+     }
+    }
+   ]
+  },
+  "r_common": {
+   "layers": [
+    {
+     "$replace": 3,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.rarity_common",
+      "width": 1.6,
+      "opacity": 0.95
+     }
+    },
+    {
+     "$replace": 4,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "*",
+       "$param.s",
+       0.085
+      ]
+     },
+     "n": 4,
+     "rotation": -90,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_700",
+      "width": 1.1
+     },
+     "opacity": 0
+    },
+    {
+     "$replace": 2,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.2
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.night_500"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.night_800"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.2
+     }
+    }
+   ]
+  },
+  "r_uncommon": {
+   "layers": [
+    {
+     "$replace": 3,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.rarity_uncommon",
+      "width": 1.6,
+      "opacity": 0.95
+     }
+    },
+    {
+     "$replace": 4,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "*",
+       "$param.s",
+       0.085
+      ]
+     },
+     "n": 4,
+     "rotation": -90,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_700",
+      "width": 1.1
+     },
+     "opacity": 0
+    },
+    {
+     "$replace": 2,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.2
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.night_500"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.night_800"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.2
+     }
+    }
+   ]
+  },
+  "r_rare": {
+   "layers": [
+    {
+     "$replace": 3,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.rarity_rare",
+      "width": 1.6,
+      "opacity": 0.95
+     }
+    },
+    {
+     "$replace": 4,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "*",
+       "$param.s",
+       0.085
+      ]
+     },
+     "n": 4,
+     "rotation": -90,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_700",
+      "width": 1.1
+     },
+     "opacity": 0
+    },
+    {
+     "$replace": 2,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.2
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.night_500"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.night_800"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.2
+     }
+    }
+   ]
+  },
+  "r_epic": {
+   "layers": [
+    {
+     "$replace": 3,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.rarity_epic",
+      "width": 1.6,
+      "opacity": 0.95
+     }
+    },
+    {
+     "$replace": 4,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "*",
+       "$param.s",
+       0.085
+      ]
+     },
+     "n": 4,
+     "rotation": -90,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_700",
+      "width": 1.1
+     },
+     "opacity": 0
+    },
+    {
+     "$replace": 2,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.2
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.night_500"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.night_800"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.2
+     }
+    }
+   ]
+  },
+  "r_legendary": {
+   "layers": [
+    {
+     "$replace": 3,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.6
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.rarity_legendary",
+      "width": 1.6,
+      "opacity": 0.95
+     }
+    },
+    {
+     "$replace": 4,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "*",
+       "$param.s",
+       0.085
+      ]
+     },
+     "n": 4,
+     "rotation": -90,
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_700",
+      "width": 1.1
+     },
+     "opacity": 0
+    },
+    {
+     "$replace": 2,
+     "type": "regular_polygon",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.s",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "*",
+           "$param.s",
+           0.5412
+          ]
+         },
+         0.6
+        ]
+       },
+       4.2
+      ]
+     },
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.night_500"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.night_800"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.2
+     }
+    }
+   ]
+  }
+ },
+ "stretch": {
+  "mode": "layout"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   6,
+   6,
+   6,
+   6
+  ]
+ },
+ "params": {
+  "s": {
+   "type": "number",
+   "default": 48
+  }
+ }
+}

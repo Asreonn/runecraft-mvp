@@ -122,6 +122,25 @@ def selections(service):
         for suffix in ("", "_hover", "_pressed"):
             yield Selection("hudv3.button", kind + suffix, kind + suffix)
     yield Selection("hudv3.button", "disabled", "disabled")
+    # Modular kit (Claude, 11 Dec, duet polish round 2): panel shell, title plate, rule, section strip, page tab,
+    # octagonal inventory socket and the craft altar ground. Variants are states; sizes are nine-slice or 1:1.
+    for state in ("default", "gold", "rune", "deep", "danger"):
+        yield Selection("hudv3.frame", state, state, {"w": 120, "h": 120}, margins=(28, 28, 28, 28))
+    for state in ("default", "gold", "rune", "danger"):
+        yield Selection("hudv3.header", state, state, {"w": 120, "h": 40}, margins=(24, 12, 24, 12))
+    for state in ("default", "gold", "rune"):
+        yield Selection("hudv3.divider", state, state, {"w": 64}, margins=(12, 5, 12, 5))
+    for state in ("default", "rune", "gold", "danger"):
+        yield Selection("hudv3.section", state, state, {"w": 96}, margins=(12, 8, 12, 8))
+    for state in ("default", "hover", "active"):
+        yield Selection("hudv3.tab", state, state, {"w": 140, "h": 40}, margins=(12, 12, 12, 12))
+    for state in ("default", "filled", "hover", "selected", "locked", "drop_ok", "drop_bad", "new",
+                  "r_common", "r_uncommon", "r_rare", "r_epic", "r_legendary"):
+        yield Selection("hudv3.slot", state, state)
+    for state in ("default", "filled", "selected", "drop_ok"):
+        yield Selection("hudv3.slot", f"root_{state}", state, {"s": 84})
+    for state in ("default", "charged"):
+        yield Selection("hudv3.altar", state, state)
     # Merchant chests (D5, 9 Dec): flat front walnut+iron chests in 3 sizes × 2 kinds × 5 rarity lock gems, 1:1
     for chest_kind, is_rune in (("rune", True), ("tower", False), ("artifact", False)):   # artifact: hexagon emboss
         for tier, dims, rivets, mega in (

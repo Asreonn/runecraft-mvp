@@ -79,3 +79,69 @@ Nothing old was touched. Seen while reading and left alone, as the prompt asks: 
 `rune/card__grade-beads__g1..g5`, Penpot `assets/ui/*.png` through `ui/skin.gd`, the `body_like(UISkin.box…)`
 margin shims, `ui/rune_tree.gd` / `ui/meta_trees_view.gd`, and the classic merchant half (`mint_offer.gd`,
 `pack_view.gd`).
+
+## Round 2 (asrin, 11 Dec 16:15): critique, modular kit, inventory and craft screens
+
+asrin asked for a UI/UX critique, more variants and components, better panels, a modular system, and in-game
+looking pictures of the inventory and crafting parts. Godot still can't run here, so the screens below are
+**mockups**: the map is the factory's in-game backdrop (`screens/preview/backdrops/bg_clean.png`), every UI piece is
+a factory render or a published asset at 1:1, and the text is set in Eczar / Nunito. Each picture says so in its
+bottom-left label.
+
+### Critique of the live kit
+
+1. **Two visual languages on one panel.** The craft page puts the granite `hudv3.band` around the old silver slot
+   skins (`rune/slot__armory__empty`) and the flat hexagram `craft_circle.png`. They predate HUD v3 and read as
+   another game. This is the biggest problem on the screen the player uses most.
+2. **No panel anatomy.** There is one shell (`hudv3.band`) and nothing to build a panel from: no title plate, no
+   section strip, no rule, no page tab. Every screen solves its header and grouping again in GDScript.
+3. **Flat value ladder.** Panel, wells and slots all sit in night 700–900. The eye has no layer to rest on, and the
+   granite speckle reads as noise more than stone.
+4. **Inventory states are not designed.** Hover, selected, drop target, wrong target, new loot, locked and rarity
+   are drawn ad hoc (glows, a lock icon on grey). Selected and drop target compete; locked reads as broken.
+5. **Tabs are buttons.** Craft / Merchant use the key art; the active page is a gold fill, which breaks the
+   "selection is a border light" rule.
+6. **Craft altar has no focal point.** The root socket floats on a thin line drawing; nothing says "put the rune
+   here" and nothing changes when the combination is ready.
+
+### What was added (factory specs, all new `hudv3.*`, tokens only)
+
+| Component | Size | States (variants) | Use |
+|---|---|---|---|
+| `hudv3.frame` | nine-slice, margins 28 | default, gold, rune, deep, danger | every panel and modal shell: carved stone rim, inner hairline, inner groove, corner studs |
+| `hudv3.header` | nine-slice, h 40 | default, gold, rune, danger | title plate (Eczar ≤ 22 inside), accent line in the variant colour |
+| `hudv3.divider` | nine-slice, h 11 | default, gold, rune | section rule with end pips |
+| `hudv3.section` | nine-slice, h 24 | default, rune, gold, danger | label strip for "RUNES 15 / 24" with a colour notch |
+| `hudv3.tab` | nine-slice 140×40 | default, hover, active | page tabs; active = cyan underline light, no fill change |
+| `hudv3.slot` | 48 (root 84) | default, filled, hover, selected, locked, drop_ok, drop_bad, new, r_common … r_legendary; root_default/filled/selected/drop_ok | octagonal inventory and altar socket |
+| `hudv3.altar` | 440 | default, charged | craft wheel ground: stone ring with 4 keystones, rune track, 6 graft marks, root seat; charged lights the track |
+
+Colours come from a new factory-only token group `hudv3.kit.*` in `component.tokens.json` that only points at
+existing primitives, so `data/ui/ui_tokens_v1.json` is unchanged. Selections are in `exporters/runtime.py`; the
+76 new PNGs (1x and 2x) and their manifest entries were published; no existing file or entry changed.
+
+The modular rule: **a panel = frame (material) + header (accent) + sections + dividers**, and the accent colour
+carries meaning — rune/cyan for crafting and selection, gold for rewards and the pause menu, danger for
+destructive confirms, deep for overlays.
+
+### Pictures
+
+- `duet_ui_polish_2026-12-11/mock_craft_today.png`: today's parts laid out like the craft page (reference).
+- `duet_ui_polish_2026-12-11/mock_craft_new.png`: the same page with the new kit, a combination ready.
+- `duet_ui_polish_2026-12-11/mock_inventory_new.png`: inventory states in use (selected, new loot, drop target,
+  wrong target, locked), with the rich tooltip and a blocked toast.
+- `duet_ui_polish_2026-12-11/mock_panels_new.png`: frame and header variants on the pause menu and a sell confirm.
+- `duet_ui_polish_2026-12-11/kit2_sheet.png`: every new component and state.
+
+### Not done in round 2, and why
+
+- **Not wired into the game.** `ui/slot.gd`, `ui/craft_table.gd`, `ui/rune_icon.gd` and the HUD pages still draw the
+  old skins. Switching them is UI code that has to be checked in the running game; without Godot here it would be
+  blind. The swap is small per file (texture ids), and should be done with a capture before and after.
+- **Altar size.** The spec says 440; the craft page gives the altar the free height, about 400 at 1080. The
+  mockups use 400 (the `d` parameter); the published texture is 440.
+
+### Open questions (round 2)
+
+- **Q5. Tab look:** A) cyan underline light (published), B) granite tab with a gold notch like the section strip.
+- **Q6. Locked slot:** A) dark socket with a short bar (published), B) the socket face hidden behind a stone plug.

@@ -3892,6 +3892,142 @@
         "$type": "color",
         "$value": "#E2504F"
       }
+    },
+    "kit": {
+      "$description": "HUD v3 modular kit (frame, header, divider, section, slot, tab, altar), Claude 11 Dec 2026.",
+      "$extensions": {
+        "runecraft": {
+          "factory_only": true
+        }
+      },
+      "alpha_shadow": {
+        "$type": "color",
+        "$value": "{color.alpha.shadow}"
+      },
+      "gold_200": {
+        "$type": "color",
+        "$value": "{color.gold.200}"
+      },
+      "gold_300": {
+        "$type": "color",
+        "$value": "{color.gold.300}"
+      },
+      "gold_50": {
+        "$type": "color",
+        "$value": "{color.gold.50}"
+      },
+      "gold_500": {
+        "$type": "color",
+        "$value": "{color.gold.500}"
+      },
+      "gold_600": {
+        "$type": "color",
+        "$value": "{color.gold.600}"
+      },
+      "ink_900": {
+        "$type": "color",
+        "$value": "{color.ink.900}"
+      },
+      "night_400": {
+        "$type": "color",
+        "$value": "{color.night.400}"
+      },
+      "night_450": {
+        "$type": "color",
+        "$value": "{color.night.450}"
+      },
+      "night_500": {
+        "$type": "color",
+        "$value": "{color.night.500}"
+      },
+      "night_550": {
+        "$type": "color",
+        "$value": "{color.night.550}"
+      },
+      "night_600": {
+        "$type": "color",
+        "$value": "{color.night.600}"
+      },
+      "night_700": {
+        "$type": "color",
+        "$value": "{color.night.700}"
+      },
+      "night_800": {
+        "$type": "color",
+        "$value": "{color.night.800}"
+      },
+      "night_900": {
+        "$type": "color",
+        "$value": "{color.night.900}"
+      },
+      "rarity_common": {
+        "$type": "color",
+        "$value": "{color.rarity.common}"
+      },
+      "rarity_epic": {
+        "$type": "color",
+        "$value": "{color.rarity.epic}"
+      },
+      "rarity_legendary": {
+        "$type": "color",
+        "$value": "{color.rarity.legendary}"
+      },
+      "rarity_rare": {
+        "$type": "color",
+        "$value": "{color.rarity.rare}"
+      },
+      "rarity_uncommon": {
+        "$type": "color",
+        "$value": "{color.rarity.uncommon}"
+      },
+      "red_300": {
+        "$type": "color",
+        "$value": "{color.red.300}"
+      },
+      "red_400": {
+        "$type": "color",
+        "$value": "{color.red.400}"
+      },
+      "red_700": {
+        "$type": "color",
+        "$value": "{color.red.700}"
+      },
+      "red_900": {
+        "$type": "color",
+        "$value": "{color.red.900}"
+      },
+      "rune_cyan": {
+        "$type": "color",
+        "$value": "{color.rune.cyan}"
+      },
+      "rune_cyan_hot": {
+        "$type": "color",
+        "$value": "{color.rune.cyan_hot}"
+      },
+      "rune_teal": {
+        "$type": "color",
+        "$value": "{color.rune.teal}"
+      },
+      "rune_teal_dark": {
+        "$type": "color",
+        "$value": "{color.rune.teal_dark}"
+      },
+      "stone_100": {
+        "$type": "color",
+        "$value": "{color.stone.100}"
+      },
+      "stone_300": {
+        "$type": "color",
+        "$value": "{color.stone.300}"
+      },
+      "stone_500": {
+        "$type": "color",
+        "$value": "{color.stone.500}"
+      },
+      "stone_700": {
+        "$type": "color",
+        "$value": "{color.stone.700}"
+      }
     }
   },
   "merchant": {
