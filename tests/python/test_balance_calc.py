@@ -112,14 +112,17 @@ class EnemyAndWave(unittest.TestCase):
         elites = [camp["elite_counts"] for camp in d["camps"]]
         self.assertGreater(d["tier"], 1)
         self.assertTrue(all("boss" not in vals for vals in elites))
-        self.assertAlmostEqual(sum(sum(e.values()) for e in elites), M._elite_quota(d["tier"]))
+        escorts = sum(camp["elite_escorts"] for camp in d["camps"])
+        self.assertEqual(escorts, 2)
+        self.assertAlmostEqual(sum(sum(e.values()) for e in elites) - escorts, M._elite_quota(d["tier"]))
 
-    def test_champion_factor_applies_to_hp_not_to_shield(self):
+    def test_champion_hp_uses_run_v3_table(self):
         d = M.wave_demand(1, 5)
         camp = next(row for row in d["camps"] if row["champion"])
         b = camp["type_stats"]["boss"]
-        factor = M.CAMPS["champions"][M.CAMPS["archetypes"][camp["archetype"]]["champion"]]["factor"]
-        self.assertAlmostEqual(camp["champion_ehp"], M.effective_hp(b["hp"] * factor, b["shield"], b["armor"]))
+        hp = M.wave_hp_base(1, 5) * M.RUN["champions"][camp["archetype"]]["hp"]
+        self.assertAlmostEqual(b["hp"], hp)
+        self.assertAlmostEqual(camp["champion_ehp"], M.effective_hp(hp, b["shield"], b["armor"]))
 
     def test_town_champion_escorts_are_counted(self):
         row = next(c for c in M.wave_demand(3, 5)["camps"] if c["archetype"] == "town")

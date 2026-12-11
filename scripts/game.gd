@@ -1230,13 +1230,15 @@ func _spawn_rank(stream: Dictionary, dt: float, start: float) -> void:
 	if stream.timer <= 0.0 and head >= 0:
 		var entry := start
 		var route: Curve3D = stream.route
-		var kind: String = str(troops[head])
+		var troop := str(troops[head])
+		var kind := RunV3.troop_kind(troop)
 		if _special_spawn_cap(kind, int(stream.id)) <= 0:
 			# Older saves can carry a precomputed illegal escort. Keep its release slot and admit a regular.
 			kind = "normal"
 			troops[head] = kind
+			troop = kind
 		var count := 1
-		while kind != "boss" and count < lanes.COUNT and head + count < troops.size() and troops[head + count] == kind and _stream_released(troops, release, head + count):
+		while kind != "boss" and count < lanes.COUNT and head + count < troops.size() and troops[head + count] == troop and _stream_released(troops, release, head + count):
 			count += 1
 		# held units before the head still spend their cadence slot at their old moment, so the rest of the
 		# army keeps the old timeline (no earlier slow units, no shorter wave)
@@ -1255,7 +1257,8 @@ func _spawn_rank(stream: Dictionary, dt: float, start: float) -> void:
 				entry = lanes.rank_entry(kind, slots, entry, route) if camps.roads_v1 else lanes.rank_entry(kind, slots, entry)
 			var delay := 0.0
 			for lane_id in slots:
-				_spawn(str(troops.pop_at(head)), entry, int(lane_id), int(stream.id), null, int(stream.get("wave", wave)))
+				troops.remove_at(head)
+				_spawn(kind, entry, int(lane_id), int(stream.id), null, int(stream.get("wave", wave)), true, troop == RunV3.ELITE_ESCORT)
 				if head < release.size(): release.remove_at(head)
 				var was_paid: bool = head < paid.size() and bool(paid[head])
 				if head < paid.size(): paid.remove_at(head)
@@ -1285,6 +1288,9 @@ func _spawn_rank(stream: Dictionary, dt: float, start: float) -> void:
 
 
 func _resolve_directed_wave() -> void:
+	if RunV3.active(self) and not dev_map:
+		var record_bonus := RunV3.pay_record_wave(account, campaign.run)
+		if record_bonus > 0.0: runlog.add("faith_record", {"map": int(campaign.run.map_index), "faith": record_bonus})
 	if account != null: account.flush_faith()
 	wave_state = "resolve"
 	director_queue = camps.resolve_directed()
@@ -1400,6 +1406,8 @@ func _next_map() -> void:
 	if not prepared.is_empty() and world_rt != null: prepared["_staged_terrain"] = true
 	wave = 0 # merchant setup must roll the new map's wave-zero stock
 	rebuild_map(prepared)
+	if RunV3.active(self) and not dev_map:
+		RunV3.note_map_reached(account, campaign.run)
 	preload("res://scripts/v3_artifacts.gd").on_map_start(self)
 	wave_state = "travel"
 	if _v3_ls != null and _v3_ls.visible:
@@ -1506,6 +1514,11 @@ func _v3_maybe_elite(e, spawn_wave: int) -> void:
 	var key := "elites_%d_%d" % [int(campaign.run.map_index), spawn_wave]
 	if int(v.get(key, 0)) >= quota: return
 	v[key] = int(v.get(key, 0)) + 1
+	_v3_apply_elite(e)
+
+
+func _v3_apply_elite(e) -> void:
+	var cfg: Dictionary = RunV3.cfg().wave.elite
 	e.max_hp *= float(cfg.hp)
 	e.stones = int(e.stones) * int(cfg.stones_mult)
 	e.v3_state["elite"] = true
@@ -1738,6 +1751,9 @@ func start_wave() -> void:
 	if wave_state != "build":
 		return
 	if camps.roads_v1 and (paused or camps.plan(wave + 1).is_empty()): return
+	if RunV3.active(self) and not dev_map:
+		v3_state()
+		RunV3.note_map_reached(account, campaign.run)
 	var bonus := early_call_bonus()       # before the state leaves "build"
 	var step := 2 if v3_double else 1
 	wave += step
@@ -2108,7 +2124,7 @@ func try_spawn(kind: String, entry := -1.0) -> bool:
 
 
 ## Low-level creation is also used by fixture tests that deliberately stack actors.
-func _spawn(kind: String, entry := -1.0, lane_id := 99, camp_id := -1, route_override: Curve3D = null, spawn_wave := -1, allow_elite := true) -> void:
+func _spawn(kind: String, entry := -1.0, lane_id := 99, camp_id := -1, route_override: Curve3D = null, spawn_wave := -1, allow_elite := true, force_elite := false) -> void:
 	if spawn_wave < 0: spawn_wave = wave
 	var e := Node3D.new()
 	e.set_script(EnemyScript)
@@ -2116,15 +2132,11 @@ func _spawn(kind: String, entry := -1.0, lane_id := 99, camp_id := -1, route_ove
 	if camps.roads_v1 and camp_id < 0: camp_id = camps.active
 	var route: Curve3D = route_override if route_override != null else camps.spawn_curve(camp_id)
 	var hp := wave_hp(spawn_wave)
-	var champion_factor := 1.0
 	var appearance: Dictionary = {}
 	if camps.roads_v1:
 		e.camp_id = camp_id
 		if kind == "boss" and camp_id >= 0:
-			var archetype: String = camps.camps[camp_id].archetype
-			var champion_type: String = str(camps.data.archetypes[archetype].champion)
-			var champion: Dictionary = camps.data.champions[champion_type]
-			champion_factor = float(champion.factor)
+			var champion: Dictionary = camps.champion_info(camp_id)
 			appearance = {"glb": champion.get("glb", "units/enemy_boss.glb"), "name_key": champion.get("name_key", "")}
 		camps.record_spawn(camp_id, kind)
 	else:
@@ -2133,8 +2145,11 @@ func _spawn(kind: String, entry := -1.0, lane_id := 99, camp_id := -1, route_ove
 	e.setup(next_eid, kind, hp, route, spec, spawn_wave, enemy_map_index(), enemy_batch, appearance, enemy_hp_ratio(kind))
 	e.set_meta("spawn_wave", spawn_wave)
 	if RunV3.active(self): e.armor = minf(e.armor_cap, e.armor + RunV3.armor_add(v3_tier()))
-	e.max_hp *= champion_factor
-	if allow_elite and RunV3.active(self) and kind != "boss": _v3_maybe_elite(e, spawn_wave)   # run v3 (BALANCE §3.2): elites from tier 3
+	if kind == "boss" and camps.roads_v1: e.max_hp = camps.champion_hp(camp_id, hp, e.max_hp)
+	if force_elite:
+		_v3_apply_elite(e)
+	elif allow_elite and RunV3.active(self) and kind != "boss":
+		_v3_maybe_elite(e, spawn_wave)   # run v3 (BALANCE §3.2): elites from tier 3
 	e.hp = e.max_hp
 	e.v3_state["summon_next_at"] = now + float(e.behavior.get("summon", {}).get("every", 6.0))
 	e.v3_state["tower_pulse_next_at"] = now + float(e.behavior.get("tower_pulse", {}).get("every", 7.0))
@@ -2229,7 +2244,7 @@ func on_enemy_killed(e) -> void:
 		preload("res://scripts/enemy_auras.gd").on_mage_death(e, enemies)
 	reward_mult *= v3_double_mult()
 	reward_mult *= v3_seal_reward_mult()
-	var base_mana := RunV3.kill_mana(v3_tier()) if RunV3.active(self) else float(e.mana_reward)
+	var base_mana := RunV3.kill_mana(v3_tier()) if RunV3.active(self) and e.mana_reward > 0.0 else float(e.mana_reward)
 	add_mana(base_mana * reward_mult * (mods.value("kill_mana", 1.0) if mods != null else 1.0) * V3Terrain.kill_mana_mult(self, e.global_position) * (events.ledger_mult("kill_mana") if events != null else 1.0), e.global_position, "kill")
 	if campaign != null:
 		campaign.run["kills"] = int(campaign.run.get("kills", 0)) + 1      # ST3: real kills of this run (player level XP)
@@ -3000,7 +3015,7 @@ func set_speed(x: float) -> void:
 
 
 func speed5_open() -> bool:
-	return unlocks != null and unlocks.feature("speed5")
+	return RunV3.active(self) or (unlocks != null and unlocks.feature("speed5"))
 
 
 ## D4 (Model A): the Esc pause menu is the only player pause (not a tool freeze, not a structure decision's modal).

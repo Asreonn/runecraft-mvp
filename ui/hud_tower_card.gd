@@ -133,7 +133,9 @@ func _tower_card() -> void:
 		if st != null and hud.game.store.tower_combine_ok(st, d.node):
 			return T.t("drop_combine", {"g": int(st.rune.grade) + 1, "n": hud.game.combine_fee(int(st.rune.grade))})
 		return T.t("drop_socket") if st and st.rune == null else T.t("drop_swap")
-	hud.sock_slot.tooltip_fn = func(): return hud.tips.tip_for(hud.game.selected_tower.rune if hud.game.selected_tower else null)
+	hud.sock_slot.tooltip_fn = func():
+		var tower = hud.game.selected_tower
+		return hud.tips.tip_for(tower.rune, tower) if is_instance_valid(tower) else ""
 
 	_place(content, hud.sock_slot, Rect2(64, 64, 40, 40))
 

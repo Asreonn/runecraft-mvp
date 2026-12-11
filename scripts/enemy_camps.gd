@@ -256,17 +256,17 @@ func _v3_armies(n: int, ids: Array, virtual: Array) -> Dictionary:
 	var opening := RunV3.seal_opening_weights(seal_mods, best, index, n)
 	if opening.is_empty():
 		opening = RunV3.opening_weights(best, index, game.seed_value, n, int(game.account.data.get("v3", {}).get("maps_won", 0)) == 0 if game.account != null else true)
-	var values := Threat.get_threat_values(game.spec)
 	var result := {}
 	var s_kinds: Array = []
 	for id: int in ids:
 		var c: Dictionary = virtual[id]
 		var final := int(c.attacks_left) == 1
 		var champ_count := _v3_champion_count(id, c, ids, virtual, final, champ_target)
-		var champion: Dictionary = data.champions[data.archetypes[c.archetype].champion]
+		var champion := RunV3.champion(str(c.archetype))
+		var escorts: Array = champion.escort.map(func(kind): return "brute" if kind == "elite" else kind)
 		var regular := total * float(c.threat_class) / maxf(0.001, class_sum)
-		var attack := {"regular": regular, "champion": champion if champ_count > 0 else {},
-			"total": regular + (float(values.boss) * float(champion.factor) if champ_count > 0 else 0.0),
+		var attack := {"regular": regular, "champion": {"escorts": escorts} if champ_count > 0 else {},
+			"total": regular + (float(champion.hp) if champ_count > 0 else 0.0),
 			"index": int(c.attacks_total) - int(c.attacks_left) + 1}
 		if not opening.is_empty():
 			attack["weights"] = opening
@@ -276,6 +276,11 @@ func _v3_armies(n: int, ids: Array, virtual: Array) -> Dictionary:
 		var troops: Array = generated.troops
 		var caps: Dictionary = data.compositions[c.composition].caps
 		if champ_count > 0:
+			# Threat places mandatory guards immediately before the champion. Keep the elite marker through release.
+			var guard_at := troops.find("boss") - escorts.size()
+			for i in escorts.size():
+				if champion.escort[i] == "elite" and guard_at + i >= 0 and troops[guard_at + i] == escorts[i]:
+					troops[guard_at + i] = RunV3.ELITE_ESCORT
 			_v3_apply_champion_seals(troops, champ_count, escort_kind, escort_count, caps)
 		if intro_now and id == ids[0] and int(caps.get(intro, 1)) > 0:
 			troops = troops.filter(func(t): return t != intro)
@@ -353,6 +358,15 @@ func champion_info(id: int) -> Dictionary:
 	return data.get("champions", {}).get(str(archetype.get("champion", "")), {})
 
 
+## Use the same camp HP for a spawned champion and its pre-wave inspection.
+func champion_hp(id: int, wave_base: float, scaled_hp: float) -> float:
+	if not roads_v1 or id < 0 or id >= camps.size():
+		return scaled_hp
+	if RunV3.active(game):
+		return wave_base * float(RunV3.champion(str(camps[id].archetype)).hp)
+	return scaled_hp * float(champion_info(id).get("factor", 1.0))
+
+
 func champion_castle_damage(id: int) -> int:
 	if not roads_v1 or id < 0 or id >= camps.size():
 		return 2
@@ -370,7 +384,10 @@ func record_outcome(id: int, kind: String, leaked: bool, elite := false) -> void
 		if game.events != null: fa *= game.events.ledger_mult("faith_gain")
 		fa *= game.v3_double_mult()                        # double wave: +25 % Faith
 		RunV3.earn_faith(game.account, fa)                 # K4: every kill pays faith, harder content pays more
-		game.v3_state()["faith_run"] = float(game.v3_state().get("faith_run", 0.0)) + fa
+		var state: Dictionary = game.v3_state()
+		state["faith_run"] = float(state.get("faith_run", 0.0)) + fa
+		if int(state.get("record_map", 0)) == int(game.campaign.run.map_index):
+			state["record_wave_faith"] = float(state.get("record_wave_faith", 0.0)) + fa
 	if not outcomes.has(id): return
 	var row: Dictionary = outcomes[id]
 	row["leaks" if leaked else "kills"] += 1
@@ -625,6 +642,9 @@ func restore(blob: Dictionary, completed: int) -> void:
 			if int(n) <= completed: continue
 			var rows := {}
 			for id in blob.wave_armies[n]: rows[int(id)] = blob.wave_armies[n][id].duplicate(true)
+			# Rebuild legacy v3 champion previews so queued fortress waves gain their authored guards.
+			if RunV3.active(game) and rows.values().any(func(row): return row.budget.champion.has("factor")):
+				continue
 			wave_armies[int(n)] = rows
 		_replan()
 	preview(completed + 1)

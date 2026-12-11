@@ -5,6 +5,7 @@ const AudioDirector := preload("res://scripts/audio/audio_director.gd")
 ## Part of the HUD, split out of hud.gd: hud.gd keeps every public member (tests, game.gd and the inspector use
 ## them), this file holds the code that builds / updates them through `hud`.
 
+const SupportData := preload("res://scripts/support/support_data.gd")
 const Keywords := preload("res://ui/keyword_text.gd")
 const S := preload("res://ui/style.gd")
 const T := preload("res://ui/i18n.gd")
@@ -92,10 +93,50 @@ func tip_for(node, tower = null) -> String:
 	var rl = hud.game.rl
 	var out := "[font_size=%d][b][i][color=#%s]%s[/color][/i][/b][/font_size]\n" % [
 		Tokens.font_size("card_title"), Tokens.color("color.text.accent").to_html(false), rl.node_label(node)]
+	if is_instance_valid(tower) and tower.role() == "supporter":
+		return Keywords.format(out + "\n" + support_summary(tower))
 	out += "\n\n" + rl.rune_summary(node, 6)
 	out += _event_reader(node, tower)
 	out += "\n" + T.t("tip_alt")
 	return Keywords.format(out)
+
+
+func support_summary(tower) -> String:
+	var runtime = hud.game.combat.support
+	var lines: PackedStringArray = []
+	for effect: Dictionary in SupportData.describe(tower.support_program, tower.support_mode, runtime.potency(tower)):
+		var kind := str(effect.kind)
+		var multiplier := float(effect.scale)
+		var parts: PackedStringArray = []
+		var ability: String = hud.game.rl.rune_name(effect.rune) if str(effect.ability).is_empty() else hud.game.rl.ability_name(effect.rune, effect.ability)
+		var key := "support_tip_" + kind
+		if T.has(key):
+			parts.append(T.t(key, {"p": _support_number(100.0 * float(effect.pct) * multiplier)}))
+		for stat in effect.add:
+			var base := int(effect.add[stat])
+			var amount := maxi(1, floori(absf(base) * multiplier / 1.5 + 0.0001)) * signi(base)
+			parts.append("%+d %s" % [amount, T.t("support_stat_" + str(stat))])
+		for stat in effect.mult:
+			var factor := 1.0 + (float(effect.mult[stat]) - 1.0) * minf(multiplier, 2.0)
+			parts.append("×%s %s" % [_support_number(factor), T.t("support_stat_" + str(stat))])
+		for stat in effect.patch:
+			var amount := float(effect.patch[stat]) * minf(multiplier, 2.0)
+			parts.append("+%s %s" % [_support_number(amount), T.t("support_stat_" + str(stat))])
+		if bool(effect.grant):
+			var status := str(effect.status)
+			var status_key := "support_status_" + status
+			parts.append(T.t("support_tip_grant", {"effect": T.t(status_key) if T.has(status_key) else ability}))
+		if not parts.is_empty():
+			var text := "%s · %s" % [ability, " · ".join(parts)]
+			if bool(effect.event_scoped): text += " " + T.t("support_tip_parent_event")
+			elif bool(effect.conditional): text += " " + T.t("support_tip_parent")
+			lines.append(text)
+	return "\n".join(lines)
+
+
+static func _support_number(value: float) -> String:
+	var result := str(snappedf(value, 0.01))
+	return result.replace(".", ",") if T.lang == "tr" else result
 
 
 ## F7 Specialization UC01: last wave's event count per host ability of the tower carrying this rune.

@@ -2,6 +2,7 @@ extends RefCounted
 ## One data registry, one persistent transaction/decision protocol for optional map content.
 const RunV3 := preload("res://scripts/run_v3.gd")
 const T = preload("res://ui/i18n.gd")
+const Bodies := preload("res://scripts/bodies.gd")
 const Towers = preload("res://scripts/towers.gd")
 const Packs = preload("res://scripts/packs.gd")
 const Dressing = preload("res://scripts/structure_dressing.gd")
@@ -318,8 +319,36 @@ func open_event(event_id: String) -> bool:
 	return true
 
 
+func _event_choice_view(event_id: String, card_idx: int) -> Dictionary:
+	var choice: Dictionary = game.events.card_choices(event_id, card_idx)
+	var options: Array = []
+	for raw in choice.get("ids", []):
+		var id := str(raw)
+		var row := {"pick_id": id, "disabled": false, "cost": "", "reason": "", "desc": "", "rarity": "common"}
+		var grade := int(choice.get("grade", 1))
+		match str(choice.field):
+			"artifact_id":
+				var artifact: Dictionary = Artifacts.data().artifacts.get(id, {})
+				row.merge({"label": Artifacts.text(id, "name"), "desc": Artifacts.card_text(id),
+					"icon": str(artifact.get("icon", "")), "rarity": str(artifact.get("rarity", "common"))}, true)
+			"body_id":
+				var item := {"tower": id, "grade": grade}
+				var skin := preload("res://ui/merchant_skin.gd")
+				row.merge({"label": skin.body_name(item), "desc": skin.body_mechanic_line(id, grade),
+					"rarity": Bodies.rarity(id), "item": item}, true)
+			"rune_family":
+				var item := {"rune": id, "grade": grade, "grafts": {}}
+				row.merge({"label": game.rl.node_label(item), "desc": game.rl.rune_summary(item, 2), "item": item}, true)
+		options.append(row)
+	var label := "ev3_pick_sacrifice" if choice.get("field") == "artifact_id" else "ev3_choose"
+	return {"title": T.t(label), "options": options, "cancel": true, "archetype": "relic",
+		"confirm_text": T.t(label), "event_pick_field": str(choice.get("field", ""))}
+
+
 func _event_view(d: Dictionary) -> Dictionary:
 	var eid := str(d.event)
+	if d.has("event_card"):
+		return _event_choice_view(eid, int(d.event_card))
 	if game.get("events") != null and game.events.has_method("panel_view"):
 		var pv: Dictionary = game.events.panel_view(eid)
 		if not pv.is_empty():
@@ -940,7 +969,12 @@ func _choose(index: int, d: Dictionary) -> bool:
 	if d.mode == "event":
 		var ev_view := _event_view(d)
 		var opts: Array = ev_view.get("options", [])
-		if index >= 0 and index < opts.size() and bool((opts[index] as Dictionary).get("v3_extra", false)):
+		if index < 0 or index >= opts.size(): return false
+		if d.has("event_card"):
+			var ok: bool = game.events.choose(str(d.event), int(d.event_card), {str(ev_view.event_pick_field): opts[index].pick_id})
+			if ok and is_same(d, meta().decision): _close()
+			return ok
+		if bool((opts[index] as Dictionary).get("v3_extra", false)):
 			var opt: Dictionary = opts[index]
 			var eid := str(d.event)
 			var blob: Dictionary = game.events.to_blob()
@@ -956,7 +990,13 @@ func _choose(index: int, d: Dictionary) -> bool:
 			game.add_stones(int(opt.get("stones", 2)), pos)
 			_close()
 			return true
-		var card_idx := int((opts[index] as Dictionary).get("card_index", index)) if (index >= 0 and index < opts.size()) else index
+		var card_idx := int((opts[index] as Dictionary).get("card_index", index))
+		var picks: Dictionary = game.events.card_choices(str(d.event), card_idx)
+		if not picks.is_empty():
+			if picks.ids.is_empty(): return false
+			d["event_card"] = card_idx
+			_changed()
+			return true
 		var ok: bool = game.events.choose(str(d.event), card_idx)
 		if ok and is_same(d, meta().decision): _close()
 		return ok
@@ -1274,6 +1314,9 @@ func cancel() -> bool:
 	var d: Dictionary = meta().decision
 	if d.mode in ["reveal", "receipt", "curse_replace", "seal", "start_relic", "start_tier"]: return false
 	if d.mode == "event":                             # closing keeps the letter pending until map end
+		if d.erase("event_card"):
+			_changed()
+			return true
 		_close()
 		return true
 	if d.mode == "structure" and d.get("cleanse", false):
@@ -1691,6 +1734,7 @@ static func check_blob(run: Variant, world: Variant) -> String:
 							if aid not in d.ids or d.revealed_ids.count(aid) != 1: return "damaged boss artifact reveals"
 				elif d.mode == "event":
 					if not d.get("event") is String or d.event.is_empty(): return "damaged event decision"
+					if d.has("event_card") and not _integer(d.event_card): return "damaged event card choice"
 				elif d.mode == "start_tier":
 					if not _integer(d.get("max")) or int(d.max) < 1: return "damaged start tier"
 				elif d.mode not in ["start_relic", "seal"]:

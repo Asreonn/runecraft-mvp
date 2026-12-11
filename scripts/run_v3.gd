@@ -98,6 +98,14 @@ static func kill_mana(k: int) -> float:
 	return float(cfg().economy.kill_mana) * money_mult(k)
 
 
+const CASTLE_BOOTH_LIMIT := 4
+const ELITE_ESCORT := "elite_brute_escort"
+
+
+static func troop_kind(troop: String) -> String:
+	return "brute" if troop == ELITE_ESCORT else troop
+
+
 static func champion(camp_type: String) -> Dictionary:
 	return cfg().champions.get(camp_type, cfg().champions.camp)
 
@@ -294,6 +302,46 @@ static func claim_faith_kill(account, run: Dictionary) -> bool:
 	if killed <= int(claims.get(run_id, 0)): return false
 	claims[run_id] = killed
 	return true
+
+
+## Record progress is keyed by the chosen start tier on this profile.
+static func note_map_reached(account, run: Dictionary) -> void:
+	if account == null: return
+	faith_store(account)
+	var v: Dictionary = run.v3
+	var tier_key := str(int(v.start_tier))
+	var index := int(run.map_index)
+	var records: Dictionary = account.data.v3.get_or_add("map_records", {})
+	var frontier := 1
+	for key in records:
+		if int(key) >= int(tier_key): frontier = maxi(frontier, int(records[key]))
+	if index > int(records.get(tier_key, 0)):
+		records[tier_key] = index
+		account.faith_dirty = true
+	if index > frontier:
+		v["record_map"] = index
+		v["record_wave_faith"] = 0.0
+
+
+## A record map pays the configured bonus on its first cleared wave's credited kills.
+static func pay_record_wave(account, run: Dictionary) -> float:
+	if account == null: return 0.0
+	var v: Dictionary = run.v3
+	var index := int(run.map_index)
+	if int(v.get("record_map", 0)) != index: return 0.0
+	var eligible := float(v.get("record_wave_faith", 0.0))
+	v.erase("record_map")
+	v.erase("record_wave_faith")
+	faith_store(account)
+	var paid: Dictionary = account.data.v3.get_or_add("record_bonus_paid", {})
+	var tier_key := str(int(v.start_tier))
+	if index <= int(paid.get(tier_key, 0)): return 0.0
+	paid[tier_key] = index
+	account.faith_dirty = true
+	var bonus := eligible * float(cfg().faith.record_bonus)
+	earn_faith(account, bonus)
+	v["faith_run"] = float(v.get("faith_run", 0.0)) + bonus
+	return bonus
 
 
 ## Mechanic rights: one per faith level, minus the ones spent.

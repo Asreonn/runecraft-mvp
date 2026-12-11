@@ -278,11 +278,6 @@
         "mult": 0.5,
         "maps": 2
       },
-      "thin_stock": {
-        "axis": "catalogue_lines",
-        "delta": -2,
-        "maps": 2
-      },
       "night_blindness": {
         "axis": "tower_range",
         "delta": -0.5,

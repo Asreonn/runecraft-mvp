@@ -1,8 +1,7 @@
 extends RefCounted
 ## Run v3 castle events engine (no UI; docs/design/run_v3/EVENTS.md, BALANCE.md §6).
 ## Data lives in data/events_v1.json; this engine knows only generic cost, effect and condition types.
-## Effects whose target systems do not exist yet are written to the run ledger at
-## `game.campaign.run["v3"]["ledger"]` for later systems to query via `ledger_mult` / `ledger_take`.
+## Timed effects are written to the run ledger for their runtime consumers.
 
 const PATH := "res://data/events_v1.json"
 const T := preload("res://ui/i18n.gd")
@@ -303,7 +302,8 @@ func from_blob(d: Dictionary) -> void:
 		entry["source"] = str(entry.get("source", ""))
 		if not entry.get("params") is Dictionary:
 			entry["params"] = {}
-		restored_ledger.append(entry)
+		if not _retired_effect(str(entry.type), str(entry.params.get("axis", ""))):
+			restored_ledger.append(entry)
 	v3["ledger"] = restored_ledger
 	if d.get("timers") is Array:
 		var restored_timers: Array = []
@@ -500,6 +500,10 @@ func _apply_card(event_id: String, card_idx: int, extra: Dictionary, force_ignor
 		if gamble_idx >= 0:
 			outcome = gamble_list[gamble_idx]
 			effects.append_array(outcome.get("effects", []))
+	if not extra.is_empty():
+		var picks := card_choices(event_id, card_idx)
+		if not picks.is_empty() and extra.has(picks.field) and not extra[picks.field] in picks.ids:
+			return false
 	if not _effects_ready(effects, event_id, card_idx, extra):
 		return false
 	var cost: Dictionary = card.get("cost", {})
@@ -713,6 +717,8 @@ func _pay_cost(event_id: String, cost: Dictionary, extra: Dictionary) -> bool:
 
 func apply_effect(eff: Dictionary, source: String = "event", extra: Dictionary = {}, card_idx: int = 0) -> bool:
 	var kind := str(eff.get("type", ""))
+	if _retired_effect(kind, str(eff.get("axis", ""))) or (kind == "curse" and eff.get("id") == "thin_stock"):
+		return true  # Older delayed effects still resolve.
 	match kind:
 		"mana":
 			var amt := float(eff.get("amount", 0.0))
@@ -782,10 +788,6 @@ func apply_effect(eff: Dictionary, source: String = "event", extra: Dictionary =
 			_add_ledger("curse", params, maps_left, source)
 			_log("event_curse", {"id": source, "curse": cid, "maps": maps_left})
 			return true
-		"catalogue_line", "catalogue_capacity":
-			var params_cat := _effect_params(eff)
-			_add_ledger(kind, params_cat, -1, source)
-			return true
 		"resident_capacity":                  # MERCHANTS_V4: one more merchant can live in the castle (whole run)
 			_add_ledger(kind, _effect_params(eff), -1, source)
 			return true
@@ -826,7 +828,7 @@ func apply_effect(eff: Dictionary, source: String = "event", extra: Dictionary =
 			return true
 		"pack":
 			return game != null and game.get("merchants") != null and game.merchants.v3_apply_event(eff, source)
-		"map_buff", "faith", "graft_coupon", "wave_preview", "map_element":
+		"map_buff", "faith", "graft_coupon", "wave_preview":
 			var params_g := _effect_params(eff)
 			var maps_g := int(eff.get("maps", 1))
 			if bool(params_g.get("starts_next_map", false)) and maps_g < 2:
@@ -836,6 +838,11 @@ func apply_effect(eff: Dictionary, source: String = "event", extra: Dictionary =
 		_:
 			push_error("events: unknown effect type %s" % kind)
 			return false
+
+
+static func _retired_effect(kind: String, axis: String) -> bool:
+	return kind in ["catalogue_line", "catalogue_capacity", "map_element"] or axis in [
+		"catalogue_lines", "alchemy_exchange", "next_champion_hp", "upgraded_rune_tower_speed"]
 
 
 func _apply_rune_effect(eff: Dictionary, source: String, extra: Dictionary, card_idx: int) -> bool:
@@ -1215,6 +1222,29 @@ func _castle_pos() -> Vector3:
 	return Vector3.ZERO
 
 
+func _open_rune_families() -> Array:
+	var families: Array = game.spec.get("runes", {}).keys()
+	families.sort()
+	return families.filter(func(f): return _family_open(str(f)))
+
+
+## A letter selection uses the same deterministic candidates as delivery.
+func card_choices(event_id: String, card_idx: int) -> Dictionary:
+	var cards: Array = data().get("events", {}).get(event_id, {}).get("cards", [])
+	if card_idx < 0 or card_idx >= cards.size() or not _card_block_reason(event_id, cards[card_idx], false).is_empty():
+		return {}
+	var card: Dictionary = cards[card_idx]
+	if int(card.get("cost", {}).get("artifact_sacrifice", 0)) > 0:
+		return {"field": "artifact_id", "ids": game.artifacts.ids()}
+	for eff: Dictionary in card.get("effects", []):
+		if str(eff.type) == "body" and int(eff.get("choices", 1)) > 1:
+			return {"field": "body_id", "ids": _body_candidates(event_id, card_idx, str(eff.get("role", "any")), int(eff.choices)),
+				"grade": clampi(int(eff.get("grade", 1)), 1, _body_grade_cap())}
+		if str(eff.type) == "rune" and bool(eff.get("selectable", false)):
+			return {"field": "rune_family", "ids": _open_rune_families(), "grade": clampi(int(eff.get("grade", 1)), 1, _rune_grade_cap())}
+	return {}
+
+
 func _pick_rune_family(rule: String, source: String, card_idx: int, ordinal: int, extra: Dictionary) -> String:
 	var preferred := str(extra.get("rune_family", ""))
 	if not preferred.is_empty() and _family_open(preferred):
@@ -1447,7 +1477,7 @@ func timers() -> Array:
 
 # ------------------------------------------------------------------ v2: panel view (docs/design/run_v3/PLAYTEST_2026-12-09.md D7)
 
-const _BAD_WHEN_HIGH := ["tower_price_growth", "next_champion_hp", "traveling_merchant_price", "shop_price", "graft_fee"]
+const _BAD_WHEN_HIGH := ["tower_price_growth", "traveling_merchant_price", "shop_price", "graft_fee"]
 
 
 ## The whole decision-panel dict for one letter: story, silence footer, and per choice its cost lines, outcome lines
@@ -1578,6 +1608,8 @@ func _curated_item(event_id: String, slot_idx: int) -> Dictionary:
 ## Player-facing lines of one effect: [{text, tone, icon}].
 func effect_lines(eff: Dictionary, event_id: String, card_idx: int) -> Array:
 	var kind := str(eff.get("type", ""))
+	if _retired_effect(kind, str(eff.get("axis", ""))) or (kind == "curse" and eff.get("id") == "thin_stock"):
+		return []
 	var icon := _effect_icon(eff)
 	match kind:
 		"mana", "stones":
@@ -1598,13 +1630,16 @@ func effect_lines(eff: Dictionary, event_id: String, card_idx: int) -> Array:
 				var c := _curated_choice(event_id, int(eff.get("slot_index", 0)))
 				return [{"text": Structures.curated_name(c) if not c.is_empty() else T.t("ev3_fx_rune_recipe"), "tone": "gain", "icon": icon}]
 			var key := "ev3_fx_rune_pick" if bool(eff.get("selectable", false)) else "ev3_fx_rune_open"
-			return [{"text": T.t(key, {"g": int(eff.get("grade", 1))}), "tone": "gain", "icon": icon}]
+			return [{"text": T.t(key, {"g": clampi(int(eff.get("grade", 1)), 1, _rune_grade_cap())}), "tone": "gain", "icon": icon}]
 		"body":
 			var role := str(eff.get("role", "any"))
 			var role_w := T.t("ev3_word_role_" + role) if T.has("ev3_word_role_" + role) else ""
 			var ch := int(eff.get("choices", 1))
+			if ch > 1 and game != null:
+				ch = _body_candidates(event_id, card_idx, role, ch).size()
 			var key_b := "ev3_fx_body_choice" if ch > 1 else "ev3_fx_body"
-			return [{"text": T.t(key_b, {"n": ch, "role": role_w, "g": int(eff.get("grade", 1))}).strip_edges().replace("  ", " "), "tone": "gain", "icon": icon}]
+			var grade := clampi(int(eff.get("grade", 1)), 1, _body_grade_cap())
+			return [{"text": T.t(key_b, {"n": ch, "role": role_w, "g": grade}).strip_edges().replace("  ", " "), "tone": "gain", "icon": icon}]
 		"artifact_offer":
 			var rar: Array = eff.get("rarities", ["common"])
 			var names: Array = []
@@ -1623,10 +1658,6 @@ func effect_lines(eff: Dictionary, event_id: String, card_idx: int) -> Array:
 			var cname := T.t(str(cdef.get("name_key", ""))) if cdef.has("name_key") else cid
 			var ctext := T.t(str(cdef.get("effect_key", ""))) if cdef.has("effect_key") else ""
 			return [{"text": T.t("ev3_fx_curse", {"name": cname, "what": ctext, "n": int(eff.get("maps", cdef.get("maps", 2)))}), "tone": "loss", "icon": icon}]
-		"catalogue_line":
-			return [{"text": T.t("ev3_fx_catalogue_line", {"n": int(eff.get("delta", 1))}), "tone": "gain", "icon": icon}]
-		"catalogue_capacity":
-			return [{"text": T.t("ev3_fx_catalogue_capacity", {"n": int(eff.get("delta", 1))}), "tone": "gain", "icon": icon}]
 		"resident_capacity":
 			return [{"text": T.t("ev3_fx_resident_capacity", {"n": int(eff.get("delta", 1))}), "tone": "gain", "icon": icon}]
 		"merchant_visit":
@@ -1659,10 +1690,8 @@ func effect_lines(eff: Dictionary, event_id: String, card_idx: int) -> Array:
 			var scope := "ev3_scope_this_map"
 			if kind == "next_map_mult" or bool(eff.get("starts_next_map", false)):
 				scope = "ev3_scope_next_map"
-			if axis == "alchemy_exchange":
-				return [{"text": T.t(scope, {"what": T.t("ev3_axis_alchemy_exchange", {"n": int(eff.get("rate", 10))})}), "tone": "gain", "icon": "stones"}]
 			if axis == "castle_max_temp":
-				return [{"text": T.t("ev3_fx_castle_temp", {"n": int(eff.get("delta", 0))}), "tone": "gain", "icon": "castle"}]
+				return [{"text": T.t("ev3_fx_castle_temp_next" if bool(eff.get("starts_next_map", false)) else "ev3_fx_castle_temp", {"n": int(eff.get("delta", 0))}), "tone": "gain", "icon": "castle"}]
 			var mult := float(eff.get("mult", 1.0))
 			var good := (mult >= 1.0) != (axis in _BAD_WHEN_HIGH)
 			var akey := "ev3_axis_" + axis
@@ -1674,13 +1703,10 @@ func effect_lines(eff: Dictionary, event_id: String, card_idx: int) -> Array:
 			var gk := "ev3_fx_coupon_next" if bool(eff.get("starts_next_map", false)) else "ev3_fx_coupon"
 			return [{"text": T.t(gk, {"n": int(eff.get("count", 1))}), "tone": "gain", "icon": icon}]
 		"wave_preview":
-			var wl: Array = [{"text": T.t("ev3_fx_wave_preview", {"n": int(eff.get("waves", 2))}), "tone": "gain", "icon": icon}]
+			var wl: Array = []
 			if float(eff.get("double_wave_bonus_add", 0.0)) > 0.0:
 				wl.append({"text": T.t("ev3_fx_double_bonus", {"p": _pct(1.0 + float(eff.double_wave_bonus_add))}), "tone": "gain", "icon": icon})
 			return wl
-		"map_element":
-			var el := str(eff.get("element", ""))
-			return [{"text": T.t("ev3_fx_map_element", {"what": T.t("ev3_word_el_" + el) if T.has("ev3_word_el_" + el) else el}), "tone": "gain", "icon": icon}]
 		"delayed":
 			var w := int(eff.get("waves", 1))
 			var out_d: Array = []

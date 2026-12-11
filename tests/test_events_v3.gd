@@ -38,16 +38,16 @@ func _test_catalog_and_locale(t) -> void:
 	var stage_n := 0
 	for eid in events:
 		if bool(events[eid].get("stage", false)): stage_n += 1
-		else: random_n += 1
-	# 30 v3 events + 14 profession events + the run-start castle-rune pick (MERCHANTS_V4 §3)
-	t.check(random_n == 45 and stage_n == 5, "catalog has 45 random events + 5 follow-up stages", "random=%d stages=%d" % [random_n, stage_n])
-	t.check(curses.size() == 8, "curse table has 8 curses", "got %d" % curses.size())
+		elif float(events[eid].get("weight", 1.0)) > 0.0: random_n += 1
+	# 26 live v3 events + 14 profession events; the category letter is explicitly offered.
+	t.check(random_n == 40 and stage_n == 5, "catalog has 40 random events + 5 follow-up stages", "random=%d stages=%d" % [random_n, stage_n])
+	t.check(curses.size() == 7, "curse table has 7 live curses", "got %d" % curses.size())
 	for cid in curses:
 		t.check(int(curses[cid].get("maps", 0)) == 2, "curse %s lasts 2 maps" % cid)
 	for eid in events:
 		var ev: Dictionary = events[eid]
 		var cards: Array = ev.get("cards", [])
-		t.check(cards.size() >= 2, "event %s has at least 2 cards" % eid)
+		t.check(cards.size() >= (2 if float(ev.get("weight", 1.0)) > 0.0 else 1), "event %s has actionable cards" % eid)
 		var has_ignore := false
 		for c in cards:
 			if bool((c as Dictionary).get("ignore", false)):
@@ -231,7 +231,7 @@ func _test_costs_and_effects(g, t) -> void:
 	g.inventory[0] = {"rune": "fire", "grade": 1, "grafts": {}}
 	t.check(ev.choose("unstable_rune", 0, {"inv_slot": 0}), "unstable_rune upgrades rune")
 	t.check(int(g.inventory[0].grade) == 2, "unstable_rune raised rune grade from 1 to 2")
-	t.check(is_equal_approx(ev.ledger_mult("upgraded_rune_tower_speed"), 0.85), "unstable_rune recorded tower speed debuff")
+	t.check(is_equal_approx(ev.ledger_mult("upgraded_rune_tower_speed"), 1.0), "unstable_rune applies only its live effects")
 
 	# 12. body effect (armory_cache G2 attacker + tribe_envoy)
 	t.fill_armory(g, false)
@@ -256,9 +256,8 @@ func _test_costs_and_effects(g, t) -> void:
 	t.check(ev.ledger_take("graft_coupon").size() == 1, "graft_coupon recorded")
 	t.check(ev.choose("scout_report", 0), "scout_report wave_preview")
 	t.check(ev.ledger_take("wave_preview").size() == 1, "wave_preview recorded")
-	t.check(ev.choose("crystal_vein", 0), "crystal_vein map_element")
-	var elems := ev.ledger_take("map_element")
-	t.check(elems.size() == 1 and str(elems[0].params.element) == "mana_crystal", "map_element mana_crystal recorded")
+	t.check(ev.choose("crystal_vein", 0), "a legacy crystal_vein letter still delivers its sale")
+	t.check(ev.ledger_take("map_element").is_empty(), "retired map_element is not recorded")
 	var mana_before: float = g.mana
 	t.check(ev.choose("loan", 0), "loan grants +120 mana and deferred cost")
 	t.check(g.mana == mana_before + 120.0, "loan granted 120 mana")
@@ -352,7 +351,7 @@ func _test_conditions_and_weighting(g, t) -> void:
 	for eid in drawn_locked:
 		if str(Events.data().events[eid].group) in gated_groups:
 			any_gated = true
-	t.check(not any_gated and drawn_locked.size() == 19, "locked groups excluded (6+6+4+3=19 start-open events)", "got %d" % drawn_locked.size())
+	t.check(not any_gated and drawn_locked.size() == 16, "locked groups and retired letters excluded", "got %d" % drawn_locked.size())
 
 	# has_artifact_axis condition
 	g.campaign.run["v3"]["artifact_axes"] = ["tick"]
@@ -426,7 +425,7 @@ func _test_no_repeat(g, t) -> void:
 			dup = true
 		seen[eid] = true
 	t.check(not dup, "pick never repeats an event within a run")
-	t.check(seen.size() == 30, "all 30 events reachable with no repeats", "got %d" % seen.size())
+	t.check(seen.size() == 26, "all 26 live events reachable with no repeats", "got %d" % seen.size())
 	t.check(ev.pick(rng) == "", "pick returns empty string once pool is exhausted")
 
 

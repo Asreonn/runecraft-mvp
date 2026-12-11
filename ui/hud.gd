@@ -953,7 +953,7 @@ func _world_rune_tip() -> void:
 		root.add_child(_world_tip_anchor)
 	_world_tip_anchor.size = Vector2(24, 24)
 	_world_tip_anchor.global_position = root.get_global_mouse_position() - Vector2(12, 12)
-	show_tip(tip_for(t.rune), _world_tip_anchor)
+	show_tip(tips.tip_for(t.rune, t), _world_tip_anchor)
 
 
 func show_tip(text: String, owner: Control) -> void:

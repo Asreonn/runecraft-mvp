@@ -5945,6 +5945,7 @@
    "shield": 1.2
   },
   "splitter": {
+   "contact_dps": 1.8,
    "glb": "units/enemy_splitter.glb",
    "hp": 1.6,
    "speed": 0.9,
@@ -5980,6 +5981,8 @@
    }
   },
   "mudling": {
+   "contact_dps": 0.7,
+   "mana": 0,
    "glb": "units/enemy_mudling.glb",
    "hp": 0.45,
    "speed": 1.15,
@@ -6015,6 +6018,8 @@
    }
   },
   "mudlet": {
+   "contact_dps": 0.7,
+   "mana": 0,
    "glb": "units/enemy_mudlet.glb",
    "hp": 0.2,
    "speed": 1.3,
@@ -6043,6 +6048,7 @@
    }
   },
   "necromancer": {
+   "contact_dps": 1.0,
    "glb": "units/enemy_necromancer.glb",
    "hp": 1.4,
    "speed": 0.8,
@@ -6078,6 +6084,8 @@
    }
   },
   "rattle": {
+   "contact_dps": 0.7,
+   "mana": 0,
    "glb": "units/enemy_rattle.glb",
    "hp": 0.25,
    "speed": 1.3,
@@ -6106,6 +6114,7 @@
    }
   },
   "portal": {
+   "contact_dps": 1.0,
    "glb": "units/enemy_portal.glb",
    "hp": 1.2,
    "speed": 0.95,
@@ -6138,6 +6147,7 @@
    }
   },
   "clockwright": {
+   "contact_dps": 1.0,
    "glb": "units/enemy_clockwright.glb",
    "hp": 1.5,
    "speed": 0.8,
@@ -6172,6 +6182,7 @@
    }
   },
   "piper": {
+   "contact_dps": 1.0,
    "glb": "units/enemy_piper.glb",
    "hp": 1.3,
    "speed": 0.9,
@@ -6205,6 +6216,7 @@
    }
   },
   "armadillo": {
+   "contact_dps": 1.8,
    "glb": "units/enemy_armadillo.glb",
    "hp": 1.8,
    "speed": 0.85,
@@ -6237,6 +6249,7 @@
    }
   },
   "oiler": {
+   "contact_dps": 0.7,
    "glb": "units/enemy_oiler.glb",
    "hp": 0.9,
    "speed": 1.15,

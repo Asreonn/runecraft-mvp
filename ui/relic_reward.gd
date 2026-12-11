@@ -79,10 +79,10 @@ func setup(g, owner_decision) -> void:
 	body = VBoxContainer.new()
 	body.add_theme_constant_override("separation", 14)
 	panel.add_child(body)
-	# blocks the world and the rest of the HUD, but lets the right panel (relic belt) through
-	var blocker := Blocker.new()
+	# Consume clicks anywhere outside the reward panel.
+	var blocker := Control.new()
 	blocker.name = "Blocker"
-	blocker.screen = self
+	blocker.mouse_filter = Control.MOUSE_FILTER_STOP
 	blocker.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(blocker)
 	move_child(blocker, 0)
@@ -323,21 +323,6 @@ func _open_belt() -> void:
 		return
 	hud.set_panel_collapsed(false, false, false)
 	hud.select_tab("craft", false)
-
-
-## Full-screen click shield with a hole where the right panel is.
-class Blocker extends Control:
-	var screen: Control
-
-	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_STOP
-
-	func _has_point(point: Vector2) -> bool:
-		var hud = screen.game.hud if screen != null and screen.game != null else null
-		if hud != null and is_instance_valid(hud.right_panel) and hud.right_panel.is_visible_in_tree() and not hud.panel_collapsed:
-			if hud.right_panel.get_global_rect().has_point(get_global_transform() * point):
-				return false
-		return true
 
 
 static func _icon(key: String) -> String:

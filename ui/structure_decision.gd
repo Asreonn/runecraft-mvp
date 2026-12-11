@@ -83,6 +83,17 @@ var _direct_cave := false       # true when Cave has 1 descend action (no HRP ca
 var _suppress_receipt := false  # prevents flashing the legacy receipt UI during synchronous confirm auto-advance
 
 
+## The shared structure picker can leave the inventory side panel interactive.
+class StructureBlocker extends Control:
+	var screen: Control
+
+	func _has_point(point: Vector2) -> bool:
+		var hud = screen.game.hud
+		if is_instance_valid(hud.right_panel) and hud.right_panel.is_visible_in_tree() and not hud.panel_collapsed:
+			return not hud.right_panel.get_global_rect().has_point(get_global_transform() * point)
+		return true
+
+
 func setup(g) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	game = g
@@ -91,9 +102,10 @@ func setup(g) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	blocker = RelicReward.Blocker.new()
-	blocker.name = "Blocker"
+	blocker = StructureBlocker.new()
 	blocker.screen = self
+	blocker.name = "Blocker"
+	blocker.mouse_filter = Control.MOUSE_FILTER_STOP
 	blocker.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	blocker.visible = false
 	add_child(blocker)
@@ -1425,13 +1437,24 @@ func _relic_card(row: Dictionary, index: int) -> Button:
 	rs.name = "RelicSocket"
 	rs.position = sock_at
 	rs.size = Vector2(sock, sock)
-	rs.setup(rarity, UISkin.tex(_icon_key(str(row.get("icon", "")))))
-	face.add_child(rs)
+	if row.has("item"):
+		var item: Dictionary = row.item
+		var slot := CardV8.TowerOfferSlot.new()
+		slot.offer = item
+		slot.position = sock_at + Vector2(5.0, 5.0)
+		slot.size = Vector2(82.0, 82.0)
+		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		face.add_child(slot)
+		rs.free()
+	else:
+		rs.setup(rarity, UISkin.tex(_icon_key(str(row.get("icon", "")))))
+		face.add_child(rs)
 
 	var bw := sock * 0.86
 	var bh := bw * (42.0 / 88.0)
-	var beads := _pic(face, "rune/card__grade-beads__g%d" % tier, Vector2(sock_at.x + (sock - bw) * 0.5, sock_at.y + sock - bh * 0.64), Vector2(bw, bh))
-	beads.name = "GradeBeads"
+	if not row.has("item"):
+		var beads := _pic(face, "rune/card__grade-beads__g%d" % tier, Vector2(sock_at.x + (sock - bw) * 0.5, sock_at.y + sock - bh * 0.64), Vector2(bw, bh))
+		beads.name = "GradeBeads"
 
 	var title_col := RU.INK if rarity == "common" else col.lerp(RU.INK, 0.45)
 	var y := sock_at.y + sock + 10.0

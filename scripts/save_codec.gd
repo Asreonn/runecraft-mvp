@@ -618,6 +618,7 @@ static func _director_camps(blob: Dictionary, v3 := false) -> bool:
 			var row: Variant = rows[camp_key]
 			if not row is Dictionary or not row.get("troops") is Array or row.troops.is_empty() or not row.get("budget") is Dictionary: return false
 			for kind in row.troops:
+				if v3 and kind == preload("res://scripts/run_v3.gd").ELITE_ESCORT: continue
 				if not preload("res://scripts/enemy.gd").DEFAULT_TYPES.has(kind): return false
 			var budget: Dictionary = row.budget
 			if not _integer(budget.get("index"), 1) or not budget.get("champion") is Dictionary: return false

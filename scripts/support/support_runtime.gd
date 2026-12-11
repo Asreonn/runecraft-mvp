@@ -229,7 +229,7 @@ func refresh(dt: float) -> void:
 
 
 func _scale(b: Dictionary) -> float:
-	return 1.0 if int(b.depth) == 0 else float(P.donor_grade_scale[clampi(int(b.grade), 1, 5) - 1])
+	return SupportData.branch_scale(b)
 
 
 ## Per-branch eligibility on an attacker: depth 0 always; a graft needs its parent's tags (or a parent that grants them).

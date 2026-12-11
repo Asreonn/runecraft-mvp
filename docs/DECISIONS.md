@@ -3210,3 +3210,30 @@ Codex'in "ürün/tasarım kararı" diye bıraktığı bulgular (`docs/research/g
 - **Gözcü (S04):** gözcü kulesi yalnız klasik/büyük dünyada var (run v3 şeridi baştan açık); değişiklik yok.
 - **Rekor ödemesi (skill T08):** rekor = bu profilin aynı ya da daha yüksek kademede ulaştığı en ileri harita; onu
   geçen koşu öder.
+
+## Duet incelemesi sonrası kararlar (kullanıcı onayı + Claude tasarımı, 11 Aralık 2026)
+
+Kaynak: Claude Duet game-designer incelemesi (https://claude.ai/artifact/Cpe5X4CbaJmrZTU7sD1v7s): ilk 4 haritada en
+zor dalganın talep/savunma oranı ≤ 0,75, 6. haritanın son dalgası 2,35; eserlerin yalnız 5'i dizilimi değiştiriyor.
+
+1. **Zorluk testere dişi.** Her harita kendi içinde tırmanır: ilk dalga oranı ≈ 0,6, son dalga ≈ 1,2; sonraki
+   harita yine ≈ 0,6'dan başlar (oran = `tools/balance_calc` talep / referans savunma). Boss haritalarında son dalga
+   ≈ 1,3. Ayar yalnız `data/run_v3.json` dalga/kademe eğrileriyle yapılır (harita içi büyüme, kademe adımı, dalga
+   bütçesi); kod sabiti yok. Hedef: M1–M6 her harita için ilk ve son dalga oranı ±0,1 içinde.
+2. **Eserler yeni element/gövdeye yönlendirir.** v3 havuzuna altı eser (sayılar `artifacts_v3.json` params'tan,
+   metin `{param}` ile):
+   - *Elementler Arası* (nadir): sahip olunan her farklı kule elementi için bütün kulelere +%6 hasar (en çok 5).
+   - *Yabancı Rün* (sıradan): her harita başında hiç kurmadığın bir aileden ücretsiz G1 rün.
+   - *Fırtına Kuyusu* (nadir): Islak düşmana vuran elektrik ×1,3 ve +1 sekme (su + elektrik).
+   - *Kor ve Zehir* (nadir): zehirli düşmandaki yanma tikleri ×1,25 (ateş + zehir).
+   - *Buz Kırıcı* (nadir): donmuş düşmana taş/çarpma hasarı ×1,5 (buz + taş).
+   - *Karma Tabur* (sıradan): 3 farklı gövde türün varsa destekçilere +1 menzil.
+   Simgeler Claude'un 2D fabrika işi; o gelene kadar aynı eksenin mevcut simgesi.
+3. **Mühür: zorluk + ödül eşli 3 kart.** Kolay (değiştiricisiz, temel ödül), orta (1 değiştirici, +ödül), zor
+   (2 değiştirici, daha çok ödül + kademe adımı). Değiştirici havuzu İnanç ağacındaki ilerlemeyle sırayla açılır
+   (başta yalnız can/sayı değiştiricileri; ağaç ilerledikçe hız, zırh, şampiyon, iki giriş). Seçim yine atlanamaz.
+4. **Görsellerde önce bozuk efektler.** Yeni görsel işten önce efekt denetiminin VFX bulguları ve görünmeyen etkiler
+   kapanır; yeni sanat ancak sonra.
+
+Daha önce kararlaştırılıp sıraya alınanlar (Duet): boss aşamaları (%66 / %33), dalga ortası kale mektubu sözleşmesi,
+rün/kule kodeksi + ilk açılışta duraklatmayan kısa açıklama; element zeminleri ve günlük tohum sonra.

@@ -2285,7 +2285,7 @@ class World(CombatStatuses):
         self.remove_enemy_from_fields(e, "died", event_budget=ctx.budget)
         self.stats["kills"] += 1
         self.stats["stones"] += int(e.stones)
-        self.stats["mana"] += SPEC["economy"]["mana_per_kill"]
+        self.stats["mana"] += SPEC["enemies"].get(e.kind, {}).get("mana", SPEC["economy"]["mana_per_kill"])
         if self.t < e.frozen_until:
             self.stats["kill_frozen"] = self.stats.get("kill_frozen", 0) + 1
         if self.stats["first_kill"] is None:

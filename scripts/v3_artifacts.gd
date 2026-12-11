@@ -185,7 +185,7 @@ static func castle_max_hp(game) -> int:
 	var v: Dictionary = game.campaign.run.get("v3", {}) if game != null and game.get("campaign") != null else {}
 	for entry: Dictionary in v.get("ledger", []):
 		var params: Dictionary = entry.get("params", {})
-		if entry.type == "castle_max_hp_run" or params.get("axis") in ["castle_max_temp", "castle_max_hp"]:
+		if not bool(params.get("starts_next_map", false)) and (entry.type == "castle_max_hp_run" or params.get("axis") in ["castle_max_temp", "castle_max_hp"]):
 			bonus += int(params.get("delta", 0))
 	return maxi(1, roundi(base) + bonus)
 

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "doc": "Run v3 castle letters v2 (Claude, 2026-12-09). Written by tools/events_v2_build.py — edit there. docs/design/run_v3/EVENTS_V2.md",
+  "doc": "Run v3 castle letters v2 and Merchant v4. Live catalogue. See docs/design/run_v3/EVENTS_V2.md and docs/DECISIONS.md.",
   "schedule": {
     "normal": [
       {
@@ -91,13 +91,6 @@
       "mult": 0.5,
       "name_key": "ev3_curse_hungry_crown_name",
       "effect_key": "ev3_curse_hungry_crown_effect"
-    },
-    "thin_stock": {
-      "maps": 2,
-      "axis": "catalogue_lines",
-      "delta": -2,
-      "name_key": "ev3_curse_thin_stock_name",
-      "effect_key": "ev3_curse_thin_stock_effect"
     },
     "night_blindness": {
       "maps": 2,
@@ -660,7 +653,7 @@
     },
     "alchemist": {
       "group": "trade",
-      "weight": 1.0,
+      "weight": 0.0,
       "title_key": "ev3_ev_alchemist_title",
       "story_key": "ev3_ev_alchemist_story",
       "line_key": "ev3_ev_alchemist_story",
@@ -672,21 +665,6 @@
         ]
       },
       "cards": [
-        {
-          "label_key": "ev3_ev_alchemist_c0",
-          "cost": {},
-          "effects": [
-            {
-              "type": "map_buff",
-              "axis": "alchemy_exchange",
-              "mult": 1.0,
-              "rate": 10,
-              "two_way": true,
-              "maps": 1
-            }
-          ],
-          "ignore": false
-        },
         {
           "label_key": "ev3_ev_alchemist_c1",
           "cost": {
@@ -774,7 +752,7 @@
     },
     "scout_report": {
       "group": "military",
-      "weight": 1.0,
+      "weight": 0.0,
       "title_key": "ev3_ev_scout_report_title",
       "story_key": "ev3_ev_scout_report_story",
       "line_key": "ev3_ev_scout_report_story",
@@ -792,23 +770,7 @@
           "effects": [
             {
               "type": "wave_preview",
-              "waves": 2,
               "double_wave_bonus_add": 0.1
-            }
-          ],
-          "ignore": false
-        },
-        {
-          "label_key": "ev3_ev_scout_report_c1",
-          "cost": {
-            "mana": 20
-          },
-          "effects": [
-            {
-              "type": "map_buff",
-              "axis": "next_champion_hp",
-              "mult": 0.9,
-              "maps": 1
             }
           ],
           "ignore": false
@@ -817,7 +779,7 @@
     },
     "deserter": {
       "group": "military",
-      "weight": 1.0,
+      "weight": 0.0,
       "title_key": "ev3_ev_deserter_title",
       "story_key": "ev3_ev_deserter_story",
       "line_key": "ev3_ev_deserter_story",
@@ -829,21 +791,6 @@
         ]
       },
       "cards": [
-        {
-          "label_key": "ev3_ev_deserter_c0",
-          "cost": {
-            "mana": 20
-          },
-          "effects": [
-            {
-              "type": "map_buff",
-              "axis": "next_champion_hp",
-              "mult": 0.8,
-              "maps": 1
-            }
-          ],
-          "ignore": false
-        },
         {
           "label_key": "ev3_ev_deserter_c1",
           "cost": {},
@@ -1325,7 +1272,7 @@
     },
     "crystal_vein": {
       "group": "mine",
-      "weight": 1.0,
+      "weight": 0.0,
       "title_key": "ev3_ev_crystal_vein_title",
       "story_key": "ev3_ev_crystal_vein_story",
       "line_key": "ev3_ev_crystal_vein_story",
@@ -1339,20 +1286,6 @@
         ]
       },
       "cards": [
-        {
-          "label_key": "ev3_ev_crystal_vein_c0",
-          "cost": {
-            "stones": 5
-          },
-          "effects": [
-            {
-              "type": "map_element",
-              "element": "mana_crystal",
-              "count": 1
-            }
-          ],
-          "ignore": false
-        },
         {
           "label_key": "ev3_ev_crystal_vein_c1",
           "cost": {},
@@ -1523,12 +1456,6 @@
               "type": "rune",
               "mode": "upgrade",
               "delta_grade": 1
-            },
-            {
-              "type": "map_buff",
-              "axis": "upgraded_rune_tower_speed",
-              "mult": 0.85,
-              "maps": 1
             }
           ],
           "ignore": false
@@ -2395,8 +2322,10 @@
           },
           "effects": [
             {
-              "type": "priest_heal",
-              "amount": 6,
+              "type": "map_buff",
+              "axis": "castle_max_temp",
+              "delta": 2,
+              "maps": 2,
               "starts_next_map": true
             }
           ],

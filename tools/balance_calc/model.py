@@ -45,6 +45,7 @@ THREAT = _threat_values(SPEC)
 MAP_COUNT = len(RUN["run"]["maps"])
 SAMPLE_SEEDS = tuple(range(1, 33))
 VARIANTS = ("actual", "pre-fix")
+ELITE_ESCORT = "elite_brute_escort"
 
 
 def roundi(value):
@@ -169,7 +170,7 @@ def _known_kinds(index, seen):
 
 
 @cache
-def _campaign_armies(tier_add, veteran, seeds):
+def _campaign_armies(tier_add, veteran, seeds, legacy_champions=False):
     """Reuse rules/python/camp_threat.py:123 for the real discrete draw.
 
     Python samples the Godot hash-selected profile/opening uniformly and keeps
@@ -213,9 +214,18 @@ def _campaign_armies(tier_add, veteran, seeds):
                     arch = archetypes[cid]
                     rules = CAMPS["archetypes"][arch]
                     appearances = [w for w, ids_w in enumerate(plan, 1) if cid in ids_w]
-                    champion = CAMPS["champions"][rules["champion"]] if wave == appearances[-1] else {}
+                    champion, champion_hp, elite_guards = {}, 0.0, []
+                    if wave == appearances[-1]:
+                        if legacy_champions:
+                            champion = CAMPS["champions"][rules["champion"]]
+                            champion_hp = THREAT["boss"] * champion["factor"]
+                        else:
+                            rule = RUN["champions"][arch]
+                            elite_guards = rule["escort"]
+                            champion = {"escorts": ["brute" if k == "elite" else k for k in elite_guards]}
+                            champion_hp = rule["hp"]
                     regular = budget * rules["threat"] / total_class
-                    total = regular + THREAT["boss"] * champion.get("factor", 0)
+                    total = regular + champion_hp
                     attack = {"regular": regular, "total": total, "champion": champion,
                               "index": appearances.index(wave) + 1}
                     if info["kind"] == "normal" and wave <= 2:
@@ -225,6 +235,12 @@ def _campaign_armies(tier_add, veteran, seeds):
                                          wave, map_seed, SPEC, gated, info["biome"], sorted(previous_s))
                     previous_s.update(draw["s_kinds"])
                     troops = draw["troops"]
+                    if elite_guards:
+                        first = troops.index("boss") - len(elite_guards)
+                        for i, escort in enumerate(elite_guards):
+                            slot = first + i
+                            if escort == "elite" and slot >= 0 and troops[slot] == "brute":
+                                troops[slot] = ELITE_ESCORT
                     if intro_now and cid == ids[0]:
                         troops = [k for k in troops if k != intro_now]
                         if "normal" in troops:
@@ -237,7 +253,7 @@ def _campaign_armies(tier_add, veteran, seeds):
                     camps.append((cid, arch, champion.get("factor", 1), regular, total, troops))
                 samples.setdefault((index, wave), []).append((budget, intro_now, camps))
                 if seen is not None:
-                    seen.update(k for *_, troops in camps for k in troops if k != "boss")
+                    seen.update("brute" if k == ELITE_ESCORT else k for *_, troops in camps for k in troops if k != "boss")
     return samples
 
 
@@ -256,13 +272,13 @@ def _wave_clear(wave):
 
 
 def wave_demand(index, wave, variant="actual", *, tier_add=0, veteran=False, hp_growth=None,
-                seeds=SAMPLE_SEEDS, legacy_income=False):
+                seeds=SAMPLE_SEEDS, legacy_income=False, legacy_champions=False):
     """Average initial roster, ordinary-hit EHP and full-clear income.
 
     Elite assignment uses first nominal releases across camps with camp ID
     breaking ties. Elites multiply HP and stones only (game.gd:1476).
     """
-    samples = _campaign_armies(tier_add, veteran, tuple(seeds))[index, wave]
+    samples = _campaign_armies(tier_add, veteran, tuple(seeds), legacy_champions)[index, wave]
     tier = tier_of(index, tier_add)
     hp_base = wave_hp_base(index, wave, tier_add, hp_growth)
     gap = spawn_gap(wave)
@@ -277,14 +293,14 @@ def wave_demand(index, wave, variant="actual", *, tier_add=0, veteran=False, hp_
     for budget, intro, camps in samples:
         times = {cid: nominal_releases(troops, gap) for cid, *_, troops in camps}
         spawn_order = sorted((times[cid][slot], cid, slot) for cid, *_, troops in camps
-                             for slot, kind in enumerate(troops) if kind != "boss")
+                             for slot, kind in enumerate(troops) if kind not in ("boss", ELITE_ESCORT))
         elited = {(cid, slot) for _, cid, slot in spawn_order[:_elite_quota(tier)]}
         sample_ehp = 0.0
         for cid, arch, factor, regular, target, troops in camps:
             row = camp_totals.setdefault(cid, {
                 "camp_id": cid, "archetype": arch, "budget_regular": regular,
                 "budget_total": target, "champion": False, "kind_counts": Counter(),
-                "elite_counts": Counter(), "ehp": 0.0, "champion_ehp": 0.0,
+                "elite_counts": Counter(), "elite_escorts": 0.0, "ehp": 0.0, "champion_ehp": 0.0, "champion_hp": 0.0,
                 "count": 0.0, "speed_sum": 0.0, "boss_release_s": 0.0, "last_regular_release_s": 0.0,
                 "first_regular_release_s": 0.0,
             })
@@ -292,17 +308,24 @@ def wave_demand(index, wave, variant="actual", *, tier_add=0, veteran=False, hp_
             if regular_releases:
                 row["first_regular_release_s"] += regular_releases[0]
                 row["last_regular_release_s"] += regular_releases[-1]
-            for slot, kind in enumerate(troops):
+            for slot, troop in enumerate(troops):
+                kind = "brute" if troop == ELITE_ESCORT else troop
                 stats = enemy_stats(kind, hp_base, wave, index, variant, tier)
                 hp, stones = stats["hp"], stats["stones"]
                 points = faith.get(kind, 1.0)
-                if (cid, slot) in elited:
+                if troop == ELITE_ESCORT:
+                    row["elite_escorts"] += 1
+                if (cid, slot) in elited or troop == ELITE_ESCORT:
                     hp *= elite["hp"]
                     stones *= elite["stones_mult"]
                     points = elite["faith"]
                     row["elite_counts"][kind] += 1
                 if kind == "boss":
-                    hp *= factor
+                    if legacy_champions:
+                        hp *= factor
+                    else:
+                        hp = hp_base * RUN["champions"][arch]["hp"]
+                    row["champion_hp"] += hp
                     row["champion"] = True
                     row["boss_release_s"] += times[cid][slot]
                     mana, bonus_stones = _champion_rewards(arch, tier)
@@ -317,7 +340,10 @@ def wave_demand(index, wave, variant="actual", *, tier_add=0, veteran=False, hp_
                     row["champion_ehp"] += ehp
                 row["kind_counts"][kind] += 1
                 row["count"] += 1
-                totals["kill_mana"] += stats["mana"] if legacy_income else RUN["economy"]["kill_mana"] * income_mult
+                if legacy_income:
+                    totals["kill_mana"] += stats["mana"]
+                elif legacy_champions or stats["mana"] > 0:
+                    totals["kill_mana"] += RUN["economy"]["kill_mana"] * income_mult
                 totals["kill_stones"] += stones if legacy_income else roundi(stones * RUN["economy"]["stones_per_kill_scale"])
                 totals["faith"] += points * faith_mult
         sample_totals.append(sample_ehp)
@@ -327,9 +353,11 @@ def wave_demand(index, wave, variant="actual", *, tier_add=0, veteran=False, hp_
                    for key in ("hp", "speed", "armor", "shield", "control_resist")}
             for kind in sorted(row["kind_counts"])
         }
-        for key in ("count", "ehp", "champion_ehp", "speed_sum", "boss_release_s",
+        for key in ("count", "ehp", "champion_ehp", "champion_hp", "elite_escorts", "speed_sum", "boss_release_s",
                     "first_regular_release_s", "last_regular_release_s"):
             row[key] /= n
+        if row["champion"]:
+            row["type_stats"]["boss"]["hp"] = row["champion_hp"]
         for key in ("kind_counts", "elite_counts"):
             row[key] = {kind: count / n for kind, count in sorted(row[key].items())}
     averages = {key: totals[key] / n for key in

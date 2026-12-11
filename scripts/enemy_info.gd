@@ -28,7 +28,7 @@ static func info(kind: String, game_or_null, camp_id := -1, actor = null, previe
 		stats.shield = actor.max_shield
 	elif game != null and game.camps.roads_v1:
 		if kind == "boss" and camp_id >= 0:
-			stats.hp *= float(game.camps.champion_info(camp_id).get("factor", 1.0))
+			stats.hp = game.camps.champion_hp(camp_id, hp_base, float(stats.hp))
 		if preload("res://scripts/run_v3.gd").active(game):
 			stats.armor = minf(float(scaled.armor_cap), float(stats.armor) + preload("res://scripts/run_v3.gd").armor_add(game.v3_tier()))
 	var traits: Array[Dictionary] = []

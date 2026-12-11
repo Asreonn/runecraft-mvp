@@ -239,11 +239,18 @@ static func _walk(spec: Dictionary, rl, grafts: Dictionary, parent: int, depth: 
 
 
 ## Branch text for the tower card / craft preview (plain data → ui/i18n keys; no UI drawing here).
-static func describe(prog: Dictionary, mode: String) -> Array:
+static func branch_scale(branch: Dictionary) -> float:
+	return 1.0 if int(branch.depth) == 0 else float(proj().donor_grade_scale[clampi(int(branch.grade), 1, 5) - 1])
+
+
+static func describe(prog: Dictionary, mode: String, potency := 1.0) -> Array:
 	var out: Array = []
 	for b in prog.get("branches", []):
 		var o: Dictionary = b.ally if mode == "ally" else b.enemy
 		out.append({"depth": int(b.depth), "id": str(b.id), "kind": str(o.get("kind", "")), "tags": o.get("tags", []),
-			"family": str(o.get("family", "")), "pct": float(o.get("pct", 0.0)), "add": o.get("add", {}), "mult": o.get("mult", {}),
+			"status": str(o.get("status", "")), "pct": float(o.get("pct", 0.0)),
+			"add": o.get("add", {}), "mult": o.get("mult", {}), "patch": o.get("patch", {}),
+			"grant": bool(o.get("grant", false)) and (int(b.depth) > 0 or bool(o.get("native_grant", false))),
+			"scale": potency * branch_scale(b), "ability": str(b.ability), "rune": str(b.rune),
 			"conditional": int(b.depth) == 1, "event_scoped": int(b.depth) >= 2})
 	return out

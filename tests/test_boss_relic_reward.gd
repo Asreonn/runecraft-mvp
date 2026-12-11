@@ -76,9 +76,8 @@ func run(g, t) -> void:
 	var labels: Array = card.front.find_children("*", "Label", true, false).map(func(l): return str(l.text))
 	t.check(not labels.has(T.t("rarity_" + card.rarity).to_upper()) and not labels.has(T.t("rarity_" + card.rarity)), "no rarity word on the card (colour + beads)")
 	var blocker: Control = rr.get_node("Blocker")
-	var rp: Rect2 = g.hud.right_panel.get_global_rect()
-	t.check(not blocker._has_point(blocker.get_global_transform().affine_inverse() * rp.get_center()) and blocker._has_point(Vector2(5, 5)),
-		"world and HUD are blocked, the right panel stays usable")
+	t.check(blocker.mouse_filter == Control.MOUSE_FILTER_STOP and blocker.get_global_rect() == rr.get_global_rect(),
+		"the reward click shield covers the full modal")
 	t.check(rr.take_btn.disabled and rr.skip_btn.visible and rr.skip_btn.tooltip_text != "", "Take needs a pick; Skip X is offered")
 	var choice := InputEventKey.new()
 	choice.keycode = KEY_2

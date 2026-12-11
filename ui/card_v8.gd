@@ -176,6 +176,8 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	set_price(cost)
 	price_seat.visible = show_price
 	_price_bg.visible = show_price
+	if not show_price and item.get("curse") is Dictionary:
+		_add_curse(item.curse)
 
 	# Selection rim: the frame itself switches to the gold "selected" face; kept as an always-hidden alias node
 	highlight = _picture("", Vector2.ZERO, base_size, "SelectedHighlight")
@@ -188,6 +190,30 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	_layers.add_child(overlay)
 	resized.connect(_layout)
 	_layout()
+
+
+func _add_curse(curse: Dictionary) -> void:
+	var id := str(curse.get("id", ""))
+	if id.is_empty() or id == "thin_stock": return
+	var tint := Tokens.color("color.red.300")
+	var rim := Panel.new()
+	rim.name = "CurseRim"
+	rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rim.size = base_size
+	var border := StyleBoxFlat.new()
+	border.draw_center = false
+	border.border_color = Tokens.color("color.red.700")
+	border.set_border_width_all(2)
+	border.set_corner_radius_all(6)
+	rim.add_theme_stylebox_override("panel", border)
+	_layers.add_child(rim)
+	var sigil := _picture("", Vector2(10, 10), Vector2(15, 15), "CurseSigil")
+	sigil.texture = Kit.icon_tight("ui", "skull", tint, 1)
+	sigil.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var label := _label(T.t(str(curse.get("name_key", "ev3_curse_%s_name" % id))),
+		Vector2(8, 102), Vector2(base_size.x - 16, 22), 12, tint)
+	label.name = "CurseName"
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
 func set_price(cost: int) -> void:

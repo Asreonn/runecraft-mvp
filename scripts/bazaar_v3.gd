@@ -104,7 +104,7 @@ func apply_pack_curse(curse_data: Dictionary) -> void:
 	if not _is_active() or curse_data.is_empty():
 		return
 	var cid := str(curse_data.get("id", ""))
-	if cid.is_empty():
+	if cid.is_empty() or cid == "thin_stock":
 		return
 	var cdef: Dictionary = cfg().pack_curses.curses.get(cid, {})
 	var maps_left := int(curse_data.get("maps_left", cdef.get("maps", cfg().pack_curses.maps_left)))
@@ -747,7 +747,7 @@ func capacity() -> int:
 			extra += int((entry.get("params", {}) as Dictionary).get("delta", 1))
 	if _has_artifact("V3S_TRADER"):
 		extra += int(V3Artifacts.param("V3S_TRADER", "capacity", 1.0))
-	return int(config().merchant.resident_capacity) + extra
+	return mini(RunV3.CASTLE_BOOTH_LIMIT, int(config().merchant.resident_capacity) + extra)
 
 
 func _trader_free_open_available() -> bool:
@@ -755,7 +755,7 @@ func _trader_free_open_available() -> bool:
 
 
 func has_resident(type: String) -> bool:
-	return _is_active() and _residents.any(func(m): return m.type == type)
+	return _is_active() and _active_residents().any(func(m): return m.type == type)
 
 
 func _flat(stat: String) -> int:
@@ -781,11 +781,28 @@ func buy_line(id: String) -> bool:
 	return _is_active() and id.begins_with("castle_") and game.buy_body(id.trim_prefix("castle_"))
 
 
+func _active_residents() -> Array:
+	var limit := RunV3.CASTLE_BOOTH_LIMIT
+	if _residents.size() <= limit:
+		return _residents
+	# Older saves can own more merchants than there are booths. Rotate them without losing ownership.
+	var first := ((_map_index - 1) * limit) % _residents.size()
+	var active: Array = []
+	for slot in limit:
+		active.append(_residents[(first + slot) % _residents.size()])
+	return active
+
+
+func _active_merchants() -> Array:
+	var active := _active_residents()
+	return active + _visitors.slice(0, RunV3.CASTLE_BOOTH_LIMIT - active.size())
+
+
 func visiting_merchants() -> Array:
 	var views: Array = []
 	if not _is_active() or game.bazaar_closed():
 		return views
-	for m: Dictionary in _residents + _visitors:
+	for m: Dictionary in _active_merchants():
 		var resident: bool = m in _residents
 		var products: Array = []
 		for p: Dictionary in m.products:
@@ -961,7 +978,7 @@ func _allowed() -> bool:
 
 
 func _find_merchant(id: String) -> Dictionary:
-	for m: Dictionary in _residents + _visitors:
+	for m: Dictionary in _active_merchants():
 		if str(m.id) == id:
 			return m
 	return {}
@@ -1116,19 +1133,21 @@ func on_map_start(map_index: int) -> void:
 	game.economy.supporter_buys = 0
 	_keep_letter_chests()
 	_visitors.clear()
-	for m: Dictionary in _residents:
+	var active := _active_residents()
+	for m: Dictionary in active:
 		_restock(m)
-	var open := _open_types().filter(func(type): return not has_resident(str(type)))
+	var open := _open_types().filter(func(type): return not _residents.any(func(m): return m.type == type))
 	_shuffle(open, _rng(["visitors", _map_index]))
-	for i in mini(open.size(), int(config().merchant.base_count) + _extra_merchant_count()):
-		_arrive(str(open.pop_front()))
-	for requested in _arrivals:
-		var type := str(requested)
-		if type == "" and not open.is_empty(): type = str(open.front())
-		if type != "" and not has_resident(type) and not _visitors.any(func(m): return m.type == type):
-			_arrive(type)
-			open.erase(type)
+	var queued := _arrivals.duplicate()
 	_arrivals.clear()
+	for requested in queued:
+		var type := str(open.front()) if str(requested).is_empty() and not open.is_empty() else str(requested)
+		if type.is_empty() or _residents.any(func(m): return m.type == type) or _visitors.any(func(m): return m.type == type):
+			continue
+		_admit_visitor(type, active.size())
+		open.erase(type)
+	for i in mini(open.size(), maxi(0, int(config().merchant.base_count) + _extra_merchant_count() - _visitors.size())):
+		_admit_visitor(str(open[i]), active.size())
 	if _next_heal > 0:
 		_heal(_next_heal)
 		_next_heal = 0
@@ -1137,6 +1156,13 @@ func on_map_start(map_index: int) -> void:
 			and game.get("events") != null and game.events != null:
 		game.events.offer("castle_rune_category")
 	_emit_changed()
+
+
+func _admit_visitor(type: String, resident_count: int) -> void:
+	if _visitors.size() + resident_count < RunV3.CASTLE_BOOTH_LIMIT:
+		_arrive(type)
+	elif type not in _arrivals:
+		_arrivals.append(type)
 
 
 func _arrive(type: String) -> void:
