@@ -319,3 +319,33 @@ Pictures: `topbar5_before_after.png`, `kit5_parts.png`, `mock5_hud_craft.png`, `
 
 Checks: factory unittests 92 run, same 8 baseline errors; `tools/verify_layout.py` same 8 baseline errors; manifest
 288 ids, 0 missing files. `tests/run.sh` and `tools/import_check.sh` not run (no Godot).
+
+## Round 6: better hexagon and octagons, joined speed control, craft arcs, chest opening, merchant (asrin, 11 Dec 17:51)
+
+asrin kept the round 5 panel ornament removal, and asked to keep the top bar hexagon and octagons but draw them better, to join the 1x to 5x buttons, to drop the text under the craft circle and show grafts as arcs around the rune, and to design the chest opening and the merchant panel.
+
+### Shipped in the game (factory parts plus code, untested in Godot)
+
+- **Top bar medallions** (`hudv3.medallion_level`, `medallion_wave`, `medallion_castle`) and **wave cells** (`hudv3.cell`): the round 4 hexagon and octagons are back in `ui/hudv3_parts.gd` MEDALLION, and the factory redraws them with a faceted stone bezel lit from the top left, an ink edge, a carved night groove, an inverted inner lip and a radial face. Round 5's chamfered progress track is removed again; the level ring sits at r-5. `topbar6_before_after.png`.
+- **Joined speed control**: new parts `hudv3.speed_track` (one recessed trough, nine-slice) and `hudv3.speed_seg` (default, hover, pressed, active; active is a rune cyan border light). `V3.segment_track()` and `V3.segment()` build it; `ui/hud_status.gd` puts Speed1/2/3/5 into one track that resizes when the 5x unlock shows. Button names, `hud.ctrl_btns` and the unlock logic are unchanged.
+- **Craft circle text**: `ui/craft_table.gd` hides the status line under the circle. Its text and tooltip still update, because tests read them.
+- `ui/meta_keeper.gd`, `ui/castle_bar.gd`, `ui/hud_run_meta.gd` went back to their round 4 state, because round 5 changed them only for the shapes asrin wanted kept.
+
+### Designs only (mocks, new factory parts not yet published)
+
+- **Craft as a sunburst** (`mock6_hud_craft.png`, `mock6_craft_drag.png`): the rune sits in the centre, each graft socket is an arc in ring 1 (r 82, 44 wide), and each graft's own sub-grafts are smaller arcs in ring 2 (r 126, 22 wide), coloured by family. Empty sockets are dim arcs with the ability icon; while dragging, the sockets that accept the rune light up. The Craft button sits right under the circle. New part: `hudv3.graft_arc` (params d, r, w, start, end; one state per family).
+- **Chest opening** (`mock6_chest_storyboard.png`, steps `mock6_chest_1..4.png`): hold to open with a ring that fills around the chest, faint rays in the colour of the best card inside, a queue counter and a pity meter; then a burst with the cards fanned face down, each edge already glowing its rarity; cards turn from worst to best, so the best card is the last to flip; the reveal gets full rays, the gold title and "Keep" plus "Open next". The frame shrinks from 1100x820 to 820x620 so the chest is the stage. New parts: `hudv3.loot_rays`, `hudv3.card_tell`.
+- **Merchant** (`mock6_merchant.png`): the castle market page with an awning, a joined stall switcher built from the speed control parts, a portrait with the restock wave, and four shelves (towers, runes priced in mana with sold and too-poor states, chests with their rarity edge, a mana-to-stone exchange well).
+
+### Notes
+
+- The renderer ignores `opacity` on a stroke (`renderer/paint.py` `_stroke`). Round 6 specs carry it as layer opacity instead. Round 4 and 5 specs still have stroke opacities that never took effect; I left them, because those looks are approved as rendered.
+- Published and copied this round: `hudv3.cell`, `hudv3.medallion_castle`, `hudv3.medallion_level`, `hudv3.medallion_wave`, `hudv3.speed_seg`, `hudv3.speed_track` plus the manifest (290 ids, 0 missing files, bytes verified against the build). `graft_arc`, `loot_rays` and `card_tell` exist as specs only.
+- Checks: factory unit tests 92 run, the same 8 errors as the base branch (sigil sets, preview screens); `tools/verify_layout.py` the same 8 errors as the base branch (missing `.gdignore`, standartTower sources). `tests/run.sh` and `tools/import_check.sh` need Godot, which cannot run here, so the GDScript changes are untested.
+- Scripts: `duet_ui_polish_2026-12-11/scripts/gen_v6.py`, `topbar6.py`, `mocks6.py`, `chest6.py`, `merchant6.py`.
+
+### Open question
+
+Wiring the three designs into the game:
+1. **Wire them now**: publish `graft_arc`, `loot_rays`, `card_tell`, and change `craft_table.gd`, the chest stage and the merchant panel to match the mocks. Untested here, so it needs a Godot run on your side.
+2. **Design first**: keep them as mocks until the look is approved, then wire them in one pass.

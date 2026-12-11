@@ -315,7 +315,7 @@ func _ring_visibility() -> void:
 		var deep: bool = show_exp and (int(graph_layout.get("hidden_total", 0)) > 0 or int(graph_tree.get("max_depth", 0)) >= 3 or int(graph_tree.get("active_branches", 0)) >= 3)
 		_expand_badge.visible = deep
 	return_root_btn.visible = not open and game.craft.get("root_replacement") != null
-	status.visible = open or game.craft.get("root_replacement") != null
+	status.visible = false   # 11 Dec (user): no recipe line under the circle; its text stays as the tooltip source
 	queue_redraw()
 
 
@@ -395,7 +395,7 @@ func update_cost() -> void:
 			for donor in game.craft.pending[ability_id]:
 				recipe.append("%s → %s" % [game.rl.node_label(donor), game.rl.ability_name(b.rune, ability_id)])
 	var staged := _staged_root_text()
-	status.visible = has_root
+	status.visible = false   # 11 Dec (user): the line under the circle is gone (text and tooltip still kept)
 	status.text = staged
 	if has_root:
 		recipe.append(staged)

@@ -15,12 +15,12 @@ const CY := 66.0
 const BAND_Y := 28.0
 const BAND_H := 76.0
 
-## 11 Dec (user: the top-bar hexagons and octagons look bad): every medallion is the kit's 45-degree chamfered square,
-## sized to sit inside the 76 px band (half-size r, chamfer in px); the track runs in its groove 5 px in.
+## 11 Dec (user: keep the hexagon and the octagons, draw them better): the medallion art was redrawn in the factory
+## (one crisp bevelled bezel, a groove for the track 5 px in, no drop shadow, no rivets); the shapes stay.
 const MEDALLION := {
-	"medallion_level": {"r": 30.0, "sides": 4, "rot": 0.0, "chamfer": 9.0},
-	"medallion_wave": {"r": 30.0, "sides": 4, "rot": 0.0, "chamfer": 9.0},
-	"medallion_castle": {"r": 26.0, "sides": 4, "rot": 0.0, "chamfer": 8.0},
+	"medallion_level": {"r": 38.0, "sides": 6, "rot": -90.0},
+	"medallion_wave": {"r": 44.0, "sides": 8, "rot": -67.5},
+	"medallion_castle": {"r": 30.0, "sides": 8, "rot": -67.5},
 }
 
 
@@ -65,15 +65,49 @@ static func key(rect: Rect2, text := "", icon_name := "", tint := "color.bone.50
 
 static func set_active(b: Button, on: bool) -> void:
 	var faces := {"normal": "default", "hover": "hover", "pressed": "pressed", "hover_pressed": "pressed", "disabled": "default", "focus": "default"}
+	var seg := b.has_meta("hudv3_seg")
+	var part := "hudv3.speed_seg" if seg else "hudv3.key"
 	for state in faces:
-		b.add_theme_stylebox_override(state, Kit.box("hudv3.key", "active" if on else faces[state]))
-	var col := Tokens.color("color.ink.800") if on else Tokens.color("color.bone.50")
+		b.add_theme_stylebox_override(state, Kit.box(part, "active" if on else faces[state]))
+	var col := Tokens.color("color.bone.50") if seg else (Tokens.color("color.ink.800") if on else Tokens.color("color.bone.50"))
+	if seg and not on:
+		col = Tokens.color("color.bone.100")
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(c, col)
 	b.add_theme_color_override("icon_normal_color", col)
 	b.add_theme_color_override("icon_hover_color", col)
 	b.add_theme_color_override("icon_pressed_color", col)
 	b.set_meta("hudv3_active", on)
+
+
+## Joined control (11 Dec, user: "1x..5x as one joined control"): one recessed trough (`segment_track`) holding flush
+## segments (`segment`), 2 px of trough between them; `set_active` lights the chosen one with a cyan border light.
+const SEG_W := 52.0
+const SEG_H := 38.0
+const SEG_GAP := 2.0
+const SEG_PAD := 3.0
+
+
+static func segment_track(node_name: String, pos: Vector2, count: int) -> Panel:
+	var p := Panel.new()
+	p.name = node_name
+	p.position = pos
+	p.size = segment_track_size(count)
+	p.add_theme_stylebox_override("panel", Kit.box("hudv3.speed_track"))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
+
+
+static func segment_track_size(count: int) -> Vector2:
+	return Vector2(SEG_PAD * 2.0 + count * SEG_W + maxi(0, count - 1) * SEG_GAP, SEG_H + SEG_PAD * 2.0)
+
+
+static func segment(index: int, text: String) -> Button:
+	var b := key(Rect2(SEG_PAD + index * (SEG_W + SEG_GAP), SEG_PAD, SEG_W, SEG_H), text)
+	b.set_meta("hudv3_seg", true)
+	b.add_theme_font_size_override("font_size", 17)
+	set_active(b, false)
+	return b
 
 
 static func medallion(id: String, center: Vector2) -> TextureRect:
@@ -93,15 +127,11 @@ class PolyProgress extends Control:
 	var color := Color.WHITE
 	var ghost_color := Color(1, 1, 1, 0.45)
 	var width := 4.5
-	var chamfer := -1.0     # >= 0: a chamfered square of half-size `radius` (the track), else a regular polygon
 
 	func _init(spec: Dictionary, tint: Color) -> void:
 		sides = int(spec.sides)
 		radius = float(spec.r) - 5.0
 		rot = float(spec.rot)
-		if spec.has("chamfer"):
-			# the same 45-degree cut, moved 5 px in: it shortens by 5 * (2 - sqrt 2)
-			chamfer = maxf(0.0, float(spec.chamfer) - 5.0 * (2.0 - sqrt(2.0)))
 		color = tint
 		ghost_color = Color(tint, 0.47)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -121,15 +151,6 @@ class PolyProgress extends Control:
 	func _trace() -> PackedVector2Array:
 		var c := size * 0.5
 		var pts := PackedVector2Array()
-		if chamfer >= 0.0:
-			# clockwise from the top edge's midpoint, like the octagon before it
-			var h := radius
-			var q := chamfer
-			for p in [Vector2(0, -h), Vector2(h - q, -h), Vector2(h, -h + q), Vector2(h, h - q), Vector2(h - q, h),
-					Vector2(-h + q, h), Vector2(-h, h - q), Vector2(-h, -h + q), Vector2(-h + q, -h)]:
-				pts.append(c + p)
-			pts.append(pts[0])
-			return pts
 		for k in sides:
 			var ang := deg_to_rad(rot + 360.0 * k / sides)
 			pts.append(c + Vector2(cos(ang), sin(ang)) * radius)

@@ -21,6 +21,7 @@ var hud
 var resources_plaque: Control
 var stone_well: Control
 var wave_plaque: Control
+var speed_track: Control
 var boss_pip: Control
 var boss_skull: TextureRect
 var boss_lbl: Label
@@ -59,16 +60,15 @@ func _init(h) -> void:
 
 func _top_left() -> void:
 	## HUD v3 "keeper": a granite band (named for the existing layout audits) with two readout wells — mana + rate,
-	## stones + the run's HRP (added by hud_run_meta) — and the level medallion inside its left end (11 Dec: a
-	## chamfered square that sits in the band, which now starts at the 24 px screen margin like the letter under it).
+	## stones + the run's HRP (added by hud_run_meta) — and the hexagon level medallion over its left end.
 	var V3 := preload("res://ui/hudv3_parts.gd")
-	var plaque := V3.band("ResourcesPlaqueV8", Rect2(24, V3.BAND_Y, 328, V3.BAND_H))   # user 29 Nov: hug the readouts
+	var plaque := V3.band("ResourcesPlaqueV8", Rect2(84, V3.BAND_Y, 268, V3.BAND_H))   # user 29 Nov: hug the readouts
 	resources_plaque = plaque
 	hud.root.add_child(plaque)
 	# wells sit 12 px inside the band (clear of its groove; user 29 Nov: "mana bar overlaps the border")
-	var mana_well := V3.well(Rect2(96, 12, 220, 24))
+	var mana_well := V3.well(Rect2(36, 12, 220, 24))
 	plaque.add_child(mana_well)
-	stone_well = V3.well(Rect2(96, 40, 220, 24))
+	stone_well = V3.well(Rect2(36, 40, 220, 24))
 	plaque.add_child(stone_well)
 	var skin := preload("res://ui/skin.gd")
 	for pair in [[mana_well, "rune/resource__icon__mana"], [stone_well, "rune/resource__icon__mana-stone"]]:
@@ -149,21 +149,25 @@ func _layout_wave_buttons() -> void:
 
 
 func _top_center() -> void:
-	## HUD v3 "wave crest": one granite band (WavePlaque, 700×76) centred on x = 960 — five carved speed keys on its
-	## left wing, the boss pip + up to three enemy cells on its right wing — the wave medallion (a chamfered square since 11 Dec) (number, "/ N",
+	## HUD v3 "wave crest": one granite band (WavePlaque, 700×76) centred on x = 960 — the joined speed control on its
+	## left wing, the boss pip + up to three enemy cells on its right wing — the octagon wave medallion (number, "/ N",
 	## wave progress along its border) over its centre, and Start wave hanging 16 px under it.
 	var V3 := preload("res://ui/hudv3_parts.gd")
 	wave_plaque = V3.band("WavePlaque", Rect2(610, V3.BAND_Y, 700, V3.BAND_H))
 	hud.root.add_child(wave_plaque)
+	# 11 Dec (user): the speeds are one joined control, a trough with flush segments, centred in the left wing
+	# (x 142, where the four keys sat); the 5x segment joins it once unlocked and the trough grows to fit.
+	speed_track = V3.segment_track("SpeedTrack", Vector2.ZERO, 4)
+	wave_plaque.add_child(speed_track)
 	for i in SPEEDS.size():
-		# four keys centred in the left wing where five used to sit (the wing art is unchanged)
-		var b: Button = V3.key(Rect2(37 + i * 54, 16, 48, 44), ["1×", "2×", "3×", "5×"][i])
+		var b: Button = V3.segment(i, ["1×", "2×", "3×", "5×"][i])
 		b.pressed.connect(func(): hud.game.set_speed(SPEEDS[i]))
 		b.name = ["Speed1", "Speed2", "Speed3", "Speed5"][i]
 		if i == 3:
 			b.visible = hud.game.speed5_open()
 		hud.ctrl_btns.append(b)
-		wave_plaque.add_child(b)
+		speed_track.add_child(b)
+	_fit_speed_track()
 	# right wing: boss pip, then the enemy cells (hud.next_mix keeps only enemy cells: 1–3 children)
 	boss_pip = Control.new()
 	boss_pip.name = "BossPip"
@@ -255,17 +259,17 @@ func _top_center() -> void:
 	hud.wave_lbl = Parts.label("", "batch_d.type.heading", "color.text.number")
 	hud.wave_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hud.wave_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	hud.wave_lbl.position = Vector2(0, side * 0.5 - 26.0)
-	hud.wave_lbl.size = Vector2(side, 36)
+	hud.wave_lbl.position = Vector2(0, 12)
+	hud.wave_lbl.size = Vector2(side, 44)
 	hud.wave_lbl.add_theme_font_override("font", Tokens.font("panel_title"))
-	hud.wave_lbl.add_theme_font_size_override("font_size", 26)
+	hud.wave_lbl.add_theme_font_size_override("font_size", 30)
 	wave_medal.add_child(hud.wave_lbl)
 	wave_total = Parts.label("", "label_small", "color.text.primary")
 	wave_total.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	wave_total.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	wave_total.position = Vector2(0, side * 0.5 + 6.0)
+	wave_total.position = Vector2(0, 61)
 	wave_total.size = Vector2(side, 18)
-	wave_total.add_theme_font_size_override("font_size", 12)
+	wave_total.add_theme_font_size_override("font_size", 13)
 	wave_medal.add_child(wave_total)
 
 	hud.next_row = Control.new()
@@ -454,6 +458,14 @@ func update_speed() -> void:
 	var unlocked: bool = hud.game.speed5_open()
 	if hud.ctrl_btns[3].visible != unlocked:
 		hud.ctrl_btns[3].visible = unlocked
+		_fit_speed_track()
+
+
+func _fit_speed_track() -> void:
+	var V3 := preload("res://ui/hudv3_parts.gd")
+	var n := 4 if hud.ctrl_btns[3].visible else 3
+	speed_track.size = V3.segment_track_size(n)
+	speed_track.position = Vector2(roundf(142.0 - speed_track.size.x * 0.5), roundf(38.0 - speed_track.size.y * 0.5))
 
 
 func layout_top_bar(_vp_w: float) -> void:

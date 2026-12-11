@@ -76,6 +76,10 @@ def selections(service):
     for state in ("default", "hover", "pressed", "active"):
         yield Selection("hudv3.key", state, state, margins=(10, 8, 10, 8))
     yield Selection("hudv3.well", margins=(8, 8, 8, 8))
+    # Joined speed control (Claude, 11 Dec, duet polish round 6): one trough, flush segments, lit chosen speed.
+    yield Selection("hudv3.speed_track", margins=(12, 10, 12, 10))
+    for state in ("default", "hover", "pressed", "active"):
+        yield Selection("hudv3.speed_seg", state, state, margins=(8, 8, 8, 8))
     for name in ("medallion_level", "medallion_wave", "medallion_castle"):
         yield Selection(f"hudv3.{name}")
     for state in ("default", "boss"):

@@ -1,0 +1,2747 @@
+{
+ "id": "component.hudv3.graft_arc",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": "$param.d",
+  "h": "$param.d",
+  "min": [
+   64,
+   64
+  ],
+  "max": [
+   512,
+   512
+  ]
+ },
+ "stretch": {
+  "mode": "layout"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   6,
+   6,
+   6,
+   6
+  ]
+ },
+ "params": {
+  "d": {
+   "type": "number",
+   "default": 392
+  },
+  "r": {
+   "type": "number",
+   "default": 82
+  },
+  "w": {
+   "type": "number",
+   "default": 44
+  },
+  "start": {
+   "type": "number",
+   "default": -130
+  },
+  "end": {
+   "type": "number",
+   "default": -50
+  }
+ },
+ "layers": [
+  {
+   "type": "arc",
+   "cx": {
+    "$calc": [
+     "/",
+     "$param.d",
+     2
+    ]
+   },
+   "cy": {
+    "$calc": [
+     "/",
+     "$param.d",
+     2
+    ]
+   },
+   "r": "$param.r",
+   "start": "$param.start",
+   "end": "$param.end",
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": {
+     "$calc": [
+      "+",
+      "$param.w",
+      2.6
+     ]
+    },
+    "cap": "butt"
+   }
+  },
+  {
+   "type": "arc",
+   "cx": {
+    "$calc": [
+     "/",
+     "$param.d",
+     2
+    ]
+   },
+   "cy": {
+    "$calc": [
+     "/",
+     "$param.d",
+     2
+    ]
+   },
+   "r": "$param.r",
+   "start": "$param.start",
+   "end": "$param.end",
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.night_800",
+    "width": "$param.w",
+    "cap": "butt"
+   }
+  },
+  {
+   "type": "arc",
+   "cx": {
+    "$calc": [
+     "/",
+     "$param.d",
+     2
+    ]
+   },
+   "cy": {
+    "$calc": [
+     "/",
+     "$param.d",
+     2
+    ]
+   },
+   "r": {
+    "$calc": [
+     "-",
+     "$param.r",
+     {
+      "$calc": [
+       "/",
+       "$param.w",
+       4
+      ]
+     }
+    ]
+   },
+   "start": "$param.start",
+   "end": "$param.end",
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.night_900",
+    "width": {
+     "$calc": [
+      "/",
+      "$param.w",
+      2
+     ]
+    },
+    "cap": "butt"
+   },
+   "opacity": 0.0
+  },
+  {
+   "type": "arc",
+   "cx": {
+    "$calc": [
+     "/",
+     "$param.d",
+     2
+    ]
+   },
+   "cy": {
+    "$calc": [
+     "/",
+     "$param.d",
+     2
+    ]
+   },
+   "r": {
+    "$calc": [
+     "-",
+     {
+      "$calc": [
+       "+",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         2
+        ]
+       }
+      ]
+     },
+     1.4
+    ]
+   },
+   "start": "$param.start",
+   "end": "$param.end",
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.stone_700",
+    "width": 1.2,
+    "cap": "butt"
+   },
+   "opacity": 0.7
+  },
+  {
+   "type": "arc",
+   "cx": {
+    "$calc": [
+     "/",
+     "$param.d",
+     2
+    ]
+   },
+   "cy": {
+    "$calc": [
+     "/",
+     "$param.d",
+     2
+    ]
+   },
+   "r": {
+    "$calc": [
+     "+",
+     {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         2
+        ]
+       }
+      ]
+     },
+     1.0
+    ]
+   },
+   "start": "$param.start",
+   "end": "$param.end",
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 1.0,
+    "cap": "butt"
+   },
+   "opacity": 0.0
+  }
+ ],
+ "states": {
+  "default": {},
+  "hover": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_700",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.rune_cyan",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 1.0
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.rune_cyan_hot",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "fire": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_fire",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "ice": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_ice",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "electric": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_electric",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "poison": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_poison",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "water": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_water",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "stone": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_stone",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "light": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_light",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "blood": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_blood",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "meteor": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_meteor",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "volcano": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_volcano",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "golem": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_golem",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "hive": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_hive",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "mana": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_mana",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  },
+  "wind": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": "$param.r",
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.family_wind",
+      "width": "$param.w",
+      "cap": "butt"
+     }
+    },
+    {
+     "$replace": 2,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       "$param.r",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         4
+        ]
+       }
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.night_900",
+      "width": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "cap": "butt"
+     },
+     "opacity": 0.38
+    },
+    {
+     "$replace": 3,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "+",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.4
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.2,
+      "cap": "butt"
+     },
+     "opacity": 0.55
+    },
+    {
+     "$replace": 4,
+     "type": "arc",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.d",
+       2
+      ]
+     },
+     "r": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "-",
+         "$param.r",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         }
+        ]
+       },
+       1.0
+      ]
+     },
+     "start": "$param.start",
+     "end": "$param.end",
+     "fill": "none",
+     "stroke": {
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.0,
+      "cap": "butt"
+     },
+     "opacity": 0.5
+    }
+   ]
+  }
+ }
+}

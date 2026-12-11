@@ -1,6 +1,6 @@
 extends Control
 ## Meta keeper (user 9 Dec 2026: "make the menu's top bar like the in-game level indicator, keep it fixed; in the game
-## only mana and stones come in"). The in-game HUD v3 keeper — the level medallion (a chamfered square since 11 Dec) with the XP trace along its
+## only mana and stones come in"). The in-game HUD v3 keeper — the hexagon level medallion with the XP trace along its
 ## rim over a granite band with two wells — at the same pixels on every meta screen (main menu, account, faith tree).
 ## Menu wells: faith (mechanic rights at the right end, like the mana rate in a run) and the profile name. In a run the
 ## same band holds mana and stones (ui/hud_status.gd + ui/hud_run_meta.gd). View only; reads the account.
@@ -13,7 +13,7 @@ const T := preload("res://ui/i18n.gd")
 const RunV3 := preload("res://scripts/run_v3.gd")
 const Slots := preload("res://scripts/meta/slots.gd")
 
-const BAND := Rect2(24, V3.BAND_Y, 328, V3.BAND_H)   # 11 Dec: the level square sits inside the band
+const BAND := Rect2(84, V3.BAND_Y, 268, V3.BAND_H)
 
 var account
 var medal: Control
@@ -32,11 +32,11 @@ func setup(acc) -> void:
 	size = Vector2(BAND.end.x, BAND.end.y)
 	var band := V3.band("MetaKeeperBand", BAND)
 	add_child(band)
-	var faith_well := V3.well(Rect2(96, 12, 220, 24))
+	var faith_well := V3.well(Rect2(36, 12, 220, 24))
 	faith_well.name = "FaithWell"
 	faith_well.mouse_filter = Control.MOUSE_FILTER_STOP
 	band.add_child(faith_well)
-	var prof_well := V3.well(Rect2(96, 40, 220, 24))
+	var prof_well := V3.well(Rect2(36, 40, 220, 24))
 	prof_well.name = "ProfileWell"
 	prof_well.mouse_filter = Control.MOUSE_FILTER_STOP
 	band.add_child(prof_well)

@@ -8,46 +8,226 @@
  },
  "layers": [
   {
-   "type": "rect",
-   "x": 1,
-   "y": 1,
-   "w": 50,
-   "h": 50,
-   "corner": {
-    "chamfer": 9
-   },
-   "fill": "@hudv3.kit.night_600",
-   "stroke": {
-    "color": "@hudv3.kit.ink_900",
-    "width": 2,
-    "align": "inside"
-   }
+   "type": "regular_polygon",
+   "cx": 26,
+   "cy": 26,
+   "r": 25,
+   "n": 8,
+   "rotation": -67.5,
+   "fill": "@hudv3.kit.stone_500"
   },
   {
-   "type": "rect",
-   "x": 3.8,
-   "y": 3.8,
-   "w": 44.4,
-   "h": 44.4,
-   "corner": {
-    "chamfer": 7.36
-   },
+   "type": "polygon",
+   "points": [
+    [
+     35.567,
+     2.903
+    ],
+    [
+     49.097,
+     16.433
+    ],
+    [
+     45.771,
+     17.811
+    ],
+    [
+     34.189,
+     6.229
+    ]
+   ],
+   "fill": "@hudv3.kit.stone_200"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     49.097,
+     16.433
+    ],
+    [
+     49.097,
+     35.567
+    ],
+    [
+     45.771,
+     34.189
+    ],
+    [
+     45.771,
+     17.811
+    ]
+   ],
+   "fill": "@hudv3.kit.stone_500"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     49.097,
+     35.567
+    ],
+    [
+     35.567,
+     49.097
+    ],
+    [
+     34.189,
+     45.771
+    ],
+    [
+     45.771,
+     34.189
+    ]
+   ],
+   "fill": "@hudv3.kit.stone_700"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     35.567,
+     49.097
+    ],
+    [
+     16.433,
+     49.097
+    ],
+    [
+     17.811,
+     45.771
+    ],
+    [
+     34.189,
+     45.771
+    ]
+   ],
+   "fill": "@hudv3.kit.stone_700"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     16.433,
+     49.097
+    ],
+    [
+     2.903,
+     35.567
+    ],
+    [
+     6.229,
+     34.189
+    ],
+    [
+     17.811,
+     45.771
+    ]
+   ],
+   "fill": "@hudv3.kit.stone_300"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     2.903,
+     35.567
+    ],
+    [
+     2.903,
+     16.433
+    ],
+    [
+     6.229,
+     17.811
+    ],
+    [
+     6.229,
+     34.189
+    ]
+   ],
+   "fill": "@hudv3.kit.stone_100"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     2.903,
+     16.433
+    ],
+    [
+     16.433,
+     2.903
+    ],
+    [
+     17.811,
+     6.229
+    ],
+    [
+     6.229,
+     17.811
+    ]
+   ],
+   "fill": "@hudv3.kit.stone_50"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     16.433,
+     2.903
+    ],
+    [
+     35.567,
+     2.903
+    ],
+    [
+     34.189,
+     6.229
+    ],
+    [
+     17.811,
+     6.229
+    ]
+   ],
+   "fill": "@hudv3.kit.stone_50"
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 26,
+   "cy": 26,
+   "r": 25,
+   "n": 8,
+   "rotation": -67.5,
    "fill": "none",
    "stroke": {
-    "color": "@hudv3.kit.stone_700",
-    "width": 1.6
+    "color": "@hudv3.kit.ink_900",
+    "width": 2.0
    }
   },
   {
-   "type": "line",
-   "x1": 11,
-   "y1": 5.4,
-   "x2": 41,
-   "y2": 5.4,
+   "type": "regular_polygon",
+   "cx": 26,
+   "cy": 26,
+   "r": 21.4,
+   "n": 8,
+   "rotation": -67.5,
+   "fill": {
+    "type": "radial",
+    "stops": [
+     {
+      "position": 0,
+      "color": "@hudv3.kit.night_450"
+     },
+     {
+      "position": 1,
+      "color": "@hudv3.kit.night_750"
+     }
+    ]
+   },
    "stroke": {
-    "color": "@hudv3.kit.stone_300",
-    "width": 1.0,
-    "opacity": 0.25
+    "color": "@hudv3.kit.ink_900",
+    "width": 1.2
    }
   }
  ],
@@ -56,36 +236,213 @@
   "boss": {
    "layers": [
     {
-     "$replace": 0,
-     "type": "rect",
-     "x": 1,
-     "y": 1,
-     "w": 50,
-     "h": 50,
-     "corner": {
-      "chamfer": 9
-     },
-     "fill": "@hudv3.kit.red_900",
-     "stroke": {
-      "color": "@hudv3.kit.ink_900",
-      "width": 2,
-      "align": "inside"
-     }
+     "$replace": 1,
+     "type": "polygon",
+     "points": [
+      [
+       35.567,
+       2.903
+      ],
+      [
+       49.097,
+       16.433
+      ],
+      [
+       45.771,
+       17.811
+      ],
+      [
+       34.189,
+       6.229
+      ]
+     ],
+     "fill": "@hudv3.kit.red_400"
     },
     {
-     "$replace": 1,
-     "type": "rect",
-     "x": 3.8,
-     "y": 3.8,
-     "w": 44.4,
-     "h": 44.4,
-     "corner": {
-      "chamfer": 7.36
+     "$replace": 2,
+     "type": "polygon",
+     "points": [
+      [
+       49.097,
+       16.433
+      ],
+      [
+       49.097,
+       35.567
+      ],
+      [
+       45.771,
+       34.189
+      ],
+      [
+       45.771,
+       17.811
+      ]
+     ],
+     "fill": "@hudv3.kit.red_700"
+    },
+    {
+     "$replace": 3,
+     "type": "polygon",
+     "points": [
+      [
+       49.097,
+       35.567
+      ],
+      [
+       35.567,
+       49.097
+      ],
+      [
+       34.189,
+       45.771
+      ],
+      [
+       45.771,
+       34.189
+      ]
+     ],
+     "fill": "@hudv3.kit.red_900"
+    },
+    {
+     "$replace": 4,
+     "type": "polygon",
+     "points": [
+      [
+       35.567,
+       49.097
+      ],
+      [
+       16.433,
+       49.097
+      ],
+      [
+       17.811,
+       45.771
+      ],
+      [
+       34.189,
+       45.771
+      ]
+     ],
+     "fill": "@hudv3.kit.red_900"
+    },
+    {
+     "$replace": 5,
+     "type": "polygon",
+     "points": [
+      [
+       16.433,
+       49.097
+      ],
+      [
+       2.903,
+       35.567
+      ],
+      [
+       6.229,
+       34.189
+      ],
+      [
+       17.811,
+       45.771
+      ]
+     ],
+     "fill": "@hudv3.kit.red_500"
+    },
+    {
+     "$replace": 6,
+     "type": "polygon",
+     "points": [
+      [
+       2.903,
+       35.567
+      ],
+      [
+       2.903,
+       16.433
+      ],
+      [
+       6.229,
+       17.811
+      ],
+      [
+       6.229,
+       34.189
+      ]
+     ],
+     "fill": "@hudv3.kit.red_300"
+    },
+    {
+     "$replace": 7,
+     "type": "polygon",
+     "points": [
+      [
+       2.903,
+       16.433
+      ],
+      [
+       16.433,
+       2.903
+      ],
+      [
+       17.811,
+       6.229
+      ],
+      [
+       6.229,
+       17.811
+      ]
+     ],
+     "fill": "@hudv3.kit.red_300"
+    },
+    {
+     "$replace": 8,
+     "type": "polygon",
+     "points": [
+      [
+       16.433,
+       2.903
+      ],
+      [
+       35.567,
+       2.903
+      ],
+      [
+       34.189,
+       6.229
+      ],
+      [
+       17.811,
+       6.229
+      ]
+     ],
+     "fill": "@hudv3.kit.red_300"
+    },
+    {
+     "$replace": 10,
+     "type": "regular_polygon",
+     "cx": 26,
+     "cy": 26,
+     "r": 21.4,
+     "n": 8,
+     "rotation": -67.5,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.red_700"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.red_900"
+       }
+      ]
      },
-     "fill": "none",
      "stroke": {
-      "color": "@hudv3.kit.red_400",
-      "width": 1.6
+      "color": "@hudv3.kit.ink_900",
+      "width": 1.2
      }
     }
    ]
