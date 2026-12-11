@@ -45,6 +45,7 @@ EXISTING_STATS = {
     "legendary_capacity",
     "mana_income",
     "range",
+    "resident_capacity",
     "rune_pool_exclude",
     "rune_power",
     "shop_first_discount",
@@ -186,8 +187,8 @@ class FaithTreeTests(unittest.TestCase):
         self.assertEqual(len(unlocked_bodies), len(set(unlocked_bodies)), "duplicate body unlock")
         self.assertEqual(set(unlocked_bodies), attackers | supporters)
 
-        # 4 merchant types
-        merchants_cfg = load_json("data/merchants_v3.json")["merchant"]["types"]
+        # merchant professions (data/merchants_v4.json is the live catalogue; v3 "types" are the legacy names)
+        merchants_cfg = load_json("data/merchants_v4.json")["professions"]
         unlocked_merchants = {
             n["unlock"]["value"]
             for n in self.tree["nodes"]

@@ -14,7 +14,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-GODOT_LOCK = Path('/home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock')
+GODOT_LOCK = ROOT / 'work/locks/godot.lock'
 LIMIT = 1200
 
 

@@ -24,4 +24,4 @@ func _initialize() -> void:
 		game.inventory[2] != null and game.inventory[2].grafts.chill[0].rune == "poison" and typeof(game.inventory[2].grade) == TYPE_INT,
 		game.craft.output != null and game.craft.output.rune == "water", game.wave_state == "build"]
 	print("V1SAVE ", checks, " -> ", "PASS" if not false in checks else "FAIL")
-	quit()
+	quit(0 if not false in checks else 1)

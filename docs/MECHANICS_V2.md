@@ -23,7 +23,7 @@ Both engines implement the same rules (`scripts/rune_lib.gd` + `scripts/combat.g
 Unchanged: per-tower DoT instances, strongest-wins utility statuses, death effects credited to their owner (decision
 10), Mana income caps per producing node, event coefficients per carrier, G1–G5 stats.
 
-## Measured (Python reference, `docs/reports/mechanics_v2_measure.md`, 8 enemies with 10⁷ HP, one tower, 14 s)
+## Measured (Python reference, `docs/archive/reports/mechanics_v2_measure.md`, 8 enemies with 10⁷ HP, one tower, 14 s)
 
 **Width** — DPS with n identical donors on one ability, v1 → v2:
 
@@ -88,7 +88,7 @@ saturate at 80 hops for d ≥ 5 in this setup. That is the budget doing its job,
   - Deep branches can still hit the 16-application budget before reaching the leaf, so extra depth does not
     guarantee leaf activation.
 
-## Economy after v2 (Godot, classic map, seed 3, 8 waves; `docs/reports/mana_economy.md`)
+## Economy after v2 (Godot, classic map, seed 3, 8 waves; `docs/archive/reports/mana_economy.md`)
 
 Single Mana runes are not grafts, so the approved baseline is unchanged: front Mana G1 / G3 / G5 = 244 / 689 / 1256
 rune mana, exactly as before. The grafted variant `fire3{fire_hit:[mana5]}` moves by depth 0.70 → 0.72:

@@ -118,6 +118,11 @@ func run(g, t) -> void:
 	sh.shield = 0.0
 	mon.step(0.01)
 	t.check(not mon._shields.has(sh.eid), "shield bubble removed the frame the shield is gone")
+	g.settings["numbers"] = false
+	var floaters0: int = g.vfx.floaters.size()
+	g.vfx.shield_break(sh)
+	t.check(g.vfx.floaters.size() == floaters0 + 1, "shield-break text shows even with damage numbers off")
+	g.settings["numbers"] = true
 	# mage aura
 	g._spawn("mage", g.camps.camps[0].s)
 	var mage = g.enemies.back()

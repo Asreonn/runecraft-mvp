@@ -39,25 +39,11 @@ static func btn(text: String, kind := "btn", sz := Vector2(0, 44), icon := "", c
 			for k in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color", "icon_focus_color"]:
 				b.add_theme_color_override(k, Color("#1E1D24") if kind != "btn_bad" else Color("#2A1214"))
 			b.add_theme_color_override("icon_disabled_color", Color("#3E3C44"))
-	var style = preload("res://ui/style_v8.gd")
-	if sz == Vector2(40, 40):
-		style.skin_screen_button(b, "speed_penpot", "speed_pressed_penpot")
-	elif sz == Vector2(46, 46):
-		style.skin_screen_button(b, "menu_penpot")
-	elif sz == Vector2(196, 48) and kind == "btn_gold":
-		style.skin_screen_button(b, "start_penpot")
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if cb.is_valid():
 		b.pressed.connect(cb)
 	preload("res://ui/rune_ui.gd").attach_button_fx(b)
 	return b
-
-
-static func chip(edge := "") -> PanelContainer:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", UISkin.box("chip" + edge, Vector4(-1, -1, -1, -1), Vector4(10, 4, 12, 4)))
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return p
 
 
 ## Section heading (inventory, merchant, menu…). User 2026-11-19: "the headings are not nice, not readable" → at least

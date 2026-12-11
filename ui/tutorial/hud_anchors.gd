@@ -15,7 +15,7 @@ static func rect(h, id: String) -> Rect2:
 			var legacy: Control = h.next_mix if id == "next_wave_preview" else h.status.boss_pip
 			if is_instance_valid(legacy) and legacy.is_visible_in_tree() and legacy.get_global_rect().has_area():
 				return legacy.get_global_rect()
-			return _children_rect(h.status.get("front_chips"))
+			return Rect2()
 		"shop_body": item = h.tower_shop_slots.get("sentinel")
 		"shop_rune": item = h.shop_slots.get("fire")
 		"tower_socket": item = h.sock_slot

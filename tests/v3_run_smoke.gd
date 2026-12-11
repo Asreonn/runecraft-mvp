@@ -131,7 +131,7 @@ func _run() -> void:
 		log_rows.back()["last_wave"] = s.game.wave
 		log_rows.back()["castle_hp"] = s.game.castle_hp
 	_report(str(s.game.wave_state))
-	quit(0)
+	quit(0 if s.game.wave_state == "run_won" or waves >= wave_cap else 1)
 
 
 func _report(result: String) -> void:

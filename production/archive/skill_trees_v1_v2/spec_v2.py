@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Specialization tree v2 (Claude, 2026-11-23; design docs/design/skill_tree_v2.md).
+"""Specialization tree v2 (Claude, 2026-11-23; design docs/archive/design/skill_tree_v2.md).
 
 User: "the skill tree should be understandable, simple, give a sense of growth and not be so dense that it scares you;
 most of it can become artifacts". v1 had 202 nodes (only 58 with an effect). v2 keeps the 22 effects that grow the
@@ -56,7 +56,7 @@ def main():
             pos[nid] = [round(math.cos(a) * r, 2), round(math.sin(a) * r, 2)]
             prev = nid
     origins = {o: "U00" for o in V1["origins"]}       # every v1 oath → the single hub (old profiles stay valid)
-    spec = {"version": 2, "source": "tools/meta/spec_v2.py (design docs/design/skill_tree_v2.md)", "currency": V1["currency"],
+    spec = {"version": 2, "source": "tools/meta/spec_v2.py (design docs/archive/design/skill_tree_v2.md)", "currency": V1["currency"],
             "hub": "U00", "capacity_max": V1["capacity_max"], "origins": origins, "exclusive_groups": {}, "nodes": nodes}
     layout = {"version": 2, "source": "tools/meta/spec_v2.py", "units": "web units; hub at (0,0), y down",
               "bridge_ring_r": R0 + STEP * 7, "routes": {}, "sector_order": order, "sector_names": names, "wedges": wedges,

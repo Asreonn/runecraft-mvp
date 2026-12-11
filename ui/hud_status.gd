@@ -36,10 +36,7 @@ const DOUBLE_SIDE := 44.0
 const DOUBLE_GAP := 6.0
 var wave_ring: Control
 var wave_total: Label
-var front_chips: Control
-var _roads_shown: Array = []
 var _kinds_shown: Array = []
-var _front_map := -1
 var boss_banner: Control
 var boss_gems: Array = []
 var boss_name: Label
@@ -190,18 +187,6 @@ func _top_center() -> void:
 	hud.next_mix.position = Vector2(506, 12)
 	hud.next_mix.size = Vector2(172, 52)
 	wave_plaque.add_child(hud.next_mix)
-	front_chips = Control.new()
-	front_chips.name = "WaveFrontChips"
-	front_chips.position = Vector2(414, 24)
-	front_chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	wave_plaque.add_child(front_chips)
-	# enemies left: kept as a live label (tests, tooltips); the cells and the ring carry it visually
-	hud.left_lbl = Parts.label("0", "caption", "color.text.secondary")
-	hud.left_lbl.visible = false
-	wave_plaque.add_child(hud.left_lbl)
-	hud.next_lbl = Parts.label("", "caption", "color.text.secondary")
-	hud.next_lbl.hide()
-	wave_plaque.add_child(hud.next_lbl)
 
 	# wave medallion
 	var spec: Dictionary = V3.MEDALLION.medallion_wave
@@ -479,14 +464,12 @@ func update_director_fronts(building: bool) -> void:
 	var directed: bool = game.camps.roads_v1
 	# User 3 Dec: the next wave's roads are marked on the road in the 3D world (scripts/world/front_markers.gd), no
 	# longer as arrow chips in the top bar.
-	front_chips.visible = false
 	var markers: Node = game.get_node_or_null("FrontMarkers")
 	if markers == null and directed:
 		markers = preload("res://scripts/world/front_markers.gd").new()
 		markers.setup(game)
 		game.add_child(markers)
 	if not directed:
-		_roads_shown = []
 		_kinds_shown = []
 		hud.next_mix.position.x = 506.0
 		if markers != null: markers.show_roads([])
@@ -494,34 +477,6 @@ func update_director_fronts(building: bool) -> void:
 	var combat: bool = game.wave_state in ["spawning", "fighting"]
 	var roads: Array = game.camps.front_roads(game.wave + int(building)) if building or combat else []
 	markers.show_roads(roads, game.wave + int(building))
-	if roads != _roads_shown or _front_map != game.seed_value:
-		_front_map = game.seed_value
-		for child in front_chips.get_children():
-			front_chips.remove_child(child)
-			child.queue_free()
-		for road: int in roads:
-			var chip := Button.new()
-			chip.flat = true
-			chip.size = Vector2(28, 28)
-			chip.position.x = float(front_chips.get_child_count()) * 32.0
-			chip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			var glyph := Kit.icon_tight("ui", "arrow", Tokens.color("color.state.danger"))
-			var arrow := Parts.picture(glyph, glyph.get_size())
-			arrow.position = ((chip.size - arrow.size) * 0.5).floor()
-			arrow.pivot_offset = arrow.size * 0.5
-			chip.add_child(arrow)
-			chip.set_meta("road", road)
-			chip.pressed.connect(func():
-				var gate: Vector2i = game.map.road_net.roads[road].gate
-				game.cam_rig.focus(game.cell_world(gate)))
-			front_chips.add_child(chip)
-		_roads_shown = roads
-	for chip: Button in front_chips.get_children():
-		var road: int = chip.get_meta("road")
-		var gate: Vector2i = game.map.road_net.roads[road].gate
-		chip.tooltip_text = T.t("director_gate_" + ["north", "east", "south", "west"][road])
-		var direction: Vector3 = game.cell_world(gate) - game.wb.castle_pos
-		chip.get_child(0).rotation = game.cam_rig.ground_direction_angle(direction)
 	hud.next_mix.position.x = 414.0
 	var seen: Array = game.camps.wave_seen if combat else []
 	hud.next_mix.visible = combat and not seen.is_empty()

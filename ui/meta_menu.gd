@@ -53,7 +53,6 @@ var _renaming_profile_id := ""
 
 var _ui_root: Control
 var _top_left_bar: HBoxContainer
-var _back_btn: Button
 var _plaque_krp: Label
 var _plaque_profile: Label
 var _keeper: Control
@@ -224,9 +223,6 @@ func _build_top_plaque() -> void:
 	_top_left_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui_root.add_child(_top_left_bar)
 
-	_back_btn = RU.icon_button("icon-prev", Vector2(44, 44), func(): _show("home"), T.t("back"))
-	_back_btn.visible = false
-	_top_left_bar.add_child(_back_btn)
 	if preload("res://scripts/game.gd").new_runs_v3:
 		# user 9 Dec: the in-game keeper (level medallion + XP rim + faith / profile wells), fixed on every meta page
 		_keeper = preload("res://ui/meta_keeper.gd").new()
@@ -649,7 +645,6 @@ func _show(which: String) -> void:
 	var is_spec := which == "spec"
 
 	_top_left_bar.visible = not (is_spec or is_grace)
-	_back_btn.visible = false
 	_nav_panel.visible = is_home or is_acc
 	if _run_card != null:
 		_run_card.visible = is_home

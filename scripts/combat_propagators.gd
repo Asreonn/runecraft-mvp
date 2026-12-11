@@ -591,10 +591,7 @@ static func sub(cb, deferred: Array, ops: Array, n, c: Dictionary, event_pos = n
 	if ops.is_empty():
 		return
 	var at: Vector2 = n.tile_pos() if event_pos == null else event_pos
-	if cb.v2:
-		deferred.append([ops, n, c, at])
-	else:
-		cb.run_event(ops, n, at, c)
+	deferred.append([ops, n, c, at])
 
 
 static func run_deferred(cb, deferred: Array) -> void:

@@ -18,7 +18,7 @@ mkdir -p tests/artifacts/player-logs
 console_log="$(mktemp "$PWD/tests/artifacts/player-logs/console.XXXXXXXX.log")"
 engine_log="${console_log%.log}.engine.log"
 set +e
-timeout --kill-after=10 1210 flock /home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock timeout 1200 nice -n 10 "${GODOT_BIN:-godot}" --headless --path . --log-file "$engine_log" --script res://tools/play_turn.gd -- "$@" > "$console_log" 2>&1
+timeout --kill-after=10 1210 flock "$PWD/work/locks/godot.lock" timeout 1200 nice -n 10 "${GODOT_BIN:-godot}" --headless --path . --log-file "$engine_log" --script res://tools/play_turn.gd -- "$@" > "$console_log" 2>&1
 status=$?
 rg "PLAY_TURN_(OK|ERROR)" "$console_log" || true
 if rg -q "SCRIPT ERROR:|Parse Error:|Failed to load script" "$console_log"; then

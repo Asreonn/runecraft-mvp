@@ -219,7 +219,7 @@ func _build_game() -> void:
 	_row_toggle("set_introductions", "introductions")
 	_row_toggle("set_pause_unfocused", "pause_unfocused")
 	_section(T.t("set_sec_camera"), "prism")
-	_row_slider("set_cam_speed", "cam_speed", 0.5, 2.0, 0.05, func(x): return "%.2f×" % x)
+	_row_slider("set_cam_speed", "cam_speed", 0.5, 2.0, 0.05, func(x): return RU.fmt_dec(x, 2) + "×")
 	_row_toggle("set_edge_pan", "edge_pan")
 	_row_toggle("set_camera_effects", "camera_effects")
 

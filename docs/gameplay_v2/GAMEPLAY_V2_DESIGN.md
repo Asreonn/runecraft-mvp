@@ -1,4 +1,5 @@
 # Gameplay V2 — design (revised 2026-12-02)
+> **Run v3 note (2026-12-11):** for new runs, Koşu v3 (`docs/DECISIONS.md`, 6–7 Dec) supersedes this design; Gameplay V2 still describes flagless/roads runs and their tests. Current numbers live in the data files, not these tables.
 
 Source: the user's "Gameplay Design V2" brief (2026-12-01) and the **Revised Design Review (2026-12-02)**, which
 supersedes conflicting recommendations from earlier V2 drafts.

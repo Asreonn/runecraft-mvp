@@ -100,13 +100,6 @@ static func get_kind_rules() -> Dictionary:
 	return _kind_rules
 
 
-static func threat_of_army(troops: Array, threat_values: Dictionary) -> float:
-	var total := 0.0
-	for k in troops:
-		total += float(threat_values.get(k, 1.0))
-	return total
-
-
 static func template_for(camp_index: int, wave_in_camp: int, spec: Dictionary = {}) -> Dictionary:
 	var templates: Array = get_camp_templates(spec)
 	var template: Dictionary = templates[camp_index % templates.size()].duplicate(true)

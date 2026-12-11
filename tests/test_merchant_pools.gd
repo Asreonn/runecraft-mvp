@@ -113,7 +113,7 @@ func run(g, t) -> void:
 		g.hud.open_merchant(id)
 		var panel = g.hud.merchant_panel
 		var RU := preload("res://ui/rune_ui.gd")
-		t.check(panel.merchant_id == id and not panel.recruit_button.visible and panel._identity_icon.texture != null and RU.upper_tr(panel.title.text).contains(RU.upper_tr(T.t(cfg_name(archetype)))), archetype + " permanent page has identity and no recruitment button")
+		t.check(panel.merchant_id == id and not panel.recruit_button.visible and RU.upper_tr(panel.title.text).contains(RU.upper_tr(T.t(cfg_name(archetype)))), archetype + " permanent page has identity and no recruitment button")
 		for kind in panel.product_sections:
 			t.check(panel.product_sections[kind].visible == m.offers.any(func(o): return Pools.section_for(o) == kind), archetype + " shows only sold product section " + str(kind))
 		t.check(panel.buttons.size() == m.offers.size() and panel.find_children("*", "Label", true, false).all(func(label): return not label.text.contains("Leaves after")), archetype + " uses offer cards without footer helper")

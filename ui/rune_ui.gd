@@ -71,20 +71,12 @@ static func normalize_sigil(key: String) -> String:
 	return Prim.normalize_sigil(key)
 
 
-static func oct_points(r: Rect2, c: float) -> PackedVector2Array:
-	return Prim.oct_points(r, c)
-
-
 static func draw_oct_poly(ci: CanvasItem, r: Rect2, c: float, fill: Color, stroke := Color(0, 0, 0, 0), sw := 1.0) -> void:
 	Prim.draw_oct_poly(ci, r, c, fill, stroke, sw)
 
 
 static func draw_sigil(ci: CanvasItem, name: String, pos: Vector2, sz: float, col: Color, lip_col := Color(0, 0, 0, 0), line_w := 2.6, glow_col := Color(0, 0, 0, 0)) -> void:
 	Prim.draw_sigil(ci, name, pos, sz, col, lip_col, line_w, glow_col)
-
-
-static func rs_draw_sigil(rid: RID, name: String, pos: Vector2, sz: float, col: Color, lip_col := Color(0, 0, 0, 0), line_w := 2.8, glow_col := Color(0, 0, 0, 0)) -> void:
-	Prim.rs_draw_sigil(rid, name, pos, sz, col, lip_col, line_w, glow_col)
 
 
 static func sigil_icon(name: String, sz := 20.0, col := INK, lip := GROOVE, sw := 2.6) -> Control:
@@ -111,31 +103,6 @@ static func text_height(label: Label, width: float) -> float:
 	var explicit_breaks: int = label.text.count("\n")
 	var total_lines: int = maxi(approx_lines, explicit_breaks + 1)
 	return ceilf(raw_h + float(maxi(0, total_lines - 1)) * ls)
-
-
-## Word-wrap text accurately against the real font and pixel width (zero blind ellipsis truncation).
-static func wrap_lines(text: String, font: Font, font_size: int, max_w: float, max_lines := 2) -> Array[String]:
-	var words := text.split(" ", false)
-	var out: Array[String] = []
-	var cur := ""
-	for w in words:
-		var cand := w if cur == "" else (cur + " " + w)
-		if font.get_string_size(cand, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x <= max_w or cur == "":
-			cur = cand
-		else:
-			out.append(cur)
-			cur = w
-			if out.size() >= max_lines - 1:
-				break
-	# Collect any leftover words onto the final line cleanly
-	if out.size() < max_lines:
-		var consumed := 0
-		for ln in out:
-			consumed += ln.split(" ", false).size()
-		var rest := " ".join(words.slice(consumed))
-		if rest != "":
-			out.append(rest)
-	return out
 
 
 static func soft_glow_tex() -> Texture2D:
@@ -383,33 +350,6 @@ static func nudge_invalid(c: Control, amp := 3.5) -> void:
 	Prim.nudge_invalid(c, amp)
 
 
-## Square icon button backed by assets/ui/rune/button__<family>__<state>.png
-## Exact 1:1 Penpot proportions: 8px shadow pad + 44/40px stone face + 5px 3D bottom stone depth (expand bottom=13).
-static func icon_button(family: String, sz := Vector2(44, 44), cb := Callable(), tooltip := "") -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = sz
-	b.size = sz
-	b.tooltip_text = tooltip
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	for st in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
-		var mapped: String = {"hover_pressed": "pressed"}.get(st, st)
-		var slug := "button__%s__%s" % [family, mapped]
-		if not has_rune_tex(slug):
-			slug = "button__%s__normal" % family
-		var sb := StyleBoxTexture.new()
-		sb.texture = rtex(slug)
-		sb.expand_margin_left = 8
-		sb.expand_margin_top = 8
-		sb.expand_margin_right = 8
-		sb.expand_margin_bottom = 13
-		b.add_theme_stylebox_override(st, sb)
-	attach_button_fx(b)
-	if cb.is_valid():
-		b.pressed.connect(cb)
-	return b
-
-
 ## Square stone button with crisp vector glyph centered inside (e.g. +, -, fit, pen, plus).
 static func glyph_button(glyph_name: String, kind := "stone", sz := Vector2(44, 40), cb := Callable(), tooltip := "", glyph_col := Color(0, 0, 0, 0)) -> Button:
 	var b := Button.new()
@@ -434,26 +374,6 @@ static func glyph_button(glyph_name: String, kind := "stone", sz := Vector2(44, 
 	if cb.is_valid():
 		b.pressed.connect(cb)
 	return b
-
-
-## Speed button backed directly by assets/ui/rune/button__speed-<kind>__<state>.png
-## Crops the 8px@1x (16px@2x) outer shadow pad cleanly via region_rect and uses zero expand_margin
-## so speed keys NEVER bleed above, below, or past the right bevel of WavePlaque.
-static func skin_speed_button(b: Button, kind: String, active := false) -> void:
-	b.focus_mode = Control.FOCUS_NONE
-	b.text = ""
-	b.icon = null
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	for st in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
-		var suffix: String = "on" if active else ({"hover_pressed": "pressed", "disabled": "normal"}.get(st, st))
-		var slug := "button__speed-%s__%s" % [kind, suffix]
-		if not has_rune_tex(slug):
-			slug = "button__speed-%s__normal" % kind
-		var sb := StyleBoxTexture.new()
-		sb.texture = rtex(slug)
-		sb.region_rect = Rect2(16, 16, 80, 90)
-		b.add_theme_stylebox_override(st, sb)
-	attach_button_fx(b, false)
 
 
 ## Reusable recessed cost pill component (shared by CRAFT, RECRUIT, combine drag-hint, etc.).

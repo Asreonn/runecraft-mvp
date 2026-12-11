@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tree v2 (Claude, 2026-11-23; docs/design/skill_tree_v2.md): the 36 combat-rule Specialization effects become
+"""Tree v2 (Claude, 2026-11-23; docs/archive/design/skill_tree_v2.md): the 36 combat-rule Specialization effects become
 artifacts. Each artifact `X<v1 node id>` carries `grants_effect` (same effect code, params from meta_registry_v1.json);
 names / descriptions come from the existing node translations (EN scripts/locale/meta_en.json, TR node name_tr/text_tr).
 Rarity follows the old node weight: road → common, notable → rare, keystone → epic. Idempotent: rewrites only rows with `grants_effect`.

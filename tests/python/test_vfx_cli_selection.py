@@ -14,7 +14,7 @@ import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-LOCK = '/home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock'
+LOCK = str(ROOT / 'work/locks/godot.lock')
 GROUPS = ['area', 'burst', 'status', 'death', 'projectile', 'chain', 'beam',
           'tower', 'summon', 'field', 'tick', 'enemy']
 

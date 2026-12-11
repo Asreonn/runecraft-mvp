@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-GDD = ROOT / "docs/design/meta/GDD_Lutuf_Uzmanlik_v1.md"
+GDD = ROOT / "docs/design/archive/GDD_Lutuf_Uzmanlik_v1.md"
 sys.path.insert(0, str(Path(__file__).parent))
 import revisions  # noqa: E402
 import tr_terms  # noqa: E402
@@ -91,7 +91,7 @@ def main():
             n[k] = tr_terms.apply(n[k])
     out = ROOT / "data/meta"
     out.mkdir(parents=True, exist_ok=True)
-    meta = {"version": 1, "source": "docs/design/meta/GDD_Lutuf_Uzmanlik_v1.md (v1.1)", "currency": "hrp"}
+    meta = {"version": 1, "source": "docs/design/archive/GDD_Lutuf_Uzmanlik_v1.md (v1.1)", "currency": "hrp"}
     (out / "grace_tree_v1.json").write_text(json.dumps({**meta, "root": "D00", "nodes": grace}, ensure_ascii=False, indent=1))
     (out / "specialization_v1.json").write_text(json.dumps({**meta, "hub": "U00", "capacity_max": 48,
         "origins": {"oath_rune": "U01", "oath_tower": "U02", "oath_merchant": "U03", "oath_explorer": "U04", "oath_artifact": "U05"},

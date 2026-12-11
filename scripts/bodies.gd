@@ -23,11 +23,6 @@ static var _data: Dictionary = {}
 static var custom_mechanics: Dictionary = {}
 ## Tests / headless measurement: land hits at once instead of after the projectile flight (same damage, same order).
 static var instant := false
-## Measurement only (tools/vn3/recovered_build_probe.gd --legacy): the pre-2026-11-19 model — a body payload on every
-## landing, runes at ×1 — so the new rune-only multiplier can be calibrated against the old totals. Never set in play.
-static var legacy_body_hit := false
-
-
 static func data() -> Dictionary:
 	if _data.is_empty():
 		_data = JSON.parse_string(FileAccess.get_file_as_string(PATH))
@@ -166,7 +161,7 @@ static func aps(body_id: String, grade: int) -> float:
 ## Multiplier on the rune's hit power for this body and grade (data rune_power; provisional, see DECISIONS).
 static func rune_mult(body_id: String, grade: int) -> float:
 	var d := def(body_id)
-	if d.is_empty() or legacy_body_hit:
+	if d.is_empty():
 		return 1.0
 	var rp: Dictionary = data().get("rune_power", {})
 	return float(rp.get("base", 1.0)) + float(rp.get("per_damage", 0.5)) * float(d.damage) / maxf(0.01, float(rp.get("damage_ref", 9.0))) \
@@ -231,7 +226,7 @@ static func step(t, dt: float, attack_dt: float = -1.0) -> void:
 	var custom_step: Callable = custom_mechanics.get(m, {}).get("step", Callable())
 	if custom_step.is_valid():
 		custom_step.call(t, attack_dt)
-	if not legacy_body_hit and (t.rune == null or not t.kind in ["projectile", "beam"]):
+	if t.rune == null or not t.kind in ["projectile", "beam"]:
 		return                                    # no basic attack: only a rune hits (user 2026-11-19)
 	t.body_timer -= attack_dt
 	if t.body_timer > 0.0:
@@ -397,10 +392,6 @@ static func _on_land(t, e, ctx: Dictionary, _power: float, rides: bool) -> void:
 		t.set_meta("v3_flow_stacks", mini(max_st, cur_st + 1))
 		t.set_meta("v3_flow_until", float(t.game.now) + 3.0)
 		cb.count("v3.multi_flow_haste")
-	if legacy_body_hit:
-		var body_ctx: Dictionary = ctx.duplicate(false)
-		body_ctx["src"] = "body"
-		cb.deal(e, damage(t.body_id, t.body_grade) * t.game.pace("hit_damage") * _power, PHYS, body_ctx)
 	if rides and e.alive:
 		cb.run_event(t.hit_ops, e, e.tile_pos(), ctx)
 	if e.alive:

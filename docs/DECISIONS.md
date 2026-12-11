@@ -32,7 +32,7 @@ Status labels used here and in `TODO.md`:
 | 9 | **Open questions settled by the user's "everything in F per Claude's recommendation" (2026-10-31):** the shop and Mana numbers below are the approved baseline (tune later with playtest data); the **high-ground +1 range bonus stays**; **saving stays between waves only**; **status stacking** follows rule 10. | decided |
 | 10 | **Status stacking and credit:** damage-over-time statuses (**burn, poison, bleed**) are **one instance per tower** — two towers with the same recipe each burn the enemy with their own clock and credit. Utility statuses (**slow, wet, armor shred, blind, lit**) stay one instance per recipe node and the strongest wins, so they never multiply. Economy v2 keeps **mana mark** ownership per tower + recipe node to arbitrate competing converters, while each HP removal still converts once (decision 18). Death effects (**poison contagion, frozen-death shards, crystal grafts**) are credited to the tower that owns the effect, never to the killer. | decided; implemented in Godot and the Python reference, tested |
 | 11 | **Rune readability (UI v6):** the rune is shown as a **radial stone tree** — the main rune in the middle, its abilities on an engraved glyph ring, donor runes branching outward through carved grooves, nested donors further out. The Craft tab shows abilities + direct donors; the floating Inspector shows the whole recipe. No metadata subtitles ("14 runes · depth 3"). **Grade reads like loot rarity**: the slot behind the rune glows grey / green / blue / purple / gold (G1–G5). Rune icons are renders of the in-game 3D voxel runes. | decided by the user's feedback; implemented |
-| 12 | **Rune Mechanics v2** (user brief 2026-11-01): unlimited grafts and nested donors stay; numeric power falls with **depth ×0.72** per graft level and with **width**: on one event (or one sub-event slot) grafted contributions of the same effect family are ranked strongest first and scaled **×0.75^rank**, with **no floor**. Host ops are never scaled; utility statuses keep strongest-wins; **activation is separate from power** (hop / pierce / fragment counts, durations, radii never scale). Propagators get one extra generation per authored recipe level (hard cap 8), propagation stops when the event budget is spent, and every target of a propagator receives its payload before nested sub-events run. Details: `RUNE_MECHANICS.md` §5, measurements `reports/mechanics_v2_measure.md`. | decided (brief); implemented in Godot and the Python reference, tested; numbers provisional |
+| 12 | **Rune Mechanics v2** (user brief 2026-11-01): unlimited grafts and nested donors stay; numeric power falls with **depth ×0.72** per graft level and with **width**: on one event (or one sub-event slot) grafted contributions of the same effect family are ranked strongest first and scaled **×0.75^rank**, with **no floor**. Host ops are never scaled; utility statuses keep strongest-wins; **activation is separate from power** (hop / pierce / fragment counts, durations, radii never scale). Propagators get one extra generation per authored recipe level (hard cap 8), propagation stops when the event budget is spent, and every target of a propagator receives its payload before nested sub-events run. Details: `RUNE_MECHANICS.md` §5, measurements `archive/reports/mechanics_v2_measure.md`. | decided (brief); implemented in Godot and the Python reference, tested; numbers provisional |
 | 13 | **Large world** (user brief 2026-11-01): 64×64 deterministic world (configurable, `data/world_v1.json`), castle near one edge, one long precomputed route (2.6–4.2 × width), 1–2 rivers with bridges, 4–9 plateaus, mountains, forests, explorable side regions and future content points (merchant / chest / event ids). The **classic 22×14 map stays available** (`--world classic`; old v1/v2 saves load on it). | decided (brief); implemented, 300/300 seeds valid |
 | 14 | **Enemy entries:** the whole route is precomputed. **BD/D1** places six permanent camps at equal route intervals, first 24 tiles from the castle and last at path[0] (far start). **Exploration never moves an entry.** Enemies under fog are simulated but not drawn. One camp owns five consecutive waves, nearest castle first; **AQ4** ends the map after the final champion (no refill). The earlier fixed 24/34/46/60/76/96 schedule is historical. | implemented; BD/D1 headless acceptance below |
 | 15 | **Fog of war v1:** exploration is a data layer (unexplored / explored; "currently visible" reserved) separate from its drawing. Look per the user's feedback: a **flat, opaque, minimal slab** with soft tile-by-tile mist tones; only the **border moves** (edge tiles heave as 2×2 blocks, small cubes bubble up). Unexplored terrain, path, props and content are not drawn at all. Only the **scout wisp** (right-click the ground with nothing selected) and the start area explore; the camera never does. **Towers target only explored cells** (AO7: explicitly confirmed by the user, 2026-11-04). | implemented; decided |
@@ -126,7 +126,7 @@ Earlier measurement tables below describe the previous economy and are historica
 ### Historical pre-v2 measurements
 
 **Measured in the Godot game:** 8 waves, seed 3, 3 fixed towers plus one variant tower placed first on the path;
-`reports/mana_economy.md` has the details and the placement comparison.
+`archive/reports/mana_economy.md` has the details and the placement comparison.
 
 | Variant tower | Rune mana | Total mana gained | vs none |
 |---|---|---|---|
@@ -168,7 +168,7 @@ Interpretation:
 
 ## Known open design questions
 
-- ~~**Recipe width × Mana siphon:** 1 → 64 Mana donors on one Fire hit gave 7 → 940 mana per hit.~~ **Resolved by decision 12** (width ×0.75^rank applies to Mana siphon): 64 donors now give **8.5×** one donor's siphon per hit in the reference (v1: 261×), `reports/mechanics_v2_measure.md`. The per-tower total Mana cap is no longer needed.
+- ~~**Recipe width × Mana siphon:** 1 → 64 Mana donors on one Fire hit gave 7 → 940 mana per hit.~~ **Resolved by decision 12** (width ×0.75^rank applies to Mana siphon): 64 donors now give **8.5×** one donor's siphon per hit in the reference (v1: 261×), `archive/reports/mechanics_v2_measure.md`. The per-tower total Mana cap is no longer needed.
 - **Towers and fog:** towers ignore enemies on unexplored cells (decision 15). Alternative: let towers see a radius around themselves (a future "currently visible" layer, light runes).
 - **World size and entry stages:** 64×64 and the stage table are first values; tune with playtests.
 - Long-horizon economy (more than eight waves, reinvestment, net return of buying high-grade grafts) is not measured yet.
@@ -517,7 +517,7 @@ kesilmiş dalgayı tekrar oynatma sözleşmesini korur; yarım rezerv kaydetmez.
 dalgalarını öldürmesiz, tüm hedef merkezlerine 0,25 sn arayla sanal AoE
 uygulayarak önce/sonra kıyaslar; mevcut 11 alan yarıçapı, vuruş sayısına
 göre ağırlıklı ortalamada ±%15 kabulüne tabidir. Dalga bazında sapma olabilir;
-tam rapor `docs/reports/enemy_lanes.md`. Bu, her kule kombinasyonunun dengesi
+tam rapor `docs/archive/reports/enemy_lanes.md`. Bu, her kule kombinasyonunun dengesi
 veya GPU görsel kabulü değildir. Çubuklar kompaktlaştırılır; dört kamera
 köşesi ve 8/24/40 yakınlaştırmada ekran dikdörtgenleri çakışınca yukarı alınır.
 
@@ -619,7 +619,7 @@ kaldırılır. Eski iç çıkış ritmi en çok 0,24 sn'dir; tek sürekli grup h
 sınırıdır, üst sınır 3 gruptur. Buz/sersemletme veya uzun trafik blokajı bu zaman
 sınırının dışındadır; böyle durumda üst üste model doğurmak yerine çıkış bekler.
 Yoğunluk ve giriş uzaklığı dolaylı dengeyi etkiler; sayıların eşitliği her kule
-kombinasyonunun aynı kazanma oranı anlamına gelmez. Ölçümler `docs/reports/camps_vfx.md` içindedir.
+kombinasyonunun aynı kazanma oranı anlamına gelmez. Ölçümler `docs/archive/reports/camps_vfx.md` içindedir.
 
 **VFX:** Mermi/çağrı meshleri, kuyruklar, ışın kalınlığı ve durum simgeleri ×0,28;
 parlama/burst ×0,06; parçacık taneleri ×0,28 (en az 0,012 dünya birimi), hız
@@ -1815,7 +1815,7 @@ GPU/gamescope çalıştırılmadı (orkestrasyon kuralı); görsel kullanıcı o
 fiziksel makine kabulü iddia edilmez. Bu kayıt yeni bir görsel onay değildir.
 
 - **Uzmanlık Ağacı v2 (23 Kas 2026, kullanıcı: "skill tree anlaşılır, basit, gelişim hissi veren, yoğun olmayan; çoğu şey
-  artefakt olabilir"; Claude tasarımı `docs/design/skill_tree_v2.md`):** 202 düğümlük ağ yerine merkez + 4 düz dal = 23
+  artefakt olabilir"; Claude tasarımı `docs/archive/design/skill_tree_v2.md`):** 202 düğümlük ağ yerine merkez + 4 düz dal = 23
   düğüm (37 puan, tavan 48). Dallar: Komutan (hedefleme), Tüccar, Eser Ustası, Bilge (bilgi/düzen). 36 savaş kuralı ince
   ayarı `X*` eser oldu (`grants_effect`, aynı etki kodu; etkin küme = ağaç ∪ eserler, Godot `SpecEffects.sync_artifacts` /
   Python `World.sync_artifact_effects`). Eski profiller: v1 kimlikleri düşer, puan iade, U00 köken. Lütuf ağacı değişmedi.
@@ -2770,9 +2770,9 @@ Kayıt biçimi aynı kalır ve eski koşuların dolu kemerlerindeki eşyalar kor
   - **Şampiyon kaçış kuralı (nihai):** Kamp şampiyonu (boss) ilk kaçışta kaleye çok ağır hasar verir (`data/camps_v2.json` `castle_damage`: outpost `4`, camp `6`, town `8`, fortress `10` / 20 kale HP; geçici sayılar Stage D2'de ölçülür), kamp **tekrar saldırı yapmadan doğrudan düşer/dağılır (`status = "routed"`, `attacks_left = 0`)** ve **sıfır ödül** verir (taş/eser yok).
   - Aşama F Su yeniden tasarımı için 3'lü sandbox yarışı (Aday E Hydrostatic Head + Aday B tavanlı Waterlog + Aday A sabit bütçeli Basin Share vs mevcut Su) onaylandı.
 - **Gameplay V2 Aşama D2, E, F ve G tamamlandı ve doğrulandı (2 Ara):**
-  - **Aşama D2 (Ekonomi & zorluk eğrisi):** `data/world_v1.json` `roads.start_reveal_radius` `10.5 → 12.5` (r=5'te yol kavşaklarını açarken bütün kampları sis arkasında bırakır, A2 doğrulandı). `data/camps_v2.json` içinde `roads_v1` çok-cephe ekonomisi (`start_mana = 120`, `start_stones = 24`, `tower_cost_base = 7`, `tower_cost_growth = 1.26`, `tower_body_price_mult = 0.85`) ve `bounded_exp` tehdit/HP eğrileri (`threat_base = 7.2`, `threat_rate = 1.09`, `threat_cap_mult = 3.7`; `hp_curve.growth = 1.095`, `cap_mult = 4.0`) uygulandı (`SIMULATION_RESULTS.md` §S4).
+  - **Aşama D2 (Ekonomi & zorluk eğrisi):** `data/world_v1.json` `roads.start_reveal_radius` `10.5 → 12.5` (r=5'te yol kavşaklarını açarken bütün kampları sis arkasında bırakır, A2 doğrulandı). `data/camps_v2.json` içinde `roads_v1` çok-cephe ekonomisi (`start_mana = 120`, `start_stones = 24`, `tower_cost_base = 7`, `tower_cost_growth = 1.26`, `tower_body_price_mult = 0.85`) ve `bounded_exp` tehdit/HP eğrileri (`threat_base = 7.2`, `threat_rate = 1.09`, `threat_cap_mult = 3.7`; `hp_curve.growth = 1.095`, `cap_mult = 4.0`) uygulandı (`docs/archive/gameplay_v2/SIMULATION_RESULTS.md` §S4).
   - **Aşama E (Eser V2 & Yapı V2):** 5 yeni `roads_only` V2 eseri eklendi (`N10` Mint Licence — 14/15/16/17 mana→1 taş, dalga başı 4, indirimden muaf, çıkar/tak sıfırlamaz; `N15` Ancient Foundation — farklı gövde türlerini cephanelikte birleştirme; `N18` Roadside Fortune — her 2 fiziksel yol keşfine +%3 hasar, tavan +%18, Gözcü Kulesi kamp açılışları hariç; `N25` Elemental Covenant — rün ağacındaki her ek farklı aileye +%8 hasar, tavan +%40; `L06` Merchant Kingdom — her aktif tüccara mevcut stoku bozmadan +1 Kraliyet Teklifi). `C02` kale dükkânından yalıtıldı (yalnız gezginlerde −%20 ve +1 dalga ömrü); `S05` (×1,25) ve `dry_spring` (×0,70) pasif mana kapalıyken `wave_clear_reward`'a, `short_fuse` `roads_v1`'de düşman hızına (×1,10), `C03` yol başı ilk kuleye (×1,20), `C04` yıkılan kampta `2 × attacks_total` taşa bağlandı. İki yeni `roads_only` yapı eklendi: `watchtower` (30 mana → 1–2 gizli kampı açar, N18 saymaz) ve `forge` (tek kullanımlık kule sökümü, tam gövdeyi cephaneliğe kurtarır); `roads_v1` `runestone` `data/curated_builds_v1.json`'dan 3 işlenmiş rün sunar; `roads_v1` `tribe` Erzak/Sözleşme/Kılavuz kimliğine ayrıldı.
-  - **Aşama F (Su — Aday E `Hydrostatic Head`):** Aday E seçildi (`docs/gameplay_v2/WATER_BENCHMARK_RESULTS.md`). Godot ve Python aynı spec’i okur. Sürekli `wet` durumunda baş 1’den başlar, her 0,5 sn +1 artar ve 5’te durur. Doğrudan hasar baş başına G3/G4/G5 için %5/%6/%7 artar. `wet` bitince veya Fire douse ile baş sıfırlanır. G4/G5 Su isabeti yalnız baş tavandayken +%35 hasar ve %35 sıçrama üretir (yarıçap 0,7/1,2 karo). Sıçrama zincirlenmez, kaynak başı korunur. G5, yalnız aktif baş verisi taşıyan ıslak komşulara tavana kadar +1 baş verir. Godot dünya karosundaki uzaklığı, Python rota eksenindeki uzaklığı kullanır. Komşu sorgusu düşman listesini sırayla ve ek filtre dizisi oluşturmadan tarar (O(N)). Tarihsel 130 QA füzyon senaryosu ve mevcut tarifler için `push`/`backflow`/`wave` slot kimlikleri korunur.
+  - **Aşama F (Su — Aday E `Hydrostatic Head`):** Aday E seçildi (`docs/archive/gameplay_v2/WATER_BENCHMARK_RESULTS.md`). Godot ve Python aynı spec’i okur. Sürekli `wet` durumunda baş 1’den başlar, her 0,5 sn +1 artar ve 5’te durur. Doğrudan hasar baş başına G3/G4/G5 için %5/%6/%7 artar. `wet` bitince veya Fire douse ile baş sıfırlanır. G4/G5 Su isabeti yalnız baş tavandayken +%35 hasar ve %35 sıçrama üretir (yarıçap 0,7/1,2 karo). Sıçrama zincirlenmez, kaynak başı korunur. G5, yalnız aktif baş verisi taşıyan ıslak komşulara tavana kadar +1 baş verir. Godot dünya karosundaki uzaklığı, Python rota eksenindeki uzaklığı kullanır. Komşu sorgusu düşman listesini sırayla ve ek filtre dizisi oluşturmadan tarar (O(N)). Tarihsel 130 QA füzyon senaryosu ve mevcut tarifler için `push`/`backflow`/`wave` slot kimlikleri korunur.
   - **Aşama G (Doğrulama toplamları):** Godot tam başsız **179/179 dosya (33.112/33.112 kontrol PASS, 0 FAIL, 0 SCRIPT ERROR)**; `tests/python/run.sh` **EXIT 0** (4.633/4.633 derleyici paritesi, 462 monotonluk 0 düşüş, 13/13 eser paritesi); `tools/sandbox.sh` `SANDBOX_RESULT_OK`; `tools/import_check.sh` PASS; `tools/verify_layout.py` 0 hata; GPU `director_gpu_final` doğrulandı; `tests/rendered.sh` `1920x1080` + `1280x720` EN/TR UI+World **8/8 PASS** (9. koşu `1440x1080` EN UI'da ağaçta önceden değiştirilmiş `ui/meta_menu.gd` hesap sayfası kart taşması ayrı mevcut bulgu olarak raporlandı).
 
 ### 2026-12-02 14:20 — Claude takeover after Neon's Gameplay V2 run
@@ -2840,10 +2840,10 @@ Kayıt biçimi aynı kalır ve eski koşuların dolu kemerlerindeki eşyalar kor
   historical 130-scenario and Wind parity corpora are archived unchanged, only the affected cases were replaced. Native Water
   no longer pushes (Blood forced-movement bleed from Water is gone; Wind still provides it). No engine family left Godot/Python
   (ForceMove / Replay / TravelingWave remain for future use). Godot measures splash distance in world tiles with an O(N) scan
-  of the enemy list; Python uses the route axis. Report: `docs/gameplay_v2/reports/WATER_GRAFTS_C2.md`.
+  of the enemy list; Python uses the route axis. Report: `docs/archive/gameplay_v2/reports/WATER_GRAFTS_C2.md`.
 
 ### 2026-12-02 ~22:45 — Artifacts/structures V2b merged (Neon, reviewed by Claude)
-- Implemented as designed in `docs/gameplay_v2/ARTIFACTS_STRUCTURES_V2B.md`; report `docs/gameplay_v2/reports/ARTIFACTS_V2B_NEON.md`.
+- Implemented as designed in `docs/gameplay_v2/ARTIFACTS_STRUCTURES_V2B.md`; report `docs/archive/gameplay_v2/reports/ARTIFACTS_V2B_NEON.md`.
 - Claude accepts one deviation: the Charm Seller's Royal Offer is a rune one grade above its best stock rune (charms no
   longer exist since VN3-2b). Forge Melt shipped because the armory had no sell path.
 - Curated runestone pool +10 recipes (21 → 31), each measured ≥ the plain rune of its root grade.
@@ -2951,9 +2951,9 @@ Fast deliberate loss stays inefficient (4 XP vs ~170 per run). Re-measure q1 wit
   per-instance custom data to a per-batch material uniform — GL Compatibility (Intel iGPU) drew those trees black/neon.
 - **Bot front coverage (Neon, merged):** fair-information `is_hostile`, opening front reserve, zero-mana supporter
   placement, fronts before second attackers; bf_after2 vs bf_before: 18/18 reach biome 2 (same), mean waves 20.7 → 21.7,
-  open-front deaths 12/18 → 0/18, no account state worse. Report `docs/gameplay_v2/reports/BOT_FRONTS_NEON.md`.
+  open-front deaths 12/18 → 0/18, no account state worse. Report `docs/archive/gameplay_v2/reports/BOT_FRONTS_NEON.md`.
 - **Description scan (C2, merged):** only Water G3–G5 texts were stale (hard-coded numbers → `{param}`);
-  `tools/vnext/locale_vnext.py` re-synced with the live locale. Report `docs/gameplay_v2/reports/DESC_SCAN_C2.md`.
+  `tools/vnext/locale_vnext.py` re-synced with the live locale. Report `docs/archive/gameplay_v2/reports/DESC_SCAN_C2.md`.
 - **Codex batch:** C1 `work/summon_crowd` (crowd MultiMesh tier above the 160-unit visual budget, display only) and C2
   `work/summon_rework` (golem / hive / volcano / meteor rework for crafting: phase A measure + options → Claude decides →
   phase B). Ready-made combo recipes (item 3) wait.

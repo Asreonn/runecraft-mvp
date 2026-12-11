@@ -1777,9 +1777,8 @@ func shield_break(e) -> void:
 	if kit != null and kit.cosmetics:
 		kit.play(Styles.layers("shield", "break"), hit_point(e), "shield", {"mode": "target", "b": Kit.body(e.kind), "limit": Kit.aura_limit(e.kind)})
 	game.audio.play("enemy.shield_break", hit_point(e))
-	if game.settings.get("numbers", true):
-		var tr := preload("res://ui/i18n.gd")
-		float_text(e.global_position, tr.t("enemy_shield_broken"), Color.WHITE, 30)
+	var tr := preload("res://ui/i18n.gd")
+	float_text(e.global_position, tr.t("enemy_shield_broken"), Color.WHITE, 30)
 
 
 func _accent(e, amount: float, el: String, is_crit := false, ability := "", grade := 1) -> void:

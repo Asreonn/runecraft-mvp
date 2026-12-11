@@ -53,7 +53,8 @@ python3 tools/vn3/quality_parity_fixture.py --check 2>&1 | tee tests/artifacts/p
 python3 tests/python/test_field_events.py 2>&1 | tee tests/artifacts/python-field-events.log
 python3 tests/python/test_monotone_v2.py | tee tests/artifacts/python-monotone.log
 # Compiler parity inherits this lock. Other engine-backed tests take the lock themselves.
-flock /home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock timeout 1200 nice -n 10 python3 tests/python/compiler_parity.py | tee tests/artifacts/python-parity.log
+flock work/locks/godot.lock timeout 1200 nice -n 10 python3 tests/python/compiler_parity.py | tee tests/artifacts/python-parity.log
+python3 tests/python/test_faith_tree.py 2>&1 | tee tests/artifacts/python-faith-tree.log
 
 python3 tests/python/test_graft_modes.py 2>&1 | tee tests/artifacts/python-graft-modes.log
 python3 tests/python/test_family_identity.py 2>&1 | tee tests/artifacts/python-family-identity.log

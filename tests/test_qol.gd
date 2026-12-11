@@ -134,7 +134,7 @@ func _integrated_ui(t) -> void:
 	t.check(rune_cards_ok, "mana rune shop descendants belong to merchant")
 	var tower_cards_ok: bool = not hud.tower_shop_slots.is_empty()
 	for card in hud.tower_shop_slots.values():
-		tower_cards_ok = tower_cards_ok and hud.merchant_panel.singles.is_ancestor_of(card) and not card.type_label.visible
+		tower_cards_ok = tower_cards_ok and hud.merchant_panel.singles.is_ancestor_of(card)
 	t.check(tower_cards_ok, "stone tower cards belong to merchant without helper type subtitles")
 	var tr = preload("res://ui/i18n.gd")
 	var skin = preload("res://ui/merchant_skin.gd")

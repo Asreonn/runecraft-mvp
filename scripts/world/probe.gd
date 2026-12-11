@@ -14,6 +14,7 @@ var mana_per_tile: float = 0.0
 var mana_spent: float = 0.0
 var tiles_flown: float = 0.0
 const T = preload("res://ui/i18n.gd")
+const GridCoords := preload("res://scripts/world/grid_coords.gd")
 var _since_reveal := 0.0
 var _step := 0.5
 var _core: MeshInstance3D
@@ -135,8 +136,8 @@ func _process(real_dt: float) -> void:
 
 
 func _place() -> void:
-	var w: Vector3 = Vector3(pos.x * 2.0, 0.0, -pos.y * 2.0)
-	var lvl: float = float(game.cell_level(Vector2i(roundi(pos.x), roundi(pos.y)))) * game.LEVEL_H if game else 0.0
+	var w: Vector3 = Vector3(pos.x * GridCoords.TILE, 0.0, -pos.y * GridCoords.TILE)
+	var lvl: float = float(game.cell_level(Vector2i(roundi(pos.x), roundi(pos.y)))) * GridCoords.LEVEL_H if game else 0.0
 	position = w + Vector3(0, lvl + height + sin(_t * 2.2) * 0.12, 0)
 
 

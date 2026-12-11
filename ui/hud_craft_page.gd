@@ -7,7 +7,6 @@ const Towers := preload("res://scripts/towers.gd")
 const S := preload("res://ui/style.gd")
 const UISkin := preload("res://ui/skin.gd")
 const Slot := preload("res://ui/slot.gd")
-const Bar := preload("res://ui/bar.gd")
 const CraftTable := preload("res://ui/craft_table.gd")
 const RuneTree := preload("res://ui/rune_tree.gd")
 const RV := preload("res://ui/rune_view.gd")
@@ -99,15 +98,6 @@ func _craft_page(content: Rect2) -> Control:
 	runes_sec.add_theme_constant_override("separation", 6)
 	rune_head = RU.section_head(T.t("runes"), "0 / 24", "prism", 14)
 	runes_sec.add_child(rune_head)
-	hud.inv_title = HW.title(T.t("runes"), 15)
-	hud.inv_title.visible = false
-	hidden.add_child(hud.inv_title)
-	hud.inv_count = S.label("", 12, S.TEXT_DIM)
-	hud.inv_count.visible = false
-	hidden.add_child(hud.inv_count)
-	hud.inv_bar = Bar.new("wave", Vector2(1, 1))
-	hud.inv_bar.visible = false
-	hidden.add_child(hud.inv_bar)
 	hud.inv_grid = preload("res://ui/even_grid.gd").new()
 	hud.inv_grid.name = "Runes8x3"
 	hud.inv_grid.columns = 8

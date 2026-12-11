@@ -51,7 +51,6 @@ var audit_conv := false        # tests / sandbox: per-enemy real HP vs HP conver
 var conv_audit: Dictionary = {}
 
 
-var v2 := true                 # Rune Mechanics v2 (spec coefficients.model); v1 stays selectable for measurements
 var minis                      # decision 16: mini summons + rate-limited (off-carrier) grafts (minis.gd)
 var golem_defense
 var intent_field_depth := 0
@@ -140,7 +139,6 @@ func _init(g, spec_dict: Dictionary) -> void:
 	field_policy = spec_dict.field_events
 	membership = preload("res://scripts/field_membership.gd").new(self)
 	field_event_counts = membership.counts
-	v2 = str(spec_dict.coefficients.get("model", "v1")) in ["v2", "vnext"]
 	for i in spec_dict.interactions:
 		INTER[i.id] = i
 	minis = preload("res://scripts/minis.gd").new(self)
@@ -405,17 +403,6 @@ func nearest(pos: Vector2, exclude: Dictionary, within: float, prefer: Variant =
 
 
 # ------------------------------------------------------------------ events
-
-## Generations a propagator may run below (twin of sim.gen_limit). v2: authored nesting consumes one generation per
-## recipe level, so a propagator of depth d gets max_generation + (d - 1), never max_generation_hard or more.
-## vNext: generations are informational only; propagation depth is bounded by the recipe tree + lineage.
-func gen_limit(_p: Dictionary) -> int:
-	return UNLIMITED
-
-
-func no_spread_gen() -> int:
-	return UNLIMITED
-
 
 ## Classification belongs to one delivery, never to the root budget. Overflow remains a
 ## shield_hit delivery: HP loss must not unlock its negative-status grafts midway through it.

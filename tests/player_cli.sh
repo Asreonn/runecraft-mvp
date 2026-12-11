@@ -31,6 +31,10 @@ PY_CHECK
 done
 [[ -n "$lost" ]]
 bash tools/play_turn.sh --load "$lost/save.json" --actions tests/artifacts/player-cli/empty.json --out tests/artifacts/player-cli/lost-again
+if [[ ! -f tests/artifacts/player-smoke-native.json ]]; then
+  echo "missing tests/artifacts/player-smoke-native.json — run tests/player_smoke.gd first" >&2
+  exit 2
+fi
 bash tools/play_turn.sh --load tests/artifacts/player-smoke-native.json --actions tests/artifacts/player-cli/empty.json --out tests/artifacts/player-cli/native
 python3 - "$lost" <<'PY'
 import json

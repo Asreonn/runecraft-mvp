@@ -294,7 +294,7 @@ func _layout_checks(g, vp: Vector2) -> void:
 	check(tower_rect.size.is_equal_approx(factory_card) and is_equal_approx(tower_rect.position.x, 24.0) and is_equal_approx(tower_rect.end.y, screen.end.y - 24.0), "factory tower card keeps the bottom-left 24px anchor", str(tower_rect))
 	var footer_end := maxf(hud.card_ui.details_btn.get_global_rect().end.y, hud.card_ui.sell_btn.get_global_rect().end.y)
 	check(is_equal_approx(tower_rect.end.y - footer_end, 14.0), "factory tower card keeps 14px clearance below the actions", str(footer_end))
-	check(hud.tower_info.get_global_rect().size.y >= 42.0 and hud.tower_info.text.count("\n") >= 1, "tower card shows its stat rows", str(hud.tower_info.get_global_rect()))
+	check(hud.card_ui._stat_rows.size() == 3 and str(hud.card_ui._stat_rows[0][0].text) != "" and str(hud.card_ui._stat_rows[0][1].text) != "", "tower card shows its stat rows")
 	check(hud.card_ui.rarity_label.is_visible_in_tree(), "tower card displays colored rarity label (summary_r8_1)")
 	var ovc := _overflow(hud.tower_card)
 	check(ovc.is_empty(), "tower card: nothing overflows", str(ovc.slice(0, 3)))
@@ -665,7 +665,6 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	var cls: String = g.hud.tower_shop_slots.keys()[0]
 	var single: Control = hud.tower_shop_slots[cls]
 	check(single.get_script() == preload("res://ui/offer_card.gd"), "castle singles use the shared product card")
-	check(single.type_label is Label and not single.type_label.visible, "common tower card has no helper type subtitle")
 	hud.show_tip("Merchant tooltip", single)
 	await process_frame
 	check(hud.tip.visible and hud.tip_layer.layer > hud.layer and hud.tip_layer.layer > hud.fx_canvas.layer and screen.encloses(hud.tip.get_global_rect()), "merchant tooltip is above the panel and inside viewport")
@@ -728,7 +727,7 @@ func _merchant_checks(g, vp: Vector2) -> void:
 			break
 	if check(body_offer != null, "traveling merchant has a rolled body single offer"):
 		var body_card: Control = panel.buttons[str(body_offer.id)]
-		check(body_card.get_script() == single.get_script() and not body_card.type_label.visible, "rolled and common towers share the card component without helper subtitles")
+		check(body_card.get_script() == single.get_script(), "rolled and common towers share the card component without helper subtitles")
 		for sc in panel.find_children("*", "ScrollContainer", true, false):
 			sc.ensure_control_visible(body_card)
 		await process_frame
@@ -941,7 +940,7 @@ func _tips_v2_checks(g, vp: Vector2) -> void:
 	var screen := Rect2(Vector2.ZERO, vp)
 	var button_rect: Rect2 = hud.menu_button.get_global_rect()
 	check(screen.encloses(button_rect) and not button_rect.intersects(hud.right_panel.get_global_rect()), "menu button is inside free top-right space")
-	for ctrl in [hud.wave_lbl, hud.left_lbl] + hud.ctrl_btns:
+	for ctrl in [hud.wave_lbl] + hud.ctrl_btns:
 		check(not button_rect.intersects(ctrl.get_global_rect()), "menu button avoids top HUD")
 	# VN3-7a (2026-11-20): next wave preview under the start button in the build phase — 1–3 kinds, on screen,
 	# clear of the right panel, the menu button and the start button

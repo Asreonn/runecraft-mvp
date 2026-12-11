@@ -42,7 +42,6 @@ var _stock_signature := ""
 var _castle_sections: Array[Control] = []
 var recruit_button: Button
 var _recruit_holder: Control
-var _identity_icon: TextureRect
 var _level_chip: Control
 var _level_label: Label
 var product_sections: Dictionary = {}
@@ -152,10 +151,6 @@ func setup(h) -> void:
 	_prev.tooltip_text = T.t("merchant_prev")
 	_prev.name = "PrevMerchant"
 	_prev.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-
-	_identity_icon = HW.icon("shop", 20)
-	_identity_icon.visible = false
-	header.add_child(_identity_icon)
 
 	var well := PanelContainer.new()
 	well.name = "MerchantHeaderWell"

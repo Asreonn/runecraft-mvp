@@ -270,34 +270,6 @@ static func body_like(old: StyleBox) -> StyleBox:
 	return sb
 
 
-## The one title plate (factory hudv3.lintel, 44 px, native scale — never resized vertically, tiled horizontally):
-## "stone" lightstone + ink (structures, panels), "gold" (victory), "red" (defeat / risk) with bone text.
-const LINTEL_H := 44.0
-
-static func lintel(text: String, tone := "stone") -> Panel:
-	var state: String = {"stone": "default", "gold": "gold", "red": "red"}.get(tone, "default")
-	var box := Panel.new()
-	box.name = "Lintel"
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_theme_stylebox_override("panel", Kit.box("hudv3.lintel", state))
-	var lbl := Label.new()
-	lbl.text = text
-	lbl.add_theme_font_override("font", Tokens.font("panel_title"))
-	lbl.add_theme_font_size_override("font_size", 24)
-	lbl.add_theme_color_override("font_color", Tokens.color("color.bone.50") if tone == "red" else Tokens.color("color.ink.800"))
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	lbl.offset_bottom = -2.0
-	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_child(lbl)
-	var w := ceilf(Tokens.font("panel_title").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x) + 64.0
-	box.custom_minimum_size = Vector2(maxf(160.0, w), LINTEL_H)
-	box.size = box.custom_minimum_size
-	return box
-
-
-
 ## Open a gap in the top channel for a title of width `gap`, centred (0 closes it).
 static func set_title_gap(panel: Control, gap: float) -> void:
 	var root: Control = panel.get_meta("v3_dress_root") if panel.has_meta("v3_dress_root") else (panel.get_meta("v3_dress") if panel.has_meta("v3_dress") else null)

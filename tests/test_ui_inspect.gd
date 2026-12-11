@@ -48,7 +48,7 @@ func run(g, t) -> void:
 		g.hud._update_live(0.0)
 		t.check(panel.visible and card.visible and not g.hud.card_ui.content.visible and panel.title.text == T.t("enemy_shielded_name"), lang + " enemy replaces content")
 		t.check(panel.text().contains("37 / 100") and panel.text().contains("12 / 50") and is_equal_approx(panel.hp_bar.value, 0.3725) and is_equal_approx(panel.shield_bar.value, 0.25), lang + " live health/shield pools")
-		t.check(panel._labels.armor.text == "%25" and panel._labels.resist.text == "%30" and panel._labels.speed.text == _dec(lang, "0.00"), lang + " effective armor/resistance and frozen speed")
+		t.check(panel._labels.armor.text == ("%" + "25" if lang == "tr" else "25%") and panel._labels.resist.text == ("%" + "30" if lang == "tr" else "30%") and panel._labels.speed.text == _dec(lang, "0.00"), lang + " effective armor/resistance and frozen speed")
 		for status in ["burn", "poison", "cold", "wet", "slow", "shred", "support_buff", "frozen", "stun", "trailing"]:
 			t.check(panel.text().contains(T.t("inspect_status_" + status)), lang + " active " + status)
 		t.check(not panel.text().contains(T.t("inspect_status_blind")), lang + " expired status excluded")

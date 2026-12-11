@@ -14,10 +14,6 @@ const EvenGrid := preload("res://ui/even_grid.gd")
 
 
 static func build(hud, parent: Control) -> void:
-	hud.armory_count = preload("res://ui/style.gd").label("", 12)
-	hud.armory_count.visible = false
-	parent.add_child(hud.armory_count)
-
 	hud.armory_grid = VBoxContainer.new()
 	hud.armory_grid.name = "ArmoryRows"
 	hud.armory_grid.add_theme_constant_override("separation", 6)
@@ -225,8 +221,6 @@ static func refresh(hud) -> void:
 			var shown: int = slots.filter(func(sl): return str(sl.get_meta("artifact_id", "")) != "").size()
 			art_head.set_values(T.t("v8_artifacts"), "%d / %d" % [shown, art_cap])
 
-	if hud.armory_count != null:
-		hud.armory_count.text = "%d / %d" % [shown_bodies, g.armory_limit("tower")]
 	for body_id in hud.tower_shop_slots:
 		var blocked: bool = g.buy_body_reason(body_id, 1) != ""
 		hud.tower_shop_slots[body_id].dim = blocked

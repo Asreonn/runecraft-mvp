@@ -176,13 +176,6 @@ func _tower_card() -> void:
 		_place(stats, key, Rect2(0, y, 328, 26))
 		_place(stats, value, Rect2(0, y, 328, 26))
 		_stat_rows.append([key, value, leader])
-	hud.tower_info = Parts.label("", "caption", "color.text.secondary")
-	hud.tower_dps = Parts.label("", "caption", "color.text.number")
-	hud.tower_mana = Parts.label("", "caption", "color.text.mana")
-	for label in [hud.tower_info, hud.tower_dps, hud.tower_mana]:
-		label.hide()
-		stats.add_child(label)
-	hud.tower_info.size = stats.size
 	card.visibility_changed.connect(func():
 		if not card.visible:
 			hud.hide_tip(stats))
@@ -307,10 +300,6 @@ func refresh(t) -> void:
 		_stat_rows[1][1].text = reach_text
 		_stat_rows[2][0].text = T.t("v8_stat_role")
 		_stat_rows[2][1].text = T.t("role_supporter")
-		hud.tower_info.text = "%s %s\n%s %s\n%s" % [
-			T.t("v8_stat_support_power"), power_text,
-			T.t("v8_stat_coverage"), reach_text,
-			T.t("support_mode_" + str(t.support_mode))]
 	elif t.body_id != "":
 		var row: Dictionary = hud.game.damage_ledger.row(t.tid, "wave")
 		var dmg_val: String = DamagePanel._num(float(row.total))
@@ -322,11 +311,6 @@ func refresh(t) -> void:
 		_stat_rows[1][1].text = aps_val
 		_stat_rows[2][0].text = T.t("v8_stat_range")
 		_stat_rows[2][1].text = rng_val
-		hud.tower_info.text = "%s %s\n%s %s\n%s %s · %s %s" % [
-			T.t("v8_stat_rune_power"), RU.fmt_dec(Bodies.rune_mult(t.body_id, t.body_grade), 2),
-			T.t("v8_stat_aps"), aps_val,
-			T.t("v8_stat_damage"), dmg_val,
-			T.t("v8_stat_real"), DamagePanel._num(float(row.real))]
 	else:
 		var cls: Dictionary = preload("res://scripts/towers.gd").data().classes.get(t.tower_class, {})
 		var atk_val := RU.fmt_dec(float(t.rolls.get("attack", 1.0)) * float(cls.get("attack", 1.0)), 2) + "×"
@@ -338,10 +322,6 @@ func refresh(t) -> void:
 		_stat_rows[1][1].text = pwr_val
 		_stat_rows[2][0].text = T.t("v8_stat_range")
 		_stat_rows[2][1].text = rng_val
-		hud.tower_info.text = "%s %s\n%s %s\n%s %s" % [
-			T.t("v8_stat_attack"), atk_val,
-			T.t("v8_stat_power"), pwr_val,
-			T.t("v8_stat_range"), rng_val]
 	remove_btn.disabled = t.rune == null
 	details_btn.text = T.t("details_short")
 	remove_btn.text = T.t("remove_rune")

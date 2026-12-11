@@ -5,7 +5,7 @@ import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-LOCK = '/home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock'
+LOCK = str(ROOT / 'work/locks/godot.lock')
 
 
 class StageClockTest(unittest.TestCase):

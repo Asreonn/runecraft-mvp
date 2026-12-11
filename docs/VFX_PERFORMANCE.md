@@ -1,4 +1,5 @@
 # VFX performansı
+> Generated output of `tools/vfx_perf_report.py` (Nov 2026 before/after measurements): regenerate instead of hand-editing; current VFX state is in `docs/DECISIONS.md`.
 
 Ölçüm aracı: `tools/vfx_bench.gd` (gerçek renderer, gamescope başsız, VSync kapalı). Önce = commit 268e5c2 +
 yalnız bench aracı (`work/vfx_overhaul/baseline_repo`); sonra = bu çalışma kopyası. Aynı cihaz/ayar:

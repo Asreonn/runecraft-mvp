@@ -199,7 +199,7 @@ func run(g, t) -> void:
 	t.check(int(g.hud.inv_slots[dst].node.grade) == 3, "older flight cannot overwrite the newer landing")
 	# Legacy bags convert a class item into a V2 body during the actual grant.
 	before_fly = fly.snapshot_slots()
-	var armory_count: String = g.hud.armory_count.text
+	var tower_head_count: String = g.hud.get_meta("tower_head").count_text
 	var legacy := {"tower": "sharpshooter", "rarity": "common", "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}
 	var body_reward := {"kind": "body", "item": legacy}
 	c._grant([body_reward], "")
@@ -209,7 +209,7 @@ func run(g, t) -> void:
 	reward = fly._assign_delivery(body_reward, body_changes)
 	g.hud.refresh()
 	t.check(g.hud.armory_slots[awarded_index].node == null, "converted legacy body waits for delivery")
-	t.check(g.hud.armory_count.text == armory_count, "armory count stays at the displayed contents")
+	t.check(g.hud.get_meta("tower_head").count_text == tower_head_count, "armory count stays at the displayed contents")
 	fly.skip_all()
 	t.check(is_same(g.hud.armory_slots[awarded_index].node, g.armory[awarded_index]), "skipping shows the converted body")
 	# Replacing a belt relic visibly retains the prior occupant until delivery.

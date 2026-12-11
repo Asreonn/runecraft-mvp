@@ -34,7 +34,6 @@ const Account := preload("res://scripts/meta/account.gd")
 const MetaRewards := preload("res://scripts/meta/meta_rewards.gd")
 const Bodies := preload("res://scripts/bodies.gd")
 const DamageLedger := preload("res://scripts/damage_ledger.gd")
-const LEVEL_H := 0.96                    # one terrain level (24 voxels)
 
 const COLOR_ID := {"fire": "ates", "ice": "buz", "electric": "elektrik", "poison": "zehir", "water": "su",
 	"stone": "tas", "light": "isik", "blood": "kan", "meteor": "meteor", "volcano": "volkan", "golem": "golem",
@@ -393,6 +392,7 @@ func _ready() -> void:
 		unlocks = Unlocks.restore(loaded.get("unlocks"))     # pre-VN3 saves: everything open (no content loss)
 	elif training:
 		unlocks = Unlocks.from_account(account)
+	# NOTE: in --script processes new_runs_all_unlocked defaults true (see :198), so script-mode run_v3 games get everything() unless the caller sets it false — court_shot.gd does, v3_ui_shot.gd does not. Player mode (no --script) always takes the faith branch below.
 	elif dev_map or new_runs_all_unlocked:
 		unlocks = Unlocks.everything()
 	elif RunV3.active(self):
@@ -746,9 +746,9 @@ func _setup_env() -> void:
 ## cursor, middle-drag grab, Q/E smooth 90° turns to the next corner. It never shows anything outside the tiled area
 ## (map + apron), even fully zoomed out or mid-rotation.
 func _frame_camera() -> void:
-	var w: float = map.size.x * 2.0
-	var h: float = map.size.y * 2.0
-	var centre := Vector3((map.size.x - 1) * 1.0, 0.0, -(map.size.y - 1) * 1.0)
+	var w: float = map.size.x * WorldBuilder.TILE
+	var h: float = map.size.y * WorldBuilder.TILE
+	var centre := Vector3((map.size.x - 1) * WorldBuilder.TILE * 0.5, 0.0, -(map.size.y - 1) * WorldBuilder.TILE * 0.5)
 	var vp := get_viewport().get_visible_rect().size
 	var aspect := vp.x / vp.y
 	var free_w := 0.74                    # the right panel covers the rest
@@ -805,7 +805,7 @@ func cell_level(c: Vector2i) -> int:
 
 
 func cell_height(c: Vector2i) -> float:
-	return float(wb.level_of(c)) * LEVEL_H
+	return float(wb.level_of(c)) * WorldBuilder.LEVEL_H
 
 
 func in_map(c: Vector2i) -> bool:
@@ -1054,7 +1054,7 @@ func _sim_step(dt: float) -> void:
 			world_rt.update_enemy(e)
 		PerfS.end("e.world")
 		var end_margin := 0.0001 if RoadRoute.is_network(e.path) else 0.4
-		if e.alive and e.path != null and e.s * 2.0 >= e.path.get_baked_length() - end_margin:
+		if e.alive and e.path != null and e.s * WorldBuilder.TILE >= e.path.get_baked_length() - end_margin:
 			_leak(e)
 	PerfS.end("sim.enemies")
 	PerfS.begin("sim.fields")
@@ -2357,8 +2357,8 @@ func mouse_cell_at(mp: Vector2) -> Variant:
 	var dir := cam.project_ray_normal(mp)
 	if absf(dir.y) < 1e-4:
 		return null
-	# elevated cells first: a ray hitting the plateau top (y = LEVEL_H) on a level-1 cell wins
-	var hi := from + dir * ((LEVEL_H - from.y) / dir.y)
+	# elevated cells first: a ray hitting the plateau top (y = WorldBuilder.LEVEL_H) on a level-1 cell wins
+	var hi := from + dir * ((WorldBuilder.LEVEL_H - from.y) / dir.y)
 	var ch := WorldBuilder.world_to_cell(hi)
 	if wb.level_of(ch) >= 1:
 		return ch

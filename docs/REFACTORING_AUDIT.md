@@ -1,4 +1,5 @@
 # RuneCraft — Codebase Refactoring Audit & Architecture Report
+> Historical audit (2026-11-21): dated snapshot; current architecture/tests in `docs/CODEMAP.md` and `docs/DECISIONS.md`. Kept in place because review tooling cites it (`tools/game_review.py`, `tools/muse_jobs.py`).
 
 Date: 2026-11-21
 Scope: Runtime game (`scripts/`, `ui/`), extensibility architecture, test verification, and evidence-based repository cleanup.

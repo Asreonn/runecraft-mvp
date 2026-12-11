@@ -120,8 +120,7 @@ func _information(game, t) -> void:
 	game.hud._update_live(0.0)
 	var fronts: Array = game.camps.front_roads(1)
 	# User 3 Dec: no gate chips in the top bar; the next wave's road is marked in the 3D world instead
-	var chips: Control = game.hud.status.front_chips
-	t.check(not game.hud.next_mix.visible and not chips.visible and fronts.size() == 1,
+	t.check(not game.hud.next_mix.visible and fronts.size() == 1,
 		"prep shows no gate chip in the top bar")
 	var markers: Node = game.get_node_or_null("FrontMarkers")
 	t.check(markers != null and markers._marks.size() == fronts.size(), "the scheduled road gets one in-world front marker")

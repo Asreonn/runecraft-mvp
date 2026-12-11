@@ -160,7 +160,7 @@
     "shred": {
       "en": {
         "name": "Shred",
-        "definition": "Shred reduces armor, which increases physical damage taken.",
+        "definition": "Shred reduces armor. Hits that do not bypass armor deal more damage.",
         "aliases": [
           "Shred",
           "armor shred",
@@ -169,7 +169,7 @@
       },
       "tr": {
         "name": "Zırh aşındırma",
-        "definition": "Zırh aşındırma zırhı azaltır ve alınan fiziksel hasarı artırır.",
+        "definition": "Zırh aşındırma zırhı azaltır. Zırhı aşmayan isabetler daha çok hasar verir.",
         "aliases": [
           "Zırh aşındırma",
           "armor shred",
@@ -232,7 +232,7 @@
     "blind": {
       "en": {
         "name": "Blind",
-        "definition": "Blind lowers accuracy, support power and control resistance, and also applies a small Slow.",
+        "definition": "Blind lowers control resistance and slows the enemy for its duration.",
         "aliases": [
           "Blind",
           "blinds",
@@ -242,7 +242,7 @@
       },
       "tr": {
         "name": "Körlük",
-        "definition": "Körlük isabeti, destek gücünü ve kontrol direncini düşürür; ayrıca küçük bir Yavaşlatma uygular.",
+        "definition": "Körlük, süresi boyunca kontrol direncini düşürür ve düşmanı yavaşlatır.",
         "aliases": [
           "Körlük",
           "blinds",
@@ -593,7 +593,7 @@
     "chain": {
       "en": {
         "name": "Bounce",
-        "definition": "Bounce transfers an effect to nearby targets, limited by its hop count and the event budget.",
+        "definition": "Bounce transfers an effect to nearby targets, limited by its hop count. An effect cannot trigger itself again in the same chain.",
         "aliases": [
           "Bounce",
           "Chain",
@@ -605,7 +605,7 @@
       },
       "tr": {
         "name": "Sekme",
-        "definition": "Sekme, etkiyi yakındaki hedeflere taşır; sekme sayısı ve olay bütçesi bu aktarımı sınırlar.",
+        "definition": "Sekme, etkiyi yakındaki hedeflere taşır; sekme sayısı sınırlar. Etki aynı zincirde kendini yeniden tetikleyemez.",
         "aliases": [
           "Sekme",
           "Zincir",

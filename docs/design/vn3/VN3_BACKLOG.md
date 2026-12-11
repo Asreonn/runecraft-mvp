@@ -1,4 +1,5 @@
 # VN3-B — Tekrar oynanabilirlik backlog'u (tasarım notu, uygulama yok) — 2026-11-19
+> Historical note: never implemented as written; run progression now follows Koşu v3 (`docs/DECISIONS.md`, 6–7 Dec). Kept as design history.
 
 Kaynak: kullanıcının VN3 görevi §11. Bu dosya **karar değil, sıralı not**dur; her madde ayrı onayla iş paketine döner.
 

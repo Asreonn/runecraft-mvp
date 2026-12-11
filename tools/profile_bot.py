@@ -17,7 +17,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCK = Path('/home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock')
+LOCK = ROOT / 'work/locks/godot.lock'
 PROFILES = ('novice', 'average', 'expert')
 
 

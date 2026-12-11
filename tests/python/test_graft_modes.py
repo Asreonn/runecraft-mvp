@@ -34,7 +34,7 @@ def dump_recipes(recipes):
         env = dict(os.environ)
         for key in ('XDG_DATA_HOME', 'XDG_CACHE_HOME', 'XDG_CONFIG_HOME'):
             env[key] = str(run_dir / key.lower())
-        lock = Path('/home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock')
+        lock = ROOT / 'work/locks/godot.lock'
         command = ['flock', '-w', '1200', str(lock), 'timeout', '1200', 'nice', '-n', '10',
                    os.environ.get('GODOT_BIN', 'godot'), '--headless', '--path', str(ROOT),
                    '--script', 'res://tests/manual/graft_modes_dump.gd', '--', str(inp), str(out)]

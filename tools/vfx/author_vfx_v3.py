@@ -3,7 +3,7 @@
 
 Follows:
   - docs/design/vfx/VFX_V3_3D.md (3D volume first, Gatekeeper prefabs & shaders, MV/FB/depth/vertex-offset)
-  - docs/design/vfx/VFX_PER_ABILITY_V1.md §0 & §1 (70 distinct abilities, G5 >= 2x G1 mass, floors/bounds)
+  - docs/design/archive/VFX_PER_ABILITY_V1.md §0 & §1 (70 distinct abilities, G5 >= 2x G1 mass, floors/bounds)
   - work/vfx_v3/REVIEW_FIRE.md rules 1-3 applied to Fire and all 13 remaining families:
       1. No layer ends its life as a flat bright crescent/ring on the grass (fade_start <= 0.55 on shells/decals).
          Fire/Volcano/Meteor ground marks = dark charcoal scorch + brief fading orange glow; bright red = Blood only.

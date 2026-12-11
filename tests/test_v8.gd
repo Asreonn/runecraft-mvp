@@ -233,7 +233,7 @@ func _cards(g, t) -> void:
 		tower.setup({"tower": "volley", "rarity": quality, "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}, 17)
 		var face = tower.card_face
 		t.check(face.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile") and face.get_node("Layers/TowerSlot").offer == tower.item, "tower Rune Language card uses clean rarity slot renderer: " + quality)
-		t.check(not tower.type_label.visible and face.price_seat.visible and face.price_label.text == "17", "tower price seat and no helper subtitle: " + quality)
+		t.check(face.price_seat.visible and face.price_label.text == "17", "tower price seat and no helper subtitle: " + quality)
 		t.check(face.base_size == Vector2(98, 134) and face.get_node("Layers/TowerSlot").offer.tower == "volley", "tower card is the fixed HUD v3 tile (98x134): " + quality)
 		tower.free()
 		var body_id: String = {"common": "sentinel", "uncommon": "hunter", "rare": "ricochet", "epic": "bell", "legendary": "executioner"}[quality]

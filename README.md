@@ -33,6 +33,7 @@ for the full folder/ownership/verification contract.
 - [Project overview, historical](docs/PROJECT_OVERVIEW.md), [mechanics](docs/RUNE_MECHANICS.md),
   [sandbox](docs/SANDBOX.md), [test commands](tests/README.md).
 - [TODO.md](TODO.md) tracks requests and status in Turkish.
+- [Documentation map](docs/README.md) describes every current doc and where history lives.
 - [Asset workflow](docs/ASSET_WORKFLOW.md) explains sources, scale and the 2D Factory (Penpot retired).
 - [Parity reports](docs/reports/parity/PARITY_REPORT.md): Godot runtime vs. the Python reference.
 

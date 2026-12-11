@@ -7,22 +7,11 @@ const Assets := preload("res://scripts/runtime_assets.gd")
 
 ## 9-slice margins (1x design px) for each exported piece
 const NINE := {
-	"card_tower": Vector4(30, 30, 30, 30),
-	"tab_idle": Vector4(16, 12, 16, 8), "tab_hover": Vector4(16, 12, 16, 8), "tab_active": Vector4(16, 12, 16, 8),
-	"btn": Vector4(14, 10, 14, 12), "coin": Vector4(12, 10, 12, 12), "slot": Vector4(14, 14, 14, 14),
-	"well": Vector4(10, 8, 10, 8), "chip": Vector4(10, 10, 10, 10), "bar": Vector4(6, 4, 6, 4),
+	"chip": Vector4(10, 10, 10, 10),
 }
 
 static var _tex: Dictionary = {}
 static var _audited: Dictionary = {}
-
-
-static func res_exists(path: String) -> bool:
-	return Assets.exists(path)
-
-
-static func load_png(path: String) -> Image:
-	return Assets.png(path)
 
 
 ## The 18 Rune Kit vNext ability glyphs now have their own Penpot exports (02 Icons, 2026-11-22); the borrowed-icon
@@ -141,8 +130,7 @@ static func box(name: String, margins := Vector4(-1, -1, -1, -1), content := Vec
 	var draw_margins := Vector4(24, 24, 24, 24) if panel else m
 	# moss variants (user, 2026-11-04): moss only on the corners (drawn once, never repeated along an edge); each
 	# fixed HUD panel gets its own corner set. Corner art is 40 px; tooltips keep the plain 24 px frame (small sizes).
-	# moss is no longer baked into corner variants: small seam moss is laid on the real brick joints by
-	# ui/stone_decor.gd (user, 2026-11-04: "smaller, between the bricks")
+	# moss is no longer baked into corner variants and runtime seam decoration was removed.
 	var inset := (m if content.x < 0 else content)
 	var result = TexBox.new().setup(tex(source_name), draw_margins, inset)
 	result.tile_details = panel
@@ -150,24 +138,3 @@ static func box(name: String, margins := Vector4(-1, -1, -1, -1), content := Vec
 	result.tile_center_x = true
 	return result
 
-
-## Button skin from Penpot states: kind = "btn" | "btn_rune" | "btn_gold" | "btn_bad" | "coin"
-static func button(b: Button, kind := "btn", font_col := Color("#1E1D24")) -> void:
-	var states := {"normal": "normal", "hover": "hover", "pressed": "pressed", "hover_pressed": "pressed", "disabled": "disabled"}
-	for st in states:
-		var tname: String
-		if kind == "coin":
-			tname = "coin_%s" % {"normal": "normal", "hover": "hover", "pressed": "active", "disabled": "normal"}[states[st]]
-		elif states[st] == "disabled":
-			tname = "btn13_disabled"
-		else:   # every rectangular button is the btn13 stone brick (AN3)
-			tname = "btn13_%s_%s" % [{"btn_gold": "gold", "btn_bad": "danger"}.get(kind, "stone"), states[st]]
-		var c := Vector4(14, 6, 14, 10) if kind != "coin" else Vector4(4, 4, 4, 6)
-		b.add_theme_stylebox_override(st, box(tname, Vector4(14, 14, 14, 14) if kind != "coin" else Vector4(-1, -1, -1, -1), c))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	b.focus_mode = Control.FOCUS_NONE          # mouse UI: no keyboard focus that could swallow Space (AO8)
-	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
-		b.add_theme_color_override(k, font_col)
-	b.add_theme_color_override("font_disabled_color", Color("#3E3C44"))
-	b.add_theme_color_override("font_outline_color", Color(1, 1, 1, 0.25))
-	b.add_theme_constant_override("outline_size", 0)

@@ -177,9 +177,3 @@ static func _support_text(id: String) -> String:
 ## Penpot "Merchant / panel": block stone frame, moss on top, glowing rune stones in the corners (sheet merchant8).
 static func panel_box() -> StyleBox:
 	return V8.box("panel8", 24)
-
-## A section title over the Penpot "Merchant / divider" (thin gold line, centre diamond).
-static func section(text: String) -> Control:
-	var label := S.label(text, 16, V8.INK, "head")
-	label.custom_minimum_size = Vector2(0, 22)
-	return label

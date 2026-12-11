@@ -26,7 +26,6 @@ func _run() -> void:
 	var body := _arg("--body", "")
 	var grade := int(_arg("--grade", "1"))
 	seed(int(_arg("--seed", "3")))
-	Bodies.legacy_body_hit = "--legacy" in OS.get_cmdline_user_args()                 # same map seed and army draws for every compared run
 	game = load("res://tools/army_balance_game.gd").new()
 	root.add_child(game)
 	game.set_process(false); game.vfx.set_process(false)

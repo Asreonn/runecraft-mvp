@@ -221,7 +221,7 @@ class ArtifactTests(unittest.TestCase):
             path = Path(run) / 'godot.json'
             with (artifacts / 'artifact-parity-refresh.log').open('w') as log:
                 completed = subprocess.run(
-                    ['timeout', '1800', 'flock', '/home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock',
+                    ['timeout', '1800', 'flock', str(ROOT / 'work/locks/godot.lock'),
                      'timeout', '1200', 'nice', '-n', '10', 'bash', 'tests/run.sh', '--', '--only', 'test_artifacts',
                      '--artifact-parity-out', str(path)],
                     cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, timeout=1810,

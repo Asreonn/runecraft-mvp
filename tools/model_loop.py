@@ -419,7 +419,7 @@ def judge_prompt(unit: str) -> str:
             'Reply with ONE JSON object only: {"better": "A" or "B", "why": "one sentence"}')
 
 
-# ------------------------------------------------------------------ art direction (docs/design/STRUCTURE_DIRECTION.md)
+# ------------------------------------------------------------------ art direction (docs/archive/design/STRUCTURE_DIRECTION.md)
 # user 9 Dec 2026: "all structures look bad: you cannot tell what they are or what they are meant to say; lone
 # meaningless cubes, empty spots. Give the loop's models a direction."
 DIRECTION = (

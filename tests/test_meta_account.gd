@@ -100,7 +100,6 @@ func _files(t) -> void:
 	var before := FileAccess.get_file_as_string(p)
 	var sb = e.sandbox_copy()
 	sb.earn("dev:1", 50, "dev")
-	sb.buy_spec_capacity()
 	t.check(sb.sandbox and not sb.persistent() and FileAccess.get_file_as_string(p) == before and Account.open(p).balance() == e.balance(), "a sandbox (Developer Mode) copy never reaches the account file")
 
 
@@ -108,9 +107,9 @@ func _capacity_profiles(t) -> void:
 	var p := _path("acc_cap.json")
 	var a = Account.open(p)
 	# ST3: HRP is allocated in the Specialization tree (refundable); the old capacity purchase is gone and never charges
-	t.check(not a.buy_spec_capacity(), "no capacity purchase (HRP is allocated directly)")
+	t.check(not a.has_method("buy_spec_capacity"), "no capacity purchase (HRP is allocated directly)")
 	a.earn("t", 3, "camp_boss")
-	t.check(not a.buy_spec_capacity() and a.balance() == 3 and STree.spec_budget(a) == 3 and _invariant(a), "HRP stays earned: the Specialization budget is min(earned, cap)")
+	t.check(a.balance() == 3 and STree.spec_budget(a) == 3 and _invariant(a), "HRP stays earned: the Specialization budget is min(earned, cap)")
 	a.save()
 	t.check(STree.spec_budget(Account.open(p)) == 3, "the budget persists with the earned HRP")
 	var first: String = str(a.selected_profile().id)

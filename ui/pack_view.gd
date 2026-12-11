@@ -1,8 +1,6 @@
 extends Button
 ## The same v8 pack component is used by the storefront and the opened-pack ritual.
-const S := preload("res://ui/style.gd")
 const M := preload("res://ui/merchant_skin.gd")
-const T := preload("res://ui/i18n.gd")
 const V8 := preload("res://ui/style_v8.gd")
 const CardV8 := preload("res://ui/card_v8.gd")
 var hud
@@ -18,7 +16,6 @@ var currency: String = "stones":
 var shown: int = 2
 var kept: int = 1
 var caption: Label
-var type_label: Label
 var card_face: Control
 
 func setup(value: Dictionary, cost: int, counts: Dictionary) -> void:
@@ -42,9 +39,6 @@ func setup(value: Dictionary, cost: int, counts: Dictionary) -> void:
 	add_child(card_face)
 	card_face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	caption = card_face.title_label
-	type_label = S.label(T.t("offer_type_pack"), 12)
-	type_label.hide()
-	add_child(type_label)
 	set_meta("card_type", "pack")
 	set_meta("texture_key", "pack13_" + str(pack.quality))
 	mouse_entered.connect(func() -> void:

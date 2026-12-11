@@ -193,7 +193,7 @@ kuyruklarını sessizce bırakır. Godot hücre kapsamını, Python sürekli yar
    - Kök olay başına en çok 16 hedef uygulaması. Bütçe biterse yayılım hemen durur (boş özyineleme yok).
    - **Kuşak (v2):** tarif derinliği d olan bir yayıcı `kuşak < 2 + (d − 1)` iken çalışır, sert tavan 8. Yazılmış
      iç içelik kendi kuşağını getirir; kendiliğinden yayılma yine 2 kuşakla sınırlı. v1'de sabit 2 kuşak, derinlik
-     3+ sekmeleri hiç çalıştırmıyordu (ölçüm: `reports/mechanics_v2_measure.md`, `prop_blocked_gen`).
+     3+ sekmeleri hiç çalıştırmıyordu (ölçüm: `archive/reports/mechanics_v2_measure.md`, `prop_blocked_gen`).
    - **Önce yüzey, sonra derinlik (v2):** bir yayıcının bütün hedefleri taşınan yükü alır, iç içe aşıların alt
      olayları ondan sonra çalışır; derin ve zayıf aşılar güçlü ilk sekmelerin bütçesini yiyemez.
    - Bir durum örneği yalnızca ilk tikinde yayılır.
@@ -298,7 +298,7 @@ Bu örneklerin simülasyon sayıları ve rün açıklamaları `reports/mechanics
   - Bu sınır, büyük alan hasarıyla sınırsız mana döngüsünü engeller.
 - Aynı düşmandaki birden çok kristal işareti yalnızca bir kez kristalleşir.
 - HUD gerçek gelir hızını, kule kartı da kule başına mana/sn'yi gösterir.
-- Oyun içi ölçüm (8 dalga, `reports/mana_economy.md`): yolun başındaki Mana kulesi toplam manayı G1'de ~%10, G3'te ~%30,
+- Oyun içi ölçüm (8 dalga, `archive/reports/mana_economy.md`): yolun başındaki Mana kulesi toplam manayı G1'de ~%10, G3'te ~%30,
   G5'te ~%51 artırır. Arkada duran Mana kulesi çok daha az kazanır. Sınırsız döngü yoktur.
 
 ## 9. Kod ve dosyalar (hepsi `production/runes/` altında)

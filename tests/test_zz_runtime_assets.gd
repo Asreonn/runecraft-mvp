@@ -31,7 +31,7 @@ func run(_game: Node, t) -> void:
 	t.check(pack.flush() == OK, "flush raw asset pack")
 	t.check(ProjectSettings.load_resource_pack(path), "mount raw asset pack")
 	for dest: String in sources:
-		t.check(Assets.exists(dest) and UISkin.res_exists(dest), "virtual path exists: " + dest)
+		t.check(Assets.exists(dest), "virtual path exists: " + dest)
 		t.check(Assets.bytes(dest) == Assets.bytes(sources[dest]), "packed bytes equal source: " + dest)
 	var expected: Image = Assets.png(sources[prefix + ".png"])
 	var actual: Image = Assets.png(prefix + ".png")

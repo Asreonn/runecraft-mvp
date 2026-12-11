@@ -6,7 +6,6 @@ const Towers := preload("res://scripts/towers.gd")
 const Bodies := preload("res://scripts/bodies.gd")
 const SD := preload("res://scripts/support/support_data.gd")
 const HT := preload("res://ui/hud_towers.gd")
-const Decor := preload("res://ui/stone_decor.gd")
 const Plain := preload("res://tests/test_tips_v2.gd")
 
 func run(g, t) -> void:
@@ -77,23 +76,6 @@ func run(g, t) -> void:
 		t.check(g.artifacts.tooltip("E04").contains(T.t("artifact_state_reward", {"n": 0, "total": 2, "pending": 1})), locale + " E04 pending reward explained")
 		g.artifacts.restore()
 	T.load_lang(lang)
-	for seed in range(32):
-		var plan := Decor.moss_layout(seed, Vector2(440, 600))
-		var names := {}; var edges := {}
-		var unique := true
-		for piece in plan:
-			unique = unique and not names.has(piece.sprite)
-			names[piece.sprite] = true; edges[piece.edge] = true
-		t.check(unique and edges.size() == 4, "moss %d unique sprites across all four edges" % seed)
-		var big := plan.filter(func(piece): return piece.sprite in Decor.MOSS_BIG_TOP or piece.sprite in Decor.MOSS_BIG_SIDE).size()
-		var clear := plan.all(func(piece):
-			var c: Vector2 = piece.rect.get_center()
-			for corner in [Vector2.ZERO, Vector2(440, 0), Vector2(0, 600), Vector2(440, 600)]:
-				if absf(c.x - corner.x) < Decor.CORNER_CLEAR - 8.0 and absf(c.y - corner.y) < Decor.CORNER_CLEAR - 8.0: return false
-			return true)
-		t.check(big <= 1 and clear, "moss %d at most one big piece, corners clear" % seed)
-		t.check(plan == Decor.moss_layout(seed, Vector2(440, 600)), "moss %d deterministic redraw" % seed)
-		t.check(plan != Decor.moss_layout(seed + 1, Vector2(440, 600)), "moss %d panel diversity" % seed)
 	await _layout(g, t)
 	t.finish()
 

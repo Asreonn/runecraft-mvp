@@ -4,12 +4,10 @@ extends RefCounted
 ## them), this file holds the code that builds / updates them through `hud`.
 
 const AudioLabels := preload("res://scripts/audio/audio_labels.gd")
-const S := preload("res://ui/style.gd")
 const V8 := preload("res://ui/style_v8.gd")
 const RU := preload("res://ui/rune_ui.gd")
 const UISkin := preload("res://ui/skin.gd")
 const Slot := preload("res://ui/slot.gd")
-const Bar := preload("res://ui/bar.gd")
 const CraftTable := preload("res://ui/craft_table.gd")
 const RuneTree := preload("res://ui/rune_tree.gd")
 const RV := preload("res://ui/rune_view.gd")
@@ -57,9 +55,6 @@ func rune_shop() -> VBoxContainer:
 		button.tooltip_fn = func(): return hud.tip_for(button.node)
 		grid.add_child(button)
 	page.add_child(grid)
-	hud.shop_count = S.label("", 12)
-	hud.shop_count.visible = false
-	page.add_child(hud.shop_count)
 	return page
 
 

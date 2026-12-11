@@ -11,7 +11,6 @@ const Assets := preload("res://scripts/runtime_assets.gd")
 const S := preload("res://ui/style.gd")
 const UISkin := preload("res://ui/skin.gd")
 const Slot := preload("res://ui/slot.gd")
-const Bar := preload("res://ui/bar.gd")
 const CraftTable := preload("res://ui/craft_table.gd")
 const RuneInspector := preload("res://ui/rune_inspector.gd")
 const RuneTree := preload("res://ui/rune_tree.gd")
@@ -42,10 +41,8 @@ var shown_mana := 0.0
 var shown_stones := 0.0
 # top-centre
 var wave_lbl: Label
-var left_lbl: Label
 var ctrl_btns: Array = []
 var next_row: Control
-var next_lbl: Label
 var start_btn: Button
 var next_mix: HBoxContainer          # VN3-7a: next wave preview under the start button (build phase, icon + count)
 var _next_mix_wave := -1
@@ -72,17 +69,12 @@ var struct_pick = null                  # picked tree item
 var struct_node = null
 var _struct_sig := ""
 var inv_grid: Container          # ui/even_grid.gd (AV3)
-var inv_title: Label
-var inv_count: Label
-var inv_bar
 var inv_slots: Array = []
 var sel_inv := -1
 var armory_slots: Array = []
 var armory_grid: Container       # ui/even_grid.gd (AV3)
 var tower_shop_slots := {}
 var tower_shop_prices := {}
-var armory_count: Label
-var shop_count: Label
 var shop_slots := {}
 var shop_grade := 1                    # D21: grade the castle shop's rune cards show and sell
 var shop_prices := {}                   # rune id -> Label (live price)
@@ -110,9 +102,6 @@ var counters: Dictionary = {}           # top-left stock counters: key -> [numbe
 var castle_bar: Control                 # castle HP bar above the castle (castle_bar.gd)
 var sock_slot
 var tower_name: Label
-var tower_info: Label
-var tower_dps: Label
-var tower_mana: Label
 # misc
 var _toast_message := ""
 var _toast_time := 0.0
@@ -744,7 +733,7 @@ func _draw_fx() -> void:
 
 ## Explicit callers may have edited fixtures in place; runtime notifications use revision gating.
 func refresh(force := true) -> void:
-	if game == null or shop_count == null:
+	if game == null:
 		return
 	_dirty = false
 	refresh_ui.refresh(force)
@@ -836,12 +825,10 @@ func _update_live(dt: float) -> void:
 	status.wave_medal.tooltip_text = plaque_text
 	status.update_wave(shown_wave, game.wave_state == "lost")
 	status.update_boss(dt)
-	HW.set_text(left_lbl, str(game.remaining() if game.wave_state != "build" else (0 if game.camps.roads_v1 else game.wave_plan_count(game.wave + 1))))
 	var building: bool = game.wave_state == "build"
 	if building != next_row.visible:
 		next_row.visible = building
 		if building: Motion.open(next_row)
-	HW.set_text(next_lbl, T.t("remaining", {"s": ceili(game.countdown)}) if building and not game.manual_start() else "")
 	status.update_director_fronts(building)
 	if game.camps.roads_v1:
 		_next_mix_wave = -1
@@ -875,12 +862,6 @@ func _update_live(dt: float) -> void:
 		_shown_paused = game.paused
 		_shown_speed = game.speed
 		status.update_speed()
-	if game.selected_tower != null and is_instance_valid(game.selected_tower):
-		var st = game.selected_tower
-		var mr: float = game.economy.tower_mana_rate(st)
-		HW.set_text(tower_dps, T.t("dps", {"n": RU.fmt_dec(game.tower_dps(st), 1)}) if st.rune != null else "")
-		HW.set_text(tower_mana, T.t("mana_rate", {"n": RU.fmt_dec(mr, 1)}) if st.rune != null and mr >= 0.05 else "")
-		tower_mana.visible = tower_mana.text != ""
 	camp_inspector.refresh()
 	var card_key := str(game.selected_tower.get_instance_id()) if is_instance_valid(game.selected_tower) else ("enemy:%d" % game.selected_enemy.get_instance_id() if is_instance_valid(game.selected_enemy) else ("camp:%d" % game.selected_camp if game.selected_camp >= 0 else ""))
 	if card_key != _card_motion_key:

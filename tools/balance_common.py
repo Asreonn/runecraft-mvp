@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "rules/python"))
 from data_override import load_data, patches, deep_merge
 
-LOCK = Path("/home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock")
+LOCK = ROOT / "work/locks/godot.lock"
 
 
 def output_dir(value):

@@ -1,6 +1,6 @@
 """Turkish game terms for the Grace Tree / Specialization node texts (2026-11-20).
 
-The GDD (docs/design/meta/GDD_Lutuf_Uzmanlik_v1.md) is written in design Turkish with English jargon (Grade, Rare, event,
+The GDD (docs/design/archive/GDD_Lutuf_Uzmanlik_v1.md) is written in design Turkish with English jargon (Grade, Rare, event,
 merchant, build, stack, …). The game shows `name_tr` / `text_tr` to players, so tools/meta/import_gdd.py runs every node
 text through `apply` (the GDD stays the design source, unchanged). Terms follow the game locale (scripts/locale/tr.json:
 Sıradan/Sıra Dışı/Nadir/Destansı/Efsanevi, Üşütme, yığın, koşu, tüccar, eser, aşı). Order matters: the suffixed and

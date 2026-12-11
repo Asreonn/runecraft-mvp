@@ -88,15 +88,8 @@ func refresh(force := false) -> void:
 			hud.inv_slots[i].set_node(item, i == hud.sel_inv)
 			if item != null:
 				used += 1
-		hud.inv_count.text = "%d / %d" % [used, g.inventory_limit()]
 		if hud.craft_ui != null and hud.craft_ui.rune_head != null:
 			hud.craft_ui.rune_head.set_values(T.t("runes"), "%d / %d" % [used, g.inventory_limit()])
-		var fill := float(used) / float(maxi(1, g.inventory_limit()))
-		if hud.inv_bar.value != fill:
-			hud.inv_bar.value = fill
-			hud.inv_bar.queue_redraw()
-		hud.inv_count.add_theme_color_override("font_color", S.BAD if used >= g.inventory_limit() else (S.GOLD if used >= g.inventory_limit() - 2 else S.TEXT_DIM))
-		hud.shop_count.text = T.t("inventory_count", {"n": used, "max": g.inventory_limit()})
 	if inv_changed or wave_changed or settings_changed or grade_changed:
 		for rid in hud.shop_prices:
 			var cost: int = g.castle_rune_price(rid, hud.shop_grade)

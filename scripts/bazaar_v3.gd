@@ -41,10 +41,6 @@ static func cfg() -> Dictionary:
 	return _cfg
 
 
-static func reset_cfg() -> void:
-	_cfg = {}
-
-
 func _init(g, m) -> void:
 	game = g
 	_merchants_ref = weakref(m) if m != null else null

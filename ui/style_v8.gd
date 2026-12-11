@@ -1,8 +1,6 @@
 extends RefCounted
 ## v8 tokens and Penpot texture skins. Coordinates are 1×, exports are 2×.
-const Assets := preload("res://scripts/runtime_assets.gd")
 const UI := preload("res://ui/skin.gd")
-const S := preload("res://ui/style.gd")
 const INK := Color("#ECE6D6")
 const MANA_INK := Color("#9FD6FF")
 const STONE_INK := Color("#E2C8FF")

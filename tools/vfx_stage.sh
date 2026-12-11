@@ -17,7 +17,7 @@ mkdir -p "$out" tests/artifacts/xdg-data tests/artifacts/xdg-config tests/artifa
 export XDG_DATA_HOME="$PWD/tests/artifacts/xdg-data"
 export XDG_CONFIG_HOME="$PWD/tests/artifacts/xdg-config"
 export XDG_CACHE_HOME="$PWD/tests/artifacts/xdg-cache"
-lock=/home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock
+lock="$PWD/work/locks/godot.lock"
 for group in "$@"; do
   case "$group" in area|burst|projectile|status|death|tower|summon|chain|beam|field|tick|enemy) ;; *) exit 2;; esac
   mkdir -p "$out/$group"

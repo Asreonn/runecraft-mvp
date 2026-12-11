@@ -1,12 +1,9 @@
 extends Button
 ## Merchant and tooltip item wrapper around the shared, authoritative v8 card face.
-const S := preload("res://ui/style.gd")
 const M := preload("res://ui/merchant_skin.gd")
-const T := preload("res://ui/i18n.gd")
 const CardV8 := preload("res://ui/card_v8.gd")
 var item: Dictionary = {}
 var hud
-var type_label: Label
 var price_label: Label
 var on_click: Callable
 var tooltip_fn: Callable
@@ -36,11 +33,6 @@ func setup(value: Dictionary, cost: int, base: bool = false, currency: String = 
 	add_child(card_face)
 	card_face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	price_label = card_face.price_label
-	# Kept as a hidden API alias for older tooling. v8 communicates category by silhouette.
-	type_label = S.label(T.t("offer_type_tower" if base else "offer_type_body"), 12)
-	type_label.name = "LegacyTypeLabel"
-	type_label.hide()
-	add_child(type_label)
 	set_meta("card_type", card_face.kind)
 	set_meta("texture_key", card_face.get_meta("texture_key"))
 	pressed.connect(func() -> void:

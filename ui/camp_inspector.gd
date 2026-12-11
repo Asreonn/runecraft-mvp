@@ -237,9 +237,9 @@ func _enemy(e) -> void:
 	shield_bar.visible = e.max_shield > 0.0
 	shield_bar.value = clampf(e.shield / maxf(1.0, e.max_shield), 0.0, 1.0); shield_bar.queue_redraw()
 	_put("hp", "%.0f / %.0f" % [maxf(0.0, e.hp), e.max_hp])
-	_put("armor", "%" + "%.0f" % (e.effective_armor() * 100.0))
+	_put("armor", ("%" + "%.0f" % (e.effective_armor() * 100.0)) if T.lang == "tr" else ("%.0f" % (e.effective_armor() * 100.0) + "%"))
 	_put("speed", RU.fmt_dec(e.base_speed * e.speed_factor(game.now), 2))
-	_put("resist", "%" + "%.0f" % (e.effective_control_resist() * 100.0))
+	_put("resist", ("%" + "%.0f" % (e.effective_control_resist() * 100.0)) if T.lang == "tr" else ("%.0f" % (e.effective_control_resist() * 100.0) + "%"))
 	if e.max_shield > 0.0: _put("shield", "%.0f / %.0f" % [maxf(0.0, e.shield), e.max_shield])
 	for family: String in families:
 		var pair: Array = _labels["st:" + family]

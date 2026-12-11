@@ -42,7 +42,7 @@ func run(game, t) -> void:
 			slows.append(float(o.params.pct))
 	t.check(slows.size() == 3 and slows.min() == slows.max() and is_equal_approx(slows[0], float(rl.grade_stats("ice", 2).slow)), "control statuses keep their full strength (no damage normalization)")
 	var cb = game.combat
-	t.check(cb.gen_limit({"depth": 40}) >= 1 << 30, "vNext: no generation cap (lineage guards recursion)")
+	t.check(cb.UNLIMITED >= 1 << 30, "vNext: no generation cap (lineage guards recursion)")
 	# parity C1: payload order is stable - Burn before the donors' Wet, like Python
 	game.start_wave()
 	game._spawn("normal")

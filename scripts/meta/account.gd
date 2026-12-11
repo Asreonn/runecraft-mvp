@@ -360,12 +360,6 @@ func spec_capacity() -> int:
 	return int(data.spec_capacity)
 
 
-## +1 permanent Specialization point for `cost_hrp`, up to the cap. The n-th purchase has txn id
-## `spec_capacity:n`, so a repeated click/request can never charge twice. Capacity and wallet change in one write.
-func buy_spec_capacity() -> bool:
-	return false       # ST3: HRP is allocated directly into the Specialization tree (refundable); no capacity purchase
-
-
 # ------------------------------------------------------------------ claims / once markers
 
 func claim(key: String) -> Variant:
