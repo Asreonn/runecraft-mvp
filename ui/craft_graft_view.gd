@@ -91,11 +91,11 @@ static func _ring(c: Vector2, edge: float, gap: float, seat: float, rune: String
 static func _fit(ring: Dictionary, hub_count: int) -> void:
 	var ps := float(ring.ps)
 	var seat_r := ps * 0.5 + 1.5   # the seat's ink outline
-	var r := float(ring.r)
+	var hi := float(ring.r)
 	for sg in ring.segs:
-		r = minf(r, float(sg.gap) - seat_r - SEAT_CLEAR)       # never touch the grafted rune
-	r = maxf(r, float(ring.edge) + seat_r + SEAT_CLEAR)         # never touch the rune's own frame
-	ring.r = roundf(r)
+		hi = minf(hi, float(sg.gap) - seat_r - SEAT_CLEAR)      # keep clear of the grafted rune
+	var lo := float(ring.edge) + seat_r + SEAT_CLEAR             # keep clear of the rune's own frame
+	ring.r = roundf(hi if hi >= lo else (lo + hi) * 0.5)         # too tight for both: split the difference
 	var segs: Array = ring.segs
 	segs.sort_custom(func(x, y): return float(x.ang) < float(y.ang))
 	var cap := (ARC_INK * 0.5) / float(ring.r)   # round caps reach this far past each arc end

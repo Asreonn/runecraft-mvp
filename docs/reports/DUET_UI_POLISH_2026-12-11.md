@@ -593,3 +593,10 @@ Detail fixes:
 - Removed `_graft_orbits` / `_draw_graft_orbits` and the old spoke and edge loops (-126 lines in craft_table.gd).
 
 Checks: `verify_layout.py` same 8 baseline errors. Godot tests and import check not run (no Godot here); untested in game.
+
+### Round 21b: graft parts as SVG + mockup (asrin 12 Dec 11:45)
+
+`duet_ui_polish_2026-12-11/craft_graft_svg/`: every graft part as SVG at 1x, a full craft mockup SVG built from the
+factory's own SVG parts plus the graft layer, a component sheet and README. Hand-off note:
+`docs/reports/DUET_HANDOFF_CRAFT_GRAFT_2026-12-12.md` ("the game should look like this"). Code change: when a seat
+can't clear both its rune's frame and the grafted rune, it now sits halfway between them.
