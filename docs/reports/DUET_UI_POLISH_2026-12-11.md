@@ -574,3 +574,22 @@ What read weakly in round 17 and what changed (`ui/craft_table.gd` only):
 - Other rings: an arc never runs into its neighbour on the same ring (half-angle capped by the gap to the nearest other graft, at least 8°).
 - Capture: `duet_ui_polish_2026-12-11/craft20_centre_seats.png` (round 19 left, round 20 right; Python mock).
 - Checks: `verify_layout.py` same 8 baseline errors; Godot tests not run.
+
+## Round 21: craft graft layer rebuilt from scratch (asrin 12 Dec 11:35)
+
+asrin: "Bu yapıyı sıfırdan yaparmısın polihli halini ufak detay sorunlar görüyorum". The graft drawing moved out of
+`craft_table.gd` into one new file, `ui/craft_graft_view.gd` (build geometry once, then paint it), same design language
+as rounds 17-20. Capture: `duet_ui_polish_2026-12-11/craft21_rebuild.png` (left round 20, right round 21; Python mirror,
+not a Godot capture).
+
+Detail fixes:
+- Seats (mechanic icons) draw last in `_draw`, after collars and satellites, so a socket frame never cuts an icon.
+- Arcs draw layer by layer (ink, bed, colour) across all rings, with round caps; neighbouring arcs keep air between caps.
+- Seat ring radius keeps 2.5 px clear of the rune's own frame and of the rune grafted on it; seat centres pixel-snapped.
+- Centre seat ring 2 px further out (frame + 13) so it no longer touches the centre rune's frame.
+- Connectors leave the seat edge and land on the grafted rune's frame with a slight outward bow.
+- A soft night disc dims the altar's inner art once a rune is on the table, so its circles stop fighting the rings.
+- Colours now from tokens (night.800 ink, night.700 bed, night.300 locked spoke, stone.50 rim).
+- Removed `_graft_orbits` / `_draw_graft_orbits` and the old spoke and edge loops (-126 lines in craft_table.gd).
+
+Checks: `verify_layout.py` same 8 baseline errors. Godot tests and import check not run (no Godot here); untested in game.
