@@ -42,7 +42,7 @@ var ROW_Y := 386.0
 var game
 var hud
 var base_slot
-var ab_slots: Array = []          # [{slot, ability, label, label_text, ang, locked, collar_r}]
+var ab_slots: Array = []          # [{slot, ability, glyph, label, label_text, ang, locked, collar_r}]
 var satellites: Array = []        # [{ability, slot, node}] — pending root donors (consumed by craft_ritual.gd)
 var nested_circles: Array = []    # legacy mirror kept populated for any tool inspecting nested_circles
 var graph_tree: Dictionary = {}
@@ -200,7 +200,10 @@ func rebuild() -> void:
 			var s_sz := AB_LOCKED if locked else AB
 			var s = Slot.new(game, "graft_add", int(br.index), Vector2(s_sz, s_sz))
 			s.arena_kind = "ability"
-			s.glyph = V8.tex("icon_ab_" + str(a.id))
+			# asrin 12 Dec ("don't write the graft, show it"): the mechanic's icon moves to its own pip on the inner ring
+			# (drawn in _draw), so the socket keeps only the graft: "+" when open, the grafted rune when filled.
+			var ab_glyph: Texture2D = V8.tex("icon_ab_" + str(a.id))
+			s.glyph = null
 			s.glyph_tint = _rune_col(b)
 			var existing: Array = b.grafts.get(a.id, [])
 			var pend: Array = game.craft.pending.get(a.id, [])
@@ -252,6 +255,7 @@ func rebuild() -> void:
 				txt = T.t("grade_short", {"g": int(a.grade)})
 			var plate := PanelContainer.new()
 			plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			plate.visible = false   # asrin 12 Dec: no mechanic names around the circle (kept only for the label audit)
 			if locked:
 				plate.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 			else:
@@ -261,7 +265,7 @@ func rebuild() -> void:
 			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			plate.add_child(l)
 			add_child(plate)
-			ab_slots.append({"slot": s, "ability": a, "label": plate, "label_text": l, "ang": 0.0, "locked": locked, "collar_r": 36.0})
+			ab_slots.append({"slot": s, "ability": a, "glyph": ab_glyph, "label": plate, "label_text": l, "ang": 0.0, "locked": locked, "collar_r": 36.0})
 			if not pend.is_empty():
 				satellites.append({"ability": a.id, "slot": s, "node": pend.back()})
 
@@ -314,7 +318,7 @@ func _ring_visibility() -> void:
 	base_slot.visible = not open
 	for a in ab_slots:
 		a.slot.visible = not open
-		a.label.visible = not open
+		a.label.visible = false   # asrin 12 Dec: the graft reads from the pips and arcs, not from names
 	var show_exp: bool = (not open) and game.craft.base != null
 	if expand_btn != null:
 		expand_btn.visible = show_exp
@@ -653,7 +657,7 @@ func _craft() -> void:
 		if a.slot.stack_pending > 0:
 			continue
 		var filled = a.slot.node
-		ghosts.append({"at": _socket_centre(a.slot), "glyph": a.slot.glyph, "tint": a.slot.glyph_tint,
+		ghosts.append({"at": _socket_centre(a.slot), "glyph": a.glyph, "tint": a.slot.glyph_tint,
 			"rune_key": "rune_%s_g%d" % [filled.rune, clampi(int(filled.grade), 1, 5)] if filled != null and filled.has("rune") else ""})
 	if not game.do_craft():
 		_shake_slot(craft_btn)
@@ -826,6 +830,103 @@ func _band_arc(r: float, aspect: float, a0: float, a1: float, w: float, body: Co
 		draw_polyline(rim, Color(Tokens.color("color.stone.700"), 0.7), 1.0, true)
 
 
+## Where the mechanic pip of one root socket sits: between the host rune and the socket's collar, nearer the host so
+## the arc from the grafted rune has room. Returns {c, s, dir, host_end, link_start} or {} when there is no room.
+func _pip_geom(a: Dictionary) -> Dictionary:
+	var point := _socket_centre(a.slot)
+	var to := point - CIRCLE_C
+	var dist := to.length()
+	if dist < 8.0:
+		return {}
+	var dir := to / dist
+	var host_edge := HOST_S * 0.5 + 2.0
+	var inner := dist - float(a.collar_r)
+	var pip_s := roundf(clampf(inner - host_edge - 20.0, 16.0, 26.0))
+	var gap := maxf(0.0, inner - host_edge - pip_s)
+	var c := CIRCLE_C + dir * (host_edge + gap * 0.15 + pip_s * 0.5)
+	return {"c": c.round(), "s": pip_s, "dir": dir, "host_end": CIRCLE_C + dir * host_edge, "link_start": point - dir * float(a.collar_r)}
+
+
+## One mechanic pip: a small stone octagon with the mechanic's icon in its rune's colour (muted with a lock when locked).
+func _draw_pip(c: Vector2, sz: float, glyph: Texture2D, tint: Color, locked := false, selected := false) -> void:
+	var r := Rect2(c - Vector2(sz, sz) * 0.5, Vector2(sz, sz))
+	var o := r.grow(1.5)
+	RU.draw_oct_poly(self, o, o.size.x * Icon.OUTER_CHAMFER, Tokens.color("color.ink.900"))
+	var rim := RU.GOLD if selected else (Color("#4A4655") if locked else Color(tint, 0.85))
+	RU.draw_oct_poly(self, r, r.size.x * Icon.OUTER_CHAMFER, RU.WELL, rim, 2.0 if selected else 1.4)
+	if glyph != null:
+		var gs := roundf(sz * 0.64)
+		draw_texture_rect(glyph, Rect2(c - Vector2(gs, gs) * 0.5, Vector2(gs, gs)), false, Color(S.TEXT_MUTED, 0.42) if locked else tint)
+	if locked:
+		var lp := clampf(sz * 0.42, 7.0, 11.0)
+		RU.draw_sigil(self, "lock", c + Vector2(sz * 0.12, sz * 0.12), lp, Color("#B8B2C4"), Tokens.color("color.ink.900"), 1.6)
+
+
+func _draw_mechanic_links() -> void:
+	var host_col := _rune_col(base_slot.node) if base_slot != null and base_slot.node != null else RU.RUNE
+	var ink := Tokens.color("color.ink.900")
+	var pulse := 0.75 + 0.25 * sin(spin * 9.0)
+	for a in ab_slots:
+		var g := _pip_geom(a)
+		if g.is_empty():
+			continue
+		var dir: Vector2 = g.dir
+		var c: Vector2 = g.c
+		var half := float(g.s) * 0.5
+		# host -> pip: the host's own colour
+		var h0: Vector2 = g.host_end
+		var h1 := c - dir * (half + 1.0)
+		if h0.distance_to(h1) > 1.5:
+			draw_line(h0, h1, ink, 6.0, true)
+			draw_line(h0, h1, Color("#4A4655") if a.locked else host_col, 2.4, true)
+		# pip <- grafted rune: an arc in the grafted rune's colour that ends in a small head on the pip
+		var p0: Vector2 = g.link_start
+		var p1 := c + dir * (half + 2.0)
+		if (p0 - CIRCLE_C).length() > (p1 - CIRCLE_C).length() + 3.0:   # a tight wide layout may leave no room for it
+			var filled: bool = not a.locked and a.slot.node != null and a.slot.node.has("rune")
+			if filled:
+				var col := _rune_col(a.slot.node)
+				if a.slot.stack_pending > 0:
+					col = Color(col, pulse)
+				var side := Vector2(-dir.y, dir.x)
+				var mid := (p0 + p1) * 0.5 + side * minf(5.0, p0.distance_to(p1) * 0.3)
+				var head := p1 + dir * 4.0
+				_draw_quad_curve(p0, mid, head, ink, 7.0, col, 3.0)
+				var tip := p1
+				draw_colored_polygon(PackedVector2Array([tip - dir * 0.5, head + dir * 1.5 + side * 3.5, head + dir * 1.5 - side * 3.5]), col)
+				draw_polyline(PackedVector2Array([head + dir * 1.5 + side * 3.5, tip, head + dir * 1.5 - side * 3.5]), ink, 1.2, true)
+			elif not a.locked:
+				draw_line(p0, p1, ink, 5.0, true)
+				draw_line(p0, p1, Tokens.color("color.night.800"), 2.0, true)
+		_draw_pip(c, float(g.s), a.glyph, host_col, bool(a.locked), str(a.ability.id) == selected_ability)
+
+
+## On each parent rune's rim, where an inner graft's arc leaves it: a small pip with the parent's mechanic that the
+## inner rune is grafted onto, in the parent's colour.
+func _draw_nested_pips() -> void:
+	var by_uid: Dictionary = {}
+	for nd in graph_layout.get("nodes", []):
+		by_uid[str(nd.uid)] = nd
+	var root_node: Dictionary = {}
+	for a in ab_slots:
+		if a.slot.node != null and a.slot.node.has("rune"):
+			root_node[str(a.ability.id)] = a.slot.node
+	for e in graph_layout.get("edges", []):
+		var child = by_uid.get(str(e.child_uid))
+		if child == null or str(child.get("host_ability", "")) == "":
+			continue
+		var parent_rune := ""
+		var parent = by_uid.get(str(e.get("parent_uid", "")))
+		if parent != null and parent.node != null:
+			parent_rune = str(parent.node.get("rune", ""))
+		elif root_node.has(str(e.get("root_ability", ""))):
+			parent_rune = str(root_node[str(e.root_ability)].get("rune", ""))
+		if parent_rune == "":
+			continue
+		var sz := 14.0 if int(e.depth) <= 2 else 12.0
+		_draw_pip((e.from as Vector2).round(), sz, V8.tex("icon_ab_" + str(child.host_ability)), _rune_col_by_name(parent_rune))
+
+
 func _draw() -> void:
 	var empty: bool = game.craft.base == null
 	var radius := slot_r + 10.0
@@ -840,17 +941,9 @@ func _draw() -> void:
 	if picker != null and picker.visible:
 		return
 
-	# 4. Spokes host -> root ability sockets
-	for a in ab_slots:
-		var point := _socket_centre(a.slot)
-		var dir := (point - CIRCLE_C).normalized()
-		var start := CIRCLE_C + dir * (HOST_S * 0.5)
-		var collar_r := float(a.collar_r)
-		var end := point - dir * collar_r
-		if start.distance_to(end) > 2.0:
-			draw_line(start, end, Color("#141520"), 7.0, true)
-			var col := Color("#4A4655") if a.locked else (_rune_col(a.slot.node) if a.slot.node != null else Color("#7FE3F0"))
-			draw_line(start, end, col, 2.4, true)
+	# 4. Host -> mechanic pip -> grafted rune (asrin 12 Dec 06:17: no graft text; the main rune in the middle, a pip per
+	#    mechanic of it on the inner ring, and the rune grafted onto that mechanic joined to its pip by an arc in its colour)
+	_draw_mechanic_links()
 
 	# 5. Graft arcs on the outer band (round 7; replaces the decorative orbit arcs in this compact view)
 	_draw_graft_arcs()
@@ -893,6 +986,9 @@ func _draw() -> void:
 			var open_rim := Color("#7FE3F0", 0.90) if is_hov else Color("#6C768F", 0.85)
 			RU.draw_oct_poly(self, rim_r, rim_r.size.x * Icon.OUTER_CHAMFER, Color("#161824"), open_rim, 1.6)
 			RU.draw_sigil(self, "plus", pt - Vector2(6.5, 6.5), 13.0, Color("#8896AE"), Color("#141520"), 2.4)
+
+	# 7b. A rune grafted into a grafted rune leaves from a small pip on that rune's rim: the mechanic it feeds there
+	_draw_nested_pips()
 
 	# 8. Symmetrical parallel-walled octagonal stone collars around every root ability socket
 	#    (exact 0.184 chamfer matching the Penpot socket inside + subtle grade rim + 4 diagonal corner pips)

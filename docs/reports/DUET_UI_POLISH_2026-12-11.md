@@ -508,3 +508,18 @@ What changed:
 - No new art: the tab is the existing in-game drawing; the frame is the factory `hudv3.tower_slot` `g*_92` from round 13.
 - Capture (mock from published PNGs, numeral weight approximate): `duet_ui_polish_2026-12-11/grade_tab14.png`.
 - Untested in Godot here (no Godot in this environment).
+
+## Round 15 — craft circle: the graft reads from the picture, not from text (asrin 12 Dec 06:17)
+
+asrin: no graft explanations in text; show it: the main rune in the middle, which of its mechanics the other rune sits on, and another arc out of that rune when something is grafted into it.
+
+- `ui/craft_table.gd`:
+  - The mechanic name plates around the circle are hidden (they stay in the tree only so the label audit keeps running). The round 9 recipe readout (text rows) is dropped; it was never wired.
+  - Inner ring: one mechanic pip per ability of the rune on the altar (stone octagon, the ability's factory icon `icon_ab_*` in the host's colour; muted with a lock when the grade has not opened it; gold rim when selected). A short spoke in the host's colour joins the host to each pip.
+  - The socket past each pip holds only the graft: "+" when open, the grafted rune when filled (the old corner badge with the mechanic icon is gone, the pip carries it). The grafted rune is joined to its pip by a short arc in its own colour that ends in a small head on the pip; a pending graft pulses.
+  - Nested grafts: where an inner rune's arc leaves its parent rune, a small pip on the parent's rim shows the parent's mechanic that the inner rune is grafted onto, in the parent's colour. The arcs themselves are the existing layout edges.
+  - The outer graft band (round 7) and the picked-mechanic badge (what the grafted rune brings) stay. Tooltips keep the full text on hover.
+  - Ritual ghosts take the mechanic icon from the stored pip glyph.
+- Mock (from factory art, numbers approximate, not a capture): `duet_ui_polish_2026-12-11/craft15_graft_pips.png` (left: today, right: round 15).
+- Not changed: the expanded ritual graph still names mechanics on its own labels; it can follow the same rule next.
+- Untested in Godot here.
