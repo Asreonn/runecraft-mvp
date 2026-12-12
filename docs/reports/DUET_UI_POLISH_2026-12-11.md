@@ -491,3 +491,11 @@ What changed:
 - `hudv3.beads` is removed: spec, exporter lines, PNGs and manifest entry. Nothing in the game used it besides the tower card.
 - The lower-right corner trim sits under the socket button, as the beads did before.
 - Capture: `duet_ui_polish_2026-12-11/portrait_grade12.png` (portrait well + body + trim, G1–G5).
+
+## Round 13: tower portrait uses the full rune/tower slot frame (2026-12-12)
+
+- asrin on round 12: "the runes' one was better". The thin trim overlay is gone. The tower card portrait is now the tower slot itself (`hudv3.tower_slot`, new 92 px size): thick stone octagon with the grade baked in, exactly as rune and tower slots show it (G1 plain, G2 light steel bands, G3 dark iron caps and rivets, G4 steel caps, rivets and rim, G5 silver caps, gold rivets, keystone and side studs).
+- `ui/hud_tower_card.gd`: the well picture is `hudv3.tower_slot` `g<grade>_92` (or `default_92` with no body) at (8, 8, 92, 92). The halo and the 72 px body render stay where they were, centred in the frame's well. `hudv3.portrait` is no longer used by the card.
+- `hudv3.portrait_grade` (round 12) is removed: spec, exporter lines, PNGs and manifest entry.
+- The socket button still covers the frame's lower-right corner, as before.
+- Capture: `duet_ui_polish_2026-12-11/portrait_frame13.png`.

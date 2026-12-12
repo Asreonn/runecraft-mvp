@@ -26,7 +26,7 @@ var inspector_background: Panel
 var _hero_slot: Control
 var _body: TextureRect
 var _halo: TextureRect
-var _beads: TextureRect
+var _well: TextureRect
 var _lintel: Panel
 var _body_material: ShaderMaterial
 var _portrait_key := ""
@@ -90,8 +90,10 @@ func _tower_card() -> void:
 	content = Panel.new()
 	content.add_theme_stylebox_override("panel", Kit.box("hudv3.band"))
 	content.size = Vector2(CARD_W, CARD_H)
-	var well := Parts.picture(Kit.tex("hudv3.portrait"), Vector2(76, 76))
-	_place(content, well, Rect2(16, 16, 76, 76))
+	# portrait frame = the tower slot in the rune / tower slot grade language (asrin 12 Dec: "the runes' one was
+	# better"): 92 px stone octagon, grade trim baked per G1–G5, 72 px body render centred in its well, 1:1
+	_well = Parts.picture(Kit.tex("hudv3.tower_slot", "default_92"), Vector2(92, 92))
+	_place(content, _well, Rect2(8, 8, 92, 92))
 	card.add_child(content)
 
 	_halo = Parts.picture(Kit.tex("card.tower", "halo_neutral"), Vector2(88, 88))
@@ -103,9 +105,6 @@ func _tower_card() -> void:
 	_hero_slot = Control.new()
 	_bind_tip(_hero_slot, func(t): return _tower_tip(t))
 	_place(content, _hero_slot, Rect2(16, 16, 76, 76))
-	# grade on the portrait rim in the rune / tower slot language (asrin 12 Dec: no beads); 76 px portrait + 2 px bleed
-	_beads = Parts.picture(null, Vector2(80, 80))
-	_place(content, _beads, Rect2(14, 14, 80, 80))
 
 	hud.sock_slot = CornerSocket.new(hud.game, "socket", -1, Vector2(40, 40))
 	hud.sock_slot.on_click = func(_dbl): hud.show_structure_of("tower")
@@ -246,7 +245,7 @@ func _portrait(t, rarity: String) -> void:
 		return
 	_portrait_key = portrait_key
 	_halo.texture = Kit.tex("card.tower", "halo_" + family)
-	_beads.texture = Kit.tex("hudv3.portrait_grade", "g%d" % grade) if t.body_id != "" and grade >= 2 else null   # G1 plain
+	_well.texture = Kit.tex("hudv3.tower_slot", ("g%d_92" % grade) if t.body_id != "" else "default_92")
 	if t.body_id == "":
 		_body.material = null
 		_body.texture = UISkin.tex("icon_cl_" + str(t.tower_class))

@@ -133,9 +133,6 @@ def selections(service):
     for state in ("default", "info", "blocked", "spent", "gain", "warning"):
         yield Selection("hudv3.toast", state, state)
     yield Selection("hudv3.portrait", "default", "default")
-    # tower card portrait grade (asrin 12 Dec: "no beads, grade like the runes"): the tower slot's grade trim on the portrait rim
-    for grade in range(2, 6):                     # G1 is plain: no trim, no picture
-        yield Selection("hudv3.portrait_grade", f"g{grade}", f"g{grade}")
     yield Selection("hudv3.channel", "default", "default")
     for state in ("default", "gold", "red"):
         yield Selection("hudv3.lintel", state, state)
@@ -166,7 +163,7 @@ def selections(service):
                 yield Selection(cid, state if size == default_size else f"{state}_{size}", state, {"s": size})
     grades = ("default", "g1", "g2", "g3", "g4", "g5", "locked")
     yield from sized("hudv3.rune_slot", grades, (48, 64, 84), 48)
-    yield from sized("hudv3.tower_slot", grades, (48, 64), 48)
+    yield from sized("hudv3.tower_slot", grades, (48, 64, 92), 48)   # 92: tower card portrait frame
     yield from sized("hudv3.relic_slot", ("default", "r_common", "r_uncommon", "r_rare", "r_epic", "r_legendary",
                                           "cursed", "locked"), (48, 64), 64)
     lights = tuple(f"{shape}_{kind}" for shape in ("rune", "tower", "relic")
