@@ -21,20 +21,15 @@ const Layout := preload("res://ui/craft_graph_layout.gd")
 const Tokens := preload("res://ui/tokens.gd")
 const GraftRing := preload("res://ui/graft_ring.gd")
 const RuneModes := preload("res://scripts/rune_modes.gd")
+const Rings := preload("res://ui/craft_rings.gd")
 
 const ARENA_W := 426.0
 const HOST_S := 70.0   # 30 Nov: smaller centre rune (= craft_graph_layout host_d)
 const AB := 46.0
 const AB_LOCKED := 42.0
 const SLOT_R := 118.0
-## Graft arcs (asrin 11 Dec, duet polish round 7): the runes grafted onto each ability read as arcs on a band outside
-## the outermost ring, their own grafts on a thinner band outside that. The layout keeps ARC_BAND px free on every side.
+## Margin kept around the audit layout (graph_layout). What is drawn comes from ui/craft_rings.gd (round 16).
 const ARC_BAND := 24.0
-const ARC_GAP := 7.0
-const ARC_W1 := 8.0
-const ARC_W2 := 5.0
-# Single inset diamond in the Penpot G1 bead export.
-const COLLAR_BEAD_REGION := Rect2(78, 32, 20, 20)
 
 var CIRCLE_C := Vector2(213.0, 184.0)
 var ROW_Y := 386.0
@@ -47,6 +42,7 @@ var satellites: Array = []        # [{ability, slot, node}] — pending root don
 var nested_circles: Array = []    # legacy mirror kept populated for any tool inspecting nested_circles
 var graph_tree: Dictionary = {}
 var graph_layout: Dictionary = {}
+var rings_geo: Dictionary = {}      # round 16: what is drawn (ui/craft_rings.gd); graph_layout stays for the audit
 var label_rects: Array[Rect2] = []
 var _sat_hitboxes: Array = []     # [{center, r, node, ability, uid, donor, hidden_children, depth}]
 var _hovered_sat = null
@@ -218,9 +214,8 @@ func rebuild() -> void:
 			s.stack_pending = pend.size()
 			s.set_node(pend.back() if not pend.is_empty() else (existing.back() if not existing.is_empty() else null), a.id == selected_ability)
 			s.dim = false
-			if s.node != null and s.node.has("pick"):
-				s.picked_glyph = V8.tex("icon_ab_" + str(s.node.pick))
-				s.picked_tint = _rune_col(s.node)
+			# round 16: what the grafted rune brings is its lit arc on its own ring, so no corner badge here
+			s.picked_glyph = null
 			s.hint = "" if locked else "+"
 			s.can_drop = func(d): return not locked and d.src == "inv" and _can_open_picker(b, a.id, d.node)
 			s.on_drop = func(d): selected_ability = a.id; picker.open_for(a.id, d.idx, s.position + s.size * 0.5)
@@ -482,47 +477,38 @@ func _layout() -> void:
 		graph_tree = Layout.extract_tree(game, _graph_base(), game.craft.pending)
 	graph_layout = Layout.compute_layout(graph_tree, Vector2(w - ARC_BAND * 2.0, arena_h - ARC_BAND * 2.0), false)
 	_shift_layout(graph_layout, Vector2(ARC_BAND, ARC_BAND))
-	CIRCLE_C = graph_layout.center
-	slot_r = float(graph_layout.slot_r)
+	# Round 16 (asrin 12 Dec 10:58): each rune is a small circle with its mechanics as arcs on its ring; a grafted
+	# rune hangs off its mechanic's arc and spreads its own mechanics the same way.
+	rings_geo = Rings.compute(game.spec, graph_tree, Rect2(Vector2(4, 4), Vector2(w - 8.0, arena_h - 8.0)))
+	var sc := float(rings_geo.scale)
+	CIRCLE_C = rings_geo.center
+	slot_r = Rings.lv(Rings.DIST, 1) * sc
 
 	if picker != null:
 		picker.position = Vector2.ZERO
 		picker.size = Vector2(w, ROW_Y)
 		picker.centre = CIRCLE_C
 	if base_slot != null:
-		var hd := float(graph_layout.host_d)
+		var hd := roundf(Rings.lv(Rings.SIZE, 0) * sc)
 		base_slot.position = (CIRCLE_C - Vector2(hd, hd) * 0.5).round()
 		base_slot.size = Vector2(hd, hd)
 
-	var root_slots: Array = graph_layout.root_slots
-	for i in mini(ab_slots.size(), root_slots.size()):
+	var roots: Array = rings_geo.roots
+	for i in mini(ab_slots.size(), roots.size()):
 		var a: Dictionary = ab_slots[i]
-		var rs: Dictionary = root_slots[i]
-		a.ang = float(rs.ang)
-		a.collar_r = float(rs.collar_r)
-		var s_sz := float(rs.size)
-		a.slot.position = (rs.center - Vector2(s_sz, s_sz) * 0.5).round()
+		var rs: Dictionary = roots[i]
+		var s_sz := roundf(Rings.lv(Rings.SIZE, 1) * sc * (0.9 if bool(rs.locked) else 1.0))
+		var rc: Vector2 = rs.c
+		a.ang = (rc - CIRCLE_C).angle()
+		a.collar_r = s_sz * 0.5
+		a.slot.position = (rc - Vector2(s_sz, s_sz) * 0.5).round()
 		a.slot.size = Vector2(s_sz, s_sz)
 
-	# Mirror layout satellites for hover/click hitboxes & compatibility
+	# Hover/click hitboxes of the runes past the root sockets
 	_sat_hitboxes.clear()
 	nested_circles.clear()
-	for nd in graph_layout.nodes:
-		_sat_hitboxes.append({
-			"center": nd.center,
-			"r": float(nd.r),
-			"node": nd.node,
-			"ability": str(nd.host_ability),
-			"root_ability": str(nd.root_ability),
-			"uid": str(nd.uid),
-			"donor": nd.donor,
-			"pick": str(nd.pick),
-			"depth": int(nd.depth),
-			"hidden_children": int(nd.hidden_children),
-			"is_open_pip": bool(nd.is_open_pip),
-		})
-	for arc in graph_layout.arcs:
-		nested_circles.append(arc)
+	for nd in rings_geo.nodes:
+		_sat_hitboxes.append(nd)
 
 	# Obstacle-aware root ability labels
 	_layout_labels(w, arena_h)
@@ -738,17 +724,6 @@ func _draw_quad_curve(p0: Vector2, ctrl: Vector2, p1: Vector2, outer_col: Color,
 	GraphDraw.draw_curve(self, p0, ctrl, p1, outer_col, outer_w, inner_col, inner_w)
 
 
-func _draw_elliptic_arc(c: Vector2, rad: float, xa: float, a0: float, a1: float, outer_w: float, mid_w: float, col: Color) -> void:
-	var steps := maxi(16, int(ceil(absf(a1 - a0) * 18.0)))
-	var pts := PackedVector2Array()
-	for s in steps + 1:
-		var a := lerpf(a0, a1, float(s) / float(steps))
-		pts.append(c + Vector2(cos(a) * rad * xa, sin(a) * rad))
-	draw_polyline(pts, Color("#141520"), outer_w, true)
-	draw_polyline(pts, Color("#1B1D2A"), mid_w, true)
-	draw_polyline(pts, Color(col, 0.50), 1.8, true)
-
-
 ## Moves every position of a layout computed in a smaller box (the arc band margin) into table coordinates.
 static func _shift_layout(lay: Dictionary, off: Vector2) -> void:
 	lay["center"] = (lay["center"] as Vector2) + off
@@ -769,84 +744,6 @@ static func _shift_layout(lay: Dictionary, off: Vector2) -> void:
 		lay["content_rect"] = Rect2(cr.position + off, cr.size)
 
 
-## Radius of the outermost ring: the circle art, the ability collars and every satellite socket.
-func _outer_ring_r() -> float:
-	var aspect := maxf(0.01, float(graph_layout.get("x_aspect", 1.0)))
-	var r := slot_r + 10.0
-	for rs in graph_layout.get("root_slots", []):
-		var d: Vector2 = (rs.center as Vector2) - CIRCLE_C
-		r = maxf(r, Vector2(d.x / aspect, d.y).length() + float(rs.collar_r))
-	for nd in graph_layout.get("nodes", []):
-		var d2: Vector2 = (nd.center as Vector2) - CIRCLE_C
-		r = maxf(r, Vector2(d2.x / aspect, d2.y).length() + float(nd.r))
-	return r
-
-
-func _draw_graft_arcs() -> void:
-	if game.craft.base == null:
-		return
-	var aspect := float(graph_layout.get("x_aspect", 1.0))
-	var r1 := _outer_ring_r() + ARC_GAP + ARC_W1 * 0.5
-	var r2 := r1 + ARC_W1 * 0.5 + 3.0 + ARC_W2 * 0.5
-	for rs in graph_layout.get("root_slots", []):
-		if bool(rs.locked) or not rs.has("sector"):
-			continue
-		var sec: Vector2 = rs.sector
-		var primary = rs.get("primary")
-		if primary == null:
-			_band_arc(r1, aspect, sec.x, sec.y, ARC_W1, Color(), false)
-			continue
-		_band_arc(r1, aspect, sec.x, sec.y, ARC_W1, _rune_col_by_name(str(primary.rune)), true)
-		var kids: Array = primary.get("children", [])
-		var n := kids.size() + int(primary.get("open_slots", 0))
-		if n <= 0:
-			continue
-		var step := (sec.y - sec.x) / float(n)
-		var gap := minf(0.02, step * 0.15)
-		for j in n:
-			var b0 := sec.x + step * float(j) + (gap if j > 0 else 0.0)
-			var b1 := sec.x + step * float(j + 1) - (gap if j < n - 1 else 0.0)
-			if j < kids.size():
-				_band_arc(r2, aspect, b0, b1, ARC_W2, _rune_col_by_name(str(kids[j].rune)), true)
-			else:
-				_band_arc(r2, aspect, b0, b1, ARC_W2, Color(), false)
-
-
-## One arc of the graft band, drawn like the factory part hudv3.graft_arc: ink edge, body, a thin outer rim.
-func _band_arc(r: float, aspect: float, a0: float, a1: float, w: float, body: Color, filled: bool) -> void:
-	var steps := maxi(10, int(ceil(absf(a1 - a0) * r / 5.0)))
-	var mid := PackedVector2Array()
-	var rim := PackedVector2Array()
-	for k in steps + 1:
-		var a := lerpf(a0, a1, float(k) / float(steps))
-		var dir := Vector2(cos(a) * aspect, sin(a))
-		mid.append(CIRCLE_C + dir * r)
-		rim.append(CIRCLE_C + dir * (r + w * 0.5 - 0.9))
-	draw_polyline(mid, Tokens.color("color.ink.900"), w + 2.6, true)
-	draw_polyline(mid, body if filled else Tokens.color("color.night.800"), w, true)
-	if filled:
-		draw_polyline(rim, Color(Tokens.color("color.stone.50"), 0.55), 1.2, true)
-	else:
-		draw_polyline(rim, Color(Tokens.color("color.stone.700"), 0.7), 1.0, true)
-
-
-## Where the mechanic pip of one root socket sits: between the host rune and the socket's collar, nearer the host so
-## the arc from the grafted rune has room. Returns {c, s, dir, host_end, link_start} or {} when there is no room.
-func _pip_geom(a: Dictionary) -> Dictionary:
-	var point := _socket_centre(a.slot)
-	var to := point - CIRCLE_C
-	var dist := to.length()
-	if dist < 8.0:
-		return {}
-	var dir := to / dist
-	var host_edge := HOST_S * 0.5 + 2.0
-	var inner := dist - float(a.collar_r)
-	var pip_s := roundf(clampf(inner - host_edge - 20.0, 16.0, 26.0))
-	var gap := maxf(0.0, inner - host_edge - pip_s)
-	var c := CIRCLE_C + dir * (host_edge + gap * 0.15 + pip_s * 0.5)
-	return {"c": c.round(), "s": pip_s, "dir": dir, "host_end": CIRCLE_C + dir * host_edge, "link_start": point - dir * float(a.collar_r)}
-
-
 ## One mechanic pip: a small stone octagon with the mechanic's icon in its rune's colour (muted with a lock when locked).
 func _draw_pip(c: Vector2, sz: float, glyph: Texture2D, tint: Color, locked := false, selected := false) -> void:
 	var r := Rect2(c - Vector2(sz, sz) * 0.5, Vector2(sz, sz))
@@ -862,167 +759,82 @@ func _draw_pip(c: Vector2, sz: float, glyph: Texture2D, tint: Color, locked := f
 		RU.draw_sigil(self, "lock", c + Vector2(sz * 0.12, sz * 0.12), lp, Color("#B8B2C4"), Tokens.color("color.ink.900"), 1.6)
 
 
-func _draw_mechanic_links() -> void:
-	var host_col := _rune_col(base_slot.node) if base_slot != null and base_slot.node != null else RU.RUNE
-	var ink := Tokens.color("color.ink.900")
-	var pulse := 0.75 + 0.25 * sin(spin * 9.0)
-	for a in ab_slots:
-		var g := _pip_geom(a)
-		if g.is_empty():
-			continue
-		var dir: Vector2 = g.dir
-		var c: Vector2 = g.c
-		var half := float(g.s) * 0.5
-		# host -> pip: the host's own colour
-		var h0: Vector2 = g.host_end
-		var h1 := c - dir * (half + 1.0)
-		if h0.distance_to(h1) > 1.5:
-			draw_line(h0, h1, ink, 6.0, true)
-			draw_line(h0, h1, Color("#4A4655") if a.locked else host_col, 2.4, true)
-		# pip <- grafted rune: an arc in the grafted rune's colour that ends in a small head on the pip
-		var p0: Vector2 = g.link_start
-		var p1 := c + dir * (half + 2.0)
-		if (p0 - CIRCLE_C).length() > (p1 - CIRCLE_C).length() + 3.0:   # a tight wide layout may leave no room for it
-			var filled: bool = not a.locked and a.slot.node != null and a.slot.node.has("rune")
-			if filled:
-				var col := _rune_col(a.slot.node)
-				if a.slot.stack_pending > 0:
-					col = Color(col, pulse)
-				var side := Vector2(-dir.y, dir.x)
-				var mid := (p0 + p1) * 0.5 + side * minf(5.0, p0.distance_to(p1) * 0.3)
-				var head := p1 + dir * 4.0
-				_draw_quad_curve(p0, mid, head, ink, 7.0, col, 3.0)
-				var tip := p1
-				draw_colored_polygon(PackedVector2Array([tip - dir * 0.5, head + dir * 1.5 + side * 3.5, head + dir * 1.5 - side * 3.5]), col)
-				draw_polyline(PackedVector2Array([head + dir * 1.5 + side * 3.5, tip, head + dir * 1.5 - side * 3.5]), ink, 1.2, true)
-			elif not a.locked:
-				draw_line(p0, p1, ink, 5.0, true)
-				draw_line(p0, p1, Tokens.color("color.night.800"), 2.0, true)
-		_draw_pip(c, float(g.s), a.glyph, host_col, bool(a.locked), str(a.ability.id) == selected_ability)
-
-
-## On each parent rune's rim, where an inner graft's arc leaves it: a small pip with the parent's mechanic that the
-## inner rune is grafted onto, in the parent's colour.
-func _draw_nested_pips() -> void:
-	var by_uid: Dictionary = {}
-	for nd in graph_layout.get("nodes", []):
-		by_uid[str(nd.uid)] = nd
-	var root_node: Dictionary = {}
-	for a in ab_slots:
-		if a.slot.node != null and a.slot.node.has("rune"):
-			root_node[str(a.ability.id)] = a.slot.node
-	for e in graph_layout.get("edges", []):
-		var child = by_uid.get(str(e.child_uid))
-		if child == null or str(child.get("host_ability", "")) == "":
-			continue
-		var parent_rune := ""
-		var parent = by_uid.get(str(e.get("parent_uid", "")))
-		if parent != null and parent.node != null:
-			parent_rune = str(parent.node.get("rune", ""))
-		elif root_node.has(str(e.get("root_ability", ""))):
-			parent_rune = str(root_node[str(e.root_ability)].get("rune", ""))
-		if parent_rune == "":
-			continue
-		var sz := 14.0 if int(e.depth) <= 2 else 12.0
-		_draw_pip((e.from as Vector2).round(), sz, V8.tex("icon_ab_" + str(child.host_ability)), _rune_col_by_name(parent_rune))
-
-
 func _draw() -> void:
 	var empty: bool = game.craft.base == null
-	var radius := slot_r + 10.0
-	var aspect := float(graph_layout.get("x_aspect", 1.0))
-	var turn := Transform2D(spin * 0.12, Vector2.ZERO).scaled(Vector2(aspect, 1.0)).translated(CIRCLE_C)
+	var sc := float(rings_geo.get("scale", 1.0))
+	# The altar art turns slowly behind the rune in the middle, just past its ring.
+	var radius := (Rings.lv(Rings.RING, 0) + 16.0) * sc
+	var turn := Transform2D(spin * 0.12, Vector2.ZERO).translated(CIRCLE_C)
 	draw_set_transform_matrix(turn)
 	var circle_half := Vector2.ONE * radius
 	draw_texture_rect(UISkin.tex("craft_circle"), Rect2(-circle_half, circle_half * 2.0), false,
-		Color(1.0, 1.0, 1.0, 0.58 if empty else 0.86))
+		Color(1.0, 1.0, 1.0, 0.45 if empty else 0.70))
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
-	if picker != null and picker.visible:
+	if picker != null and picker.visible or empty:
 		return
+	var ink := Tokens.color("color.ink.900")
+	var pulse := 0.7 + 0.3 * sin(spin * 9.0)
+	var rings: Array = rings_geo.get("rings", [])
 
-	# 4. Host -> mechanic pip -> grafted rune (asrin 12 Dec 06:17: no graft text; the main rune in the middle, a pip per
-	#    mechanic of it on the inner ring, and the rune grafted onto that mechanic joined to its pip by an arc in its colour)
-	_draw_mechanic_links()
+	# 1. Stems: a grafted rune joined to the bead of the mechanic it sits on, in its own colour (pending ones pulse);
+	#    an open mechanic of the rune on the altar gets a dim stem to its empty socket.
+	for l in rings_geo.get("links", []):
+		var col := _rune_col_by_name(str(l.rune))
+		if str(l.status) == "pending":
+			col = Color(col, pulse)
+		var lw := maxf(1.5, (3.0 if int(l.d) == 1 else 2.2) * sc)
+		draw_line(l.from, l.to, ink, lw + 3.0, true)
+		draw_line(l.from, l.to, col, lw, true)
+	if not rings.is_empty():
+		var host: Dictionary = rings[0]
+		for i in mini(ab_slots.size(), (host.arcs as Array).size()):
+			var arc: Dictionary = host.arcs[i]
+			if bool(arc.locked) or bool(arc.kid):
+				continue
+			var from := Rings.polar(CIRCLE_C, float(arc.mid), Rings.lv(Rings.RING, 0) * sc)
+			var to := _socket_centre(ab_slots[i].slot)
+			to -= (to - from).normalized() * float(ab_slots[i].collar_r)
+			draw_line(from, to, ink, 5.0, true)
+			draw_line(from, to, Tokens.color("color.night.800"), 2.0, true)
 
-	# 5. Graft arcs on the outer band (round 7; replaces the decorative orbit arcs in this compact view)
-	_draw_graft_arcs()
+	# 2. Every rune's ring: one arc per mechanic in the rune's colour; the mechanic it brings (its pick) and the
+	#    mechanics that carry a graft are full, the rest dim, locked ones dark.
+	for r in rings:
+		var col := _rune_col_by_name(str(r.rune))
+		var rr := Rings.lv(Rings.RING, int(r.d)) * sc
+		var aw := maxf(2.0, Rings.lv(Rings.ARC_W, int(r.d)) * sc)
+		for arc in r.arcs:
+			var body := Tokens.color("color.stone.700") if bool(arc.locked) else (col if (bool(arc.lit) or bool(arc.kid)) else Color(col, 0.5))
+			_ring_arc(r.c, rr, float(arc.a0), float(arc.a1), aw, body)
 
-	# 6. Smooth curved parent -> child connectors for ALL visible depths (2, 3, 4+)
-	for edge in graph_layout.get("edges", []):
-		var is_lit: bool = _hover_edge_uid != "" and (str(edge.child_uid) == _hover_edge_uid or _hover_edge_uid.begins_with(str(edge.child_uid) + "/"))
-		var kcol := RU.GOLD if is_lit else _rune_col_by_name(str(edge.rune))
-		var lw := 2.4 if is_lit else (1.8 if int(edge.depth) == 2 else 1.5)
-		_draw_quad_curve(edge.from, edge.ctrl, edge.to, Color("#141520"), lw + 3.0, kcol, lw)
-
-	# 7. Nested satellite nodes (unified grade-styled octagonal sockets sharing one exact center)
-	var f_badge := S.font("bold")
-	for nd in graph_layout.get("nodes", []):
-		var pt := _ease_pos(str(nd.uid), nd.center).round()
+	# 3. Runes past the root sockets (depth 2+), drawn here; the root ones are socket Controls above this canvas.
+	for nd in rings_geo.get("nodes", []):
+		var pt: Vector2 = (nd.center as Vector2).round()
 		var half := float(nd.r)
-		var outer_r := Rect2(pt - Vector2(half + 1.5, half + 1.5), Vector2((half + 1.5) * 2.0, (half + 1.5) * 2.0))
-		var inner_r := Rect2(pt - Vector2(half, half), Vector2(half * 2.0, half * 2.0))
-		var rim_r := inner_r.grow(-1.5)
+		var rect := Rect2(pt - Vector2(half, half), Vector2(half * 2.0, half * 2.0))
 		var is_hov: bool = _hovered_sat != null and str(_hovered_sat.uid) == str(nd.uid)
-		RU.draw_oct_poly(self, outer_r, outer_r.size.x * Icon.OUTER_CHAMFER, Color("#141520"))
-		RU.draw_oct_poly(self, inner_r, inner_r.size.x * Icon.OUTER_CHAMFER, RU.FIELD_LIT)
+		var o := rect.grow(1.5)
+		RU.draw_oct_poly(self, o, o.size.x * Icon.OUTER_CHAMFER, ink)
 		if nd.node != null:
-			var ng := clampi(int(nd.grade), 1, 5)
-			var sat_rim := Color("#FFF7D6") if is_hov else (RU.RUNE if int(nd.hidden_children) > 0 else Icon.grade_bevel_color(ng).lerp(Color("#7A8298"), 0.45 if ng == 1 else 0.15))
-			RU.draw_oct_poly(self, rim_r, rim_r.size.x * Icon.OUTER_CHAMFER, Color(0, 0, 0, 0), sat_rim, 2.0 if is_hov else 1.5)
-			var sock_d := roundf(half * 1.52)
-			var sock_r := Rect2(pt - Vector2(sock_d, sock_d) * 0.5, Vector2(sock_d, sock_d))
-			Icon.draw_rune_socket(self, sock_r, nd.node, false, 1.0 if is_hov else 0.0, Icon.RUNE_ICON_RATIO, half >= 14.0)
-			# "+N" clickable expansion pill when deeper branches continue past compact readability floor
-			var hid := int(nd.hidden_children)
-			if hid > 0:
-				var btxt := "+%d" % hid
-				var btw := f_badge.get_string_size(btxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-				var br := Rect2(pt.x + half - btw * 0.5 - 5.0, pt.y - half - 4.0, btw + 8.0, 14.0)
-				RU.draw_oct_poly(self, br, 3.0, Color("#141520"))
-				RU.draw_oct_poly(self, br.grow(-1.0), 2.5, Color("#1B283A"), RU.RUNE, 1.0)
-				draw_string(f_badge, Vector2(br.position.x + 4.0, br.position.y + 10.5), btxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, RU.RUNE)
-		else:
-			var open_rim := Color("#7FE3F0", 0.90) if is_hov else Color("#6C768F", 0.85)
-			RU.draw_oct_poly(self, rim_r, rim_r.size.x * Icon.OUTER_CHAMFER, Color("#161824"), open_rim, 1.6)
-			RU.draw_sigil(self, "plus", pt - Vector2(6.5, 6.5), 13.0, Color("#8896AE"), Color("#141520"), 2.4)
+			Icon.draw_rune_socket(self, rect, nd.node, false, 1.0 if is_hov else 0.0, Icon.RUNE_ICON_RATIO, half >= 14.0)
 
-	# 7b. A rune grafted into a grafted rune leaves from a small pip on that rune's rim: the mechanic it feeds there
-	_draw_nested_pips()
+	# 4. Mechanic beads on every arc: the mechanic's icon, so the graft reads without a word.
+	for r in rings:
+		var col := _rune_col_by_name(str(r.rune))
+		var rr := Rings.lv(Rings.RING, int(r.d)) * sc
+		var bs := roundf(maxf(7.0, Rings.lv(Rings.BEAD, int(r.d)) * sc))
+		for arc in r.arcs:
+			var bc := Rings.polar(r.c, float(arc.mid), rr).round()
+			var full: bool = bool(arc.lit) or bool(arc.kid)
+			var sel: bool = int(r.d) == 0 and str(arc.aid) == selected_ability
+			_draw_pip(bc, bs, V8.tex("icon_ab_" + str(arc.aid)), col if full else Color(col, 0.55), bool(arc.locked), sel)
 
-	# 8. Symmetrical parallel-walled octagonal stone collars around every root ability socket
-	#    (exact 0.184 chamfer matching the Penpot socket inside + subtle grade rim + 4 diagonal corner pips)
-	for a in ab_slots:
-		var pt: Vector2 = _socket_centre(a.slot)
-		var cr: float = float(a.collar_r)
-		var slot_half: float = float((a.slot as Control).size.x) * 0.5
-		if a.locked:
-			var out_r := Rect2(pt - Vector2(cr + 1.5, cr + 1.5), Vector2((cr + 1.5) * 2.0, (cr + 1.5) * 2.0))
-			var col_r := Rect2(pt - Vector2(cr, cr), Vector2(cr * 2.0, cr * 2.0))
-			RU.draw_oct_poly(self, out_r, out_r.size.x * Icon.OUTER_CHAMFER, Color("#141520"))
-			RU.draw_oct_poly(self, col_r, col_r.size.x * Icon.OUTER_CHAMFER, RU.FIELD_ALT)
-		else:
-			var has_rune: bool = a.slot.node != null and a.slot.node.has("rune")
-			var rg := clampi(int(a.slot.node.get("grade", 1)), 1, 5) if has_rune else 1
-			if has_rune and rg >= 2:
-				RU.draw_soft_glow(self, pt, Vector2.ONE * (cr * 1.18), Icon.grade_glow_color(rg), 0.10 + 0.05 * float(rg - 1))
-			var out_r := Rect2(pt - Vector2(cr + 2.0, cr + 2.0), Vector2((cr + 2.0) * 2.0, (cr + 2.0) * 2.0))
-			var col_r := Rect2(pt - Vector2(cr, cr), Vector2(cr * 2.0, cr * 2.0))
-			RU.draw_oct_poly(self, out_r, out_r.size.x * Icon.OUTER_CHAMFER, Color("#141520"))
-			RU.draw_oct_poly(self, col_r, col_r.size.x * Icon.OUTER_CHAMFER, RU.FIELD_LIT)
-			# Subtle inset collar bevel echoing the inserted rune's grade (never overwhelming)
-			var trim_r := col_r.grow(-2.2)
-			var trim_col := Color("#464C64", 0.50) if (not has_rune or rg == 1) else Color(Icon.grade_bevel_color(rg), 0.36 + 0.11 * float(rg - 2))
-			RU.draw_oct_poly(self, trim_r, trim_r.size.x * Icon.OUTER_CHAMFER, Color(0, 0, 0, 0), trim_col, 1.4)
-			if has_rune:
-				# 4 symmetrical family-colored diamonds centered exactly on the 4 diagonal collar chamfers
-				# (zero collision with bottom grade beads or spokes; perfect 4-fold/8-fold alignment!)
-				var fam_col := _rune_col(a.slot.node)
-				var bead := UISkin.tex("rune/card__grade-beads__g1")
-				var diag_d: float = (1.0 - Icon.OUTER_CHAMFER) * ((slot_half + cr) * 0.5)
-				for sgn in [Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1), Vector2(-1, -1)]:
-					var dp: Vector2 = pt + sgn * diag_d
-					draw_texture_rect_region(bead, Rect2(dp - Vector2(3, 3), Vector2(6, 6)), COLLAR_BEAD_REGION, fam_col)
-			if str(a.ability.id) == selected_ability:
-				var sel_r := col_r.grow(-0.5)
-				RU.draw_oct_poly(self, sel_r, sel_r.size.x * Icon.OUTER_CHAMFER, Color(0, 0, 0, 0), RU.GOLD, 2.2)
+
+## One arc of a rune's ring: ink edge, body.
+func _ring_arc(c: Vector2, r: float, a0_deg: float, a1_deg: float, w: float, body: Color) -> void:
+	var a0 := deg_to_rad(a0_deg)
+	var a1 := deg_to_rad(a1_deg)
+	var pts := maxi(6, int(ceil(absf(a1 - a0) * r / 4.0)))
+	draw_arc(c, r, a0, a1, pts, Tokens.color("color.ink.900"), w + 3.0, true)
+	draw_arc(c, r, a0, a1, pts, body, w, true)

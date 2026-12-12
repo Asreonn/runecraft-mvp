@@ -523,3 +523,14 @@ asrin: no graft explanations in text; show it: the main rune in the middle, whic
 - Mock (from factory art, numbers approximate, not a capture): `duet_ui_polish_2026-12-11/craft15_graft_pips.png` (left: today, right: round 15).
 - Not changed: the expanded ritual graph still names mechanics on its own labels; it can follow the same rule next.
 - Untested in Godot here.
+
+## Round 16 — craft as rune rings (asrin, 12 Dec 10:58)
+
+Ask: redo the craft view so every rune is a small circle; the centre rune's mechanics spread as arcs on its ring, a grafted rune sits on its mechanic's arc, and its own mechanics spread on its own small ring the same way.
+
+- New `ui/craft_rings.gd`: pure geometry from `Layout.extract_tree`. The rune on the altar has a full ring, one arc per mechanic, first one straight up. Each grafted rune hangs off its mechanic's arc and gets a 250° ring that opens away from its parent, one arc per mechanic, recursively (sizes shrink per depth). The whole tree is scaled down to fit, with the altar rune kept in the middle.
+- `ui/craft_table.gd`: root sockets are placed on the ring geometry (angles stay -90/-18/54/126/198 for 5 abilities, so `test_v8` socket checks hold); depth 2+ runes are drawn on the canvas and hit-tested through `_sat_hitboxes`. Each arc carries its mechanic's icon bead; the mechanic a grafted rune brings and arcs that carry a graft are full colour, others dim, locked ones dark. Open mechanics of the altar rune get a dim stem to their empty socket.
+- Replaces round 15's inner-ring pips and round 7's outer arc band. The picked badge on sockets is gone (the lit arc says it).
+- Capture: `duet_ui_polish_2026-12-11/craft16_rings.png` (Python mock of the same geometry; Godot not available here).
+- Open: untested in Godot; the text audit still measures the old `graph_layout`; very wide or deep trees only shrink (no sibling collision pass); the expanded graph (`craft_graph_expanded.gd`) still shows mechanic names.
+- Checks: `verify_layout.py` same 8 baseline errors (missing .gdignore ×3, standartTower ×5). `tests/run.sh` and `import_check.sh` need Godot, not run.
