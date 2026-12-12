@@ -534,3 +534,15 @@ Ask: redo the craft view so every rune is a small circle; the centre rune's mech
 - Capture: `duet_ui_polish_2026-12-11/craft16_rings.png` (Python mock of the same geometry; Godot not available here).
 - Open: untested in Godot; the text audit still measures the old `graph_layout`; very wide or deep trees only shrink (no sibling collision pass); the expanded graph (`craft_graph_expanded.gd`) still shows mechanic names.
 - Checks: `verify_layout.py` same 8 baseline errors (missing .gdignore ×3, standartTower ×5). `tests/run.sh` and `import_check.sh` need Godot, not run.
+
+## Round 17 — graft rings in the original craft look (asrin, 12 Dec 11:10)
+
+Ask: show only the mechanics that carry a graft, keep the centre rune big, and draw the extra grafts in the earlier RuneCraft craft language.
+
+- Round 16's separate ring geometry (`ui/craft_rings.gd`) is removed. The table is back on `craft_graph_layout` positions and sizes: centre rune 70 px, root sockets with collars, spokes host → socket, curved connectors and octagon satellites, all as in the original table.
+- New in `ui/craft_table.gd` (`_graft_orbits`, `_draw_graft_orbits`): every rune that carries a graft (the centre rune, a root rune, a nested rune) gets a short arc in the original orbit-arc style (ink, dark bed, rune colour) on a ring around its collar, one per grafted mechanic, pointing at the rune grafted there, with that mechanic's icon on it. Mechanics with nothing grafted show no arc. The connector to the grafted rune starts at that icon. Each ring sits between the collar and the nearest grafted rune.
+- Empty root sockets show their mechanic's icon again; filled ones keep the picked-mechanic corner badge.
+- `craft_graph_layout.gd` compact canonical layout: depth-2 orbit 58 → 64 px (and top reach +6) so the ring fits between socket and grafted rune.
+- Capture: `duet_ui_polish_2026-12-11/craft17_graft_rings.png` (Python mock of the canonical layout; Godot not available here).
+- Open: untested in Godot; in the compact adaptive layout with depth 3 the ring can still touch a grafted rune; the expanded graph still shows mechanic names.
+- Checks: `verify_layout.py` same 8 baseline errors. `tests/run.sh` and `import_check.sh` need Godot, not run.

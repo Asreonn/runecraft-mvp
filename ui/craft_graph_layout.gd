@@ -209,7 +209,7 @@ static func compute_layout(tree: Dictionary, arena_size: Vector2, expanded := fa
 		var top_extra := 12.0 if has_top_kids else 0.0
 		slot_r = clampf(minf((h - 116.0 - top_extra) * 0.5, (w - 166.0) * 0.5), 72.0, 124.0)
 		center = Vector2(roundf(w * 0.5), roundf(h * 0.50 + top_extra * 0.30))
-		var max_top_reach := slot_r + (76.0 if has_top_kids else 40.0)
+		var max_top_reach := slot_r + (82.0 if has_top_kids else 40.0)   # round 17: +6 for the graft ring
 		var max_bot_reach := slot_r + 48.0
 		if center.y - max_top_reach < 6.0:
 			center.y = roundf(max_top_reach + 6.0)
@@ -218,7 +218,7 @@ static func compute_layout(tree: Dictionary, arena_size: Vector2, expanded := fa
 			slot_r = maxf(68.0, slot_r - excess * 0.55)
 			center.y = roundf(h - 10.0 - slot_r - 48.0)
 		ring_radii[1] = slot_r
-		ring_radii[2] = slot_r + 58.0
+		ring_radii[2] = slot_r + 64.0
 		sat_radii[2] = 19.0
 	elif not expanded:
 		# Compact Adaptive Radial Tree: fit depths 1..depth_cap comfortably inside 426x374 with readable sockets
@@ -315,7 +315,7 @@ static func compute_layout(tree: Dictionary, arena_size: Vector2, expanded := fa
 
 		if not is_complex:
 			# Canonical outward orbit arc around the depth-1 socket (exact approved appearance!)
-			var orbit_r := 58.0
+			var orbit_r := 64.0   # round 17 (asrin 12 Dec): room for the grafted-mechanic ring between socket and rune
 			var items := kids.duplicate()
 			if show_open_pip:
 				items.append(null)
