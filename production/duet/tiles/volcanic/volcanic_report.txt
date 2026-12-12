@@ -1,0 +1,41 @@
+[volcanic_grass] tris=232 connectors N=g E=g S=g W=g
+[volcanic_grass_b] tris=208 connectors N=g E=g S=g W=g
+[volcanic_path_straight] tris=416 connectors N=p E=g S=p W=g
+[volcanic_path_corner] tris=456 connectors N=g E=p S=p W=g
+[volcanic_path_t] tris=494 connectors N=g E=p S=p W=p
+[volcanic_path_cross] tris=516 connectors N=p E=p S=p W=p
+[volcanic_path_end] tris=348 connectors N=g E=g S=p W=g
+[volcanic_river_straight] tris=324 connectors N=r E=g S=r W=g
+[volcanic_river_corner] tris=324 connectors N=g E=r S=r W=g
+[volcanic_river_t] tris=300 connectors N=g E=r S=r W=r
+[volcanic_river_cross] tris=302 connectors N=r E=r S=r W=r
+[volcanic_river_end] tris=306 connectors N=g E=g S=r W=g
+[volcanic_bridge] tris=334 connectors N=r E=p S=r W=p
+[volcanic_pond] tris=528 connectors N=g E=g S=g W=g
+[volcanic_plateau] tris=380 connectors N=P E=P S=P W=P
+[volcanic_plateau_high] tris=358 connectors N=P2 E=P2 S=P2 W=P2
+seam check: 16 tiles x 4 rotations, 2416 matching edge pairs compared, 0 mismatches
+  connector 'P': 1 distinct border profile(s)
+  connector 'P2': 1 distinct border profile(s)
+  connector 'g': 1 distinct border profile(s)
+  connector 'p': 1 distinct border profile(s)
+  connector 'r': 1 distinct border profile(s)
+test map: 25 tiles, 0 bad neighbour edges
+[volcanic_basalt_cluster_tall] tris=302 size=1.25x1.12x2.00 m
+[volcanic_basalt_cluster] tris=166 size=1.12x0.75x1.25 m
+[volcanic_basalt_small] tris=90 size=0.50x0.50x0.75 m
+[volcanic_obsidian_spire] tris=214 size=1.00x0.75x2.12 m
+[volcanic_ash_mound] tris=144 size=1.38x1.25x0.50 m
+[volcanic_cinder_rock_a] tris=124 size=0.88x0.75x0.62 m
+[volcanic_cinder_rock_b] tris=180 size=1.12x1.00x0.75 m
+[volcanic_crag_a] tris=390 size=1.88x1.25x1.75 m
+[volcanic_crag_b] tris=268 size=1.38x1.12x1.25 m
+[volcanic_ember_cluster] tris=90 size=1.00x0.75x0.38 m
+[volcanic_lava_crystal] tris=122 size=1.38x0.88x1.50 m
+[volcanic_steam_vent] tris=210 size=1.25x1.25x1.62 m
+[volcanic_snag_medium] tris=218 size=0.75x1.38x2.25 m
+[volcanic_snag_small] tris=156 size=0.50x1.38x1.50 m
+[volcanic_slag_pair] tris=72 size=1.00x0.50x0.38 m
+[volcanic_ember_flowers] tris=162 size=0.88x0.50x0.75 m
+[volcanic_ash_tuft] tris=50 size=0.38x0.38x0.38 m
+test map: 20 decorations placed, 11 spots skipped (not fully on grass)

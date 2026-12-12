@@ -1,0 +1,62 @@
+{
+ "id": "crossing",
+ "name": "Crossing / Kav\u015fak",
+ "rarity": "rare",
+ "grades": {
+  "1": {
+   "footprint": 28,
+   "tris": 740,
+   "parts": [
+    "anim_keystone",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 32,
+   "tris": 742,
+   "parts": [
+    "anim_keystone",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1108,
+   "parts": [
+    "anim_keystone",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 1332,
+   "parts": [
+    "anim_keystone",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 1484,
+   "parts": [
+    "anim_keystone",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "sacrifice_monolith",
+ "name": "Sacrifice Monolith / Fedak\u00e2rl\u0131k Monoliti",
+ "rarity": "epic",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 314,
+   "parts": [
+    "anim_slab",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 346,
+   "parts": [
+    "anim_slab",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 586,
+   "parts": [
+    "anim_slab",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 872,
+   "parts": [
+    "anim_slab",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 1070,
+   "parts": [
+    "anim_slab",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

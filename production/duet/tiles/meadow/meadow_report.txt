@@ -1,0 +1,61 @@
+[meadow_grass] tris=214 connectors N=g E=g S=g W=g
+[meadow_grass_b] tris=234 connectors N=g E=g S=g W=g
+[meadow_path_straight] tris=416 connectors N=p E=g S=p W=g
+[meadow_path_corner] tris=456 connectors N=g E=p S=p W=g
+[meadow_path_t] tris=494 connectors N=g E=p S=p W=p
+[meadow_path_cross] tris=516 connectors N=p E=p S=p W=p
+[meadow_path_end] tris=348 connectors N=g E=g S=p W=g
+[meadow_river_straight] tris=324 connectors N=r E=g S=r W=g
+[meadow_river_corner] tris=324 connectors N=g E=r S=r W=g
+[meadow_river_t] tris=300 connectors N=g E=r S=r W=r
+[meadow_river_cross] tris=302 connectors N=r E=r S=r W=r
+[meadow_river_end] tris=306 connectors N=g E=g S=r W=g
+[meadow_bridge] tris=304 connectors N=r E=p S=r W=p
+[meadow_pond] tris=542 connectors N=g E=g S=g W=g
+[meadow_plateau] tris=392 connectors N=P E=P S=P W=P
+[meadow_plateau_high] tris=472 connectors N=P2 E=P2 S=P2 W=P2
+seam check: 16 tiles x 4 rotations, 2416 matching edge pairs compared, 0 mismatches
+  connector 'P': 1 distinct border profile(s)
+  connector 'P2': 1 distinct border profile(s)
+  connector 'g': 1 distinct border profile(s)
+  connector 'p': 1 distinct border profile(s)
+  connector 'r': 1 distinct border profile(s)
+test map: 25 tiles, 0 bad neighbour edges
+[meadow_tree_big] tris=558 size=2.38x2.12x3.00 m
+[meadow_tree_tall] tris=484 size=1.62x1.50x3.38 m
+[meadow_tree_small] tris=238 size=1.38x1.25x1.62 m
+[meadow_tree_round] tris=608 size=1.62x1.62x2.62 m
+[meadow_tree_lean] tris=360 size=1.88x1.50x2.62 m
+[meadow_tree_big_autumn] tris=578 size=2.25x2.25x3.00 m
+[meadow_tree_tall_autumn] tris=510 size=1.62x1.62x3.38 m
+[meadow_tree_small_autumn] tris=254 size=1.25x1.38x1.62 m
+[meadow_tree_round_autumn] tris=606 size=1.62x1.62x2.62 m
+[meadow_tree_lean_autumn] tris=356 size=1.75x1.50x2.62 m
+[meadow_tree_big_cool] tris=584 size=2.50x2.12x3.00 m
+[meadow_tree_tall_cool] tris=502 size=1.62x1.62x3.38 m
+[meadow_tree_small_cool] tris=230 size=1.25x1.38x1.62 m
+[meadow_tree_round_cool] tris=610 size=1.62x1.62x2.62 m
+[meadow_tree_lean_cool] tris=352 size=1.88x1.50x2.62 m
+[meadow_bush] tris=104 size=0.75x0.75x0.62 m
+[meadow_bush_cluster] tris=260 size=1.50x1.12x0.62 m
+[meadow_bush_stacked] tris=258 size=1.00x1.00x1.12 m
+[meadow_boulder] tris=404 size=1.38x1.25x1.00 m
+[meadow_rock_outcrop] tris=646 size=2.00x1.62x1.62 m
+[meadow_rock_small_a] tris=68 size=0.62x0.50x0.38 m
+[meadow_rock_small_b] tris=72 size=0.50x0.62x0.50 m
+[meadow_rock_small_c] tris=48 size=0.62x0.38x0.38 m
+[meadow_stone_pair] tris=48 size=0.88x0.38x0.38 m
+[meadow_stone_cube] tris=36 size=0.38x0.38x0.38 m
+[meadow_fallen_log] tris=112 size=1.75x0.75x0.62 m
+[meadow_grass_tuft] tris=58 size=0.50x0.50x0.38 m
+[meadow_reeds] tris=100 size=0.50x0.50x1.25 m
+[meadow_flower] tris=84 size=0.38x0.38x0.75 m
+[meadow_flower_pair] tris=162 size=0.88x0.50x0.75 m
+[meadow_clover_red] tris=120 size=0.88x0.75x0.25 m
+[meadow_clover_blue] tris=112 size=0.88x0.75x0.25 m
+[meadow_clover_white] tris=112 size=0.88x0.75x0.38 m
+[meadow_tiny_flowers] tris=138 size=0.75x0.75x0.38 m
+[meadow_fence] tris=156 size=3.00x0.25x1.00 m
+[meadow_crate] tris=100 size=1.00x1.00x1.00 m
+[meadow_trail_marker] tris=84 size=1.12x0.62x1.50 m
+test map: 20 decorations placed, 11 spots skipped (not fully on grass)

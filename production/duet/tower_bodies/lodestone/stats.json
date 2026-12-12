@@ -1,0 +1,62 @@
+{
+ "id": "lodestone",
+ "name": "Lodestone / Y\u00f6n Ta\u015f\u0131",
+ "rarity": "common",
+ "grades": {
+  "1": {
+   "footprint": 32,
+   "tris": 1752,
+   "parts": [
+    "anim_horn",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 1796,
+   "parts": [
+    "anim_horn",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1668,
+   "parts": [
+    "anim_horn",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 1892,
+   "parts": [
+    "anim_horn",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 2240,
+   "parts": [
+    "anim_horn",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

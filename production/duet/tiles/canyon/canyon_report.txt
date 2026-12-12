@@ -1,0 +1,41 @@
+[canyon_grass] tris=232 connectors N=g E=g S=g W=g
+[canyon_grass_b] tris=216 connectors N=g E=g S=g W=g
+[canyon_path_straight] tris=428 connectors N=p E=g S=p W=g
+[canyon_path_corner] tris=456 connectors N=g E=p S=p W=g
+[canyon_path_t] tris=496 connectors N=g E=p S=p W=p
+[canyon_path_cross] tris=520 connectors N=p E=p S=p W=p
+[canyon_path_end] tris=352 connectors N=g E=g S=p W=g
+[canyon_river_straight] tris=324 connectors N=r E=g S=r W=g
+[canyon_river_corner] tris=324 connectors N=g E=r S=r W=g
+[canyon_river_t] tris=300 connectors N=g E=r S=r W=r
+[canyon_river_cross] tris=302 connectors N=r E=r S=r W=r
+[canyon_river_end] tris=306 connectors N=g E=g S=r W=g
+[canyon_bridge] tris=334 connectors N=r E=p S=r W=p
+[canyon_pond] tris=542 connectors N=g E=g S=g W=g
+[canyon_plateau] tris=266 connectors N=P E=P S=P W=P
+[canyon_plateau_high] tris=292 connectors N=P2 E=P2 S=P2 W=P2
+seam check: 16 tiles x 4 rotations, 2416 matching edge pairs compared, 0 mismatches
+  connector 'P': 1 distinct border profile(s)
+  connector 'P2': 1 distinct border profile(s)
+  connector 'g': 1 distinct border profile(s)
+  connector 'p': 1 distinct border profile(s)
+  connector 'r': 1 distinct border profile(s)
+test map: 25 tiles, 0 bad neighbour edges
+[canyon_cactus_arms] tris=84 size=1.25x0.38x1.88 m
+[canyon_cactus_cluster] tris=158 size=1.00x0.75x1.25 m
+[canyon_cactus_single] tris=62 size=0.75x0.38x1.25 m
+[canyon_palm] tris=298 size=1.75x1.75x2.62 m
+[canyon_hoodoo_big] tris=370 size=0.88x0.88x2.62 m
+[canyon_hoodoo_small] tris=158 size=0.75x0.75x1.25 m
+[canyon_mesa_rock_a] tris=200 size=1.75x1.38x1.00 m
+[canyon_mesa_rock_b] tris=210 size=1.50x1.12x1.25 m
+[canyon_rock_arch] tris=164 size=2.50x0.75x2.25 m
+[canyon_sandstone_slab_a] tris=36 size=1.12x0.75x0.25 m
+[canyon_sandstone_slab_b] tris=66 size=1.25x0.62x0.38 m
+[canyon_stone_pair] tris=48 size=0.88x0.38x0.38 m
+[canyon_scrub_a] tris=152 size=0.75x0.62x0.62 m
+[canyon_scrub_b] tris=158 size=1.00x0.62x0.38 m
+[canyon_oasis_reeds] tris=80 size=0.50x0.50x1.12 m
+[canyon_desert_flowers] tris=162 size=0.88x0.50x0.75 m
+[canyon_dry_tuft] tris=66 size=0.50x0.50x0.38 m
+test map: 23 decorations placed, 8 spots skipped (not fully on grass)

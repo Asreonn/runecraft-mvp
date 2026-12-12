@@ -1,0 +1,62 @@
+{
+ "id": "trapper",
+ "name": "Trapper / Tuzak\u00e7\u0131",
+ "rarity": "uncommon",
+ "grades": {
+  "1": {
+   "footprint": 32,
+   "tris": 1510,
+   "parts": [
+    "anim_jaw",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 36,
+   "tris": 1616,
+   "parts": [
+    "anim_jaw",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1844,
+   "parts": [
+    "anim_jaw",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 2198,
+   "parts": [
+    "anim_jaw",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 2310,
+   "parts": [
+    "anim_jaw",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

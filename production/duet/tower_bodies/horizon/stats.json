@@ -1,0 +1,62 @@
+{
+ "id": "horizon",
+ "name": "Horizon / Ufuk",
+ "rarity": "common",
+ "grades": {
+  "1": {
+   "footprint": 36,
+   "tris": 1652,
+   "parts": [
+    "anim_lantern",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 42,
+   "tris": 1578,
+   "parts": [
+    "anim_lantern",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1970,
+   "parts": [
+    "anim_lantern",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 2194,
+   "parts": [
+    "anim_lantern",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 2378,
+   "parts": [
+    "anim_lantern",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}
