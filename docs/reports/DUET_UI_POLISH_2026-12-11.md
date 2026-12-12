@@ -478,3 +478,16 @@ zoom (new diamond badges, white through the badge shader); class and tower icons
 - **Icons shown scaled in screenshots:** not done. The request list (`work/duet_int/DUET_REQUESTS.md`) is local to the loop and not pushed, and it has no exact ids or sizes yet.
 - Tower and structure portraits (`portrait.body72`, `portrait.body`) are untouched; asrin is still choosing who renders them.
 - Checks: factory unittests 92 run, 8 errors, 1 skipped (baseline); `verify_layout` 8 errors (baseline); manifest 347 entries, 0 missing files. `tests/run.sh -- --only f2d` and `import_check.sh` need Godot and were not run.
+
+## Round 12: tower portrait grade like the runes, render hand-off (2026-12-12)
+
+Decisions (asrin, 2026-12-12):
+- **No beads on the tower card.** The tower portrait shows its grade the same way rune and tower slots do: G1 plain, G2 light steel bands on the corner chamfers, G3 dark iron caps with rivets, G4 steel caps with rivets and a steel inner rim, G5 silver caps with gold rivets, a keystone on top, studs on both sides and a silver inner rim.
+- **Tower and structure portrait renders are the other agents' job**, not Duet's. Duet pushes models only. See `docs/reports/DUET_HANDOFF_2026-12-12.md`.
+
+What changed:
+- New factory part `hudv3.portrait_grade` g1–g5 (`components/hudv3/portrait_grade.json`): the tower slot's grade trim layers at 76 px on a transparent canvas, with 2 px bleed per side (80 px PNG), so the G5 studs are not cut. The inner rim sits on the portrait's own inner line (4 px in, chamfer 20). G1 has no picture (plain); the card shows nothing for G1.
+- `ui/hud_tower_card.gd` draws `hudv3.portrait_grade` above the body render at (14, 14, 80, 80), 1:1.
+- `hudv3.beads` is removed: spec, exporter lines, PNGs and manifest entry. Nothing in the game used it besides the tower card.
+- The lower-right corner trim sits under the socket button, as the beads did before.
+- Capture: `duet_ui_polish_2026-12-11/portrait_grade12.png` (portrait well + body + trim, G1–G5).

@@ -103,9 +103,9 @@ func _tower_card() -> void:
 	_hero_slot = Control.new()
 	_bind_tip(_hero_slot, func(t): return _tower_tip(t))
 	_place(content, _hero_slot, Rect2(16, 16, 76, 76))
-	# hudv3.beads is the 76 px portrait plus 18 px bleed per side, so the beads on the rim and their glow are never cut
-	_beads = Parts.picture(null, Vector2(112, 112))
-	_place(content, _beads, Rect2(-2, -2, 112, 112))
+	# grade on the portrait rim in the rune / tower slot language (asrin 12 Dec: no beads); 76 px portrait + 2 px bleed
+	_beads = Parts.picture(null, Vector2(80, 80))
+	_place(content, _beads, Rect2(14, 14, 80, 80))
 
 	hud.sock_slot = CornerSocket.new(hud.game, "socket", -1, Vector2(40, 40))
 	hud.sock_slot.on_click = func(_dbl): hud.show_structure_of("tower")
@@ -246,7 +246,7 @@ func _portrait(t, rarity: String) -> void:
 		return
 	_portrait_key = portrait_key
 	_halo.texture = Kit.tex("card.tower", "halo_" + family)
-	_beads.texture = Kit.tex("hudv3.beads", "g%d" % grade) if t.body_id != "" else null
+	_beads.texture = Kit.tex("hudv3.portrait_grade", "g%d" % grade) if t.body_id != "" and grade >= 2 else null   # G1 plain
 	if t.body_id == "":
 		_body.material = null
 		_body.texture = UISkin.tex("icon_cl_" + str(t.tower_class))

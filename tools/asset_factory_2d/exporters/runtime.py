@@ -133,8 +133,9 @@ def selections(service):
     for state in ("default", "info", "blocked", "spent", "gain", "warning"):
         yield Selection("hudv3.toast", state, state)
     yield Selection("hudv3.portrait", "default", "default")
-    for grade in range(1, 6):
-        yield Selection("hudv3.beads", f"g{grade}", "default", {"count": grade})
+    # tower card portrait grade (asrin 12 Dec: "no beads, grade like the runes"): the tower slot's grade trim on the portrait rim
+    for grade in range(2, 6):                     # G1 is plain: no trim, no picture
+        yield Selection("hudv3.portrait_grade", f"g{grade}", f"g{grade}")
     yield Selection("hudv3.channel", "default", "default")
     for state in ("default", "gold", "red"):
         yield Selection("hudv3.lintel", state, state)
