@@ -465,3 +465,8 @@ zoom (new diamond badges, white through the badge shader); class and tower icons
 
 **Open question.** Icon style: A carved shade (used, my pick) or B flat silhouette (`icons10_style_ab.png`). Speed control
 (round 9) is still open: tempo rail (wired, my pick) or chevron segments.
+
+## Decisions (asrin, 2026-12-11/12)
+
+- Icon style: A, carved shade (as published in round 10).
+- Speed control: tempo rail (as wired in round 9, `V3.tempo_rail` in `hud_status.gd`). The chevron option stays mock-only.
