@@ -761,7 +761,7 @@ func _draw_pip(c: Vector2, sz: float, glyph: Texture2D, tint: Color, locked := f
 	var rim := RU.GOLD if selected else (Color("#4A4655") if locked else Color(tint, 0.85))
 	RU.draw_oct_poly(self, r, r.size.x * Icon.OUTER_CHAMFER, RU.WELL, rim, 2.0 if selected else 1.4)
 	if glyph != null:
-		var gs := roundf(sz * 0.64)
+		var gs := roundf(sz * 0.76)   # asrin 12 Dec 11:27: icons were too small to read
 		draw_texture_rect(glyph, Rect2(c - Vector2(gs, gs) * 0.5, Vector2(gs, gs)), false, Color(S.TEXT_MUTED, 0.42) if locked else tint)
 	if locked:
 		var lp := clampf(sz * 0.42, 7.0, 11.0)
@@ -775,7 +775,7 @@ func _graft_orbits() -> Array:
 	var rings: Dictionary = {}   # parent key -> {c, r, rune, segs: [{ang, aid, key}]}
 	var host_rune := str(graph_tree.get("base", {}).get("rune", "")) if graph_tree.get("base") is Dictionary else ""
 	var host_half := float(graph_layout.get("host_d", HOST_S)) * 0.5
-	rings["host"] = {"c": CIRCLE_C, "r": host_half + 12.0, "edge": host_half, "ps": 16.0, "rune": host_rune, "segs": []}
+	rings["host"] = {"c": CIRCLE_C, "r": host_half + 17.0, "edge": host_half, "ps": 26.0, "rune": host_rune, "segs": []}
 	var root_slots: Array = graph_layout.get("root_slots", [])
 	for i in mini(ab_slots.size(), root_slots.size()):
 		var a: Dictionary = ab_slots[i]
@@ -787,12 +787,12 @@ func _graft_orbits() -> Array:
 			"gap": pc.distance_to(CIRCLE_C) - float(a.collar_r), "pending": int(a.slot.stack_pending) > 0,
 			"lit_uid": str(rs.primary.uid) if rs.get("primary") != null else ""})
 		if rs.get("primary") != null:
-			rings[str(rs.primary.uid)] = {"c": pc, "r": float(a.collar_r) + 8.0, "edge": float(a.collar_r), "ps": 12.0,
+			rings[str(rs.primary.uid)] = {"c": pc, "r": float(a.collar_r) + 10.0, "edge": float(a.collar_r), "ps": 22.0,
 				"rune": str(a.slot.node.rune), "segs": []}
 	var nodes: Array = graph_layout.get("nodes", [])
 	for nd in nodes:
 		if nd.node != null:
-			rings[str(nd.uid)] = {"c": nd.center, "r": float(nd.r) + 6.0, "edge": float(nd.r), "ps": 10.0, "rune": str(nd.rune), "segs": []}
+			rings[str(nd.uid)] = {"c": nd.center, "r": float(nd.r) + 8.0, "edge": float(nd.r), "ps": 17.0, "rune": str(nd.rune), "segs": []}
 	for nd in nodes:
 		if bool(nd.is_open_pip) or str(nd.host_ability) == "" or not rings.has(str(nd.parent_uid)):
 			continue
@@ -871,7 +871,7 @@ func _draw() -> void:
 
 	# 4. Spokes host -> root ability sockets (the original craft table look)
 	var orbits := _graft_orbits()
-	var host_ring_r := float(graph_layout.get("host_d", HOST_S)) * 0.5 + 12.0
+	var host_ring_r := float(graph_layout.get("host_d", HOST_S)) * 0.5 + 17.0
 	var pulse := 0.75 + 0.25 * sin(spin * 9.0)
 	for a in ab_slots:
 		var point := _socket_centre(a.slot)

@@ -558,3 +558,11 @@ What read weakly in round 17 and what changed (`ui/craft_table.gd` only):
 - The altar art steps back once a rune is on it (alpha 0.86 → 0.70) so its own spokes don't compete with the real ones.
 - Capture: `duet_ui_polish_2026-12-11/craft18_polish.png` (round 17 left, round 18 right; Python mock).
 - Checks: `verify_layout.py` same 8 baseline errors; Godot tests not run (no Godot here).
+
+## Round 19 — bigger mechanic icons (asrin, 12 Dec 11:27: "iconlar çok küçük kalmış")
+
+- Mechanic icons on the graft rings: centre rune 16 → 26 px, root runes 12 → 22 px, nested runes 10 → 17 px; the icon fills 76 % of its seat (was 64 %). Rings moved out to fit (centre +17 px past the rune, root +10 past the collar).
+- Picked-mechanic badge on a grafted socket: 14 → 18 px, moved onto the collar's lower-right edge so it stays clear of the I–V tab (`ui/arena_slot_v8.gd`).
+- Room for them (`ui/craft_graph_layout.gd`, compact view): canonical depth-2 orbit 64 → 72 px, top reach 82 → 90; adaptive ring 2 +8 px (54 → 62, 42–54 → 50–60), ring 3 +6 px.
+- Capture: `duet_ui_polish_2026-12-11/craft19_icons.png` (round 18 left, round 19 right; Python mock, not fitted to the panel like the game's layout).
+- Checks: `verify_layout.py` same 8 baseline errors; Godot tests not run.

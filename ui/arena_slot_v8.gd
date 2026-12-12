@@ -69,9 +69,10 @@ func _draw() -> void:
 
 	if picked_glyph != null:
 		# small dark seat so the badge never sits on the grade beads' light (QA claude_ui_pass1 P4)
-		var pr := Rect2(Vector2(size.x - 17, size.y - 17), Vector2(14, 14))
-		RU.draw_oct_poly(self, pr, 4.0, RU.WELL, Color(picked_tint, 0.7), 1.0)
-		draw_texture_rect(picked_glyph, pr.grow(-1.5), false, picked_tint)
+		var pr := Rect2(Vector2(size.x - 12, size.y - 21), Vector2(18, 18))   # 14 -> 18 (asrin 12 Dec: icons too small); sits on the collar edge, clear of the I–V tab
+		RU.draw_oct_poly(self, pr.grow(1.0), 5.0, Color("#141520"))
+		RU.draw_oct_poly(self, pr, 4.5, RU.WELL, Color(picked_tint, 0.8), 1.2)
+		draw_texture_rect(picked_glyph, pr.grow(-2.0), false, picked_tint)
 	if arena_kind == "ability" and stack_existing + stack_pending > 1:
 		var text: String = str(stack_existing + stack_pending)
 		var seat := Rect2(Vector2(size.x - 18, -3), Vector2(20, 15))
