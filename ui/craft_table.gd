@@ -775,7 +775,7 @@ func _graft_orbits() -> Array:
 	var rings: Dictionary = {}   # parent key -> {c, r, rune, segs: [{ang, aid, key}]}
 	var host_rune := str(graph_tree.get("base", {}).get("rune", "")) if graph_tree.get("base") is Dictionary else ""
 	var host_half := float(graph_layout.get("host_d", HOST_S)) * 0.5
-	rings["host"] = {"c": CIRCLE_C, "r": host_half + 17.0, "edge": host_half, "ps": 26.0, "rune": host_rune, "segs": []}
+	rings["host"] = {"c": CIRCLE_C, "r": host_half + 11.0, "edge": host_half, "ps": 24.0, "rune": host_rune, "segs": []}
 	var root_slots: Array = graph_layout.get("root_slots", [])
 	for i in mini(ab_slots.size(), root_slots.size()):
 		var a: Dictionary = ab_slots[i]
@@ -832,6 +832,15 @@ func _draw_graft_orbits(orbits: Array) -> Dictionary:
 		draw_arc(c, r, 0.0, TAU, steps, Color(col, 0.28), 1.2, true)
 		var ps := float(ring.ps)
 		var half := clampf((ps * 1.5) / r, deg_to_rad(22.0), deg_to_rad(48.0))
+		if c == CIRCLE_C:
+			# asrin 12 Dec 11:30: the centre rune's seats sit close to it and their arcs open across their whole share
+			half = PI / float(maxi(1, ab_slots.size())) - deg_to_rad(5.0)
+		else:
+			var gap_min := TAU
+			for i in ring.segs.size():
+				for j in range(i + 1, ring.segs.size()):
+					gap_min = minf(gap_min, absf(angle_difference(float(ring.segs[i].ang), float(ring.segs[j].ang))))
+			half = maxf(deg_to_rad(8.0), minf(half, gap_min * 0.5 - deg_to_rad(4.0)))
 		for sg in ring.segs:
 			var ang := float(sg.ang)
 			var body := Color(col, pulse) if bool(sg.pending) else col
@@ -871,7 +880,7 @@ func _draw() -> void:
 
 	# 4. Spokes host -> root ability sockets (the original craft table look)
 	var orbits := _graft_orbits()
-	var host_ring_r := float(graph_layout.get("host_d", HOST_S)) * 0.5 + 17.0
+	var host_ring_r := float(graph_layout.get("host_d", HOST_S)) * 0.5 + 11.0
 	var pulse := 0.75 + 0.25 * sin(spin * 9.0)
 	for a in ab_slots:
 		var point := _socket_centre(a.slot)

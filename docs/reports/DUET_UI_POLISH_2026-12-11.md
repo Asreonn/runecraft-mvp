@@ -566,3 +566,11 @@ What read weakly in round 17 and what changed (`ui/craft_table.gd` only):
 - Room for them (`ui/craft_graph_layout.gd`, compact view): canonical depth-2 orbit 64 → 72 px, top reach 82 → 90; adaptive ring 2 +8 px (54 → 62, 42–54 → 50–60), ring 3 +6 px.
 - Capture: `duet_ui_polish_2026-12-11/craft19_icons.png` (round 18 left, round 19 right; Python mock, not fitted to the panel like the game's layout).
 - Checks: `verify_layout.py` same 8 baseline errors; Godot tests not run.
+
+## Round 20 — centre rune's seats closer and wider (asrin, 12 Dec 11:30: "biraz daha içte olsun ve daha yayık olsun, çok sıkışık")
+
+- The centre rune's mechanic seats moved in: ring at the rune's edge + 11 px (was + 17), seat 24 px (was 26), so they sit on the rune's rim and leave the space up to the sockets free.
+- Their arcs now open across each mechanic's whole share of the ring (180° / mechanic count − 5° each side) instead of a short piece.
+- Other rings: an arc never runs into its neighbour on the same ring (half-angle capped by the gap to the nearest other graft, at least 8°).
+- Capture: `duet_ui_polish_2026-12-11/craft20_centre_seats.png` (round 19 left, round 20 right; Python mock).
+- Checks: `verify_layout.py` same 8 baseline errors; Godot tests not run.
