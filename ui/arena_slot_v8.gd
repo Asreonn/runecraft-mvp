@@ -58,7 +58,7 @@ func _draw() -> void:
 		else:
 			GraphDraw.draw_ability_socket(self, rect, glyph, glyph_tint, locked, selected, hover_t, drop_t, invalid)
 	elif node != null and node.has("rune"):
-		Icon.draw_rune_socket(self, rect, node, dim, hover_t, Icon.RUNE_ICON_RATIO, false, visual_lift, func() -> void: _draw_state_rim(rect))
+		Icon.draw_rune_socket(self, rect, node, dim, hover_t, Icon.RUNE_ICON_RATIO, true, visual_lift, func() -> void: _draw_state_rim(rect))   # I–V tab here too (asrin 12 Dec)
 	elif glyph != null:
 		draw_texture_rect(UISkin.tex("rune/slot__armory__empty"), tex_r, false)
 		var gs := well.size.x * (0.50 if locked else 0.62)

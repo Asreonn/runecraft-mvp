@@ -499,3 +499,12 @@ What changed:
 - `hudv3.portrait_grade` (round 12) is removed: spec, exporter lines, PNGs and manifest entry.
 - The socket button still covers the frame's lower-right corner, as before.
 - Capture: `duet_ui_polish_2026-12-11/portrait_frame13.png`.
+
+## Round 14 — I–V tab on the tower portrait, socket rune and satellites (asrin 12 Dec: "Ekle rune de ekle")
+
+- `ui/hud_tower_card.gd`: new `GradeTab` control draws the same I–V tab every rune slot uses (`RuneIcon.draw_grade_beads`) on the 92 px graded frame's lower lip; hidden while no body is set. The corner socket rune now draws its own I–V tab too.
+- Geometry: tab rect `Rect2(6, 8, 92, 92)` (2 px left of the frame centre), socket moved to `Rect2(71, 62, 40, 40)`: 2.7 px clear between the widest tab (IV) and the socket, 3 px to the labels, socket tab ends at y 108.9 (stats start at 110).
+- `ui/arena_slot_v8.gd`: satellite rune sockets pass `show_beads = true`, so arena satellites show I–V like every other rune slot. Small craft sockets keep their existing size rule (tab only when the socket is at least 28 px).
+- No new art: the tab is the existing in-game drawing; the frame is the factory `hudv3.tower_slot` `g*_92` from round 13.
+- Capture (mock from published PNGs, numeral weight approximate): `duet_ui_polish_2026-12-11/grade_tab14.png`.
+- Untested in Godot here (no Godot in this environment).

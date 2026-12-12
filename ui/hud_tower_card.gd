@@ -13,6 +13,7 @@ const Kit := preload("res://ui/f2d.gd")
 const Parts := preload("res://ui/f2d_controls.gd")
 const Tokens := preload("res://ui/tokens.gd")
 const V3 := preload("res://ui/hudv3_parts.gd")
+const RuneIcon := preload("res://ui/rune_icon.gd")
 
 ## HUD v3 (user 30 Nov: "too big for a small detail panel; the proportions are good"): the same card laid out natively
 ## at 340×256 (was 420×316) — granite body, 76 px portrait well, 72 px body render, all art 1:1.
@@ -27,6 +28,7 @@ var _hero_slot: Control
 var _body: TextureRect
 var _halo: TextureRect
 var _well: TextureRect
+var _grade_tab: GradeTab
 var _lintel: Panel
 var _body_material: ShaderMaterial
 var _portrait_key := ""
@@ -37,6 +39,14 @@ var remove_btn: Button
 var details_btn: Button
 var sell_btn: Button
 var policy_btn: Button
+
+
+## I–V grade tab on the portrait frame's lower lip, the same tab every rune slot draws (asrin 12 Dec: "add it").
+class GradeTab extends Control:
+	var grade := 0
+	func _draw() -> void:
+		if grade > 0:
+			RuneIcon.draw_grade_beads(self, Rect2(Vector2.ZERO, size), grade)
 
 
 class CornerSocket extends "res://ui/slot.gd":
@@ -51,6 +61,7 @@ class CornerSocket extends "res://ui/slot.gd":
 		if node != null:
 			var texture := UISkin.tex("rune_%s_g%d" % [family, node.grade])
 			draw_texture_rect(texture, Rect2(Vector2(3, 3), size - Vector2(6, 6)), false)
+			RuneIcon.draw_grade_beads(self, Rect2(Vector2.ZERO, size), int(node.grade))   # I–V tab, as on every rune slot
 		else:
 			var icon := Kit.icon("ui", "plus", Tokens.color("color.rune.cyan"))
 			draw_texture_rect(icon, Rect2(Vector2(2, 2), size - Vector2(4, 4)), false)
@@ -105,6 +116,9 @@ func _tower_card() -> void:
 	_hero_slot = Control.new()
 	_bind_tip(_hero_slot, func(t): return _tower_tip(t))
 	_place(content, _hero_slot, Rect2(16, 16, 76, 76))
+	_grade_tab = GradeTab.new()
+	_grade_tab.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(content, _grade_tab, Rect2(6, 8, 92, 92))   # 2 px left of the frame centre: keeps 2.6 px clear of the corner socket
 
 	hud.sock_slot = CornerSocket.new(hud.game, "socket", -1, Vector2(40, 40))
 	hud.sock_slot.on_click = func(_dbl): hud.show_structure_of("tower")
@@ -137,7 +151,7 @@ func _tower_card() -> void:
 		var tower = hud.game.selected_tower
 		return hud.tips.tip_for(tower.rune, tower) if is_instance_valid(tower) else ""
 
-	_place(content, hud.sock_slot, Rect2(64, 64, 40, 40))
+	_place(content, hud.sock_slot, Rect2(71, 62, 40, 40))   # 7 px right so the portrait I–V tab stays clear, 2 px up so its own tab ends above the stats
 
 	_lintel = Panel.new()
 	_lintel.name = "TowerNameLintel"
@@ -246,6 +260,8 @@ func _portrait(t, rarity: String) -> void:
 	_portrait_key = portrait_key
 	_halo.texture = Kit.tex("card.tower", "halo_" + family)
 	_well.texture = Kit.tex("hudv3.tower_slot", ("g%d_92" % grade) if t.body_id != "" else "default_92")
+	_grade_tab.grade = grade if t.body_id != "" else 0
+	_grade_tab.queue_redraw()
 	if t.body_id == "":
 		_body.material = null
 		_body.texture = UISkin.tex("icon_cl_" + str(t.tower_class))
