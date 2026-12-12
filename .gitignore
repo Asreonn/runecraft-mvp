@@ -36,5 +36,6 @@ credentials.json
 *.pem
 # ...but the factory's tab-key art folder ends in .key and is UI art, not a secret
 !assets/ui/f2d/hudv3.key/
+!assets/ui/f2d/icon.ui.key/
 # Godot user-data / cache folders created by headless runs
 xdg-*/

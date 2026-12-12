@@ -470,3 +470,11 @@ zoom (new diamond badges, white through the badge shader); class and tower icons
 
 - Icon style: A, carved shade (as published in round 10).
 - Speed control: tempo rail (as wired in round 9, `V3.tempo_rail` in `hud_status.gd`). The chevron option stays mock-only.
+
+## Round 11: fixes from the integration loop's request list (2026-12-12)
+
+- **Grade beads (`hudv3.beads` g1–g5):** the beads sat on the 76 px canvas edge and were cut in half. The spec (`components/hudv3/beads.json`, 1.1.0) now draws on a 112 px canvas: the 76 px portrait plus 18 px bleed per side. Bead centres are unchanged relative to the portrait. `ui/hud_tower_card.gd` places the 112 px picture at (-2, -2) instead of the 76 px one at (16, 16), 1:1. Captures: `duet_ui_polish_2026-12-11/beads11_before.png`, `beads11_after.png`.
+- **Key icon (`icon.ui.key`):** it was published in round 10 and listed in the manifest, but `.gitignore`'s `*.key` rule kept the folder out of git. Added `!assets/ui/f2d/icon.ui.key/` next to the existing `hudv3.key` exception; the PNGs are now committed.
+- **Icons shown scaled in screenshots:** not done. The request list (`work/duet_int/DUET_REQUESTS.md`) is local to the loop and not pushed, and it has no exact ids or sizes yet.
+- Tower and structure portraits (`portrait.body72`, `portrait.body`) are untouched; asrin is still choosing who renders them.
+- Checks: factory unittests 92 run, 8 errors, 1 skipped (baseline); `verify_layout` 8 errors (baseline); manifest 347 entries, 0 missing files. `tests/run.sh -- --only f2d` and `import_check.sh` need Godot and were not run.

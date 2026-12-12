@@ -103,8 +103,9 @@ func _tower_card() -> void:
 	_hero_slot = Control.new()
 	_bind_tip(_hero_slot, func(t): return _tower_tip(t))
 	_place(content, _hero_slot, Rect2(16, 16, 76, 76))
-	_beads = Parts.picture(null, Vector2(76, 76))
-	_place(content, _beads, Rect2(16, 16, 76, 76))
+	# hudv3.beads is the 76 px portrait plus 18 px bleed per side, so the beads on the rim and their glow are never cut
+	_beads = Parts.picture(null, Vector2(112, 112))
+	_place(content, _beads, Rect2(-2, -2, 112, 112))
 
 	hud.sock_slot = CornerSocket.new(hud.game, "socket", -1, Vector2(40, 40))
 	hud.sock_slot.on_click = func(_dbl): hud.show_structure_of("tower")
