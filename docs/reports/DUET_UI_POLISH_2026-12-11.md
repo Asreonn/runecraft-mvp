@@ -546,3 +546,15 @@ Ask: show only the mechanics that carry a graft, keep the centre rune big, and d
 - Capture: `duet_ui_polish_2026-12-11/craft17_graft_rings.png` (Python mock of the canonical layout; Godot not available here).
 - Open: untested in Godot; in the compact adaptive layout with depth 3 the ring can still touch a grafted rune; the expanded graph still shows mechanic names.
 - Checks: `verify_layout.py` same 8 baseline errors. `tests/run.sh` and `import_check.sh` need Godot, not run.
+
+## Round 18 — craft polish (asrin, 12 Dec 11:24: "genel anlamda daha iyi olabilir, polish et")
+
+What read weakly in round 17 and what changed (`ui/craft_table.gd` only):
+- The grafted-mechanic arcs were short brackets that read as broken bits. Now every rune with a graft has a faint whole ring (ink 35 %, a 1.2 px line in its colour at 28 %) so it reads as a circle, and the grafted mechanics are longer (22–48°), bolder arcs (ink 10, bed 6, colour 3.4) with a thin light rim outside, like the factory graft arc.
+- A soft glow sits under each grafted mechanic's icon in the rune's colour (no rays).
+- Pending grafts breathe: their arc pulses like their connector.
+- Hovering a grafted rune lights the icon it hangs from (gold rim, stronger glow), along with the gold connector chain that was already there.
+- Open sockets' spokes are dimmer and thinner (cyan 40 %, 1.8 px); filled ones are 3 px in the grafted rune's colour, so what is grafted stands out.
+- The altar art steps back once a rune is on it (alpha 0.86 → 0.70) so its own spokes don't compete with the real ones.
+- Capture: `duet_ui_polish_2026-12-11/craft18_polish.png` (round 17 left, round 18 right; Python mock).
+- Checks: `verify_layout.py` same 8 baseline errors; Godot tests not run (no Godot here).

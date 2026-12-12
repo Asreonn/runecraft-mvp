@@ -784,7 +784,8 @@ func _graft_orbits() -> Array:
 			continue
 		var pc: Vector2 = _socket_centre(a.slot)
 		rings.host.segs.append({"ang": (pc - CIRCLE_C).angle(), "aid": str(a.ability.id), "key": "root:" + str(a.ability.id),
-			"gap": pc.distance_to(CIRCLE_C) - float(a.collar_r)})
+			"gap": pc.distance_to(CIRCLE_C) - float(a.collar_r), "pending": int(a.slot.stack_pending) > 0,
+			"lit_uid": str(rs.primary.uid) if rs.get("primary") != null else ""})
 		if rs.get("primary") != null:
 			rings[str(rs.primary.uid)] = {"c": pc, "r": float(a.collar_r) + 8.0, "edge": float(a.collar_r), "ps": 12.0,
 				"rune": str(a.slot.node.rune), "segs": []}
@@ -797,7 +798,8 @@ func _graft_orbits() -> Array:
 			continue
 		var pr: Dictionary = rings[str(nd.parent_uid)]
 		var off: Vector2 = (nd.center as Vector2) - (pr.c as Vector2)
-		pr.segs.append({"ang": off.angle(), "aid": str(nd.host_ability), "key": str(nd.uid), "gap": off.length() - float(nd.r)})
+		pr.segs.append({"ang": off.angle(), "aid": str(nd.host_ability), "key": str(nd.uid), "gap": off.length() - float(nd.r),
+			"pending": str(nd.status) == "pending", "lit_uid": str(nd.uid)})
 	# Each ring sits between its rune's collar and the nearest rune grafted on it, so an icon never covers either.
 	var out: Array = []
 	for k in rings:
@@ -813,29 +815,41 @@ func _graft_orbits() -> Array:
 	return out
 
 
-## Draws the grafted-mechanic arcs and their icons; returns {segment key: pip centre} for the connectors.
+## Draws each rune's graft ring and its icons; returns {segment key: {c, s}} for the connectors.
+## Polish (asrin 12 Dec 11:24): a faint whole ring so each rune reads as a circle, the grafted mechanics as bold arcs
+## in the original orbit-arc style with a soft glow under their icon; pending grafts breathe; hovering a grafted rune
+## lights the icon it hangs from.
 func _draw_graft_orbits(orbits: Array) -> Dictionary:
 	var ink := Tokens.color("color.ink.900")
 	var pips: Dictionary = {}
+	var pulse := 0.6 + 0.4 * sin(spin * 9.0)
 	for ring in orbits:
 		var c: Vector2 = ring.c
 		var r := float(ring.r)
 		var col := _rune_col_by_name(str(ring.rune))
+		var steps := maxi(24, int(r * 0.9))
+		draw_arc(c, r, 0.0, TAU, steps, Color(ink, 0.35), 3.0, true)
+		draw_arc(c, r, 0.0, TAU, steps, Color(col, 0.28), 1.2, true)
 		var ps := float(ring.ps)
-		var half := clampf((ps * 1.25) / r, deg_to_rad(16.0), deg_to_rad(40.0))
+		var half := clampf((ps * 1.5) / r, deg_to_rad(22.0), deg_to_rad(48.0))
 		for sg in ring.segs:
 			var ang := float(sg.ang)
-			# the original orbit arc: ink edge, dark bed, the rune's colour on top
-			draw_arc(c, r, ang - half, ang + half, 16, ink, 9.0, true)
-			draw_arc(c, r, ang - half, ang + half, 16, Color("#1B1D2A"), 5.0, true)
-			draw_arc(c, r, ang - half, ang + half, 16, col, 2.4, true)
+			var body := Color(col, pulse) if bool(sg.pending) else col
+			# the original orbit arc: ink edge, dark bed, the rune's colour on top, a thin light rim outside
+			draw_arc(c, r, ang - half, ang + half, 18, ink, 10.0, true)
+			draw_arc(c, r, ang - half, ang + half, 18, Color("#1B1D2A"), 6.0, true)
+			draw_arc(c, r, ang - half, ang + half, 18, body, 3.4, true)
+			draw_arc(c, r + 2.6, ang - half * 0.8, ang + half * 0.8, 14, Color(Tokens.color("color.stone.50"), 0.30), 1.0, true)
 	for ring in orbits:
 		var c2: Vector2 = ring.c
 		var col2 := _rune_col_by_name(str(ring.rune))
 		var ps2 := float(ring.ps)
 		for sg in ring.segs:
 			var pc := (c2 + Vector2.from_angle(float(sg.ang)) * float(ring.r)).round()
-			var sel: bool = c2 == CIRCLE_C and str(sg.aid) == selected_ability
+			var lit_uid := str(sg.lit_uid)
+			var hov: bool = lit_uid != "" and _hover_edge_uid != "" and (_hover_edge_uid == lit_uid or _hover_edge_uid.begins_with(lit_uid + "/"))
+			var sel: bool = hov or (c2 == CIRCLE_C and str(sg.aid) == selected_ability)
+			RU.draw_soft_glow(self, pc, Vector2.ONE * ps2, col2, 0.22 if hov else 0.14)
 			_draw_pip(pc, ps2, V8.tex("icon_ab_" + str(sg.aid)), col2, false, sel)
 			pips[str(sg.key)] = {"c": pc, "s": ps2}
 	return pips
@@ -849,7 +863,7 @@ func _draw() -> void:
 	draw_set_transform_matrix(turn)
 	var circle_half := Vector2.ONE * radius
 	draw_texture_rect(UISkin.tex("craft_circle"), Rect2(-circle_half, circle_half * 2.0), false,
-		Color(1.0, 1.0, 1.0, 0.58 if empty else 0.86))
+		Color(1.0, 1.0, 1.0, 0.58 if empty else 0.70))   # polish: the altar art steps back once a rune is on it
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 	if picker != null and picker.visible:
@@ -866,11 +880,11 @@ func _draw() -> void:
 		var start := CIRCLE_C + dir * (host_ring_r if filled else HOST_S * 0.5)
 		var end := point - dir * float(a.collar_r)
 		if start.distance_to(end) > 2.0:
-			var col := Color("#4A4655") if a.locked else (_rune_col(a.slot.node) if filled else Color("#7FE3F0"))
+			var col := Color("#4A4655") if a.locked else (_rune_col(a.slot.node) if filled else Color("#7FE3F0", 0.40))
 			if filled and a.slot.stack_pending > 0:
 				col = Color(col, pulse)
-			draw_line(start, end, Color("#141520"), 7.0, true)
-			draw_line(start, end, col, 2.4, true)
+			draw_line(start, end, Color("#141520"), 7.0 if filled else 5.0, true)
+			draw_line(start, end, col, 3.0 if filled else 1.8, true)
 
 	# 5. Grafted-mechanic arcs on each rune's own ring (round 17): only mechanics that carry a graft show
 	var pips := _draw_graft_orbits(orbits)
