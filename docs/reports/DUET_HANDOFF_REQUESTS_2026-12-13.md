@@ -1,6 +1,8 @@
 # Duet hand-off: open requests + 13 Dec playtest list (2026-12-13)
 
-Branch `duet-requests-2026-12-13`, cut from `design-decisions-2026-12-11` (merge 91872ae2).
+Branch `duet-requests-2026-12-13`, cut from `design-decisions-2026-12-11` (merge 91872ae2), re-merged with it at
+ec9ec0af (merge c012e1f2), so it merges back with no conflicts. **Start with `DUET_APPLY_GUIDE_2026-12-13.md`**: the
+map of every Duet delivery, what is already in the game and how to wire the rest.
 Covers every Duet-addressed item in `production/duet/DUET_REQUESTS.md` (requests 3-25) and
 `production/duet/TODO_DUET.md` (13 Dec playtest redraws). **Game code is untouched**: wiring,
 portrait renders and video capture stay with the Claude/Codex integration loop.
