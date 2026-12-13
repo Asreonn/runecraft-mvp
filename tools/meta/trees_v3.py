@@ -142,7 +142,7 @@ for b, cost, parents in SUPPORTER_NODES:
 # Final polish 2026-11-27 (review forwarded by the user: "İlk Kutsal Eser başlangıçta açık olsun"): GA_first is open
 # from the start at no cost, so a clean profile already earns common basic relics from the first camp boss; rarity
 # archives and family packages stay Grace purchases. Owners get its 1 point back (grace_spent counts the cost, now 0).
-g("GA_first", "artifacts", 1, 0, ["G00"], "İlk Kutsal Eser", "First Holy Relic",
+g("GA_first", "artifacts", 1, 0, ["G00"], "İlk Kutsal Eser", "First Sacred Relic",
   [unlock("artifacts", "common"), unlock("artifact_group", "basic")], migration=["DA01", "DA02"], sub="slots", start_open=True)
 prev = "GA_first"
 for n in range(7, 9):
@@ -260,7 +260,7 @@ s("ST10", "towers", "keystone", ["ST6"], "Sürü Doktrini", "Swarm Doctrine",
 
 # VI — Chain / projectiles / bounces (+ Electric)
 s("SZ1", "chain", "small", ["S00"], "Uzun Kol", "Long Reach", [fx("chain_range", "inc", 0.1)])
-s("SZ2", "chain", "notable", ["SZ1"], "Ek Sekme", "Extra Link", [fx("chain_bounces", "flat", 1)])
+s("SZ2", "chain", "notable", ["SZ1"], "Ek Sekme", "Extra Jump", [fx("chain_bounces", "flat", 1)])
 s("SZ3", "chain", "notable", ["SZ1"], "Sekme Rotası", "Ricochet Route", [fx("body_targets", "flat", 1, mechanic=["bounce", "pierce", "split"])])
 s("SZ4", "chain", "small", ["SZ2", "SZ3"], "İletken Hava", "Conductive Air", [fx("chain_range", "inc", 0.1)])
 s("SZ5", "chain", "keystone", ["SZ4"], "Fırtına Ağı", "Storm Web", [fx("chain_bounces", "flat", 2), fx("attack_speed", "more", -0.15)])
@@ -318,7 +318,7 @@ SECTOR_EN = {"dot": "Decay & Tick", "area": "Area & Ground", "control": "Control
              "towers": "Tower Architecture", "chain": "Chain & Bounce", "graft": "Summon & Graft", "mana": "Mana",
              "merchant": "Merchant", "artifacts": "Relics"}
 GRACE_BRANCHES = ["runes", "towers", "features", "merchants", "artifacts"]
-GRACE_BR_TR = {"towers_support": "Destekçiler", "runes": "Rünler", "towers": "Kuleler", "features": "Özellikler", "merchants": "Tüccarlar", "artifacts": "Eserler"}
+GRACE_BR_TR = {"towers_support": "Destek Kuleleri", "runes": "Rünler", "towers": "Kuleler", "features": "Özellikler", "merchants": "Tüccarlar", "artifacts": "Eserler"}
 GRACE_BR_EN = {"towers_support": "Supporters", "runes": "Runes", "towers": "Towers", "features": "Features", "merchants": "Merchants", "artifacts": "Relics"}
 
 

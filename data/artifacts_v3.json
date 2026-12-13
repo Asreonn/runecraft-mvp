@@ -97,11 +97,11 @@
       ],
       "tr": [
         "Hızlı Tik",
-        "Zamanla hasar tikleri ×{tick_rate_mult} sık işler."
+        "Zamanla hasar tikleri ×{tick_rate_mult} sıklıkla işler."
       ],
       "en": [
         "Quick Tick",
-        "Damage-over-time ticks ×{tick_rate_mult} as often."
+        "Damage-over-time effects tick ×{tick_rate_mult} as often."
       ],
       "icon": "f2d:artifact.v3_fast_tick",
       "params": {
@@ -251,11 +251,11 @@
       },
       "tr": [
         "Kırılgan Buz",
-        "Donmuş düşmana ilk doğrudan isabet ×{mult} hasar verir ve donmayı çözer."
+        "Donmuş düşmana ilk doğrudan isabet ×{mult} hasar verir ve Donmayı bitirir."
       ],
       "en": [
         "Brittle Ice",
-        "The first direct hit on a frozen enemy deals ×{mult} damage and thaws it."
+        "The first direct hit on a Frozen enemy deals ×{mult} damage and ends its Freeze."
       ],
       "icon": "f2d:artifact.v3_brittle_ice"
     },
@@ -268,11 +268,11 @@
       },
       "tr": [
         "Kör Nişan",
-        "Doğrudan isabetler kamaşmış düşmanlara ×{mult} hasar verir."
+        "Doğrudan isabetler Kamaşmış düşmanlara ×{mult} hasar verir."
       ],
       "en": [
         "Blind Aim",
-        "Direct hits deal ×{mult} damage to blinded enemies."
+        "Direct hits deal ×{mult} damage to Blinded enemies."
       ],
       "icon": "f2d:artifact.v3_blind_aim"
     },
@@ -285,11 +285,11 @@
       },
       "tr": [
         "Topraklama",
-        "Doğrudan Elektrik isabetleri ıslak düşmanlara ×{mult} hasar verir."
+        "Doğrudan Elektrik isabetleri Islak düşmanlara ×{mult} hasar verir."
       ],
       "en": [
         "Grounding",
-        "Direct Electric hits deal ×{mult} damage to wet enemies."
+        "Direct Electric hits deal ×{mult} damage to Wet enemies."
       ],
       "icon": "f2d:artifact.v3_grounding"
     },
@@ -334,7 +334,7 @@
       ],
       "en": [
         "Steam",
-        "Fire hits consume Wet, repeat their damage within {radius} tile, and apply {burn_stacks} Burn stack."
+        "Fire hits consume Wet, repeat their damage within {radius} tile(s), and apply {burn_stacks} Burn stack(s)."
       ],
       "icon": "f2d:artifact.v3_steam"
     },
@@ -399,7 +399,7 @@
       ],
       "en": [
         "Piercing Light",
-        "Piercing rune hits and tower shots pierce {extra_targets} more target."
+        "Piercing rune hits and tower shots pierce {extra_targets} more target(s)."
       ],
       "icon": "f2d:artifact.v3_piercing_light",
       "params": {
@@ -537,11 +537,11 @@
       ],
       "tr": [
         "Kaya Kıran",
-        "Zırh aşınması ×{potency_mult}."
+        "Zırh Aşınması gücü ×{potency_mult}."
       ],
       "en": [
         "Rock Breaker",
-        "Armor shred ×{potency_mult}."
+        "Armor Shred potency ×{potency_mult}."
       ],
       "icon": "f2d:artifact.v3_rock_breaker",
       "params": {
@@ -576,11 +576,11 @@
       },
       "tr": [
         "Ağır Çekiç",
-        "Her {every} kuşatma saldırısında {radius} karo içindeki düşmanları {stun_s} sn sersemlet."
+        "Her {every} kuşatma saldırısında bir kez, {radius} karo içindeki düşmanları {stun_s} sn sersemletir."
       ],
       "en": [
         "Heavy Hammer",
-        "Every {every} siege attacks, stun enemies within {radius} tile for {stun_s} s."
+        "Once every {every} siege attacks, stuns enemies within {radius} tile(s) for {stun_s} s."
       ],
       "icon": "f2d:artifact.v3_heavy_hammer"
     },
@@ -645,11 +645,11 @@
       },
       "tr": [
         "Savaş Ganimeti",
-        "Şampiyon mana ve taş ödülleri ×{mult}."
+        "Şampiyonların mana ve Mana Taşı ödülleri ×{mult}."
       ],
       "en": [
         "Spoils of War",
-        "Champion mana and stone rewards ×{mult}."
+        "Champion mana and Mana Stone rewards ×{mult}."
       ],
       "icon": "f2d:artifact.v3_spoils"
     }
@@ -660,11 +660,11 @@
       "hook": "flame_chain",
       "tr": [
         "Alevli Zincir",
-        "Sekme isabetleri {burn_stacks} Yanma yığını ekler."
+        "Zincir sekmesi isabetleri {burn_stacks} Yanma yığını ekler."
       ],
       "en": [
         "Flame Chain",
-        "Chain hits apply {burn_stacks} Burn stack."
+        "Chain jump hits apply {burn_stacks} Burn stack(s)."
       ],
       "icon": "f2d:artifact.v3s_flame_chain",
       "params": {
@@ -679,11 +679,11 @@
       },
       "tr": [
         "Islak Toprak",
-        "Her kamp yolunun ilk {tiles} karosu ıslak kalır."
+        "Her kamp yolunun ilk {tiles} karosu Islak kalır."
       ],
       "en": [
         "Wet Ground",
-        "The first {tiles} tiles of each camp road stay wet."
+        "The first {tiles} tiles of each camp road stay Wet."
       ],
       "icon": "f2d:artifact.v3s_wet_ground"
     },
@@ -692,11 +692,11 @@
       "hook": "early_master",
       "tr": [
         "Erken Usta",
-        "Her haritadaki ilk kulenin gövdesi ve rünü takılıyken G{grade}’ye yükselir."
+        "Her haritadaki ilk kulenin gövdesi ve rünü, takılı kaldıkça G{grade} derecesine yükselir."
       ],
       "en": [
         "Early Master",
-        "Your first tower each map brings its body and rune up to G{grade} while equipped."
+        "On each map, your first tower’s body and rune are raised to G{grade} while equipped."
       ],
       "icon": "f2d:artifact.v3s_early_master",
       "params": {
@@ -749,11 +749,11 @@
       ],
       "tr": [
         "Kalabalık Ordu",
-        "Gövde fiyatı her alımda ×{growth} büyür. Kuleler ×{damage_mult} hasar verir."
+        "Gövde fiyatı her alımda ×{growth} artar. Kuleler ×{damage_mult} hasar verir."
       ],
       "en": [
         "Crowded Army",
-        "Body prices grow ×{growth} per buy. Towers deal ×{damage_mult} damage."
+        "Body prices grow ×{growth} with each purchase. Towers deal ×{damage_mult} damage."
       ],
       "icon": "f2d:artifact.v3s_crowd"
     },
@@ -865,11 +865,11 @@
       ],
       "tr": [
         "Meteorcu",
-        "Her haritada bir G{grade} Meteor rünü al. Meteor kuleleri ×{attack_speed_mult} hızla saldırır."
+        "Her haritada bir G{grade} Meteor rünü kazanırsın. Meteor kuleleri ×{attack_speed_mult} hızla saldırır."
       ],
       "en": [
         "Meteor Caller",
-        "Get a G{grade} Meteor rune on each map. Meteor towers attack ×{attack_speed_mult} as fast."
+        "Gain a G{grade} Meteor rune on each map. Meteor towers attack ×{attack_speed_mult} as fast."
       ],
       "icon": "f2d:artifact.v3s_meteor_caller",
       "params": {
@@ -894,11 +894,11 @@
       ],
       "tr": [
         "Kan Yemini",
-        "Kalenin temel canı {castle_hp}. Kule hasarı ×{damage_mult}."
+        "Kalenin temel canı {castle_hp} olur. Kule hasarı ×{damage_mult}."
       ],
       "en": [
         "Blood Oath",
-        "Castle base HP {castle_hp}. Tower damage ×{damage_mult}."
+        "Castle base HP becomes {castle_hp}. Tower damage ×{damage_mult}."
       ],
       "icon": "f2d:artifact.v3s_blood_oath"
     },
@@ -924,11 +924,11 @@
       "hook": "crystal_heart",
       "tr": [
         "Kristal Kalp",
-        "Her haritada {extra_crystals} ek mana kristali."
+        "Her haritada {extra_crystals} ek mana kristali çıkar."
       ],
       "en": [
         "Crystal Heart",
-        "{extra_crystals} extra mana crystal on each map."
+        "Each map has {extra_crystals} extra mana crystal(s)."
       ],
       "icon": "f2d:artifact.v3s_crystal_heart",
       "params": {
@@ -940,11 +940,11 @@
       "hook": "heights",
       "tr": [
         "Yükseklerin Efendisi",
-        "Her haritada {high_cells} ek yükselti karosu. Yükseltide menzil +{range_add}."
+        "Her haritada {high_cells} ek yükselti karosu var. Yükseltide menzil +{range_add}."
       ],
       "en": [
         "Lord of Heights",
-        "{high_cells} extra high-ground cells each map. Range +{range_add} on high ground."
+        "{high_cells} extra high-ground tiles on each map. Range +{range_add} on high ground."
       ],
       "icon": "f2d:artifact.v3s_heights",
       "params": {
@@ -957,11 +957,11 @@
       "hook": "support_ring",
       "tr": [
         "Destek Çemberi",
-        "Destek gövdeleri taş tutmaz. En çok {support_limit} destek kulesi yerleştir."
+        "Destek gövdeleri taş istemez. En çok {support_limit} destek kulesi kurabilirsin."
       ],
       "en": [
         "Support Ring",
-        "Support bodies cost no stones. Place at most {support_limit} supporter towers."
+        "Supporter bodies cost no stones. You can place at most {support_limit} supporter towers."
       ],
       "icon": "f2d:artifact.v3s_support_ring",
       "params": {
@@ -989,7 +989,7 @@
       "hook": "deep_root",
       "tr": [
         "Derin Kök",
-        "Aşı derinliği sınırını {depth_add} aşabilir."
+        "Aşı derinliği, sınırı {depth_add} aşabilir."
       ],
       "en": [
         "Deep Root",

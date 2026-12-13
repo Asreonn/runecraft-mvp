@@ -161,15 +161,30 @@ def validate(book_path: Path) -> tuple[list, list, dict]:
 
 
 def _set_path(data: dict, key: str, value: str) -> None:
+    # Some locale keys contain dots themselves (verbs: "carrier.entity_attack"), so at each dict level
+    # take the longest run of parts that is an existing key.
     parts = key.split(".")
     node = data
-    for p in parts[:-1]:
-        node = node[int(p)] if isinstance(node, list) else node[p]
-    last = parts[-1]
-    if isinstance(node, list):
-        node[int(last)] = value
-    else:
-        node[last] = value
+    i = 0
+    while True:
+        if isinstance(node, list):
+            if i == len(parts) - 1:
+                node[int(parts[i])] = value
+                return
+            node = node[int(parts[i])]
+            i += 1
+            continue
+        for j in range(len(parts), i, -1):
+            name = ".".join(parts[i:j])
+            if name in node:
+                if j == len(parts):
+                    node[name] = value
+                    return
+                node = node[name]
+                i = j
+                break
+        else:
+            raise KeyError(key)
 
 
 def import_book(book_path: Path, dry: bool) -> int:
