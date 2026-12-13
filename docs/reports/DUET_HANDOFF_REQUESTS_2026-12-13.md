@@ -32,7 +32,7 @@ Previews and mockups: `docs/reports/duet_requests_2026-12-13/previews/`.
 | 6 | structure stage 210 | `render.structure210` one state per structure kind |
 | 7 | run-end / account resource glyphs 18-72 | `glyph.krp`, `glyph.enemy`, resource glyph sizes, `render.krp72`, faith sigil seats |
 | 8 | drag-hint chip | `hudv3.chip` `ok`/`bad`, 48×27 nine-slice, margins (10,9,10,9) |
-| 9 | hammer/scales/skull/castle 22 | `icon.ui.{hammer,scales,skull,castle}` `default_22` |
+| 9 | hammer/scales/skull/castle 22 | `icon.ui.{hammer,scales,skull}` `default_22`, `icon.ui.castle` `default_18` (the castle-HP seat measured in code is 18 px, not 22) |
 | 10 | runestone resources 84 | `render.resource84` |
 | 11 | KRP medallion 64 | `render.krp64` `medallion` |
 | 12 | play/gear 18 | `icon.ui.{play,gear}` `default_18` |
