@@ -79,6 +79,17 @@ pass (`hudv3.rarity_mark` stays published but is no longer used here: it still h
   a key hint line, then the relic belt row (`hudv3.relic_slot` r_<rarity> / default at 52 px with icons, "n / 5",
   red + `artifact_slots_full` when full). The belt row is a proposal: today the Craft panel opens beside the screen
   for it.
+- Polish pass (13 Dec, "Eser seçimi bir tık daha iyi olabilir"), mockups redrawn:
+  - `hudv3.relic_halo` `<rarity>`: 220×220, engraved hex rings + spokes + soft radial light, drawn at 236 px
+    centred behind the socket. Gives the socket a setting instead of floating on the card.
+  - `hudv3.relic_rule` `<rarity>`: 160×12 tapered rule with a centre gem, drawn 170×13 under the name; the
+    description well starts 21 px below it. Description text now 18 px.
+  - Selected card: scale 1.05 and lift 18 px (was lift 14), inner rarity light behind the icon, icon pure white.
+    Hovered: lift 8 px. The other cards: scale 0.97 and dimmed. Each card gets a soft floor shadow.
+  - Icon 88 px, tinted bone moved 14 % toward the rarity colour (white when selected).
+  - Subtitle flanked by thin gold lines with diamond ends.
+  - Belt row: the next empty slot shows a ghost of the picked relic (rarity slot + glow + icon at 60 %), so the
+    player sees where it goes before pressing Take.
 - The world behind stays visible: blur + #0A0B12 at 80 % + vignette.
 - Strings: the subtitle is new (proposed `relic_reward_line` = "{archetype} yenildi · bir eser seç ya da ayrıl").
   The boss screen today shows `artifact_offer_line`, which names "Bırak" while the button says "Ayrıl".
@@ -332,5 +343,7 @@ tint and rotate in code); `hudv3.camp_exit_badge` next/later/boss (40×48 pin, a
 | `world.path_arrow` | 3: chevron, chevron_double, dot | 64×64 |
 | `hudv3.relic_card` | 5: common, epic, legendary, rare, selected | 120×168 |
 | `hudv3.relic_crest` | 4: common, epic, legendary, rare | 96×40 |
+| `hudv3.relic_halo` | 4: common, epic, legendary, rare | 220×220 |
+| `hudv3.relic_rule` | 4: common, epic, legendary, rare | 160×12 |
 | `hudv3.relic_socket` | 4: common, epic, legendary, rare | 128×128 |
 | `hudv3.title_plate` | 2: danger, victory | 360×64 |

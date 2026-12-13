@@ -147,6 +147,8 @@ def card(rid, index, selected=False, dim=False, hover=False):
     W, H = CW + 120, CH + 140       # canvas with room for glow
     C = Image.new("RGBA", (W, H)); ox, oy = 60, 70
     rank = ["common", "rare", "epic", "legendary"].index(rar)
+    fl = Image.new("RGBA", (W, H)); ImageDraw.Draw(fl).ellipse((ox + 10, oy + CH - 14, ox + CW - 10, oy + CH + 26), fill=(0, 0, 0, 150))
+    C.alpha_composite(fl.filter(ImageFilter.GaussianBlur(12)))
     # light behind the card, sized by rarity (common none); stronger when selected
     if rank > 0 or selected:
         g = part("hudv3.loot_glow", f"card_{rar}", True)
@@ -158,11 +160,16 @@ def card(rid, index, selected=False, dim=False, hover=False):
     C.alpha_composite(nine2(part("hudv3.relic_card", rar, True), CW, CH, (22, 22, 22, 22)), (ox, oy))
     # socket + icon
     S = 150; sx, sy = ox + (CW - S) // 2, oy + 36
+    HS = 236; C.alpha_composite(part("hudv3.relic_halo", rar, True).resize((HS, HS), Image.LANCZOS), (ox + CW // 2 - HS // 2, sy + S // 2 - HS // 2))
     C.alpha_composite(part("hudv3.relic_socket", rar, True).resize((S, S), Image.LANCZOS), (sx, sy))
-    ic = part(icon, "default", True).resize((84, 84), Image.LANCZOS)
-    sh = Image.new("RGBA", C.size); sh.alpha_composite(tinted(ic, "#000000"), (sx + 33, sy + 37))
+    if selected:
+        il = Image.new("RGBA", C.size); ImageDraw.Draw(il).ellipse((sx + 30, sy + 30, sx + S - 30, sy + S - 30), fill=rgb(col, 120))
+        C.alpha_composite(il.filter(ImageFilter.GaussianBlur(14)))
+    ic = part(icon, "default", True).resize((88, 88), Image.LANCZOS)
+    sh = Image.new("RGBA", C.size); sh.alpha_composite(tinted(ic, "#000000"), (sx + 31, sy + 36))
     C.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3)))
-    C.alpha_composite(tinted(ic, BONE), (sx + 33, sy + 33))
+    ict = tuple(int(a + (b - a) * 0.14) for a, b in zip(rgb(BONE)[:3], rgb(col)[:3])) + (255,)
+    C.alpha_composite(tinted(ic, ict if not selected else "#FFFFFF"), (sx + 31, sy + 31))
     # crest on the top rim
     cr = part("hudv3.relic_crest", rar, True).resize((144, 60), Image.LANCZOS)
     C.alpha_composite(cr, (ox + CW // 2 - 72, oy - 34))
@@ -174,11 +181,13 @@ def card(rid, index, selected=False, dim=False, hover=False):
     while d.textlength(label, font=nf) > CW - 36: nf = font(nf.size - 1, 900)
     d.text((ox + CW / 2 + 1, ny + 2), label, font=nf, fill=(6, 7, 12, 220), anchor="ma")
     d.text((ox + CW / 2, ny), label, font=nf, fill=ncol, anchor="ma")
+    rule = part("hudv3.relic_rule", rar, True).resize((170, 13), Image.LANCZOS)
+    C.alpha_composite(rule, (ox + CW // 2 - 85, ny + 31))
     # description well
-    wy = ny + 40; wh = CH - (wy - oy) - 54
+    wy = ny + 52; wh = CH - (wy - oy) - 54
     C.alpha_composite(nine2(part("hudv3.well", "default", True), CW - 40, wh, (8, 8, 8, 8)), (ox + 20, wy))
     d = ImageDraw.Draw(C)
-    draw_rich(d, text, (ox + 34, wy + 10, ox + CW - 34, wy + wh - 10), 17)
+    draw_rich(d, text, (ox + 34, wy + 10, ox + CW - 34, wy + wh - 10), 18)
     # hotkey cap at the bottom rim
     k = nine2(part("hudv3.key", "active" if selected else "default", True), 34, 32, (10, 8, 10, 8))
     C.alpha_composite(k, (ox + CW // 2 - 17, oy + CH - 40))
@@ -209,13 +218,21 @@ def screen(ids, sel, owned, slots, path, kind_line, full=False, hover=None):
     C.alpha_composite(nine2(part("hudv3.title_plate", "victory", True), pw, 72, (72, 16, 72, 16)), (960 - pw // 2, 112))
     d = ImageDraw.Draw(C)
     d.text((960, 148), title, font=tf, fill=DARK, anchor="mm")
-    d.text((960, 210), kind_line, font=font(17, 700), fill=(236, 230, 214, 210), anchor="mm")
+    sf = font(17, 700); sw = d.textlength(kind_line, font=sf)
+    for sgn in (-1, 1):
+        x_a = 960 + sgn * (sw / 2 + 16); x_b = 960 + sgn * (sw / 2 + 110)
+        d.line([(x_a, 210), (x_b, 210)], fill=(242, 193, 78, 150), width=2)
+        d.polygon([(x_a + sgn * 6, 210), (x_a, 206), (x_a - sgn * 6, 210), (x_a, 214)], fill=GOLD)
+    d.text((960, 210), kind_line, font=sf, fill=(236, 230, 214, 220), anchor="mm")
     # cards
     gap = 44; n = len(ids); total = n * CW + (n - 1) * gap; x0 = 960 - total // 2
     for i, rid in enumerate(ids):
         c = card(rid, i, selected=(i == sel), dim=(sel is not None and i != sel and hover != i), hover=(hover == i))
-        lift = -14 if i == sel else 0
-        C.alpha_composite(c, (x0 + i * (CW + gap) - 60, 266 + lift - 70))
+        sc = 1.05 if i == sel else (0.97 if sel is not None and hover != i else 1.0)
+        lift = -18 if i == sel else (-8 if hover == i else 0)
+        cw, ch = c.size; c = c.resize((int(cw * sc), int(ch * sc)), Image.LANCZOS)
+        cx_ = x0 + i * (CW + gap) + CW / 2; cy_ = 266 + CH / 2 + lift
+        C.alpha_composite(c, (int(cx_ - (60 + CW / 2) * sc), int(cy_ - (70 + CH / 2) * sc)))
     d = ImageDraw.Draw(C)
     # actions
     by = 266 + CH + 42
@@ -238,6 +255,13 @@ def screen(ids, sel, owned, slots, path, kind_line, full=False, hover=None):
             ic = tinted(part(rr[3], "default", True).resize((28, 28), Image.LANCZOS), BONE); C.alpha_composite(ic, (sx + 12, belt_y + 10))
         else:
             C.alpha_composite(part("hudv3.relic_slot", "default", True).resize((52, 52), Image.LANCZOS), (sx, belt_y - 2))
+            if j == len(owned) and sel is not None:           # where the picked relic will land
+                rr = relic(ids[sel]); gl2 = Image.new("RGBA", C.size)
+                ImageDraw.Draw(gl2).ellipse((sx - 8, belt_y - 10, sx + 60, belt_y + 58), fill=rgb(RAR[rr[2]], 110))
+                C.alpha_composite(gl2.filter(ImageFilter.GaussianBlur(10)))
+                C.alpha_composite(part("hudv3.relic_slot", "r_" + rr[2], True).resize((52, 52), Image.LANCZOS), (sx, belt_y - 2))
+                ic = tinted(part(rr[3], "default", True).resize((28, 28), Image.LANCZOS), BONE)
+                ic.putalpha(ic.getchannel("A").point(lambda v: int(v * 0.6))); C.alpha_composite(ic, (sx + 12, belt_y + 10))
     d = ImageDraw.Draw(C)
     d.text((960 - 180 + slots * 64 + 6, belt_y + 24), f"{len(owned)} / {slots}", font=font(16, 900),
            fill="#F06A5A" if full else (236, 230, 214, 200), anchor="lm")

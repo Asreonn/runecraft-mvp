@@ -166,6 +166,7 @@ def plan():
     yield from plan_playtest()
     yield from plan_loading()
     yield from plan_relic()
+    yield from plan_relic_polish()
 
 
 def publish(runner, output, entries, write_entry):
@@ -695,3 +696,45 @@ def plan_relic():
     yield "hudv3.relic_card", "selected", 120, 168, relic_card_selected, (22, 22, 22, 22), (16, 16, 16, 16)
     for k in ("victory", "danger"):
         yield "hudv3.title_plate", k, 360, 64, (lambda sc, k=k: title_plate(k, sc)), (72, 16, 72, 16), (76, 10, 76, 10)
+
+
+def relic_halo(rarity, scale, s=220):
+    """Engraved backdrop behind the relic socket (polish pass, asrin 13 Dec "bir tık daha iyi"): three faint hex
+    rings and six short spokes cut into the card, in the rarity colour, fading outward. Purely decorative."""
+    col = RARITY[rarity]
+    rk = RELIC_RANK[rarity]
+    cx = cy = s / 2
+
+    def hexp(r, rot=-90):
+        return "M" + " L".join(f"{cx + r * _math.cos(_math.radians(rot + 60 * i)):.2f} {cy + r * _math.sin(_math.radians(rot + 60 * i)):.2f}"
+                               for i in range(6)) + " Z"
+    defs = _light("f", col, 0.18 + 0.06 * rk)
+    body = f'<circle cx="{cx}" cy="{cy}" r="{s * 0.5}" fill="url(#f)"/>'
+    for r, a in ((s * 0.33, 0.55), (s * 0.40, 0.34), (s * 0.47, 0.18)):
+        body += (f'<path d="{hexp(r)}" fill="none" stroke="{KIT["ink"]}" stroke-opacity="{a * 0.9:.2f}" stroke-width="2.2"/>'
+                 f'<path d="{hexp(r)}" fill="none" stroke="{col}" stroke-opacity="{a * (0.35 + 0.1 * rk):.2f}" stroke-width="1"/>')
+    for i in range(6):                     # spokes between the rings, on the flat sides
+        a = _math.radians(-60 + 60 * i)
+        x0, y0 = cx + s * 0.335 * _math.cos(a), cy + s * 0.335 * _math.sin(a)
+        x1, y1 = cx + s * 0.46 * _math.cos(a), cy + s * 0.46 * _math.sin(a)
+        body += f'<path d="M{x0:.2f} {y0:.2f} L{x1:.2f} {y1:.2f}" stroke="{col}" stroke-opacity="{0.12 + 0.05 * rk:.2f}" stroke-width="1.2"/>'
+    return _doc(s, s, scale, body, defs)
+
+
+def relic_rule(rarity, scale, w=160, h=12):
+    """Thin carved rule under the relic name: tapered line in the rarity colour with a small gem in the middle."""
+    col = RARITY[rarity]
+    cy = h / 2
+    defs = (f'<linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{col}" stop-opacity="0"/>'
+            f'<stop offset="0.5" stop-color="{col}" stop-opacity="0.9"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient>')
+    body = (f'<path d="M4 {cy} L{w / 2 - 8} {cy - 1.2} L{w / 2 - 8} {cy + 1.2} Z M{w - 4} {cy} L{w / 2 + 8} {cy - 1.2} '
+            f'L{w / 2 + 8} {cy + 1.2} Z" fill="url(#t)"/>'
+            f'<path d="M{w / 2} {cy - 5} L{w / 2 + 5} {cy} L{w / 2} {cy + 5} L{w / 2 - 5} {cy} Z" fill="{KIT["ink"]}"/>'
+            f'<path d="M{w / 2} {cy - 3.4} L{w / 2 + 3.4} {cy} L{w / 2} {cy + 3.4} L{w / 2 - 3.4} {cy} Z" fill="{col}"/>')
+    return _doc(w, h, scale, body, defs)
+
+
+def plan_relic_polish():
+    for r in RARITY:
+        yield "hudv3.relic_halo", r, 220, 220, (lambda sc, r=r: relic_halo(r, sc)), None, None
+        yield "hudv3.relic_rule", r, 160, 12, (lambda sc, r=r: relic_rule(r, sc)), None, None
