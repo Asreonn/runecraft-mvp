@@ -1,0 +1,84 @@
+{
+  "id": "icon.ui.path_marker",
+  "kind": "icon",
+  "version": "2.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
+  "params": {
+    "tone": {
+      "type": "string",
+      "default": "ink"
+    },
+    "color": {
+      "type": "color",
+      "default": {
+        "$at": [
+          {
+            "family": "@batch_c.palette.ink_800",
+            "gold": "@batch_c.palette.gold_200",
+            "ink": "@batch_c.palette.ink_800"
+          },
+          "$param.tone"
+        ]
+      }
+    },
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "layers": [
+    {
+      "type": "group",
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M4.17 -9.51 L-0.00 -13.68 L-13.84 0.16 L-12.36 1.64 L-2.20 -8.52 L-0.00 -6.32 L0.00 -6.32 L7.96 1.64 L11.64 -2.04 Z",
+                "M-13.84 12.16 L-12.36 13.64 L-2.20 3.48 L0.00 5.68 L7.96 13.64 L11.64 9.96 L-0.00 -1.68 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M13.84 0.16 L11.64 -2.04 L7.96 1.64 L10.16 3.84 Z",
+                "M-13.84 0.16 L-10.16 3.84 L-0.00 -6.32 L-2.20 -8.52 L-12.36 1.64 L-13.84 0.16 Z",
+                "M13.84 12.16 L0.00 -1.68 L-0.00 -1.68 L11.64 9.96 L7.96 13.64 L10.16 15.84 Z",
+                "M-10.16 15.84 L0.00 5.68 L-2.20 3.48 L-12.36 13.64 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -29,6 +29,9 @@ STRUCTURES = ("altar", "caravan", "cave", "runestone", "tribe", "seraph", "stall
 ICON_SEATS = {
     "icon.ui.hammer": (22,), "icon.ui.scales": (22,), "icon.ui.skull": (22,), "icon.ui.castle": (18,),
     "icon.ui.play": (18,), "icon.ui.gear": (18,), "icon.ui.faith": (52, 18),
+    # 13 Dec playtest list: letter sources (list row 18 / 22), camp exit, path marker, end run
+    **{f"icon.ui.letter_{g}": (18, 22) for g in ("city", "trade", "military", "rune", "temple", "mine", "blood", "merchants")},
+    "icon.ui.camp_exit": (18, 24), "icon.ui.path_marker": (18, 24), "icon.ui.end_run": (18, 22),
 }
 WHOLE_CANVAS = {"icon.ui.plus": (36,)}
 ABILITY_SEATS = (10, 9, 8)          # request 21: glyphs inside the 16/14/12 px craft seats

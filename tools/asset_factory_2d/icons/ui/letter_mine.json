@@ -1,0 +1,84 @@
+{
+  "id": "icon.ui.letter_mine",
+  "kind": "icon",
+  "version": "2.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
+  "params": {
+    "tone": {
+      "type": "string",
+      "default": "ink"
+    },
+    "color": {
+      "type": "color",
+      "default": {
+        "$at": [
+          {
+            "family": "@batch_c.palette.ink_800",
+            "gold": "@batch_c.palette.gold_200",
+            "ink": "@batch_c.palette.ink_800"
+          },
+          "$param.tone"
+        ]
+      }
+    },
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "layers": [
+    {
+      "type": "group",
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M10.99 -7.24 L15.24 -2.98 L10.78 -12.15 L8.60 -14.29 L3.12 -16.91 L-3.86 -17.64 L-1.04 -16.32 L4.11 -13.21 L8.79 -9.44 L10.96 -7.27 Z",
+                "M-6.53 4.36 L-12.00 6.00 L-15.12 13.80 L10.80 13.80 L6.74 6.50 L-1.55 3.18 L-0.83 2.15 L-3.75 0.98 L3.47 -9.34 L3.20 -9.53 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M10.96 -7.27 L8.79 -9.44 L4.11 -13.21 L-1.04 -16.32 L-3.86 -17.64 L-7.13 -17.98 L1.16 -14.12 L6.31 -11.01 Z",
+                "M17.45 -0.77 L12.94 -10.03 L10.78 -12.15 L15.24 -2.98 Z",
+                "M-16.00 16.00 L13.00 16.00 L8.00 7.00 L6.74 6.50 L10.80 13.80 L-15.12 13.80 Z",
+                "M5.98 -7.58 L3.47 -9.34 L-3.75 0.98 L-0.83 2.15 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
