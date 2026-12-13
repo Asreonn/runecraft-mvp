@@ -1,5 +1,8 @@
 # Duet — UI polish prompt (live components only)
 
+> **Open requests (13 Dec 2026):** `production/duet/TODO_DUET.md` (user playtest: redraws) and
+> `production/duet/DUET_REQUESTS.md` (assets missing from earlier Duet pushes). Do these first.
+
 Claude, 11 December 2026. Reason: Duet was polishing UI pieces the game no longer shows. On 11 Dec the old UI was
 removed from the repo (static reachability `tools/ui_reachability.py`, Muse audits rounds 7–8, Claude review): 127 old
 asset files and the test-only UI scripts are gone. Paste everything below the line into Duet.
