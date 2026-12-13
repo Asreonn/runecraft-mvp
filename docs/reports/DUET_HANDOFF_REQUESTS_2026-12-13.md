@@ -52,10 +52,36 @@ Previews and mockups: `docs/reports/duet_requests_2026-12-13/previews/`.
 
 ## TODO_DUET.md (13 Dec playtest)
 
-**"Bir kamp düştü" panel.** `hudv3.rarity_mark` `common/rare/epic/legendary` (72×34) and `<rarity>_89`
-(89×43): a gem on a carved bar, 1-4 studs per side by rank, soft glow for epic/legendary. Seat in
-`relic_reward.gd`: width 0.86·socket, height width·42/88 (socket 84 or 104). The bead row goes away.
-Mockup `previews/mock_relic.png`.
+**"Bir kamp düştü" panel (v2, 13 Dec after playtest note "güzel değil sıkıntılı").** Supersedes the first
+pass (`hudv3.rarity_mark` stays published but is no longer used here: it still had a stud row). Mockups
+`duet_requests_2026-12-13/relic_v2/relic_v2_camp.png` (camp: common / epic selected / rare, belt 3/5) and
+`relic_v2_fortress.png` (fortress: rare / legendary hovered / epic, belt 5/5 with `artifact_slots_full`), drawn by
+`relic_v2/relic_screen.py` from the real relic names, texts and icons. New parts:
+
+- `hudv3.title_plate` `victory` / `danger`: 360×64 nine-slice, margins (72,16,72,16), content (76,10,76,10).
+  The end caps sit inside the margins, so the plate grows with the title and never squashes them (replaces the
+  squashed `meta__title-banner`). Title: `director_camp_fell`, Nunito 900 30 px, ink #1C1C20.
+- `hudv3.relic_card` `common/rare/epic/legendary`: 120×168 nine-slice, margins 22 all round, content 16. Rim and
+  corner keystones in the rarity colour, body warms to the rarity at the top. Proposed card size 268×392
+  (today 212×330); the replace step keeps 150×236. Replaces `rune/panel__card__normal`.
+- `hudv3.relic_card` `selected`: same nine-slice, laid 8 px outside the card (cyan outline + soft glow). Hover = the
+  same at half alpha. The selected card lifts 14 px; the other two drop to 62 % brightness.
+- `hudv3.relic_crest` `<rarity>`: 96×40, centred on the top rim (top at card y −34 at 1.5×). Rank shows in its
+  shape, not in dots: plain gem, short wings (rare), long wings + glow (epic), crown + glow (legendary).
+- `hudv3.relic_socket` `<rarity>`: 128×128 pointy-top hexagon, drawn at 150 px, top 36 px into the card; the icon
+  (`icon.artifact.<id>` @2x, tinted bone #F4ECDC, 84 px, soft shadow) sits on top. Replaces `relic_socket.gd` +
+  the `card__grade-beads` row (both go).
+- Card layout top to bottom: crest, socket, name (uppercase, Nunito 900 21, rarity colour mixed 35 % toward ink;
+  common = ink), description in `hudv3.well` (keyword_text colours, numbers #F2C14E, 17 px shrinking to 12),
+  hotkey cap `hudv3.key` 34×32 at the bottom rim (`active` when selected) with 1-3.
+- Behind each card `hudv3.loot_glow` `card_<rarity>`: none for common, stronger by rank and when selected.
+- Under the cards: `hudv3.button` primary (Take, dimmed until a card is picked) and secondary (Leave), 176×48,
+  a key hint line, then the relic belt row (`hudv3.relic_slot` r_<rarity> / default at 52 px with icons, "n / 5",
+  red + `artifact_slots_full` when full). The belt row is a proposal: today the Craft panel opens beside the screen
+  for it.
+- The world behind stays visible: blur + #0A0B12 at 80 % + vignette.
+- Strings: the subtitle is new (proposed `relic_reward_line` = "{archetype} yenildi · bir eser seç ya da ayrıl").
+  The boss screen today shows `artifact_offer_line`, which names "Bırak" while the button says "Ayrıl".
 
 **Loading screen (v2, 13 Dec after playtest note "looks unrelated to the game").** Scene
 `production/duet/loading/loading_diorama.blend` (script `diorama.py`) is now built only from assets the game
@@ -87,6 +113,23 @@ octagon stones with a dark groove, pale collar (#C9C3D0, #35394E when locked) an
 rim gold #F2C14E when owned, cyan #7FE3F0 when available; keystone ring #C9A35A; maxed adds a second gold line;
 mechanic stones carry a cyan gem on the collar. Edges are grooved strips, gold / cyan / #363B52. The background
 is the round 9 well (#14151E, cool glow above, warm glow below). Ids, sizes and states are unchanged.
+
+**Faith tree, whole (13 Dec, "treenin kendisini yap dosyalardan okuyup").** `duet_requests_2026-12-13/faith_tree/`:
+`faith_tree_full.py` reads `data/meta/faith_tree_v1.json` (154 stones, their positions, edges, ranks, costs, effects,
+icons), `tr.json` (`ft_<ID>`, `ft_<ID>_desc`, `ft_*`) and the published parts, and draws the tree with
+`faith_tree_view.gd`'s own geometry: world positions, SIDE per shape (trunk 104, rune root 84, rune mechanic 72,
+keystone 78, notable/mechanic 62, small 50) × k = clamp(zoom·2, 0.42, 1.35), `_bezier` branches with the
+16→5 depth taper, `fit_view()` zoom (0.239 at 1920×1080), soil line y 70. Look = round 9 (grooved gold / cyan /
+slate branches with a soft gold glow, `hudv3.faith_node` stones, rank pips from `hudv3.faith_rank` on an arc,
+icons tinted as the game tints them, names only where they fit, category plates at arm tips).
+Outputs: `faith_tree_fit.png` (default whole view with the top bar), `faith_tree_zoom.png` (zoom 0.62, hover on
+FIRE_K1 with the real `tooltip.rich` text: desc, Derece 3/5 · now/next, cost), `faith_tree_atlas.png` and
+`faith_tree_atlas.svg` (every stone named; the SVG links the repo PNGs by relative path). Player state is an
+example build. Category plate names with no string yet, proposed as `ft_arm_<arm>`: craft_left "Rün Zanaatı",
+craft_right "Aşı ve Gövde", tw_marksman "Nişancı", tw_multi "Çoklu Hedef", tw_siege "Kuşatma", tw_special
+"Özel Kuleler", tw_support "Destek" (family, axis, merchant and event plates reuse existing `ft_*` names).
+`ui/faith_tree_view.gd` is not changed on this branch: porting is the integration loop's call; the script is the
+reference for every colour and size.
 
 **End-run button.** `hudv3.button_end_run` default/hover/pressed/disabled, 200×48 nine-slice, margins
 (18,14,18,14), content (46,6,16,8); the left notch takes `icon.ui.end_run` `default_22`.
@@ -287,3 +330,7 @@ tint and rotate in code); `hudv3.camp_exit_badge` next/later/boss (40×48 pin, a
 | `render.structure210` | 11: altar, caravan, cave, runestone, seraph, stall_castle, stall_gambler, stall_relic_dealer … (+3) | 210×210 |
 | `render.structure_card` | 5: altar, caravan, cave, seraph, tribe | 153×175, 158×102, 159×125, 160×135, 162×147 |
 | `world.path_arrow` | 3: chevron, chevron_double, dot | 64×64 |
+| `hudv3.relic_card` | 5: common, epic, legendary, rare, selected | 120×168 |
+| `hudv3.relic_crest` | 4: common, epic, legendary, rare | 96×40 |
+| `hudv3.relic_socket` | 4: common, epic, legendary, rare | 128×128 |
+| `hudv3.title_plate` | 2: danger, victory | 360×64 |

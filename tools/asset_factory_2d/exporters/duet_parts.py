@@ -165,6 +165,7 @@ def plan():
         yield "hudv3.craft_socket", state, s, s, (lambda sc, k=kind, s=s: craft_socket(k, s, sc)), None, None
     yield from plan_playtest()
     yield from plan_loading()
+    yield from plan_relic()
 
 
 def publish(runner, output, entries, write_entry):
@@ -550,3 +551,147 @@ def plan_loading():
     yield "hudv3.load_bar", "track", 320, 22, (lambda sc: load_bar("track", sc)), (11, 10, 11, 10), (4, 4, 4, 4)
     yield "hudv3.load_bar", "fill", 320, 22, (lambda sc: load_bar("fill", sc)), (11, 10, 11, 10), (0, 0, 0, 0)
     yield "hudv3.load_bar", "glint", 48, 22, load_glint, None, None
+
+
+# --- "Bir kamp düştü" relic choice, v2 (TODO 'Bir kamp düştü'; asrin 13 Dec: "güzel değil sıkıntılı") ---------------
+# The bead / stud row is gone everywhere. Rarity reads from the card rim colour, the crest on the top rim and the
+# light behind the socket; the crest's shape also grows with rank (plain gem, short wings, long wings, crown) so it
+# reads without colour.
+RELIC_RANK = {"common": 1, "rare": 2, "epic": 3, "legendary": 4}
+
+
+def _light(id, col, a0=0.75):
+    return (f'<radialGradient id="{id}" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{col}" stop-opacity="{a0}"/>'
+            f'<stop offset="1" stop-color="{col}" stop-opacity="0"/></radialGradient>')
+
+
+def relic_card(rarity, scale, w=120, h=168):
+    """Nine-slice card body (margins 22): carved rim in the rarity colour, corner keystones, a dark body that warms to
+    the rarity colour at the top, an inner groove line. The game sizes it (212x330 pick, 150x236 replace)."""
+    col = RARITY[rarity]
+    rk = RELIC_RANK[rarity]
+    defs = (_grad("b", KIT["night_500"], KIT["night_800"]) + _grad("t", col, KIT["night_700"]) +
+            _grad("r", "#FFFFFF", col))
+    c = 12
+    body = (f'<path d="{_oct(0, 0, w, h, c)}" fill="{KIT["ink"]}"/>'
+            f'<path d="{_oct(2, 2, w - 4, h - 4, c - 1)}" fill="{col}"/>'
+            f'<path d="{_oct(2, 2, w - 4, h - 4, c - 1)}" fill="url(#r)" opacity="0.28"/>'
+            f'<path d="{_oct(5, 5, w - 10, h - 10, c - 2.5)}" fill="{KIT["ink"]}"/>'
+            f'<path d="{_oct(6, 6, w - 12, h - 12, c - 3)}" fill="url(#b)"/>'
+            f'<path d="{_oct(6, 6, w - 12, h - 12, c - 3)}" fill="url(#t)" opacity="{0.10 + 0.06 * rk:.2f}"/>'
+            f'<path d="{_oct(11, 11, w - 22, h - 22, c - 5)}" fill="none" stroke="{KIT["night_300"]}" stroke-opacity="0.55" '
+            f'stroke-width="1"/>')
+    for x, y in ((11, 11), (w - 11, 11), (11, h - 11), (w - 11, h - 11)):
+        body += (f'<path d="M{x} {y - 4.2} L{x + 4.2} {y} L{x} {y + 4.2} L{x - 4.2} {y} Z" fill="{KIT["ink"]}"/>'
+                 f'<path d="M{x} {y - 3} L{x + 3} {y} L{x} {y + 3} L{x - 3} {y} Z" fill="{col}"/>')
+    return _doc(w, h, scale, body, defs)
+
+
+def relic_card_selected(scale, w=120, h=168):
+    """Selection light laid over a card (same nine-slice): a cyan outline with a soft outer glow, centre empty."""
+    c = 12
+    body = ""
+    for i, a in enumerate((0.10, 0.18, 0.30)):
+        o = 6 - 2 * i
+        body += (f'<path d="{_oct(o, o, w - 2 * o, h - 2 * o, c + 1)}" fill="none" stroke="{KIT["cyan_hot"]}" '
+                 f'stroke-opacity="{a}" stroke-width="{5 - i}"/>')
+    body += (f'<path d="{_oct(8, 8, w - 16, h - 16, c)}" fill="none" stroke="#DFF7FF" stroke-width="2"/>')
+    return _doc(w, h, scale, body)
+
+
+def relic_crest(rarity, scale, w=96, h=40):
+    """Sits on the card's top rim, centred. Gem in the rarity colour; rank adds wings (rare, epic) or a crown
+    (legendary). No studs or dots."""
+    col = RARITY[rarity]
+    rk = RELIC_RANK[rarity]
+    cx, cy = w / 2, h * 0.55
+    gr = 11.0
+    defs = _grad("g", "#FFFFFF", col) + _grad("w", KIT["night_450"], KIT["night_800"]) + _light("l", col)
+    body = ""
+    if rk >= 3:
+        body += f'<ellipse cx="{cx}" cy="{cy}" rx="{w * 0.5}" ry="{h * 0.5}" fill="url(#l)"/>'
+    if rk >= 2:                            # carved wings, longer for epic+
+        span = 22 if rk == 2 else 34
+        for s in (-1, 1):
+            x0 = cx + s * (gr - 1)
+            x1 = cx + s * (gr + span)
+            body += (f'<path d="M{x0} {cy - 6.5} L{x1} {cy - 2.5} L{x1 + s * 4} {cy} L{x1} {cy + 2.5} L{x0} {cy + 6.5} Z" '
+                     f'fill="{KIT["ink"]}"/>'
+                     f'<path d="M{x0} {cy - 4.5} L{x1 - s * 1} {cy - 1.6} L{x1 + s * 2} {cy} L{x1 - s * 1} {cy + 1.6} L{x0} {cy + 4.5} Z" '
+                     f'fill="url(#w)" stroke="{col}" stroke-width="1"/>')
+    if rk == 4:                            # crown: three points over the gem
+        pts = [(cx - 13, cy - 8), (cx - 13, cy - 19), (cx - 7, cy - 12), (cx, cy - 22), (cx + 7, cy - 12), (cx + 13, cy - 19),
+               (cx + 13, cy - 8)]
+        d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + " Z"
+        body += (f'<path d="{d}" fill="{KIT["ink"]}" transform="translate(0 1.4)"/>'
+                 f'<path d="{d}" fill="{col}"/><path d="{d}" fill="url(#g)" opacity="0.45"/>')
+    g = gr
+    body += (f'<path d="M{cx} {cy - g - 2} L{cx + g + 2} {cy} L{cx} {cy + g + 2} L{cx - g - 2} {cy} Z" fill="{KIT["ink"]}"/>'
+             f'<path d="M{cx} {cy - g} L{cx + g} {cy} L{cx} {cy + g} L{cx - g} {cy} Z" fill="{col}"/>'
+             f'<path d="M{cx} {cy - g} L{cx + g} {cy} L{cx} {cy} Z" fill="url(#g)" opacity="0.75"/>'
+             f'<path d="M{cx} {cy - g} L{cx - g} {cy} L{cx} {cy} Z" fill="#FFFFFF" opacity="0.2"/>'
+             f'<path d="M{cx} {cy + g} L{cx + g} {cy} L{cx} {cy} Z" fill="#000000" opacity="0.3"/>'
+             f'<path d="M{cx - g * 0.42} {cy} L{cx} {cy - g * 0.42} L{cx + g * 0.42} {cy} L{cx} {cy + g * 0.42} Z" fill="none" '
+             f'stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="0.9"/>')
+    return _doc(w, h, scale, body, defs)
+
+
+def relic_socket_big(rarity, scale, s=128):
+    """The relic's seat on the card: pointy-top hexagon (relics are hexes, towers octagons) with a carved rim in the
+    rarity colour and a light inside that grows with rank. The icon is drawn by the game on top."""
+    col = RARITY[rarity]
+    rk = RELIC_RANK[rarity]
+    cx = cy = s / 2
+
+    def hexp(r):
+        return "M" + " L".join(f"{cx + r * _math.cos(_math.radians(-90 + 60 * i)):.2f} {cy + r * _math.sin(_math.radians(-90 + 60 * i)):.2f}"
+                               for i in range(6)) + " Z"
+    defs = (_grad("rim", "#FFFFFF", col) + _grad("w", KIT["night_700"], KIT["night_800"]) +
+            _light("l", col, [0, 0.30, 0.45, 0.60, 0.75][rk]))
+    r = s * 0.47
+    body = (f'<path d="{hexp(r + 1)}" fill="{KIT["ink"]}"/>'
+            f'<path d="{hexp(r - 1)}" fill="{col}"/><path d="{hexp(r - 1)}" fill="url(#rim)" opacity="0.35"/>'
+            f'<path d="{hexp(r - 7)}" fill="{KIT["ink"]}"/>'
+            f'<path d="{hexp(r - 8.5)}" fill="url(#w)"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r * 0.78:.2f}" fill="url(#l)"/>'
+            f'<path d="{hexp(r - 13)}" fill="none" stroke="{col}" stroke-opacity="0.35" stroke-width="1"/>')
+    for i in range(6):                     # small rivets at the rim corners, same on every rarity (no rank count)
+        a = _math.radians(-90 + 60 * i)
+        x, y = cx + (r - 4) * _math.cos(a), cy + (r - 4) * _math.sin(a)
+        body += f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2.1" fill="{KIT["ink"]}"/><circle cx="{x:.2f}" cy="{y:.2f}" r="1.3" fill="{KIT["stone_200"]}"/>'
+    return _doc(s, s, scale, body, defs)
+
+
+def title_plate(kind, scale, w=360, h=64):
+    """Nine-slice title plate for reward screens (margins 72 / 16): a gold plate with fixed end caps that never squash,
+    the title is drawn by the game (Nunito 900, ink). kind victory = gold, danger = red."""
+    top, bot, edge = ((KIT["gold_50"], KIT["gold_300"], KIT["gold_600"]) if kind == "victory"
+                      else ("#F28A7A", KIT["red_700"], KIT["red_900"]))
+    defs = _grad("p", top, bot) + _grad("e", KIT["night_450"], KIT["night_800"])
+    cy = h / 2
+    body = ""
+    for s in (-1, 1):                      # carved end caps: a long point with a gem
+        x0 = 0 if s == -1 else w
+        xi = 56 if s == -1 else w - 56
+        body += (f'<path d="M{x0} {cy} L{x0 - s * 18} {cy - 14} L{xi} {cy - 22} L{xi} {cy + 22} L{x0 - s * 18} {cy + 14} Z" '
+                 f'fill="{KIT["ink"]}"/>'
+                 f'<path d="M{x0 - s * 3} {cy} L{x0 - s * 19} {cy - 11} L{xi} {cy - 18} L{xi} {cy + 18} L{x0 - s * 19} {cy + 11} Z" '
+                 f'fill="url(#e)" stroke="{edge}" stroke-width="1.2"/>')
+        gx = 30 if s == -1 else w - 30
+        body += (f'<path d="M{gx} {cy - 7} L{gx + 7} {cy} L{gx} {cy + 7} L{gx - 7} {cy} Z" fill="{KIT["ink"]}"/>'
+                 f'<path d="M{gx} {cy - 5} L{gx + 5} {cy} L{gx} {cy + 5} L{gx - 5} {cy} Z" fill="{top}"/>')
+    body += (f'<path d="{_oct(44, 4, w - 88, h - 8, 12)}" fill="{KIT["ink"]}"/>'
+             f'<path d="{_oct(46, 6, w - 92, h - 12, 11)}" fill="url(#p)"/>'
+             f'<path d="{_oct(51, 11, w - 102, h - 22, 8)}" fill="none" stroke="{edge}" stroke-opacity="0.8" stroke-width="1.4"/>'
+             f'<path d="M58 9 H{w - 58}" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2"/>')
+    return _doc(w, h, scale, body, defs)
+
+
+def plan_relic():
+    for r in RARITY:
+        yield "hudv3.relic_card", r, 120, 168, (lambda sc, r=r: relic_card(r, sc)), (22, 22, 22, 22), (16, 16, 16, 16)
+        yield "hudv3.relic_crest", r, 96, 40, (lambda sc, r=r: relic_crest(r, sc)), None, None
+        yield "hudv3.relic_socket", r, 128, 128, (lambda sc, r=r: relic_socket_big(r, sc)), None, None
+    yield "hudv3.relic_card", "selected", 120, 168, relic_card_selected, (22, 22, 22, 22), (16, 16, 16, 16)
+    for k in ("victory", "danger"):
+        yield "hudv3.title_plate", k, 360, 64, (lambda sc, k=k: title_plate(k, sc)), (72, 16, 72, 16), (76, 10, 76, 10)
