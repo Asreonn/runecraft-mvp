@@ -77,3 +77,4 @@ python3 tests/python/test_vfx_clock_runtime.py 2>&1 | tee tests/artifacts/python
 python3 tests/python/test_vfx_status_atlas.py 2>&1 | tee tests/artifacts/python-vfx-status-atlas.log
 python3 tests/python/test_vfx_kits.py 2>&1 | tee tests/artifacts/python-vfx-kits.log
 python3 tests/python/test_vfx_cli_selection.py 2>&1 | tee tests/artifacts/python-vfx-cli-selection.log
+python3 tests/python/test_text_book.py 2>&1 | tee tests/artifacts/python-text-book.log
