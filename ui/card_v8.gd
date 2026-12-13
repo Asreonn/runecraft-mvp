@@ -111,6 +111,7 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	backlight.material = additive
 	backlight.set_meta("decor_overflow", true)
+	backlight.set_meta("light_effect", true)
 	backlight.modulate = Color(V8.RARITY.get(quality, V8.RARITY.common), 0.0 if kind == "rune" else _glow_base())
 
 	frame = _picture("", Vector2.ZERO, base_size, "Frame")
@@ -256,7 +257,7 @@ static func colour(quality: String) -> Color:
 
 func _add_grade_beads(grade: int, y_pos: float) -> void:
 	var g := clampi(grade, 1, 5)
-	_picture("rune/card__grade-beads__g%d" % g, Vector2(base_size.x * 0.5 - 22, y_pos), Vector2(44, 20), "GradeBeads")
+	_picture("rune/card__grade-beads__g%d" % g, Vector2(base_size.x * 0.5 - 22, y_pos), Vector2(44, 21), "GradeBeads")
 
 
 func _tower(quality: String) -> void:
@@ -285,6 +286,7 @@ func _pack(quality: String) -> void:
 	var shadow := _picture("", Vector2(CENTER.x - 28, CENTER.y + 20), Vector2(56, 12), "ChestShadow")
 	shadow.texture = RU.soft_glow_tex()
 	shadow.modulate = Color(0, 0, 0, 0.55)
+	shadow.set_meta("light_effect", true)
 	if die:
 		var die_key := "rune/pack__die__idle" if RU.has_rune_tex("pack__die__idle") else "die16"
 		var die_face := _picture(die_key, CENTER - Vector2(30, 32), Vector2(60, 60), "DieFace")
@@ -327,7 +329,8 @@ func _title(text: String) -> Label:
 ## N10 Mint Licence (Claude design 2026-12-02): a currency exchange shares the rune tile — the same empty socket well
 ## holding the mana-stone resource icon, the title carries the exchanges left this wave ("Mint 3/4"). No rarity, no beads.
 func _exchange() -> void:
-	_picture("rune/slot__inventory__empty", CENTER - Vector2(32, 36), Vector2(64, 66), "RuneSlot")
+	var well := _picture("", CENTER - Vector2(32, 38), Vector2(64, 64), "RuneSlot")
+	well.texture = Kit.tex("hudv3.rune_slot", "default_64")
 	var ic := _picture("rune/resource__icon__mana-stone", CENTER - Vector2(20, 26), Vector2(40, 40), "ExchangeIcon")
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	title_label = _title(str(item.get("title", "")))
@@ -336,7 +339,8 @@ func _exchange() -> void:
 func _rune() -> void:
 	# Top octagonal neutral rune socket (spotless empty well, zero overlapping cube) + real 3D voxel rune + white grade beads
 	var g := clampi(int(item.get("grade", 1)), 1, 5)
-	_picture("rune/slot__inventory__empty", CENTER - Vector2(32, 36), Vector2(64, 66), "RuneSlot")
+	var well := _picture("", CENTER - Vector2(32, 38), Vector2(64, 64), "RuneSlot")
+	well.texture = Kit.tex("hudv3.rune_slot", "default_64")
 	var rpic := _picture("rune_%s_g%d" % [item.rune, g], CENTER - Vector2(24, 30), Vector2(48, 48), "RuneIcon")
 	rpic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_add_grade_beads(g, 60.0)
@@ -405,17 +409,6 @@ func set_hover(value: bool) -> void:
 	if _hover == value:
 		return
 	_hover = value
-	if has_meta("card_hover_tw"):
-		var prev = get_meta("card_hover_tw")
-		if prev is Tween and (prev as Tween).is_valid():
-			(prev as Tween).kill()
-	if RU.reduced_motion:
-		scale = Vector2.ONE
-	else:
-		pivot_offset = size * 0.5
-		var tw := create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		set_meta("card_hover_tw", tw)
-		tw.tween_property(self, "scale", Vector2.ONE * (1.03 if value else 1.0), 0.11)
 	_refresh_states()
 
 

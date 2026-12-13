@@ -42,6 +42,8 @@ var _stock_signature := ""
 var _castle_sections: Array[Control] = []
 var recruit_button: Button
 var _recruit_holder: Control
+var _recruit_pad: MarginContainer
+var _bottom_spacer: Control
 var _level_chip: Control
 var _level_label: Label
 var product_sections: Dictionary = {}
@@ -54,6 +56,13 @@ var _title_clip: Control
 var _level_blocks: Array = []
 var _awning: TextureRect
 var _awning_spacer: Control
+## Stall switcher (round 7, asrin 11 Dec): one joined control, a segment per open stall, in place of prev / next.
+const STALL_ICON := {"castle": "castle", "rune_trader": "gem", "tower_architect": "hammer", "relic_dealer": "crown", "gambler": "scales"}
+const SWITCH_MAX := 7
+var _switch_row: Control
+var _switch_track: Panel
+var _switch_segs: Array[Button] = []
+var _switch_sig := ""
 
 
 ## 30 Nov (user: "the awning must sit exactly on the panel's top geometry — now it looks thrown there"): the awning
@@ -72,14 +81,15 @@ func _seat_awning() -> void:
 		_awning_spacer.custom_minimum_size.y = maxf(0.0, need - sep)
 var _stall_pic: TextureRect
 
-const STALLS := {"runesmith": "rune_trader", "charm_seller": "rune_trader", "castle": "castle", "tower_smith": "tower_architect",
+const STALLS := {"priest": "priest", "blacksmith": "blacksmith", "money_changer": "money_changer",
+	"tower_merchant": "tower_architect", "rune_merchant": "rune_trader", "runesmith": "rune_trader", "charm_seller": "rune_trader", "castle": "castle", "tower_smith": "tower_architect",
 	"smith": "tower_architect", "packer": "gambler", "keeper": "relic_dealer",
 	"pack_trader": "gambler", "artifact_keeper": "relic_dealer", "rune_trader": "rune_trader",
 	"tower_architect": "tower_architect", "relic_dealer": "relic_dealer", "gambler": "gambler"}
 
 
 ## The merchant's identity in the header: its own 3D stall render and the stall-coloured awning.
-func _sync_stall(id: String) -> void:
+func _stall_kind(id: String) -> String:
 	var kind := "castle"
 	if id != "castle" and hud != null and hud.game != null:
 		if preload("res://scripts/run_v3.gd").active(hud.game):
@@ -88,10 +98,18 @@ func _sync_stall(id: String) -> void:
 				kind = STALLS.get(str(vm.get("type", "")), "rune_trader")
 		elif hud.game.merchants.traveling.has(id):
 			kind = STALLS.get(str(hud.game.merchants.traveling[id].get("archetype", "")), "rune_trader")
+	return kind
+
+
+func _sync_stall(id: String) -> void:
+	var kind := _stall_kind(id)
+	# The v4 professions share the existing awning set but have individual GLBs.
+	var awning := str({"priest": "relic_dealer", "blacksmith": "tower_architect", "money_changer": "rune_trader"}.get(kind, kind))
 	if _awning != null:
-		_awning.texture = preload("res://ui/f2d.gd").tex("hudv3.awning", kind)
+		_awning.texture = preload("res://ui/f2d.gd").tex("hudv3.awning", awning)
 	if _stall_pic != null:
-		_stall_pic.texture = preload("res://ui/f2d.gd").tex("render.stall64", kind)   # 64 px render = its well, drawn 1:1
+		var portrait := preload("res://ui/f2d.gd").tex("render.stall64", kind)
+		_stall_pic.texture = portrait if portrait != null else preload("res://ui/f2d.gd").tex("render.stall64", awning)
 var _shown_id := ""
 var _rune_catalogue: Control
 var _tower_catalogue: Control
@@ -225,6 +243,14 @@ func setup(h) -> void:
 	_next.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	header.add_child(_next)
 	list.add_child(_awning_spacer)
+	_switch_row = Control.new()
+	_switch_row.name = "StallSwitcher"
+	_switch_row.custom_minimum_size = Vector2(0, V3.SEG_H + V3.SEG_PAD * 2.0)
+	_switch_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_switch_row.visible = false
+	_switch_track = V3.segment_track("StallTrack", Vector2.ZERO, 1)
+	_switch_row.add_child(_switch_track)
+	list.add_child(_switch_row)
 	list.add_child(header)
 
 	# Four content categories (crisp vector staves, never black-background vfx__glyph PNGs)
@@ -291,10 +317,10 @@ func setup(h) -> void:
 		offers.add_child(section)
 		product_grids[kind] = _grid(section, kind, 4)
 
-	var bottom_spacer := Control.new()
-	bottom_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	bottom_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	list.add_child(bottom_spacer)
+	_bottom_spacer = Control.new()
+	_bottom_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_bottom_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	list.add_child(_bottom_spacer)
 
 	# Round 6c Bag Dock (kit_v1.py:3149-3165): shows whole live player bag sections (Rünlerin / Kulelerin / Eserlerin)
 	# whenever vertical room permits above KATIL — zero fake stock, zero half-empty voids on sparse merchants!
@@ -333,18 +359,18 @@ func setup(h) -> void:
 	_owned_towers_slots = _bag_secs["tower"].slots
 
 	# Bottom centered KATIL [stone cost] button (exact 232×40 kit_v1.py:2971) with clean breathing room
-	var recruit_pad := MarginContainer.new()
-	recruit_pad.add_theme_constant_override("margin_top", 4)
-	recruit_pad.add_theme_constant_override("margin_bottom", 4)
-	recruit_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_recruit_pad = MarginContainer.new()
+	_recruit_pad.add_theme_constant_override("margin_top", 4)
+	_recruit_pad.add_theme_constant_override("margin_bottom", 4)
+	_recruit_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_recruit_holder = HBoxContainer.new()
 	_recruit_holder.alignment = BoxContainer.ALIGNMENT_CENTER
 	recruit_button = RU.action_cost_button(T.t("merchant_join"), "12", "rune/resource__icon__mana-stone", "gold", Vector2(232, 40), func():
 		hud.game.merchants.recruit(merchant_id)
 		refresh())
 	_recruit_holder.add_child(recruit_button)
-	recruit_pad.add_child(_recruit_holder)
-	list.add_child(recruit_pad)
+	_recruit_pad.add_child(_recruit_holder)
+	list.add_child(_recruit_pad)
 
 	resized.connect(_layout_stock)
 	visibility_changed.connect(func():
@@ -414,7 +440,8 @@ func _layout_stock() -> void:
 		g.columns = 4
 		g.add_theme_constant_override("h_separation", H_GAP)
 		g.add_theme_constant_override("v_separation", V_GAP)
-	var room: float = hud.ui_rect().size.y - V8.PANEL_TOP - 20.0 - 58.0
+	var shop: Control = hud.pages.shop
+	var room: float = hud.ui_rect().size.y - V8.PANEL_TOP - 24.0 - shop.offset_top + shop.offset_bottom
 	# Measure offers cleanly BEFORE attaching Round 6c bag dock sections so offers keep full 100×150 card scale
 	if _bag_dock_wrap != null:
 		for k in _bag_secs:
@@ -428,6 +455,14 @@ func _layout_stock() -> void:
 		_size_cards(w, rw)
 		if _contents.get_combined_minimum_size().y <= room:
 			break
+	# Older stock pages use the roomy 20 px spacing when possible. Keep the awning's clearance
+	# in the measurement and use the existing 6 px compact gap if the switcher makes the page too tall.
+	if not preload("res://scripts/run_v3.gd").active(hud.game):
+		_contents.add_theme_constant_override("separation", 20)
+		_seat_awning()
+		if _contents.get_combined_minimum_size().y > room:
+			_contents.add_theme_constant_override("separation", 6)
+			_seat_awning()
 	set_meta("card_width", width)
 	_sync_bag_dock(room)
 	_clamp_width.call_deferred()
@@ -667,6 +702,7 @@ func _sync_selector(ids: Array[String]) -> void:
 	var many := ids.size() > 1
 	_prev.disabled = not many
 	_next.disabled = not many
+	_sync_switcher(ids)
 	if _dots.get_child_count() != ids.size():
 		for old in _dots.get_children():
 			_dots.remove_child(old)
@@ -679,6 +715,38 @@ func _sync_selector(ids: Array[String]) -> void:
 	var at := ids.find(merchant_id)
 	for i in _dots.get_child_count():
 		_dots.get_child(i).color = RU.GOLD if i == at else Color("#4A4F66")
+
+
+func _sync_switcher(ids: Array[String]) -> void:
+	if _switch_track == null:
+		return
+	var V3 := preload("res://ui/hudv3_parts.gd")
+	var fits := ids.size() <= SWITCH_MAX
+	_prev.visible = not fits        # the carved keys only come back when there are more stalls than segments
+	_next.visible = not fits
+	var sig := ",".join(ids) + "|" + T.lang
+	if sig != _switch_sig:
+		_switch_sig = sig
+		for old in _switch_track.get_children():
+			_switch_track.remove_child(old)
+			old.queue_free()
+		_switch_segs.clear()
+		var n := mini(ids.size(), SWITCH_MAX)
+		for i in n:
+			var id: String = ids[i]
+			var b := V3.segment(i, "", str(STALL_ICON.get(_stall_kind(id), "gem")))
+			b.name = "Stall_" + id
+			b.tooltip_text = _title_for(id, ids)
+			b.pressed.connect(func() -> void:
+				var order := merchant_ids()
+				show_merchant(id, signi(order.find(id) - order.find(merchant_id))))
+			_switch_track.add_child(b)
+			_switch_segs.append(b)
+		_switch_track.size = V3.segment_track_size(maxi(1, n))
+		_switch_track.position = Vector2(roundf((INNER_W - _switch_track.size.x) * 0.5), 0.0)
+	_switch_row.visible = ids.size() > 1
+	for i in _switch_segs.size():
+		V3.set_active(_switch_segs[i], i < ids.size() and ids[i] == merchant_id)
 
 
 ## Run v3 merchant (Claude design D3–D6, 2026-12-09):
@@ -1090,6 +1158,18 @@ func _v3_chest_card(g, entry: Dictionary, replacing: bool, compact := false) -> 
 		btn.add_child(pl)
 	else:
 		pic.position = Vector2(roundf((134.0 - csz.x) * 0.5), roundf(34.0 - csz.y * 0.5))
+		# round 7 (asrin 11 Dec): the chest sits in a soft glow of its rarity (factory hudv3.loot_glow, 1:1)
+		if str(meta.rarity) != "common":
+			var glow := TextureRect.new()
+			glow.name = "ChestGlow"
+			glow.texture = Kit.tex("hudv3.loot_glow", "tile_" + str(meta.rarity))
+			glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			glow.set_meta("decor_overflow", true)
+			if glow.texture != null:
+				glow.size = glow.texture.get_size()
+				glow.position = (pic.position + csz * 0.5 - glow.size * 0.5).round()
+			btn.add_child(glow)
+			btn.move_child(glow, pic.get_index())
 		# Name
 		var nm := S.label(str(meta.name), 13, Tokens.color("color.bone.50"), "bold")
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1594,6 +1674,8 @@ func refresh() -> void:
 		_contents.add_theme_constant_override("separation", 10)
 		_recruit_holder.visible = false
 		recruit_button.visible = false
+		_recruit_pad.hide()
+		_bottom_spacer.hide()
 		_level_chip.visible = false
 		lifetime.get_parent().visible = false
 		product_sections.rune.visible = castle
@@ -1611,7 +1693,6 @@ func refresh() -> void:
 			for rune_card in hud.shop_slots.values():
 				rune_card._sync()
 		return
-	_contents.add_theme_constant_override("separation", 20)
 	_v3_box.visible = false
 	for section in _castle_sections:
 		section.visible = castle and str(section.get_meta("catalogue_kind", "")) in Pools.definition("castle").catalogue
@@ -1619,6 +1700,9 @@ func refresh() -> void:
 	var show_recruit: bool = not castle and not recruited and not ms.is_keeper(merchant_id)
 	_recruit_holder.visible = show_recruit
 	recruit_button.visible = show_recruit
+	# The empty pad/spacer must not take panel height (castle fit at 1080p): they only exist to seat the recruit button.
+	_recruit_pad.visible = show_recruit
+	_bottom_spacer.visible = show_recruit
 	var recruit_why: String = ms.recruit_reason(merchant_id)
 	RU.update_cost_button(recruit_button, T.t("merchant_join"), str(ms.recruit_cost()), true, recruit_why != "")
 	recruit_button.tooltip_text = T.t(recruit_why, {"n": ms.host_limit()}) if recruit_why != "" else ""

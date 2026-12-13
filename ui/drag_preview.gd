@@ -1,5 +1,5 @@
 extends Control
-## Floating rune while dragging: pops in, tilts with the mouse velocity, casts a soft shadow and shows
+## Floating rune while dragging: tilts with the mouse velocity, casts a soft shadow and shows
 ## what will happen on release ("Socket", "Combine → G3", ...) in a small stone chip.
 
 const S := preload("res://ui/style.gd")
@@ -8,7 +8,6 @@ const UISkin := preload("res://ui/skin.gd")
 
 var game
 var node
-var t := 0.0
 var tilt := 0.0
 var last := Vector2.ZERO
 
@@ -24,14 +23,11 @@ func _ready() -> void:
 
 func _process(_dt: float) -> void:
 	var dt := preload("res://ui/ui_motion.gd").real_delta(self)
-	t += dt
 	var m := get_global_mouse_position()
 	var vx := (m.x - last.x) / maxf(dt, 0.001)
 	last = m
 	tilt = lerpf(tilt, clampf(vx * 0.0006, -0.35, 0.35), clampf(dt * 14.0, 0.0, 1.0))
 	rotation = tilt
-	var pop := 1.0 + 0.18 * exp(-t * 9.0) * sin(t * 22.0) if t > 0.0 else 0.6
-	scale = Vector2.ONE * minf(1.0, 0.6 + t * 5.0) * pop
 	queue_redraw()
 
 

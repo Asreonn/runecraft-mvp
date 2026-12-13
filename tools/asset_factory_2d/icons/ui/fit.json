@@ -1,10 +1,16 @@
 {
   "id": "icon.ui.fit",
   "kind": "icon",
-  "version": "1.0.0",
-  "size": {"w": "@craft.geometry.sigil_canvas", "h": "@craft.geometry.sigil_canvas"},
+  "version": "2.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
   "params": {
-    "tone": {"type": "string", "default": "ink"},
+    "tone": {
+      "type": "string",
+      "default": "ink"
+    },
     "color": {
       "type": "color",
       "default": {
@@ -18,31 +24,69 @@
         ]
       }
     },
-    "scale": {"type": "number", "default": 1}
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
   },
   "layers": [
     {
       "type": "group",
-      "layers": [
-        {
-          "type": "path",
-          "d": "M-8 -3 V-8 H-3 M3 -8 H8 V-3 M8 3 V8 H3 M-3 8 H-8 V3 M-3 0 H3 M0 -3 V3",
-          "fill": "none",
-          "transform": {"scale": "$param.scale"},
-          "stroke": {
-            "color": "$param.color",
-            "width": {"$calc": ["/", "@craft.geometry.sigil_width", "$param.scale"]},
-            "join": "round",
-            "cap": "round"
-          }
-        }
-      ],
       "transform": {
         "translate": [
-          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]},
-          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
         ]
-      }
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M6.00 -17.30 L6.00 -14.90 L10.50 -14.90 L10.50 -12.70 L12.70 -12.70 L12.70 -8.20 L15.10 -8.20 L15.10 -17.30 Z",
+                "M12.70 6.00 L12.70 12.70 L6.00 12.70 L6.00 15.10 L15.10 15.10 L15.10 6.00 Z",
+                "M-2.00 2.00 L-2.00 3.80 L-0.20 3.80 L-0.20 -0.20 L3.80 -0.20 L3.80 -2.00 L2.00 -2.00 L2.00 -4.20 L-0.20 -4.20 L-0.20 -6.00 L-2.00 -6.00 L-2.00 -2.00 L-6.00 -2.00 L-6.00 -0.20 L-4.20 -0.20 L-4.20 2.00 Z",
+                "M-12.70 12.70 L-12.70 10.50 L-14.90 10.50 L-14.90 6.00 L-17.30 6.00 L-17.30 15.10 L-8.20 15.10 L-8.20 12.70 Z",
+                "M-17.30 -17.30 L-17.30 -8.20 L-14.90 -8.20 L-14.90 -14.90 L-8.20 -14.90 L-8.20 -17.30 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M15.10 -17.30 L15.10 -8.20 L12.70 -8.20 L12.70 -6.00 L17.30 -6.00 L17.30 -17.30 Z",
+                "M6.00 -12.70 L10.50 -12.70 L10.50 -14.90 L6.00 -14.90 Z",
+                "M17.30 6.00 L15.10 6.00 L15.10 15.10 L6.00 15.10 L6.00 17.30 L17.30 17.30 Z",
+                "M-4.20 2.00 L-4.20 -0.20 L-6.00 -0.20 L-6.00 2.00 Z",
+                "M-2.00 6.00 L2.00 6.00 L2.00 2.00 L6.00 2.00 L6.00 -2.00 L3.80 -2.00 L3.80 -0.20 L-0.20 -0.20 L-0.20 3.80 L-2.00 3.80 Z",
+                "M2.00 -6.00 L-0.20 -6.00 L-0.20 -4.20 L2.00 -4.20 Z",
+                "M-6.00 17.30 L-6.00 12.70 L-8.20 12.70 L-8.20 15.10 L-17.30 15.10 L-17.30 17.30 Z",
+                "M-12.70 6.00 L-14.90 6.00 L-14.90 10.50 L-12.70 10.50 Z",
+                "M-8.20 -17.30 L-8.20 -14.90 L-14.90 -14.90 L-14.90 -8.20 L-17.30 -8.20 L-17.30 -6.00 L-12.70 -6.00 L-12.70 -12.70 L-6.00 -12.70 L-6.00 -17.30 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
     }
   ]
 }

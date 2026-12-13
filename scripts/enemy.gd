@@ -6,7 +6,10 @@ const V3Gate := preload("res://scripts/v3_terrain.gd")
 const Tokens := preload("res://ui/tokens.gd")
 const SHIELD_BAR_SHADER := preload("res://shaders/vfx/shield_bar.gdshader")
 const GLB := preload("res://scripts/glb.gd")
+const Art := preload("res://scripts/enemy_art.gd")
+const Rig := preload("res://scripts/vfx/enemy_rig.gd")
 const EnemyBatch := preload("res://scripts/vfx/enemy_batch.gd")
+const Fp := preload("res://scripts/world/footprints.gd")
 
 ## View-only enemy size (user 2026-11-07: enemies read too small next to towers/runes). Scales the model and its
 ## HP/shield bars together; simulation, lanes, collision, range and targeting never read it.
@@ -203,6 +206,18 @@ var _mats: Array = []
 var _mats_unique := false
 var _tint_str := ""
 var _asset := ""
+var _source_asset := ""
+var art_variant := 0
+var art_phase := 1
+var _rig: Rig
+var _node_rig: Rig
+var _clip: StringName = &"spawn"
+var _clip_time := 0.0
+var _rolling := false
+var _stride_phase := 0.0
+var _outside_view := false
+var _sampled_pose: Array = []
+var _limb_slots: Array[EnemyBatch.Slot] = []
 var _model_pose := Transform3D.IDENTITY
 var _contact_pose := Transform3D.IDENTITY
 var _batched_root_pose := Transform3D.IDENTITY
@@ -210,6 +225,8 @@ var _batch: EnemyBatch
 var _batch_group: EnemyBatch.Group
 var _body_slot: EnemyBatch.Slot
 var _contact_slot: EnemyBatch.Slot
+var _fp_slot := EnemyBatch.Slot.new()      # pre-rendered sun shadow quad in the batch (scripts/world/footprints.gd)
+var _fp_node: Node3D                       # the same quad as a node, for unbatched or dying enemies
 var _skin_visual := false
 var _last_hp_w := -1.0
 var _last_sh_w := -1.0
@@ -296,7 +313,7 @@ static func _model_metrics(asset: String, base_scale: Vector3, existing: Node3D 
 static func metrics_for(type: String, spec: Dictionary = {}) -> Dictionary:
 	var types: Dictionary = get_types(spec) if not spec.is_empty() else TYPES
 	var t: Dictionary = types.get(type, DEFAULT_TYPES.normal)
-	return _model_metrics(str(t.glb), _model_scale(t))
+	return _model_metrics(Art.resolve(str(t.glb)), _model_scale(t))
 
 
 static func bounds_of(e) -> Vector2:
@@ -412,40 +429,125 @@ func setup(id: int, type: String, hp_base: float, curve: Curve3D, spec: Dictiona
 	display_name_key = str(appearance.get("name_key", ""))
 	support_next_at = -1.0
 	path = curve
-	_asset = str(appearance.get("glb", t.glb))
+	_source_asset = str(appearance.get("glb", t.glb))
+	art_variant = int(appearance.get("variant", 0))
+	_asset = Art.resolve(_source_asset, art_variant)
 	_tint_str = str(t.tint) if t.has("tint") else ""
 	_model_base_scale = _model_scale(t)
 	_model_pose = Transform3D(Basis.from_scale(_model_base_scale), Vector3.ZERO)
+	_load_visual(batch)
+	_make_bar()
+	# Golden-angle phase distribution: nearby enemies never bob in lockstep (any 7 consecutive ids >= 0.38 rad apart).
+	bob = fposmod(float(id) * 2.39996323, TAU)
+	idle_phase = fposmod(float(id) * 1.61803399, TAU)
+	_stride_phase = bob / TAU
+
+
+func portrait_id() -> String:
+	return Art.portrait(kind, _source_asset)
+
+
+func _load_visual(batch: EnemyBatch) -> void:
 	if batch != null:
 		_init_contact_shadow()
 		_batch_group = batch.group_for("%s|%s|%s" % [kind, _asset, _tint_str],
-			_new_model, _shadow_mesh, _shadow_mat)
+			_new_model, _shadow_mesh, _shadow_mat, _asset if Fp.has(_asset) else "")
 	if _batch_group != null:
 		_batch = batch
-		_body_slot = EnemyBatch.Slot.new()
+		_rig = _batch_group.rig
+		for limb in _batch_group.limbs:
+			_limb_slots.append(EnemyBatch.Slot.new())
+		_body_slot = _limb_slots[0]
 		_contact_slot = EnemyBatch.Slot.new()
 		set_notify_transform(true)
 	else:
 		_take_node_model()
-	var metrics := _model_metrics(_asset, _model_base_scale, model)
+		_rig = _node_rig
+		_add_fp_node()
+	var metrics := _model_metrics(_asset, _model_base_scale, null if _rig.player != null else model)
 	if not metrics.is_empty():
 		model_bounds = metrics.bounds
 		model_size = metrics.size
 		model_radius = float(metrics.radius_3d)
 	else:
-		var fallback_h := (0.54 if type == "boss" else 0.30) * VIEW_SCALE
+		var fallback_h := (0.54 if kind == "boss" else 0.30) * VIEW_SCALE
 		model_bounds = Vector2(0.0, fallback_h)
 		model_size = Vector3(fallback_h * 0.75, fallback_h, fallback_h * 0.75)
 		model_radius = 0.5 * model_size.length()
-	_anim_cfg = ANIM.get(type, ANIM.normal)
+	_anim_cfg = ANIM.get(kind, ANIM.normal)
 	_contact_pose = Transform3D(Basis.from_scale(Vector3(maxf(0.24, model_size.x * 1.5), 1.0,
 		maxf(0.24, model_size.z * 1.5))), Vector3(0.0, 0.012, 0.0))
 	if _batch_group == null:
 		_add_contact_shadow()
-	_make_bar()
-	# Golden-angle phase distribution: nearby enemies never bob in lockstep (any 7 consecutive ids >= 0.38 rad apart).
-	bob = fposmod(float(id) * 2.39996323, TAU)
-	idle_phase = fposmod(float(id) * 1.61803399, TAU)
+
+
+func _update_phase() -> void:
+	var next := 3 if hp <= max_hp * 0.33 else (2 if hp <= max_hp * 0.66 else 1)
+	if next <= art_phase or hp <= 0.0 or not _asset.ends_with("_p%d.glb" % art_phase):
+		return
+	var path := Art.resolve(_source_asset, 0, next)
+	if path == _asset:
+		return
+	if GLB.Duet.binding(path).is_empty() and not GLB.Assets.exists("res://assets/" + path):
+		art_phase = next               # no such phase model: keep the current body, do not retry every frame
+		return
+	_remove_batch_slots()
+	_limb_slots.clear()
+	_sampled_pose = []
+	if model != null:
+		model.free()
+		model = null
+		_node_rig = null
+		remove_meta("st_skin_meshes")
+		_mats = []
+		_mats_unique = false
+		_emissive_on = false
+	if contact_shadow != null:
+		contact_shadow.free()
+		contact_shadow = null
+	art_phase = next
+	_asset = path
+	_load_visual(_batch)
+	if _skin_visual:
+		_take_node_model()
+	bar_home = model_bounds.y + 0.10
+	for bar in [hp_bar, hp_back, shield_bar]:
+		if bar != null:
+			bar.position.y = bar_home
+	play_clip(&"roar")
+
+
+func play_clip(clip: StringName) -> void:
+	if _rig != null and _rig.duration(clip) > 0.0:
+		_clip = clip
+		_clip_time = 0.0
+
+
+func _advance_clip(now: float, dt: float, speed: float) -> void:
+	if now < frozen_until or now < stun_until:
+		return
+	var rolling := st.has("haste|first_hit") and _rig.duration(&"roll") > 0.0
+	if rolling != _rolling:
+		_rolling = rolling
+		play_clip(&"curl" if rolling else &"uncurl")
+	elif flash > _prev_flash + 0.02 and not rolling and _clip not in [&"spawn", &"cast", &"roar", &"uncurl"]:
+		play_clip(&"hit")
+	var moving := speed > 0.02
+	var loop: StringName = &"roll" if rolling else (&"walk" if moving else &"idle")
+	var looping := _clip in [&"walk", &"idle", &"roll"]
+	# Continue the gait clock during a one-shot, so a hit does not restart every
+	# walk at the same footfall. Frozen and stunned poses retain their phase.
+	var length := maxf(_rig.duration(loop), 0.001)
+	_stride_phase = fposmod(_stride_phase + dt * (clampf(speed, 0.25, 2.0) if moving else 1.0) / length, 1.0)
+	_clip_time += dt
+	if looping or _clip_time >= _rig.duration(_clip):
+		_clip = loop
+		_clip_time = _stride_phase * length
+
+
+func _pose_node() -> void:
+	if _node_rig != null:
+		_node_rig.pose(_clip, floorf(_clip_time * Rig.FPS) / Rig.FPS)
 
 
 ## 6 Dec perf (user's play logs: ~1 frame of 60–160 ms per second in waves; tools/hitch_probe.gd): toggling
@@ -473,6 +575,11 @@ static func prime_model(node: Node) -> void:
 
 func _new_model() -> Node3D:
 	var node := GLB.instance(_asset)
+	if Fp.has(_asset):
+		# The pre-rendered footprint (batch slot or _fp_node) is this model's sun shadow; no per-limb planar copies.
+		for planar in node.find_children("PlanarShadow", "", true, false):
+			planar.get_parent().remove_child(planar)
+			planar.free()
 	prime_model(node)
 	if _tint_str != "":
 		var tint_col := Color(_tint_str)
@@ -496,7 +603,7 @@ func _take_node_model() -> void:
 	if model != null:
 		return
 	if _batch_group != null:
-		_batch_group.body.remove(_body_slot)
+		_remove_body()
 		model = _batch.take_model(_batch_group, _new_model, self, _model_pose)
 		_mats = model.get_meta("enemy_emission_materials", [])
 		_mats_unique = not _mats.is_empty()
@@ -504,6 +611,15 @@ func _take_node_model() -> void:
 		model = _new_model()
 		model.transform = _model_pose
 		add_child(model)
+	if not model.has_meta("enemy_rig"):
+		model.set_meta("enemy_rig", Rig.new(model))
+	_node_rig = model.get_meta("enemy_rig")
+	_pose_node()
+
+
+func _remove_body() -> void:
+	for i in _limb_slots.size():
+		_batch_group.limbs[i].remove(_limb_slots[i])
 
 
 func _release_node_model() -> void:
@@ -513,6 +629,7 @@ func _release_node_model() -> void:
 	remove_meta("st_skin_meshes")
 	_batch.put_model(_batch_group, model)
 	model = null
+	_node_rig = null
 	_mats = []
 	_mats_unique = false
 
@@ -537,16 +654,49 @@ func _sync_batch() -> void:
 		return
 	var root_pose := global_transform
 	if model == null:
-		_batch_group.body.write(_body_slot, root_pose * _model_pose * _batch_group.part_pose)
+		var transform_base := root_pose * _model_pose
+		# Keep the last pose when outside the camera. A paused camera can
+		# still pan back without another simulation step.
+		if not _outside_view or _sampled_pose.is_empty():
+			_sampled_pose = _rig.sample(_clip, _clip_time)
+		var poses := _sampled_pose
+		for i in _limb_slots.size():
+			_batch_group.limbs[i].write(_limb_slots[i], transform_base * poses[i])
 	if _contact_slot.index < 0 or _batched_root_pose != root_pose:
 		_batch_group.contact.write(_contact_slot, root_pose * _contact_pose)
 		_batched_root_pose = root_pose
+		if _batch_group.footprint != null:
+			var model_xf := root_pose * _model_pose
+			var b := Fp.yaw_bucket(model_xf.basis, Fp.yaws(_batch_group.fp_key))
+			if b < 0:
+				_batch_group.footprint.remove(_fp_slot)
+			else:
+				var lift := 0.004 / maxf(model_xf.basis.y.length(), 0.0001)
+				_batch_group.footprint.write(_fp_slot, model_xf * Fp.quad_local(_batch_group.fp_key, b, lift),
+					Fp.uv_rect(_batch_group.fp_key, b))
 
 
 func _remove_batch_slots() -> void:
 	if _batch_group != null:
-		_batch_group.body.remove(_body_slot)
+		_remove_body()
 		_batch_group.contact.remove(_contact_slot)
+		if _batch_group.footprint != null:
+			_batch_group.footprint.remove(_fp_slot)
+
+
+## Footprint shadow as a node (unbatched enemies, and the death animation after the batch slots are gone).
+func _add_fp_node() -> void:
+	if _fp_node != null:
+		_fp_node.free()
+		_fp_node = null
+	if not Fp.has(_asset):
+		return
+	var sh := Fp.Shadow.new()
+	sh.name = "FootprintShadow"
+	sh.key = _asset
+	sh.transform = _model_pose
+	add_child(sh)
+	_fp_node = sh
 
 
 func _notification(what: int) -> void:
@@ -572,6 +722,8 @@ func _ensure_unique_mats() -> void:
 			if src is BaseMaterial3D:
 				var mat := (src as BaseMaterial3D).duplicate() as BaseMaterial3D
 				m.set_surface_override_material(si, mat)
+				mat.set_meta("base_glow", mat.emission)
+				mat.set_meta("base_energy", mat.emission_energy_multiplier)
 				_mats.append(mat)
 	if _batch_group != null:
 		model.set_meta("enemy_emission_materials", _mats)
@@ -793,10 +945,23 @@ func refresh_visual(now: float, dt: float, sf_override: float = -1.0) -> void:
 	var d := ahead - p
 	if d.length_squared() > 0.0001:
 		rotation.y = atan2(-d.z, d.x)
-	if not visible or not _on_screen(p):
+	if kind == "boss":
+		_update_phase()
+	var authored := _rig != null and _rig.player != null
+	var was_spawning := _clip == &"spawn"
+	if authored:
+		_advance_clip(now, dt, (sf_override if sf_override >= 0.0 else speed_factor(now)) * base_speed)
+	_outside_view = visible and not _on_screen(p)
+	if not visible or _outside_view:
+		if not visible:
+			_remove_batch_slots()
+		elif authored and was_spawning and _clip != &"spawn":
+			_sampled_pose = []
+			_pose_node()
+			_sync_batch()
 		# fogged or off screen (3 Dec CPU pass): keep the walk phases running so nothing pops when it comes into view,
 		# skip the model transforms / bars / tint nobody can see
-		if _asset != "" and now >= frozen_until:
+		if not authored and _asset != "" and now >= frozen_until:
 			var sf0 := 0.0 if now < stun_until else (sf_override if sf_override >= 0.0 else speed_factor(now))
 			if clampf(sf0 * base_speed, 0.0, 1.5) > 0.02 and now >= stun_until:
 				bob = fmod(bob + dt * float(_anim_cfg.freq) * clampf(sf0 * base_speed, 0.25, 2.0), TAU * 1000.0)
@@ -813,7 +978,9 @@ func refresh_visual(now: float, dt: float, sf_override: float = -1.0) -> void:
 		_flinch = 1.0
 	if _flinch > 0.0:
 		_flinch = maxf(0.0, _flinch - dt * 7.14)      # 0.14 s recoil decay
-	if _asset != "":
+	if authored:
+		_pose_node()
+	elif _asset != "":
 		var frozen := now < frozen_until
 		var stunned := now < stun_until
 		var sf := 0.0 if (frozen or stunned) else (sf_override if sf_override >= 0.0 else speed_factor(now))
@@ -914,8 +1081,8 @@ func refresh_visual(now: float, dt: float, sf_override: float = -1.0) -> void:
 			_ensure_unique_mats()
 		for m in _mats:
 			var sm := m as BaseMaterial3D
-			sm.emission = tint if want_emissive else Color.BLACK       # emission stays enabled (prime_material)
-			sm.emission_energy_multiplier = energy if want_emissive else 0.0
+			sm.emission = tint if want_emissive else sm.get_meta("base_glow")
+			sm.emission_energy_multiplier = energy if want_emissive else sm.get_meta("base_energy")
 		_emissive_on = want_emissive
 		if not want_emissive:
 			_release_node_model()
@@ -1007,7 +1174,20 @@ func play_death() -> void:
 	_take_node_model()
 	if contact_shadow == null:
 		_add_contact_shadow()
+	if _fp_node == null:
+		_add_fp_node()
 	_ensure_unique_mats()
+	if _node_rig.duration(&"death") > 0.0:
+		for m in _mats:
+			m.emission = m.get_meta("base_glow")
+			m.emission_energy_multiplier = m.get_meta("base_energy")
+		var death := create_tween()
+		if kind == "portal" and _node_rig.duration(&"cast") > 0.0:
+			death.tween_method(func(v: float): _node_rig.pose(&"cast", v), 0.0, _node_rig.duration(&"cast"), _node_rig.duration(&"cast"))
+		var end := _node_rig.duration(&"death")
+		death.tween_method(func(v: float): _node_rig.pose(&"death", v), 0.0, end, end)
+		death.tween_callback(_finish_death)
+		return
 	var style := str(_anim_cfg.get("death", "tip"))
 	var tip_dir := -1.0 if eid % 2 == 0 else 1.0
 	var h := model_bounds.y
@@ -1086,8 +1266,14 @@ func _finish_death() -> void:
 			var sm := m as BaseMaterial3D
 			sm.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 			sm.albedo_color.a = 1.0
-			sm.emission = Color.BLACK
-			sm.emission_energy_multiplier = 0.0
+			sm.emission = sm.get_meta("base_glow")
+			sm.emission_energy_multiplier = sm.get_meta("base_energy")
+		# A pooled model must not carry this enemy's status skin to the next taker.
+		for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			if mi.material_overlay is ShaderMaterial:
+				mi.material_overlay = null
+				mi.remove_meta("st_skin_values")
+				mi.set_instance_shader_parameter("st_pulse", 0.0)
 		_batch.put_model(_batch_group, model)
 		model = null
 	queue_free()

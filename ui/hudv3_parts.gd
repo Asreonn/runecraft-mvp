@@ -15,6 +15,8 @@ const CY := 66.0
 const BAND_Y := 28.0
 const BAND_H := 76.0
 
+## 11 Dec (user: keep the hexagon and the octagons, draw them better): the medallion art was redrawn in the factory
+## (one crisp bevelled bezel, a groove for the track 5 px in, no drop shadow, no rivets); the shapes stay.
 const MEDALLION := {
 	"medallion_level": {"r": 38.0, "sides": 6, "rot": -90.0},
 	"medallion_wave": {"r": 44.0, "sides": 8, "rot": -67.5},
@@ -63,15 +65,142 @@ static func key(rect: Rect2, text := "", icon_name := "", tint := "color.bone.50
 
 static func set_active(b: Button, on: bool) -> void:
 	var faces := {"normal": "default", "hover": "hover", "pressed": "pressed", "hover_pressed": "pressed", "disabled": "default", "focus": "default"}
+	var seg := b.has_meta("hudv3_seg")
+	var part := "hudv3.speed_seg" if seg else "hudv3.key"
 	for state in faces:
-		b.add_theme_stylebox_override(state, Kit.box("hudv3.key", "active" if on else faces[state]))
-	var col := Tokens.color("color.ink.800") if on else Tokens.color("color.bone.50")
+		b.add_theme_stylebox_override(state, Kit.box(part, "active" if on else faces[state]))
+	var col := Tokens.color("color.bone.50") if seg else (Tokens.color("color.ink.800") if on else Tokens.color("color.bone.50"))
+	if seg and not on:
+		col = Tokens.color("color.bone.100")
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(c, col)
 	b.add_theme_color_override("icon_normal_color", col)
 	b.add_theme_color_override("icon_hover_color", col)
 	b.add_theme_color_override("icon_pressed_color", col)
 	b.set_meta("hudv3_active", on)
+
+
+## Joined control (11 Dec, user: "1x..5x as one joined control"): one recessed trough (`segment_track`) holding flush
+## segments (`segment`), 2 px of trough between them; `set_active` lights the chosen one with a cyan border light.
+const SEG_W := 52.0
+const SEG_H := 38.0
+const SEG_GAP := 2.0
+const SEG_PAD := 3.0
+
+
+static func segment_track(node_name: String, pos: Vector2, count: int) -> Panel:
+	var p := Panel.new()
+	p.name = node_name
+	p.position = pos
+	p.size = segment_track_size(count)
+	p.add_theme_stylebox_override("panel", Kit.box("hudv3.speed_track"))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
+
+
+static func segment_track_size(count: int) -> Vector2:
+	return Vector2(SEG_PAD * 2.0 + count * SEG_W + maxi(0, count - 1) * SEG_GAP, SEG_H + SEG_PAD * 2.0)
+
+
+## Tempo rail (11 Dec, duet polish round 9, user: "1x–5x much more distinct and polished"): a lit groove with one
+## faceted stop per speed and a cut cyan gem riding on the chosen stop. The groove is lit from the first stop to the
+## gem, so the tempo reads as a distance, not as one more row of keys. Stops are Buttons (hover / pressed faces);
+## the gem and its number are decoration over the active stop (mouse ignored, the stop under it still clicks).
+const RAIL_GAP := 62.0
+const RAIL_STOP := 38.0
+const RAIL_KNOB := 52.0
+const RAIL_GROOVE_H := 16.0
+
+
+static func tempo_rail(node_name: String, labels: Array) -> Control:
+	var rail := Control.new()
+	rail.name = node_name
+	rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var groove := Panel.new()
+	groove.name = "Groove"
+	groove.add_theme_stylebox_override("panel", Kit.box("hudv3.speed_groove"))
+	groove.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rail.add_child(groove)
+	var lit := Panel.new()
+	lit.name = "GrooveLit"
+	lit.add_theme_stylebox_override("panel", Kit.box("hudv3.speed_groove", "lit"))
+	lit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rail.add_child(lit)
+	for i in labels.size():
+		var b := Button.new()
+		b.name = "Stop%d" % i
+		b.text = str(labels[i])
+		b.focus_mode = Control.FOCUS_NONE
+		b.size = Vector2(RAIL_STOP, RAIL_STOP)
+		b.add_theme_font_override("font", Tokens.font("batch_d.type.number"))
+		b.add_theme_font_size_override("font_size", 13)
+		set_stop(b, false)
+		rail.add_child(b)
+	var knob := TextureRect.new()
+	knob.name = "Knob"
+	knob.texture = Kit.tex("hudv3.speed_knob")
+	knob.size = Vector2(RAIL_KNOB, RAIL_KNOB)
+	knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rail.add_child(knob)
+	var num := Label.new()
+	num.name = "KnobLabel"
+	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	num.size = Vector2(RAIL_KNOB, RAIL_KNOB)
+	num.add_theme_font_override("font", Tokens.font("batch_d.type.number"))
+	num.add_theme_font_size_override("font_size", 17)
+	num.add_theme_color_override("font_color", Tokens.color("color.ink.900"))
+	num.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	knob.add_child(num)
+	return rail
+
+
+## passed = a stop the groove light already runs through (left of the gem).
+static func set_stop(b: Button, passed: bool) -> void:
+	var faces := {"normal": "passed" if passed else "default", "hover": "hover", "pressed": "pressed",
+		"hover_pressed": "pressed", "disabled": "default", "focus": "default"}
+	for state in faces:
+		b.add_theme_stylebox_override(state, Kit.box("hudv3.speed_stop", faces[state]))
+	for c in ["font_color", "font_focus_color"]:
+		b.add_theme_color_override(c, Tokens.color("color.bone.100"))
+	for c in ["font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(c, Tokens.color("color.bone.50"))
+
+
+## Lays out the visible stops (n) and moves the gem onto `active`; returns the rail's size.
+static func layout_tempo_rail(rail: Control, stops: Array, active: int) -> Vector2:
+	var shown: Array = stops.filter(func(b): return b.visible)
+	var n := shown.size()
+	var y := RAIL_KNOB * 0.5
+	var x0 := RAIL_KNOB * 0.5
+	for i in n:
+		var b: Button = shown[i]
+		b.position = Vector2(roundf(x0 + i * RAIL_GAP - RAIL_STOP * 0.5), roundf(y - RAIL_STOP * 0.5))
+		set_stop(b, i < active)
+		b.modulate.a = 0.0 if i == active else 1.0     # the gem covers it; the button still takes the click
+	var span := maxf(0.0, (n - 1) * RAIL_GAP)
+	var groove: Panel = rail.get_node("Groove")
+	groove.position = Vector2(roundf(x0 - 4.0), roundf(y - RAIL_GROOVE_H * 0.5))
+	groove.size = Vector2(span + 8.0, RAIL_GROOVE_H)
+	var lit: Panel = rail.get_node("GrooveLit")
+	lit.visible = active > 0
+	lit.position = groove.position
+	lit.size = Vector2(active * RAIL_GAP + 8.0, RAIL_GROOVE_H)
+	var knob: TextureRect = rail.get_node("Knob")
+	var a := clampi(active, 0, maxi(0, n - 1))
+	knob.position = Vector2(roundf(x0 + a * RAIL_GAP - RAIL_KNOB * 0.5), 0.0)
+	if n > 0:
+		(knob.get_node("KnobLabel") as Label).text = (shown[a] as Button).text
+	rail.size = Vector2(span + RAIL_KNOB, RAIL_KNOB)
+	return rail.size
+
+
+static func segment(index: int, text: String, icon_name := "") -> Button:
+	var b := key(Rect2(SEG_PAD + index * (SEG_W + SEG_GAP), SEG_PAD, SEG_W, SEG_H), text, icon_name)
+	b.set_meta("hudv3_seg", true)
+	b.add_theme_font_size_override("font_size", 17)
+	set_active(b, false)
+	return b
 
 
 static func medallion(id: String, center: Vector2) -> TextureRect:
@@ -181,8 +310,8 @@ static func set_button_kind(b: Button, kind: String) -> void:
 	b.set_meta("hudv3_button", kind)
 
 
-## Dress a modal body (concept "slab + channel + keystones"): small cyan studs on the four corners, the cyan
-## rune channel along the top edge (factory strip, tiled), cyan pips on the side midpoints. Everything is anchored,
+## Dress a modal body: the engraved title rule along the top edge (factory strip, tiled; 11 Dec: the corner studs
+## and side pips are gone). Everything is anchored,
 ## so it follows the panel when it resizes. `channel_inset_right` keeps the channel clear of a close key.
 ## A panel that clips its contents (clip_contents) gets the dress as a sibling that follows its rect instead, so the
 ## keystones that straddle the corners are never cut.
@@ -239,25 +368,8 @@ static func dress(panel: Control, channel := true, channel_inset_right := 0.0) -
 				ch.offset_left = 0.0; ch.offset_right = -24.0 - channel_inset_right
 			root.add_child(ch)
 		panel.set_meta("v3_dress_root", root)
-	for c in [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]:
-		var k := TextureRect.new()
-		k.name = "Keystone"
-		k.texture = Kit.tex("hudv3.keystone", "stud")      # small cyan corner stud on the frame (30 Nov)
-		k.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		k.anchor_left = c.x; k.anchor_right = c.x; k.anchor_top = c.y; k.anchor_bottom = c.y
-		var ox := 6.0 if c.x == 0.0 else -34.0
-		var oy := 6.0 if c.y == 0.0 else -34.0
-		k.offset_left = ox; k.offset_right = ox + 28.0; k.offset_top = oy; k.offset_bottom = oy + 28.0
-		root.add_child(k)
-	for side in [0.0, 1.0]:
-		var p := TextureRect.new()
-		p.name = "Pip"
-		p.texture = Kit.tex("hudv3.keystone", "pip")
-		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		p.anchor_left = side; p.anchor_right = side; p.anchor_top = 0.5; p.anchor_bottom = 0.5
-		var x := 4.0 if side == 0.0 else -14.0
-		p.offset_left = x; p.offset_right = x + 28.0; p.offset_top = -7.0; p.offset_bottom = 21.0
-		root.add_child(p)
+	# 11 Dec (user: the border decorations look bad): no stuck-on corner studs or side pips; the frame's own
+	# 45-degree corners are the ornament.
 
 
 ## The HUD v3 granite body (30 Nov: the user likes the textured stone everywhere, only softer / less dense) as a
@@ -284,6 +396,11 @@ static func set_title_gap(panel: Control, gap: float) -> void:
 ## The in-panel title (30 Nov: the stone plate read cheap and too big): Eczar 22 in bone — or the tone colour — sitting
 ## in the top channel's gap. 36 px tall, hugging its text.
 const TITLE_H := 36.0
+## Claude round 5, decision 13 (B): ONE common in-frame title geometry — every panel title sits 12 px inside
+## the panel's top edge (no hanging plate crossing the border). `place_title` and the hand-placed banners in
+## structure_decision / relic_reward / run_end all use this inset.
+const TITLE_INSET := 12.0
+const TITLE_CONTENT_TOP := TITLE_INSET + TITLE_H + TITLE_INSET
 
 static func title(text: String, tone := "stone") -> Control:
 	var box := Control.new()
@@ -318,7 +435,7 @@ static func place_title(panel: Control, text: String, tone := "stone") -> Contro
 	var w := t.size.x
 	t.anchor_left = 0.5; t.anchor_right = 0.5; t.anchor_top = 0.0; t.anchor_bottom = 0.0
 	t.offset_left = -roundf(w * 0.5); t.offset_right = t.offset_left + w
-	t.offset_top = -4.0; t.offset_bottom = TITLE_H - 4.0
+	t.offset_top = TITLE_INSET; t.offset_bottom = TITLE_INSET + TITLE_H
 	root.add_child(t)
 	set_title_gap(panel, w + 24.0)
 	return t

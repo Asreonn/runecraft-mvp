@@ -109,7 +109,7 @@ func begin(row: Dictionary) -> void:
 		var name_key := str(actor.display_name_key) if is_instance_valid(actor) else ""
 		title.text = T.t(name_key if not name_key.is_empty() else "enemy_" + id + "_name")
 		role.text = T.t("intro_role_" + id) if T.has("intro_role_" + id) else preload("res://scripts/enemy_info.gd").info(id, hud.game).role
-		portrait.texture = F.tex("render.enemy72", id)
+		portrait.texture = F.tex("render.enemy72", actor.portrait_id() if is_instance_valid(actor) and actor.has_method("portrait_id") else id)
 	elif tower:
 		title.text = Towers.body_name(id)
 		role.text = T.t("intro_role_" + Bodies.role(id))

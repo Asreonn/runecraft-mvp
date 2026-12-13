@@ -1,0 +1,2739 @@
+{
+  "props/biomes/canyon/cyn_bush_scrub_a.glb": {
+    "file": "tiles/duet/canyon/canyon_scrub_a.glb",
+    "mode": "prop",
+    "scale": 0.85333,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_bush_scrub_b.glb": {
+    "file": "tiles/duet/canyon/canyon_scrub_b.glb",
+    "mode": "prop",
+    "scale": 0.4,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_cactus_arms.glb": {
+    "file": "tiles/duet/canyon/canyon_cactus_arms.glb",
+    "mode": "prop",
+    "scale": 0.64,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_cactus_cluster.glb": {
+    "file": "tiles/duet/canyon/canyon_cactus_cluster.glb",
+    "mode": "prop",
+    "scale": 0.84,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_cactus_single.glb": {
+    "file": "tiles/duet/canyon/canyon_cactus_single.glb",
+    "mode": "prop",
+    "scale": 0.48,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_hoodoo_big.glb": {
+    "file": "tiles/duet/canyon/canyon_hoodoo_big.glb",
+    "mode": "prop",
+    "scale": 1.46286,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_hoodoo_small.glb": {
+    "file": "tiles/duet/canyon/canyon_hoodoo_small.glb",
+    "mode": "prop",
+    "scale": 0.96,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_mesa_a.glb": {
+    "file": "tiles/duet/canyon/canyon_mesa_rock_a.glb",
+    "mode": "prop",
+    "scale": 1.00571,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_mesa_b.glb": {
+    "file": "tiles/duet/canyon/canyon_mesa_rock_b.glb",
+    "mode": "prop",
+    "scale": 1.12,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_oasis_reeds.glb": {
+    "file": "tiles/duet/canyon/canyon_oasis_reeds.glb",
+    "mode": "prop",
+    "scale": 0.64,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_rock_arch.glb": {
+    "file": "tiles/duet/canyon/canyon_rock_arch.glb",
+    "mode": "prop",
+    "scale": 0.416,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_slab_a.glb": {
+    "file": "tiles/duet/canyon/canyon_sandstone_slab_a.glb",
+    "mode": "prop",
+    "scale": 0.85333,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_slab_b.glb": {
+    "file": "tiles/duet/canyon/canyon_sandstone_slab_b.glb",
+    "mode": "prop",
+    "scale": 0.576,
+    "turn": 0
+  },
+  "props/biomes/canyon/cyn_stone_pair.glb": {
+    "file": "tiles/duet/canyon/canyon_stone_pair.glb",
+    "mode": "prop",
+    "scale": 0.54857,
+    "turn": 0
+  },
+  "props/biomes/canyon/deco_flower_desert.glb": {
+    "file": "tiles/duet/canyon/canyon_desert_flowers.glb",
+    "mode": "prop",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/biomes/canyon/deco_grass_tiny.glb": {
+    "file": "tiles/duet/canyon/canyon_dry_tuft.glb",
+    "mode": "prop",
+    "scale": 0.48,
+    "turn": 0
+  },
+  "props/biomes/canyon/deco_tree_palm_med.glb": {
+    "file": "tiles/duet/canyon/canyon_palm.glb",
+    "mode": "prop",
+    "scale": 0.64,
+    "turn": 0
+  },
+  "props/biomes/glacier/deco_flower_frost.glb": {
+    "file": "tiles/duet/glacier/glacier_frost_flowers.glb",
+    "mode": "prop",
+    "scale": 0.36571,
+    "turn": 0
+  },
+  "props/biomes/glacier/deco_grass_tiny.glb": {
+    "file": "tiles/duet/glacier/glacier_frosted_tuft.glb",
+    "mode": "prop",
+    "scale": 0.48,
+    "turn": 0
+  },
+  "props/biomes/glacier/deco_log_short.glb": {
+    "file": "tiles/duet/glacier/glacier_frozen_log.glb",
+    "mode": "prop",
+    "scale": 0.64,
+    "turn": 0
+  },
+  "props/biomes/glacier/deco_tree_snow_big.glb": {
+    "file": "tiles/duet/glacier/glacier_snow_pine_big.glb",
+    "mode": "prop",
+    "scale": 0.73846,
+    "turn": 0
+  },
+  "props/biomes/glacier/deco_tree_snow_med.glb": {
+    "file": "tiles/duet/glacier/glacier_snow_pine_medium.glb",
+    "mode": "prop",
+    "scale": 0.768,
+    "turn": 0
+  },
+  "props/biomes/glacier/deco_tree_snow_small.glb": {
+    "file": "tiles/duet/glacier/glacier_snow_pine_small.glb",
+    "mode": "prop",
+    "scale": 0.82286,
+    "turn": 0
+  },
+  "props/biomes/glacier/ice_arch_monolith.glb": {
+    "file": "tiles/duet/glacier/glacier_ice_arch.glb",
+    "mode": "prop",
+    "scale": 0.512,
+    "turn": 0
+  },
+  "props/biomes/glacier/ice_block_a.glb": {
+    "file": "tiles/duet/glacier/glacier_ice_block_a.glb",
+    "mode": "prop",
+    "scale": 1.00571,
+    "turn": 0
+  },
+  "props/biomes/glacier/ice_block_b.glb": {
+    "file": "tiles/duet/glacier/glacier_ice_block_b.glb",
+    "mode": "prop",
+    "scale": 0.56889,
+    "turn": 0
+  },
+  "props/biomes/glacier/ice_crystal_bush.glb": {
+    "file": "tiles/duet/glacier/glacier_ice_crystal_bush.glb",
+    "mode": "prop",
+    "scale": 0.56,
+    "turn": 0
+  },
+  "props/biomes/glacier/ice_drift_a.glb": {
+    "file": "tiles/duet/glacier/glacier_snow_drift.glb",
+    "mode": "prop",
+    "scale": 0.41143,
+    "turn": 0
+  },
+  "props/biomes/glacier/ice_floe_bank.glb": {
+    "file": "tiles/duet/glacier/glacier_ice_floe_bank.glb",
+    "mode": "prop",
+    "scale": 0.35556,
+    "turn": 0
+  },
+  "props/biomes/glacier/ice_glacier_a.glb": {
+    "file": "tiles/duet/glacier/glacier_glacier_chunk_a.glb",
+    "mode": "prop",
+    "scale": 1.08308,
+    "turn": 0
+  },
+  "props/biomes/glacier/ice_glacier_b.glb": {
+    "file": "tiles/duet/glacier/glacier_glacier_chunk_b.glb",
+    "mode": "prop",
+    "scale": 1.344,
+    "turn": 0
+  },
+  "props/biomes/glacier/ice_rock_frost.glb": {
+    "file": "tiles/duet/glacier/glacier_frosted_rock.glb",
+    "mode": "prop",
+    "scale": 0.69818,
+    "turn": 0
+  },
+  "props/biomes/glacier/ice_shard_pair.glb": {
+    "file": "tiles/duet/glacier/glacier_ice_shard_pair.glb",
+    "mode": "prop",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/biomes/glacier/ice_spire_small.glb": {
+    "file": "tiles/duet/glacier/glacier_ice_spire_small.glb",
+    "mode": "prop",
+    "scale": 1.024,
+    "turn": 0
+  },
+  "props/biomes/glacier/ice_spire_tall.glb": {
+    "file": "tiles/duet/glacier/glacier_ice_spire_tall.glb",
+    "mode": "prop",
+    "scale": 0.78222,
+    "turn": 0
+  },
+  "props/biomes/mountain/deco_flower_heather.glb": {
+    "file": "tiles/duet/mountain/mountain_heather.glb",
+    "mode": "prop",
+    "scale": 0.42667,
+    "turn": 0
+  },
+  "props/biomes/mountain/deco_grass_tiny.glb": {
+    "file": "tiles/duet/mountain/mountain_grass_tuft.glb",
+    "mode": "prop",
+    "scale": 0.48,
+    "turn": 0
+  },
+  "props/biomes/mountain/deco_log_short.glb": {
+    "file": "tiles/duet/mountain/mountain_fallen_log.glb",
+    "mode": "prop",
+    "scale": 0.64,
+    "turn": 0
+  },
+  "props/biomes/mountain/deco_tree_pine_big_a.glb": {
+    "file": "tiles/duet/mountain/mountain_pine_big_a.glb",
+    "mode": "prop",
+    "scale": 0.73846,
+    "turn": 0
+  },
+  "props/biomes/mountain/deco_tree_pine_big_b.glb": {
+    "file": "tiles/duet/mountain/mountain_pine_big_b.glb",
+    "mode": "prop",
+    "scale": 0.90667,
+    "turn": 0
+  },
+  "props/biomes/mountain/deco_tree_pine_med_a.glb": {
+    "file": "tiles/duet/mountain/mountain_pine_medium_a.glb",
+    "mode": "prop",
+    "scale": 0.704,
+    "turn": 0
+  },
+  "props/biomes/mountain/deco_tree_pine_med_b.glb": {
+    "file": "tiles/duet/mountain/mountain_pine_medium_b.glb",
+    "mode": "prop",
+    "scale": 0.92444,
+    "turn": 0
+  },
+  "props/biomes/mountain/deco_tree_pine_small_a.glb": {
+    "file": "tiles/duet/mountain/mountain_pine_small_a.glb",
+    "mode": "prop",
+    "scale": 0.73143,
+    "turn": 0
+  },
+  "props/biomes/mountain/deco_tree_pine_small_b.glb": {
+    "file": "tiles/duet/mountain/mountain_pine_small_b.glb",
+    "mode": "prop",
+    "scale": 0.96,
+    "turn": 0
+  },
+  "props/biomes/mountain/mtn_bank_stones.glb": {
+    "file": "tiles/duet/mountain/mountain_bank_stones.glb",
+    "mode": "prop",
+    "scale": 0.29091,
+    "turn": 0
+  },
+  "props/biomes/mountain/mtn_boulder_a.glb": {
+    "file": "tiles/duet/mountain/mountain_boulder_a.glb",
+    "mode": "prop",
+    "scale": 0.69818,
+    "turn": 0
+  },
+  "props/biomes/mountain/mtn_boulder_b.glb": {
+    "file": "tiles/duet/mountain/mountain_boulder_b.glb",
+    "mode": "prop",
+    "scale": 0.64,
+    "turn": 0
+  },
+  "props/biomes/mountain/mtn_bush_juniper_a.glb": {
+    "file": "tiles/duet/mountain/mountain_juniper_a.glb",
+    "mode": "prop",
+    "scale": 0.73143,
+    "turn": 0
+  },
+  "props/biomes/mountain/mtn_bush_juniper_b.glb": {
+    "file": "tiles/duet/mountain/mountain_juniper_b.glb",
+    "mode": "prop",
+    "scale": 0.42667,
+    "turn": 0
+  },
+  "props/biomes/mountain/mtn_cairn.glb": {
+    "file": "tiles/duet/mountain/mountain_cairn.glb",
+    "mode": "prop",
+    "scale": 0.56889,
+    "turn": 0
+  },
+  "props/biomes/mountain/mtn_crag_a.glb": {
+    "file": "tiles/duet/mountain/mountain_crag_a.glb",
+    "mode": "prop",
+    "scale": 0.88,
+    "turn": 0
+  },
+  "props/biomes/mountain/mtn_crag_b.glb": {
+    "file": "tiles/duet/mountain/mountain_crag_b.glb",
+    "mode": "prop",
+    "scale": 0.96,
+    "turn": 0
+  },
+  "props/biomes/mountain/mtn_stone_pair.glb": {
+    "file": "tiles/duet/mountain/mountain_stone_pair.glb",
+    "mode": "prop",
+    "scale": 0.54857,
+    "turn": 0
+  },
+  "props/biomes/volcanic/deco_flower_ember.glb": {
+    "file": "tiles/duet/volcanic/volcanic_ember_flowers.glb",
+    "mode": "prop",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/biomes/volcanic/deco_grass_tiny.glb": {
+    "file": "tiles/duet/volcanic/volcanic_ash_tuft.glb",
+    "mode": "prop",
+    "scale": 0.64,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_ash_mound.glb": {
+    "file": "tiles/duet/volcanic/volcanic_ash_mound.glb",
+    "mode": "prop",
+    "scale": 0.40727,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_basalt_cluster.glb": {
+    "file": "tiles/duet/volcanic/volcanic_basalt_cluster.glb",
+    "mode": "prop",
+    "scale": 1.20889,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_basalt_small.glb": {
+    "file": "tiles/duet/volcanic/volcanic_basalt_small.glb",
+    "mode": "prop",
+    "scale": 1.44,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_basalt_tall.glb": {
+    "file": "tiles/duet/volcanic/volcanic_basalt_cluster_tall.glb",
+    "mode": "prop",
+    "scale": 0.768,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_cinder_a.glb": {
+    "file": "tiles/duet/volcanic/volcanic_cinder_rock_a.glb",
+    "mode": "prop",
+    "scale": 1.00571,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_cinder_b.glb": {
+    "file": "tiles/duet/volcanic/volcanic_cinder_rock_b.glb",
+    "mode": "prop",
+    "scale": 0.56889,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_crag_a.glb": {
+    "file": "tiles/duet/volcanic/volcanic_crag_a.glb",
+    "mode": "prop",
+    "scale": 0.93867,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_crag_b.glb": {
+    "file": "tiles/duet/volcanic/volcanic_crag_b.glb",
+    "mode": "prop",
+    "scale": 1.16364,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_ember_cluster.glb": {
+    "file": "tiles/duet/volcanic/volcanic_ember_cluster.glb",
+    "mode": "prop",
+    "scale": 0.64,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_lava_crystal.glb": {
+    "file": "tiles/duet/volcanic/volcanic_lava_crystal.glb",
+    "mode": "prop",
+    "scale": 0.23273,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_obsidian_spire.glb": {
+    "file": "tiles/duet/volcanic/volcanic_obsidian_spire.glb",
+    "mode": "prop",
+    "scale": 1.2,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_slag_pair.glb": {
+    "file": "tiles/duet/volcanic/volcanic_slag_pair.glb",
+    "mode": "prop",
+    "scale": 0.48,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_snag_med.glb": {
+    "file": "tiles/duet/volcanic/volcanic_snag_medium.glb",
+    "mode": "prop",
+    "scale": 0.58182,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_snag_small.glb": {
+    "file": "tiles/duet/volcanic/volcanic_snag_small.glb",
+    "mode": "prop",
+    "scale": 0.40727,
+    "turn": 0
+  },
+  "props/biomes/volcanic/vol_vent_mound.glb": {
+    "file": "tiles/duet/volcanic/volcanic_steam_vent.glb",
+    "mode": "prop",
+    "scale": 0.704,
+    "turn": 0
+  },
+  "props/chests/chest_artifact_l_full.glb": {
+    "file": "props/duet/chests/chest_artifact_l.glb",
+    "mode": "chest",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "props/chests/chest_artifact_m_full.glb": {
+    "file": "props/duet/chests/chest_artifact_m.glb",
+    "mode": "chest",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "props/chests/chest_artifact_s_full.glb": {
+    "file": "props/duet/chests/chest_artifact_s.glb",
+    "mode": "chest",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "props/chests/chest_mystery_full.glb": {
+    "file": "props/duet/chests/chest_gambler.glb",
+    "mode": "chest",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "props/chests/chest_rune_l_full.glb": {
+    "file": "props/duet/chests/chest_rune_l.glb",
+    "mode": "chest",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "props/chests/chest_rune_m_full.glb": {
+    "file": "props/duet/chests/chest_rune_m.glb",
+    "mode": "chest",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "props/chests/chest_rune_s_full.glb": {
+    "file": "props/duet/chests/chest_rune_s.glb",
+    "mode": "chest",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "props/chests/chest_tower_l_full.glb": {
+    "file": "props/duet/chests/chest_tower_l.glb",
+    "mode": "chest",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "props/chests/chest_tower_m_full.glb": {
+    "file": "props/duet/chests/chest_tower_m.glb",
+    "mode": "chest",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "props/chests/chest_tower_s_full.glb": {
+    "file": "props/duet/chests/chest_tower_s.glb",
+    "mode": "chest",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "props/deco_boulder_large.glb": {
+    "file": "tiles/duet/meadow/meadow_boulder.glb",
+    "mode": "prop",
+    "scale": 0.52364,
+    "turn": 0
+  },
+  "props/deco_bush_block_a.glb": {
+    "file": "tiles/duet/meadow/meadow_bush.glb",
+    "mode": "prop",
+    "scale": 0.85333,
+    "turn": 0
+  },
+  "props/deco_bush_block_b.glb": {
+    "file": "tiles/duet/meadow/meadow_bush_cluster.glb",
+    "mode": "prop",
+    "scale": 0.42667,
+    "turn": 0
+  },
+  "props/deco_bush_block_c.glb": {
+    "file": "tiles/duet/meadow/meadow_bush_stacked.glb",
+    "mode": "prop",
+    "scale": 0.56,
+    "turn": 0
+  },
+  "props/deco_bush_cluster.glb": {
+    "file": "tiles/duet/meadow/meadow_bush_cluster.glb",
+    "mode": "prop",
+    "scale": 0.53333,
+    "turn": 0
+  },
+  "props/deco_bush_single.glb": {
+    "file": "tiles/duet/meadow/meadow_bush.glb",
+    "mode": "prop",
+    "scale": 0.53333,
+    "turn": 0
+  },
+  "props/deco_bush_stack.glb": {
+    "file": "tiles/duet/meadow/meadow_bush_stacked.glb",
+    "mode": "prop",
+    "scale": 0.64,
+    "turn": 0
+  },
+  "props/deco_crate.glb": {
+    "file": "tiles/duet/meadow/meadow_crate.glb",
+    "mode": "prop",
+    "scale": 0.48,
+    "turn": 0
+  },
+  "props/deco_fence.glb": {
+    "file": "tiles/duet/meadow/meadow_fence.glb",
+    "mode": "prop",
+    "scale": 0.37333,
+    "turn": 0
+  },
+  "props/deco_flower_clover_blue.glb": {
+    "file": "tiles/duet/meadow/meadow_clover_blue.glb",
+    "mode": "prop",
+    "scale": 0.36571,
+    "turn": 0
+  },
+  "props/deco_flower_clover_red.glb": {
+    "file": "tiles/duet/meadow/meadow_clover_red.glb",
+    "mode": "prop",
+    "scale": 0.36571,
+    "turn": 0
+  },
+  "props/deco_flower_clover_white.glb": {
+    "file": "tiles/duet/meadow/meadow_clover_white.glb",
+    "mode": "prop",
+    "scale": 0.36571,
+    "turn": 0
+  },
+  "props/deco_flower_pair.glb": {
+    "file": "tiles/duet/meadow/meadow_flower_pair.glb",
+    "mode": "prop",
+    "scale": 0.27429,
+    "turn": 0
+  },
+  "props/deco_flower_single.glb": {
+    "file": "tiles/duet/meadow/meadow_flower.glb",
+    "mode": "prop",
+    "scale": 0.21333,
+    "turn": 0
+  },
+  "props/deco_flower_tiny_white.glb": {
+    "file": "tiles/duet/meadow/meadow_tiny_flowers.glb",
+    "mode": "prop",
+    "scale": 0.16,
+    "turn": 0
+  },
+  "props/deco_flower_tiny_yellow.glb": {
+    "file": "tiles/duet/meadow/meadow_tiny_flowers.glb",
+    "mode": "prop",
+    "scale": 0.16,
+    "turn": 0
+  },
+  "props/deco_grass_cube.glb": {
+    "file": "tiles/duet/meadow/meadow_grass_tuft.glb",
+    "mode": "prop",
+    "scale": 0.48,
+    "turn": 0
+  },
+  "props/deco_grass_tiny.glb": {
+    "file": "tiles/duet/meadow/meadow_grass_tuft.glb",
+    "mode": "prop",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/deco_log_short.glb": {
+    "file": "tiles/duet/meadow/meadow_fallen_log.glb",
+    "mode": "prop",
+    "scale": 0.36571,
+    "turn": 0
+  },
+  "props/deco_reeds.glb": {
+    "file": "tiles/duet/meadow/meadow_reeds.glb",
+    "mode": "prop",
+    "scale": 0.8,
+    "turn": 0
+  },
+  "props/deco_rock_block_a.glb": {
+    "file": "tiles/duet/meadow/meadow_rock_small_a.glb",
+    "mode": "prop",
+    "scale": 1.024,
+    "turn": 0
+  },
+  "props/deco_rock_block_b.glb": {
+    "file": "tiles/duet/meadow/meadow_rock_small_b.glb",
+    "mode": "prop",
+    "scale": 0.768,
+    "turn": 0
+  },
+  "props/deco_rock_block_c.glb": {
+    "file": "tiles/duet/meadow/meadow_rock_small_c.glb",
+    "mode": "prop",
+    "scale": 1.024,
+    "turn": 0
+  },
+  "props/deco_rock_mountain_a.glb": {
+    "file": "tiles/duet/meadow/meadow_boulder.glb",
+    "mode": "prop",
+    "scale": 1.45455,
+    "turn": 0
+  },
+  "props/deco_rock_mountain_b.glb": {
+    "file": "tiles/duet/meadow/meadow_rock_outcrop.glb",
+    "mode": "prop",
+    "scale": 0.84,
+    "turn": 0
+  },
+  "props/deco_rock_outcrop.glb": {
+    "file": "tiles/duet/meadow/meadow_rock_outcrop.glb",
+    "mode": "prop",
+    "scale": 0.44,
+    "turn": 0
+  },
+  "props/deco_stone_cube.glb": {
+    "file": "tiles/duet/meadow/meadow_stone_cube.glb",
+    "mode": "prop",
+    "scale": 0.85333,
+    "turn": 0
+  },
+  "props/deco_stone_pair.glb": {
+    "file": "tiles/duet/meadow/meadow_stone_pair.glb",
+    "mode": "prop",
+    "scale": 0.64,
+    "turn": 0
+  },
+  "props/deco_tree_box_big.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_big.glb",
+    "mode": "prop",
+    "scale": 0.87579,
+    "turn": 0
+  },
+  "props/deco_tree_box_big_cool.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_big_cool.glb",
+    "mode": "prop",
+    "scale": 0.832,
+    "turn": 0
+  },
+  "props/deco_tree_box_big_warm.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_big_autumn.glb",
+    "mode": "prop",
+    "scale": 0.92444,
+    "turn": 0
+  },
+  "props/deco_tree_box_side.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_lean.glb",
+    "mode": "prop",
+    "scale": 0.768,
+    "turn": 0
+  },
+  "props/deco_tree_box_side_cool.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_lean_cool.glb",
+    "mode": "prop",
+    "scale": 0.768,
+    "turn": 0
+  },
+  "props/deco_tree_box_side_warm.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_lean_autumn.glb",
+    "mode": "prop",
+    "scale": 0.82286,
+    "turn": 0
+  },
+  "props/deco_tree_box_small.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_small.glb",
+    "mode": "prop",
+    "scale": 0.69818,
+    "turn": 0
+  },
+  "props/deco_tree_box_small_cool.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_small_cool.glb",
+    "mode": "prop",
+    "scale": 0.69818,
+    "turn": 0
+  },
+  "props/deco_tree_box_small_warm.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_small_autumn.glb",
+    "mode": "prop",
+    "scale": 0.69818,
+    "turn": 0
+  },
+  "props/deco_tree_box_tall.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_tall.glb",
+    "mode": "prop",
+    "scale": 0.59077,
+    "turn": 0
+  },
+  "props/deco_tree_box_tall_cool.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_tall_cool.glb",
+    "mode": "prop",
+    "scale": 0.59077,
+    "turn": 0
+  },
+  "props/deco_tree_box_tall_warm.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_tall_autumn.glb",
+    "mode": "prop",
+    "scale": 0.59077,
+    "turn": 0
+  },
+  "props/deco_tree_cubes_a.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_round.glb",
+    "mode": "prop",
+    "scale": 0.93538,
+    "turn": 0
+  },
+  "props/deco_tree_cubes_a_cool.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_round_cool.glb",
+    "mode": "prop",
+    "scale": 0.93538,
+    "turn": 0
+  },
+  "props/deco_tree_cubes_a_warm.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_round_autumn.glb",
+    "mode": "prop",
+    "scale": 0.93538,
+    "turn": 0
+  },
+  "props/deco_tree_cubes_b.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_tall.glb",
+    "mode": "prop",
+    "scale": 0.83692,
+    "turn": 0
+  },
+  "props/deco_tree_cubes_b_cool.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_tall_cool.glb",
+    "mode": "prop",
+    "scale": 0.83692,
+    "turn": 0
+  },
+  "props/deco_tree_cubes_b_warm.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_tall_autumn.glb",
+    "mode": "prop",
+    "scale": 0.83692,
+    "turn": 0
+  },
+  "props/deco_tree_cubes_c.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_small.glb",
+    "mode": "prop",
+    "scale": 1.04727,
+    "turn": 0
+  },
+  "props/deco_tree_cubes_c_cool.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_small_cool.glb",
+    "mode": "prop",
+    "scale": 1.04727,
+    "turn": 0
+  },
+  "props/deco_tree_cubes_c_warm.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_small_autumn.glb",
+    "mode": "prop",
+    "scale": 1.04727,
+    "turn": 0
+  },
+  "props/deco_tree_round.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_round.glb",
+    "mode": "prop",
+    "scale": 0.88615,
+    "turn": 0
+  },
+  "props/deco_tree_round_cool.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_round_cool.glb",
+    "mode": "prop",
+    "scale": 0.88615,
+    "turn": 0
+  },
+  "props/deco_tree_round_warm.glb": {
+    "file": "tiles/duet/meadow/meadow_tree_round_autumn.glb",
+    "mode": "prop",
+    "scale": 0.88615,
+    "turn": 0
+  },
+  "props/deco_wood_marker.glb": {
+    "file": "tiles/duet/meadow/meadow_trail_marker.glb",
+    "mode": "prop",
+    "scale": 0.35556,
+    "turn": 0
+  },
+  "props/v2/altar2.glb": {
+    "file": "props/duet/structures/altar2.glb",
+    "mode": "structure",
+    "scale": 0.896,
+    "turn": 1
+  },
+  "props/v2/camp4_banner.glb": {
+    "file": "props/duet/structures/camp_banner.glb",
+    "mode": "structure",
+    "scale": 0.28,
+    "turn": 1
+  },
+  "props/v2/camp4_barricade.glb": {
+    "file": "props/duet/structures/camp_barricade.glb",
+    "mode": "structure",
+    "scale": 0.36,
+    "turn": 1
+  },
+  "props/v2/camp4_barricade_b.glb": {
+    "file": "props/duet/structures/camp_barricade_b.glb",
+    "mode": "structure",
+    "scale": 0.36,
+    "turn": 1
+  },
+  "props/v2/camp4_cage.glb": {
+    "file": "props/duet/structures/camp_cage.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_command_tent.glb": {
+    "file": "props/duet/structures/camp_command_tent.glb",
+    "mode": "structure",
+    "scale": 0.29333,
+    "turn": 1
+  },
+  "props/v2/camp4_drum.glb": {
+    "file": "props/duet/structures/camp_drum.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_fire.glb": {
+    "file": "props/duet/structures/camp_fire.glb",
+    "mode": "structure",
+    "scale": 0.25333,
+    "turn": 1
+  },
+  "props/v2/camp4_gate.glb": {
+    "file": "props/duet/structures/camp_gate.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_b.glb": {
+    "file": "props/duet/structures/camp_gate_b.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_c.glb": {
+    "file": "props/duet/structures/camp_gate_c.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_rack.glb": {
+    "file": "props/duet/structures/camp_rack.glb",
+    "mode": "structure",
+    "scale": 0.58667,
+    "turn": 1
+  },
+  "props/v2/camp4_siege.glb": {
+    "file": "props/duet/structures/camp_siege.glb",
+    "mode": "structure",
+    "scale": 0.264,
+    "turn": 1
+  },
+  "props/v2/camp4_supplies.glb": {
+    "file": "props/duet/structures/camp_supplies.glb",
+    "mode": "structure",
+    "scale": 0.48,
+    "turn": 1
+  },
+  "props/v2/camp4_tent_big.glb": {
+    "file": "props/duet/structures/camp_tent_big.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_tent_round.glb": {
+    "file": "props/duet/structures/camp_tent_round.glb",
+    "mode": "structure",
+    "scale": 0.44,
+    "turn": 1
+  },
+  "props/v2/camp4_tent_small.glb": {
+    "file": "props/duet/structures/camp_tent_small.glb",
+    "mode": "structure",
+    "scale": 0.42667,
+    "turn": 1
+  },
+  "props/v2/camp4_totem.glb": {
+    "file": "props/duet/structures/camp_totem.glb",
+    "mode": "structure",
+    "scale": 0.416,
+    "turn": 1
+  },
+  "props/v2/camp4_tower.glb": {
+    "file": "props/duet/structures/camp_tower.glb",
+    "mode": "structure",
+    "scale": 0.4,
+    "turn": 1
+  },
+  "props/v2/camp4_tower_b.glb": {
+    "file": "props/duet/structures/camp_tower_b.glb",
+    "mode": "structure",
+    "scale": 0.4,
+    "turn": 1
+  },
+  "props/v2/camp4_tower_c.glb": {
+    "file": "props/duet/structures/camp_tower_c.glb",
+    "mode": "structure",
+    "scale": 0.4,
+    "turn": 1
+  },
+  "props/v2/camp4_wall.glb": {
+    "file": "props/duet/structures/camp_wall.glb",
+    "mode": "structure",
+    "scale": 0.48,
+    "turn": 1
+  },
+  "props/v2/caravan3.glb": {
+    "file": "props/duet/structures/caravan3.glb",
+    "mode": "structure",
+    "scale": 0.74,
+    "turn": 1
+  },
+  "props/v2/castle5.glb": {
+    "file": "props/duet/structures/castle5.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/castle5_booth_keeper.glb": {
+    "file": "props/duet/structures/castle5_booth_keeper.glb",
+    "mode": "structure",
+    "scale": 0.64,
+    "turn": -1
+  },
+  "props/v2/castle5_booth_packer.glb": {
+    "file": "props/duet/structures/castle5_booth_packer.glb",
+    "mode": "structure",
+    "scale": 0.64,
+    "turn": -1
+  },
+  "props/v2/castle5_booth_runesmith.glb": {
+    "file": "props/duet/structures/castle5_booth_runesmith.glb",
+    "mode": "structure",
+    "scale": 0.64,
+    "turn": -1
+  },
+  "props/v2/castle5_booth_smith.glb": {
+    "file": "props/duet/structures/castle5_booth_smith.glb",
+    "mode": "structure",
+    "scale": 0.64,
+    "turn": -1
+  },
+  "props/v2/castle5_canyon.glb": {
+    "file": "props/duet/structures/castle5.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/castle5_glacier.glb": {
+    "file": "props/duet/structures/castle5.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/castle5_house_a.glb": {
+    "file": "props/duet/structures/castle5_house_a.glb",
+    "mode": "structure",
+    "scale": 0.384,
+    "turn": -1
+  },
+  "props/v2/castle5_house_b.glb": {
+    "file": "props/duet/structures/castle5_house_b.glb",
+    "mode": "structure",
+    "scale": 0.37161,
+    "turn": -1
+  },
+  "props/v2/castle5_lamp.glb": {
+    "file": "props/duet/structures/castle5_lamp.glb",
+    "mode": "structure",
+    "scale": 0.42667,
+    "turn": -1
+  },
+  "props/v2/castle5_meadow.glb": {
+    "file": "props/duet/structures/castle5.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/castle5_mine.glb": {
+    "file": "props/duet/structures/castle5_mine.glb",
+    "mode": "structure",
+    "scale": 0.64,
+    "turn": -1
+  },
+  "props/v2/castle5_mountain.glb": {
+    "file": "props/duet/structures/castle5.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/castle5_path.glb": {
+    "file": "props/duet/structures/castle5_path.glb",
+    "mode": "structure",
+    "scale": 0.96,
+    "turn": -1
+  },
+  "props/v2/castle5_temple.glb": {
+    "file": "props/duet/structures/castle5_temple.glb",
+    "mode": "structure",
+    "scale": 0.78222,
+    "turn": -1
+  },
+  "props/v2/castle5_volcanic.glb": {
+    "file": "props/duet/structures/castle5.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/cave2.glb": {
+    "file": "props/duet/structures/cave2.glb",
+    "mode": "structure",
+    "scale": 0.76,
+    "turn": 1
+  },
+  "props/v2/runestone2.glb": {
+    "file": "props/duet/structures/runestone2.glb",
+    "mode": "structure",
+    "scale": 0.96,
+    "turn": 1
+  },
+  "props/v2/seraph_standard.glb": {
+    "file": "props/duet/structures/seraph_standard.glb",
+    "mode": "structure",
+    "scale": 0.42,
+    "turn": 1
+  },
+  "props/v2/stall_blacksmith.glb": {
+    "file": "props/duet/structures/stall_blacksmith.glb",
+    "mode": "structure",
+    "scale": 0.8,
+    "turn": 1
+  },
+  "props/v2/stall_castle.glb": {
+    "file": "props/duet/structures/stall_castle.glb",
+    "mode": "structure",
+    "scale": 0.8,
+    "turn": 1
+  },
+  "props/v2/stall_gambler.glb": {
+    "file": "props/duet/structures/stall_gambler.glb",
+    "mode": "structure",
+    "scale": 0.84364,
+    "turn": 1
+  },
+  "props/v2/stall_money_changer.glb": {
+    "file": "props/duet/structures/stall_money_changer.glb",
+    "mode": "structure",
+    "scale": 0.8,
+    "turn": 1
+  },
+  "props/v2/stall_priest.glb": {
+    "file": "props/duet/structures/stall_priest.glb",
+    "mode": "structure",
+    "scale": 0.8,
+    "turn": 1
+  },
+  "props/v2/stall_relic_dealer.glb": {
+    "file": "props/duet/structures/stall_relic_dealer.glb",
+    "mode": "structure",
+    "scale": 0.84364,
+    "turn": 1
+  },
+  "props/v2/stall_rune_trader.glb": {
+    "file": "props/duet/structures/stall_rune_trader.glb",
+    "mode": "structure",
+    "scale": 0.84364,
+    "turn": 1
+  },
+  "props/v2/stall_tower_architect.glb": {
+    "file": "props/duet/structures/stall_tower_architect.glb",
+    "mode": "structure",
+    "scale": 0.84364,
+    "turn": 1
+  },
+  "props/v2/tribe3.glb": {
+    "file": "props/duet/structures/tribe3.glb",
+    "mode": "structure",
+    "scale": 0.65143,
+    "turn": 1
+  },
+  "props/v2/tribe_fence.glb": {
+    "file": "props/duet/structures/tribe_fence.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/tribe_fence_corner.glb": {
+    "file": "props/duet/structures/tribe_fence_corner.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/tribe_fence_end.glb": {
+    "file": "props/duet/structures/tribe_fence_end.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/tribe_fence_gate.glb": {
+    "file": "props/duet/structures/tribe_fence_gate.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/tribe_fire.glb": {
+    "file": "props/duet/structures/tribe_fire.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/tribe_garden.glb": {
+    "file": "props/duet/structures/tribe_garden.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/tribe_hut.glb": {
+    "file": "props/duet/structures/tribe_hut.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/tribe_hut_chief.glb": {
+    "file": "props/duet/structures/tribe_hut_chief.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/tribe_hut_small.glb": {
+    "file": "props/duet/structures/tribe_hut_small.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/tribe_kit_demo.glb": {
+    "file": "props/duet/structures/tribe_kit_demo.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/tribe_rack.glb": {
+    "file": "props/duet/structures/tribe_rack.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/tribe_storage.glb": {
+    "file": "props/duet/structures/tribe_storage.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/tribe_totem.glb": {
+    "file": "props/duet/structures/tribe_totem.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/wall_corner.glb": {
+    "file": "props/duet/structures/wall_corner.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/wall_cross.glb": {
+    "file": "props/duet/structures/wall_cross.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/wall_end.glb": {
+    "file": "props/duet/structures/wall_end.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/wall_gate.glb": {
+    "file": "props/duet/structures/wall_gate.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/wall_gate_open.glb": {
+    "file": "props/duet/structures/wall_gate_open.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/wall_kit_demo.glb": {
+    "file": "props/duet/structures/wall_kit_demo.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/wall_straight.glb": {
+    "file": "props/duet/structures/wall_straight.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/wall_straight_3.glb": {
+    "file": "props/duet/structures/wall_straight_3.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/wall_t.glb": {
+    "file": "props/duet/structures/wall_t.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/wall_tower.glb": {
+    "file": "props/duet/structures/wall_tower.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v2/wall_tower_small.glb": {
+    "file": "props/duet/structures/wall_tower_small.glb",
+    "mode": "structure",
+    "scale": 2.0,
+    "turn": 0
+  },
+  "props/v3_basalt_pedestal.glb": {
+    "file": "tiles/duet/features/feat_basalt_pedestal.glb",
+    "mode": "prop",
+    "scale": 1.536,
+    "scale_y": 0.21333333333333332,
+    "turn": 0
+  },
+  "props/v3_crystal_ridge_a.glb": {
+    "file": "tiles/duet/features/feat_crystal_ridge_a.glb",
+    "mode": "prop",
+    "scale": 0.60952,
+    "turn": 0
+  },
+  "props/v3_crystal_ridge_b.glb": {
+    "file": "tiles/duet/features/feat_crystal_ridge_b.glb",
+    "mode": "prop",
+    "scale": 0.76,
+    "turn": 0
+  },
+  "props/v3_current_stone.glb": {
+    "file": "tiles/duet/features/feat_current_stone.glb",
+    "mode": "prop",
+    "scale": 0.77714,
+    "turn": 0
+  },
+  "props/v3_ember_collar.glb": {
+    "file": "tiles/duet/features/feat_ember_collar.glb",
+    "mode": "prop",
+    "scale": 1.12,
+    "scale_y": 0.21333333333333335,
+    "turn": 0
+  },
+  "props/v3_frost_collar.glb": {
+    "file": "tiles/duet/features/feat_frost_collar.glb",
+    "mode": "prop",
+    "scale": 1.12,
+    "scale_y": 0.21333333333333335,
+    "turn": 0
+  },
+  "props/v3_frost_pedestal.glb": {
+    "file": "tiles/duet/features/feat_frost_pedestal.glb",
+    "mode": "prop",
+    "scale": 1.536,
+    "scale_y": 0.21333333333333332,
+    "turn": 0
+  },
+  "props/v3_gate_closed.glb": {
+    "file": "tiles/duet/features/feat_stone_gate_closed.glb",
+    "mode": "prop",
+    "scale": 0.68,
+    "turn": 0
+  },
+  "props/v3_gate_open.glb": {
+    "file": "tiles/duet/features/feat_stone_gate_open.glb",
+    "mode": "prop",
+    "scale": 0.68,
+    "turn": 0
+  },
+  "props/v3_mana_crystal.glb": {
+    "file": "tiles/duet/features/feat_mana_crystal.glb",
+    "mode": "prop",
+    "scale": 0.98909,
+    "turn": 0
+  },
+  "props/v3_old_foundation_a.glb": {
+    "file": "tiles/duet/features/feat_ruined_foundation_a.glb",
+    "mode": "prop",
+    "scale": 0.85333,
+    "turn": 0
+  },
+  "props/v3_old_foundation_b.glb": {
+    "file": "tiles/duet/features/feat_ruined_foundation_b.glb",
+    "mode": "prop",
+    "scale": 0.96,
+    "turn": 0
+  },
+  "props/v3_old_foundation_c.glb": {
+    "file": "tiles/duet/features/feat_ruined_foundation_c.glb",
+    "mode": "prop",
+    "scale": 0.96,
+    "turn": 0
+  },
+  "props/v3_raft_base.glb": {
+    "file": "tiles/duet/features/feat_wooden_raft.glb",
+    "mode": "prop",
+    "scale": 1.024,
+    "scale_y": 0.64,
+    "turn": 0
+  },
+  "props/v3_rock_ridge.glb": {
+    "file": "tiles/duet/features/feat_rock_ridge_long.glb",
+    "mode": "prop",
+    "scale": 0.64,
+    "scale_y": 1.0057142857142858,
+    "turn": 0
+  },
+  "props/v3_rune_spring.glb": {
+    "file": "tiles/duet/features/feat_rune_spring.glb",
+    "mode": "prop",
+    "scale": 0.91429,
+    "turn": 0
+  },
+  "props/v3_sandstone_pier.glb": {
+    "file": "tiles/duet/features/feat_sandstone_pier.glb",
+    "mode": "prop",
+    "scale": 1.09714,
+    "scale_y": 0.64,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/bridge_crossing.glb": {
+    "file": "tiles/duet/canyon/canyon_bridge.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/canyon/grass.glb": {
+    "file": "tiles/duet/canyon/canyon_grass.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/grass_b.glb": {
+    "file": "tiles/duet/canyon/canyon_grass_b.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/path_corner.glb": {
+    "file": "tiles/duet/canyon/canyon_path_corner.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/canyon/path_cross.glb": {
+    "file": "tiles/duet/canyon/canyon_path_cross.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/path_end.glb": {
+    "file": "tiles/duet/canyon/canyon_path_end.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/path_straight.glb": {
+    "file": "tiles/duet/canyon/canyon_path_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/path_straight_specks.glb": {
+    "file": "tiles/duet/canyon/canyon_path_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/path_t.glb": {
+    "file": "tiles/duet/canyon/canyon_path_t.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/canyon/plateau_grass_l1.glb": {
+    "file": "tiles/duet/canyon/canyon_plateau.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/plateau_grass_l1_b.glb": {
+    "file": "tiles/duet/canyon/canyon_plateau.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/plateau_grass_l2.glb": {
+    "file": "tiles/duet/canyon/canyon_plateau_high.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/pond.glb": {
+    "file": "tiles/duet/canyon/canyon_pond.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/river_corner.glb": {
+    "file": "tiles/duet/canyon/canyon_river_corner.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/canyon/river_cross.glb": {
+    "file": "tiles/duet/canyon/canyon_river_cross.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/river_end.glb": {
+    "file": "tiles/duet/canyon/canyon_river_end.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/canyon/river_straight.glb": {
+    "file": "tiles/duet/canyon/canyon_river_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/canyon/river_t.glb": {
+    "file": "tiles/duet/canyon/canyon_river_t.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 2
+  },
+  "tiles/biomes/glacier/bridge_crossing.glb": {
+    "file": "tiles/duet/glacier/glacier_bridge.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/glacier/grass.glb": {
+    "file": "tiles/duet/glacier/glacier_grass.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/glacier/grass_b.glb": {
+    "file": "tiles/duet/glacier/glacier_grass_b.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/glacier/path_corner.glb": {
+    "file": "tiles/duet/glacier/glacier_path_corner.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/glacier/path_cross.glb": {
+    "file": "tiles/duet/glacier/glacier_path_cross.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/glacier/path_end.glb": {
+    "file": "tiles/duet/glacier/glacier_path_end.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/glacier/path_straight.glb": {
+    "file": "tiles/duet/glacier/glacier_path_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/glacier/path_straight_specks.glb": {
+    "file": "tiles/duet/glacier/glacier_path_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/glacier/path_t.glb": {
+    "file": "tiles/duet/glacier/glacier_path_t.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/glacier/plateau_grass_l1.glb": {
+    "file": "tiles/duet/glacier/glacier_plateau.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/glacier/plateau_grass_l1_b.glb": {
+    "file": "tiles/duet/glacier/glacier_plateau.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/glacier/plateau_grass_l2.glb": {
+    "file": "tiles/duet/glacier/glacier_plateau_high.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/glacier/pond.glb": {
+    "file": "tiles/duet/glacier/glacier_pond.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/glacier/river_corner.glb": {
+    "file": "tiles/duet/glacier/glacier_river_corner.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/glacier/river_cross.glb": {
+    "file": "tiles/duet/glacier/glacier_river_cross.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/glacier/river_end.glb": {
+    "file": "tiles/duet/glacier/glacier_river_end.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/glacier/river_straight.glb": {
+    "file": "tiles/duet/glacier/glacier_river_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/glacier/river_t.glb": {
+    "file": "tiles/duet/glacier/glacier_river_t.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 2
+  },
+  "tiles/biomes/mountain/bridge_crossing.glb": {
+    "file": "tiles/duet/mountain/mountain_bridge.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/mountain/grass.glb": {
+    "file": "tiles/duet/mountain/mountain_grass.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/mountain/grass_b.glb": {
+    "file": "tiles/duet/mountain/mountain_grass_b.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/mountain/path_corner.glb": {
+    "file": "tiles/duet/mountain/mountain_path_corner.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/mountain/path_cross.glb": {
+    "file": "tiles/duet/mountain/mountain_path_cross.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/mountain/path_end.glb": {
+    "file": "tiles/duet/mountain/mountain_path_end.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/mountain/path_straight.glb": {
+    "file": "tiles/duet/mountain/mountain_path_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/mountain/path_straight_specks.glb": {
+    "file": "tiles/duet/mountain/mountain_path_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/mountain/path_t.glb": {
+    "file": "tiles/duet/mountain/mountain_path_t.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/mountain/plateau_grass_l1.glb": {
+    "file": "tiles/duet/mountain/mountain_plateau.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/mountain/plateau_grass_l1_b.glb": {
+    "file": "tiles/duet/mountain/mountain_plateau.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/mountain/plateau_grass_l2.glb": {
+    "file": "tiles/duet/mountain/mountain_plateau_high.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/mountain/pond.glb": {
+    "file": "tiles/duet/mountain/mountain_pond.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/mountain/river_corner.glb": {
+    "file": "tiles/duet/mountain/mountain_river_corner.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/mountain/river_cross.glb": {
+    "file": "tiles/duet/mountain/mountain_river_cross.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/mountain/river_end.glb": {
+    "file": "tiles/duet/mountain/mountain_river_end.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/mountain/river_straight.glb": {
+    "file": "tiles/duet/mountain/mountain_river_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/mountain/river_t.glb": {
+    "file": "tiles/duet/mountain/mountain_river_t.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 2
+  },
+  "tiles/biomes/volcanic/bridge_crossing.glb": {
+    "file": "tiles/duet/volcanic/volcanic_bridge.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/volcanic/grass.glb": {
+    "file": "tiles/duet/volcanic/volcanic_grass.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/volcanic/grass_b.glb": {
+    "file": "tiles/duet/volcanic/volcanic_grass_b.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/volcanic/path_corner.glb": {
+    "file": "tiles/duet/volcanic/volcanic_path_corner.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/volcanic/path_cross.glb": {
+    "file": "tiles/duet/volcanic/volcanic_path_cross.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/volcanic/path_end.glb": {
+    "file": "tiles/duet/volcanic/volcanic_path_end.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/volcanic/path_straight.glb": {
+    "file": "tiles/duet/volcanic/volcanic_path_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/volcanic/path_straight_specks.glb": {
+    "file": "tiles/duet/volcanic/volcanic_path_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/volcanic/path_t.glb": {
+    "file": "tiles/duet/volcanic/volcanic_path_t.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/volcanic/plateau_grass_l1.glb": {
+    "file": "tiles/duet/volcanic/volcanic_plateau.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/volcanic/plateau_grass_l1_b.glb": {
+    "file": "tiles/duet/volcanic/volcanic_plateau.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/volcanic/plateau_grass_l2.glb": {
+    "file": "tiles/duet/volcanic/volcanic_plateau_high.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/volcanic/pond.glb": {
+    "file": "tiles/duet/volcanic/volcanic_pond.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/volcanic/river_corner.glb": {
+    "file": "tiles/duet/volcanic/volcanic_river_corner.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/volcanic/river_cross.glb": {
+    "file": "tiles/duet/volcanic/volcanic_river_cross.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/volcanic/river_end.glb": {
+    "file": "tiles/duet/volcanic/volcanic_river_end.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/biomes/volcanic/river_straight.glb": {
+    "file": "tiles/duet/volcanic/volcanic_river_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/biomes/volcanic/river_t.glb": {
+    "file": "tiles/duet/volcanic/volcanic_river_t.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 2
+  },
+  "tiles/bridge_crossing.glb": {
+    "file": "tiles/duet/meadow/meadow_bridge.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/grass.glb": {
+    "file": "tiles/duet/meadow/meadow_grass.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/grass_b.glb": {
+    "file": "tiles/duet/meadow/meadow_grass_b.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/path_corner.glb": {
+    "file": "tiles/duet/meadow/meadow_path_corner.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/path_cross.glb": {
+    "file": "tiles/duet/meadow/meadow_path_cross.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/path_end.glb": {
+    "file": "tiles/duet/meadow/meadow_path_end.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/path_straight.glb": {
+    "file": "tiles/duet/meadow/meadow_path_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/path_straight_specks.glb": {
+    "file": "tiles/duet/meadow/meadow_path_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/path_t.glb": {
+    "file": "tiles/duet/meadow/meadow_path_t.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/plateau_grass_l1.glb": {
+    "file": "tiles/duet/meadow/meadow_plateau.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/plateau_grass_l1_b.glb": {
+    "file": "tiles/duet/meadow/meadow_plateau.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/plateau_grass_l2.glb": {
+    "file": "tiles/duet/meadow/meadow_plateau_high.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/pond.glb": {
+    "file": "tiles/duet/meadow/meadow_pond.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/river_corner.glb": {
+    "file": "tiles/duet/meadow/meadow_river_corner.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/river_cross.glb": {
+    "file": "tiles/duet/meadow/meadow_river_cross.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/river_end.glb": {
+    "file": "tiles/duet/meadow/meadow_river_end.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 0
+  },
+  "tiles/river_straight.glb": {
+    "file": "tiles/duet/meadow/meadow_river_straight.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 1
+  },
+  "tiles/river_t.glb": {
+    "file": "tiles/duet/meadow/meadow_river_t.glb",
+    "mode": "tile",
+    "scale": 1.0,
+    "turn": 2
+  },
+  "units/bodies/bell_g1.glb": {
+    "file": "units/bodies_duet/bell_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/bell_g2.glb": {
+    "file": "units/bodies_duet/bell_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/bell_g3.glb": {
+    "file": "units/bodies_duet/bell_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/bell_g4.glb": {
+    "file": "units/bodies_duet/bell_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/bell_g5.glb": {
+    "file": "units/bodies_duet/bell_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/current_g1.glb": {
+    "file": "units/bodies_duet/current_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/current_g2.glb": {
+    "file": "units/bodies_duet/current_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/current_g3.glb": {
+    "file": "units/bodies_duet/current_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/current_g4.glb": {
+    "file": "units/bodies_duet/current_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/current_g5.glb": {
+    "file": "units/bodies_duet/current_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/disruptor_g1.glb": {
+    "file": "units/bodies_duet/disruptor_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/disruptor_g2.glb": {
+    "file": "units/bodies_duet/disruptor_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/disruptor_g3.glb": {
+    "file": "units/bodies_duet/disruptor_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/disruptor_g4.glb": {
+    "file": "units/bodies_duet/disruptor_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/disruptor_g5.glb": {
+    "file": "units/bodies_duet/disruptor_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/executioner_g1.glb": {
+    "file": "units/bodies_duet/executioner_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/executioner_g2.glb": {
+    "file": "units/bodies_duet/executioner_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/executioner_g3.glb": {
+    "file": "units/bodies_duet/executioner_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/executioner_g4.glb": {
+    "file": "units/bodies_duet/executioner_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/executioner_g5.glb": {
+    "file": "units/bodies_duet/executioner_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/harvest_g1.glb": {
+    "file": "units/bodies_duet/harvest_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/harvest_g2.glb": {
+    "file": "units/bodies_duet/harvest_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/harvest_g3.glb": {
+    "file": "units/bodies_duet/harvest_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/harvest_g4.glb": {
+    "file": "units/bodies_duet/harvest_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/harvest_g5.glb": {
+    "file": "units/bodies_duet/harvest_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/hunter_g1.glb": {
+    "file": "units/bodies_duet/hunter_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/hunter_g2.glb": {
+    "file": "units/bodies_duet/hunter_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/hunter_g3.glb": {
+    "file": "units/bodies_duet/hunter_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/hunter_g4.glb": {
+    "file": "units/bodies_duet/hunter_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/hunter_g5.glb": {
+    "file": "units/bodies_duet/hunter_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/marker_g1.glb": {
+    "file": "units/bodies_duet/marker_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/marker_g2.glb": {
+    "file": "units/bodies_duet/marker_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/marker_g3.glb": {
+    "file": "units/bodies_duet/marker_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/marker_g4.glb": {
+    "file": "units/bodies_duet/marker_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/marker_g5.glb": {
+    "file": "units/bodies_duet/marker_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/piercer_g1.glb": {
+    "file": "units/bodies_duet/piercer_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/piercer_g2.glb": {
+    "file": "units/bodies_duet/piercer_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/piercer_g3.glb": {
+    "file": "units/bodies_duet/piercer_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/piercer_g4.glb": {
+    "file": "units/bodies_duet/piercer_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/piercer_g5.glb": {
+    "file": "units/bodies_duet/piercer_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/prism_g1.glb": {
+    "file": "units/bodies_duet/prism_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/prism_g2.glb": {
+    "file": "units/bodies_duet/prism_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/prism_g3.glb": {
+    "file": "units/bodies_duet/prism_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/prism_g4.glb": {
+    "file": "units/bodies_duet/prism_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/prism_g5.glb": {
+    "file": "units/bodies_duet/prism_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/resonance_g1.glb": {
+    "file": "units/bodies_duet/resonance_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/resonance_g2.glb": {
+    "file": "units/bodies_duet/resonance_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/resonance_g3.glb": {
+    "file": "units/bodies_duet/resonance_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/resonance_g4.glb": {
+    "file": "units/bodies_duet/resonance_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/resonance_g5.glb": {
+    "file": "units/bodies_duet/resonance_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/rhythm_g1.glb": {
+    "file": "units/bodies_duet/rhythm_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/rhythm_g2.glb": {
+    "file": "units/bodies_duet/rhythm_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/rhythm_g3.glb": {
+    "file": "units/bodies_duet/rhythm_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/rhythm_g4.glb": {
+    "file": "units/bodies_duet/rhythm_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/rhythm_g5.glb": {
+    "file": "units/bodies_duet/rhythm_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/ricochet_g1.glb": {
+    "file": "units/bodies_duet/ricochet_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/ricochet_g2.glb": {
+    "file": "units/bodies_duet/ricochet_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/ricochet_g3.glb": {
+    "file": "units/bodies_duet/ricochet_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/ricochet_g4.glb": {
+    "file": "units/bodies_duet/ricochet_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/ricochet_g5.glb": {
+    "file": "units/bodies_duet/ricochet_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/sentinel_g1.glb": {
+    "file": "units/bodies_duet/sentinel_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/sentinel_g2.glb": {
+    "file": "units/bodies_duet/sentinel_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/sentinel_g3.glb": {
+    "file": "units/bodies_duet/sentinel_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/sentinel_g4.glb": {
+    "file": "units/bodies_duet/sentinel_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/sentinel_g5.glb": {
+    "file": "units/bodies_duet/sentinel_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_accumulator_g1.glb": {
+    "file": "units/bodies_duet/accumulator_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_accumulator_g2.glb": {
+    "file": "units/bodies_duet/accumulator_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_accumulator_g3.glb": {
+    "file": "units/bodies_duet/accumulator_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_accumulator_g4.glb": {
+    "file": "units/bodies_duet/accumulator_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_accumulator_g5.glb": {
+    "file": "units/bodies_duet/accumulator_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_annulus_g1.glb": {
+    "file": "units/bodies_duet/ring_seal_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_annulus_g2.glb": {
+    "file": "units/bodies_duet/ring_seal_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_annulus_g3.glb": {
+    "file": "units/bodies_duet/ring_seal_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_annulus_g4.glb": {
+    "file": "units/bodies_duet/ring_seal_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_annulus_g5.glb": {
+    "file": "units/bodies_duet/ring_seal_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_constellation_g1.glb": {
+    "file": "units/bodies_duet/constellation_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_constellation_g2.glb": {
+    "file": "units/bodies_duet/constellation_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_constellation_g3.glb": {
+    "file": "units/bodies_duet/constellation_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_constellation_g4.glb": {
+    "file": "units/bodies_duet/constellation_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_constellation_g5.glb": {
+    "file": "units/bodies_duet/constellation_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_core_g1.glb": {
+    "file": "units/bodies_duet/core_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_core_g2.glb": {
+    "file": "units/bodies_duet/core_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_core_g3.glb": {
+    "file": "units/bodies_duet/core_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_core_g4.glb": {
+    "file": "units/bodies_duet/core_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_core_g5.glb": {
+    "file": "units/bodies_duet/core_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_crossing_g1.glb": {
+    "file": "units/bodies_duet/crossing_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_crossing_g2.glb": {
+    "file": "units/bodies_duet/crossing_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_crossing_g3.glb": {
+    "file": "units/bodies_duet/crossing_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_crossing_g4.glb": {
+    "file": "units/bodies_duet/crossing_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_crossing_g5.glb": {
+    "file": "units/bodies_duet/crossing_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_director_g1.glb": {
+    "file": "units/bodies_duet/lodestone_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_director_g2.glb": {
+    "file": "units/bodies_duet/lodestone_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_director_g3.glb": {
+    "file": "units/bodies_duet/lodestone_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_director_g4.glb": {
+    "file": "units/bodies_duet/lodestone_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_director_g5.glb": {
+    "file": "units/bodies_duet/lodestone_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_horizon_g1.glb": {
+    "file": "units/bodies_duet/horizon_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_horizon_g2.glb": {
+    "file": "units/bodies_duet/horizon_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_horizon_g3.glb": {
+    "file": "units/bodies_duet/horizon_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_horizon_g4.glb": {
+    "file": "units/bodies_duet/horizon_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_horizon_g5.glb": {
+    "file": "units/bodies_duet/horizon_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_pulse_g1.glb": {
+    "file": "units/bodies_duet/pulse_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_pulse_g2.glb": {
+    "file": "units/bodies_duet/pulse_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_pulse_g3.glb": {
+    "file": "units/bodies_duet/pulse_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_pulse_g4.glb": {
+    "file": "units/bodies_duet/pulse_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_pulse_g5.glb": {
+    "file": "units/bodies_duet/pulse_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_resonator_g1.glb": {
+    "file": "units/bodies_duet/field_resonator_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_resonator_g2.glb": {
+    "file": "units/bodies_duet/field_resonator_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_resonator_g3.glb": {
+    "file": "units/bodies_duet/field_resonator_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_resonator_g4.glb": {
+    "file": "units/bodies_duet/field_resonator_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_resonator_g5.glb": {
+    "file": "units/bodies_duet/field_resonator_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_sacrifice_g1.glb": {
+    "file": "units/bodies_duet/sacrifice_monolith_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_sacrifice_g2.glb": {
+    "file": "units/bodies_duet/sacrifice_monolith_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_sacrifice_g3.glb": {
+    "file": "units/bodies_duet/sacrifice_monolith_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_sacrifice_g4.glb": {
+    "file": "units/bodies_duet/sacrifice_monolith_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_sacrifice_g5.glb": {
+    "file": "units/bodies_duet/sacrifice_monolith_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_threshold_g1.glb": {
+    "file": "units/bodies_duet/threshold_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_threshold_g2.glb": {
+    "file": "units/bodies_duet/threshold_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_threshold_g3.glb": {
+    "file": "units/bodies_duet/threshold_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_threshold_g4.glb": {
+    "file": "units/bodies_duet/threshold_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_threshold_g5.glb": {
+    "file": "units/bodies_duet/threshold_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_tracker_g1.glb": {
+    "file": "units/bodies_duet/tracker_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_tracker_g2.glb": {
+    "file": "units/bodies_duet/tracker_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_tracker_g3.glb": {
+    "file": "units/bodies_duet/tracker_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_tracker_g4.glb": {
+    "file": "units/bodies_duet/tracker_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_tracker_g5.glb": {
+    "file": "units/bodies_duet/tracker_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_twins_g1.glb": {
+    "file": "units/bodies_duet/twins_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_twins_g2.glb": {
+    "file": "units/bodies_duet/twins_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_twins_g3.glb": {
+    "file": "units/bodies_duet/twins_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_twins_g4.glb": {
+    "file": "units/bodies_duet/twins_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_twins_g5.glb": {
+    "file": "units/bodies_duet/twins_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_weaver_g1.glb": {
+    "file": "units/bodies_duet/weaver_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_weaver_g2.glb": {
+    "file": "units/bodies_duet/weaver_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_weaver_g3.glb": {
+    "file": "units/bodies_duet/weaver_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_weaver_g4.glb": {
+    "file": "units/bodies_duet/weaver_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/support_weaver_g5.glb": {
+    "file": "units/bodies_duet/weaver_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/trapper_g1.glb": {
+    "file": "units/bodies_duet/trapper_g1.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/trapper_g2.glb": {
+    "file": "units/bodies_duet/trapper_g2.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/trapper_g3.glb": {
+    "file": "units/bodies_duet/trapper_g3.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/trapper_g4.glb": {
+    "file": "units/bodies_duet/trapper_g4.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  },
+  "units/bodies/trapper_g5.glb": {
+    "file": "units/bodies_duet/trapper_g5.glb",
+    "mode": "body",
+    "scale": 2,
+    "turn": 0
+  }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "piercer",
+ "name": "Piercer / Delici",
+ "rarity": "uncommon",
+ "grades": {
+  "1": {
+   "footprint": 36,
+   "tris": 818,
+   "parts": [
+    "anim_lance",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 38,
+   "tris": 1008,
+   "parts": [
+    "anim_lance",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1336,
+   "parts": [
+    "anim_lance",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 1484,
+   "parts": [
+    "anim_lance",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 1768,
+   "parts": [
+    "anim_lance",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

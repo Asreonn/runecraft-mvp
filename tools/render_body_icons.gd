@@ -1,5 +1,5 @@
 extends SceneTree
-## Renders every tower body (assets/units/bodies/<body>_g<n>.glb, the static per-grade model) into 256x256 RGBA UI
+## Renders every tower body (assets/units/bodies_duet, using the game ID per grade) into 256x256 RGBA UI
 ## portraits with the exact camera, light and carved outline of tools/render_structure_icons.gd (user 2026-11-29:
 ## towers are shown in the UI by their own 3D body render). Output: assets/ui/bodies/<body>_g<n>.png + receipt.
 ##
@@ -7,9 +7,7 @@ extends SceneTree
 ##   XDG_DATA_HOME="$PWD/tests/artifacts/xdg-data-gpu" flock work/locks/godot.lock timeout 900 \
 ##     gamescope --backend headless -w 800 -h 800 -- godot --path . --script res://tools/render_body_icons.gd [-- --only hunter]
 
-const Assets := preload("res://scripts/runtime_assets.gd")
 const GLB := preload("res://scripts/glb.gd")
-const Pieces := preload("res://tools/mesh_pieces.gd")
 const OUT := 256
 const SS := OUT * 3
 
@@ -18,7 +16,8 @@ var BODIES: Array = []
 var vp: SubViewport
 var cam: Camera3D
 var holder: Node3D
-var v2_meta: Dictionary = {}
+var warmed := false
+var _post_filter := preload("res://tools/portrait_post.gd").new()
 
 
 func _init() -> void:
@@ -104,29 +103,19 @@ func _aabb(n: Node, xf: Transform3D, acc: Array) -> void:
 		_aabb(c, t, acc)
 
 
-func _render_one(glb_rel: String, meta_key: String, yaw_deg: float, pad: float) -> Image:
+func _render_one(glb_rel: String, yaw_deg: float, pad: float) -> Image:
 	for c in holder.get_children():
 		holder.remove_child(c)
 		c.queue_free()
+	# Keep the same assembled GLB and pivots as BodyView, before its shader
+	# consumes magenta. The factory extracts that channel into the rune mask.
 	var m := GLB.instance(glb_rel)
-	if m == null:
-		push_error("missing model: " + glb_rel)
+	if not m.has_meta("duet_file"):
+		m.free()
+		push_error("Expected Duet tower body: " + glb_rel)
 		return null
 	m.rotation_degrees.y = yaw_deg
-	# user 2026-11-27: "binaların render'ında etraflarındaki zemin dekorasyonlarını render etme" — the UI render shows
-	# the building alone: loose ground scatter (grass tufts, flowers, pebbles) baked into the model is left out
-	for mi: MeshInstance3D in m.find_children("*", "MeshInstance3D", true, false):
-		if mi.mesh != null: mi.mesh = Pieces.without_scatter(mi.mesh)
 	holder.add_child(m)
-	# Attach static rest-pose moving parts (flame, ring, lantern, lid, floating rune, coin)
-	if meta_key != "" and v2_meta.has(meta_key):
-		for pt: Dictionary in v2_meta[meta_key].get("parts", []):
-			var prel := "props/v2/%s.glb" % str(pt.file)
-			if Assets.exists("res://assets/" + prel):
-				var part := GLB.instance(prel)
-				part.position = Vector3(float(pt.get("x", 0.0)), float(pt.get("y", 0.0)), float(pt.get("z", 0.0)))
-				m.add_child(part)
-
 	var acc := [null]
 	_aabb(m, Transform3D.IDENTITY, acc)
 	var box: AABB = acc[0]
@@ -147,12 +136,18 @@ func _render_one(glb_rel: String, meta_key: String, yaw_deg: float, pad: float) 
 	cam.look_at(ctr, Vector3.UP)
 	cam.near = 0.05
 	cam.far = radius * 12.0 + 12.0
-	for _i in 4:
+	# Warm up the renderer once. All subsequent poses are static before the
+	# next frame, including the manually sampled closed chest animation.
+	if not warmed:
+		for _i in 4:
+			await process_frame
+		warmed = true
+	else:
 		await process_frame
 	await RenderingServer.frame_post_draw
 	var img := vp.get_texture().get_image()
 	img.convert(Image.FORMAT_RGBA8)
-	return _post(img)
+	return _post_filter.process(img, _post)
 
 
 func _sha256_file(path: String) -> String:
@@ -164,6 +159,9 @@ func _sha256_file(path: String) -> String:
 
 func _run() -> void:
 	var out_dir := ProjectSettings.globalize_path("res://assets/ui/bodies")
+	var staged := OS.get_cmdline_user_args().has("--duet-stage")
+	if staged:
+		out_dir = ProjectSettings.globalize_path("res://tests/artifacts/soft15/stage/bodies")
 	var art_dir := ProjectSettings.globalize_path("res://tests/artifacts")
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	DirAccess.make_dir_recursive_absolute(art_dir)
@@ -172,16 +170,21 @@ func _run() -> void:
 	var sheet := Image.create(OUT * cols, OUT * int(ceil(BODIES.size() / float(cols))), false, Image.FORMAT_RGBA8)
 	for i in BODIES.size():
 		var row: Dictionary = BODIES[i]
-		var icon := await _render_one(str(row.glb), "", float(row.yaw), float(row.pad))
+		var icon := await _render_one(str(row.glb), float(row.yaw), float(row.pad))
 		if icon == null:
 			quit(1)
 			return
 		var out_p := "%s/%s.png" % [out_dir, str(row.id)]
-		icon.save_png(out_p)
+		if icon.get_used_rect().size == Vector2i.ZERO or icon.save_png(out_p) != OK:
+			push_error("Missing portrait pixels or output " + out_p)
+			quit(1)
+			return
+		GLB.clear_cache()
+		print("PORTRAIT ", row.id, " ", icon.get_used_rect())
 		sheet.blit_rect(icon, Rect2i(0, 0, OUT, OUT), Vector2i((i % cols) * OUT, (i / cols) * OUT))
 		receipt.bodies[str(row.id)] = {
-			"source": "assets/" + str(row.glb),
-			"source_sha256": _sha256_file("res://assets/" + str(row.glb)),
+			"source": "assets/" + GLB.Duet.source(str(row.glb)),
+			"source_sha256": _sha256_file("res://assets/" + GLB.Duet.source(str(row.glb))),
 			"output": "assets/ui/bodies/%s.png" % str(row.id),
 			"output_sha256": _sha256_file(out_p),
 		}

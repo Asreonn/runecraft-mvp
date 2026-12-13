@@ -4,7 +4,9 @@ extends RefCounted
 ##   SCALED_TEX    a TextureRect whose texture is drawn larger / smaller than its pixels (stretch / keep-aspect modes)
 ##   BOX_STRETCH   a StyleBoxTexture stretching its centre or edges (axis mode STRETCH) beyond the source size
 ##   NODE_SCALE    a Control with a non-1 scale (it scales every texture below it)
+##   MANUAL_DRAW   a Control that resamples by hand in _draw (manual_draw_scale() != 1), e.g. StructureFrameView
 ##   LEGACY_BOX    an old Penpot TexBox / skin box (to be replaced by factory art)
+## Findings name the control and print ratios to 4 decimals, so a near-unit transform (1.0040) is told apart from 1.0000.
 ## 3D renders (rune / tower / chest / structure / enemy icons) are pictures, not UI art: they are listed apart
 ## as RENDER_SCALED so the UI findings stay readable.
 
@@ -23,9 +25,18 @@ static func audit(root: Node) -> Array[String]:
 			continue
 		var ctl: Control = n
 		var where := _where(ctl)
-		if not ctl.scale.is_equal_approx(Vector2.ONE) and ctl.size.x > 1.0:
-			out.append("NODE_SCALE %s scale=%s" % [where, _v(ctl.scale)])
-		if ctl is TextureRect:
+		var light := ctl is TextureRect and _is_light(ctl)
+		if not light and not ctl.scale.is_equal_approx(Vector2.ONE) and ctl.size.x > 1.0:
+			out.append("NODE_SCALE %s name=%s scale=%s" % [where, ctl.name, _ratio(ctl.scale)])
+		if ctl.has_method("manual_draw_scale"):
+			var mk: Vector2 = ctl.call("manual_draw_scale")
+			if mk.x > 0.0 and mk.y > 0.0 and not mk.is_equal_approx(Vector2.ONE):
+				var drawn := Vector2.ZERO
+				if ctl.has_method("render_dst_rect"):
+					var dst_rect: Rect2 = ctl.call("render_dst_rect")
+					drawn = dst_rect.size
+				out.append("MANUAL_DRAW %s name=%s src=%s drawn=%s k=%s" % [where, ctl.name, _v(drawn / mk), _v(drawn), _ratio(mk)])
+		if ctl is TextureRect and not light:
 			_tex_rect(ctl, where, out)
 		for slot in ["panel", "normal", "hover", "pressed", "disabled"]:
 			if ctl.has_theme_stylebox_override(slot):
@@ -54,7 +65,7 @@ static func _tex_rect(t: TextureRect, where: String, out: Array[String]) -> void
 		if low.contains(h):
 			render = true
 	var tag := "RENDER_SCALED" if render else "SCALED_TEX"
-	out.append("%s %s src=%s drawn=%s k=%s" % [tag, where, _v(src), _v(t.size), _v(k)])
+	out.append("%s %s name=%s src=%s drawn=%s k=%s" % [tag, where, t.name, _v(src), _v(src * k), _ratio(k)])
 
 
 static func _box(ctl: Control, sb: StyleBox, slot: String, where: String, out: Array[String]) -> void:
@@ -78,6 +89,14 @@ static func _box(ctl: Control, sb: StyleBox, slot: String, where: String, out: A
 		out.append("LEGACY_BOX %s [%s] size=%s" % [where, slot, _v(ctl.size)])
 
 
+## Explicit light tags and additive sprites are exempt from the artwork scale audit.
+static func _is_light(ctl: Control) -> bool:
+	if ctl.has_meta("light_effect"):
+		return true
+	var material := ctl.material as CanvasItemMaterial
+	return material != null and material.blend_mode == CanvasItemMaterial.BLEND_MODE_ADD
+
+
 static func _where(c: Control) -> String:
 	var parts: Array[String] = []
 	var n: Node = c
@@ -90,4 +109,8 @@ static func _where(c: Control) -> String:
 
 
 static func _v(v: Vector2) -> String:
-	return "%.2fx%.2f" % [v.x, v.y] if v.x < 10.0 else "%dx%d" % [roundi(v.x), roundi(v.y)]
+	return "%dx%d" % [roundi(v.x), roundi(v.y)]
+
+
+static func _ratio(v: Vector2) -> String:
+	return "%.4fx%.4f" % [v.x, v.y]

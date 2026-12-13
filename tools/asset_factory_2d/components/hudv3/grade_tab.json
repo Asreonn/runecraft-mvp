@@ -1,0 +1,210 @@
+{
+ "id": "component.hudv3.grade_tab",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": 30,
+  "h": 16
+ },
+ "layers": [
+  {
+   "type": "rect",
+   "x": 0.5,
+   "y": 0.5,
+   "w": 29,
+   "h": 15,
+   "corner": {
+    "chamfer": 4
+   },
+   "fill": "@hudv3.kit.ink_900"
+  },
+  {
+   "type": "rect",
+   "x": 1.5,
+   "y": 1.5,
+   "w": 27,
+   "h": 13,
+   "corner": {
+    "chamfer": 3.2
+   },
+   "fill": {
+    "type": "linear",
+    "from": [
+     0,
+     0
+    ],
+    "to": [
+     0,
+     1
+    ],
+    "stops": [
+     {
+      "position": 0,
+      "color": "@hudv3.kit.night_450"
+     },
+     {
+      "position": 1,
+      "color": "@hudv3.kit.night_700"
+     }
+    ]
+   },
+   "stroke": {
+    "color": "@hudv3.kit.stone_500",
+    "width": 1.0,
+    "opacity": 0.8
+   }
+  },
+  {
+   "type": "text",
+   "text": "I",
+   "x": 15.0,
+   "y": 12,
+   "align": "middle",
+   "typography": "@batch_d.type.number",
+   "size": 11,
+   "weight": 800,
+   "fill": "@hudv3.kit.bone_50"
+  }
+ ],
+ "states": {
+  "default": {},
+  "g1": {
+   "layers": [
+    {
+     "$replace": 2,
+     "type": "text",
+     "text": "I",
+     "x": 15.0,
+     "y": 12,
+     "align": "middle",
+     "typography": "@batch_d.type.number",
+     "size": 11,
+     "weight": 800,
+     "fill": "@hudv3.kit.bone_50"
+    }
+   ]
+  },
+  "g2": {
+   "layers": [
+    {
+     "$replace": 2,
+     "type": "text",
+     "text": "II",
+     "x": 15.0,
+     "y": 12,
+     "align": "middle",
+     "typography": "@batch_d.type.number",
+     "size": 11,
+     "weight": 800,
+     "fill": "@hudv3.kit.bone_50"
+    }
+   ]
+  },
+  "g3": {
+   "layers": [
+    {
+     "$replace": 2,
+     "type": "text",
+     "text": "III",
+     "x": 15.0,
+     "y": 12,
+     "align": "middle",
+     "typography": "@batch_d.type.number",
+     "size": 11,
+     "weight": 800,
+     "fill": "@hudv3.kit.bone_50"
+    }
+   ]
+  },
+  "g4": {
+   "layers": [
+    {
+     "$replace": 2,
+     "type": "text",
+     "text": "IV",
+     "x": 15.0,
+     "y": 12,
+     "align": "middle",
+     "typography": "@batch_d.type.number",
+     "size": 11,
+     "weight": 800,
+     "fill": "@hudv3.kit.bone_50"
+    }
+   ]
+  },
+  "g5": {
+   "layers": [
+    {
+     "$replace": 2,
+     "type": "text",
+     "text": "V",
+     "x": 15.0,
+     "y": 12,
+     "align": "middle",
+     "typography": "@batch_d.type.number",
+     "size": 11,
+     "weight": 800,
+     "fill": "@hudv3.kit.bone_50"
+    },
+    {
+     "$replace": 1,
+     "type": "rect",
+     "x": 1.5,
+     "y": 1.5,
+     "w": 27,
+     "h": 13,
+     "corner": {
+      "chamfer": 3.2
+     },
+     "fill": {
+      "type": "linear",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       0,
+       1
+      ],
+      "stops": [
+       {
+        "position": 0,
+        "color": "@hudv3.kit.night_450"
+       },
+       {
+        "position": 1,
+        "color": "@hudv3.kit.night_700"
+       }
+      ]
+     },
+     "stroke": {
+      "color": "@hudv3.kit.stone_50",
+      "width": 1.0,
+      "opacity": 0.9
+     }
+    }
+   ]
+  }
+ },
+ "stretch": {
+  "mode": "layout"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   4,
+   4,
+   4,
+   4
+  ]
+ }
+}

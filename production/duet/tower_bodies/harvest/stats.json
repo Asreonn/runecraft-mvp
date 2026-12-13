@@ -1,0 +1,62 @@
+{
+ "id": "harvest",
+ "name": "Harvest / Hasat",
+ "rarity": "uncommon",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 1364,
+   "parts": [
+    "anim_blade_tip",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 1732,
+   "parts": [
+    "anim_blade_tip",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 2226,
+   "parts": [
+    "anim_blade_tip",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 2566,
+   "parts": [
+    "anim_blade_tip",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 2462,
+   "parts": [
+    "anim_blade_tip",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

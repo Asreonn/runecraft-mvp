@@ -1,0 +1,62 @@
+{
+ "id": "ring_seal",
+ "name": "Ring Seal / \u00c7ember M\u00fchr\u00fc",
+ "rarity": "uncommon",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 966,
+   "parts": [
+    "anim_glyph",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 1054,
+   "parts": [
+    "anim_glyph",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1478,
+   "parts": [
+    "anim_glyph",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 1528,
+   "parts": [
+    "anim_glyph",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 1682,
+   "parts": [
+    "anim_glyph",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

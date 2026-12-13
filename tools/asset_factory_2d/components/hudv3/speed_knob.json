@@ -1,0 +1,296 @@
+{
+ "id": "component.hudv3.speed_knob",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": 52,
+  "h": 52
+ },
+ "stretch": {
+  "mode": "layout"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   6,
+   6,
+   6,
+   6
+  ]
+ },
+ "params": {},
+ "layers": [
+  {
+   "type": "circle",
+   "cx": 26,
+   "cy": 26,
+   "r": 20,
+   "fill": "@hudv3.kit.rune_cyan",
+   "opacity": 0.45,
+   "blur": 4
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 26,
+   "cy": 26,
+   "r": 22,
+   "n": 8,
+   "rotation": -67.5,
+   "fill": "@hudv3.kit.rune_teal"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     34.419,
+     5.675
+    ],
+    [
+     46.325,
+     17.581
+    ],
+    [
+     41.706,
+     19.494
+    ],
+    [
+     32.506,
+     10.294
+    ]
+   ],
+   "fill": "@hudv3.kit.rune_cyan"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     46.325,
+     17.581
+    ],
+    [
+     46.325,
+     34.419
+    ],
+    [
+     41.706,
+     32.506
+    ],
+    [
+     41.706,
+     19.494
+    ]
+   ],
+   "fill": "@hudv3.kit.rune_teal"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     46.325,
+     34.419
+    ],
+    [
+     34.419,
+     46.325
+    ],
+    [
+     32.506,
+     41.706
+    ],
+    [
+     41.706,
+     32.506
+    ]
+   ],
+   "fill": "@hudv3.kit.rune_teal_dark"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     34.419,
+     46.325
+    ],
+    [
+     17.581,
+     46.325
+    ],
+    [
+     19.494,
+     41.706
+    ],
+    [
+     32.506,
+     41.706
+    ]
+   ],
+   "fill": "@hudv3.kit.rune_teal_dark"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     17.581,
+     46.325
+    ],
+    [
+     5.675,
+     34.419
+    ],
+    [
+     10.294,
+     32.506
+    ],
+    [
+     19.494,
+     41.706
+    ]
+   ],
+   "fill": "@hudv3.kit.rune_teal"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     5.675,
+     34.419
+    ],
+    [
+     5.675,
+     17.581
+    ],
+    [
+     10.294,
+     19.494
+    ],
+    [
+     10.294,
+     32.506
+    ]
+   ],
+   "fill": "@hudv3.kit.rune_cyan_hot"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     5.675,
+     17.581
+    ],
+    [
+     17.581,
+     5.675
+    ],
+    [
+     19.494,
+     10.294
+    ],
+    [
+     10.294,
+     19.494
+    ]
+   ],
+   "fill": "@hudv3.kit.bone_50"
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     17.581,
+     5.675
+    ],
+    [
+     34.419,
+     5.675
+    ],
+    [
+     32.506,
+     10.294
+    ],
+    [
+     19.494,
+     10.294
+    ]
+   ],
+   "fill": "@hudv3.kit.bone_50"
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 26,
+   "cy": 26,
+   "r": 22,
+   "n": 8,
+   "rotation": -67.5,
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 2.0
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 26,
+   "cy": 26,
+   "r": 17,
+   "n": 8,
+   "rotation": -67.5,
+   "fill": {
+    "type": "radial",
+    "stops": [
+     {
+      "position": 0,
+      "color": "@hudv3.kit.rune_cyan_hot"
+     },
+     {
+      "position": 1,
+      "color": "@hudv3.kit.rune_cyan"
+     }
+    ]
+   },
+   "stroke": {
+    "color": "@hudv3.kit.rune_teal_dark",
+    "width": 1.0
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 26,
+   "cy": 26,
+   "r": 15.6,
+   "n": 8,
+   "rotation": -67.5,
+   "fill": "none",
+   "stroke": {
+    "color": "@hudv3.kit.bone_50",
+    "width": 0.8
+   },
+   "opacity": 0.55
+  }
+ ],
+ "states": {
+  "default": {},
+  "hover": {
+   "layers": [
+    {
+     "$replace": 0,
+     "type": "circle",
+     "cx": 26,
+     "cy": 26,
+     "r": 20,
+     "fill": "@hudv3.kit.rune_cyan_hot",
+     "opacity": 0.45,
+     "blur": 4
+    }
+   ]
+  }
+ }
+}

@@ -13,9 +13,9 @@ const Kit := preload("res://ui/f2d.gd")
 const Parts := preload("res://ui/f2d_controls.gd")
 const Tokens := preload("res://ui/tokens.gd")
 const V3 := preload("res://ui/hudv3_parts.gd")
+const RuneIcon := preload("res://ui/rune_icon.gd")
 
-## HUD v3 (user 30 Nov: "too big for a small detail panel; the proportions are good"): the same card laid out natively
-## at 340×256 (was 420×316) — granite body, 76 px portrait well, 72 px body render, all art 1:1.
+## HUD v3 tower card with a native 92 px portrait frame and a centred 72 px body render.
 const CARD_W := 360.0     # 30 Nov round 3: airier (user: "too cramped — open it up without growing it much")
 const CARD_H := 282.0
 
@@ -26,7 +26,8 @@ var inspector_background: Panel
 var _hero_slot: Control
 var _body: TextureRect
 var _halo: TextureRect
-var _beads: TextureRect
+var _well: TextureRect
+var _grade_tab: GradeTab
 var _lintel: Panel
 var _body_material: ShaderMaterial
 var _portrait_key := ""
@@ -37,6 +38,14 @@ var remove_btn: Button
 var details_btn: Button
 var sell_btn: Button
 var policy_btn: Button
+
+
+## I–V grade tab on the portrait frame's lower lip, the same tab every rune slot draws (asrin 12 Dec: "add it").
+class GradeTab extends Control:
+	var grade := 0
+	func _draw() -> void:
+		if grade > 0:
+			RuneIcon.draw_grade_beads(self, Rect2(Vector2.ZERO, size), grade)
 
 
 class CornerSocket extends "res://ui/slot.gd":
@@ -51,6 +60,7 @@ class CornerSocket extends "res://ui/slot.gd":
 		if node != null:
 			var texture := UISkin.tex("rune_%s_g%d" % [family, node.grade])
 			draw_texture_rect(texture, Rect2(Vector2(3, 3), size - Vector2(6, 6)), false)
+			RuneIcon.draw_grade_beads(self, Rect2(Vector2.ZERO, size), int(node.grade))   # I–V tab, as on every rune slot
 		else:
 			var icon := Kit.icon("ui", "plus", Tokens.color("color.rune.cyan"))
 			draw_texture_rect(icon, Rect2(Vector2(2, 2), size - Vector2(4, 4)), false)
@@ -90,8 +100,10 @@ func _tower_card() -> void:
 	content = Panel.new()
 	content.add_theme_stylebox_override("panel", Kit.box("hudv3.band"))
 	content.size = Vector2(CARD_W, CARD_H)
-	var well := Parts.picture(Kit.tex("hudv3.portrait"), Vector2(76, 76))
-	_place(content, well, Rect2(16, 16, 76, 76))
+	# portrait frame = the tower slot in the rune / tower slot grade language (asrin 12 Dec: "the runes' one was
+	# better"): 92 px stone octagon, grade trim baked per G1–G5, 72 px body render centred in its well, 1:1
+	_well = Parts.picture(Kit.tex("hudv3.tower_slot", "default_92"), Vector2(92, 92))
+	_place(content, _well, Rect2(8, 8, 92, 92))
 	card.add_child(content)
 
 	_halo = Parts.picture(Kit.tex("card.tower", "halo_neutral"), Vector2(88, 88))
@@ -103,8 +115,9 @@ func _tower_card() -> void:
 	_hero_slot = Control.new()
 	_bind_tip(_hero_slot, func(t): return _tower_tip(t))
 	_place(content, _hero_slot, Rect2(16, 16, 76, 76))
-	_beads = Parts.picture(null, Vector2(76, 76))
-	_place(content, _beads, Rect2(16, 16, 76, 76))
+	_grade_tab = GradeTab.new()
+	_grade_tab.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(content, _grade_tab, Rect2(6, 8, 92, 92))   # 2 px left of the frame centre: keeps 2.6 px clear of the corner socket
 
 	hud.sock_slot = CornerSocket.new(hud.game, "socket", -1, Vector2(40, 40))
 	hud.sock_slot.on_click = func(_dbl): hud.show_structure_of("tower")
@@ -137,7 +150,7 @@ func _tower_card() -> void:
 		var tower = hud.game.selected_tower
 		return hud.tips.tip_for(tower.rune, tower) if is_instance_valid(tower) else ""
 
-	_place(content, hud.sock_slot, Rect2(64, 64, 40, 40))
+	_place(content, hud.sock_slot, Rect2(71, 62, 40, 40))   # 7 px right so the portrait I–V tab stays clear, 2 px up so its own tab ends above the stats
 
 	_lintel = Panel.new()
 	_lintel.name = "TowerNameLintel"
@@ -245,7 +258,9 @@ func _portrait(t, rarity: String) -> void:
 		return
 	_portrait_key = portrait_key
 	_halo.texture = Kit.tex("card.tower", "halo_" + family)
-	_beads.texture = Kit.tex("hudv3.beads", "g%d" % grade) if t.body_id != "" else null
+	_well.texture = Kit.tex("hudv3.tower_slot", ("g%d_92" % grade) if t.body_id != "" else "default_92")
+	_grade_tab.grade = grade if t.body_id != "" else 0
+	_grade_tab.queue_redraw()
 	if t.body_id == "":
 		_body.material = null
 		_body.texture = UISkin.tex("icon_cl_" + str(t.tower_class))

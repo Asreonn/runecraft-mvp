@@ -1,0 +1,83 @@
+{
+  "id": "icon.ui.flag",
+  "kind": "icon",
+  "version": "2.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
+  "params": {
+    "tone": {
+      "type": "string",
+      "default": "ink"
+    },
+    "color": {
+      "type": "color",
+      "default": {
+        "$at": [
+          {
+            "family": "@batch_c.palette.ink_800",
+            "gold": "@batch_c.palette.gold_200",
+            "ink": "@batch_c.palette.ink_800"
+          },
+          "$param.tone"
+        ]
+      }
+    },
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "layers": [
+    {
+      "type": "group",
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M-10.00 -16.00 L-10.00 -2.20 L11.80 -2.20 L5.80 -10.20 L10.15 -16.00 Z",
+                "M-10.30 -17.00 L-12.20 -17.00 L-12.20 -2.20 L-10.30 -2.20 Z",
+                "M-13.70 -17.00 L-13.70 15.80 L-12.50 15.80 L-12.50 -17.00 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M14.00 0.00 L8.00 -8.00 L14.00 -16.00 L10.15 -16.00 L5.80 -10.20 L11.80 -2.20 L-10.00 -2.20 L-10.00 0.00 Z",
+                "M-10.30 -2.20 L-12.20 -2.20 L-12.20 -17.00 L-12.50 -17.00 L-12.50 15.80 L-13.70 15.80 L-13.70 18.00 L-10.30 18.00 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

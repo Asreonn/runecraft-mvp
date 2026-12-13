@@ -80,7 +80,7 @@ func run(g, t) -> void:
 	t.finish()
 
 func _layout(g, t) -> void:
-	var sizes := [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1440, 1080), Vector2i(2560, 1080), Vector2i(1080, 1920)]
+	var sizes := [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1440, 1080), Vector2i(2560, 1080), Vector2i(2560, 1440), Vector2i(1080, 1920)]
 	var viewport := SubViewport.new()
 	viewport.disable_3d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -90,7 +90,7 @@ func _layout(g, t) -> void:
 	g.hud.reparent(viewport)
 	var language: String = T.lang
 	for physical: Vector2i in sizes:
-		var factor := minf(float(physical.x) / 1920.0, float(physical.y) / 1080.0)
+		var factor := minf(1.0, float(physical.y) / 1080.0)
 		viewport.size = physical
 		viewport.size_2d_override = Vector2i(roundi(physical.x / factor), roundi(physical.y / factor))
 		await t.process_frame
@@ -99,19 +99,34 @@ func _layout(g, t) -> void:
 			T.load_lang(locale)
 			var item := {"tower": "trapper", "rarity": "legendary", "rolls": {"attack": 1.3, "power": 1.3, "range_add": 1.25}}
 			var owner: Control = g.hud.inv_slots[0]
-			for text: String in [M.body_tip(item), A.text("R07", "desc"), M.body_tip(item).repeat(6)]:
+			var tower_tip := M.body_tip(item)
+			var long_tip := (tower_tip + "\n").repeat(24)
+			for text: String in [tower_tip, A.text("R07", "desc"), long_tip]:
 				g.hud.show_tip(text, owner)
 				await t.process_frame
 				await t.process_frame
 				await t.process_frame
 				t.check(g.hud.ui_rect().encloses(g.hud.tip.get_global_rect()), "%s/%s tooltip inside viewport" % [physical, locale])
 				t.check(g.hud.tip.get_global_rect().encloses(g.hud.tip_text.get_global_rect()), "%s/%s text within frame" % [physical, locale])
-				if text.length() > 2000:
+				var wave: Rect2 = g.hud.status.wave_plaque.get_global_rect()
+				var start: Rect2 = g.hud.next_row.get_global_rect()
+				var tip: Rect2 = g.hud.tip.get_global_rect()
+				t.check(not tip.intersects(wave) and not tip.intersects(start), "%s/%s tooltip clears the wave controls" % [physical, locale])
+				if text == long_tip:
 					g.hud.tips.set_alt(true)
 					g.hud.tip_text.scroll_to_line(g.hud.tip_text.get_line_count() - 1)
 					await t.process_frame
-					var scrolled: bool = g.hud.tip_text.get_v_scroll_bar().value > 0 if g.hud.tip.size.y >= (g.hud.ui_rect().size.y - 16.0) else true
-					t.check(g.hud.tips.locked and scrolled, "%s/%s long tooltip scroll reachable with Alt" % [physical, locale])
+					var bar: VScrollBar = g.hud.tip_text.get_v_scroll_bar()
+					var bottom := bar.max_value - bar.page
+					t.check(g.hud.tips.locked and bottom > 0.0 and is_equal_approx(bar.value, bottom),
+						"%s/%s long tooltip reaches its bottom with Alt" % [physical, locale])
+					t.check(bar.self_modulate.a == 0.0, "%s/%s tooltip scrollbar is transparent" % [physical, locale])
+					await g.hud.tips.open_keyword("tick", 0)
+					var nested_panel: PanelContainer = g.hud.tips.nested.back() if not g.hud.tips.nested.is_empty() else null
+					t.check(nested_panel != null and g.hud.ui_rect().encloses(nested_panel.get_global_rect()),
+						"%s/%s nested keyword tip inside viewport" % [physical, locale])
+					t.check(nested_panel != null and (nested_panel.get_child(0) as RichTextLabel).get_v_scroll_bar().self_modulate.a == 0.0,
+						"%s/%s nested keyword scrollbar is hidden" % [physical, locale])
 					g.hud.tips.set_alt(false)
 				g.hud.tips.close_all()
 			var preview := Control.new()

@@ -145,17 +145,15 @@ func run(g, t) -> void:
 	var fast_e = actors["fast"]
 	var brute_e = actors["brute"]
 	var mage_e = actors["mage"]
-	var fast_max_y := 0.0
-	var brute_max_roll := 0.0
-	for _step in 30:
-		fast_e.refresh_visual(g.now, 0.03)
-		brute_e.refresh_visual(g.now, 0.03)
-		mage_e.refresh_visual(g.now, 0.03)
-		fast_max_y = maxf(fast_max_y, fast_e._model_pose.origin.y)
-		brute_max_roll = maxf(brute_max_roll, absf(brute_e._model_pose.basis.orthonormalized().get_euler().x))
-	t.check(is_equal_approx(fast_e.position.y, fast_e.world_pos().y), "root enemy position stays grounded while model animates")
-	t.check(fast_max_y > 0.03 and fast_e._model_pose.basis.orthonormalized().get_euler().z < -0.05, "fast enemy has bouncy walk bob and forward lean")
-	t.check(brute_max_roll > 0.08, "brute has heavy side-to-side sway")
+	for actor in [fast_e, brute_e, mage_e]:
+		actor.refresh_visual(g.now, 0.8)
+		var first: Transform3D = actor._body_slot.pose
+		var moved := false
+		for step in 20:
+			actor.refresh_visual(g.now, 0.03)
+			moved = moved or not first.is_equal_approx(actor._body_slot.pose)
+		t.check(moved and actor._clip == &"walk", actor.kind + " authored gait moves hips")
+		t.check(is_equal_approx(actor.position.y, actor.world_pos().y), actor.kind + " stays grounded during walk")
 	# Gaits (user 3 Dec): the drummer (mage id) marches on the ground now; every kind maps to a known gait and death
 	mage_e.base_speed = 0.0
 	mage_e.refresh_visual(g.now, 0.1)
@@ -170,7 +168,11 @@ func run(g, t) -> void:
 	t.check(bad.is_empty(), "every ANIM profile has a known gait and death: %s" % str(bad))
 	t.check(Enemy.ANIM.boss.gait == "heavy" and Enemy.ANIM.splitter.gait == "crawl", "bosses walk heavy, mud crawls")
 	# crawl keeps the belly on the ground and stretches along the walking direction; hop leaves the ground
-	var probe = actors["normal"]
+	var probe := Enemy.new()
+	g.add_child(probe)
+	# Use a real static asset to exercise custom-path fallback.
+	probe.setup(1, "normal", 100.0, g.wb.curve, g.spec, 1, 1, null, {"glb":"units/tower.glb"})
+	t.check(probe._asset == "units/tower.glb" and probe._rig.player == null, "static custom model uses procedural motion")
 	probe._anim_cfg = Enemy.ANIM.mudling
 	var max_y := 0.0
 	var max_fwd := 0.0
@@ -185,7 +187,7 @@ func run(g, t) -> void:
 		probe.refresh_visual(g.now, 0.03)
 		max_y = maxf(max_y, probe._model_pose.origin.y)
 	t.check(max_y > 0.04, "hop: airborne (y=%.3f)" % max_y)
-	probe._anim_cfg = Enemy.ANIM.normal
+	probe.free()
 	# Hit flinch reacts to flash and decays
 	fast_e.flash = 0.12
 	fast_e.refresh_visual(g.now, 0.01)

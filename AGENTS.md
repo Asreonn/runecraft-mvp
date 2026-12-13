@@ -86,7 +86,7 @@ bash tools/import_check.sh
 python3 tools/verify_layout.py
 ```
 
-`tests/rendered.sh` invokes gamescope UI and world suites at five viewport sizes;
+`tests/rendered.sh` invokes gamescope UI and world suites at six viewport sizes (including 2560×1440);
 see `tests/README.md` for direct commands. Python includes mechanics scenarios,
 monotonicity and compiler parity. Sandbox success requires a real result,
 not just exit code zero. Report exact totals, errors and limitations. A missing

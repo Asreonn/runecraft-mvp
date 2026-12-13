@@ -23,8 +23,7 @@ static func under_screen(game, point: Vector2):
 		var segment := top - base
 		var fraction := clampf((point - base).dot(segment) / maxf(segment.length_squared(), 0.001), 0.0, 1.0)
 		var distance := point.distance_to(base + segment * fraction)
-		var m: Dictionary = EnemyScript.metrics_for(str(enemy.kind))
-		var r3: float = float(m.get("radius_3d", 0.20 if enemy.kind == "boss" else 0.13)) if not m.is_empty() else (0.20 if enemy.kind == "boss" else 0.13)
+		var r3: float = enemy.model_radius
 		var radius := maxf(10.0, r3 * 1.15 * pixels)
 		var depth: float = game.cam.global_position.distance_squared_to(enemy.global_position)
 		if distance <= radius and (distance < closest - 0.01 or (absf(distance - closest) <= 0.01 and depth < best_depth)):

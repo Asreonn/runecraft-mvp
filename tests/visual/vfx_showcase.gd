@@ -763,6 +763,12 @@ func _prepare_capture_actors(row: Dictionary) -> void:
 		# at (0.2,0.05,0.2). Restore the real runtime actor transform, never its source.
 		e.scale = Vector3.ONE
 		e.visible = not single or e == target
+		# Authored Duet rigs open on the spawn clip, whose first frame is scaled to
+		# ~0.001. A capture shows the actor after it, so play the clip out once.
+		var spawn_left := 0.0
+		if e._rig != null and e._clip == &"spawn":
+			spawn_left = maxf(0.0, e._rig.duration(&"spawn") - e._clip_time) + 0.001
+		e.refresh_visual(game.now, spawn_left)
 		e.refresh_visual(game.now, 0.0)
 
 

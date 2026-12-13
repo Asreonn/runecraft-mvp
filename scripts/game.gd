@@ -254,13 +254,15 @@ func _prewarm_enemy_models() -> void:
 		return
 	var seen := {}
 	for kind in EnemyScript.get_types(spec):
-		var rel := str(EnemyScript.get_types(spec)[kind].get("glb", ""))
-		if rel == "" or seen.has(rel):
-			continue
-		seen[rel] = true
-		var n: Node3D = GLB.instance(rel, true)
-		if n != null:
-			n.free()
+		# Spawns resolve the legacy key to a Duet variant (a/b/c) or a boss phase (p1–p3); warm every one of them so
+		# no first b/c spawn or phase crossing parses a GLB mid-wave.
+		for rel in EnemyScript.Art.all_paths(str(EnemyScript.get_types(spec)[kind].get("glb", ""))):
+			if rel == "" or seen.has(rel):
+				continue
+			seen[rel] = true
+			var n: Node3D = GLB.instance(rel, true)
+			if n != null:
+				n.free()
 
 
 func _ready() -> void:
@@ -527,10 +529,11 @@ func _loading_warmup() -> void:
 	var types: Dictionary = EnemyScript.get_types(spec)
 	var i := 0
 	for kind in types:
-		var rel := str(types[kind].get("glb", ""))
+		var rel := EnemyScript.Art.resolve(str(types[kind].get("glb", "")))
 		if rel == "" or seen.has(rel):
 			continue
 		seen[rel] = true
+		# Variants b/c and boss phases share these material flags, so one compiled look per kind covers them.
 		# three copies: the shared (emission-primed) look, a flashing copy and a fading death copy, so all three
 		# material variants are compiled here and never mid-wave (6 Dec hitch probe)
 		for variant in ["base", "flash", "fade"]:
@@ -677,7 +680,7 @@ func _setup_env() -> void:
 	# face of every block is lit and the other sits in sky fill, long readable cast shadows; brighter key (was 0.58,
 	# yaw -22). Penumbra comes from shadow_blur + the ultra soft-shadow filter (graphics.gd), not light_angular_distance
 	# (PCSS turned voxel shadows grainy in tools/lookdev.gd variants ref_sun/vn2b).
-	sun.rotation_degrees = Vector3(-49, 64, 0)
+	sun.rotation_degrees = preload("res://scripts/world/footprints.gd").SUN_ROTATION_DEG   # pre-rendered footprints match it
 	sun.light_energy = float(args.get("sun", "0.94"))
 	sun.light_color = Color(1.0, 0.94, 0.83)
 	sun.shadow_enabled = true
@@ -2124,7 +2127,7 @@ func try_spawn(kind: String, entry := -1.0) -> bool:
 
 
 ## Low-level creation is also used by fixture tests that deliberately stack actors.
-func _spawn(kind: String, entry := -1.0, lane_id := 99, camp_id := -1, route_override: Curve3D = null, spawn_wave := -1, allow_elite := true, force_elite := false) -> void:
+func _spawn(kind: String, entry := -1.0, lane_id := 99, camp_id := -1, route_override: Curve3D = null, spawn_wave := -1, allow_elite := true, force_elite := false, inherited_variant := -1) -> void:
 	if spawn_wave < 0: spawn_wave = wave
 	var e := Node3D.new()
 	e.set_script(EnemyScript)
@@ -2132,7 +2135,7 @@ func _spawn(kind: String, entry := -1.0, lane_id := 99, camp_id := -1, route_ove
 	if camps.roads_v1 and camp_id < 0: camp_id = camps.active
 	var route: Curve3D = route_override if route_override != null else camps.spawn_curve(camp_id)
 	var hp := wave_hp(spawn_wave)
-	var appearance: Dictionary = {}
+	var appearance := {"variant": inherited_variant if inherited_variant >= 0 else posmod(next_eid, 3)}
 	if camps.roads_v1:
 		e.camp_id = camp_id
 		if kind == "boss" and camp_id >= 0:
@@ -2177,7 +2180,8 @@ func spawn_enemy_v3(kind: String, parent, entry: float, generation: int, root_hp
 	# Use this actor's actual route, including legacy fixtures, and ordinary lane admission.
 	var lane_id: int = lanes.admission(kind, entry, parent.path)
 	if lane_id == 99: lane_id = int(parent.lane)
-	_spawn(kind, entry, lane_id, int(parent.camp_id), parent.path, int(parent.get_meta("spawn_wave", wave)), false)
+	_spawn(kind, entry, lane_id, int(parent.camp_id), parent.path, int(parent.get_meta("spawn_wave", wave)), false, false,
+		parent.art_variant if kind in ["mudling", "mudlet"] else -1)
 	var child = enemies.back()
 	child.v3_state["generation"] = generation
 	child.v3_state["root_hp"] = root_hp

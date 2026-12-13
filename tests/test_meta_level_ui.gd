@@ -45,6 +45,14 @@ func run(_g, t) -> void:
 	Menu.autostart = false
 	var menu = load("res://ui/meta_menu.tscn").instantiate()
 	t.root.add_child(menu)
+	await t.process_frame
+	for key: String in ["continue", "tutorial", "settings"]:
+		var nav: Button = menu._nav_btns[key]
+		var glyph := nav.find_child("NavIcon", true, false) as TextureRect
+		var well := glyph.get_parent() as Control if glyph != null else null
+		t.check(well != null and glyph.size == Vector2(18, 18)
+			and glyph.get_global_rect().get_center().distance_to(well.get_global_rect().get_center()) <= 1.0,
+			"%s sidebar glyph stays centred and square" % key)
 	t.check(menu._plaque_level.text == str(int(info.level)), "the plaque level badge equals level_info().level")
 	var want_frac: float = float(info.into) / float(maxi(1, int(info.need)))
 	t.check(is_equal_approx(float(menu._plaque_xp.get("ratio")), clampf(want_frac, 0.0, 1.0)), "the plaque XP bar ratio equals into/need")
@@ -106,6 +114,62 @@ func run(_g, t) -> void:
 	t.check(not menu._grace_badge.visible, "no unspent points → no nav badge")
 	menu._spec_view.refresh()
 	t.check(menu._spec_view._gp_lbl.text == T.t("st3_grace_points", {"n": 0}), "the tree view count reads the same engine number")
+	var tree = menu._spec_view
+	for key in ["g:GR_poison", "s:SD2"]:
+		tree.set_zoom(1.4, Vector2.ZERO)
+		var target := Vector2(tree.web_canvas.size.x - tree.CARD_W * 0.5 - 16.0, 90.0)
+		tree.pan += target - tree._stone_rect(key).get_center()
+		var initial_pan: Vector2 = tree.pan
+		tree._select(key)
+		await t.process_frame
+		await t.process_frame
+		var card: Rect2 = tree.web_canvas.get_global_transform().affine_inverse() * tree._card.get_global_rect()
+		var canvas := Rect2(Vector2.ZERO, tree.web_canvas.size)
+		var group: Rect2 = tree._stone_rect(key)
+		for neighbour in tree._neighbours(key):
+			group = group.merge(tree._stone_rect(neighbour))
+		t.check(tree.pan != initial_pan and canvas.grow(0.1).encloses(group) and not group.intersects(card.grow(11.5)),
+			"%s and its neighbours pan into view clear of the card" % key, str([group, card]))
+
+	t.context = "meta_level_ui/tree_glyph_card"
+	# Use the smaller start-open Grace stone and one stone of each Specialization tier.
+	var seats := {"g:GR_fire": 12.0, "s:SD2": 10.0, "s:SD3": 16.0, "s:SD6": 22.0, "s:S00": 26.0}
+	tree.set_zoom(0.62, Vector2.ZERO)
+	for key: String in seats:
+		var radius: float = tree._radius(key)
+		t.check(float(seats[key]) <= (2.0 - 0.56) * radius,
+			"%s glyph square clears all stone edges at the half-open zoom" % key)
+	for z in [tree.MIN_OVERVIEW_ZOOM, 0.62, 1.4, 2.2]:
+		tree.set_zoom(z, Vector2.ZERO)
+		for key: String in seats:
+			t.check(tree._glyph_size(key) == seats[key], "%s glyph seat stays fixed at zoom %.2f" % [key, z])
+	# Decision 37: zoom never drops below the minimum overview zoom, and at that zoom every fixed
+	# glyph seat (all tiers, Grace and the shared centre emblem) still clears its stone.
+	tree.set_zoom(0.01, Vector2.ZERO)
+	t.check(is_equal_approx(tree.zoom, tree.MIN_OVERVIEW_ZOOM), "zoom stops at the minimum overview zoom (decision 37)")
+	tree.fit_view()
+	t.check(tree.zoom >= tree.MIN_OVERVIEW_ZOOM, "full-tree Fit stops at the minimum overview zoom (decision 37)", str(tree.zoom))
+	tree.set_zoom(tree.MIN_OVERVIEW_ZOOM, Vector2.ZERO)
+	var seat_clear := true
+	for key: String in tree._pos:
+		if key == "g:G00":
+			continue # the shared centre stone is drawn once as s:S00
+		if tree._glyph_size(key) > 1.44 * tree._radius(key):
+			seat_clear = false
+			print("glyph seat overflows its stone at minimum zoom: ", key, " glyph=", tree._glyph_size(key), " radius=", tree._radius(key))
+	t.check(seat_clear, "every fixed glyph seat clears its stone at the minimum overview zoom")
+	tree.set_zoom(1.0, Vector2.ZERO)
+	await t.process_frame
+	await t.process_frame
+	var card_now: Rect2 = tree._card_canvas_rect()
+	var edge := Vector2(card_now.position.x - 2.0, card_now.get_center().y)
+	var radius: float = tree._radius("g:GR_poison")
+	tree.pan += edge - tree._stone_rect("g:GR_poison").get_center()
+	t.check(tree._stone_under_card("g:GR_poison", edge, radius, card_now) and tree._hit(edge) != "g:GR_poison",
+		"a stone crossing the details card is neither drawn nor clickable")
+	tree.pan += Vector2(120.0, card_now.get_center().y) - tree._stone_rect("g:GR_poison").get_center()
+	t.check(not tree._stone_under_card("g:GR_poison", tree._to_screen(tree._pos["g:GR_poison"]), radius, card_now),
+		"a stone clear of the card is not clipped")
 
 	# restore the game overlay the hover checks hid (the harness frees this scene on the next fresh_game anyway)
 	for cl in _g.find_children("*", "CanvasLayer", true, false):

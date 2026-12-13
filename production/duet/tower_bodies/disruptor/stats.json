@@ -1,0 +1,62 @@
+{
+ "id": "disruptor",
+ "name": "Disruptor / Bozucu",
+ "rarity": "rare",
+ "grades": {
+  "1": {
+   "footprint": 32,
+   "tris": 642,
+   "parts": [
+    "anim_segment",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 948,
+   "parts": [
+    "anim_segment",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1370,
+   "parts": [
+    "anim_segment",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 1500,
+   "parts": [
+    "anim_segment",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 1568,
+   "parts": [
+    "anim_segment",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

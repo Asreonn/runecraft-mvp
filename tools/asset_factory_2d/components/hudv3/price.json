@@ -42,10 +42,10 @@
   ],
   "minimum_scale": 0.85,
   "preview_bleed": [
-   4,
-   4,
-   4,
-   4
+   6,
+   6,
+   6,
+   6
   ]
  },
  "id": "component.hudv3.price",
@@ -66,41 +66,79 @@
    "y": 0,
    "w": "$param.w",
    "h": "$param.h",
-   "fill": "@batch_e.palette.night_900",
    "corner": {
-    "chamfer": 6
+    "chamfer": 4.5
    },
-   "stroke": {
-    "color": "@batch_e.palette.ink_900",
-    "width": 1.6
-   }
+   "fill": "@hudv3.kit.stone_700"
   },
   {
    "type": "rect",
-   "x": 2,
-   "y": 2,
-   "w": {
+   "x": 0,
+   "y": 0,
+   "w": "$param.w",
+   "h": {
+    "$calc": [
+     "-",
+     "$param.h",
+     1
+    ]
+   },
+   "corner": {
+    "chamfer": 4.5
+   },
+   "fill": "@hudv3.kit.night_900",
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 1.4,
+    "align": "inside"
+   }
+  },
+  {
+   "type": "line",
+   "x1": 4,
+   "y1": 2.4,
+   "x2": {
     "$calc": [
      "-",
      "$param.w",
      4
     ]
    },
-   "h": {
+   "y2": 2.4,
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 1.6,
+    "opacity": 0.9
+   }
+  },
+  {
+   "type": "line",
+   "x1": 5,
+   "y1": {
     "$calc": [
      "-",
      "$param.h",
-     4
+     2.6
     ]
    },
-   "fill": "none",
-   "corner": {
-    "chamfer": 4.5
+   "x2": {
+    "$calc": [
+     "-",
+     "$param.w",
+     5
+    ]
+   },
+   "y2": {
+    "$calc": [
+     "-",
+     "$param.h",
+     2.6
+    ]
    },
    "stroke": {
-    "color": "@batch_c.palette.stone_500",
-    "width": 1.2,
-    "opacity": 0.7
+    "color": "@hudv3.kit.night_450",
+    "width": 0.8,
+    "opacity": 0.6
    }
   }
  ],
@@ -109,45 +147,38 @@
   "poor": {
    "layers": [
     {
+     "$replace": 0,
      "type": "rect",
      "x": 0,
      "y": 0,
      "w": "$param.w",
      "h": "$param.h",
-     "fill": "@batch_e.palette.night_900",
      "corner": {
-      "chamfer": 6
+      "chamfer": 4.5
      },
-     "stroke": {
-      "color": "@batch_e.palette.ink_900",
-      "width": 1.6
-     }
+     "fill": "@hudv3.kit.red_700"
     },
     {
+     "$replace": 1,
      "type": "rect",
-     "x": 2,
-     "y": 2,
-     "w": {
-      "$calc": [
-       "-",
-       "$param.w",
-       4
-      ]
-     },
+     "x": 0,
+     "y": 0,
+     "w": "$param.w",
      "h": {
       "$calc": [
        "-",
        "$param.h",
-       4
+       1
       ]
      },
-     "fill": "none",
      "corner": {
       "chamfer": 4.5
      },
+     "fill": "@hudv3.kit.night_900",
      "stroke": {
-      "color": "@batch_c.palette.red_400",
-      "width": 1.2
+      "color": "@hudv3.kit.red_900",
+      "width": 1.4,
+      "align": "inside"
      }
     }
    ]

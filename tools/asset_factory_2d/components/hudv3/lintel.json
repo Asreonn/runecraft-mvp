@@ -27,8 +27,7 @@
     "w": "$param.w",
     "h": 44,
     "corner": 9
-   },
-   "shadow": "@elevation.raised"
+   }
   }
  ],
  "states": {
@@ -41,8 +40,7 @@
       "w": "$param.w",
       "h": 44,
       "corner": 9
-     },
-     "shadow": "@elevation.raised"
+     }
     }
    ]
   },
@@ -54,8 +52,7 @@
       "w": "$param.w",
       "h": 44,
       "corner": 9
-     },
-     "shadow": "@elevation.raised"
+     }
     }
    ]
   }

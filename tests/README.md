@@ -113,7 +113,7 @@ comparing author changes with the baseline.
 
 ## Main-project acceptance entry points
 
-From the game root: `bash tests/python/run.sh` (scenarios, monotonicity, compiler parity), `bash tests/rendered.sh` (gamescope UI/world at five sizes), `bash tools/import_check.sh`, `python3 tools/verify_layout.py`. Outputs stay in `tests/artifacts/`. The migration report records sandbox/host gates and known pre-existing dummy-renderer shutdown leaks; a passing assertion count does not override a failing shell exit.
+From the game root: `bash tests/python/run.sh` (scenarios, monotonicity, compiler parity), `bash tests/rendered.sh` (gamescope UI/world at six sizes), `bash tools/import_check.sh`, `python3 tools/verify_layout.py`. Outputs stay in `tests/artifacts/`. The migration report records sandbox/host gates and known pre-existing dummy-renderer shutdown leaks; a passing assertion count does not override a failing shell exit.
 
 
 ## AN9–AN10: camp chain, continuous army and contact VFX
@@ -206,14 +206,14 @@ Do not wrap the suite in an outer Godot lock: each engine stage owns that same l
 `test_ui_inspect.gd` exercises the shared bottom-left camp/enemy/tower card,
 visible actor picking, live effective stats/status expiry and death/leak/free/load
 selection cleanup in EN/TR. `test_ui_inspect_layout.gd` measures all 12 structure
-decision views in EN/TR at the same five viewports as `rendered.sh`, including
+decision modes in EN/TR at the same six viewports as `rendered.sh`, including
 long altar/receipt lists, clipped scrolling and the shared inspector frame.
-Its 130 decision measurements (including a single artifact offer) go to `tests/artifacts/ui-inspect/geometry.json`.
+Its 156 decision measurements (including a single artifact offer) go to `tests/artifacts/ui-inspect/geometry.json`.
 These are headless Control geometry tests; GPU appearance remains a host gate.
 
 ## Visual v1 coverage and comparisons
 
-`rendered.sh` now runs **20 serial runs**: UI and world, EN/TR, at all five sizes.
+`rendered.sh` now runs **24 serial runs**: UI and world, EN/TR, at all six sizes (1920×1080, 1280×720, 1440×1080, 2560×1080, 2560×1440, 1080×1920).
 It requires the shared external Godot lock. Output is under
 `tests/artifacts/visual_v1/{ui,world}-SIZE-LANG/`; the wrapper returns **77 / HOST_GATE**
 when no DRM render device exists, and never substitutes dummy-renderer screenshots.

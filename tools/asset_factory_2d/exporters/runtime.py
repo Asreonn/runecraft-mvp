@@ -76,6 +76,29 @@ def selections(service):
     for state in ("default", "hover", "pressed", "active"):
         yield Selection("hudv3.key", state, state, margins=(10, 8, 10, 8))
     yield Selection("hudv3.well", margins=(8, 8, 8, 8))
+    # Joined speed control (Claude, 11 Dec, duet polish round 6): one trough, flush segments, lit chosen speed.
+    yield Selection("hudv3.speed_track", margins=(12, 10, 12, 10))
+    for state in ("default", "hover", "pressed", "active"):
+        yield Selection("hudv3.speed_seg", state, state, margins=(8, 8, 8, 8))
+    # Tempo rail (Claude, 11 Dec, duet polish round 9, asrin: "1x 5x much more distinct"): a groove (nine-slice, lit
+    # up to the chosen stop), one octagon stop per speed and the cyan gem knob on the chosen one. Numbers are labels.
+    for state in ("default", "lit"):
+        yield Selection("hudv3.speed_groove", state, state, margins=(8, 6, 8, 6))
+    for state in ("default", "hover", "pressed", "passed"):
+        yield Selection("hudv3.speed_stop", state, state)
+    for state in ("default", "hover"):
+        yield Selection("hudv3.speed_knob", state, state)
+    # Recipe rows (Claude, 11 Dec, duet polish round 9): one row per ability of the rune on the altar; selected = cyan light.
+    for state in ("default", "hover", "selected", "locked"):
+        yield Selection("hudv3.recipe_row", state, state, margins=(8, 8, 8, 8))
+    # Loot reveal (Claude, 11 Dec, duet polish round 7, asrin: a clean glow, no rays): the rarity glow behind the chest
+    # (320), behind each card (240) and on a merchant chest tile (96), and the rarity edge on a face-down 98x134 card. 1:1, never scaled.
+    for rarity in ("common", "uncommon", "rare", "epic", "legendary"):
+        src = "default" if rarity == "common" else rarity
+        yield Selection("hudv3.loot_glow", rarity, src, {"d": 320})
+        yield Selection("hudv3.loot_glow", "card_" + rarity, src, {"d": 240})
+        yield Selection("hudv3.loot_glow", "tile_" + rarity, src, {"d": 96})
+        yield Selection("hudv3.card_tell", rarity, src)
     for name in ("medallion_level", "medallion_wave", "medallion_castle"):
         yield Selection(f"hudv3.{name}")
     for state in ("default", "boss"):
@@ -110,8 +133,6 @@ def selections(service):
     for state in ("default", "info", "blocked", "spent", "gain", "warning"):
         yield Selection("hudv3.toast", state, state)
     yield Selection("hudv3.portrait", "default", "default")
-    for grade in range(1, 6):
-        yield Selection("hudv3.beads", f"g{grade}", "default", {"count": grade})
     yield Selection("hudv3.channel", "default", "default")
     for state in ("default", "gold", "red"):
         yield Selection("hudv3.lintel", state, state)
@@ -122,6 +143,39 @@ def selections(service):
         for suffix in ("", "_hover", "_pressed"):
             yield Selection("hudv3.button", kind + suffix, kind + suffix)
     yield Selection("hudv3.button", "disabled", "disabled")
+    # Modular kit (Claude, 11 Dec, duet polish round 2): panel shell, title plate, rule, section strip, page tab,
+    # item slots (below) and the craft altar ground. Variants are states; sizes are nine-slice or 1:1.
+    for state in ("default", "gold", "rune", "deep", "danger"):
+        yield Selection("hudv3.frame", state, state, {"w": 120, "h": 120}, margins=(28, 28, 28, 28))
+    for state in ("default", "gold", "rune", "danger"):
+        yield Selection("hudv3.header", state, state, {"w": 120, "h": 40}, margins=(24, 12, 24, 12))
+    for state in ("default", "gold", "rune"):
+        yield Selection("hudv3.divider", state, state, {"w": 64}, margins=(12, 5, 12, 5))
+    for state in ("default", "rune", "gold", "danger"):
+        yield Selection("hudv3.section", state, state, {"w": 96}, margins=(12, 8, 12, 8))
+    for state in ("default", "hover", "active"):
+        yield Selection("hudv3.tab", state, state, {"w": 140, "h": 40}, margins=(12, 12, 12, 12))
+    # Item slots (round 3, asrin 11 Dec: keep the live shapes): rune = 45-degree chamfered square, tower = octagon
+    # plate, artifact = pointy-top hexagon; grade frames g1-g5; light overlays per shape. Name suffix = size in px.
+    def sized(cid, states, sizes, default_size):
+        for size in sizes:
+            for state in states:
+                yield Selection(cid, state if size == default_size else f"{state}_{size}", state, {"s": size})
+    grades = ("default", "g1", "g2", "g3", "g4", "g5", "locked")
+    yield from sized("hudv3.rune_slot", grades, (48, 64, 84), 48)
+    yield from sized("hudv3.tower_slot", grades, (48, 64, 92), 48)   # 92: tower card portrait frame
+    yield from sized("hudv3.relic_slot", ("default", "r_common", "r_uncommon", "r_rare", "r_epic", "r_legendary",
+                                          "cursed", "locked"), (48, 64), 64)
+    lights = tuple(f"{shape}_{kind}" for shape in ("rune", "tower", "relic")
+                   for kind in ("hover", "selected", "drop_ok", "drop_bad", "new"))
+    yield from sized("hudv3.slot_light", lights, (48, 64, 84), 48)
+    # Rune family wash for the well (round 4, asrin 11 Dec): over the slot, under the rune icon.
+    yield from sized("hudv3.rune_tint", ("fire", "ice", "electric", "poison", "water", "stone", "light", "blood", "meteor",
+                                         "volcano", "golem", "hive", "mana", "wind"), (48, 64, 84), 48)
+    for state in ("g1", "g2", "g3", "g4", "g5"):
+        yield Selection("hudv3.grade_tab", state, state)
+    for state in ("default", "charged"):
+        yield Selection("hudv3.altar", state, state)
     # Merchant chests (D5, 9 Dec): flat front walnut+iron chests in 3 sizes × 2 kinds × 5 rarity lock gems, 1:1
     for chest_kind, is_rune in (("rune", True), ("tower", False), ("artifact", False)):   # artifact: hexagon emboss
         for tier, dims, rivets, mega in (
@@ -198,7 +252,7 @@ def _body_portraits(root, output, entries, cache):
 RENDER_SIZES = {"structure": ((72,), "structure_{}", {k: "#C9B796" for k in ("altar", "caravan", "cave", "runestone", "tribe")}),
                 "chest": ((56, 72, 128), "chest_{}", rune_icons.CHESTS),     # 56: shop cards (chests v4, 9 Dec)
                 "enemy": ((44, 72), "enemy_{}", rune_icons.ENEMIES),
-                "stall": ((64, 72, 84), "structure_stall_{}", {k: "#C9B796" for k in ("castle", "rune_trader", "tower_architect", "relic_dealer", "gambler")})}
+                "stall": ((64, 72, 84), "structure_stall_{}", {k: "#C9B796" for k in ("castle", "rune_trader", "tower_architect", "relic_dealer", "gambler", "priest", "blacksmith", "money_changer")})}
 
 
 def _render_icons(root, output, entries, cache):

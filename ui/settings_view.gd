@@ -81,7 +81,7 @@ func setup(ctx: String, getter: Callable, setter: Callable, opts := {}) -> void:
 	panel.name = "SettingsPanel"
 	var sb: StyleBox = Kit.box("hudv3.band").duplicate()
 	for side in [SIDE_LEFT, SIDE_RIGHT]: sb.set_content_margin(side, 28.0)
-	sb.set_content_margin(SIDE_TOP, 44.0)
+	sb.set_content_margin(SIDE_TOP, Parts.TITLE_CONTENT_TOP)
 	sb.set_content_margin(SIDE_BOTTOM, 26.0)
 	panel.add_theme_stylebox_override("panel", sb)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -150,7 +150,7 @@ func _fit() -> void:
 		return
 	var vp: Vector2 = get_viewport_rect().size
 	var top := 116.0 if context == "game" else 40.0           # UI_RULES §2: modals stay below the top HUD
-	var want := _content_h + 44.0 + 26.0 + 18.0 + 44.0 + 8.0 if _content_h > 0.0 else H   # margins + gap + footer
+	var want := _content_h + Parts.TITLE_CONTENT_TOP + 26.0 + 18.0 + 44.0 + 8.0 if _content_h > 0.0 else H
 	var h := minf(maxf(want, 420.0), vp.y - top - 24.0)
 	panel.size = Vector2(minf(W, vp.x - 32.0), h)
 	panel.position = Vector2(roundf((vp.x - panel.size.x) * 0.5), roundf(maxf(top, (vp.y - h) * 0.5)))

@@ -1,10 +1,16 @@
 {
   "id": "icon.sigil.ability.mana_echo",
   "kind": "icon",
-  "version": "1.0.0",
-  "size": {"w": "@craft.geometry.sigil_canvas", "h": "@craft.geometry.sigil_canvas"},
+  "version": "2.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
   "params": {
-    "tone": {"type": "string", "default": "family"},
+    "tone": {
+      "type": "string",
+      "default": "family"
+    },
     "color": {
       "type": "color",
       "default": {
@@ -18,40 +24,75 @@
         ]
       }
     },
-    "scale": {"type": "number", "default": 1}
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
   },
   "layers": [
     {
       "type": "group",
-      "layers": [
-        {
-          "type": "path",
-          "d": "M0 -5 L5 0 L0 5 L-5 0 Z M-8 -4 Q-11 0 -8 4 M8 -4 Q11 0 8 4",
-          "fill": "none",
-          "transform": {"scale": "$param.scale"},
-          "stroke_pair": {
-            "groove": {
-              "color": "@batch_c.palette.ink_900",
-              "width": {"$calc": ["/", "@craft.geometry.sigil_groove", "$param.scale"]},
-              "join": "round",
-              "cap": "round"
-            },
-            "offset": [0, {"$calc": ["/", "@craft.geometry.sigil_engrave", "$param.scale"]}],
-            "inlay": {
-              "color": "$param.color",
-              "width": {"$calc": ["/", "@craft.geometry.sigil_width", "$param.scale"]},
-              "join": "round",
-              "cap": "round"
-            }
-          }
-        }
-      ],
       "transform": {
         "translate": [
-          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]},
-          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
         ]
-      }
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M8.41 -9.03 L9.89 -7.39 L10.00 -7.51 L13.20 -3.96 L13.20 -7.00 L9.89 -10.68 Z",
+                "M8.56 5.91 L7.08 7.55 L7.91 8.48 L9.39 6.83 Z",
+                "M0.41 -9.03 L1.89 -7.39 L2.00 -7.51 L5.20 -3.96 L5.20 -7.00 L1.89 -10.68 Z",
+                "M-0.00 5.29 L-0.00 5.41 L-1.42 7.00 L-0.09 8.48 L1.39 6.83 Z",
+                "M7.37 4.83 L6.36 3.71 L4.88 5.35 L5.89 6.48 Z",
+                "M-1.60 3.76 L-2.20 3.09 L-2.20 3.21 L-3.62 4.80 L-2.61 5.92 L-1.60 4.80 Z",
+                "M-6.52 -1.52 L-6.52 5.62 L-3.80 2.60 L-3.80 -3.03 Z",
+                "M-7.48 -1.52 L-8.72 -2.21 L-8.72 6.20 L-9.68 6.20 L-9.68 -2.74 L-12.40 -4.25 L-12.40 4.80 L-9.09 8.48 L-7.48 6.69 Z",
+                "M-7.48 -4.41 L-8.72 -3.72 L-8.72 -3.30 L-7.48 -2.62 Z",
+                "M-7.48 -8.40 L-6.52 -8.40 L-6.52 -6.04 L-4.13 -7.37 L-7.11 -10.68 L-8.72 -8.89 L-8.72 -4.82 L-7.48 -5.50 Z",
+                "M-6.52 -2.62 L-3.80 -4.13 L-3.80 -6.45 L-6.52 -4.94 Z",
+                "M-11.48 -5.82 L-9.68 -4.82 L-9.68 -7.82 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M10.00 -10.80 L9.89 -10.68 L13.20 -7.00 L13.20 -3.96 L13.20 2.60 L13.20 3.96 L10.00 7.51 L9.39 6.83 L7.91 8.48 L10.00 10.80 L15.40 4.80 L15.40 -4.80 Z",
+                "M7.08 -7.55 L8.56 -5.91 L9.89 -7.39 L8.41 -9.03 Z",
+                "M2.00 -10.80 L1.89 -10.68 L5.20 -7.00 L5.20 -3.96 L5.20 2.60 L5.20 3.96 L2.00 7.51 L1.39 6.83 L-0.09 8.48 L2.00 10.80 L5.89 6.48 L4.88 5.35 L6.36 3.71 L7.37 4.83 L7.40 4.80 L7.40 -4.80 Z",
+                "M-1.42 -7.00 L-0.93 -6.45 L-0.00 -6.97 L-0.00 -5.41 L0.06 -5.35 L1.89 -7.39 L0.41 -9.03 Z",
+                "M-1.60 -4.25 L-3.80 -3.03 L-3.80 2.60 L-6.52 5.62 L-6.52 8.40 L-7.48 8.40 L-7.48 6.69 L-9.09 8.48 L-7.00 10.80 L-2.61 5.92 L-3.62 4.80 L-2.20 3.21 L-2.20 3.09 L-1.60 3.76 Z",
+                "M-9.68 -2.74 L-9.68 6.20 L-8.72 6.20 L-8.72 -2.21 Z",
+                "M-7.48 -5.50 L-8.72 -4.82 L-8.72 -8.89 L-9.68 -7.82 L-9.68 -4.82 L-11.48 -5.82 L-12.07 -5.17 L-8.72 -3.30 L-8.72 -3.72 L-7.48 -4.41 Z",
+                "M-6.52 -4.94 L-3.80 -6.45 L-3.80 -4.13 L-1.93 -5.17 L-7.00 -10.80 L-7.11 -10.68 L-4.13 -7.37 L-6.52 -6.04 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
     }
   ]
 }

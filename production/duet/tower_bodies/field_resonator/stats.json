@@ -1,0 +1,62 @@
+{
+ "id": "field_resonator",
+ "name": "Field Resonator / Alan Rezonat\u00f6r\u00fc",
+ "rarity": "uncommon",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 1142,
+   "parts": [
+    "anim_pylon",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 1164,
+   "parts": [
+    "anim_pylon",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1432,
+   "parts": [
+    "anim_pylon",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 1578,
+   "parts": [
+    "anim_pylon",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 1758,
+   "parts": [
+    "anim_pylon",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

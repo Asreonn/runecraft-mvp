@@ -1,10 +1,16 @@
 {
   "id": "icon.sigil.ability.ice_shards",
   "kind": "icon",
-  "version": "1.0.0",
-  "size": {"w": "@craft.geometry.sigil_canvas", "h": "@craft.geometry.sigil_canvas"},
+  "version": "2.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
   "params": {
-    "tone": {"type": "string", "default": "family"},
+    "tone": {
+      "type": "string",
+      "default": "family"
+    },
     "color": {
       "type": "color",
       "default": {
@@ -18,40 +24,63 @@
         ]
       }
     },
-    "scale": {"type": "number", "default": 1}
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
   },
   "layers": [
     {
       "type": "group",
-      "layers": [
-        {
-          "type": "path",
-          "d": "M-7 8 L-4 -4 L-1 8 M1 8 L4 -9 L7 8 M-9 8 H9",
-          "fill": "none",
-          "transform": {"scale": "$param.scale"},
-          "stroke_pair": {
-            "groove": {
-              "color": "@batch_c.palette.ink_900",
-              "width": {"$calc": ["/", "@craft.geometry.sigil_groove", "$param.scale"]},
-              "join": "round",
-              "cap": "round"
-            },
-            "offset": [0, {"$calc": ["/", "@craft.geometry.sigil_engrave", "$param.scale"]}],
-            "inlay": {
-              "color": "$param.color",
-              "width": {"$calc": ["/", "@craft.geometry.sigil_width", "$param.scale"]},
-              "join": "round",
-              "cap": "round"
-            }
-          }
-        }
-      ],
       "transform": {
         "translate": [
-          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]},
-          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
         ]
-      }
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M6.09 -1.17 L5.55 2.84 L9.71 1.52 L12.50 -5.24 Z",
+                "M-4.00 10.00 L-6.00 12.00 L-6.00 13.80 L1.80 13.80 L3.80 11.80 L3.80 10.00 Z",
+                "M-3.80 -2.00 L-1.80 1.16 L1.60 -4.20 L-0.75 -11.63 Z",
+                "M-16.71 -7.92 L-12.62 1.99 L-7.34 3.67 L-8.17 -2.49 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M11.91 3.72 L16.71 -7.92 L12.50 -5.24 L9.71 1.52 L5.55 2.84 L5.14 5.87 Z",
+                "M-4.00 16.00 L4.00 16.00 L6.00 14.00 L6.00 12.00 L4.00 10.00 L3.80 10.00 L3.80 11.80 L1.80 13.80 L-6.00 13.80 L-6.00 14.00 Z",
+                "M3.68 -1.81 L3.73 -2.21 L0.00 -14.00 L-0.75 -11.63 L1.60 -4.20 L-1.80 1.16 L0.00 4.00 Z",
+                "M-6.09 -1.17 L-8.17 -2.49 L-7.34 3.67 L-12.62 1.99 L-11.91 3.72 L-5.14 5.87 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
     }
   ]
 }

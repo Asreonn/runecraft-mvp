@@ -1070,7 +1070,8 @@ func at_screen(screen_pos: Vector2) -> String:
 	return best
 
 ## VN3 (2026-11-19): a real merchant stall per merchant type (props/v2/stall_*), replacing the placeholder crate.
-const STALL_BY_ARCHETYPE := {"runesmith": "rune_trader", "charm_seller": "rune_trader", "castle": "castle",
+const STALL_BY_ARCHETYPE := {"priest": "priest", "blacksmith": "blacksmith", "money_changer": "money_changer",
+	"runesmith": "rune_trader", "charm_seller": "rune_trader", "castle": "castle",
 	"tower_smith": "tower_architect", "pack_trader": "gambler", "artifact_keeper": "relic_dealer",
 	"rune_trader": "rune_trader", "tower_architect": "tower_architect", "relic_dealer": "relic_dealer", "gambler": "gambler"}
 

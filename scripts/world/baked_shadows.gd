@@ -23,6 +23,7 @@ var _mat: ShaderMaterial
 var _sig := ""
 var _poll := 0.0
 var bakes := 0                    # diagnostics / tests
+var stamped := 0                  # footprint stamps in the last bake (diagnostics / tests)
 
 
 class Rect4:
@@ -169,7 +170,14 @@ func _rebuild(casters: Array) -> void:
 	for c in _proxies.get_children():
 		c.free()
 	_mat.set_shader_parameter("sun_dir", sun_dir())
+	# Pre-rendered footprints (scripts/world/footprints.gd): a caster whose mesh has one stamps a single quad instead
+	# of drawing its whole mesh again; all stamps go out as one MultiMesh draw.
+	var stamps: Array = []
+	var Fp := preload("res://scripts/world/footprints.gd")
+	var use_fp := Fp.available()
 	for g in casters:
+		if use_fp and _stamp(g, stamps, Fp):
+			continue
 		var p: GeometryInstance3D
 		if g is MultiMeshInstance3D:
 			var mmi := MultiMeshInstance3D.new()
@@ -184,9 +192,55 @@ func _rebuild(casters: Array) -> void:
 		p.extra_cull_margin = 16.0
 		_proxies.add_child(p)
 		p.global_transform = (g as Node3D).global_transform
+	if not stamps.is_empty():
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = Fp.quad()
+		mm.instance_count = stamps.size()
+		for i in stamps.size():
+			mm.set_instance_transform(i, stamps[i][0])
+			mm.set_instance_custom_data(i, stamps[i][1])
+		var stamp_draw := MultiMeshInstance3D.new()
+		stamp_draw.name = "FootprintStamps"
+		stamp_draw.multimesh = mm
+		stamp_draw.material_override = Fp.bake_material()
+		stamp_draw.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		stamp_draw.extra_cull_margin = 16.0
+		_proxies.add_child(stamp_draw)
+	stamped = stamps.size()
 	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	bakes += 1
 	_apply_ground(true)
+
+
+## Queue the footprint stamps of caster `g` (every instance for a MultiMesh). False when it has no footprint or one
+## of its instances is not an exact quarter turn with a uniform scale: then the caller draws its mesh as before.
+func _stamp(g: GeometryInstance3D, stamps: Array, Fp) -> bool:
+	var mesh: Mesh = (g as MultiMeshInstance3D).multimesh.mesh if g is MultiMeshInstance3D else (g as MeshInstance3D).mesh
+	if mesh == null or not mesh.has_meta("footprint"):
+		return false
+	var key := str(mesh.get_meta("footprint"))
+	if not Fp.has(key):
+		return false
+	var gx := g.global_transform
+	if g is MeshInstance3D:
+		var b: int = Fp.yaw_bucket(gx.basis, 4)
+		if b < 0:
+			return false
+		stamps.append([gx * Fp.quad_local(key, b), Fp.uv_rect(key, b)])
+		return true
+	var mm := (g as MultiMeshInstance3D).multimesh
+	var n := mm.visible_instance_count if mm.visible_instance_count >= 0 else mm.instance_count
+	var mine: Array = []
+	for i in n:
+		var xf := gx * mm.get_instance_transform(i)
+		var b: int = Fp.yaw_bucket(xf.basis, 4)
+		if b < 0:
+			return false
+		mine.append([xf * Fp.quad_local(key, b), Fp.uv_rect(key, b)])
+	stamps.append_array(mine)
+	return true
 
 
 func _apply_ground(on: bool) -> void:

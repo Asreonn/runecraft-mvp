@@ -1,0 +1,62 @@
+{
+ "id": "constellation",
+ "name": "Constellation / Tak\u0131my\u0131ld\u0131z",
+ "rarity": "legendary",
+ "grades": {
+  "1": {
+   "footprint": 34,
+   "tris": 1066,
+   "parts": [
+    "anim_star",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 36,
+   "tris": 1028,
+   "parts": [
+    "anim_star",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1524,
+   "parts": [
+    "anim_star",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 1688,
+   "parts": [
+    "anim_star",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 2024,
+   "parts": [
+    "anim_star",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

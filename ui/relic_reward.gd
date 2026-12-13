@@ -19,6 +19,7 @@ const S := preload("res://ui/style.gd")
 const V8 := preload("res://ui/style_v8.gd")
 const UISkin := preload("res://ui/skin.gd")
 const RU := preload("res://ui/rune_ui.gd")
+const Parts := preload("res://ui/hudv3_parts.gd")
 const HW := preload("res://ui/hud_widgets.gd")
 const T := preload("res://ui/i18n.gd")
 const Fx := preload("res://ui/ui_fx.gd")
@@ -39,7 +40,8 @@ var game
 var decision                             # ui/structure_decision.gd (owner; routes take / skip to the controller)
 var panel: PanelContainer
 var body: VBoxContainer
-var row: HBoxContainer
+var card_scroll: ScrollContainer
+var row: GridContainer
 var take_btn: Button
 var skip_btn: Button
 var cards: Array = []
@@ -48,6 +50,17 @@ var phase := "pick"
 var _banner_holder: Control
 var _incoming: Control
 var _sig := ""
+
+
+## Mirror of StructureDecision's blocker: the open Craft panel beside the reward stays clickable.
+class RelicBlocker extends Control:
+	var screen: Control
+
+	func _has_point(point: Vector2) -> bool:
+		var hud = screen.game.hud
+		if is_instance_valid(hud.right_panel) and hud.right_panel.is_visible_in_tree() and not hud.panel_collapsed:
+			return not hud.right_panel.get_global_rect().has_point(get_global_transform() * point)
+		return true
 
 
 static func rank(rarity: String) -> int:
@@ -68,7 +81,7 @@ func setup(g, owner_decision) -> void:
 	visible = false
 	panel = PanelContainer.new()
 	panel.name = "RelicPanel"
-	panel.add_theme_stylebox_override("panel", preload("res://ui/hudv3_parts.gd").body_like(UISkin.box("hud8_meta_panel", Vector4(30, 30, 30, 38), Vector4(28, 44, 28, 34))))
+	panel.add_theme_stylebox_override("panel", Parts.body_like(UISkin.box("hud8_meta_panel", Vector4(30, 30, 30, 38), Vector4(28, Parts.TITLE_CONTENT_TOP, 28, 34))))
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	panel.clip_contents = true                # rarity halos stay inside the panel, never over the world
 	add_child(panel)
@@ -79,8 +92,9 @@ func setup(g, owner_decision) -> void:
 	body = VBoxContainer.new()
 	body.add_theme_constant_override("separation", 14)
 	panel.add_child(body)
-	# Consume clicks anywhere outside the reward panel.
-	var blocker := Control.new()
+	# Consume clicks anywhere outside the reward panel (the open Craft panel stays clickable).
+	var blocker := RelicBlocker.new()
+	blocker.screen = self
 	blocker.name = "Blocker"
 	blocker.mouse_filter = Control.MOUSE_FILTER_STOP
 	blocker.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -89,11 +103,24 @@ func setup(g, owner_decision) -> void:
 	_incoming = Control.new()
 	_incoming.name = "Incoming"
 	body.add_child(_incoming)
-	row = HBoxContainer.new()
+	# Decision 27: cards wrap into rows that fit the free area (native card sizes stay 1:1).
+	card_scroll = ScrollContainer.new()
+	card_scroll.name = "RelicScroll"
+	card_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	card_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	body.add_child(card_scroll)
+	var card_margin := MarginContainer.new()
+	card_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side in ["left", "right", "top", "bottom"]:
+		card_margin.add_theme_constant_override("margin_" + side, 10)
+	card_scroll.add_child(card_margin)
+	row = GridContainer.new()
 	row.name = "RelicCards"
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 22)
-	body.add_child(row)
+	row.columns = 3
+	row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	row.add_theme_constant_override("h_separation", 22)
+	row.add_theme_constant_override("v_separation", 22)
+	card_margin.add_child(row)
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	buttons.add_theme_constant_override("separation", 16)
@@ -122,6 +149,7 @@ func show_view(view: Dictionary) -> void:
 	visible = true
 	phase = "replace" if str(view.get("archetype", "")) == "boss_replace" else "pick"
 	selected = -1
+	card_scroll.scroll_vertical = 0
 	if first:
 		_open_belt()
 	skip_btn.tooltip_text = str(view.get("cancel_text", T.t("artifact_skip")))
@@ -205,19 +233,30 @@ func _layout() -> void:
 		return
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	size = game.hud.ui_rect().size
-	panel.size = Vector2.ZERO
-	panel.reset_size()
-	var want := panel.get_combined_minimum_size()
-	var w := minf(maxf(want.x, 700.0), 2.0 * preload("res://ui/pack_stage.gd").free_half_width(game.hud, size.x))
-	var h := minf(want.y, size.y - 110.0)
-	panel.size = Vector2(w, h)
-	panel.position = Vector2(floorf((size.x - w) * 0.5), floorf((size.y - h) * 0.5 + 26.0))
+	# Decision 21: centre in the free area beside an open Craft panel (24 px clearance), else full width.
+	var free_area: Rect2 = decision._free_area()
+	var free_w := free_area.size.x
+	# Decision 27: wrap the cards into as many columns as the free area holds (cards stay 1:1).
+	var card_w := MINI.x if phase == "replace" else CARD.x
+	var style := panel.get_theme_stylebox("panel")
+	var card_margin := card_scroll.get_child(0) as MarginContainer
+	var columns_width := free_w - style.get_minimum_size().x - 20.0
+	row.columns = clampi(int((columns_width + 22.0) / (card_w + 22.0)), 1, maxi(1, cards.size()))
+	var grid_min := card_margin.get_combined_minimum_size()
+	card_scroll.custom_minimum_size.y = 0.0
+	var chrome_height := panel.get_combined_minimum_size().y
+	card_scroll.custom_minimum_size.y = minf(grid_min.y, maxf(0.0, free_area.size.y - chrome_height))
+	var w := minf(maxf(grid_min.x + style.get_minimum_size().x, 700.0), free_w)
+	panel.size = Vector2(w, chrome_height + card_scroll.custom_minimum_size.y)
+	var h := panel.size.y
+	panel.position = Vector2(floorf(free_area.position.x + (free_w - w) * 0.5), floorf((size.y - h) * 0.5 + 26.0))
+	panel.position.y = maxf(panel.position.y, free_area.position.y)
 	if _banner_holder.get_child_count() > 0:
 		var b: Control = _banner_holder.get_child(_banner_holder.get_child_count() - 1)
 		var bw := minf(b.custom_minimum_size.x, w - 30.0)   # the title hugs its text, inside the top channel's gap
 		b.size = Vector2(bw, BANNER_H)
 		b.pivot_offset = b.size * 0.5
-		_banner_holder.position = Vector2(floorf(panel.position.x + (w - bw) * 0.5), floorf(panel.position.y - 4.0))
+		_banner_holder.position = Vector2(floorf(panel.position.x + (w - bw) * 0.5), panel.position.y + Parts.TITLE_INSET)
 		preload("res://ui/hudv3_parts.gd").set_title_gap(panel, bw + 16.0)
 
 
@@ -269,6 +308,7 @@ func _select(index: int) -> void:
 		return
 	selected = index
 	var card: RelicCard = cards[index]
+	card_scroll.ensure_control_visible(card)
 	if not card.revealed and not card.flipping():
 		if Motion.reduced_motion:
 			card.reveal_now()
@@ -448,7 +488,9 @@ class RelicCard extends Control:
 		nm.name = "RelicName"
 		nm.add_theme_constant_override("outline_size", 4)
 		nm.add_theme_color_override("font_outline_color", Color(0.04, 0.04, 0.07, 0.9))
-		y += 40.0
+		# Wrapped two-line relic names can exceed 40 px in EN and TR.
+		nm.size.y = maxf(nm.size.y, RU.text_height(nm, nm.size.x))
+		y += nm.size.y
 		# the frame's stone bottom rim starts at 557/614 of the texture (drawn sz+8 tall from -4): end the dark
 		# effect well 5 px above it so the rim and its corner diamonds read as one closed frame
 		var inner_bottom := (557.0 / 614.0) * (sz.y + 8.0) - 4.0

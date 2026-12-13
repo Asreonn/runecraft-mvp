@@ -1,0 +1,86 @@
+{
+  "id": "icon.ui.cl_nova",
+  "kind": "icon",
+  "version": "2.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
+  "params": {
+    "tone": {
+      "type": "string",
+      "default": "ink"
+    },
+    "color": {
+      "type": "color",
+      "default": {
+        "$at": [
+          {
+            "family": "@batch_c.palette.ink_800",
+            "gold": "@batch_c.palette.gold_200",
+            "ink": "@batch_c.palette.ink_800"
+          },
+          "$param.tone"
+        ]
+      }
+    },
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "layers": [
+    {
+      "type": "group",
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M-12.73 -12.73 L-7.39 -3.06 L-15.29 -0.78 L-9.59 0.86 L-10.34 2.21 L-7.39 3.06 L-10.02 7.82 L-5.26 5.19 L-4.41 8.14 L-3.06 7.39 L-1.42 13.09 L0.86 5.19 L10.53 10.53 L5.19 0.86 L13.09 -1.42 L7.39 -3.06 L8.14 -4.41 L5.19 -5.26 L7.82 -10.02 L3.06 -7.39 L2.21 -10.34 L0.86 -9.59 L-0.78 -15.29 L-3.06 -7.39 Z",
+                "M-1.49 3.60 L-3.60 1.49 L-3.60 1.40 L-3.69 1.40 L-5.80 -0.71 L-5.80 -3.69 L-3.69 -5.80 L-0.71 -5.80 L1.40 -3.69 L1.40 -3.60 L1.49 -3.60 L3.60 -1.49 L3.60 1.49 L1.49 3.60 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M-18.00 0.00 L-10.34 2.21 L-9.59 0.86 L-15.29 -0.78 Z",
+                "M-12.73 12.73 L-4.41 8.14 L-5.26 5.19 L-10.02 7.82 Z",
+                "M0.00 18.00 L3.06 7.39 L12.73 12.73 L7.39 3.06 L18.00 0.00 L13.09 -1.42 L5.19 0.86 L10.53 10.53 L0.86 5.19 L-1.42 13.09 Z",
+                "M12.73 -12.73 L7.82 -10.02 L5.19 -5.26 L8.14 -4.41 Z",
+                "M0.00 -18.00 L-0.78 -15.29 L0.86 -9.59 L2.21 -10.34 Z",
+                "M-3.60 -1.49 L-1.49 -3.60 L1.40 -3.60 L1.40 -3.69 L-0.71 -5.80 L-3.69 -5.80 L-5.80 -3.69 L-5.80 -0.71 L-3.69 1.40 L-3.60 1.40 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

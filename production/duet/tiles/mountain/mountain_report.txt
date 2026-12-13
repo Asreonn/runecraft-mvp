@@ -1,0 +1,42 @@
+[mountain_grass] tris=232 connectors N=g E=g S=g W=g
+[mountain_grass_b] tris=220 connectors N=g E=g S=g W=g
+[mountain_path_straight] tris=416 connectors N=p E=g S=p W=g
+[mountain_path_corner] tris=456 connectors N=g E=p S=p W=g
+[mountain_path_t] tris=494 connectors N=g E=p S=p W=p
+[mountain_path_cross] tris=516 connectors N=p E=p S=p W=p
+[mountain_path_end] tris=348 connectors N=g E=g S=p W=g
+[mountain_river_straight] tris=324 connectors N=r E=g S=r W=g
+[mountain_river_corner] tris=324 connectors N=g E=r S=r W=g
+[mountain_river_t] tris=300 connectors N=g E=r S=r W=r
+[mountain_river_cross] tris=302 connectors N=r E=r S=r W=r
+[mountain_river_end] tris=306 connectors N=g E=g S=r W=g
+[mountain_bridge] tris=324 connectors N=r E=p S=r W=p
+[mountain_pond] tris=538 connectors N=g E=g S=g W=g
+[mountain_plateau] tris=408 connectors N=P E=P S=P W=P
+[mountain_plateau_high] tris=486 connectors N=P2 E=P2 S=P2 W=P2
+seam check: 16 tiles x 4 rotations, 2416 matching edge pairs compared, 0 mismatches
+  connector 'P': 1 distinct border profile(s)
+  connector 'P2': 1 distinct border profile(s)
+  connector 'g': 1 distinct border profile(s)
+  connector 'p': 1 distinct border profile(s)
+  connector 'r': 1 distinct border profile(s)
+test map: 25 tiles, 0 bad neighbour edges
+[mountain_pine_big_a] tris=694 size=1.62x1.62x3.38 m
+[mountain_pine_big_b] tris=580 size=1.50x1.50x3.50 m
+[mountain_pine_medium_a] tris=408 size=1.25x1.25x2.12 m
+[mountain_pine_medium_b] tris=392 size=1.12x1.12x2.50 m
+[mountain_pine_small_a] tris=286 size=0.88x0.88x1.75 m
+[mountain_pine_small_b] tris=242 size=0.75x0.75x1.50 m
+[mountain_juniper_a] tris=152 size=0.88x0.75x0.75 m
+[mountain_juniper_b] tris=140 size=1.12x0.75x0.50 m
+[mountain_boulder_a] tris=396 size=1.38x1.25x1.00 m
+[mountain_boulder_b] tris=202 size=1.12x1.00x0.75 m
+[mountain_crag_a] tris=408 size=2.00x1.25x2.00 m
+[mountain_crag_b] tris=358 size=1.75x1.38x1.50 m
+[mountain_cairn] tris=224 size=1.12x0.88x1.50 m
+[mountain_stone_pair] tris=48 size=0.88x0.38x0.38 m
+[mountain_bank_stones] tris=92 size=1.38x0.62x0.25 m
+[mountain_heather] tris=124 size=0.75x0.62x0.38 m
+[mountain_grass_tuft] tris=68 size=0.50x0.50x0.38 m
+[mountain_fallen_log] tris=112 size=1.75x0.75x0.62 m
+test map: 21 decorations placed, 10 spots skipped (not fully on grass)

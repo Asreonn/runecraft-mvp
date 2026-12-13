@@ -1,7 +1,9 @@
 extends RefCounted
 ## Conservative face certificates from the ACTUAL mesh, never just its AABB.
-## Bits: local +X, -X, +Z, -Z, bottom. Only full-width opaque boundary quads
-## can cover a neighbour. Bridges/stairs with gaps cannot pass that certificate.
+## Bits: local +X, -X, +Z, -Z, bottom. A side height band covers a neighbour only
+## where opaque boundary faces tile the FULL width (-1..+1) without a gap: one quad
+## or a mosaic of colour strips (Duet tiles, 13 Dec 2026). Bridges/stairs with gaps
+## cannot pass that certificate.
 const EPS := 0.00001
 const BOTTOM := 16
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(0, 1)]
@@ -54,13 +56,13 @@ func info(mesh: Mesh) -> Dictionary:
 	if _info.has(id): return _info[id]
 	var r := {"sides": [[], [], [], []], "tri_bits": [], "bottom": false}
 	var low := mesh.get_aabb().position.y
+	var side_tris := [[], [], [], []]
 	for s in mesh.get_surface_count():
 		var arr := mesh.surface_get_arrays(s)
 		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var n: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
 		var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(v.size()))
 		var bits := PackedByteArray()
-		var quads := {}
 		var mat := mesh.surface_get_material(s) as BaseMaterial3D
 		var opaque := mat != null and mat.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED and mat.cull_mode == BaseMaterial3D.CULL_BACK
 		for t in range(0, idx.size(), 3):
@@ -76,32 +78,66 @@ func info(mesh: Mesh) -> Dictionary:
 				if not opaque or normal.dot(NORMALS[d]) < 0.999 or absf(a[ax] - limit) > EPS or absf(b[ax] - limit) > EPS or absf(c[ax] - limit) > EPS: continue
 				bit = 1 << d
 				var u := 2 if ax == 0 else 0
-				var lo := Vector2(minf(a[u], minf(b[u], c[u])), minf(a.y, minf(b.y, c.y)))
-				var hi := Vector2(maxf(a[u], maxf(b[u], c[u])), maxf(a.y, maxf(b.y, c.y)))
-				# A full-width rectangular quad requires the two complementary triangles.
-				if absf(lo.x + 1.0) > EPS or absf(hi.x - 1.0) > EPS: continue
-				var key := "%d|%.5f|%.5f" % [d, lo.y, hi.y]
-				if not quads.has(key): quads[key] = []
-				quads[key].append([Vector2(a[u], a.y), Vector2(b[u], b.y), Vector2(c[u], c.y)])
+				side_tris[d].append([Vector2(a[u], a.y), Vector2(b[u], b.y), Vector2(c[u], c.y)])
 			bits.append(bit)
-		for key in quads:
-			var pair: Array = quads[key]
-			if pair.size() != 2: continue
-			var points := {}
-			var area := 0.0
-			for tri in pair:
-				area += absf((tri[1] - tri[0]).cross(tri[2] - tri[0])) * 0.5
-				for p: Vector2 in tri: points[Vector2(snappedf(p.x, EPS), snappedf(p.y, EPS))] = true
-			var parts := (key as String).split("|")
-			var lo := float(parts[1]); var hi := float(parts[2])
-			if points.size() == 4 and absf(area - 2.0 * (hi - lo)) < EPS:
-				var corners := true
-				for x in [-1.0, 1.0]:
-					for y in [lo, hi]: corners = corners and points.has(Vector2(snappedf(x, EPS), snappedf(y, EPS)))
-				if corners: r.sides[int(parts[0])].append(Vector2(lo, hi))
 		r.tri_bits.append(bits)
+	for d in 4:
+		r.sides[d] = full_spans(side_tris[d])
 	_info[id] = r
 	return r
+
+
+## Height bands [lo, hi] of one side that its opaque boundary triangles cover across the whole width -1..+1.
+## Exact on the compressed grid of the triangles' own coordinates: a band counts only if every cell centre of every
+## row in it lies inside some triangle, so any gap (bridge slats, stair notch, missing strip) breaks the band.
+static func full_spans(tris: Array) -> Array:
+	var out := []
+	if tris.is_empty():
+		return out
+	var us := {}
+	var ys := {}
+	for tri: Array in tris:
+		for p: Vector2 in tri:
+			us[snappedf(p.x, EPS)] = true
+			ys[snappedf(p.y, EPS)] = true
+	var ul: Array = us.keys()
+	var yl: Array = ys.keys()
+	ul.sort()
+	yl.sort()
+	if float(ul[0]) > -1.0 + EPS or float(ul[-1]) < 1.0 - EPS:
+		return out
+	for j in yl.size() - 1:
+		var cy := (float(yl[j]) + float(yl[j + 1])) * 0.5
+		var full := true
+		for i in ul.size() - 1:
+			var cu := (float(ul[i]) + float(ul[i + 1])) * 0.5
+			if cu < -1.0 or cu > 1.0:
+				continue
+			var hit := false
+			for tri: Array in tris:
+				if _inside(tri, Vector2(cu, cy)):
+					hit = true
+					break
+			if not hit:
+				full = false
+				break
+		if not full:
+			continue
+		if not out.is_empty() and absf((out[-1] as Vector2).y - float(yl[j])) <= EPS:
+			out[-1] = Vector2((out[-1] as Vector2).x, float(yl[j + 1]))
+		else:
+			out.append(Vector2(float(yl[j]), float(yl[j + 1])))
+	return out
+
+
+static func _inside(tri: Array, p: Vector2) -> bool:
+	var a: Vector2 = tri[0]
+	var b: Vector2 = tri[1]
+	var c: Vector2 = tri[2]
+	var d1 := (p - b).cross(a - b)
+	var d2 := (p - c).cross(b - c)
+	var d3 := (p - a).cross(c - a)
+	return not ((d1 < 0.0 or d2 < 0.0 or d3 < 0.0) and (d1 > 0.0 or d2 > 0.0 or d3 > 0.0))
 
 func side_range(mesh: Mesh, side: int) -> Vector2:
 	var key := "%d|%d" % [mesh.get_instance_id(), side]

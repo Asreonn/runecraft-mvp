@@ -18,7 +18,9 @@ const T := preload("res://ui/i18n.gd")
 const Keywords := preload("res://ui/keyword_text.gd")
 const GraphDraw := preload("res://ui/craft_graph_draw.gd")
 const Layout := preload("res://ui/craft_graph_layout.gd")
+const Tokens := preload("res://ui/tokens.gd")
 const GraftRing := preload("res://ui/graft_ring.gd")
+const GraftView := preload("res://ui/craft_graft_view.gd")
 const RuneModes := preload("res://scripts/rune_modes.gd")
 
 const ARENA_W := 426.0
@@ -26,6 +28,8 @@ const HOST_S := 70.0   # 30 Nov: smaller centre rune (= craft_graph_layout host_
 const AB := 46.0
 const AB_LOCKED := 42.0
 const SLOT_R := 118.0
+## Outer clearance for the compact graph.
+const ARC_BAND := 24.0
 # Single inset diamond in the Penpot G1 bead export.
 const COLLAR_BEAD_REGION := Rect2(78, 32, 20, 20)
 
@@ -35,7 +39,7 @@ var ROW_Y := 386.0
 var game
 var hud
 var base_slot
-var ab_slots: Array = []          # [{slot, ability, label, label_text, ang, locked, collar_r}]
+var ab_slots: Array = []          # [{slot, ability, glyph, label, label_text, ang, locked, collar_r}]
 var satellites: Array = []        # [{ability, slot, node}] — pending root donors (consumed by craft_ritual.gd)
 var nested_circles: Array = []    # legacy mirror kept populated for any tool inspecting nested_circles
 var graph_tree: Dictionary = {}
@@ -59,6 +63,7 @@ var spin_speed := 0.14
 var charge := 0.0
 var punch := 0.0
 var slot_r := 118.0
+
 var selected_ability := ""
 var fresh_links: Dictionary = {}
 
@@ -193,7 +198,8 @@ func rebuild() -> void:
 			var s_sz := AB_LOCKED if locked else AB
 			var s = Slot.new(game, "graft_add", int(br.index), Vector2(s_sz, s_sz))
 			s.arena_kind = "ability"
-			s.glyph = V8.tex("icon_ab_" + str(a.id))
+			var ab_glyph: Texture2D = V8.tex("icon_ab_" + str(a.id))
+			s.glyph = null  # Only grafted mechanics get a seat on the parent ring.
 			s.glyph_tint = _rune_col(b)
 			var existing: Array = b.grafts.get(a.id, [])
 			var pend: Array = game.craft.pending.get(a.id, [])
@@ -245,6 +251,7 @@ func rebuild() -> void:
 				txt = T.t("grade_short", {"g": int(a.grade)})
 			var plate := PanelContainer.new()
 			plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			plate.visible = false   # asrin 12 Dec: no mechanic names around the circle (kept only for the label audit)
 			if locked:
 				plate.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 			else:
@@ -254,7 +261,7 @@ func rebuild() -> void:
 			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			plate.add_child(l)
 			add_child(plate)
-			ab_slots.append({"slot": s, "ability": a, "label": plate, "label_text": l, "ang": 0.0, "locked": locked, "collar_r": 36.0})
+			ab_slots.append({"slot": s, "ability": a, "glyph": ab_glyph, "label": plate, "label_text": l, "ang": 0.0, "locked": locked, "collar_r": 36.0})
 			if not pend.is_empty():
 				satellites.append({"ability": a.id, "slot": s, "node": pend.back()})
 
@@ -307,7 +314,7 @@ func _ring_visibility() -> void:
 	base_slot.visible = not open
 	for a in ab_slots:
 		a.slot.visible = not open
-		a.label.visible = not open
+		a.label.visible = false   # asrin 12 Dec: the graft reads from the pips and arcs, not from names
 	var show_exp: bool = (not open) and game.craft.base != null
 	if expand_btn != null:
 		expand_btn.visible = show_exp
@@ -315,7 +322,7 @@ func _ring_visibility() -> void:
 		var deep: bool = show_exp and (int(graph_layout.get("hidden_total", 0)) > 0 or int(graph_tree.get("max_depth", 0)) >= 3 or int(graph_tree.get("active_branches", 0)) >= 3)
 		_expand_badge.visible = deep
 	return_root_btn.visible = not open and game.craft.get("root_replacement") != null
-	status.visible = open or game.craft.get("root_replacement") != null
+	status.visible = false   # 11 Dec (user): no recipe line under the circle; its text stays as the tooltip source
 	queue_redraw()
 
 
@@ -395,7 +402,7 @@ func update_cost() -> void:
 			for donor in game.craft.pending[ability_id]:
 				recipe.append("%s → %s" % [game.rl.node_label(donor), game.rl.ability_name(b.rune, ability_id)])
 	var staged := _staged_root_text()
-	status.visible = has_root
+	status.visible = false   # 11 Dec (user): the line under the circle is gone (text and tooltip still kept)
 	status.text = staged
 	if has_root:
 		recipe.append(staged)
@@ -469,7 +476,8 @@ func _layout() -> void:
 	# Compute authoritative hybrid radial-tree layout from actual recipe tree
 	if graph_tree.is_empty():
 		graph_tree = Layout.extract_tree(game, _graph_base(), game.craft.pending)
-	graph_layout = Layout.compute_layout(graph_tree, Vector2(w, arena_h), false)
+	graph_layout = Layout.compute_layout(graph_tree, Vector2(w - ARC_BAND * 2.0, arena_h - ARC_BAND * 2.0), false)
+	_shift_layout(graph_layout, Vector2(ARC_BAND, ARC_BAND))
 	CIRCLE_C = graph_layout.center
 	slot_r = float(graph_layout.slot_r)
 
@@ -645,7 +653,7 @@ func _craft() -> void:
 		if a.slot.stack_pending > 0:
 			continue
 		var filled = a.slot.node
-		ghosts.append({"at": _socket_centre(a.slot), "glyph": a.slot.glyph, "tint": a.slot.glyph_tint,
+		ghosts.append({"at": _socket_centre(a.slot), "glyph": a.glyph, "tint": a.slot.glyph_tint,
 			"rune_key": "rune_%s_g%d" % [filled.rune, clampi(int(filled.grade), 1, 5)] if filled != null and filled.has("rune") else ""})
 	if not game.do_craft():
 		_shake_slot(craft_btn)
@@ -726,61 +734,65 @@ func _draw_quad_curve(p0: Vector2, ctrl: Vector2, p1: Vector2, outer_col: Color,
 	GraphDraw.draw_curve(self, p0, ctrl, p1, outer_col, outer_w, inner_col, inner_w)
 
 
-func _draw_elliptic_arc(c: Vector2, rad: float, xa: float, a0: float, a1: float, outer_w: float, mid_w: float, col: Color) -> void:
-	var steps := maxi(16, int(ceil(absf(a1 - a0) * 18.0)))
-	var pts := PackedVector2Array()
-	for s in steps + 1:
-		var a := lerpf(a0, a1, float(s) / float(steps))
-		pts.append(c + Vector2(cos(a) * rad * xa, sin(a) * rad))
-	draw_polyline(pts, Color("#141520"), outer_w, true)
-	draw_polyline(pts, Color("#1B1D2A"), mid_w, true)
-	draw_polyline(pts, Color(col, 0.50), 1.8, true)
+static func _shift_layout(lay: Dictionary, off: Vector2) -> void:
+	lay["center"] = (lay["center"] as Vector2) + off
+	for rs in lay.get("root_slots", []):
+		rs["center"] = (rs["center"] as Vector2) + off
+	for nd in lay.get("nodes", []):
+		nd["center"] = (nd["center"] as Vector2) + off
+		if nd.has("parent_center"):
+			nd["parent_center"] = (nd["parent_center"] as Vector2) + off
+	for e in lay.get("edges", []):
+		e["from"] = (e["from"] as Vector2) + off
+		e["to"] = (e["to"] as Vector2) + off
+		e["ctrl"] = (e["ctrl"] as Vector2) + off
+	for a in lay.get("arcs", []):
+		a["center"] = (a["center"] as Vector2) + off
+	if lay.has("content_rect"):
+		var cr: Rect2 = lay["content_rect"]
+		lay["content_rect"] = Rect2(cr.position + off, cr.size)
+
+
+## One mechanic pip: a small stone octagon with the mechanic's icon in its rune's colour (muted with a lock when locked).
+func _draw_pip(c: Vector2, sz: float, glyph: Texture2D, tint: Color, locked := false, selected := false) -> void:
+	var r := Rect2(c - Vector2(sz, sz) * 0.5, Vector2(sz, sz))
+	var o := r.grow(Layout.PIP_RIM)
+	RU.draw_oct_poly(self, o, o.size.x * Icon.OUTER_CHAMFER, Tokens.color("color.ink.900"))
+	var rim := RU.GOLD if selected else (Color("#4A4655") if locked else Color(tint, 0.85))
+	RU.draw_oct_poly(self, r, r.size.x * Icon.OUTER_CHAMFER, RU.WELL, rim, 2.0 if selected else 1.4)
+	if glyph != null:
+		var gs := roundf(sz * 0.76)   # asrin 12 Dec 11:27: icons were too small to read
+		draw_texture_rect(glyph, Rect2(c - Vector2(gs, gs) * 0.5, Vector2(gs, gs)), false, Color(S.TEXT_MUTED, 0.42) if locked else tint)
+	if locked:
+		# Sigils take a top-left origin; the lock rect's lower-right corner sits inside the chamfer diagonal.
+		var lock_r := _pip_lock_rect(r, sz)
+		RU.draw_sigil(self, "lock", lock_r.position, lock_r.size.x, Color("#B8B2C4"), Tokens.color("color.ink.900"), 1.6)
+
+
+## Lock rect inside a pip: its lower-right corner clears the bottom-right chamfer diagonal by 3 px of
+## x+y (1.5 px per axis) so the sigil stroke and its shadow stay inside the octagon.
+func _pip_lock_rect(r: Rect2, sz: float) -> Rect2:
+	var lp := clampf(sz * 0.42, 7.0, 11.0)
+	var pos := r.end - Vector2.ONE * (lp + sz * Icon.OUTER_CHAMFER * 0.5 + 1.5)
+	return Rect2(pos, Vector2(lp, lp))
 
 
 func _draw() -> void:
-	var empty: bool = game.craft.base == null
-	var radius := slot_r + 10.0
-	var aspect := float(graph_layout.get("x_aspect", 1.0))
-	var turn := Transform2D(spin * 0.12, Vector2.ZERO).scaled(Vector2(aspect, 1.0)).translated(CIRCLE_C)
-	draw_set_transform_matrix(turn)
-	var circle_half := Vector2.ONE * radius
-	draw_texture_rect(UISkin.tex("craft_circle"), Rect2(-circle_half, circle_half * 2.0), false,
-		Color(1.0, 1.0, 1.0, 0.58 if empty else 0.86))
-	draw_set_transform_matrix(Transform2D.IDENTITY)
-
 	if picker != null and picker.visible:
 		return
-
-	# 4. Spokes host -> root ability sockets
-	for a in ab_slots:
-		var point := _socket_centre(a.slot)
-		var dir := (point - CIRCLE_C).normalized()
-		var start := CIRCLE_C + dir * (HOST_S * 0.5)
-		var collar_r := float(a.collar_r)
-		var end := point - dir * collar_r
-		if start.distance_to(end) > 2.0:
-			draw_line(start, end, Color("#141520"), 7.0, true)
-			var col := Color("#4A4655") if a.locked else (_rune_col(a.slot.node) if a.slot.node != null else Color("#7FE3F0"))
-			draw_line(start, end, col, 2.4, true)
-
-	# 5. Decorative outer branch arcs (canonical orbital arc OR adaptive concentric sector arc)
-	for arc in graph_layout.get("arcs", []):
-		var col := _rune_col_by_name(str(arc.get("rune", "")))
-		if bool(arc.get("concentric", false)):
-			_draw_elliptic_arc(arc.center, float(arc.radius), float(arc.get("x_aspect", 1.0)), float(arc.a0), float(arc.a1), 7.0, 4.0, col)
-		else:
-			var a0 := float(arc.base_ang) - float(arc.arc_half)
-			var a1 := float(arc.base_ang) + float(arc.arc_half)
-			draw_arc(arc.center, float(arc.radius), a0, a1, 32, Color("#141520"), 9.0, true)
-			draw_arc(arc.center, float(arc.radius), a0, a1, 32, Color("#1B1D2A"), 5.0, true)
-			draw_arc(arc.center, float(arc.radius), a0, a1, 32, Color(col, 0.58), 2.0, true)
-
-	# 6. Smooth curved parent -> child connectors for ALL visible depths (2, 3, 4+)
+	# Compact Craft omits the altar bitmap and veil (Claude decision 36).
+	var graft := GraftView.build(self)
+	GraftView.draw_under(self, graft)
+	var pulse := 0.75 + 0.25 * sin(spin * 9.0)
 	for edge in graph_layout.get("edges", []):
+		if graft.linked.has(str(edge.child_uid)):
+			continue
 		var is_lit: bool = _hover_edge_uid != "" and (str(edge.child_uid) == _hover_edge_uid or _hover_edge_uid.begins_with(str(edge.child_uid) + "/"))
 		var kcol := RU.GOLD if is_lit else _rune_col_by_name(str(edge.rune))
+		if str(edge.get("status", "")) == "pending" and not is_lit:
+			kcol = Color(kcol, pulse)
 		var lw := 2.4 if is_lit else (1.8 if int(edge.depth) == 2 else 1.5)
-		_draw_quad_curve(edge.from, edge.ctrl, edge.to, Color("#141520"), lw + 3.0, kcol, lw)
+		_draw_quad_curve(edge.from, edge.ctrl, edge.to, Tokens.color("color.night.800"), lw + 3.0, kcol, lw)
 
 	# 7. Nested satellite nodes (unified grade-styled octagonal sockets sharing one exact center)
 	var f_badge := S.font("bold")
@@ -850,3 +862,6 @@ func _draw() -> void:
 			if str(a.ability.id) == selected_ability:
 				var sel_r := col_r.grow(-0.5)
 				RU.draw_oct_poly(self, sel_r, sel_r.size.x * Icon.OUTER_CHAMFER, Color(0, 0, 0, 0), RU.GOLD, 2.2)
+
+	# 9. Graft seats last: nothing drawn by the table ever covers a mechanic icon
+	GraftView.draw_over(self, graft)

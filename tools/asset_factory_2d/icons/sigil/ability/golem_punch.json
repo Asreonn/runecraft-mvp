@@ -1,10 +1,16 @@
 {
   "id": "icon.sigil.ability.golem_punch",
   "kind": "icon",
-  "version": "1.0.0",
-  "size": {"w": "@craft.geometry.sigil_canvas", "h": "@craft.geometry.sigil_canvas"},
+  "version": "2.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
   "params": {
-    "tone": {"type": "string", "default": "family"},
+    "tone": {
+      "type": "string",
+      "default": "family"
+    },
     "color": {
       "type": "color",
       "default": {
@@ -18,40 +24,61 @@
         ]
       }
     },
-    "scale": {"type": "number", "default": 1}
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
   },
   "layers": [
     {
       "type": "group",
-      "layers": [
-        {
-          "type": "path",
-          "d": "M-7 -5 H5 V5 H-7 Z M-7 0 H5 M-3 -5 V0 M1 -5 V0 M5 -1 H9",
-          "fill": "none",
-          "transform": {"scale": "$param.scale"},
-          "stroke_pair": {
-            "groove": {
-              "color": "@batch_c.palette.ink_900",
-              "width": {"$calc": ["/", "@craft.geometry.sigil_groove", "$param.scale"]},
-              "join": "round",
-              "cap": "round"
-            },
-            "offset": [0, {"$calc": ["/", "@craft.geometry.sigil_engrave", "$param.scale"]}],
-            "inlay": {
-              "color": "$param.color",
-              "width": {"$calc": ["/", "@craft.geometry.sigil_width", "$param.scale"]},
-              "join": "round",
-              "cap": "round"
-            }
-          }
-        }
-      ],
       "transform": {
         "translate": [
-          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]},
-          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
         ]
-      }
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M-10.00 -15.00 L-12.00 -13.00 L-12.00 -5.00 L-10.50 -3.50 L-12.00 -2.00 L-12.00 10.00 L-10.20 11.80 L3.80 11.80 L7.80 7.80 L7.80 5.30 L8.30 5.80 L10.30 5.80 L12.80 3.30 L12.80 -1.70 L12.50 -2.00 L10.50 -2.00 L10.00 -1.50 L10.00 -2.00 L8.50 -3.50 L9.20 -4.20 L8.30 -4.20 L7.80 -3.70 L7.80 -4.20 L6.30 -5.70 L7.80 -7.20 L7.80 -15.00 L6.80 -15.00 L5.20 -13.40 L5.20 -6.00 L4.80 -6.00 L4.40 -6.00 L3.60 -6.00 L3.60 -13.80 L3.00 -14.40 L3.00 -8.20 L2.60 -8.20 L2.20 -8.20 L1.40 -8.20 L1.40 -15.00 L1.20 -15.00 L-0.40 -13.40 L-0.40 -6.00 L-0.80 -6.00 L-1.20 -6.00 L-2.00 -6.00 L-2.00 -13.80 L-2.60 -14.40 L-2.60 -8.20 L-3.00 -8.20 L-3.40 -8.20 L-4.20 -8.20 L-4.20 -15.00 L-4.40 -15.00 L-6.00 -13.40 L-6.00 -6.00 L-6.40 -6.00 L-6.80 -6.00 L-7.60 -6.00 L-7.60 -13.80 L-8.20 -14.40 L-8.20 -8.20 L-8.60 -8.20 L-9.00 -8.20 L-9.80 -8.20 L-9.80 -15.00 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M-9.80 -15.00 L-9.80 -8.20 L-9.00 -8.20 L-8.60 -8.20 L-8.20 -8.20 L-8.20 -14.40 L-8.80 -15.00 Z",
+                "M-8.00 14.00 L6.00 14.00 L10.00 10.00 L10.00 7.50 L10.50 8.00 L12.50 8.00 L15.00 5.50 L15.00 0.50 L12.80 -1.70 L12.80 3.30 L10.30 5.80 L8.30 5.80 L7.80 5.30 L7.80 7.80 L3.80 11.80 L-10.20 11.80 Z",
+                "M10.00 -5.00 L10.00 -13.00 L8.00 -15.00 L7.80 -15.00 L7.80 -7.20 L6.30 -5.70 L7.80 -4.20 L7.80 -3.70 L8.30 -4.20 L9.20 -4.20 Z",
+                "M2.40 -15.00 L1.40 -15.00 L1.40 -8.20 L2.20 -8.20 L2.60 -8.20 L3.00 -8.20 L3.00 -14.40 Z",
+                "M-3.20 -15.00 L-4.20 -15.00 L-4.20 -8.20 L-3.40 -8.20 L-3.00 -8.20 L-2.60 -8.20 L-2.60 -14.40 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
     }
   ]
 }

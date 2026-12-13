@@ -1,0 +1,62 @@
+{
+ "id": "twins",
+ "name": "Twins / \u0130kiz",
+ "rarity": "uncommon",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 468,
+   "parts": [
+    "anim_orb",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 628,
+   "parts": [
+    "anim_orb",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 878,
+   "parts": [
+    "anim_orb",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 1086,
+   "parts": [
+    "anim_orb",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 1328,
+   "parts": [
+    "anim_orb",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

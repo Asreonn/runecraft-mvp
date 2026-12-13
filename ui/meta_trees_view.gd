@@ -26,6 +26,11 @@ const TOP_H := 64.0
 const XS := 1.35          # horizontal stretch: two half-discs fill a wide screen (display only, data stays circular)
 const CARD_W := 380.0
 const R_TIER := {"small": 15.0, "notable": 21.0, "keystone": 28.0}
+const GLYPH_TIER := {"small": 10.0, "notable": 16.0, "keystone": 22.0}
+## Decision 37 (B): minimum overview zoom. At 0.55 every fixed glyph seat clears its stone's
+## octagon (1.44x radius); the tightest is the keystone (22 px in a 28 px-base stone needs zoom >= 0.546).
+## Below this, Fit and wheel zoom stop and the player pans the rest of the tree.
+const MIN_OVERVIEW_ZOOM := 0.55
 const SEC_COL := {"dot": Color("#E0773A"), "area": Color("#D9A441"), "control": Color("#6FC3E8"), "crit": Color("#F06A5A"),
 	"towers": Color("#C9C3D0"), "chain": Color("#8FA8FF"), "graft": Color("#9ED46A"), "mana": Color("#7FE3F0"),
 	"merchant": Color("#F2C14E"), "artifacts": Color("#C69CFF"), "runes": Color("#E0773A"), "towers_g": Color("#C9C3D0"),
@@ -169,6 +174,7 @@ func _build_ui() -> void:
 	_card.offset_top = TOP_H + 16
 	_card.visible = false
 	add_child(_card)
+	_card.resized.connect(web_canvas.queue_redraw)
 	_card_body = VBoxContainer.new()
 	_card_body.add_theme_constant_override("separation", 6)
 	_card.add_child(_card_body)
@@ -272,14 +278,14 @@ func fit_view() -> void:
 	if sz.x < 10.0:
 		sz = get_viewport_rect().size - Vector2(0, TOP_H)
 	# screen room for the branch titles outside the outermost stones (they never get clamped into the fans)
-	zoom = clampf(minf((sz.x - 120.0) / r.size.x, (sz.y - 110.0) / r.size.y), 0.12, 2.5)
+	zoom = clampf(minf((sz.x - 120.0) / r.size.x, (sz.y - 110.0) / r.size.y), MIN_OVERVIEW_ZOOM, 2.5)
 	pan = sz * 0.5 - r.get_center() * zoom
 	web_canvas.queue_redraw()
 
 
 func set_zoom(z: float, pivot: Vector2) -> void:
 	var w := (pivot - pan) / zoom
-	zoom = clampf(z, 0.12, 2.8)
+	zoom = clampf(z, MIN_OVERVIEW_ZOOM, 2.8)
 	pan = pivot - w * zoom
 	web_canvas.queue_redraw()
 
@@ -304,7 +310,7 @@ func focus_half(which: String) -> void:
 		var rr: float = float(rg.orbit) + 120.0
 		r = r.expand(cw + Vector2(rr, rr)).expand(cw - Vector2(rr, rr))
 	var room := sz - Vector2(CARD_W + 60.0, 60.0)
-	zoom = clampf(minf(room.x / r.size.x, room.y / r.size.y), 0.12, 2.5)
+	zoom = clampf(minf(room.x / r.size.x, room.y / r.size.y), MIN_OVERVIEW_ZOOM, 2.5)
 	pan = Vector2((sz.x - CARD_W) * 0.5, sz.y * 0.5) - r.get_center() * zoom
 	web_canvas.queue_redraw()
 
@@ -313,29 +319,56 @@ func _to_screen(w: Vector2) -> Vector2:
 	return pan + Vector2(w.x * XS, w.y) * zoom
 
 
-func _radius(key: String) -> float:
+func _base_radius(key: String) -> float:
 	var sp := _split(key)
 	var n: Dictionary = STree.node(sp[0], sp[1])
-	var r: float
 	if sp[0] == "spec":
-		r = 34.0 if bool(n.get("start_open", false)) else float(R_TIER.get(str(n.tier), 15.0))
-	else:
-		r = 34.0 if str(n.id) == "G00" else (17.0 if bool(n.start_open) else 19.0)
+		return 34.0 if bool(n.get("start_open", false)) else float(R_TIER.get(str(n.tier), 15.0))
+	return 34.0 if str(n.id) == "G00" else (17.0 if bool(n.start_open) else 19.0)
+
+
+func _floor_radius(key: String) -> float:
+	var sp := _split(key)
+	var n: Dictionary = STree.node(sp[0], sp[1])
 	# V4 (user 3 Dec): stones stay readable at the fitted zoom — a floor per tier, never below it
-	var floor_r: float = 8.0
 	if sp[0] == "spec":
-		floor_r = {"keystone": 12.0, "notable": 9.5}.get(str(n.get("tier", "")), 7.5)
-	return maxf(floor_r, r * minf(zoom, 1.6))
+		return {"keystone": 12.0, "notable": 9.5}.get(str(n.get("tier", "")), 7.5)
+	return 8.0
+
+
+func _radius(key: String) -> float:
+	return maxf(_floor_radius(key), _base_radius(key) * minf(zoom, 1.6))
+
+
+## Decisions 32+35: native seats measured at the 0.62 half-open zoom (request 23).
+func _glyph_size(key: String) -> float:
+	if key == "s:S00":
+		return 26.0
+	var sp := _split(key)
+	if sp[0] == "grace":
+		return 12.0
+	var node: Dictionary = STree.node(sp[0], sp[1])
+	return GLYPH_TIER.get(str(node.get("tier", "")), 10.0)
+
+
+## The details card in web_canvas-local coordinates (empty when the card is hidden / not laid out).
+func _card_canvas_rect() -> Rect2:
+	if _card == null or not _card.is_visible_in_tree() or web_canvas == null:
+		return Rect2()
+	return web_canvas.get_global_transform().affine_inverse() * _card.get_global_rect()
 
 
 func _hit(sp: Vector2) -> String:
 	var best := ""
 	var bd := 1e9
+	var card_rect := _card_canvas_rect()
 	for k in _pos:
 		if k == "g:G00":
 			continue                               # one shared centre stone (the Specialization root)
-		var d: float = _to_screen(_pos[k]).distance_to(sp)
-		if d <= _radius(k) + 4.0 and d < bd:
+		var center := _to_screen(_pos[k])
+		var radius := _radius(k)
+		var d := center.distance_to(sp)
+		if d <= radius + 4.0 and d < bd and not _stone_under_card(k, center, radius, card_rect):
 			bd = d
 			best = k
 	return best
@@ -410,7 +443,51 @@ func _on_input(ev: InputEvent) -> void:
 func _select(k: String) -> void:
 	_sel = k
 	_update_card()
+	_pan_clear_of_card.call_deferred()
 	web_canvas.queue_redraw()
+
+
+func _neighbours(k: String) -> Array[String]:
+	var neighbours: Array[String] = []
+	if k == "" or not _pos.has(k):
+		return neighbours
+	var parts := _split(k)
+	for id in STree.neighbors(parts[0], parts[1]):
+		var key := _key(parts[0], str(id))
+		# Grace's root shares the Specialization root's drawn stone.
+		neighbours.append("s:S00" if key == "g:G00" else key)
+	return neighbours
+
+
+func _stone_rect(key: String) -> Rect2:
+	var radius := Vector2.ONE * _radius(key)
+	return Rect2(_to_screen(_pos[key]) - radius, radius * 2.0)
+
+
+func _pan_clear_of_card() -> void:
+	if not _card.is_visible_in_tree() or not _pos.has(_sel):
+		return
+	var canvas := Rect2(Vector2.ZERO, web_canvas.size)
+	var card := _card_canvas_rect().grow(12.0)
+	var selected := _stone_rect("s:S00" if _sel == "g:G00" else _sel)
+	var group := selected
+	for key in _neighbours(_sel):
+		group = group.merge(_stone_rect(key))
+	if not group.intersects(card):
+		return
+	# Fit the entire group into the closest space beside or below the card.
+	var left := canvas.intersection(Rect2(0.0, 0.0, card.position.x, canvas.size.y))
+	var below := canvas.intersection(Rect2(0.0, card.end.y, canvas.size.x, maxf(0.0, canvas.end.y - card.end.y)))
+	var best := Vector2.INF
+	for room: Rect2 in [left, below]:
+		if room.size.x < group.size.x or room.size.y < group.size.y:
+			continue
+		var shift := group.position.clamp(room.position, room.end - group.size) - group.position
+		if shift.length_squared() < best.length_squared():
+			best = shift
+	if best.is_finite():
+		pan += best
+		web_canvas.queue_redraw()
 
 
 ## The node's main action: buy (Grace) or allocate (Specialization). Returns the engine result.
@@ -628,6 +705,7 @@ func _place_tip(mp: Vector2) -> void:
 
 func _draw_canvas(ci: Control) -> void:
 	var rect := Rect2(Vector2.ZERO, ci.size)
+	var card_rect := _card_canvas_rect()
 	ci.draw_rect(rect, RU.WELL)
 	var c0 := _to_screen(Vector2.ZERO)
 	RU.draw_soft_glow(ci, c0 + Vector2(0, -260 * zoom), Vector2(900, 520) * zoom, Color("#5670A8"), 0.07)
@@ -635,8 +713,13 @@ func _draw_canvas(ci: Control) -> void:
 	# divider: Specialization above, Grace below
 	ci.draw_line(Vector2(0, c0.y), Vector2(ci.size.x, c0.y), Color("#4A4655", 0.45), 1.5)
 	var hf: Font = S.font("head")
-	ci.draw_string(hf, Vector2(18, c0.y - 10), RU.upper_tr(T.t("st3_tree_spec")) + "  ↑", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(RU.RUNE, 0.85))
-	ci.draw_string(hf, Vector2(18, c0.y + 24), RU.upper_tr(T.t("st3_tree_grace")) + "  ↓", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(RU.GOLD, 0.85))
+	for section in [["st3_tree_spec", "  ↑", -10.0, RU.RUNE], ["st3_tree_grace", "  ↓", 24.0, RU.GOLD]]:
+		var label := RU.upper_tr(T.t(section[0])) + str(section[1])
+		var baseline := Vector2(18, c0.y + float(section[2]))
+		var label_size := hf.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16)
+		var bounds := Rect2(baseline - Vector2(0.0, hf.get_ascent(16)), label_size)
+		if rect.encloses(bounds) and not bounds.intersects(card_rect):
+			ci.draw_string(hf, baseline, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(section[3], 0.85))
 	# edges
 	# V4 (user 3 Dec: "readable, nothing crossing the map"): only the tree's own branches are always drawn. Long
 	# alternative routes (Grace any-of extras, Specialization bridges) and exclusive pairs show for the hovered /
@@ -683,13 +766,16 @@ func _draw_canvas(ci: Control) -> void:
 	# nodes
 	for k in _pos:
 		if k != "g:G00":
-			_stone(ci, k)
+			_stone(ci, k, card_rect)
 	# Labels never overlap: every drawn text claims its screen rect (stones first, then branch titles, then names by
 	# priority: hovered / selected, keystone, notable, the rest); a name that would collide waits for zoom or hover.
 	var taken: Array = []
 	for k in _pos:
 		var r0 := _radius(k)
 		taken.append(Rect2(_to_screen(_pos[k]) - Vector2(r0, r0), Vector2(r0, r0) * 2.0))
+	# Decision 23: the usable canvas ends at the details card — titles and name pills claim no space under it.
+	if card_rect.has_area():
+		taken.append(card_rect)
 	if STree.data("spec").get("regions", []).is_empty():
 		_titles(ci, "spec", _cats("spec"), "st3_sector_", taken)
 		_titles(ci, "grace", _cats("grace"), "st3_branch_", taken)
@@ -711,12 +797,15 @@ func _draw_canvas(ci: Control) -> void:
 	for row in order:
 		var k: String = row[1]
 		var c := _to_screen(_pos[k])
+		var radius := _radius(k)
+		if _stone_under_card(k, c, radius, card_rect):
+			continue
 		var txt := TT.name_of(_split(k)[1])
 		var fs := 12 if zoom < 1.1 else 14
 		var w := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
-		var y := c.y + _radius(k) + 14.0
+		var y := c.y + radius + 14.0
 		var lr := Rect2(Vector2(c.x - w * 0.5 - 7.0, y - fs - 2.0), Vector2(w + 14.0, fs + 8.0))
-		if int(row[0]) > 0 and _hits_any(lr, taken):
+		if not rect.encloses(lr) or lr.intersects(card_rect) or (int(row[0]) > 0 and _hits_any(lr, taken)):
 			continue
 		taken.append(lr.grow(3.0))
 		# V4: every name sits on an opaque stone pill, so no edge ever runs under the text
@@ -934,6 +1023,7 @@ func _titles(ci: CanvasItem, tree: String, branches: Array, prefix: String, take
 		if cs.x <= 16.0 or cs.y <= 16.0:
 			continue
 		var trc2 := Rect2(pos - Vector2(w * 0.5 + 2.0, fs), Vector2(w + 4.0, fs + 6.0))
+		# Decision 30 + 23: the full title text must fit inside the usable canvas (canvas minus the details card).
 		if not Rect2(Vector2(4, 4), cs - Vector2(8, 8)).encloses(trc2) or _hits_any(trc2, taken):
 			continue
 		taken.append(Rect2(pos - Vector2(w * 0.5 + 2.0, fs), Vector2(w + 4.0, fs + 6.0)))
@@ -942,12 +1032,27 @@ func _titles(ci: CanvasItem, tree: String, branches: Array, prefix: String, take
 		ci.draw_string(font, pos - Vector2(w * 0.5, 0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 
 
-func _stone(ci: CanvasItem, k: String) -> void:
+func _stone_under_card(k: String, c: Vector2, r: float, card_rect: Rect2) -> bool:
+	if not card_rect.has_area():
+		return false
+	var sp := _split(k)
+	var n: Dictionary = STree.node(sp[0], sp[1])
+	var clip := Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0)
+	if sp[0] == "spec" and str(n.get("tier", "")) == "keystone":
+		clip = clip.grow(6.0 * clampf(zoom * 2.0, 0.5, 1.0))
+	# Include the collar, focus outline and the fixed-size corners of status badges.
+	return clip.grow(7.0).intersects(card_rect)
+
+
+func _stone(ci: CanvasItem, k: String, card_rect: Rect2) -> void:
 	var sp := _split(k)
 	var n: Dictionary = STree.node(sp[0], sp[1])
 	var c := _to_screen(_pos[k])
 	var r := _radius(k)
 	if c.x < -60 or c.y < -60 or c.x > web_canvas.size.x + 60 or c.y > web_canvas.size.y + 60:
+		return
+	# Decision 23: stones clip to the usable canvas around the details card instead of peeking out from under it.
+	if _stone_under_card(k, c, r, card_rect):
 		return
 	var st: String = _state.get(k, "")
 	var lit: bool = st in ["active", "owned"]
@@ -970,7 +1075,7 @@ func _stone(ci: CanvasItem, k: String) -> void:
 	var centre: bool = k == "s:S00"
 	var tex: Texture2D = UISkin.tex("rune/meta__emblem") if centre else UISkin.tex(TT.icon(sp[0], sp[1]))
 	if tex != null:
-		var isz := ir * 1.55
+		var isz := _glyph_size(k)
 		var mod := Color.WHITE if lit else (Color(0.85, 0.95, 1.0) if st == "available" else Color(0.45, 0.47, 0.55, 0.85))
 		ci.draw_texture_rect(tex, Rect2(c - Vector2(isz, isz) * 0.5, Vector2(isz, isz)), false, mod)
 	if lit:

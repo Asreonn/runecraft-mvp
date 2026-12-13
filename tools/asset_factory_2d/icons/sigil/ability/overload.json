@@ -1,10 +1,16 @@
 {
   "id": "icon.sigil.ability.overload",
   "kind": "icon",
-  "version": "1.0.0",
-  "size": {"w": "@craft.geometry.sigil_canvas", "h": "@craft.geometry.sigil_canvas"},
+  "version": "2.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
   "params": {
-    "tone": {"type": "string", "default": "family"},
+    "tone": {
+      "type": "string",
+      "default": "family"
+    },
     "color": {
       "type": "color",
       "default": {
@@ -18,40 +24,69 @@
         ]
       }
     },
-    "scale": {"type": "number", "default": 1}
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
   },
   "layers": [
     {
       "type": "group",
-      "layers": [
-        {
-          "type": "path",
-          "d": "M2 -5 L-3 2 H2 L-2 8 M-9 0 A9 9 0 0 1 9 0",
-          "fill": "none",
-          "transform": {"scale": "$param.scale"},
-          "stroke_pair": {
-            "groove": {
-              "color": "@batch_c.palette.ink_900",
-              "width": {"$calc": ["/", "@craft.geometry.sigil_groove", "$param.scale"]},
-              "join": "round",
-              "cap": "round"
-            },
-            "offset": [0, {"$calc": ["/", "@craft.geometry.sigil_engrave", "$param.scale"]}],
-            "inlay": {
-              "color": "$param.color",
-              "width": {"$calc": ["/", "@craft.geometry.sigil_width", "$param.scale"]},
-              "join": "round",
-              "cap": "round"
-            }
-          }
-        }
-      ],
       "transform": {
         "translate": [
-          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]},
-          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
         ]
-      }
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M13.00 0.70 L13.00 1.10 L15.80 1.10 L15.80 0.70 Z",
+                "M-4.00 -12.00 L-6.00 -12.00 L-9.00 -9.00 L-9.00 13.00 L-8.20 13.80 L3.80 13.80 L6.80 10.80 L6.80 -11.20 L6.00 -12.00 L4.00 -12.00 L4.00 -14.00 L3.80 -14.20 L1.80 -14.20 L1.80 -17.00 L-3.00 -17.00 L-4.00 -16.00 Z",
+                "M-2.60 11.36 L-0.61 3.40 L-4.80 9.16 L-3.27 3.04 L-5.20 3.04 L-3.66 0.84 L-7.40 0.84 L-0.12 -9.56 L1.96 -9.56 L-0.66 -3.44 L2.08 -7.36 L4.16 -7.36 L1.98 -2.28 L3.52 -2.28 L1.92 -0.08 L5.72 -0.08 Z",
+                "M-17.92 -16.08 L-15.12 -13.28 L-13.28 -15.12 L-16.08 -17.92 Z",
+                "M-18.00 0.70 L-18.00 1.10 L-15.20 1.10 L-15.20 0.70 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M18.00 3.30 L18.00 0.70 L15.80 0.70 L15.80 1.10 L13.00 1.10 L13.00 3.30 Z",
+                "M12.92 -11.08 L17.92 -16.08 L16.08 -17.92 L11.08 -12.92 Z",
+                "M-6.00 16.00 L6.00 16.00 L9.00 13.00 L9.00 -9.00 L6.00 -12.00 L6.00 -12.00 L6.80 -11.20 L6.80 10.80 L3.80 13.80 L-8.20 13.80 Z",
+                "M4.00 -16.00 L3.00 -17.00 L1.80 -17.00 L1.80 -14.20 L3.80 -14.20 L4.00 -14.00 Z",
+                "M-0.52 3.04 L-3.27 3.04 L-4.80 9.16 L-0.61 3.40 Z",
+                "M-0.66 -3.44 L1.96 -9.56 L-0.12 -9.56 L-7.40 0.84 L-3.66 0.84 Z",
+                "M1.04 -0.08 L1.92 -0.08 L3.52 -2.28 L1.98 -2.28 Z",
+                "M-11.08 -12.92 L-16.08 -17.92 L-13.28 -15.12 L-15.12 -13.28 L-17.92 -16.08 L-12.92 -11.08 Z",
+                "M-15.20 0.70 L-15.20 1.10 L-18.00 1.10 L-18.00 3.30 L-13.00 3.30 L-13.00 0.70 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
     }
   ]
 }

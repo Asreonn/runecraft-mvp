@@ -1,7 +1,7 @@
 {
   "id": "icon.ui.mana",
   "kind": "icon",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "size": {
     "w": "@craft.geometry.sigil_canvas",
     "h": "@craft.geometry.sigil_canvas"
@@ -32,28 +32,6 @@
   "layers": [
     {
       "type": "group",
-      "layers": [
-        {
-          "type": "path",
-          "d": "M0 -9 L6 -2 L0 9 L-6 -2 Z M0 -9 V9 M-6 -2 H6",
-          "fill": "none",
-          "transform": {
-            "scale": "$param.scale"
-          },
-          "stroke": {
-            "color": "$param.color",
-            "width": {
-              "$calc": [
-                "/",
-                "@craft.geometry.sigil_width",
-                "$param.scale"
-              ]
-            },
-            "join": "round",
-            "cap": "round"
-          }
-        }
-      ],
       "transform": {
         "translate": [
           {
@@ -71,7 +49,35 @@
             ]
           }
         ]
-      }
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M-11.00 7.00 L-6.65 12.80 L2.80 12.80 L8.80 4.80 L8.80 -5.20 L-0.29 -17.60 L-11.00 -3.00 Z",
+                "M-6.60 8.00 L-6.60 -0.35 L-2.90 -5.63 L-1.10 -4.37 L-4.40 0.35 L-4.40 8.00 Z",
+                "M-8.80 5.80 L-8.80 -2.55 L-5.10 -7.83 L-3.30 -6.57 L-6.60 -1.85 L-6.60 5.80 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M-5.00 15.00 L5.00 15.00 L11.00 7.00 L11.00 -3.00 L0.00 -18.00 L-0.29 -17.60 L8.80 -5.20 L8.80 4.80 L2.80 12.80 L-6.65 12.80 Z",
+                "M-6.60 -1.85 L-3.30 -6.57 L-5.10 -7.83 L-8.80 -2.55 L-8.80 5.80 L-6.60 5.80 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
     }
   ]
 }

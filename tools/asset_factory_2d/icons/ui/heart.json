@@ -1,0 +1,81 @@
+{
+  "id": "icon.ui.heart",
+  "kind": "icon",
+  "version": "2.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
+  "params": {
+    "tone": {
+      "type": "string",
+      "default": "ink"
+    },
+    "color": {
+      "type": "color",
+      "default": {
+        "$at": [
+          {
+            "family": "@batch_c.palette.ink_800",
+            "gold": "@batch_c.palette.gold_200",
+            "ink": "@batch_c.palette.ink_800"
+          },
+          "$param.tone"
+        ]
+      }
+    },
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "layers": [
+    {
+      "type": "group",
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "group",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "layers": [
+            {
+              "type": "compound_path",
+              "d": [
+                "M5.00 -13.00 L0.00 -7.00 L-2.02 -9.42 L-2.20 -9.20 L-5.37 -13.00 L-11.00 -13.00 L-16.00 -7.00 L-15.00 1.00 L-9.70 6.30 L-2.20 13.80 L12.80 -1.20 L13.80 -9.20 L10.63 -13.00 Z"
+              ],
+              "fill": "$param.color"
+            },
+            {
+              "type": "compound_path",
+              "d": [
+                "M15.00 1.00 L16.00 -7.00 L11.00 -13.00 L10.63 -13.00 L13.80 -9.20 L12.80 -1.20 L-2.20 13.80 L0.00 16.00 Z",
+                "M-5.00 -13.00 L-5.37 -13.00 L-2.20 -9.20 L-2.02 -9.42 Z"
+              ],
+              "fill": "$param.color",
+              "opacity": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

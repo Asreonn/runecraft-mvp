@@ -102,6 +102,8 @@ func _piece(holder: Node3D, row: Array, size: Vector2, legacy_fit := false) -> v
 ## Moving parts of a structure (structures_meta.json "parts": floating crystals, rings, flames, lanterns, lids, signs).
 ## Display only; tweens run on the part node so swept bounds stay bounded. Shared with camp_dressing.gd and merchants.gd.
 static func attach_idle(piece: Node3D, name: String) -> void:
+	if piece.has_meta("duet_file"):
+		return # Emissive parts are already embedded in the Duet model.
 	if _v2_meta.is_empty() and Assets.exists("res://assets/props/v2/structures_meta.json"):
 		_v2_meta = JSON.parse_string(Assets.text("res://assets/props/v2/structures_meta.json")).models
 		var GLBS := preload("res://scripts/glb.gd")

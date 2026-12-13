@@ -234,8 +234,13 @@ func _shield(g, t) -> void:
 	blocker.gui_input.connect(func(event):
 		if event is InputEventMouseButton and event.pressed: received.append(event.position))
 	var right: Control = g.hud.right_panel
+	var craft_received: Array = []
+	var receive_craft := func(event):
+		if event is InputEventMouseButton and event.pressed: craft_received.append(event.position)
+	right.gui_input.connect(receive_craft)
 	var points := [blocker.get_global_transform_with_canvas() * Vector2(24, 24),
-		right.get_global_transform_with_canvas() * Vector2(right.size.x * 0.75, 20)]
+		right.get_global_transform_with_canvas() * Vector2(6, 6)]
+	# The open Craft panel beside the reward retains its input (decision 21).
 	for point in points:
 		var move := InputEventMouseMotion.new()
 		move.position = point
@@ -247,7 +252,10 @@ func _shield(g, t) -> void:
 		t.root.push_input(click, true)
 		click.pressed = false
 		t.root.push_input(click, true)
-	t.check(received.size() == 2 and structure.is_open(), "T05: real off-panel and side-panel clicks are consumed by the reward shield", str([points, received, blocker.size]))
+	right.gui_input.disconnect(receive_craft)
+	t.check(received == [Vector2(24, 24)] and craft_received == [Vector2(6, 6)] and structure.is_open(),
+		"T05: the reward shield consumes the off-panel click and Craft receives its own click",
+		str([points, received, craft_received]))
 	structure._close()
 
 

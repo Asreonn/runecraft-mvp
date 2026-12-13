@@ -75,14 +75,14 @@ static func _tile_y(t: Dictionary) -> float:
 	var id := str(t.id)
 	var lvl := int(t.get("level", 0))
 	if id.begins_with("plateau_grass"):
-		return maxf(0.0, float(lvl - 1)) * WB.LEVEL_H
+		return maxf(0.0, float(lvl - 2)) * WB.LEVEL_H
 	if id.begins_with("stairs_stone"):
 		return maxf(0.0, float(lvl)) * WB.LEVEL_H
 	return 0.0
 
 
 static func _canonical_prop(rel: String) -> Array:
-	if rel.begins_with("props/deco_tree_"):
+	if rel.begins_with("props/deco_tree_") and GLB.Duet.binding(rel).is_empty():
 		var tint := 0.0
 		var base := rel
 		if rel.ends_with("_cool.glb"):
@@ -120,6 +120,8 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 	GROUND_MAT.set_shader_parameter("bridges", piers)
 	var wm := int(_biome_def.get("shader", {}).get("water_mode", 0))
 	GROUND_MAT.set_shader_parameter("bridge_count", 0 if wm == 2 else mini(8, m.get("bridges", [m.get("bridge")]).filter(func(b): return b is Vector2i).size()))
+	_gate_rows.clear()
+	_gate_roads = m.get("road_net", {}).get("masks", {})
 	_cells.clear()
 	_draw_cache.clear()
 	_test_uploads.clear()
@@ -158,7 +160,7 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 	var salt := hash(castle) if castle is Vector2i else 0
 	_castle_cell = castle
 	for t in m.tiles + m.get("apron_tiles", []):
-		_add(t.cell, _tile_rel(str(t.id)), Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell) + Vector3(0.0, _tile_y(t), 0.0)), false)
+		_add(t.cell, _tile_rel(str(t.id), int(t.get("level", 0))), Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell) + Vector3(0.0, _tile_y(t), 0.0)), false)
 	for p in m.props + m.get("apron_props", []):
 		_add_prop(p, tree_cells, path_cells, salt)
 	_detail(m, tree_cells)
@@ -181,7 +183,7 @@ func _populate_staged(m: Dictionary) -> void:
 	var salt := hash(castle) if castle is Vector2i else 0
 	_castle_cell = castle
 	for t in m.tiles + m.get("apron_tiles", []):
-		_add(t.cell, _tile_rel(str(t.id)), Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell) + Vector3(0.0, _tile_y(t), 0.0)), false)
+		_add(t.cell, _tile_rel(str(t.id), int(t.get("level", 0))), Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell) + Vector3(0.0, _tile_y(t), 0.0)), false)
 		count += 1
 		if count % 8 == 0 and Time.get_ticks_usec() - started >= SETUP_BUDGET_US:
 			_record_setup_slice(started, "tiles")
@@ -414,6 +416,34 @@ const UNDERSTORY_BUSHES := ["deco_bush_single", "deco_bush_block_a", "deco_bush_
 const CASTLE_CLEAR := 3
 var _castle_cell = null
 
+# Keep map IDs and fog ownership at the interaction cell. Duet's arch
+# straddles the adjacent road, unlike the old offset pivot of a single arm.
+const GATE_OPEN := "props/v3_gate_open.glb"
+const GATE_CLOSED := "props/v3_gate_closed.glb"
+var _gate_rows := {}
+var _gate_roads: Dictionary = {}
+
+
+func sync_gates(game) -> void:
+	if _gate_rows.is_empty():
+		return
+	var closed: bool = game.wave_state in ["spawning", "fighting"] and not preload("res://scripts/v3_terrain.gd").gate_cells.is_empty()
+	if game.wave_state == "build":
+		closed = int(game.campaign.run.get("v3", {}).get("gate_wave", -1)) == game.wave + 1
+	set_gates_closed(closed)
+
+
+func set_gates_closed(closed: bool) -> void:
+	var desired := GATE_CLOSED if closed else GATE_OPEN
+	for cell: Vector2i in _gate_rows:
+		var row: Array = _gate_rows[cell]
+		if row[0] == desired:
+			continue
+		row[0] = desired
+		_draw_cache.invalidate(Vector2i(floori(cell.x / float(CHUNK)), floori(cell.y / float(CHUNK))))
+		_queue_rebuild(cell)
+
+
 func _add_prop(p: Dictionary, tree_cells: Dictionary = {}, path_cells: Dictionary = {}, salt: int = 0) -> void:
 	if _castle_cell is Vector2i:
 		var dc: Vector2i = (p.cell as Vector2i) - (_castle_cell as Vector2i)
@@ -422,6 +452,19 @@ func _add_prop(p: Dictionary, tree_cells: Dictionary = {}, path_cells: Dictionar
 	var id := str(p.id)
 	var rel := "props/biomes/volcanic/%s.glb" % id if p.get("ash_ground", false) else _prop_rel(id)
 	var xf := WB.prop_xform(p)
+	if rel == GATE_CLOSED or rel == GATE_OPEN:
+		var adjacent := Vector2i(roundi(xf.basis.x.x), -roundi(xf.basis.x.z))
+		var anchor: Vector2i = p.cell + adjacent
+		var roads := path_cells if _gate_roads.is_empty() else _gate_roads
+		if not roads.has(anchor):
+			anchor = p.cell
+		xf.origin = WB.cell_to_world(anchor)
+		xf.origin.y -= 0.04 if roads.has(anchor) else 0.0
+		_add(p.cell, GATE_OPEN, xf, false)
+		_gate_rows[p.cell] = _cells[p.cell].back()
+		return
+	if id == "v3_current_stone":
+		xf.origin.y -= 0.08
 	var decor: Dictionary = _biome_def.get("decor", {})
 	var reeds_id: String = str(decor.get("reeds", "deco_reeds")) if biome_id != "meadow" else "deco_reeds"
 	var is_tree_prop := id.begins_with("deco_tree_") or _biome_tree_ids.has(id)
@@ -626,7 +669,7 @@ func _meshes(rel: String) -> Array:
 	var out := []
 	# The "_b" tiles only exist to make the checker; the map keeps their ids, the picture uses the base tile.
 	var src := rel
-	if rel.begins_with("tiles/") and rel.ends_with("_b.glb"):
+	if rel.begins_with("tiles/") and rel.ends_with("_b.glb") and GLB.Duet.binding(rel).is_empty():
 		src = rel.trim_suffix("_b.glb") + ".glb"
 	# Rounded road corners (user, 10 Dec 2026): elbow / T / cross tiles are rebuilt at voxel level from their own
 	# GLB (scripts/world/round_tiles.gd); same local frame, so placement and rotation stay the source tile's.
@@ -940,7 +983,11 @@ func _prepare_faces() -> void:
 ## finite shipped catalog during synchronous boot, so a first GLB decode or face
 ## scan cannot become an indivisible transition slice. No scene instances survive
 ## here beyond the existing GLB prototypes and shared mesh resources.
-func _tile_rel(tile_id: String) -> String:
+func _tile_rel(tile_id: String, level := 0) -> String:
+	# The save still names a level-one slab raised by one level. Use the
+	# complete high plateau so that its side reaches the lower neighbour.
+	if level >= 2 and tile_id.begins_with("plateau_grass"):
+		tile_id = "plateau_grass_l2"
 	if biome_id == "meadow":
 		return "tiles/%s.glb" % tile_id
 	var prefix := str(_biome_def.get("tiles_prefix", "tiles/"))
@@ -955,7 +1002,7 @@ func _prop_rel(prop_id: String) -> String:
 		return str(_prop_rel_cache[key])
 	var prefix := str(_biome_def.get("props_prefix", "props/"))
 	var cand := "%s%s.glb" % [prefix, prop_id]
-	var out := cand if FileAccess.file_exists("res://assets/" + cand) else ("props/%s.glb" % prop_id)
+	var out := cand if not GLB.Duet.binding(cand).is_empty() or FileAccess.file_exists("res://assets/" + cand) else ("props/%s.glb" % prop_id)
 	_prop_rel_cache[key] = out
 	return out
 

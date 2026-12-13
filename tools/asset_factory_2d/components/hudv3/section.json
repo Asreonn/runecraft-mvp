@@ -1,0 +1,205 @@
+{
+ "id": "component.hudv3.section",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": "$param.w",
+  "h": 24,
+  "min": [
+   48,
+   24
+  ],
+  "max": [
+   2048,
+   24
+  ]
+ },
+ "layers": [
+  {
+   "type": "rect",
+   "x": 0,
+   "y": 0,
+   "w": "$param.w",
+   "h": 24,
+   "corner": {
+    "chamfer": 5
+   },
+   "fill": "@hudv3.kit.night_800",
+   "opacity": 0.85,
+   "stroke": {
+    "color": "@hudv3.kit.ink_900",
+    "width": 1.2,
+    "align": "inside"
+   }
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     3,
+     4
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     20
+    ],
+    [
+     3,
+     20
+    ]
+   ],
+   "fill": "@hudv3.kit.stone_500"
+  },
+  {
+   "type": "line",
+   "x1": 12,
+   "y1": 23,
+   "x2": {
+    "$calc": [
+     "-",
+     "$param.w",
+     8
+    ]
+   },
+   "y2": 23,
+   "stroke": {
+    "color": "@hudv3.kit.night_450",
+    "width": 1,
+    "opacity": 0.6
+   }
+  }
+ ],
+ "states": {
+  "default": {},
+  "rune": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "polygon",
+     "points": [
+      [
+       3,
+       4
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       8,
+       20
+      ],
+      [
+       3,
+       20
+      ]
+     ],
+     "fill": "@hudv3.kit.rune_cyan",
+     "glow": {
+      "blur": 2,
+      "color": "@hudv3.kit.rune_cyan_hot"
+     }
+    }
+   ]
+  },
+  "gold": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "polygon",
+     "points": [
+      [
+       3,
+       4
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       8,
+       20
+      ],
+      [
+       3,
+       20
+      ]
+     ],
+     "fill": "@hudv3.kit.gold_300"
+    }
+   ]
+  },
+  "danger": {
+   "layers": [
+    {
+     "$replace": 1,
+     "type": "polygon",
+     "points": [
+      [
+       3,
+       4
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       8,
+       20
+      ],
+      [
+       3,
+       20
+      ]
+     ],
+     "fill": "@hudv3.kit.red_400"
+    }
+   ]
+  }
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   12,
+   8,
+   12,
+   8
+  ],
+  "content_margins": [
+   16,
+   4,
+   12,
+   4
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   6,
+   6,
+   6,
+   6
+  ]
+ },
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 426
+  }
+ }
+}

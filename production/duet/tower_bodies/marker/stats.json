@@ -1,0 +1,62 @@
+{
+ "id": "marker",
+ "name": "Marker / \u0130\u015faret\u00e7i",
+ "rarity": "common",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 1178,
+   "parts": [
+    "anim_sigil",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 1246,
+   "parts": [
+    "anim_sigil",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1706,
+   "parts": [
+    "anim_sigil",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 2016,
+   "parts": [
+    "anim_sigil",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 2234,
+   "parts": [
+    "anim_sigil",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

@@ -34,6 +34,13 @@ static func tex(name: String) -> Texture2D:
 		return _tex[key]
 	_audit_requested_texture(name)
 	if not _tex.has(name):
+		var redirect := legacy_f2d(name)
+		if redirect != "":
+			var parts := redirect.split(".", true, 1)
+			var ft: Texture2D = preload("res://ui/f2d.gd").icon_tight(parts[0], parts[1], F2D_TINT)
+			if ft != null:
+				_tex[name] = ft
+				return ft
 		if OS.has_environment("RC_TEX_LOG"): print("TEXLOAD ", name)     # Penpot kit audit: which exports the game really uses
 		var img: Image = Assets.png("res://assets/ui/%s.png" % name)
 		if img == null:
@@ -49,6 +56,28 @@ static func tex(name: String) -> Texture2D:
 			t = ct
 		_tex[name] = t
 	return _tex[name]
+
+
+## Icon redesign (Duet round 10, 2026-12-11): every legacy flat icon_* PNG name now resolves to its factory sigil
+## (icons/ui, icons/sigil/ability, icons/sigil/artifact), so old data and callers show the new 45-degree icon set.
+## A name with no factory sigil keeps loading its PNG.
+const LEGACY_F2D := {
+	"icon_close": "ui.cross", "icon_enemy": "ui.enemy", "icon_gear": "ui.gear", "icon_lock": "ui.lock",
+	"icon_mana": "ui.mana", "icon_play": "ui.play", "icon_shop": "ui.shop", "icon_stone": "ui.stone",
+	"icon_tower": "ui.tower", "icon_pk_tower_any": "ui.pk_tower_any",
+	"icon_ab_push": "ability.hydrostatic_head", "icon_ab_backflow": "ability.decompression",
+	"icon_ab_wave": "ability.pressure_wave", "icon_ab_heal_suppression": "ability.corrosion",
+}
+const LEGACY_PREFIX := {"icon_ab_": "ability.", "icon_ar_": "artifact.", "icon_st_": "ui.st_", "icon_cl_": "ui.cl_",
+	"icon_tw_": "ui.tw_", "icon_pa_": "ui.pa_"}
+
+static func legacy_f2d(name: String) -> String:
+	if LEGACY_F2D.has(name):
+		return LEGACY_F2D[name]
+	for prefix in LEGACY_PREFIX:
+		if name.begins_with(prefix):
+			return LEGACY_PREFIX[prefix] + name.substr(prefix.length()).to_lower()
+	return ""
 
 
 static func _audit_requested_texture(name: String) -> void:

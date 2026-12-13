@@ -36,8 +36,8 @@ const RelicSocket := preload("res://ui/relic_socket.gd")
 const RaritySlot := preload("res://ui/rarity_slot.gd")
 const Keywords := preload("res://ui/keyword_text.gd")
 const RelicReward := preload("res://ui/relic_reward.gd")
-const PackStage := preload("res://ui/pack_stage.gd")
 const Kit := preload("res://ui/f2d.gd")
+const Parts := preload("res://ui/f2d_controls.gd")
 const V3 := preload("res://ui/hudv3_parts.gd")
 const Tokens := preload("res://ui/tokens.gd")
 
@@ -236,7 +236,7 @@ func setup(g) -> void:
 	_stage_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage_holder.visible = false
 	add_child(_stage_holder)
-	_stage_holder.add_child(preload("res://ui/f2d_controls.gd").picture(Kit.tex("hudv3.stage"), Vector2(300, 172)))   # native size, never scaled
+	_stage_holder.add_child(preload("res://ui/f2d_controls.gd").picture(Kit.tex("hudv3.stage"), STAGE_SIZE))
 	_stage_render = preload("res://ui/f2d_controls.gd").picture(null, Vector2(210, 210))
 	_stage_render.position = Vector2(45, -30)   # the render rises just out of its window
 	_stage_holder.add_child(_stage_render)
@@ -249,11 +249,24 @@ func setup(g) -> void:
 	relic.setup(game, self)
 	add_child(relic)
 
-	game.hud.root.resized.connect(_layout)
-	game.hud.root.resized.connect(func(): if relic.visible: relic._layout())
+	game.hud.root.resized.connect(_layout_visible)
+	game.hud.right_panel.visibility_changed.connect(_layout_visible, CONNECT_DEFERRED)
 	visible = false
 	_layout()
 	refresh()
+
+
+func _layout_visible() -> void:
+	if relic.visible:
+		_layout_canvas()
+		relic._layout()
+	elif visible:
+		_layout()
+
+
+func _layout_canvas() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	size = game.hud.ui_rect().size
 
 
 func _card_dims(count: int, max_width: float) -> Dictionary:
@@ -326,40 +339,47 @@ func _card_dims(count: int, max_width: float) -> Dictionary:
 	return {"size": Vector2(180, 214), "cols": clampi(count, 1, 3), "width": 500.0, "hsep": 14, "vsep": 12}
 
 
+## Decision 21: the modal lives in the free area beside an open Craft panel (24 px clearance to it),
+## centred in that area; with Craft closed it centres on the full logical width as before.
+func _free_area() -> Rect2:
+	var sz: Vector2 = game.hud.ui_rect().size
+	var avail := Rect2(20.0, HUD_TOP, maxf(64.0, sz.x - 40.0), maxf(64.0, sz.y - HUD_TOP - 8.0))
+	var hud = game.hud
+	if hud != null and is_instance_valid(hud.right_panel) and hud.right_panel.is_visible_in_tree() and not hud.panel_collapsed:
+		var craft: Rect2 = get_global_transform().affine_inverse() * hud.right_panel.get_global_rect()
+		avail.size.x = minf(avail.size.x, maxf(0.0, craft.position.x - 24.0 - avail.position.x))
+	return avail
+
+
 func _layout() -> void:
 	if panel == null or game == null or game.hud == null:
 		return
-	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	size = game.hud.ui_rect().size
+	_layout_canvas()
 	var count := options.size()
-	var max_width: float = minf(size.x - 40.0, 2.0 * PackStage.free_half_width(game.hud, size.x))
+	var free_area := _free_area()
+	var max_width: float = free_area.size.x
 	var spec := _card_dims(count, max_width)
-	var width: float = minf(float(spec.width), max_width)
+	# Reserve the close key and its clearance beside the centred native stage. Decision 25: when the
+	# free area is narrower than stage + close-key clearance, the stage takes the existing height
+	# fallback's title-only treatment instead of the panel expanding into the Craft panel.
+	var min_stage_width := STAGE_SIZE.x + 2.0 * (V3.CLOSE_SIZE + V3.CLOSE_RIGHT_INSET + V3.TITLE_INSET)
+	var stage_fits: bool = _stage_wanted and max_width >= min_stage_width
+	var width: float = minf(maxf(float(spec.width), min_stage_width if stage_fits else 0.0), max_width)
+	_stage_on = stage_fits
 	var columns: int = int(spec.cols)
 	var inner := maxf(240.0, width - 56.0)
 	var content_width := inner
+	if _cave_leave_btn.visible:
+		var leave_room := inner - confirm_button.get_combined_minimum_size().x - float(actions.get_theme_constant("separation"))
+		_cave_leave_btn.custom_minimum_size.x = clampf(leave_room, 120.0, 148.0)
 	var action_height: float = maxf(confirm_button.get_combined_minimum_size().y, _cave_leave_btn.get_combined_minimum_size().y if (_cave_leave_btn != null and _cave_leave_btn.visible) else 0.0)
 	_body_box.set_content_margin(SIDE_TOP, _top_margin(_stage_on))
 	var chrome: float = _top_margin(_stage_on) + 28.0 + 14.0 + action_height
-	# Leave room above centered panel for the native 88 px RU.title_banner (~48 px overhang)
-	var max_panel_h: float = size.y - HUD_TOP - 8.0
-	var available: float = maxf(180.0, max_panel_h - chrome)
+	var max_panel_h := free_area.size.y
 
 	line_label.add_theme_font_size_override("font_size", 15)
-	var story_height := RU.text_height(story_label, content_width) + 6.0 if story_label.visible else 0.0
-	var line_height := RU.text_height(line_label, content_width) + 12.0 if line_label.visible else 0.0
-
-	if archetype == "receipt" and line_label.visible and story_height + line_height + 16.0 > available:
-		width = minf(max_width, 960.0)
-		inner = maxf(240.0, width - 56.0)
-		content_width = inner
-		story_height = RU.text_height(story_label, content_width) + 6.0 if story_label.visible else 0.0
-		var lf := 15
-		while lf > 8 and story_height + RU.text_height(line_label, content_width) + 42.0 > available:
-			lf -= 1
-			line_label.add_theme_font_size_override("font_size", lf)
-		line_height = RU.text_height(line_label, content_width) + 12.0
-
+	# Decision 28: a long receipt scrolls at the normal 15 px inside the hidden-scrollbar scroll
+	# (the scroll viewport is capped below, Continue stays outside it) — text is never shrunk to fit.
 	var line_h := RU.text_height(line_label, content_width) + 2.0
 	var story_h := RU.text_height(story_label, content_width) + 2.0
 	line_label.custom_minimum_size = Vector2(content_width, line_h if line_label.visible else 0.0)
@@ -399,14 +419,15 @@ func _layout() -> void:
 
 	_card_room.visible = count > 0 and not story_label.visible
 	var body_min: float = body.get_combined_minimum_size().y
-	option_scroll.custom_minimum_size.y = clampf(body_min + 1.0, 0.0, available)
 	if _stage_on and body_min + chrome + 4.0 > max_panel_h:
 		# no room for the diorama: title only (the structure render never squeezes the content)
 		_stage_on = false
 		_body_box.set_content_margin(SIDE_TOP, _top_margin(false))
 		chrome = _top_margin(false) + 28.0 + 14.0 + action_height
+	option_scroll.custom_minimum_size.y = clampf(body_min + 1.0, 0.0, maxf(0.0, max_panel_h - chrome - 4.0))
 	panel.size = Vector2(width, minf(max_panel_h, body_min + chrome + 4.0)).ceil()
 	panel.position = ((size - panel.size) * 0.5).round()
+	panel.position.x = floorf(free_area.position.x + (free_area.size.x - panel.size.x) * 0.5)   # centred in the free area (decision 21)
 	panel.position.y = maxf(panel.position.y, HUD_TOP)      # never over the top HUD bands
 	_layout_banner()
 	# 30 Nov (user: "no needless empty space; efficient panels, truly centred"): a column / card-size change is only
@@ -437,9 +458,10 @@ func _settle_layout() -> void:
 ## pinned on). Everything is drawn 1:1.
 const HUD_TOP := 116.0
 const STAGE_INSET := 14.0
+const STAGE_SIZE := Vector2(300, 172)
 
 func _top_margin(stage_on: bool) -> float:
-	return (STAGE_INSET + 172.0 + 2.0 + RU.BANNER_H + 8.0) if stage_on else (RU.BANNER_H + 14.0)
+	return (STAGE_INSET + STAGE_SIZE.y + 2.0 + V3.TITLE_H + V3.TITLE_INSET) if stage_on else V3.TITLE_CONTENT_TOP
 
 
 func _layout_banner() -> void:
@@ -451,11 +473,11 @@ func _layout_banner() -> void:
 	b.pivot_offset = b.size * 0.5
 	_stage_holder.visible = _stage_on
 	if _stage_on:
-		_stage_holder.position = Vector2(floorf(panel.position.x + panel.size.x * 0.5 - 150.0), panel.position.y + STAGE_INSET)
-		_banner_holder.position = Vector2(floorf(panel.position.x + (panel.size.x - bw) * 0.5), panel.position.y + STAGE_INSET + 172.0 + 2.0)
-		V3.set_title_gap(panel, 300.0 + 20.0)
+		_stage_holder.position = Vector2(floorf(panel.position.x + (panel.size.x - STAGE_SIZE.x) * 0.5), panel.position.y + STAGE_INSET)
+		_banner_holder.position = Vector2(floorf(panel.position.x + (panel.size.x - bw) * 0.5), panel.position.y + STAGE_INSET + STAGE_SIZE.y + 2.0)
+		V3.set_title_gap(panel, STAGE_SIZE.x + 20.0)
 	else:
-		_banner_holder.position = Vector2(floorf(panel.position.x + (panel.size.x - bw) * 0.5), panel.position.y - 4.0)
+		_banner_holder.position = Vector2(floorf(panel.position.x + (panel.size.x - bw) * 0.5), panel.position.y + V3.TITLE_INSET)
 		V3.set_title_gap(panel, bw + 16.0)
 
 
@@ -621,7 +643,7 @@ func refresh() -> void:
 		else:
 			_reroll_index = -1
 
-	var max_w: float = minf(game.hud.ui_rect().size.x - 40.0, 2.0 * PackStage.free_half_width(game.hud, game.hud.ui_rect().size.x))
+	var max_w: float = _free_area().size.x
 	var is_caravan_chests: bool = (archetype == "chance" and not bool(view.get("is_seraph", false)) and not rows.is_empty() and str(rows[0].get("icon", "")) != "seal8")
 	var pre_count := (3 + maxi(0, rows.size() - 1)) if is_caravan_chests else (0 if _direct_cave else rows.size())
 	_card_size = _card_dims(pre_count, max_w).size
@@ -683,9 +705,6 @@ func _configure_confirm_button(view: Dictionary, rows: Array) -> void:
 		var ds := int(row.get("deficit_stones", 0))
 		var unavail := bool(row.get("disabled", false))
 		confirm_button.text = ""
-		var npills := (1 if cm > 0 else 0) + (1 if cs > 0 else 0)
-		var vw0 := Tokens.font("button").get_string_size(verb, HORIZONTAL_ALIGNMENT_LEFT, -1, Tokens.font_size("button")).x
-		confirm_button.custom_minimum_size = Vector2(maxf(300.0 if npills == 2 else 248.0, vw0 + 36.0 + 64.0 * npills), 44.0)
 		var hb := HBoxContainer.new()
 		hb.name = "CaveCostCTA"
 		hb.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -712,6 +731,8 @@ func _configure_confirm_button(view: Dictionary, rows: Array) -> void:
 		if cs > 0:
 			var sp := _cta_cost_pill("stones", cs, ds > 0)
 			hb.add_child(sp)
+		var row_width := hb.get_combined_minimum_size().x + hb.offset_left - hb.offset_right
+		confirm_button.custom_minimum_size = Vector2(maxf(248.0, ceilf(row_width)), 44.0)
 	elif int(view.get("cost_stones", 0)) > 0:
 		# final polish 2026-11-27 (Nomad Tribe): the reveal price sits in the action button, not on every card
 		var cs2 := int(view.cost_stones)
@@ -767,7 +788,7 @@ func _cta_cost_pill(currency: String, amount: int, unaffordable: bool) -> PanelC
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_theme_constant_override("separation", 4)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(RU.tex_rect("rune/resource__icon__mana-stone" if currency == "stones" else "rune/resource__icon__mana", Vector2(15, 15), true))
+	h.add_child(_cost_glyph("rune/resource__icon__mana-stone" if currency == "stones" else "rune/resource__icon__mana", 15))
 	var l := S.label(RU.fmt_int(amount), 13, ink, "bold")
 	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 	h.add_child(l)
@@ -866,9 +887,7 @@ func _banner_in(banner: Control, flash_col: Color) -> void:
 	if Motion.reduced_motion:
 		return
 	banner.modulate.a = 0.0
-	banner.scale = Vector2(1.22, 1.22)
-	var tw := banner.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
-	tw.tween_property(banner, "scale", Vector2.ONE, 0.34).set_delay(0.04).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var tw := banner.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tw.tween_property(banner, "modulate:a", 1.0, 0.16).set_delay(0.04)
 	_flash_deferred.call_deferred(_banner_holder, Vector2(banner.size.x * 0.5, BANNER_H * 0.5), flash_col, 145.0)
 
@@ -886,16 +905,11 @@ func _deal_cards() -> void:
 		var face: Control = options[i].get_node_or_null("Face")
 		if face == null:
 			continue
-		var rest_y: float = -4.0 if options[i].button_pressed else 0.0
-		var rest_sc := Vector2.ONE * (1.03 if options[i].button_pressed else 1.0)
-		face.position = Vector2(0, rest_y)
-		face.scale = Vector2(0.88, 0.88)
 		face.modulate.a = 0.0
 		var delay := 0.04 + 0.045 * minf(float(i), 8.0)
-		var tw := face.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
-		tw.tween_property(face, "scale", rest_sc, 0.24).set_delay(delay).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		var tw := face.create_tween().set_ignore_time_scale(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 		tw.tween_property(face, "modulate:a", 1.0, 0.14).set_delay(delay)
-		tw.chain().tween_callback(func(): _deal_tweens.erase(tw))
+		tw.tween_callback(func(): _deal_tweens.erase(tw))
 		_deal_tweens.append(tw)
 
 
@@ -982,6 +996,7 @@ func _make_face(b: Button, sz: Vector2, halo_col := Color(0, 0, 0, 0), halo_alph
 	if halo_alpha > 0.005:
 		var halo := Fx.halo(face, sz * 0.5, sz * Vector2(1.45, 1.32), Color(halo_col, halo_alpha))
 		halo.name = "CardHalo"
+		halo.set_meta("light_effect", true)
 	# HUD v3 tile frame (factory hudv3.tile, flat night fill + hairline: nine-sliced without visible stretching)
 	var fr_p := Panel.new()
 	fr_p.name = "CardFrame"
@@ -1209,7 +1224,9 @@ func _event_card(row: Dictionary, index: int) -> Button:
 		ch.add_theme_constant_override("separation", 6)
 		ch.alignment = BoxContainer.ALIGNMENT_CENTER
 		ch.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		ch.add_child(_semantic_icon_control(str(cl.get("icon", "stones")), _TONE_COLOR.cost, 16.0))
+		var cost_icon := _semantic_icon_control(str(cl.get("icon", "stones")), _TONE_COLOR.cost, 16.0)
+		cost_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ch.add_child(cost_icon)
 		var clbl := S.label(str(cl.get("text", "")), 14, _TONE_COLOR.cost, "bold")
 		clbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ch.add_child(clbl)
@@ -1634,16 +1651,12 @@ func _structure_card(row: Dictionary, index: int) -> Button:
 	frame.dim = b.disabled
 	frame.crimson = false            # one neutral frame for every structure (red = risk only: altar/seraph banners)
 	frame.rimless = true             # user 27 Nov: one frame per card (no carved frame inside the card frame)
-	frame.plate_h = 40.0
 	var fend := _rim_top(sz) - 3.0       # stop above the frame's bottom rim (it must stay visible)
 	frame.position = Vector2(6, 9)
 	frame.size = Vector2(sz.x - 12.0, fend - 9.0)
 	face.add_child(frame)
 
-	var nm := _label(face, (str(row.get("label", ""))), 14, RU.INK, Rect2(16, fend - 38.0, sz.x - 32.0, 34), "head")
-	nm.add_theme_constant_override("outline_size", 3)
-	nm.add_theme_color_override("font_outline_color", Color(0.04, 0.04, 0.07, 0.9))
-
+	var name_rect := Rect2(16, fend - 38.0, sz.x - 32.0, 34)
 	var cost_stones := int(row.get("cost_stones", 0)) if int(_view.get("cost_stones", 0)) <= 0 else 0
 	var chip: Control = null
 	if cost_stones > 0:
@@ -1651,10 +1664,20 @@ func _structure_card(row: Dictionary, index: int) -> Button:
 	elif int(_view.get("cost_stones", 0)) <= 0 and (bool(_view.get("is_reveal", false)) or str(_view.get("poi_kind", "")) == "tribe"):
 		chip = _value_pill(RU.upper_tr(T.t("structure_free")), Color("#9CE08A"), Color("#1E3326"), Color("#4E8D58"))
 	if chip != null:
+		# Decision 24 (B): the name keeps a full-width row on the plate; the badge sits on its own
+		# row below it (never beside / shrinking the name, never over the render art).
+		frame.plate_h = 72.0
+		chip.name = "CostBadge"   # named so tests/audits can measure the free/price badge against the render
 		var cw := maxf(64.0, chip.get_combined_minimum_size().x + 12.0)
 		chip.size = Vector2(cw, 24.0)
-		chip.position = Vector2(sz.x - cw - 16.0, 16.0)      # 16 px from the card edge = >= 10 px inside the frame
+		chip.position = Vector2(sz.x - cw - 16.0, fend - 34.0)
 		face.add_child(chip)
+		name_rect = Rect2(16, fend - 66.0, sz.x - 32.0, 28)
+	else:
+		frame.plate_h = 40.0
+	var nm := _label(face, str(row.get("label", "")), 14, RU.INK, name_rect, "head")
+	nm.add_theme_constant_override("outline_size", 3)
+	nm.add_theme_color_override("font_outline_color", Color(0.04, 0.04, 0.07, 0.9))
 	b.set_meta("text_labels", [nm])
 	return b
 
@@ -1848,10 +1871,11 @@ func _depth_feature(view: Dictionary) -> void:
 				slot.add_child(rs)
 				_bind_rich_tip(slot, T.t("structure_reward_" + rkind))
 			else:
-				_pic(slot, "rune/slot__armory__empty", Vector2.ZERO, Vector2(48, 48))
+				slot.add_child(Parts.picture(Kit.tex("hudv3.tower_slot"), Vector2(48, 48)))
 				_pic(slot, _reward_icon(r), Vector2(8, 8), Vector2(32, 32), true)
 		else:
-			var empty_slot := _pic(slot, "rune/slot__armory__empty", Vector2.ZERO, Vector2(48, 48))
+			var empty_slot := Parts.picture(Kit.tex("hudv3.tower_slot"), Vector2(48, 48))
+			slot.add_child(empty_slot)
 			empty_slot.modulate = Color("#B5BCD0")
 		grid.add_child(slot)
 
@@ -2068,12 +2092,19 @@ func _chip_stack(top: String, top_col: Color, sub: String, sub_col: Color, top_f
 
 # ------------------------------------------------------------------ reusable Rune Language widgets
 
+func _cost_glyph(icon_key: String, side: int) -> TextureRect:
+	var icon := RU.tex_rect(icon_key, Vector2(side, side))
+	icon.name = "CostIcon"
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return icon
+
+
 func _bag_counter(icon_key: String, value: String, ink: Color) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", RU.flat_box(Color("#1F2334"), Color("#4D536C"), 6, Vector4(8, 3, 10, 3), 1))
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 5)
-	h.add_child(RU.tex_rect(icon_key, Vector2(16, 16), true))
+	h.add_child(_cost_glyph(icon_key, 16))
 	h.add_child(S.label(value, 13, ink, "bold"))
 	p.add_child(h)
 	return p
@@ -2090,7 +2121,7 @@ func _price_pill(currency: String, amount: int, unaffordable: bool) -> PanelCont
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_theme_constant_override("separation", 4)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(RU.tex_rect("rune/resource__icon__mana-stone" if currency == "stones" else "rune/resource__icon__mana", Vector2(15, 15), true))
+	h.add_child(_cost_glyph("rune/resource__icon__mana-stone" if currency == "stones" else "rune/resource__icon__mana", 15))
 	var l := S.label(RU.fmt_int(amount), 13, ink, "bold")
 	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 	h.add_child(l)
@@ -2512,7 +2543,7 @@ class MysteryRuneSocket extends Control:
 ## warm stone sill, subtle slate-to-shadow pedestal backdrop, and the real 3D voxel render filling the window.
 ## Completely distinct from hexagonal Relic sockets and octagonal Rune/Tower sockets; carries ZERO tier colors.
 class StructureFrameView extends Control:
-	static var _used: Dictionary = {}
+	static var _alpha_bounds: Dictionary[String, Rect2] = {}
 	var texture_key := "structure_altar"
 	var dim := false
 	var crimson := false
@@ -2520,17 +2551,66 @@ class StructureFrameView extends Control:
 	var rimless := false          # inside a card frame: backdrop only, no second carved frame
 	var plate_h := 0.0            # carved name plate band at the foot (the card draws the name on it)
 
-	static func _used_rect(key: String, tex: Texture2D) -> Rect2:
-		if not _used.has(key):
+	static func _alpha_rect(key: String, tex: Texture2D) -> Rect2:
+		if not _alpha_bounds.has(key):
 			var r := Rect2(Vector2.ZERO, tex.get_size())
 			var img := tex.get_image()
 			if img != null:
 				if img.is_compressed(): img.decompress()
-				var u := img.get_used_rect()
-				if u.size.x > 8 and u.size.y > 8:
-					r = Rect2(Vector2(u.position) - Vector2(6, 6), Vector2(u.size) + Vector2(12, 12)).intersection(r)
-			_used[key] = r
-		return _used[key]
+				r = Rect2(img.get_used_rect())
+			_alpha_bounds[key] = r
+		return _alpha_bounds[key]
+
+	func _used_rect(tex: Texture2D) -> Rect2:
+		var full := Rect2(Vector2.ZERO, tex.get_size())
+		var alpha := _alpha_rect(texture_key, tex)
+		return alpha.grow(6.0).intersection(full) if alpha.size.x > 8.0 and alpha.size.y > 8.0 else full
+
+	func _render_inner_rect() -> Rect2:
+		var inner := Rect2(Vector2.ZERO, size).grow(-4.0) if not rimless else Rect2(Vector2.ZERO, size)
+		inner.size.y -= maxf(0.0, plate_h)
+		return inner
+
+	func _render_dst(src: Rect2) -> Rect2:
+		var inner := _render_inner_rect()
+		var ctr := inner.get_center()
+		var pad := 6.0
+		var avail := inner.size - Vector2(pad * 2.0, pad * 2.0)
+		if avail.x <= 0.0 or avail.y <= 0.0:
+			return Rect2()
+		var k := minf(avail.x / maxf(1.0, src.size.x), avail.y / maxf(1.0, src.size.y))
+		var dsz := src.size * k
+		var dst := Rect2(ctr - dsz * 0.5 + Vector2(0, 1.0), dsz)
+		if plinth:
+			dsz = src.size * minf(avail.x * 0.86 / maxf(1.0, src.size.x), avail.y * 0.92 / maxf(1.0, src.size.y))
+			dst = Rect2(Vector2(ctr.x - dsz.x * 0.5, inner.end.y - inner.size.y * 0.10 - dsz.y), dsz)
+		return dst
+
+	## Local draw bounds, including the transparent padding around the source crop.
+	func render_dst_rect() -> Rect2:
+		var tex := UISkin.tex(texture_key)
+		return _render_dst(_used_rect(tex)) if tex != null else Rect2()
+
+	## Local bounds of the nontransparent pixels for the badge clearance check.
+	func render_visible_rect() -> Rect2:
+		var tex := UISkin.tex(texture_key)
+		if tex == null:
+			return Rect2()
+		var src := _used_rect(tex)
+		var alpha := _alpha_rect(texture_key, tex).intersection(src)
+		if not alpha.has_area():
+			return Rect2()
+		var dst := _render_dst(src)
+		var ratio := dst.size / src.size
+		return Rect2(dst.position + (alpha.position - src.position) * ratio, alpha.size * ratio)
+
+	## The scale audit reports the ratio of the draw size to the sampled texture region.
+	func manual_draw_scale() -> Vector2:
+		var tex := UISkin.tex(texture_key)
+		if tex == null:
+			return Vector2.ZERO
+		var src := _used_rect(tex)
+		return _render_dst(src).size / src.size
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2569,10 +2649,9 @@ class StructureFrameView extends Control:
 
 		# Real 3D in-game model render filling the diorama cleanly (aspect-preserved)
 		var tex := UISkin.tex(texture_key)
-		if plate_h > 0.0:
-			inner = Rect2(inner.position, Vector2(inner.size.x, inner.size.y - plate_h))
-			ctr = inner.get_center()
 		if plinth:
+			inner = _render_inner_rect()
+			ctr = inner.get_center()
 			var pc := Vector2(ctr.x, inner.end.y - inner.size.y * 0.16)
 			var pw := inner.size.x * 0.40
 			var ph := pw * 0.42
@@ -2588,17 +2667,11 @@ class StructureFrameView extends Control:
 		if tex != null:
 			# final polish 2026-11-27: draw only the model's used area (the 256 px renders carry wide empty margins),
 			# aspect kept, so the building reads ~30 % larger in the same frame
-			var src := _used_rect(texture_key, tex)
-			var pad := 6.0
-			var avail := inner.size - Vector2(pad * 2.0, pad * 2.0)
-			var k := minf(avail.x / maxf(1.0, src.size.x), avail.y / maxf(1.0, src.size.y))
-			var dsz := src.size * k
-			var dst := Rect2(ctr - dsz * 0.5 + Vector2(0, 1.0), dsz)
-			if plinth:
-				dsz = src.size * minf(avail.x * 0.86 / maxf(1.0, src.size.x), avail.y * 0.92 / maxf(1.0, src.size.y))
-				dst = Rect2(Vector2(ctr.x - dsz.x * 0.5, inner.end.y - inner.size.y * 0.10 - dsz.y), dsz)
-			var mod := Color(0.55, 0.55, 0.60, 0.85) if dim else Color.WHITE
-			draw_texture_rect_region(tex, dst, src, mod)
+			var src := _used_rect(tex)
+			var dst := _render_dst(src)
+			if dst.has_area():
+				var mod := Color(0.55, 0.55, 0.60, 0.85) if dim else Color.WHITE
+				draw_texture_rect_region(tex, dst, src, mod)
 		if plate_h > 0.0:
 			var pr := Rect2(r.position.x + 4.0, r.end.y - plate_h - 4.0, r.size.x - 8.0, plate_h)
 			draw_rect(pr, Color("#151724", 0.92))

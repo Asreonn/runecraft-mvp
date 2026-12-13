@@ -48,6 +48,9 @@ func run(g, t) -> void:
 	t.check(end_source.contains('mbg.size = Vector2(112, 112)') and end_source.contains('mbg.position = Vector2.ZERO'), "run-end KRP frame matches its 112px logical face")
 	var r: Rect2 = Rect2(re.panel.position, re.panel.size)
 	t.check(Rect2(Vector2.ZERO, re.size).encloses(r) and r.size.x >= 400, "the run-end panel sits inside the screen (%s in %s)" % [str(r), str(re.size)])
+	# Decision 13 (B): run-end uses the common in-frame title geometry (12 px inside the panel top).
+	var run_end_banner = re._banner_holder.get_child(0) if re._banner_holder.get_child_count() > 0 else null
+	t.check(run_end_banner != null and run_end_banner.get_global_rect().position.y - re.panel.get_global_rect().position.y >= 11.5, "run-end title sits in-frame with 12px clearance")
 	t.check(re.mouse_filter == Control.MOUSE_FILTER_IGNORE and not re.get_children().any(func(c): return c is ColorRect), "no dimming layer behind the run-end panel")
 	var buttons: Array = []
 	_collect(re.panel, buttons)

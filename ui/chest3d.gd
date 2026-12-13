@@ -14,6 +14,48 @@ var rig: Node3D
 var hinge: Node3D
 var inner: OmniLight3D
 var vp: SubViewport
+var player: AnimationPlayer
+var _clock := 0.0
+
+
+static func model_key(kind: String) -> String:
+	return "props/chests/chest_%s_full.glb" % kind
+
+
+func _ready() -> void:
+	if player == null:
+		set_process(false)
+		return
+	# Frame the moving lid and loot, not just the closed chest. Evaluate the
+	# authored clips without advancing the reward timeline or playing sounds.
+	var extent := AABB()
+	var first := true
+	for clip in [&"open", &"idle"]:
+		player.play(clip)
+		for i in 13:
+			player.seek(player.current_animation_length * i / 12.0, true)
+			var bounds := preload("res://scripts/voxel_snap.gd").world_bounds(rig)
+			extent = bounds if first else extent.merge(bounds)
+			first = false
+	var fit := 1.50 / maxf(0.01, extent.size.length())
+	var model := rig.get_child(0) as Node3D
+	model.scale = Vector3.ONE * fit
+	model.position = Vector3(0, 0.40, -0.04) - extent.get_center() * fit
+	player.play(&"idle")
+	player.seek(0.0, true)
+
+
+func _process(delta: float) -> void:
+	if player != null:
+		_clock = fposmod(_clock + delta, player.get_animation(&"idle").length)
+		player.seek(_clock, true)
+
+
+func seek_open(fraction: float) -> void:
+	set_process(false)
+	if player.current_animation != &"open":
+		player.play(&"open")
+	player.seek(player.get_animation(&"open").length * fraction, true)
 
 
 static func meta(kind: String) -> Dictionary:
@@ -23,13 +65,13 @@ static func meta(kind: String) -> Dictionary:
 
 
 static func available(kind: String) -> bool:
-	return DisplayServer.get_name() != "headless" and not meta(kind).is_empty()
+	return DisplayServer.get_name() != "headless" and (not GLB.Duet.binding(model_key(kind)).is_empty() or not meta(kind).is_empty())
 
 
 ## Builds the scene for chest `kind` at `box` pixels; `glow` tints the treasure light.
 func build(kind: String, box: Vector2, glow: Color, cam_size := 1.95) -> bool:
 	var info := meta(kind)
-	if info.is_empty() or DisplayServer.get_name() == "headless":
+	if not available(kind):
 		return false
 	name = "Chest3D_" + kind
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -71,19 +113,27 @@ func build(kind: String, box: Vector2, glow: Color, cam_size := 1.95) -> bool:
 	vp.add_child(inner)
 	rig = Node3D.new()
 	vp.add_child(rig)
-	var base := GLB.instance(str(info.parts.base.file))
-	var bo: Array = info.parts.base.offset
-	base.position = Vector3(float(bo[0]), float(bo[1]), float(bo[2]))
-	rig.add_child(base)
-	hinge = Node3D.new()
-	hinge.name = "LidHinge"
-	var ha: Array = info.hinge
-	hinge.position = Vector3(float(ha[0]), float(ha[1]), float(ha[2]))
-	rig.add_child(hinge)
-	var lid := GLB.instance(str(info.parts.lid.file))
-	var lr: Array = info.lid_rel_hinge
-	lid.position = Vector3(float(lr[0]), float(lr[1]), float(lr[2]))
-	hinge.add_child(lid)
+	if not GLB.Duet.binding(model_key(kind)).is_empty():
+		var authored := GLB.instance(model_key(kind))
+		rig.add_child(authored)
+		player = authored.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		if player == null or not player.has_animation(&"open") or not player.has_animation(&"idle"):
+			return false
+		player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	else:
+		var base := GLB.instance(str(info.parts.base.file))
+		var bo: Array = info.parts.base.offset
+		base.position = Vector3(float(bo[0]), float(bo[1]), float(bo[2]))
+		rig.add_child(base)
+		hinge = Node3D.new()
+		hinge.name = "LidHinge"
+		var ha: Array = info.hinge
+		hinge.position = Vector3(float(ha[0]), float(ha[1]), float(ha[2]))
+		rig.add_child(hinge)
+		var lid := GLB.instance(str(info.parts.lid.file))
+		var lr: Array = info.lid_rel_hinge
+		lid.position = Vector3(float(lr[0]), float(lr[1]), float(lr[2]))
+		hinge.add_child(lid)
 	var cam := Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.size = cam_size

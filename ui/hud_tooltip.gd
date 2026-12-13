@@ -72,6 +72,8 @@ static func _rich_label(width: float) -> RichTextLabel:
 	label.fit_content = true
 	label.meta_underlined = true
 	label.custom_minimum_size.x = width
+	# Keep scrolling available on both the main and keyword tooltips.
+	label.get_v_scroll_bar().self_modulate.a = 0.0
 	label.add_theme_font_override("normal_font", Tokens.font("tooltip.body"))
 	label.add_theme_font_override("bold_font", Tokens.font("body_strong"))
 	# The title uses RichTextLabel's separate inline font slot.
@@ -263,11 +265,6 @@ func _place_tip(owner: Control) -> void:
 	hud.tip.custom_minimum_size = Vector2(width, 0)
 	hud.tip_text.custom_minimum_size.x = width - TIP_PADDING.x * 2.0
 	hud.tip.reset_size()
-	var max_h := vp.y - 16.0
-	if hud.tip.size.y > max_h:
-		hud.tip_text.fit_content = false
-		hud.tip_text.custom_minimum_size.y = maxf(48.0, max_h - 48.0)
-		hud.tip.size.y = max_h
 	# A tip opened from inside a card (e.g. the tower card's corner rune badge) sits beside the whole card,
 	# never over it: an ancestor marked "tip_anchor" replaces the owner rect.
 	var anchor: Control = owner
@@ -283,7 +280,22 @@ func _place_tip(owner: Control) -> void:
 	if p.x < 8.0:
 		p.x = r.end.x + 12.0
 	p.x = clampf(p.x, 8.0, maxf(8.0, vp.x - hud.tip.size.x - 8.0))
-	p.y = clampf(p.y, 8.0, maxf(8.0, vp.y - hud.tip.size.y - 8.0))
+	var top := 8.0
+	var column := Rect2(Vector2(p.x, 0), Vector2(hud.tip.size.x, vp.y))
+	for chrome: Control in [hud.status.resources_plaque, hud.status.wave_plaque, hud.status.wave_medal, hud.next_row, hud.status.double_btn]:
+		if is_instance_valid(chrome) and chrome.is_visible_in_tree():
+			var bounds := _owner_rect(chrome)
+			if column.intersects(bounds):
+				top = maxf(top, ceilf(bounds.end.y) + 12.0)
+	var max_h := vp.y - top - 8.0
+	if hud.tip.size.y > max_h or not hud.tip_text.fit_content:
+		hud.tip_text.fit_content = false
+		var chrome_height := TIP_PADDING.y * 2.0
+		if _card_header.visible:
+			chrome_height += _card_header.get_combined_minimum_size().y + _tip_contents.get_theme_constant("separation")
+		hud.tip_text.custom_minimum_size.y = maxf(48.0, max_h - chrome_height)
+		hud.tip.size.y = max_h
+	p.y = clampf(p.y, top, maxf(top, vp.y - hud.tip.size.y - 8.0))
 	hud.tip.position = p.round()
 
 
@@ -459,8 +471,8 @@ func update(dt: float, pointer: Vector2) -> void:
 		return
 	var vp: Vector2 = hud.ui_rect().size
 	if locked:
-		if vp != _viewport:
-			hud.tip.position = _clamp(hud.tip, hud.tip.position)
+		if vp != _viewport and is_instance_valid(hud.tip_owner):
+			_place_tip(hud.tip_owner)
 			for i in nested.size():
 				_place_nested(i)
 		var inside: bool = hud.tip.get_global_rect().grow(8).has_point(pointer)

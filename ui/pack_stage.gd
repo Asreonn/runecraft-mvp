@@ -434,8 +434,10 @@ func _run_ritual(pending: Dictionary) -> void:
 		else:
 			_chest3d.queue_free()
 			_chest3d = null
-	var glow: TextureRect = Fx.halo(_card_row, centre + Vector2(0, 30), Vector2(220, 120), Color(best_col, 0.18 + 0.1 * best))
+	# round 7 (asrin 11 Dec): the tell is the factory rarity glow, drawn 1:1; no rays anywhere in the ritual
+	var glow: TextureRect = _loot_glow(_card_row, centre + Vector2(0, 14), RANKS[best])
 	glow.name = "ChestTell"
+	glow.modulate.a = 0.55
 	_card_row.move_child(glow, 0)
 	for card: Control in cards:
 		card.position = centre - card.size * 0.5
@@ -464,10 +466,15 @@ func _run_ritual(pending: Dictionary) -> void:
 	if best >= 3:
 		seq.tween_interval(0.12 * (best - 2))      # the held breath before an epic / legendary burst
 	if _chest3d != null:
-		# 3D opening (user 9 Dec 2026): squash, the lid swings open on its hinge, treasure light, then the deal
-		seq.tween_property(_chest3d.rig, "scale", Vector3(1.07, 0.9, 1.07), 0.09).set_trans(Tween.TRANS_SINE)
-		seq.tween_property(_chest3d.rig, "scale", Vector3.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		seq.parallel().tween_property(_chest3d.hinge, "rotation:x", -1.75, 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		if _chest3d.player != null:
+			# Use the authored anticipation and bounce. The existing speed-up
+			# gesture advances the same tween as the cards and the light.
+			seq.tween_method(_chest3d.seek_open, 0.0, 1.0, 0.43)
+		else:
+			# 3D opening (user 9 Dec 2026): squash, the lid swings open on its hinge, treasure light, then the deal
+			seq.tween_property(_chest3d.rig, "scale", Vector3(1.07, 0.9, 1.07), 0.09).set_trans(Tween.TRANS_SINE)
+			seq.tween_property(_chest3d.rig, "scale", Vector3.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			seq.parallel().tween_property(_chest3d.hinge, "rotation:x", -1.75, 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		seq.parallel().tween_property(_chest3d.inner, "light_energy", 2.4 + 0.5 * best, 0.26)
 		seq.tween_callback(func() -> void: _burst(centre, best))
 		seq.tween_callback(func() -> void:
@@ -492,6 +499,19 @@ func _run_ritual(pending: Dictionary) -> void:
 	# Nothing turns by itself.
 
 
+## A factory rarity glow (hudv3.loot_glow) centred on `at`, drawn at its native size.
+func _loot_glow(parent: Control, at: Vector2, state: String) -> TextureRect:
+	var tr := TextureRect.new()
+	tr.texture = Kit.tex("hudv3.loot_glow", state)
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tr.set_meta("decor_overflow", true)
+	if tr.texture != null:
+		tr.size = tr.texture.get_size()
+		tr.position = (at - tr.size * 0.5).round()
+	parent.add_child(tr)
+	return tr
+
+
 func _burst(at: Vector2, best: int) -> void:
 	AudioDirector.emit_at(self, "pack.burst")
 	var col: Color = CardV8.colour(RANKS[best])
@@ -506,9 +526,20 @@ func _deal(i: int, delay: float) -> void:
 	var item: Dictionary = hud.game.merchants.pending.options[i] if i < hud.game.merchants.pending.get("options", []).size() else {}
 	var r := _rank(item)
 	if r >= 1:
-		var tell: TextureRect = Fx.halo(card, card.size * 0.5, card.size * Vector2(1.7, 1.45), Color(CardV8.colour(RANKS[r]), 0.12 + 0.1 * r))
+		var tell: TextureRect = _loot_glow(card, card.size * 0.5, "card_" + RANKS[r])
 		tell.name = "RarityTell"
+		tell.modulate.a = 0.45 + 0.1 * r
 		card.move_child(tell, 0)
+	# round 7: the face-down card's own edge already glows in its rarity (hudv3.card_tell, 98x134, 1:1)
+	var edge := TextureRect.new()
+	edge.name = "RarityEdge"
+	edge.texture = Kit.tex("hudv3.card_tell", RANKS[clampi(r, 0, 4)])
+	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	edge.set_meta("decor_overflow", true)
+	if edge.texture != null:
+		edge.size = edge.texture.get_size()
+		edge.position = ((card.size - edge.size) * 0.5).round()
+	card.add_child(edge)
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	# Pack polish (user 9 Dec 2026, "like Balatro"): each card spins out of the chest along a short arc and settles
 	# into a gentle fan with a small overshoot; afterwards _process keeps it alive (float, hover lift + tilt).
@@ -545,6 +576,9 @@ func _flip(i: int) -> void:
 	back.hide()
 	front.show()
 	card.get_node("Fits").hide()          # user 9 Dec: no "fits every rune" line under the cards
+	var edge: Node = card.get_node_or_null("RarityEdge")
+	if edge != null:
+		edge.queue_free()
 	var tell: Control = card.get_node_or_null("RarityTell")
 	if tell != null:
 		tell.modulate.a = 0.6
@@ -694,10 +728,8 @@ func _reveal(card: Control, item: Dictionary) -> void:
 		_panel_shake(2.0 + 2.5 * (rank - 2))
 	if rank >= 4:
 		Fx.wash(self, CardV8.colour(quality))
-	if rank >= 4:
-		Fx.bolt(card, Vector2(card.size.x * 0.5, card.size.y + 40.0), Vector2(card.size.x * 0.5, -60.0), CardV8.colour(quality).lightened(0.3), 0.5, 0.0, 0.0, "LegendaryBeam")
-	if quality == "legendary":
-		var halo: TextureRect = Fx.halo(card, card.size * 0.5, card.size * Vector2(2.0, 1.6), Color(CardV8.colour(quality), 0.45))
+	if quality == "legendary":     # round 7 (asrin 11 Dec): the beam is gone; a clean glow carries the moment
+		var halo: TextureRect = _loot_glow(card, card.size * 0.5, "card_legendary")
 		halo.name = "LegendaryHalo"
 		card.move_child(halo, 0)
 		set_process(true)

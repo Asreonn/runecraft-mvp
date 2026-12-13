@@ -1,0 +1,62 @@
+{
+ "id": "pulse",
+ "name": "Pulse / Nab\u0131z",
+ "rarity": "common",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 1160,
+   "parts": [
+    "anim_pad",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 1430,
+   "parts": [
+    "anim_pad",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1802,
+   "parts": [
+    "anim_pad",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 2014,
+   "parts": [
+    "anim_pad",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 2082,
+   "parts": [
+    "anim_pad",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}
