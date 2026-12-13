@@ -57,10 +57,15 @@ Previews and mockups: `docs/reports/duet_requests_2026-12-13/previews/`.
 `relic_reward.gd`: width 0.86·socket, height width·42/88 (socket 84 or 104). The bead row goes away.
 Mockup `previews/mock_relic.png`.
 
-**Loading screen.** Scene `production/duet/loading/loading_diorama.blend` (script `diorama.py`): the game's
-own tiles (path, river, bridge, camp ground) with Duet's castle5, camp kit, tower bodies, enemies and meadow
-trees; keyed camera dolly frames 1-240, built to loop. Still `assets/ui/loading/loading_bg_1920x1080.png`
-(64 samples). UI on top: `hudv3.load_plate` (760×200 nine-slice, margins 40,36,40,36), `hudv3.load_title`
+**Loading screen (v2, 13 Dec after playtest note "looks unrelated to the game").** Scene
+`production/duet/loading/loading_diorama.blend` (script `diorama.py`) is now built only from assets the game
+already loads, seen the way the game sees them: orthographic camera, pitch 45°, yaw 45° (camera index 0), the
+game's sun direction/colour and blue ambient, filmic. A cloud-edged island (the game's flat fog slab, top
+1.35, with border cubes) holds `props/v2/castle5` on the right, the `camp4_*` camp on camp_ground tiles on the
+left, the road with a river and bridge between them, `deco_tree_*` / rocks / bushes, five tower bodies at
+VIEW_SCALE 0.72 and a wave of enemies on the road at the game's unit scale. The camera pans ±1.2 m along
+screen-right over frames 1-240 (sine), so the clip loops ping-pong. Still `assets/ui/loading/loading_bg_1920x1080.png`
+(frame 120, 64 samples). UI on top: `hudv3.load_plate` (760×200 nine-slice, margins 40,36,40,36), `hudv3.load_title`
 (640×120 wordmark, Cinzel), `hudv3.load_bar` `track`/`fill` (320×22 nine-slice, margins 11,10,11,10) and
 `glint` (48×22, slides along the fill). Render the video from the .blend (Cycles, 1920×1080, frames 1-240).
 Mockup `previews/mock_loading.png`.
@@ -77,6 +82,11 @@ Mockup `previews/mock_hud.png`.
 trunk 104 (canvas = side + 2·glow margin: 6, keystone 13, trunk 10); states locked/available/owned/maxed.
 `hudv3.faith_edge` locked/available/owned (32×12, tile along Line2D, `TEXTURE_MODE_TILE`),
 `hudv3.faith_rank` empty/filled/max (10×10), `hudv3.faith_bg` 1280×720. Mockup `previews/mock_faith.png`.
+Redrawn 13 Dec in the approved Dec 11 tree look (round 9, `duet_ui_polish_2026-12-11/mock9_skill_tree.png`):
+octagon stones with a dark groove, pale collar (#C9C3D0, #35394E when locked) and inner well #232534; inner
+rim gold #F2C14E when owned, cyan #7FE3F0 when available; keystone ring #C9A35A; maxed adds a second gold line;
+mechanic stones carry a cyan gem on the collar. Edges are grooved strips, gold / cyan / #363B52. The background
+is the round 9 well (#14151E, cool glow above, warm glow below). Ids, sizes and states are unchanged.
 
 **End-run button.** `hudv3.button_end_run` default/hover/pressed/disabled, 200×48 nine-slice, margins
 (18,14,18,14), content (46,6,16,8); the left notch takes `icon.ui.end_run` `default_22`.

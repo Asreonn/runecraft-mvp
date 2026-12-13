@@ -1,6 +1,6 @@
 import sys, json
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
-PUB = "/home/claude/pub2"; R = "/home/claude/rcw"; OUT = sys.argv[1]
+PUB = "/home/claude/pub3"; R = "/home/claude/rcw"; OUT = sys.argv[1]
 def P(id, st="default", s=1): return Image.open(f"{PUB}/{id}/{st}{'' if s == 1 else '@2x'}.png").convert("RGBA")
 F = lambda n, sz: ImageFont.truetype(f"{R}/fonts/{n}", sz)
 def nine(img, w, h, m):

@@ -299,97 +299,90 @@ def rarity_mark(rarity, w, h, scale):
     return _doc(w, h, scale, wings + bar + studs + gem, defs)
 
 
+R9 = {"gold": "#F2C14E", "rune": "#7FE3F0", "groove": "#0E0F16", "well": "#14151E", "collar": "#C9C3D0",
+      "collar_off": "#35394E", "inner": "#232534", "line_off": "#363B52", "key_off": "#5A6074", "key_on": "#C9A35A"}
+
+
 def faith_node(shape, state, scale):
-    """Faith-tree node plate (TODO 'İnanç ağacı'): octagonal stone like the game's _draw_stone, drawn at the SIDE size
-    plus a 6 px margin so the outer glow and keystone spikes fit. Glyph goes on top (icon.* default_10/16/22).
-    locked = dark, available = lit stone + sap ring, owned = warm stone + gold rim, maxed = owned + full gold band."""
+    """Faith-tree stone in the round 9 skill-tree look (asrin 13 Dec: "skill tree'yi zaten tasarlamamış mıydın"):
+    a groove outline, a pale collar (dark when locked), an inner well and a thin inner rim, gold when owned and cyan
+    when buyable; keystones get the extra outer ring, the trunk is the centre emblem. No state glows: selection is
+    the code's light around the stone. Canvas = SIDE + 2 margin (unchanged), glyph on top as before."""
     s = FAITH_SHAPES[shape]
     m = {"keystone": 13, "trunk": 10}.get(shape, 6)
     W = s + 2 * m
-    x = y = m
-    c = s * 0.29
-    stone = {"locked": ("#2A2D3E", "#1A1C28"), "available": ("#5A5E74", "#363A4E"),
-             "owned": ("#6E5E46", "#3E3424"), "maxed": ("#7E6A48", "#463824")}[state]
-    rim = {"locked": "#3C3F52", "available": "#9FB0C8", "owned": KIT["gold_300"], "maxed": KIT["gold_50"]}[state]
-    thick = 3.2 if shape in ("notable", "keystone", "trunk") else 2.0
-    defs = _grad("f", *stone) + (
-        '<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stop-color="{0}" stop-opacity="0.55"/>'
-        '<stop offset="1" stop-color="{0}" stop-opacity="0"/></radialGradient>').format(
-        KIT["cyan"] if state == "available" else KIT["gold_50"])
+    cx = cy = W / 2
+    r = s / 2
+    on = state in ("owned", "maxed")
+    lit = state != "locked"
+
+    def oc(rr, ch):
+        return _oct(cx - rr, cy - rr, rr * 2, rr * 2, ch)
     body = ""
-    if state != "locked":
-        body += f'<circle cx="{W / 2}" cy="{W / 2}" r="{W / 2:.2f}" fill="url(#glow)" opacity="{0.6 if state == "available" else 0.75}"/>'
-    if shape == "keystone":               # four spikes past the flat sides
-        for a in (0, 90, 180, 270):
-            body += (f'<path d="M{W / 2 - 8:.2f} {m + 6} L{W / 2:.2f} 1 L{W / 2 + 8:.2f} {m + 6} Z" '
-                     f'fill="{rim}" stroke="{KIT["ink"]}" stroke-width="1" transform="rotate({a} {W / 2} {W / 2})"/>')
-    body += (f'<path d="{_oct(x - 2, y - 2, s + 4, s + 4, (s + 4) * 0.29)}" fill="{KIT["ink"]}"/>'
-             f'<path d="{_oct(x, y, s, s, c)}" fill="url(#f)"/>'
-             f'<path d="{_oct(x + s * 0.12, y + s * 0.12, s * 0.76, s * 0.76, s * 0.76 * 0.29)}" fill="#FFFFFF" fill-opacity="0.04"/>'
-             f'<path d="M{x + c:.2f} {y + 2.2:.2f} H{x + s - c:.2f}" stroke="#FFFFFF" stroke-opacity="{0.08 if state == "locked" else 0.3}" stroke-width="1"/>'
-             f'<path d="{_oct(x, y, s, s, c)}" fill="none" stroke="{rim}" stroke-width="{thick}"/>')
-    if shape in ("notable", "trunk"):     # four corner studs on the diagonals
-        for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
-            px = x + c * 0.5 + dx * (s - c)
-            py = y + c * 0.5 + dy * (s - c)
-            body += f'<circle cx="{px:.2f}" cy="{py:.2f}" r="{2.6 if shape == "notable" else 3.4}" fill="{rim}" stroke="{KIT["ink"]}" stroke-width="0.8"/>'
-    if shape == "trunk":
-        body += f'<path d="{_oct(x + 7, y + 7, s - 14, s - 14, (s - 14) * 0.29)}" fill="none" stroke="{rim}" stroke-opacity="0.6" stroke-width="1.4"/>'
-    if shape == "mechanic":               # sap gem on the top face
-        gx, gy = W / 2, y + 5.5
-        body += f'<path d="M{gx} {gy - 3.4} L{gx + 3.4} {gy} L{gx} {gy + 3.4} L{gx - 3.4} {gy} Z" fill="{KIT["cyan"] if state != "locked" else "#3C4A52"}"/>'
-    if state == "maxed":                  # full gold band inside the rim
-        body += f'<path d="{_oct(x + 4, y + 4, s - 8, s - 8, (s - 8) * 0.29)}" fill="none" stroke="{KIT["gold_300"]}" stroke-width="1.6"/>'
-    return _doc(W, W, scale, body, defs), W
+    if shape == "keystone":
+        ob = r + 6
+        body += (f'<path d="{oc(ob + 1.5, (ob + 1.5) * 0.58)}" fill="{R9["groove"]}"/>'
+                 f'<path d="{oc(ob, ob * 0.58)}" fill="{R9["key_on"] if on else R9["key_off"]}"/>')
+    collar = "#E6CF8E" if state == "maxed" else (R9["collar"] if lit else R9["collar_off"])
+    body += (f'<path d="{oc(r + 1.6, r * 0.56 + 1)}" fill="{R9["groove"]}"/>'
+             f'<path d="{oc(r, r * 0.56)}" fill="{collar}"/>'
+             f'<path d="M{cx - r * 0.44:.2f} {cy - r + 0.9:.2f} H{cx + r * 0.44:.2f}" stroke="#FFFFFF" '
+             f'stroke-opacity="{0.35 if lit else 0.08}" stroke-width="0.9"/>')
+    ir = r - max(3.0, r * 0.2)
+    body += f'<path d="{oc(ir, ir * 0.5)}" fill="{R9["inner"]}" stroke="{R9["groove"]}" stroke-width="1"/>'
+    rim_w = 2.0 if shape == "trunk" else 1.8
+    if on:
+        body += f'<path d="{oc(r - 2.5, r * 0.56 * 0.85)}" fill="none" stroke="{R9["gold"]}" stroke-width="{rim_w}"/>'
+    elif state == "available":
+        body += f'<path d="{oc(r - 2.5, r * 0.56 * 0.85)}" fill="none" stroke="{R9["rune"]}" stroke-width="{rim_w}"/>'
+    if state == "maxed":                  # a second gold line inside the well: every rank bought
+        body += f'<path d="{oc(ir - 2.2, (ir - 2.2) * 0.5)}" fill="none" stroke="{R9["gold"]}" stroke-opacity="0.75" stroke-width="1.1"/>'
+    if shape == "trunk":                  # centre emblem: gold line inside the well like the round 9 centre stone
+        body += f'<path d="{oc(r - 6, r * 0.48)}" fill="none" stroke="{R9["gold"]}" stroke-width="2"/>'
+    if shape == "mechanic":               # small rune-cyan gem set in the collar's top face
+        gx, gy = cx, cy - r + (r - ir) / 2 + 0.3
+        q = max(2.2, (r - ir) * 0.55)
+        body += (f'<path d="M{gx} {gy - q - 0.8} L{gx + q + 0.8} {gy} L{gx} {gy + q + 0.8} L{gx - q - 0.8} {gy} Z" fill="{R9["groove"]}"/>'
+                 f'<path d="M{gx} {gy - q} L{gx + q} {gy} L{gx} {gy + q} L{gx - q} {gy} Z" fill="{R9["rune"] if lit else "#3C4A52"}"/>')
+    return _doc(W, W, scale, body), W
 
 
 def faith_edge(state, scale):
-    """Branch texture for Line2D (texture_mode TILE): 32x12 strip that repeats along x, bark with a sap/gold core."""
+    """Branch texture for Line2D (texture_mode TILE), 32x12, round 9 branch: a dark groove with a gold (owned),
+    rune-cyan (buyable) or stone (locked) core; the core is about 3.2 / 2.4 / 2 px like round 9's prerequisite lines,
+    so the Line2D width (12) stays and only the strip's middle shows."""
     w, h = 32, 12
-    core = {"locked": "#2E3142", "available": KIT["cyan"], "owned": KIT["gold_50"]}[state]
-    bark = {"locked": ("#24263A", "#151622"), "available": ("#4A4E66", "#262A3C"), "owned": ("#6A5636", "#3A2C18")}[state]
-    defs = _grad("b", *bark)
-    body = (f'<rect x="0" y="1" width="{w}" height="{h - 2}" fill="{KIT["ink"]}"/>'
-            f'<rect x="0" y="2" width="{w}" height="{h - 4}" fill="url(#b)"/>'
-            f'<path d="M0 5 Q8 4 16 5 T32 5" stroke="#000000" stroke-opacity="0.25" stroke-width="0.8" fill="none"/>'
-            f'<rect x="0" y="{h / 2 - 0.9:.2f}" width="{w}" height="1.8" fill="{core}" fill-opacity="{0.35 if state == "locked" else 0.9}"/>'
-            f'<rect x="0" y="2.6" width="{w}" height="0.8" fill="#FFFFFF" fill-opacity="0.12"/>')
-    return _doc(w, h, scale, body, defs)
+    core, cw, op = {"locked": (R9["line_off"], 2.0, 1.0), "available": (R9["rune"], 2.4, 0.75),
+                    "owned": (R9["gold"], 3.2, 1.0)}[state]
+    gw = cw + 2.5
+    body = (f'<rect x="0" y="{h / 2 - gw / 2:.2f}" width="{w}" height="{gw:.2f}" fill="{R9["groove"]}"/>'
+            f'<rect x="0" y="{h / 2 - cw / 2:.2f}" width="{w}" height="{cw:.2f}" fill="{core}" fill-opacity="{op}"/>')
+    return _doc(w, h, scale, body)
 
 
 def faith_rank(state, scale):
-    """Rank mark (replaces the arc of beads): a small carved diamond, empty / filled / max."""
+    """Rank mark, round 9 stones in miniature: a tiny octagon, stone when empty, gold when bought, pale gold at max."""
     s = 10
-    fill = {"empty": KIT["night_700"], "filled": KIT["gold_300"], "max": KIT["gold_50"]}[state]
-    rim = KIT["stone_500"] if state == "empty" else KIT["gold_600"]
-    body = (f'<path d="M5 0.4 L9.6 5 L5 9.6 L0.4 5 Z" fill="{KIT["ink"]}"/>'
-            f'<path d="M5 1.6 L8.4 5 L5 8.4 L1.6 5 Z" fill="{fill}" stroke="{rim}" stroke-width="0.8"/>'
-            + ('<path d="M5 1.6 L8.4 5 L5 5 Z" fill="#FFFFFF" fill-opacity="0.35"/>' if state != "empty" else ""))
+    fill = {"empty": R9["inner"], "filled": R9["gold"], "max": "#FFE7A3"}[state]
+    rim = R9["collar_off"] if state == "empty" else R9["collar"]
+    body = (f'<path d="{_oct(0.4, 0.4, 9.2, 9.2, 2.7)}" fill="{R9["groove"]}"/>'
+            f'<path d="{_oct(1.4, 1.4, 7.2, 7.2, 2.1)}" fill="{rim}"/>'
+            f'<path d="{_oct(2.6, 2.6, 4.8, 4.8, 1.4)}" fill="{fill}"/>')
     return _doc(s, s, scale, body)
 
 
 def faith_bg(scale):
-    """Faith-tree backdrop 1280x720 (stretched with aspect kept): deep night, a faint carved rune circle behind the
-    trunk and a vignette. Low contrast so nodes and branches stay the brightest thing."""
+    """Faith-tree backdrop 1280x720 in the round 9 look: the #14151E well, a soft cool glow over the canopy (upper
+    half) and a faint warm one over the roots (lower half). Nothing else, so the branches and stones carry the screen."""
     w, h = 1280, 720
-    defs = ('<radialGradient id="v" cx="0.5" cy="0.42" r="0.75"><stop offset="0" stop-color="#262A3E"/>'
-            '<stop offset="0.6" stop-color="#171925"/><stop offset="1" stop-color="#0B0C13"/></radialGradient>'
-            '<radialGradient id="l" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7FE3F0" stop-opacity="0.07"/>'
-            '<stop offset="1" stop-color="#7FE3F0" stop-opacity="0"/></radialGradient>')
-    cx, cy = w / 2, h * 0.47
-    rings = ""
-    for r, op, sw in ((300, 0.07, 1.4), (262, 0.05, 1), (180, 0.045, 1), (420, 0.035, 1)):
-        rings += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#C4CCDC" stroke-opacity="{op}" stroke-width="{sw}"/>'
-    ticks = ""
-    for i in range(24):
-        a = 2 * _math.pi * i / 24
-        r0, r1 = (266, 296) if i % 3 == 0 else (272, 290)
-        ticks += (f'<path d="M{cx + r0 * _math.cos(a):.1f} {cy + r0 * _math.sin(a):.1f} L{cx + r1 * _math.cos(a):.1f} '
-                  f'{cy + r1 * _math.sin(a):.1f}" stroke="#C4CCDC" stroke-opacity="0.06" stroke-width="1.4"/>')
-    body = (f'<rect width="{w}" height="{h}" fill="url(#v)"/><circle cx="{cx}" cy="{cy}" r="460" fill="url(#l)"/>'
-            f'{rings}{ticks}'
-            f'<path d="M{cx} {cy - 300} L{cx + 300} {cy} L{cx} {cy + 300} L{cx - 300} {cy} Z" fill="none" stroke="#C4CCDC" '
-            f'stroke-opacity="0.035" stroke-width="1"/>')
+    defs = ('<radialGradient id="up" cx="0.5" cy="0.36" r="0.62"><stop offset="0" stop-color="#5670A8" stop-opacity="0.30"/>'
+            '<stop offset="1" stop-color="#5670A8" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="dn" cx="0.5" cy="0.78" r="0.55"><stop offset="0" stop-color="#F2C14E" stop-opacity="0.10"/>'
+            '<stop offset="1" stop-color="#F2C14E" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="v" cx="0.5" cy="0.5" r="0.75"><stop offset="0.7" stop-color="#000000" stop-opacity="0"/>'
+            '<stop offset="1" stop-color="#000000" stop-opacity="0.35"/></radialGradient>')
+    body = (f'<rect width="{w}" height="{h}" fill="{R9["well"]}"/><rect width="{w}" height="{h}" fill="url(#up)"/>'
+            f'<rect width="{w}" height="{h}" fill="url(#dn)"/><rect width="{w}" height="{h}" fill="url(#v)"/>')
     return _doc(w, h, scale, body, defs)
 
 
