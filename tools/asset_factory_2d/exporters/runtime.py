@@ -8,7 +8,7 @@ from ..core.cache import digest
 from ..core.errors import atomic_write, canonical, write_json
 from ..postprocess import rune_icons
 from ..renderer.svg import SVG, pixel_size
-from . import godot_tokens, nine_slice
+from . import duet_parts, duet_sizes, godot_tokens, nine_slice
 
 
 @dataclass(frozen=True)
@@ -346,6 +346,10 @@ def publish(service, *, output=None):
             _write_entry(output, entries, id, choice.state, scale, blob, dims, content, **metadata)
         _body_portraits(service.root, output, entries, cache)
         _render_icons(service.root, output, entries, cache)
+        # Duet 13 Dec: native seats for the open requests (production/duet/DUET_REQUESTS.md 3-25)
+        duet_sizes.publish_vector(service, svg, runner, output, entries, _write_entry)
+        duet_sizes.publish_raster(service.root, output, entries, _write_entry)
+        duet_parts.publish(runner, output, entries, _write_entry)
         manifest = output / "manifest.json"
         write_json(manifest, {"version": 1, "entries": entries})
     return {"out": [str(manifest)], "published": sum(len(scales) for states in entries.values() for scales in states.values())}
