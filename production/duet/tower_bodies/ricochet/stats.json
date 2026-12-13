@@ -1,0 +1,62 @@
+{
+ "id": "ricochet",
+ "name": "Ricochet / Sekme",
+ "rarity": "rare",
+ "grades": {
+  "1": {
+   "footprint": 32,
+   "tris": 790,
+   "parts": [
+    "anim_deflector",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 1074,
+   "parts": [
+    "anim_deflector",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1238,
+   "parts": [
+    "anim_deflector",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 1374,
+   "parts": [
+    "anim_deflector",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 1658,
+   "parts": [
+    "anim_deflector",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "core",
+ "name": "Core / \u00c7ekirdek",
+ "rarity": "common",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 2016,
+   "parts": [
+    "anim_shutter",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 2330,
+   "parts": [
+    "anim_shutter",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 2976,
+   "parts": [
+    "anim_shutter",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 3168,
+   "parts": [
+    "anim_shutter",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 3498,
+   "parts": [
+    "anim_shutter",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

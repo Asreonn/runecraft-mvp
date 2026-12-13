@@ -30,8 +30,8 @@ const ALL_MODELS := [
 ]
 
 const EXPECTED_BIOME_WATER_BASES := {
-	"meadow": ["v3_raft_base", "v3_raft_foam"],
-	"mountain": ["v3_raft_base", "v3_raft_foam"],
+	"meadow": ["v3_raft_base", ""],
+	"mountain": ["v3_raft_base", ""],
 	"glacier": ["v3_frost_pedestal", "v3_frost_collar"],
 	"volcanic": ["v3_basalt_pedestal", "v3_ember_collar"],
 	"canyon": ["v3_sandstone_pier", "v3_raft_foam"],
@@ -156,7 +156,10 @@ func run(_g, t) -> void:
 		var raft = wt.get_node_or_null("V3RaftBase")
 		var foam = wt.get_node_or_null("V3RaftFoam")
 		t.check(raft != null and not raft.find_children("*", "MeshInstance3D", true, false).is_empty(), "water tower attaches V3RaftBase node with mesh")
-		t.check(foam != null and not foam.find_children("*", "MeshInstance3D", true, false).is_empty(), "water tower attaches V3RaftFoam node with mesh")
+		if raft != null and raft.get_meta("model_id", "") == "v3_raft_base":
+			t.check(foam == null and raft.has_meta("duet_file"), "wooden raft uses its embedded foam only")
+		else:
+			t.check(foam != null and not foam.find_children("*", "MeshInstance3D", true, false).is_empty(), "pedestal has its separate collar")
 		t.check(is_equal_approx(wt.visual_root.position.y, 0.16), "water tower raises visual_root to deck top (0.16)", "got %f" % wt.visual_root.position.y)
 		t.check(wt.position.is_equal_approx(live.cell_world(wc)), "water tower keeps simulation position at cell_world (view only)")
 
@@ -191,7 +194,7 @@ func run(_g, t) -> void:
 				break
 		if t.check(target_cell.x >= 0, "live v3 map places %s for tower elevation test" % etype):
 			var et = live.place_tower(target_cell, 0)
-			var want_y := 0.88 if etype == "rock_ridge" else 0.08
+			var want_y := 0.88 if etype == "rock_ridge" else 0.0
 			t.check(et.get_node_or_null("V3RaftBase") == null, "%s tower has no raft base" % etype)
 			t.check(is_equal_approx(et.visual_root.position.y, want_y), "%s tower raises visual_root to %.2f" % [etype, want_y], "got %f" % et.visual_root.position.y)
 
@@ -215,9 +218,16 @@ func run(_g, t) -> void:
 			t.check(base_node != null and str(base_node.get_meta("model_id", "")) == str(want[0]) and not base_meshes.is_empty(),
 				"%s water tower attaches %s base" % [bid, str(want[0])],
 				"got=%s" % str(base_node.get_meta("model_id", "") if base_node != null else "null"))
-			t.check(collar_node != null and str(collar_node.get_meta("model_id", "")) == str(want[1]) and not collar_meshes.is_empty(),
-				"%s water tower attaches %s collar" % [bid, str(want[1])],
-				"got=%s" % str(collar_node.get_meta("model_id", "") if collar_node != null else "null"))
+			if want[1] == "":
+				t.check(collar_node == null, "%s raft has no duplicate foam" % bid)
+			else:
+				t.check(collar_node != null and str(collar_node.get_meta("model_id", "")) == str(want[1]) and not collar_meshes.is_empty(),
+					"%s water tower attaches %s collar" % [bid, str(want[1])])
+			if base_node != null:
+				var box := preload("res://scripts/voxel_snap.gd").world_bounds(base_node)
+				var top: float = box.end.y - bwt.global_position.y
+				if bid == "canyon": top -= 0.16 # two bollard layers above the deck
+				t.check(is_equal_approx(top, bwt.visual_root.position.y), "%s tower rests on its physical deck" % bid, str(top))
 			t.check(is_equal_approx(bwt.visual_root.position.y, 0.16),
 				"%s water tower raises visual_root to deck top (0.16)" % bid, "got %f" % bwt.visual_root.position.y)
 			t.check(bwt.position.is_equal_approx(live.cell_world(bwc)),

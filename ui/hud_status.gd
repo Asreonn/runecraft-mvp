@@ -517,8 +517,14 @@ func fill_next_mix(kinds: Array, show_counts := true) -> void:
 		return ra < rb if ra != rb else (counts[a] > counts[b] if counts[a] != counts[b] else a < b))
 	for k in order.slice(0, 3):
 		var cell := Parts.picture(Kit.tex("hudv3.cell", "boss" if k == "boss" else "default"), Vector2(52, 52))
-		var path := "res://assets/ui/enemy_%s.png" % k
-		var render: Texture2D = Kit.tex("render.enemy44", k) if Assets.exists(path) else preload("res://ui/skin.gd").tex("rune/resource__icon__enemy")
+		var portrait_id := str(k)
+		if k == "boss":
+			for actor in hud.game.enemies:
+				if actor.alive and not actor.leaked and actor.kind == "boss":
+					portrait_id = actor.portrait_id()
+					break
+		var path := "res://assets/ui/enemy_%s.png" % portrait_id
+		var render: Texture2D = Kit.tex("render.enemy44", portrait_id) if Assets.exists(path) else preload("res://ui/skin.gd").tex("rune/resource__icon__enemy")
 		var enemy := Parts.picture(render, Vector2(44, 44))     # published at 44 px: drawn 1:1
 		enemy.position = Vector2(4, 1)
 		cell.add_child(enemy)

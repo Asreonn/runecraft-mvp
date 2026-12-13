@@ -177,7 +177,7 @@ CHESTS = {"supply": "#C9B796", "merchant": "#F6E08A", "sealed": "#7FE3F0",   # h
 
 STRUCTURES = {k: "#C9B796" for k in ("altar", "caravan", "cave", "runestone", "seraph", "tribe",
                                    # merchant stalls (Claude 29 Nov, merchant overhaul headers)
-                                   "stall_castle", "stall_rune_trader", "stall_tower_architect", "stall_relic_dealer", "stall_gambler")}
+                                   "stall_castle", "stall_rune_trader", "stall_tower_architect", "stall_relic_dealer", "stall_gambler", "stall_priest", "stall_blacksmith", "stall_money_changer")}
 # 6 Dec: every rendered enemy portrait (tools/render_enemy_icons.gd writes assets/ui/enemy_<kind>.png for all models)
 ENEMIES = {p.stem[len("enemy_"):]: "#E4505E" for p in sorted((__import__("pathlib").Path(__file__).resolve().parents[3] / "assets/ui").glob("enemy_*.png"))} \
     or {k: "#E4505E" for k in ("normal", "fast", "brute", "mage", "shielded", "support", "boss")}

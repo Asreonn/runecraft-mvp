@@ -13,6 +13,26 @@ extends RefCounted
 
 const MAX_SAFE_DEPTH := 10
 const RuneModes := preload("res://scripts/rune_modes.gd")
+const RuneIcon := preload("res://ui/rune_icon.gd")
+const ROOT_PIP_S := 16.0
+const PIP_RIM := 1.5
+
+
+## Extent along a unit direction of a square clipped by the rune slot's four chamfers.
+static func octagon_extent(half: float, dir: Vector2) -> float:
+	var along := dir.abs()
+	var chamfered := 1.0 - 2.0 * RuneIcon.OUTER_CHAMFER
+	return half * (maxf(along.x, along.y) + chamfered * minf(along.x, along.y))
+
+
+## Distances the root pip centre must keep from the host and the collar.
+static func root_pip_clearance(host_d: float, collar_r: float, dir: Vector2) -> Vector2:
+	var pip_half := ROOT_PIP_S * 0.5 + PIP_RIM
+	# Include the host's grade tab and the collar's outer stroke, plus pixel snapping.
+	return Vector2(
+		octagon_extent(host_d * 0.5 + pip_half + 8.0, dir),
+		octagon_extent(collar_r + pip_half + 2.0, dir)
+	) + Vector2.ONE
 
 
 ## Extracts the full recipe tree from actual crafting state (`base_node` + `pending` root grafts).
@@ -266,6 +286,15 @@ static func compute_layout(tree: Dictionary, arena_size: Vector2, expanded := fa
 
 	# Elliptic horizontal boost in expanded wide canvases (gives extra horizontal breathing room!)
 	var x_aspect := 1.18 if (expanded and w > h * 1.25) else (1.06 if (not expanded and w > h * 1.12 and is_complex) else 1.0)
+
+	if not expanded:
+		# Decision 34: reserve room for every mechanic pip before placing its socket or any descendants.
+		for i in n_br:
+			var ray := Vector2(cos(branch_angles[i]) * x_aspect, sin(branch_angles[i]))
+			var collar := ab_locked_d * 0.5 + 5.0 if bool(branches[i].locked) else collar_r
+			var clearance := root_pip_clearance(host_d, collar, ray.normalized())
+			slot_r = maxf(slot_r, ceilf((clearance.x + clearance.y + 1.0) / ray.length()))
+		ring_radii[1] = slot_r
 
 	# 2. Place root ability nodes and recursively lay out nested subtrees inside each branch's sector
 	var root_slots: Array = []
@@ -558,6 +587,8 @@ static func _relax_nodes(center: Vector2, root_slots: Array, nodes: Array, bound
 				var b: Dictionary = nodes[j]
 				var d: Vector2 = b.center - a.center
 				var need := float(a.r) + float(b.r) + min_gap
+				if has_bounds and (a.parent_uid == b.uid or b.parent_uid == a.uid):
+					need += 22.0
 				var dist2 := d.length_squared()
 				if dist2 < need * need:
 					var dist := sqrt(dist2)
@@ -585,6 +616,8 @@ static func _relax_nodes(center: Vector2, root_slots: Array, nodes: Array, bound
 			for rs in root_slots:
 				var rd: Vector2 = nd.center - rs.center
 				var rneed := float(rs.collar_r) + r_nd + min_gap
+				if has_bounds and rs.primary != null and str(rs.primary.uid) == str(nd.parent_uid) and not nd.is_open_pip:
+					rneed += 28.0  # Reserve the donor seat, rim and pixel rounding.
 				if rd.length_squared() < rneed * rneed:
 					var rdir := rd.normalized() if rd.length() > 0.1 else Vector2.from_angle(float(nd.ang))
 					nd.center = rs.center + rdir * rneed

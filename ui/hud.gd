@@ -116,7 +116,6 @@ var drag_hint_ok := true
 var drag_hint_owner = null
 var drag_hint_cost := 0
 var drag_hint_currency := ""
-var _drag_hint_from_drag := false
 var drag_hint_panel: PanelContainer
 var _drag_hint_lbl: Label
 var _drag_hint_pill: PanelContainer
@@ -386,16 +385,17 @@ func _right_panel() -> void:
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	right_panel.add_child(panel)
 	# HUD v3: the tabs are two carved keys in a granite band exactly the panel's width (472); the active tab is gold.
-	# Round 4 (asrin 11 Dec: "the tabs above the side panel should fill that area"): the keys fill the band, 8 px
-	# inside its outer edge (just inside the rim), 8 px between tabs and before the menu key (x = 412), 60 px tall,
-	# equal width (194 px); icon 14 px from inner left, hotkey 12 px from inner right, both centred vertically.
+	# D2 (9 Dec, restored after the round-4 fill experiment): the keys sit 16 px inside the band's outer edge
+	# (8 px inside the frame groove, content ≥ 12 px inside the border per UI_RULES), 8 px between tabs and
+	# before the menu key (x = 404), 44 px tall (the hudv3.key native height), equal width (186 px);
+	# icon 14 px from inner left, hotkey 12 px from inner right, both centred vertically.
 	var band := _top_keys()
-	const BAND_INNER := 8.0
+	const BAND_INNER := 16.0
 	const MENU_W := 52.0
-	const MENU_X := PANEL_W - BAND_INNER - MENU_W     # 412.0
-	const TAB_W := (MENU_X - TAB_GAP - BAND_INNER - TAB_GAP) * 0.5  # 194.0
+	const MENU_X := PANEL_W - BAND_INNER - MENU_W     # 404.0
+	const TAB_W := (MENU_X - TAB_GAP - BAND_INNER - TAB_GAP) * 0.5  # 186.0
 	const TAB_Y := BAND_INNER
-	var tab_h: float = preload("res://ui/hudv3_parts.gd").BAND_H - 2.0 * BAND_INNER    # 60.0
+	var tab_h: float = preload("res://ui/hudv3_parts.gd").BAND_H - 2.0 * BAND_INNER    # 44.0
 	var i := 0
 	for key in ["craft", "shop"]:
 		var button := Button.new()
@@ -665,12 +665,7 @@ func _refresh_drag_hint() -> void:
 func on_drag_start(source_kind := "") -> void:
 	if source_kind == "socket":
 		select_tab("craft", false)
-	_drag_hint_from_drag = true
-	drag_hint = ""
-	drag_hint_owner = null
-	drag_hint_cost = 0
-	drag_hint_currency = ""
-	_refresh_drag_hint()
+	clear_drag_hint(drag_hint_owner)
 
 
 func set_drag_hint(owner, text: String, ok := true, cost_amount := 0, cost_currency := "") -> void:
@@ -688,8 +683,12 @@ func clear_drag_hint(owner) -> void:
 		drag_hint = ""
 		drag_hint_cost = 0
 		drag_hint_currency = ""
-		_drag_hint_from_drag = false
 		_refresh_drag_hint()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DRAG_END and drag_hint_owner != null:
+		clear_drag_hint(drag_hint_owner)
 
 
 # ------------------------------------------------------------------ rune structure (Craft tab middle)
@@ -773,14 +772,7 @@ func _process_inner(_dt: float) -> void:
 		_resize_ui()
 	if _dirty or refresh_ui.needed():
 		refresh(false)
-	if _drag_hint_from_drag and not root.get_viewport().gui_is_dragging() and drag_hint_owner != null:
-		drag_hint_owner = null
-		drag_hint = ""
-		drag_hint_cost = 0
-		drag_hint_currency = ""
-		_drag_hint_from_drag = false
-		_refresh_drag_hint()
-	elif drag_hint != "" and drag_hint_owner == world_input:
+	if drag_hint != "" and drag_hint_owner == world_input:
 		_refresh_drag_hint()
 	_update_live(dt)
 	var free_slot: bool = not tower_card.visible and not (run_end != null and run_end.visible)
@@ -1083,8 +1075,8 @@ func _build_menu() -> void:
 	menu_button.add_theme_constant_override("icon_max_width", 24)
 	menu_button.name = "MenuButton"
 	var V3P := preload("res://ui/hudv3_parts.gd")
-	menu_button.position = Vector2(PANEL_W - 8.0 - 52.0, 8.0)          # round 4: fills the band like the tabs
-	menu_button.size = Vector2(52, V3P.BAND_H - 16.0)
+	menu_button.position = Vector2(PANEL_W - 16.0 - 52.0, 16.0)        # D2 inset, like the tabs (16 px inside the band)
+	menu_button.size = Vector2(52, V3P.BAND_H - 32.0)
 	_top_keys().add_child(menu_button)
 	menu_layer = CanvasLayer.new()
 	menu_layer.layer = 80

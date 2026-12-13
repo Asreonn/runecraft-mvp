@@ -146,6 +146,10 @@ func _piece(model: String, cell: Vector2i, at: Vector3, yaw: float, claim := tru
 	var n := GLB.instance("props/v2/%s.glb" % model)
 	n.set_meta("cell", cell)
 	n.position = at
+	# Court streets lie on flat grass. The top-pivoted paving would otherwise
+	# share the ground plane and flicker at every camera angle.
+	if model == "castle5_path" and n.has_meta("duet_file"):
+		n.position.y += VoxelSnap.VOX
 	n.rotation.y = yaw
 	add_child(n)
 	Dressing.attach_idle(n, "v2/" + model)

@@ -76,6 +76,18 @@ func run(g, t) -> void:
 	t.check(g.cam.global_transform.is_equal_approx(camera) and g.cam_rig._target.is_equal_approx(target), "shell operations preserve camera")
 	await _geometry(g, t)
 	await _viewport_sweep(g, t)
+	var drag_source: Control = hud.inv_slots[0]
+	hud.on_drag_start("inv")
+	drag_source.force_drag({"src": "inv", "idx": 0, "node": t.node("fire", 1)}, Control.new())
+	hud.set_drag_hint(drag_source, "Slot hint")
+	t.check(hud.drag_hint_panel.visible and hud.drag_hint_owner == drag_source, "slot owns its visible drag hint")
+	hud.clear_drag_hint(drag_source)
+	t.check(not hud.drag_hint_panel.visible and hud.drag_hint_owner == null, "clear_drag_hint dismisses the hint immediately")
+	hud.set_drag_hint(hud.world_input, "Tower hint")
+	t.check(t.root.gui_is_dragging() and hud.drag_hint_panel.visible, "tower hint is visible after a drag changes targets")
+	t.root.gui_cancel_drag()
+	await t.process_frame
+	t.check(not hud.drag_hint_panel.visible and hud.drag_hint_owner == null, "ending the drag clears its last target hint")
 	var previous_mana: float = g.mana
 	g.mana = 0.0
 	hud.refresh()
@@ -152,10 +164,10 @@ func _viewport_sweep(g, t) -> void:
 	probe.size_2d_override_stretch = true
 	t.root.add_child(probe)
 	hud.reparent(probe)
-	var sizes: Array[Vector2i] = [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1440, 1080), Vector2i(2560, 1080), Vector2i(1080, 1920)]
+	var sizes: Array[Vector2i] = [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1440, 1080), Vector2i(2560, 1080), Vector2i(2560, 1440), Vector2i(1080, 1920)]
 	for physical: Vector2i in sizes:
 		t.context = "v8/viewport_%dx%d" % [physical.x, physical.y]
-		var factor: float = minf(float(physical.x) / 1920.0, float(physical.y) / 1080.0)
+		var factor := minf(1.0, float(physical.y) / 1080.0)
 		var canvas := Vector2i(roundi(float(physical.x) / factor), roundi(float(physical.y) / factor))
 		probe.size = physical
 		probe.size_2d_override = canvas
@@ -163,7 +175,7 @@ func _viewport_sweep(g, t) -> void:
 		await t.process_frame
 		await t.process_frame
 		var canvas_rect: Rect2 = hud.root.get_viewport_rect()
-		var screen: Rect2 = hud.ui_rect()             # HUD space: the canvas at the fixed 80 % design size (AO1)
+		var screen: Rect2 = hud.ui_rect()
 		var rect: Rect2 = hud.right_panel.get_global_rect()
 		t.check(canvas_rect.size.is_equal_approx(Vector2(canvas)), "probe exposes expanded logical canvas", "%s expected%s" % [canvas_rect.size, canvas])
 		t.check(is_equal_approx(rect.size.x, 472.0) and is_equal_approx(rect.position.y, V8.PANEL_TOP) and is_equal_approx(rect.end.x, screen.end.x - 24.0) and rect.size.y <= _panel_max(hud) and screen.encloses(rect), "Craft panel geometry fits expanded canvas", str(rect))
@@ -201,7 +213,6 @@ func _key(hud, code: int) -> void:
 func _arena(g, t) -> void:
 	t.context = "v8/arena"
 	var table = g.hud.table
-	t.check(preload("res://ui/skin.gd").tex("craft_circle").get_width() > 4, "restored round circle uses existing Penpot export")
 	# Rün Dili kiti (Argon, 20 Kas)
 	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture == preload("res://ui/f2d.gd").tex("hudv3.band") and not g.hud.right_panel.get_node("PanelArt").has_node("StoneDecor"), "craft panel: HUD v3 granite body, moss removed")
 	t.check(table.craft_btn.get_theme_stylebox("normal").texture == preload("res://ui/f2d.gd").tex("hudv3.button", "primary") and table.craft_btn.get_theme_stylebox("disabled").texture == preload("res://ui/f2d.gd").tex("hudv3.button", "disabled"), "Craft is the HUD v3 primary gold button")
@@ -213,16 +224,65 @@ func _arena(g, t) -> void:
 	var centre: Vector2 = table.CIRCLE_C       # the ring centres in the room above the buttons (AV, user 2026-11-05)
 	var angles := [-90.0, -18.0, 54.0, 126.0, 198.0]
 	for i: int in table.ab_slots.size():
-		var slot: Control = table.ab_slots[i].slot
+		var ability: Dictionary = table.ab_slots[i]
+		var slot: Control = ability.slot
 		var p: Vector2 = slot.position + slot.size * 0.5 - centre
 		t.check(absf(p.length() - table.slot_r) <= 1.5 and absf(wrapf(p.angle() - deg_to_rad(angles[i]), -PI, PI)) < 0.03, "ability socket matches Rune Language ring radius and angle: %d" % i)
+		t.check(ability.glyph != null and slot.glyph == null and not ability.label.visible, "mechanic glyph available for %s" % ability.ability.id)
+	var open: Dictionary = table.GraftView.build(table)
+	t.check(open.rings.is_empty() and open.spokes.size() == table.ab_slots.size(), "empty sockets draw spokes without graft badges")
 	g.craft.base = g.rl.parse("ice5{freeze:[fire3:fire_trail{fire_trail:[ice2:chill{chill:[water1:water_hit{water_hit:[poison2:toxic_stack]}]}]}]}")
 	g.store.invalidate()
 	g.hud.refresh()
 	t.check(int(table.graph_tree.get("max_depth", 0)) >= 4, "deep depth-4+ graft tree extracted without old two-level cutoff")
 	var audit: Dictionary = table.audit_graph()
 	t.check(int(audit.get("node_collisions", 1)) == 0 and int(audit.get("out_of_bounds", 1)) == 0, "adaptive nested graph remains collision-free inside arena", str(audit))
+	_check_grafts(table, t)
+	var roomy_size: Vector2 = table.size
+	var roomy_minimum: Vector2 = table.custom_minimum_size
+	# The HUD raises the minimum height to fill its panel. Exercise the shorter arena at its original minimum.
+	table.custom_minimum_size = Vector2(roomy_minimum.x, 434.0)
+	table.size = Vector2(roomy_size.x, 434.0)
+	table._layout()
+	t.check(float(table.graph_layout.x_aspect) > 1.0, "short Craft fixture exercises the widened layout", str(table.graph_layout.x_aspect))
+	audit = table.audit_graph()
+	t.check(int(audit.node_collisions) == 0 and int(audit.out_of_bounds) == 0,
+		"widened Craft recipe stays collision-free and in bounds", str(audit))
+	_check_grafts(table, t)
+	var expand_rect := Rect2(table.expand_btn.position, table.expand_btn.size) if table.expand_btn != null else Rect2()
+	t.check(table.expand_btn != null and table.expand_btn.visible
+		and Rect2(Vector2.ZERO, table.size).encloses(expand_rect),
+		"Expand key is visible inside the Craft panel on the deep widened layout", str(expand_rect))
+	t.check(not FileAccess.get_file_as_string("res://ui/craft_table.gd").contains("craft_circle"),
+		"compact Craft draws no bitmap arena backing (decision 36)")
+	g.craft.base = t.node("fire", 3, {"fire_hit": [t.node("electric", 3, {"chain": [t.node("ice", 2), t.node("poison", 1, {"poison_tick": [t.node("blood")]})]}),
+		t.node("water", 3, {"push": [t.node("blood")]}), t.node("stone", 2)],
+		"burn": [t.node("mana", 3), t.node("stone", 2, {"armor_shred": [t.node("light")]}), t.node("light", 2), t.node("ice", 1)],
+		"fire_trail": [t.node("ice", 3, {"freeze": [t.node("electric", 2)]}), t.node("golem"), t.node("hive", 2), t.node("meteor", 1)]})
+	g.store.invalidate()
+	g.hud.refresh()
+	_check_grafts(table, t)
+	table.custom_minimum_size = roomy_minimum
+	table.size = roomy_size
+	table._layout()
 	g.craft_clear()
+
+func _check_grafts(table, t) -> void:
+	var geo: Dictionary = table.GraftView.build(table)
+	var arena := Rect2(0, 0, table.size.x, table.ROW_Y - 10)
+	var seats: Array[Rect2] = []
+	t.check(geo.rings.size() >= 2, "nested recipe draws hub and donor rings")
+	for ring in geo.rings:
+		for seg in ring.segs:
+			var half := float(ring.ps) * 0.5 + 1.5
+			var box := Rect2(seg.pc - Vector2.ONE * half, Vector2.ONE * half * 2.0)
+			t.check(arena.encloses(box) and seg.pc == seg.pc.round(), "snapped seat inside arena " + str(seg.key), str(box))
+			for other in seats:
+				t.check(not box.intersects(other), "separate graft seats " + str(seg.key), str([box, other]))
+			seats.append(box)
+			t.check(seg.pc.distance_to(seg.to) >= float(seg.to_r) + half, "seat clears donor " + str(seg.key), str([ring.c, seg.pc, seg.to, seg.to_r, half]))
+			t.check(seg.pc.distance_to(ring.c) >= float(ring.edge) + half, "seat clears parent " + str(seg.key), str([ring.edge, ring.r, half]))
+
 
 func _cards(g, t) -> void:
 	t.context = "v8/cards"
@@ -245,6 +305,7 @@ func _cards(g, t) -> void:
 		t.check(glow.texture == RU.soft_glow_tex() and glow.material is CanvasItemMaterial and glow.get_index() == 1, "rarity halo sits just above the tile frame, additive: " + quality)
 		body_face.set_hover(true)
 		t.check(body_face.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile", "hover"), "hover switches card to Rune Language hover frame: " + quality)
+		t.check(body_face.scale.is_equal_approx(Vector2.ONE), "hover never scales the card face (1:1): " + quality)
 		body_face.set_selected(true)
 		t.check(body_face.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile", "selected"), "selected switches card to Rune Language selected frame: " + quality)
 		body_face.free()
@@ -263,7 +324,17 @@ func _cards(g, t) -> void:
 	die.free()
 	var rune := Card.new()
 	rune.setup({"rune": "fire", "grade": 1}, 13, "mana")
-	t.check(rune.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile") and rune.get_node("Layers/RuneSlot").texture == V8.tex("rune/slot__inventory__empty") and rune.get_node("Layers/GradeBeads").texture == V8.tex("rune/card__grade-beads__g1"), "rune card uses Rune Language card + spotless empty stone slot + grade beads")
+	t.check(rune.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile") and rune.get_node("Layers/GradeBeads").texture == V8.tex("rune/card__grade-beads__g1"), "rune card keeps the factory frame and grade beads")
+	var well: TextureRect = rune.get_node("Layers/RuneSlot")
+	var well_tex := preload("res://ui/f2d.gd").tex("hudv3.rune_slot", "default_64")
+	t.check(well_tex != null and well.texture == well_tex
+		and well_tex.get_size() == Vector2(64, 64) and well.size == well_tex.get_size(), "rune card uses the neutral 64px factory well at 1:1")
+	rune.set_offer_state(true)
+	var veil := rune.overlay.get_child(0) as ColorRect if rune.overlay.get_child_count() == 1 else null
+	t.check(rune.price_seat.visible and rune.price_label.text == RU.upper_tr(preload("res://ui/i18n.gd").t("v8_sold"))
+		and not rune.price_seat.get_child(0).visible and rune.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile", "sold")
+		and veil != null and veil.color.a > 0.0 and veil.color.a < 1.0,
+		"sold tile uses the darker face, dimmed art and sold word")
 	rune.free()
 	var face := Card.new()
 	face.setup({"tower": "executioner", "grade": 5}, 0, "stones", false)
@@ -292,6 +363,16 @@ func _feedback(g, t) -> void:
 	hud.table._process(0.02)
 	var graft_nodes: Array = hud.table.feedback_layer.get_children().filter(func(child): return str(child.name).begins_with("GraftSpark"))
 	t.check(not graft_nodes.is_empty(), "fresh graft spawns link spark")
+	var graft_sprites: Array = []
+	for graft_node in graft_nodes:
+		graft_sprites.append_array(graft_node.find_children("*", "TextureRect", true, false))
+	t.check(not graft_sprites.is_empty() and graft_sprites.all(func(pic): return pic.has_meta("light_effect")), "graft spark sprites carry the light_effect tag")
+	if not graft_nodes.is_empty():
+		var graft_findings: Array[String] = []
+		for graft_node in graft_nodes:
+			var graft_audit: Array[String] = preload("res://tools/ui_scale_audit.gd").audit(graft_node)
+			graft_findings.append_array(graft_audit)
+		t.check(graft_findings.is_empty(), "graft spark sprites are recognised as light by the 1:1 scale audit", str(graft_findings))
 	hud.table._craft()
 	var craft_nodes: Array = hud.table.feedback_layer.get_children().filter(func(child): return str(child.name).begins_with("Craft"))
 	t.check(not craft_nodes.is_empty(), "craft spawns donor pull and spark feedback")

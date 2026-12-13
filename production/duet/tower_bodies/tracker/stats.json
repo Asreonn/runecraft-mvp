@@ -1,0 +1,62 @@
+{
+ "id": "tracker",
+ "name": "Tracker / \u0130z S\u00fcr\u00fcc\u00fc",
+ "rarity": "rare",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 720,
+   "parts": [
+    "anim_eye",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 752,
+   "parts": [
+    "anim_eye",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 976,
+   "parts": [
+    "anim_eye",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 1200,
+   "parts": [
+    "anim_eye",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 1372,
+   "parts": [
+    "anim_eye",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

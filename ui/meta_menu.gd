@@ -21,6 +21,7 @@ const Prog := preload("res://scripts/meta/progression.gd")
 const TT := preload("res://scripts/meta/tree_text.gd")
 const Backdrop := preload("res://ui/meta_backdrop.gd")
 const Motion := preload("res://ui/ui_motion.gd")
+const Parts := preload("res://ui/hudv3_parts.gd")
 const TreesView := preload("res://ui/meta_trees_view.gd")      # ST3: both trees in one composition
 
 const GAME_SCENE := "res://main.tscn"
@@ -162,7 +163,7 @@ func _ready() -> void:
 	var am := MarginContainer.new()
 	am.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for k in ["margin_left", "margin_right"]: am.add_theme_constant_override(k, 24)
-	am.add_theme_constant_override("margin_top", 38)
+	am.add_theme_constant_override("margin_top", int(Parts.TITLE_CONTENT_TOP))
 	am.add_theme_constant_override("margin_bottom", 34)
 	_account_frame.add_child(am)
 	var acc_close := preload("res://ui/hudv3_parts.gd").close_button(func(): _show("home"), T.t("close"))
@@ -190,7 +191,7 @@ func _ready() -> void:
 
 	_account_lintel = Control.new()
 	_account_lintel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_account_lintel.add_child(RU.lintel(T.t("mm_account"), 384.0, 44.0, 22))
+	_account_lintel.add_child(Parts.title(RU.upper_tr(T.t("mm_account"))))
 	_ui_root.add_child(_account_lintel)
 
 	# ST3: one view, Specialization up + Grace down from one centre ("grace" / "spec" pages focus its halves)
@@ -232,7 +233,7 @@ func _build_top_plaque() -> void:
 
 	var plaque := PanelContainer.new()
 	plaque.custom_minimum_size = Vector2(540, RU.BAR_H)     # KRP + level badge + XP bar + profile name (ST3)
-	plaque.add_theme_stylebox_override("panel", UISkin.box("hud8_resources", Vector4(18, 16, 18, 26), Vector4(16, 8, 16, 8)))
+	plaque.add_theme_stylebox_override("panel", Parts.body_like(UISkin.box("hud8_resources", Vector4(18, 16, 18, 26), Vector4(16, 8, 16, 8))))
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 8)
 	plaque.add_child(h)
@@ -301,13 +302,12 @@ func _build_nav_column() -> void:
 	emb_wrap.add_child(emb)
 	v.add_child(emb_wrap)
 
-	# RUNECRAFT carved lintel (340×44, 28px Cinzel, kit_v1.py:3589)
 	var title_wrap := HBoxContainer.new()
 	title_wrap.alignment = BoxContainer.ALIGNMENT_CENTER
 	if preload("res://scripts/game.gd").new_runs_v3:
 		title_wrap.add_child(_wordmark())        # user 9 Dec: "fix the RUNECRAFT title" — a real wordmark, not a plaque
 	else:
-		title_wrap.add_child(RU.lintel("RuneCraft", 340.0, 44.0, 26))
+		title_wrap.add_child(Parts.title("RUNECRAFT"))
 	v.add_child(title_wrap)
 
 	var gap := Control.new()
@@ -392,6 +392,8 @@ func _nav_button(key: String, label_text: String, icon_name: String, family: Str
 		well.add_child(RU.sigil_icon(icon_name, 19.0, icon_col, RU.GROOVE, 2.6))
 	else:
 		var ic := HW.icon(icon_name, 18)
+		ic.name = "NavIcon"
+		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		ic.modulate = icon_col
 		well.add_child(ic)
 	h.add_child(well)
@@ -438,12 +440,11 @@ func _build_run_card() -> void:
 	if info.is_empty():
 		return
 	var d: Dictionary = info.blob
-	var Parts := preload("res://ui/hudv3_parts.gd")
 	_run_card = PanelContainer.new()
 	_run_card.name = "RunCard"
 	var sb: StyleBox = preload("res://ui/f2d.gd").box("hudv3.band").duplicate()
 	for side in [SIDE_LEFT, SIDE_RIGHT]: sb.set_content_margin(side, 26.0)
-	sb.set_content_margin(SIDE_TOP, 46.0)
+	sb.set_content_margin(SIDE_TOP, Parts.TITLE_CONTENT_TOP)
 	sb.set_content_margin(SIDE_BOTTOM, 26.0)
 	_run_card.add_theme_stylebox_override("panel", sb)
 	_run_card.custom_minimum_size.x = 452
@@ -689,9 +690,9 @@ func _fit() -> void:
 		_account_frame.position = Vector2.ZERO
 		_account_frame.size = Vector2(aw, ah)
 		var lintel_child: Control = _account_lintel.get_child(0)
-		var lw := minf(maxf(384.0, lintel_child.custom_minimum_size.x), aw - 40.0)
-		lintel_child.size = Vector2(lw, 44.0)
-		_account_lintel.position = Vector2(floorf(ax + (aw - lw) * 0.5), floorf(ay - 24.0))
+		var lw := lintel_child.custom_minimum_size.x
+		lintel_child.size = Vector2(lw, Parts.TITLE_H)
+		_account_lintel.position = Vector2(floorf(ax + (aw - lw) * 0.5), ay + Parts.TITLE_INSET)
 	else:
 		account_panel.position = Vector2.ZERO
 		account_panel.size = vp

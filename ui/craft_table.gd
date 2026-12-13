@@ -28,8 +28,7 @@ const HOST_S := 70.0   # 30 Nov: smaller centre rune (= craft_graph_layout host_
 const AB := 46.0
 const AB_LOCKED := 42.0
 const SLOT_R := 118.0
-## Graft arcs (asrin 11 Dec, duet polish round 7): the runes grafted onto each ability read as arcs on a band outside
-## the outermost ring, their own grafts on a thinner band outside that. The layout keeps ARC_BAND px free on every side.
+## Outer clearance for the compact graph.
 const ARC_BAND := 24.0
 # Single inset diamond in the Penpot G1 bead export.
 const COLLAR_BEAD_REGION := Rect2(78, 32, 20, 20)
@@ -64,6 +63,7 @@ var spin_speed := 0.14
 var charge := 0.0
 var punch := 0.0
 var slot_r := 118.0
+
 var selected_ability := ""
 var fresh_links: Dictionary = {}
 
@@ -199,7 +199,7 @@ func rebuild() -> void:
 			var s = Slot.new(game, "graft_add", int(br.index), Vector2(s_sz, s_sz))
 			s.arena_kind = "ability"
 			var ab_glyph: Texture2D = V8.tex("icon_ab_" + str(a.id))
-			s.glyph = ab_glyph
+			s.glyph = null  # Only grafted mechanics get a seat on the parent ring.
 			s.glyph_tint = _rune_col(b)
 			var existing: Array = b.grafts.get(a.id, [])
 			var pend: Array = game.craft.pending.get(a.id, [])
@@ -753,11 +753,10 @@ static func _shift_layout(lay: Dictionary, off: Vector2) -> void:
 		lay["content_rect"] = Rect2(cr.position + off, cr.size)
 
 
-## Radius of the outermost ring: the circle art, the ability collars and every satellite socket.
 ## One mechanic pip: a small stone octagon with the mechanic's icon in its rune's colour (muted with a lock when locked).
 func _draw_pip(c: Vector2, sz: float, glyph: Texture2D, tint: Color, locked := false, selected := false) -> void:
 	var r := Rect2(c - Vector2(sz, sz) * 0.5, Vector2(sz, sz))
-	var o := r.grow(1.5)
+	var o := r.grow(Layout.PIP_RIM)
 	RU.draw_oct_poly(self, o, o.size.x * Icon.OUTER_CHAMFER, Tokens.color("color.ink.900"))
 	var rim := RU.GOLD if selected else (Color("#4A4655") if locked else Color(tint, 0.85))
 	RU.draw_oct_poly(self, r, r.size.x * Icon.OUTER_CHAMFER, RU.WELL, rim, 2.0 if selected else 1.4)
@@ -765,31 +764,25 @@ func _draw_pip(c: Vector2, sz: float, glyph: Texture2D, tint: Color, locked := f
 		var gs := roundf(sz * 0.76)   # asrin 12 Dec 11:27: icons were too small to read
 		draw_texture_rect(glyph, Rect2(c - Vector2(gs, gs) * 0.5, Vector2(gs, gs)), false, Color(S.TEXT_MUTED, 0.42) if locked else tint)
 	if locked:
-		var lp := clampf(sz * 0.42, 7.0, 11.0)
-		RU.draw_sigil(self, "lock", c + Vector2(sz * 0.12, sz * 0.12), lp, Color("#B8B2C4"), Tokens.color("color.ink.900"), 1.6)
+		# Sigils take a top-left origin; the lock rect's lower-right corner sits inside the chamfer diagonal.
+		var lock_r := _pip_lock_rect(r, sz)
+		RU.draw_sigil(self, "lock", lock_r.position, lock_r.size.x, Color("#B8B2C4"), Tokens.color("color.ink.900"), 1.6)
+
+
+## Lock rect inside a pip: its lower-right corner clears the bottom-right chamfer diagonal by 3 px of
+## x+y (1.5 px per axis) so the sigil stroke and its shadow stay inside the octagon.
+func _pip_lock_rect(r: Rect2, sz: float) -> Rect2:
+	var lp := clampf(sz * 0.42, 7.0, 11.0)
+	var pos := r.end - Vector2.ONE * (lp + sz * Icon.OUTER_CHAMFER * 0.5 + 1.5)
+	return Rect2(pos, Vector2(lp, lp))
 
 
 func _draw() -> void:
-	var empty: bool = game.craft.base == null
-	var radius := slot_r + 10.0
-	var aspect := float(graph_layout.get("x_aspect", 1.0))
-	var turn := Transform2D(spin * 0.12, Vector2.ZERO).scaled(Vector2(aspect, 1.0)).translated(CIRCLE_C)
-	draw_set_transform_matrix(turn)
-	var circle_half := Vector2.ONE * radius
-	draw_texture_rect(UISkin.tex("craft_circle"), Rect2(-circle_half, circle_half * 2.0), false,
-		Color(1.0, 1.0, 1.0, 0.58 if empty else 0.70))   # polish: the altar art steps back once a rune is on it
-	draw_set_transform_matrix(Transform2D.IDENTITY)
-	if not empty and (picker == null or not picker.visible):
-		GraftView.draw_altar_veil(self, {"host_half": float(graph_layout.get("host_d", HOST_S)) * 0.5})
-
 	if picker != null and picker.visible:
 		return
-
-	# 4-6. Graft layer (round 21, ui/craft_graft_view.gd): spokes, faint rune rings, connectors, grafted-mechanic arcs.
-	#      Seats draw at the very end of _draw so collars and satellites never cut them.
+	# Compact Craft omits the altar bitmap and veil (Claude decision 36).
 	var graft := GraftView.build(self)
 	GraftView.draw_under(self, graft)
-	# graph edges the graft layer does not own (open "+" pips, nodes with no host mechanic)
 	var pulse := 0.75 + 0.25 * sin(spin * 9.0)
 	for edge in graph_layout.get("edges", []):
 		if graft.linked.has(str(edge.child_uid)):

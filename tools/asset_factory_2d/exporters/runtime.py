@@ -251,8 +251,8 @@ def _body_portraits(root, output, entries, cache):
 ## at its own pixels instead of shrinking the 256 px render. id = render.<kind><size>, state = the render's name.
 RENDER_SIZES = {"structure": ((72,), "structure_{}", {k: "#C9B796" for k in ("altar", "caravan", "cave", "runestone", "tribe")}),
                 "chest": ((56, 72, 128), "chest_{}", rune_icons.CHESTS),     # 56: shop cards (chests v4, 9 Dec)
-                "enemy": ((32, 44, 72), "enemy_{}", rune_icons.ENEMIES),
-                "stall": ((64, 72, 84), "structure_stall_{}", {k: "#C9B796" for k in ("castle", "rune_trader", "tower_architect", "relic_dealer", "gambler")})}
+                "enemy": ((32, 44, 72), "enemy_{}", rune_icons.ENEMIES),     # 32: wave count badge (Duet request, 13 Dec)
+                "stall": ((64, 72, 84), "structure_stall_{}", {k: "#C9B796" for k in ("castle", "rune_trader", "tower_architect", "relic_dealer", "gambler", "priest", "blacksmith", "money_changer")})}
 
 
 def _render_icons(root, output, entries, cache):

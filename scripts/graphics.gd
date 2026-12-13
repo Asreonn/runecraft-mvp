@@ -68,6 +68,7 @@ static func apply(name, env: Environment, sun: DirectionalLight3D, viewport: Vie
 	baked = str(p.get("shadow", "realtime")) == "baked"
 	var planar: ShaderMaterial = preload("res://scripts/planar_shadow_node.gd").material()
 	planar.set_shader_parameter("strength", 0.5 if baked else 0.0)
+	preload("res://scripts/world/footprints.gd").set_strength(0.5 if baked else 0.0)
 	if sun != null:
 		planar.set_shader_parameter("sun_dir", (-sun.global_transform.basis.z).normalized() if sun.is_inside_tree() else (-sun.transform.basis.z).normalized())
 		sun.shadow_enabled = not baked

@@ -133,6 +133,9 @@ func run(g, t) -> void:
 		rr._take()
 		modal.refresh()
 		t.check(rr.visible and rr.phase == "replace" and rr.cards.size() == g.artifacts.ids().size(), "full belt: replace step shows owned relics on the same screen")
+		for owned in rr.cards:
+			var title: Label = owned.front.get_node("RelicName")
+			t.check(title.size.y >= preload("res://ui/rune_ui.gd").text_height(title, title.size.x), "wrapped replacement name fits: " + title.text)
 		rr._skip()
 		t.check(rr.visible and rr.phase == "pick", "Back returns to the offer")
 		t.check(rr.cards[0].revealed and not rr.cards[1].revealed, "Back retains only the opened offer")

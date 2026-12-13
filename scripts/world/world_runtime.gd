@@ -107,6 +107,7 @@ func process(real_dt: float, sim_dt: float) -> void:
 	fog.process_fog(real_dt)
 	PerfS.end("w.fog")
 	PerfS.begin("w.terrain")
+	game.wb.terrain.sync_gates(game)
 	game.wb.terrain.process_terrain()
 	PerfS.end("w.terrain")
 	PerfS.begin("w.cull")

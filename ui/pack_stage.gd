@@ -466,10 +466,15 @@ func _run_ritual(pending: Dictionary) -> void:
 	if best >= 3:
 		seq.tween_interval(0.12 * (best - 2))      # the held breath before an epic / legendary burst
 	if _chest3d != null:
-		# 3D opening (user 9 Dec 2026): squash, the lid swings open on its hinge, treasure light, then the deal
-		seq.tween_property(_chest3d.rig, "scale", Vector3(1.07, 0.9, 1.07), 0.09).set_trans(Tween.TRANS_SINE)
-		seq.tween_property(_chest3d.rig, "scale", Vector3.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		seq.parallel().tween_property(_chest3d.hinge, "rotation:x", -1.75, 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		if _chest3d.player != null:
+			# Use the authored anticipation and bounce. The existing speed-up
+			# gesture advances the same tween as the cards and the light.
+			seq.tween_method(_chest3d.seek_open, 0.0, 1.0, 0.43)
+		else:
+			# 3D opening (user 9 Dec 2026): squash, the lid swings open on its hinge, treasure light, then the deal
+			seq.tween_property(_chest3d.rig, "scale", Vector3(1.07, 0.9, 1.07), 0.09).set_trans(Tween.TRANS_SINE)
+			seq.tween_property(_chest3d.rig, "scale", Vector3.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			seq.parallel().tween_property(_chest3d.hinge, "rotation:x", -1.75, 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		seq.parallel().tween_property(_chest3d.inner, "light_energy", 2.4 + 0.5 * best, 0.26)
 		seq.tween_callback(func() -> void: _burst(centre, best))
 		seq.tween_callback(func() -> void:

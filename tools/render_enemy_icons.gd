@@ -1,5 +1,5 @@
 extends SceneTree
-## Renders every enemy GLB (assets/units/enemy_<kind>.glb) into a UI portrait: orthographic camera at the game's
+## Renders each roster entry (Duet variant A or boss phase 1) into a UI portrait: orthographic camera at the game's
 ## own angle (45° pitch, diagonal yaw), so the icon is the creature exactly as it walks the path. Same light rig
 ## and post (bloom, carved outline, Lanczos 256 px) as tools/render_rune_icons.gd.
 ## Run (needs a real renderer, e.g. under gamescope):
@@ -89,12 +89,13 @@ func _load(rel: String) -> Node3D:
 
 func _run(out_dir: String) -> void:
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	var KINDS := _kinds()
+	var args := OS.get_cmdline_user_args()
+	var KINDS := [args[1]] if args.size() > 1 else _kinds()
 	var sheet := Image.create(OUT * KINDS.size(), OUT, false, Image.FORMAT_RGBA8)
 	for i in KINDS.size():
 		for c in holder.get_children():
 			c.queue_free()
-		var m := _load("units/enemy_%s.glb" % KINDS[i])
+		var m := _load(preload("res://scripts/enemy_art.gd").resolve("units/enemy_%s.glb" % KINDS[i]))
 		if m == null:
 			push_error("missing enemy model %s" % KINDS[i])
 			continue
@@ -104,7 +105,7 @@ func _run(out_dir: String) -> void:
 		var box: AABB = acc[0]
 		var ctr := box.get_center()
 		var radius := box.size.length() * 0.5
-		cam.size = radius * 2.0 * 1.04
+		cam.size = radius * 2.0 * (1.12 if KINDS[i] == "portal" else 1.04)
 		# the game camera: 45° down, diagonal; the face (+X) and one flank toward the viewer
 		var dir := Vector3(0.7071, 1.0, 0.7071).normalized()
 		cam.position = ctr + dir * (radius * 4.0 + 2.0)
@@ -119,10 +120,11 @@ func _run(out_dir: String) -> void:
 		var icon := _post(img)
 		icon.save_png("%s/enemy_%s.png" % [out_dir, KINDS[i]])
 		sheet.blit_rect(icon, Rect2i(0, 0, OUT, OUT), Vector2i(i * OUT, 0))
-	var sheet_path := ProjectSettings.globalize_path("res://tests/artifacts/enemy_icons_sheet.png")
+	var sheet_path := ProjectSettings.globalize_path("res://tests/artifacts/enemy_icons_sheet.png" if args.size() <= 1 else "res://tests/artifacts/enemy_icon_single.png")
 	DirAccess.make_dir_recursive_absolute(sheet_path.get_base_dir())
 	sheet.save_png(sheet_path)
 	print("ENEMY ICONS rendered %d kinds -> %s (sheet: %s)" % [KINDS.size(), out_dir, sheet_path])
+	GLB.clear_cache()
 	quit()
 
 

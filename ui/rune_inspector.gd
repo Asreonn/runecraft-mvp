@@ -103,15 +103,22 @@ func _layout() -> void:
 	var vp := size
 	var w := minf(1060.0, vp.x - 64.0)
 	var h := minf(vp.y - 64.0, maxf(560.0, vp.y * 0.62))
+	# Keep the inspector beside the visible side panel in HUD coordinates.
+	var x := (vp.x - w) * 0.5
+	if hud != null and is_instance_valid(hud.right_panel) and hud.right_panel.is_visible_in_tree():
+		var craft_left: float = (get_global_transform().affine_inverse() * hud.right_panel.get_global_rect().position).x
+		var right_edge := floorf(craft_left - 12.0)
+		w = minf(w, maxf(1.0, right_edge - 24.0))
+		x = minf(x, right_edge - w)
 	panel.size = Vector2(w, h).round()
-	panel.position = ((vp - panel.size) * 0.5).round()
+	panel.position = Vector2(roundf(maxf(24.0, x)), roundf((vp.y - h) * 0.5))
 	icon_rect.position = Vector2(36, 30)
 	icon_rect.size = Vector2(76, 76)
 	title.position = Vector2(128, 48)
 	title.size = Vector2(w - 220, 40)
 	subtitle.position = Vector2(130, 76)
 	subtitle.size = Vector2(w - 220, 22)
-	var pw := clampf(w * 0.34, 300.0, 380.0)
+	var pw := minf(clampf(w * 0.34, 300.0, 380.0), maxf(1.0, (w - 64.0) * 0.6))
 	tree.position = Vector2(30, 120)
 	tree.size = Vector2(w - pw - 64, h - 150)
 	var plaque: Control = panel.get_node("Plaque")

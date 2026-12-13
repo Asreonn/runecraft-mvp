@@ -44,7 +44,7 @@ static func build(t) -> Dictionary:
 	for i in t.ab_slots.size():
 		var a: Dictionary = t.ab_slots[i]
 		var pc: Vector2 = t._socket_centre(a.slot)
-		var dir := (pc - t.CIRCLE_C).normalized()
+		var dir: Vector2 = (pc - t.CIRCLE_C).normalized()
 		var filled: bool = not bool(a.locked) and a.slot.node != null and a.slot.node.has("rune")
 		spokes.append({"dir": dir, "end": pc - dir * float(a.collar_r), "filled": filled, "locked": bool(a.locked),
 			"pending": filled and int(a.slot.stack_pending) > 0, "node": a.slot.node})
@@ -54,7 +54,7 @@ static func build(t) -> Dictionary:
 		var prim = rs.get("primary")
 		rings.host.segs.append({"ang": dir.angle(), "aid": str(a.ability.id), "key": "root:" + str(a.ability.id),
 			"gap": pc.distance_to(t.CIRCLE_C) - float(a.collar_r), "pending": int(a.slot.stack_pending) > 0,
-			"lit_uid": str(prim.uid) if prim != null else "", "to": pc, "to_r": float(a.collar_r)})
+			"hover": a.slot.hover_t > 0.2, "lit_uid": str(prim.uid) if prim != null else "", "to": pc, "to_r": float(a.collar_r)})
 		if prim != null:
 			rings[str(prim.uid)] = _ring(pc, float(a.collar_r), ROOT_GAP, ROOT_SEAT, str(a.slot.node.rune), false)
 			order.append(str(prim.uid))
@@ -66,6 +66,10 @@ static func build(t) -> Dictionary:
 	var linked: Dictionary = {}
 	for nd in nodes:
 		if bool(nd.is_open_pip) or str(nd.host_ability) == "" or not rings.has(str(nd.parent_uid)):
+			continue
+		# Stacked siblings share the hub mechanic. Only true descendants
+		# get a new seat on this donor (the plain graph edge remains).
+		if int(nd.donor.depth) == 1:
 			continue
 		var pr: Dictionary = rings[str(nd.parent_uid)]
 		var off: Vector2 = (nd.center as Vector2) - (pr.c as Vector2)
@@ -91,11 +95,11 @@ static func _ring(c: Vector2, edge: float, gap: float, seat: float, rune: String
 static func _fit(ring: Dictionary, hub_count: int) -> void:
 	var ps := float(ring.ps)
 	var seat_r := ps * 0.5 + 1.5   # the seat's ink outline
-	var hi := float(ring.r)
+	var hi := INF
 	for sg in ring.segs:
 		hi = minf(hi, float(sg.gap) - seat_r - SEAT_CLEAR)      # keep clear of the grafted rune
 	var lo := float(ring.edge) + seat_r + SEAT_CLEAR             # keep clear of the rune's own frame
-	ring.r = roundf(hi if hi >= lo else (lo + hi) * 0.5)         # too tight for both: split the difference
+	ring.r = roundf(clampf(float(ring.r), lo, hi) if hi >= lo else (lo + hi) * 0.5)         # too tight for both: split the difference
 	var segs: Array = ring.segs
 	segs.sort_custom(func(x, y): return float(x.ang) < float(y.ang))
 	var cap := (ARC_INK * 0.5) / float(ring.r)   # round caps reach this far past each arc end
@@ -170,7 +174,7 @@ static func draw_under(t, geo: Dictionary) -> void:
 			continue   # the spoke is the hub's connector
 		var col := t._rune_col_by_name(str(ring.rune)) as Color
 		for sg in ring.segs:
-			var lit := _lit(t, str(sg.lit_uid))
+			var lit := bool(sg.get("hover", false)) or _lit(t, str(sg.lit_uid))
 			var kcol := RU.GOLD if lit else col
 			if bool(sg.pending) and not lit:
 				kcol = Color(kcol, pulse)
@@ -178,10 +182,10 @@ static func draw_under(t, geo: Dictionary) -> void:
 			var to: Vector2 = sg.to
 			var d := to - pc
 			var dl := d.length()
+			if dl < float(ring.ps) * 0.5 + float(sg.to_r) + 6.5:
+				continue
 			var p0 := pc + d / dl * (float(ring.ps) * 0.5 + 2.0)
 			var p1 := to - d / dl * (float(sg.to_r) + 1.5)
-			if dl < 1.0 or p0.distance_to(p1) < 3.0:
-				continue
 			var mid := (p0 + p1) * 0.5
 			var nrm := Vector2(-d.y, d.x) / dl
 			if nrm.dot(mid - (ring.c as Vector2)) < 0.0:
@@ -219,7 +223,7 @@ static func draw_over(t, geo: Dictionary) -> void:
 		var col := t._rune_col_by_name(str(ring.rune)) as Color
 		var ps := float(ring.ps)
 		for sg in ring.segs:
-			var lit := _lit(t, str(sg.lit_uid))
+			var lit := bool(sg.get("hover", false)) or _lit(t, str(sg.lit_uid))
 			var sel: bool = lit or (bool(ring.hub) and str(sg.aid) == str(t.selected_ability))
 			RU.draw_soft_glow(t, sg.pc, Vector2.ONE * ps, col, 0.22 if lit else 0.14)
 			t._draw_pip(sg.pc, ps, V8.tex("icon_ab_" + str(sg.aid)), col, false, sel)

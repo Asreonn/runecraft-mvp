@@ -1,14 +1,13 @@
 extends RefCounted
-## Tower body look (VN3-6a, 2026-11-19): the body's voxel model (assets/units/bodies/<body>_g<N>.glb + its
-## `_idle` part), the shared tower-body shader (shaders/tower_body.gdshader: the game's light-stone tint + the GLOW
-## marker painted in the socketed rune's colour, stronger per grade), one quiet idle motion per body and a short glow
-## pulse when the tower fires. Display only: gameplay never reads it. Models: production/units/pipeline/
-## tower_bodies_v2.py → tools/optimize_meshes.gd (one vertex-coloured surface each).
+## Tower models are assembled once by GLB from Duet's named nodes.
+## Reuse the game's grade motions and tower shader. Legacy review folders
+## retain the separate-part path. Gameplay never reads animation state.
 
 const Assets := preload("res://scripts/runtime_assets.gd")
 const GLB := preload("res://scripts/glb.gd")
 const SHADER := preload("res://shaders/tower_body.gdshader")
 const Bodies := preload("res://scripts/bodies.gd")
+const Duet := preload("res://scripts/duet_models.gd")
 const DIR := "units/bodies/%s_g%d%s.glb"
 
 ## Idle motion per body: [lift (model units), bob amplitude, bob speed, turn speed (rad/s)].
@@ -44,11 +43,15 @@ static func idle_y(body_id: String, grade: int) -> float:
 		else:
 			var path := "res://assets/units/bodies/bodies_meta.json"
 			_meta = JSON.parse_string(Assets.text(path)).models if Assets.exists(path) else {"": {}}
+	if source_dir == "" and not Duet.binding(DIR % [body_id, grade, ""]).is_empty():
+		return 1.12
 	return float(_meta.get("%s_g%d" % [body_id, grade], {}).get("idle_y", 0.0))
 
 
 ## Height (model units) where the socketed rune floats on this body (just above its glowing socket floor).
 static func rune_y(body_id: String, grade: int) -> float:
+	if source_dir == "" and not Duet.binding(DIR % [body_id, grade, ""]).is_empty():
+		return 2.44 # same 54-voxel cradle plus 7 voxels of socket clearance
 	idle_y(body_id, grade)
 	return float(_meta.get("%s_g%d" % [body_id, grade], {}).get("rune_y", 2.05))
 
@@ -90,6 +93,37 @@ static func make(body_id: String, grade: int) -> Node3D:
 	root.add_child(base)
 	idle_y(body_id, grade)
 	var parts: Array = _meta.get("%s_g%d" % [body_id, grade], {}).get("parts", [])
+	if base.has_meta("duet_file"):
+		# Preserve each pivot, including pieces parented to the spinning idle ring.
+		root.set_meta("parts", true)
+		var motions := {}
+		for part: Dictionary in parts:
+			motions[str(part.name)] = part
+		for n: Node3D in base.find_children("*", "Node3D", true, false):
+			var key := str(n.name)
+			if key.begins_with("gem_"):
+				key = "gems%d" % (int(key.get_slice("_", 1)) - 1)
+			var motion: Dictionary = motions.get(key, {})
+			# A single bell swings around its authored hinge. Its fixed
+			# frame must not also swing. Other hinges inherit the vertical
+			# component of that grade's existing motion, never its orbit.
+			var idle_motion: Dictionary = motions.get("idle", {})
+			if key == "bell_1" and idle_motion.has("swing"):
+				var swing: Array = idle_motion.swing
+				motion = {"swing": [swing[0], swing[1], 0.0]}
+			elif key == "idle" and idle_motion.has("swing"):
+				continue
+			elif motion.is_empty() and key.right(2) in ["_1", "_2", "_3", "_4"] and str(n.get_parent().name) != "idle":
+				for axis in ["bob", "beat", "slam", "sweep"]:
+					if idle_motion.has(axis):
+						motion = {axis: idle_motion[axis]}
+						break
+			if not motion.is_empty():
+				n.set_meta("anim", motion)
+				n.set_meta("base_pos", n.position)
+				n.set_meta("base_basis", n.basis)
+		_finish(root)
+		return root
 	if not parts.is_empty():
 		root.set_meta("parts", true)
 		for part: Dictionary in parts:
@@ -112,6 +146,16 @@ static func make(body_id: String, grade: int) -> Node3D:
 
 
 static func _finish(root: Node3D) -> void:
+	var Fp := preload("res://scripts/world/footprints.gd")
+	var fp_key := "body:%s_g%d" % [str(root.get_meta("body", "")), int(root.get_meta("grade", 1))]
+	if source_dir == "" and Fp.has(fp_key):
+		for planar in root.find_children("PlanarShadow", "", true, false):
+			planar.get_parent().remove_child(planar)
+			planar.free()
+		var sh := Fp.Shadow.new()
+		sh.name = "FootprintShadow"
+		sh.key = fp_key
+		root.add_child(sh)
 	if source_dir == "":         # review folders keep their palette materials (no vertex colours yet)
 		for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
 			mi.material_override = _material()
@@ -140,7 +184,7 @@ static func _animate(n: Node3D, a: Dictionary, t: float) -> void:
 		var pivot := Vector3(0.0, float(a.swing[2]), 0.0)
 		pos += pivot - sw * pivot
 		basis = sw * basis
-	n.transform = Transform3D(basis, pos)
+	n.transform = Transform3D(basis * n.get_meta("base_basis", Basis.IDENTITY), pos)
 
 
 ## Paint the GLOW parts in the socketed rune's colour; glow strength rises with grade.
@@ -161,7 +205,7 @@ static func step(view: Node3D, t: float, dt: float) -> void:
 	if not view.has_meta("_bv_cached"):
 		var anims: Array = []
 		if view.get_meta("parts", false):
-			for n in view.get_children():
+			for n in view.find_children("*", "Node3D", true, false):
 				if n.has_meta("anim"):
 					anims.append([n, n.get_meta("anim")])
 		var bid := str(view.get_meta("body", ""))

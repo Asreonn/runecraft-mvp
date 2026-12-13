@@ -29,6 +29,7 @@ static func sprite(parent: Node, key: String, at: Vector2, extent: Vector2, tint
 	image.texture = UISkin.tex(key)
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	image.set_meta("light_effect", true)
 	image.size = extent
 	image.position = at - extent * 0.5
 	image.pivot_offset = extent * 0.5

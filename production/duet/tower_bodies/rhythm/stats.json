@@ -1,0 +1,62 @@
+{
+ "id": "rhythm",
+ "name": "Rhythm / Ritim",
+ "rarity": "common",
+ "grades": {
+  "1": {
+   "footprint": 34,
+   "tris": 1046,
+   "parts": [
+    "anim_beater",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 1196,
+   "parts": [
+    "anim_beater",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1554,
+   "parts": [
+    "anim_beater",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 1704,
+   "parts": [
+    "anim_beater",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 2002,
+   "parts": [
+    "anim_beater",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "sentinel",
+ "name": "Sentinel / N\u00f6bet\u00e7i",
+ "rarity": "common",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 1152,
+   "parts": [
+    "anim_shield",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 1336,
+   "parts": [
+    "anim_shield",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1532,
+   "parts": [
+    "anim_shield",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 1772,
+   "parts": [
+    "anim_shield",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 1850,
+   "parts": [
+    "anim_shield",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "hunter",
+ "name": "Hunter / Avc\u0131",
+ "rarity": "uncommon",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 1316,
+   "parts": [
+    "anim_rib",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 1812,
+   "parts": [
+    "anim_rib",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 2164,
+   "parts": [
+    "anim_rib",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 2298,
+   "parts": [
+    "anim_rib",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 2624,
+   "parts": [
+    "anim_rib",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

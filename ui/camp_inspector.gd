@@ -69,7 +69,7 @@ func setup(g) -> void:
 	_boss_meter.add_child(_boss_amount)
 	boss_view.resized.connect(_fit_boss_view)
 	add_child(head)
-	portrait = _slot("icon_enemy", 64)
+	portrait = _slot(UISkin.tex("icon_enemy"), 64)
 	head.add_child(portrait)
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -202,7 +202,7 @@ func _enemy(e) -> void:
 			flow.add_theme_constant_override("v_separation", 8)
 			detail.add_child(flow)
 			for family: String in families:
-				var slot := _slot(_status_icon(family), 48)
+				var slot := _slot(UISkin.tex(_status_icon(family)), 48)
 				var n := S.label("", 12, S.TEXT, "bold")
 				n.add_theme_constant_override("outline_size", 4)
 				n.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.06, 0.95))
@@ -219,10 +219,9 @@ func _enemy(e) -> void:
 			detail.add_child(line)
 			_labels["extra%d" % i] = line
 	var face: TextureRect = portrait.get_child(1)
-	var face_tex := UISkin.tex(_kind_icon(str(e.kind)))
+	var face_tex := _enemy_texture(e.portrait_id())
 	if face.texture != face_tex:
-		face.texture = face_tex
-		face.position = Vector2(4, 4); face.size = Vector2(56, 56)
+		_place_slot_picture(face, face_tex, 64)
 	# Same name as the next-wave card (enemy_info); the short inspect_ key stays for old kinds without a card.
 	var heading := T.t(e.display_name_key) if str(e.get("display_name_key")) != "" else (T.t("enemy_%s_name" % e.kind) if T.has("enemy_%s_name" % e.kind) else T.t("inspect_enemy_" + str(e.kind)))
 	if title.text != heading: title.text = heading
@@ -302,12 +301,18 @@ func _stat_grid(keys: Array) -> GridContainer:
 
 
 ## Orthographic renders of the real enemy models (tools/render_enemy_icons.gd).
-func _kind_icon(kind: String) -> String:
-	return "enemy_" + kind if Assets.exists("res://assets/ui/enemy_%s.png" % kind) else "icon_enemy"
+func _enemy_texture(kind: String) -> Texture2D:
+	var render := Kit.tex("render.enemy44", kind)
+	if render != null:
+		return render
+	return UISkin.tex("enemy_" + kind if Assets.exists("res://assets/ui/enemy_%s.png" % kind) else "icon_enemy")
 
 
 func _status_icon(family: String) -> String:
 	var key: String = STATUS_ICON.get(family, "icon_st_" + family)
+	var factory_id := UISkin.legacy_f2d(key)
+	if not factory_id.is_empty() and Kit.size("icon." + factory_id) != Vector2.ZERO:
+		return key
 	return key if Assets.exists("res://assets/ui/%s.png" % key) else "icon_enemy"
 
 
@@ -319,7 +324,8 @@ func _camp(row: Dictionary) -> void:
 	if not directed:
 		for kind in row.counts:
 			if int(row.counts[kind]) > 0: kinds.append(str(kind))
-	var shape := "camp|%s|%s|%s" % [row.name, ",".join(kinds), T.lang]
+	var champion := str(row.get("champion", {}).get("glb", ""))
+	var shape := "camp|%s|%s|%s|%s" % [row.name, ",".join(kinds), T.lang, champion]
 	if shape != _shape:
 		_shape = shape
 		_clear()
@@ -345,7 +351,8 @@ func _camp(row: Dictionary) -> void:
 			var cell := HBoxContainer.new()
 			cell.add_theme_constant_override("separation", 8)
 			cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			cell.add_child(_slot(_kind_icon(kind), 48, kind == "boss"))
+			var picture := preload("res://scripts/enemy_art.gd").portrait(kind, champion)
+			cell.add_child(_slot(_enemy_texture(picture), 48, kind == "boss"))
 			var col := VBoxContainer.new()
 			col.add_theme_constant_override("separation", 0)
 			col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -376,7 +383,16 @@ func _camp(row: Dictionary) -> void:
 
 # ------------------------------------------------------------------ helpers
 
-func _slot(icon: String, px: int, selected: bool = false) -> Control:
+## Draw the native texture in the slot. Keep oversized legacy fallbacks within the slot with their aspect intact.
+func _place_slot_picture(picture: TextureRect, texture: Texture2D, px: int) -> void:
+	picture.texture = texture
+	var slot_size := Vector2(px, px)
+	var native_size := texture.get_size() if texture != null else slot_size
+	picture.size = native_size.min(slot_size)
+	picture.position = ((slot_size - picture.size) * 0.5).floor()
+
+
+func _slot(texture: Texture2D, px: int, selected: bool = false) -> Control:
 	var slot := Control.new()
 	slot.custom_minimum_size = Vector2(px, px)
 	slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -386,12 +402,12 @@ func _slot(icon: String, px: int, selected: bool = false) -> Control:
 		bg.setup("epic")
 		bg.size = Vector2(px, px)
 	else:
-		bg = HW.tex_rect("rune/slot__inventory__empty", Vector2(px, px))
+		var well_state := "default_64" if px >= 64 else "default"
+		bg = Parts.picture(Kit.tex("hudv3.rune_slot", well_state), Vector2(px, px))
 	slot.add_child(bg)
-	# model renders fill the slot; flat glyphs sit inset like the inventory's
-	var inset: float = 0.08 if icon.begins_with("enemy_") else 0.18
-	var fg := HW.tex_rect(icon, Vector2(px * (1.0 - 2.0 * inset), px * (1.0 - 2.0 * inset)))
-	fg.position = Vector2(px * inset, px * inset)
+	var fg := Parts.picture(null, Vector2.ZERO)
+	fg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_place_slot_picture(fg, texture, px)
 	slot.add_child(fg)
 	return slot
 

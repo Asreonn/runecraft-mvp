@@ -4,10 +4,11 @@ const Enemy := preload("res://scripts/enemy.gd")
 const Batch := preload("res://scripts/vfx/enemy_batch.gd")
 const PlanarShadow := preload("res://scripts/planar_shadow_node.gd")
 const StatusSkin := preload("res://scripts/vfx/status_skin.gd")
+const Fp := preload("res://scripts/world/footprints.gd")
 
 
 func _spawn(g, kind: String):
-	g._spawn(kind, g.camps.camps[0].s)
+	g._spawn(kind, g.camps.camps[0].s, 99, -1, null, -1, true, false, 0)
 	var e = g.enemies.back()
 	e.visible = true
 	e.scale = Vector3.ONE
@@ -26,6 +27,8 @@ func _remove(g, e) -> void:
 
 func run(g, t) -> void:
 	t.context = "enemy_batch"
+	# The planar per-limb path first (models without a pre-rendered footprint); the footprint path is proven below.
+	Fp.disabled = true
 	for kind: String in Enemy.DEFAULT_TYPES:
 		var e = _spawn(g, kind)
 		var group: Batch.Group = e._batch_group
@@ -84,6 +87,7 @@ func run(g, t) -> void:
 		"leaving and reentering the scene tree releases and restores slots")
 
 	var hit = actors[0]
+	var lane_path = hit.path   # kept: the footprint section below runs after every actor is freed
 	hit.flash = 0.12
 	hit.refresh_visual(g.now, 0.02)
 	var flash_model: Node3D = hit.model
@@ -117,9 +121,10 @@ func run(g, t) -> void:
 	var tint_group: Batch.Group = tinted._batch_group
 	var tint_draw := g.vfx._enemy_batch.get_children().filter(func(n):
 		return n is MultiMeshInstance3D and n.multimesh == tint_group.body.instances)[0] as MultiMeshInstance3D
-	var tint := tint_draw.material_override as BaseMaterial3D
-	t.check(tint_group != group and tint_group.body.instances.mesh == group.body.instances.mesh
-		and tint.albedo_color.is_equal_approx(Color("#804020")), "elemental tint splits the batch by material")
+	var tint := tint_draw.multimesh.mesh.surface_get_material(0) as BaseMaterial3D
+	var original := group.body.instances.mesh.surface_get_material(0) as BaseMaterial3D
+	t.check(tint_group != group and tint_group.body.shadows.mesh == group.body.shadows.mesh
+		and tint.albedo_color.is_equal_approx(original.albedo_color * Color("#804020")), "elemental tint splits the batch by material")
 	t.check(g.vfx._enemy_batch.get_children().any(func(n):
 		return n is MultiMeshInstance3D and n.multimesh == tint_group.body.shadows and n.material_override == PlanarShadow.material()), "planar pass uses the live shared shadow material")
 	tinted.free()
@@ -134,4 +139,30 @@ func run(g, t) -> void:
 		_remove(g, e)
 	t.check(group.body.instances.visible_instance_count == 0 and group.body.shadows.visible_instance_count == 0
 		and group.contact.instances.visible_instance_count == 0, "freeing actors releases every slot")
+
+	# Pre-rendered footprints (tools/model_perf, scripts/world/footprints.gd): one quad per enemy, no limb shadows.
+	Fp.disabled = false
+	var fb := Batch.new()
+	g.add_child(fb)
+	var fe := Enemy.new()
+	g.add_child(fe)
+	fe.setup(50002, "normal", 100.0, lane_path, g.spec, 1, 1, fb)
+	fe.visible = true
+	fe.refresh_visual(g.now, 0.0)
+	var fg: Batch.Group = fe._batch_group
+	if t.check(Fp.has(fe._asset) and fg != null and fg.fp_key == fe._asset and fg.footprint != null, "enemy model has a pre-rendered footprint group", fe._asset):
+		t.check(fg.limbs.all(func(l): return l.shadows == null), "footprint replaces every limb planar shadow")
+		t.check(fg.footprint.instances.visible_instance_count == 1 and fg.footprint.instances.use_custom_data
+			and fe._fp_slot.custom.b > 0.0 and fe._fp_slot.custom.a > 0.0, "one footprint quad per enemy carries its atlas rectangle")
+		t.check(absf(fe._fp_slot.pose.origin.y - fe.global_position.y) < 0.05 and absf(fe._fp_slot.pose.basis.y.length()) > 0.0,
+			"footprint lies on the enemy's own ground plane")
+		fe.flash = 0.12
+		fe.refresh_visual(g.now, 0.02)
+		t.check(fe.model != null and fe.model.find_children("PlanarShadow", "", true, false).is_empty() and fe._fp_slot.index >= 0,
+			"node takeover keeps the footprint quad and adds no planar copies")
+		fe.play_death()
+		t.check(fe._fp_slot.index < 0 and fe._fp_node != null and fg.footprint.instances.visible_instance_count == 0,
+			"death moves the footprint from the batch to a node")
+	fe.free()
+	fb.free()
 	t.finish()

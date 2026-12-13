@@ -21,7 +21,9 @@ static func mesh_poses(e) -> Array:
 			poses.append([mi.mesh, mi.global_transform])
 	elif e._batch_group != null:
 		var group = e._batch_group
-		poses.append([group.body.instances.mesh, e.global_transform * e._model_pose * group.part_pose])
+		var frame: Array = group.rig.sample(e._clip, e._clip_time)
+		for i in group.limbs.size():
+			poses.append([group.limbs[i].instances.mesh, e.global_transform * e._model_pose * frame[i]])
 	return poses
 
 
@@ -59,6 +61,7 @@ static func measure(g, t, lang: String) -> void:
 					max_fraction = maxf(max_fraction, intersection.get_area() / minf(boxes[i].get_area(), boxes[j].get_area()))
 		rows.append({"view_scale": candidate, "actors": boxes.size(), "world_aabb_overlap_pairs": overlaps, "max_aabb_overlap_fraction": max_fraction, "projected_height_px_min": min_height, "projected_height_px_max": max_height, "camera_size": g.cam.size, "viewport": str(g.get_viewport().get_visible_rect().size)})
 	for e in g.enemies: set_view(e, Enemy.VIEW_SCALE)
+	t.check(rows[0].projected_height_px_min > 1.0, "every measured actor has emerged from spawn", str(rows[0]))
 	t.check(rows[2].actors >= 36 and rows[2].projected_height_px_min > rows[0].projected_height_px_min, "scale candidate increases measured real-wave body height")
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://tests/artifacts/visual_v1"))
 	var file := FileAccess.open("res://tests/artifacts/visual_v1/scale-%s.json" % lang, FileAccess.WRITE)

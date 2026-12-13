@@ -264,7 +264,7 @@ static func draw_rune_socket(
 	draw_grade_well(ci, well, g, dim, hover_t, false, tint)
 	draw_grade_trim(ci, slot_rect, g, dim, true)
 	# Layer 4: Crisp 3D voxel rune centered cleanly inside the well
-	var side := minf(well.size.x, well.size.y) * (icon_ratio + 0.035 * hover_t)
+	var side := minf(well.size.x, well.size.y) * icon_ratio
 	var bead_bias := -well.size.y * 0.025 if show_beads else 0.0
 	var icon_c := well.get_center() + Vector2(0.0, bead_bias + icon_y_offset - 1.2 * hover_t)
 	var contrast := float(cfg.lift)

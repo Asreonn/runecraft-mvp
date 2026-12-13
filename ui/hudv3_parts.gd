@@ -396,6 +396,11 @@ static func set_title_gap(panel: Control, gap: float) -> void:
 ## The in-panel title (30 Nov: the stone plate read cheap and too big): Eczar 22 in bone — or the tone colour — sitting
 ## in the top channel's gap. 36 px tall, hugging its text.
 const TITLE_H := 36.0
+## Claude round 5, decision 13 (B): ONE common in-frame title geometry — every panel title sits 12 px inside
+## the panel's top edge (no hanging plate crossing the border). `place_title` and the hand-placed banners in
+## structure_decision / relic_reward / run_end all use this inset.
+const TITLE_INSET := 12.0
+const TITLE_CONTENT_TOP := TITLE_INSET + TITLE_H + TITLE_INSET
 
 static func title(text: String, tone := "stone") -> Control:
 	var box := Control.new()
@@ -430,7 +435,7 @@ static func place_title(panel: Control, text: String, tone := "stone") -> Contro
 	var w := t.size.x
 	t.anchor_left = 0.5; t.anchor_right = 0.5; t.anchor_top = 0.0; t.anchor_bottom = 0.0
 	t.offset_left = -roundf(w * 0.5); t.offset_right = t.offset_left + w
-	t.offset_top = -4.0; t.offset_bottom = TITLE_H - 4.0
+	t.offset_top = TITLE_INSET; t.offset_bottom = TITLE_INSET + TITLE_H
 	root.add_child(t)
 	set_title_gap(panel, w + 24.0)
 	return t

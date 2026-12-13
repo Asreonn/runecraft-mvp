@@ -18,7 +18,7 @@ func run(_g, t) -> void:
 		t.check(live.wb.castle_modules.size() == 20, "non-v3 road_net map keeps castle4 modules", str(live.wb.castle_modules.size()))
 		t.check(live.wb.castle_node != null and live.wb.castle_node.get_node_or_null("Idle") != null, "non-v3 castle4 attaches crystal")
 
-	# 2. Run v3 normal and boss strip maps build compact castle5 + castle5_plaza + castle5_crystal.
+	# 2. Run v3 normal and boss strip maps build compact castle5 with its own crystal and a market plaza.
 	for cfg_row in [[1, "normal", 7], [1, "normal", 13], [2, "boss", 19], [2, "boss", 29]]:
 		var idx: int = cfg_row[0]
 		var kind: String = cfg_row[1]
@@ -42,7 +42,14 @@ func run(_g, t) -> void:
 		t.check(live.wb.castle_node != null and live.wb.castle_modules.size() == 1,
 			tag + ": castle5 builds 1 plaza module (not castle4's 20)", str(live.wb.castle_modules.size()))
 		t.check(live.wb.castle_modules[0].name == "castle5_plaza", tag + ": module is castle5_plaza", str(live.wb.castle_modules[0].name))
-		t.check(live.wb.castle_node.get_node_or_null("Idle") != null, tag + ": castle5 attaches floating crystal")
+		var crystal := false
+		for mesh: MeshInstance3D in live.wb.castle_node.find_children("*", "MeshInstance3D", true, false):
+			for surface in mesh.mesh.get_surface_count():
+				var mat := mesh.mesh.surface_get_material(surface) as BaseMaterial3D
+				if mat != null and mat.resource_name == "crystal_cyan" and mat.emission_enabled:
+					crystal = true
+		t.check(crystal and live.wb.castle_node.get_node_or_null("Idle") == null,
+			tag + ": castle5 shows its embedded glowing crystal once")
 
 		# Gate (-X in model space) points along world incoming road direction (gdir.x, 0, -gdir.y) via quarter turn.
 		var want_dir := Vector3(float(gdir.x), 0.0, float(-gdir.y)).normalized()

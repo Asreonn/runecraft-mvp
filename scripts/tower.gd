@@ -31,7 +31,7 @@ const V3_RAFT_BASE_Y := -0.24
 const V3_RAFT_FOAM_Y := -0.12
 const V3_RAFT_DECK_Y := 0.16
 const V3_ROCK_RIDGE_Y := 0.88
-const V3_OLD_FOUNDATION_Y := 0.08
+const V3_OLD_FOUNDATION_Y := 0.0 # Duet ruins have an open centre without a floor slab.
 ## Lighter stone (user, 2026-11-01): every tower colour moves this far toward LIGHT_STONE. The approved tower
 ## model is unchanged; one lighter copy of its mesh (vertex colours) is made once and shared by all towers.
 const LIGHTEN := 0.42
@@ -126,14 +126,14 @@ func _setup_v3_base() -> void:
 		var raft := GLB.instance("props/%s.glb" % base_id)
 		raft.name = "V3RaftBase"
 		raft.set_meta("model_id", base_id)
-		raft.position.y = V3_RAFT_BASE_Y
+		raft.position.y = -0.08 if raft.has_meta("duet_file") else V3_RAFT_BASE_Y
 		add_child(raft)
 		VoxelSnap.node(raft)
-		if collar_id != "":
+		if collar_id != "" and not (base_id == "v3_raft_base" and raft.has_meta("duet_file")):
 			var foam := GLB.instance("props/%s.glb" % collar_id)
 			foam.name = "V3RaftFoam"
 			foam.set_meta("model_id", collar_id)
-			foam.position.y = V3_RAFT_FOAM_Y
+			foam.position.y = -0.08 if foam.has_meta("duet_file") else V3_RAFT_FOAM_Y
 			for mi: MeshInstance3D in foam.find_children("*", "MeshInstance3D", true, false):
 				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(foam)

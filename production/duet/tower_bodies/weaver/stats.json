@@ -1,0 +1,62 @@
+{
+ "id": "weaver",
+ "name": "Weaver / Ba\u011f Dokuyucu",
+ "rarity": "rare",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 1288,
+   "parts": [
+    "anim_spool",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 1586,
+   "parts": [
+    "anim_spool",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1666,
+   "parts": [
+    "anim_spool",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 2112,
+   "parts": [
+    "anim_spool",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 2350,
+   "parts": [
+    "anim_spool",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

@@ -101,43 +101,55 @@ class BatchDTests(unittest.TestCase):
         self.assertEqual((len(artifact_paths), len(ui_paths)), (28, 54))   # 9 Dec: rank, crown (grade marks); faith, gem (meta keeper); HUD v3 added skull, hammer, scales, castle, bars; notices: blocked, spent, gain; mana; 4 Dec: st_blessed, st_marching, st_stopped, st_slowed_fire, skull_badge
         tokens = self.service.registry.tokens.values
 
-        def path_layer(id, params=None):
-            spec = self.compiler.compile(id, params=params)
-            self.assertEqual((spec["size"]["w"], spec["size"]["h"]), (48, 48))
-            layers = [layer for _, layer in layers_at(spec["layers"])]
-            self.assertTrue(all("glow" not in layer for layer in layers), id)
-            return next(layer for layer in layers if layer["type"] == "path")
-
+        # Duet round 10 retained the legacy IDs and added 51 UI glyphs.
+        # The authored v2 geometry is a pair of filled compound paths.
+        extra_ui = set("""
+            book chest clock coin enemy flag heart hourglass key map scroll shop star stone sword tower
+            cl_focus cl_nova cl_sharpshooter cl_siege cl_trapper cl_volley pa_echo pa_harvest pk_tower_any
+            st_bleed st_blind st_burn st_charge st_cold st_lit st_mana_mark st_poison st_shred st_slow st_stun st_wet
+            tw_bell tw_current tw_disruptor tw_executioner tw_harvest tw_hunter tw_marker tw_piercer tw_prism
+            tw_resonance tw_rhythm tw_ricochet tw_sentinel tw_trapper
+        """.split())
         sets = {
             "icon.sigil.ability.": {id for source in ability_paths.values() for id in source},
-            # + Run v3 artifact seals (Claude 2026-12-08): one JSON per seal under icons/sigil/artifact/v3*.json
             "icon.sigil.artifact.": {id.lower() for id in artifact_paths}
                 | {p.stem for p in (ROOT / "tools/asset_factory_2d/icons/sigil/artifact").glob("v3*.json")},
-            "icon.ui.": set(ui_paths),
+            "icon.ui.": set(ui_paths) | extra_ui,
         }
+        self.assertEqual([len(ids) for ids in sets.values()], [70, 71, 105])
         for prefix, names in sets.items():
             self.assertEqual({id.removeprefix(prefix) for id in self.service.registry.sources if id.startswith(prefix)}, names)
         self.assertEqual({a["id"] for rune in abilities.values() for a in rune["abilities"]}, sets["icon.sigil.ability."])
+
+        def check_icon(id, tint, params=None):
+            spec = self.compiler.compile(id, params=params)
+            self.assertEqual((spec["size"]["w"], spec["size"]["h"]), (48, 48), id)
+            layers = [layer for _, layer in layers_at(spec["layers"])]
+            self.assertTrue(all("glow" not in layer for layer in layers), id)
+            paths = [layer for layer in layers if layer["type"] != "group"]
+            self.assertEqual([layer["type"] for layer in paths], ["compound_path"] * 2, id)
+            self.assertEqual([layer.get("opacity", 1) for layer in paths], [1, 0.5], id)
+            source = ROOT / "tools/asset_factory_2d/icons" / (id.removeprefix("icon.").replace(".", "/") + ".json")
+            definition = read_json(source)
+            self.assertEqual(definition["version"], "2.0.0")
+            authored = [layer["d"] for _, layer in layers_at(definition["layers"]) if layer["type"] == "compound_path"]
+            self.assertEqual([layer["d"] for layer in paths], authored, id)
+            for layer in paths:
+                self.assertTrue(layer["d"], id)
+                self.assertEqual(layer["fill"], tokens[tint], id)
+
         for family, source in ability_paths.items():
-            for id, d in source.items():
-                layer = path_layer(ability_sigil(id))
-                self.assertEqual(layer["d"], d)
-                self.assertEqual(layer["stroke_pair"]["inlay"]["color"], tokens[f"color.element.{family}"])
-        for id, entry in artifact_paths.items():
-            layer = path_layer(f"icon.sigil.artifact.{id.lower()}")
-            self.assertEqual(layer["d"], entry["path"])
-            self.assertEqual(layer["stroke_pair"]["inlay"]["color"], tokens["color.gold.200"])
-        for id, d in ui_paths.items():
-            layer = path_layer(f"icon.ui.{id}")
-            self.assertEqual(layer["d"], d)
-            self.assertNotIn("stroke_pair", layer)
-            self.assertEqual(layer["stroke"]["color"], tokens["color.ink.800"])
+            for id in source:
+                check_icon(ability_sigil(id), f"color.element.{family}")
+        for id in sets["icon.sigil.artifact."]:
+            check_icon("icon.sigil.artifact." + id, "batch_c.palette.gold_200")
+        for id in sets["icon.ui."]:
+            check_icon("icon.ui." + id, "batch_c.palette.ink_800")
         artifacts = read_json(ROOT / "data/artifacts_v1.json")["artifacts"]
         self.assertEqual(len(artifacts), 68)
         for entry in artifacts.values():
             id, params = artifact_sigil(entry)
-            layer = path_layer(id, params)
-            self.assertEqual(layer["stroke_pair"]["inlay"]["color"], tokens["color.gold.200"])
+            check_icon(id, "batch_c.palette.gold_200", params)
 
     def test_tower_mask_preserves_unmarked_pixels_and_recovers_from_source(self):
         src = "assets/ui/bodies/hunter_g3.png"

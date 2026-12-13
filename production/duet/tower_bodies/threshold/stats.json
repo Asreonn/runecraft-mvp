@@ -1,0 +1,62 @@
+{
+ "id": "threshold",
+ "name": "Threshold / E\u015fik",
+ "rarity": "epic",
+ "grades": {
+  "1": {
+   "footprint": 30,
+   "tris": 1378,
+   "parts": [
+    "anim_keystone",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "2": {
+   "footprint": 34,
+   "tris": 1536,
+   "parts": [
+    "anim_keystone",
+    "body",
+    "idle"
+   ],
+   "errors": []
+  },
+  "3": {
+   "footprint": 44,
+   "tris": 1920,
+   "parts": [
+    "anim_keystone",
+    "body",
+    "gem",
+    "idle"
+   ],
+   "errors": []
+  },
+  "4": {
+   "footprint": 44,
+   "tris": 2104,
+   "parts": [
+    "anim_keystone",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  },
+  "5": {
+   "footprint": 44,
+   "tris": 2046,
+   "parts": [
+    "anim_keystone",
+    "body",
+    "gem",
+    "halo",
+    "idle"
+   ],
+   "errors": []
+  }
+ }
+}

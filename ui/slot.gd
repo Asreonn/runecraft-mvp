@@ -305,6 +305,7 @@ func _get_drag_data(_p: Vector2) -> Variant:
 	prev.scale = Vector2.ONE * game.hud.ui_scale_factor
 	prev.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var holder := Control.new()
+	holder.name = "DragPreviewArt"
 	holder.set_script(load("res://ui/drag_preview.gd"))
 	holder.game = game
 	holder.node = node

@@ -118,7 +118,7 @@ func apply(e, kinds: Array, el_of: Callable, bounds: Vector2, now: float = NAN) 
 		if e.get("model") != null and is_instance_valid(e.model):
 			var local_xf: Transform3D = _local_to_model(mi, e.model)
 			var base_sc: Vector3 = e.get("_model_base_scale") if e.get("_model_base_scale") is Vector3 else e.model.scale
-			rest_y = local_xf.origin.y * base_sc.y
+			rest_y = float(mi.get_meta("rest_y", local_xf.origin.y)) * base_sc.y
 		# The exact payload is often unchanged for the entire status lifetime.
 		# Keep evaluating rest transforms; only redundant RenderingServer writes are skipped.
 		var values: Array = [mat, mode, a, b, height, rest_y - bounds.x, float(int(e.eid) % 17) * 0.13]

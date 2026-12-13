@@ -18,6 +18,7 @@ func run(g, t) -> void:
 	t.check(menu.position.x - shop_tab.get_global_rect().end.x >= 8.0 and band.encloses(shop_tab.get_global_rect()) and band.encloses(menu), "last tab key ends before the menu key, inside the band", str(shop_tab.get_global_rect()))
 	t.check(is_equal_approx(craft_tab.size.x, shop_tab.size.x), "tabs share the width equally")
 	t.check(craft_tab.get_node("HotkeyBadge").position.x + 20.0 <= craft_tab.size.x, "hotkey badge stays inside its tab")
+	t.check(absf(band.end.x - menu.end.x - 16.0) <= 1.0 and absf(menu.position.y - band.position.y - 16.0) <= 1.0, "menu key sits 16 px inside the band like the tabs")
 
 	t.context = "al/merchant"
 	var mp = hud.merchant_panel
@@ -76,4 +77,33 @@ func run(g, t) -> void:
 	# Rün Dili kiti (Argon, 20 Kas)
 	var beads: TextureRect = rune_card.visual.find_child("GradeBeads", true, false)
 	t.check(beads != null and beads.texture == preload("res://ui/style_v8.gd").tex("rune/card__grade-beads__g1"), "shop rune shows its Rün Dili grade beads")
+	t.check(beads != null and beads.size.aspect() == beads.texture.get_size().aspect(), "shop grade strip preserves the published aspect")
+	# Duet rounds 13–14: 92 px slot frame and Roman numeral tab around the 72 px body.
+	var kit := preload("res://ui/f2d.gd")
+	var well: TextureRect = hud.card_ui._well
+	var body: TextureRect = hud.card_ui._body
+	var grade_tab: Control = hud.card_ui._grade_tab
+	t.check(well.get_rect() == Rect2(8, 8, 92, 92) and body.get_rect() == well.get_rect().grow(-10.0), "tower frame keeps the 72px body centred in its 92px seat")
+	t.check(grade_tab.get_rect() == Rect2(6, 8, 92, 92) and grade_tab.mouse_filter == Control.MOUSE_FILTER_IGNORE
+		and hud.sock_slot.get_rect() == Rect2(71, 62, 40, 40), "portrait grade tab and interactive socket use Duet's offsets")
+	var tower = t.build(g)
+	if not t.check(tower != null, "portrait test tower built"):
+		t.finish()
+		return
+	tower.body_id = "sentinel"
+	for grade in [5, 4, 3, 2, 1]:
+		var state := "g%d_92" % grade
+		var texture := kit.tex("hudv3.tower_slot", state)
+		tower.body_grade = grade
+		hud.card_ui.refresh(tower)
+		t.check(texture != null and well.texture == texture and texture.get_size() == well.size,
+			"tower portrait uses native hudv3.tower_slot/%s" % state)
+		var body_tex := kit.tex("portrait.body72", "sentinel_g%d" % grade)
+		t.check(body_tex != null and body.texture == body_tex and body_tex.get_size() == body.size
+			and grade_tab.grade == grade, "tower portrait body and numeral follow grade %d" % grade)
+	tower.body_id = ""
+	hud.card_ui.refresh(tower)
+	var default_frame := kit.tex("hudv3.tower_slot", "default_92")
+	t.check(default_frame != null and well.texture == default_frame and default_frame.get_size() == well.size
+		and grade_tab.grade == 0, "legacy tower restores the native ungraded frame and clears the numeral")
 	t.finish()

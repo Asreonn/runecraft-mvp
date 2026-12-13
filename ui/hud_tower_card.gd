@@ -15,8 +15,7 @@ const Tokens := preload("res://ui/tokens.gd")
 const V3 := preload("res://ui/hudv3_parts.gd")
 const RuneIcon := preload("res://ui/rune_icon.gd")
 
-## HUD v3 (user 30 Nov: "too big for a small detail panel; the proportions are good"): the same card laid out natively
-## at 340×256 (was 420×316) — granite body, 76 px portrait well, 72 px body render, all art 1:1.
+## HUD v3 tower card with a native 92 px portrait frame and a centred 72 px body render.
 const CARD_W := 360.0     # 30 Nov round 3: airier (user: "too cramped — open it up without growing it much")
 const CARD_H := 282.0
 

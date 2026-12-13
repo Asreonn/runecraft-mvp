@@ -28,7 +28,7 @@ func _initialize() -> void:
 func _ui_run() -> void:
 	var g = await fresh_game()
 	if g == null:
-		_done()
+		await _done()
 		return
 	if str(g.settings.get("lang", "en")) != lang:
 		# relaunch-free language switch for the test: rebuild the HUD with the other locale
@@ -61,7 +61,7 @@ func _ui_run() -> void:
 	await preload("res://tests/fixtures/visual_scenarios.gd").decisions(g, self, _shot)
 	await preload("res://tests/fixtures/visual_scenarios.gd").settings(g, self, _shot)
 	await _meta_checks(g)
-	_done()
+	await _done()
 
 
 ## F5 (2026-11-20): run-end panel and the main menu (account + Grace pages) fit every viewport, no overflow, EN/TR.
@@ -94,16 +94,63 @@ func _meta_checks(g) -> void:
 			check(_inside(menu.account_panel.get_global_rect(), screen), "main menu %s page inside viewport" % page, str(menu.account_panel.get_global_rect()))
 			var over: Array = _overflow(menu.account_panel)
 			check(over.is_empty(), "main menu %s page content inside its panel" % page, str(over))
+			# Decisions 12+13: the account title is the common in-frame title — inside the frame, 12 px clear.
+			var account_title: Control = menu._account_lintel.get_child(0)
+			check(menu._account_frame.get_global_rect().encloses(account_title.get_global_rect()), "account title inside its frame (no hanging plate)", str(account_title.get_global_rect()))
+			check(account_title.get_global_rect().position.y - menu._account_frame.get_global_rect().position.y >= 11.5, "account title has 12px in-frame clearance", str(account_title.get_global_rect().position.y - menu._account_frame.get_global_rect().position.y))
 		else:
 			# ST3: one composition (Specialization up, Grace down); both nav pages open the same view on their half
 			var tv = menu._spec_view
 			check(tv != null and tv.visible and _inside(tv.web_canvas.get_global_rect(), screen), "%s: tree view canvas inside viewport" % page, str(tv.web_canvas.get_global_rect() if tv != null else ""))
-			tv._select("g:G00" if page == "grace" else "s:S00")
+			var sel_key := "g:GR_poison" if page == "grace" else "s:SD2"
+			tv.set_zoom(1.4, tv.web_canvas.size * 0.5)
+			check(is_equal_approx(tv.zoom, 1.4), "%s: tree zoom responds interactively" % page)
+			# Put a real node under the card so selecting it must exercise the pan.
+			var target := Vector2(tv.web_canvas.size.x - tv.CARD_W * 0.5 - 16.0, 90.0)
+			tv.pan += target - tv._stone_rect(sel_key).get_center()
+			tv._select(sel_key)
+			await process_frame
 			await process_frame
 			check(_inside(tv._card.get_global_rect(), screen), "%s: selected node card inside viewport" % page, str(tv._card.get_global_rect()))
-			tv.set_zoom(1.4, tv.web_canvas.size * 0.5)
-			await process_frame
-			check(is_equal_approx(tv.zoom, 1.4), "%s: tree zoom responds interactively" % page)
+			# Measure clipped stone bounds (decision 11B: selection pans clear of the card).
+			var card_rect: Rect2 = tv._card.get_global_rect()
+			var canvas_rect: Rect2 = tv.web_canvas.get_global_rect()
+			var canvas_transform: Transform2D = tv.web_canvas.get_global_transform()
+			# Hidden stones (suppressed under the card per decision 23, or off-canvas) are logged
+			# separately from visible overlaps: a stone the view suppresses is not an overlap.
+			var hidden_under_card := 0
+			var hidden_off_canvas := 0
+			var visible_overlap := 0
+			var card_local: Rect2 = tv._card_canvas_rect()
+			for key: String in tv._pos:
+				if key == "g:G00":
+					continue # The shared tree canvas leaves this root undrawn.
+				var center: Vector2 = tv._to_screen(tv._pos[key])
+				var radius: float = float(tv._radius(key))
+				var offset := Vector2.ONE * radius
+				var node_rect: Rect2 = canvas_transform * Rect2(center - offset, offset * 2.0)
+				var hit := node_rect.intersection(canvas_rect).intersection(card_rect)
+				if hit.has_area():
+					if tv._stone_under_card(key, center, radius, card_local):
+						hidden_under_card += 1
+						print("TREE_CARD_HIDDEN node=", key, " intersection=", hit, " card=", card_rect, " node_rect=", node_rect, " viewport=", screen.size)
+					else:
+						visible_overlap += 1
+						print("TREE_CARD_VISIBLE_OVERLAP node=", key, " intersection=", hit, " card=", card_rect, " node_rect=", node_rect, " viewport=", screen.size)
+				elif center.x < -60.0 or center.y < -60.0 or center.x > tv.web_canvas.size.x + 60.0 or center.y > tv.web_canvas.size.y + 60.0:
+					hidden_off_canvas += 1 # _stone() skips stones beyond this margin; they are panned to, not overlaps
+			print("TREE_CARD_SUMMARY selected=", sel_key, " hidden_under_card=", hidden_under_card, " hidden_off_canvas=", hidden_off_canvas, " visible_overlaps=", visible_overlap, " card=", card_rect, " viewport=", screen.size)
+			check(visible_overlap == 0, "%s: no visible stone overlaps the details card (hidden stones counted separately)" % page)
+			# Decision 11 (B): selection pans the tree so the selected node and its neighbours clear the card.
+			var focus_keys: Array = [sel_key]
+			focus_keys.append_array(tv._neighbours(sel_key))
+			var focus_clear := true
+			for fk in focus_keys:
+				var frect: Rect2 = canvas_transform * tv._stone_rect(fk)
+				if card_rect.intersects(frect) or not canvas_rect.grow(0.1).encloses(frect):
+					focus_clear = false
+					print("TREE_CARD_FOCUS node=", str(fk), " rect=", frect, " card=", card_rect)
+			check(focus_clear, "%s: selected node and neighbours stay visible beside the details card" % page)
 		await _shot("meta_menu_" + page)
 	menu.queue_free()
 	Menu.autostart = true
@@ -112,6 +159,12 @@ func _meta_checks(g) -> void:
 
 
 func _done() -> void:
+	# Release the test world and mesh prototypes before renderer shutdown, as the headless runner does.
+	if is_instance_valid(scene):
+		root.remove_child(scene)
+		scene.free()
+	await process_frame
+	preload("res://scripts/glb.gd").clear_cache()
 	print("%d/%d checks passed" % [passed, checks])
 	for f in failures:
 		print(f)
@@ -154,6 +207,11 @@ func _shot(name: String) -> void:
 # ------------------------------------------------------------------ synthetic mouse
 
 func _move(design: Vector2, held := false) -> void:
+	_push_motion(design, held)
+	await process_frame
+
+
+func _push_motion(design: Vector2, held := false) -> void:
 	var p := design * _scale                 # design point -> viewport pixels (AU5)
 	root.warp_mouse(p)                      # Godot reads the drop position from the real pointer (viewport coords)
 	var e := InputEventMouseMotion.new()
@@ -164,7 +222,6 @@ func _move(design: Vector2, held := false) -> void:
 	e.velocity = e.relative * 60.0
 	_last = p
 	root.push_input(e, true)
-	await process_frame
 
 
 func _button(design: Vector2, idx: int, pressed: bool, dbl := false) -> void:
@@ -298,15 +355,29 @@ func _layout_checks(g, vp: Vector2) -> void:
 	check(hud.card_ui.rarity_label.is_visible_in_tree(), "tower card displays colored rarity label (summary_r8_1)")
 	var ovc := _overflow(hud.tower_card)
 	check(ovc.is_empty(), "tower card: nothing overflows", str(ovc.slice(0, 3)))
+	await _shot("craft_pip_nested")   # deep _deep() base: nested graft pips settled on their parent rims
 	await _shot("v8_craft")
 	# tooltip near every corner of the panel / screen: always fully on screen
 	var big := _deep()
+	var medallion: Control = hud.status.wave_medal_ref
 	for s in [hud.inv_slots[0], hud.inv_slots[23], hud.sock_slot, hud.table.base_slot]:
 		hud.show_tip(hud.tip_for(big), s)
 		await process_frame
 		check(_inside(hud.tip.get_global_rect(), screen), "tooltip on screen for %s" % s.kind, str(hud.tip.get_global_rect()))
 		check(not hud.tip.get_global_rect().intersects(s.get_global_rect().grow(-2)), "tooltip does not cover its own slot (%s)" % s.kind)
+		check(not hud.tip.get_global_rect().intersects(hud.start_btn.get_global_rect()), "long tooltip clears the Start Wave button (%s)" % s.kind, str(hud.tip.get_global_rect()))
+		check(not hud.tip.get_global_rect().intersects(medallion.get_global_rect()), "long tooltip clears the wave medallion (%s)" % s.kind, str(hud.tip.get_global_rect()))
+	var tip_text: RichTextLabel = hud.tip_text
+	var tip_scroll := tip_text.get_v_scroll_bar()
+	check(tip_text.get_line_count() > 1 and is_equal_approx(tip_scroll.value, tip_scroll.min_value),
+		"long tooltip starts at the top", str(tip_scroll.value))
 	await _shot("tooltip")
+	tip_text.scroll_to_line(tip_text.get_line_count() - 1)
+	await process_frame
+	var tip_bottom := maxf(tip_scroll.min_value, tip_scroll.max_value - tip_scroll.page)
+	check(is_equal_approx(tip_scroll.value, tip_bottom) and tip_scroll.self_modulate.a == 0.0,
+		"tooltip reaches the bottom with a hidden scrollbar", str([tip_scroll.value, tip_bottom]))
+	await _shot("tooltip_end")
 	hud.hide_tip(hud.tip_owner)
 	# shop and menu pages fit too (long localized strings)
 	for tab in ["shop", "menu"]:
@@ -320,6 +391,29 @@ func _layout_checks(g, vp: Vector2) -> void:
 			check(hud.armory_slots.size() == g.ARMORY_SIZE and hud.armory_slots.all(func(slot): return hud.pages.craft.is_ancestor_of(slot)), "Craft owns every shared armory slot")
 			var products: Array = hud.tower_shop_slots.values() + hud.merchant_panel.pack_cards() + hud.shop_slots.values()
 			check(products.all(func(product): return product.is_visible_in_tree() and hud.right_panel.get_global_rect().encloses(product.get_global_rect())), "all castle merchant cards fit unscrolled panel")
+			# Legacy castle with a second discovered merchant: the stall switcher must be visible in the capture.
+			var castle_cell: Vector2i = g.map.castle
+			g.merchants.traveling["ui_castle_switch"] = {"id": "ui_castle_switch", "cell": [castle_cell.x, castle_cell.y], "discovered_wave": 0, "expires_wave": 999, "offers": g.merchants.castle.offers.duplicate(true)}
+			hud.open_merchant("castle")
+			await _wait(0.35)
+			var switcher: Control = hud.merchant_panel.find_child("StallSwitcher", true, false)
+			check(switcher != null and switcher.is_visible_in_tree(), "legacy castle shows the stall switcher with a second merchant")
+			if switcher != null:
+				var inner: Rect2 = hud.right_panel.get_global_rect().grow(-12.0)
+				var controls := switcher.find_children("*", "Button", true, false)
+				check(controls.size() == 2 and controls.all(func(button): return inner.encloses(button.get_global_rect())), "castle switcher buttons clear the panel rim by 12 px")
+				products = hud.tower_shop_slots.values() + hud.merchant_panel.pack_cards() + hud.shop_slots.values()
+				var bad_products: Array[Rect2] = []
+				var switcher_rect := switcher.get_global_rect()
+				for product: Control in products:
+					var rect := product.get_global_rect()
+					if not product.is_visible_in_tree() or not product.size.is_equal_approx(Vector2(98, 134)) or not inner.encloses(rect) or switcher_rect.intersects(rect):
+						bad_products.append(rect)
+				check(not products.is_empty() and bad_products.is_empty(), "98x134 castle products clear the panel rim and switcher", str(bad_products))
+			await _shot("castle_switcher")
+			g.merchants.traveling.erase("ui_castle_switch")
+			hud.open_merchant("castle")
+			await _wait(0.2)
 		await _shot(tab)
 	hud.close_menu()
 	hud.select_tab("craft", false)
@@ -367,6 +461,7 @@ func _drag_checks(g) -> void:
 	check(ab_freeze != null and ab_locked != null, "Ice G3 shows open and locked ability sockets")
 	if ab_freeze == null or ab_locked == null:
 		return
+	await _shot("craft_pip_open")   # settled: open + locked root pips, no graft yet
 	await _drag(_c(hud.inv_slots[1]), _c(ab_freeze))
 	check(hud.table.picker.visible and g.inventory[1] != null, "drag donor opens the choice ring without consuming donor")
 	var ring_rect: Rect2 = hud.table.picker.get_global_rect()
@@ -389,10 +484,14 @@ func _drag_checks(g) -> void:
 	await _wait(0.1)
 	check(g.craft.pending.get("freeze", []).size() == 1 and g.inventory[1] == null and not picker.visible, "clicking an ability on the ring grafts it")
 	await _wait(0.1)
+	await _shot("craft_pip_filled")   # settled: filled graft socket + arc, locked pip still locked
 	for a in hud.table.ab_slots:                       # the table rebuilt its sockets after the drop
 		if a.locked:
 			ab_locked = a.slot
 			break
+	await _move(_c(ab_locked))
+	await _wait(0.2)
+	await _shot("craft_pip_locked")
 	# a drop on a locked socket changes nothing, and the socket shows the invalid state while hovered
 	var before := var_to_str([g.inventory, g.craft])
 	await _move(_c(hud.inv_slots[2]))
@@ -402,6 +501,8 @@ func _drag_checks(g) -> void:
 	await _wait(0.15)
 	await _move(_c(ab_locked), true)
 	check(ab_locked.bad_t > 0.05, "locked socket shows the red 'cannot drop' state under a drag", str(ab_locked.bad_t))
+	var preview := root.find_child("DragPreviewArt", true, false) as Control
+	check(preview != null and preview.scale.is_equal_approx(Vector2.ONE), "drag preview art stays at unit scale")
 	await _shot("drag_locked")
 	await _button(_c(ab_locked), MOUSE_BUTTON_LEFT, false)
 	await process_frame
@@ -442,6 +543,7 @@ func _drag_checks(g) -> void:
 	var tp: Vector2 = _w(g.cam.unproject_position(t.global_position + Vector3(0, 0.3, 0)))
 	await _drag(_c(hud.inv_slots[6]), tp)
 	await _wait(0.2)
+	check(hud.drag_hint_panel == null or not hud.drag_hint_panel.is_visible_in_tree(), "tower drop clears the drag hint before the pointer moves")
 	# the rune is hidden by design while the body is still being built (voxel build, ~1.5 s): this check is about the
 	# drop preview, so let the build finish first (quality pass 2026-11-27: the build grew 1.45 → 1.5 s)
 	var guard := 0
@@ -465,6 +567,30 @@ func _drag_checks(g) -> void:
 	var screen: Rect2 = hud.ui_rect()
 	for button in [hud.card_ui.remove_btn, hud.card_ui.sell_btn]:
 		check(hud.tower_card.get_global_rect().encloses(button.get_global_rect()) and screen.encloses(button.get_global_rect()), "tower actions inside the tower card and the viewport")
+	# Portrait captures at the grade extremes of Duet's 92 px graded frame.
+	# Park the simulated pointer off the tower first, so no hover/swap drag hint sits in the captures.
+	await _move(Vector2(40, 600))
+	var previous_body: String = t.body_id
+	var previous_grade: int = t.body_grade
+	for p_grade in [1, 5]:
+		t.body_id = "sentinel"
+		t.body_grade = p_grade
+		hud.card_ui.refresh(t)
+		await process_frame
+		check(hud.drag_hint_panel == null or not hud.drag_hint_panel.is_visible_in_tree(), "g%d portrait capture has no drag hint" % p_grade)
+		var frame: TextureRect = hud.card_ui._well
+		var frame_tex := preload("res://ui/f2d.gd").tex("hudv3.tower_slot", "g%d_92" % p_grade)
+		check(frame_tex != null and frame.texture == frame_tex and frame_tex.get_size() == Vector2(92, 92)
+			and frame.get_rect() == Rect2(8, 8, 92, 92) and hud.card_ui._grade_tab.grade == p_grade,
+			"g%d portrait shows its native 92px frame and corresponding numeral" % p_grade)
+		var body: TextureRect = hud.card_ui._body
+		var body_tex := preload("res://ui/f2d.gd").tex("portrait.body72", "sentinel_g%d" % p_grade)
+		check(body_tex != null and body.texture == body_tex and body_tex.get_size() == Vector2(72, 72)
+			and body.size.is_equal_approx(body_tex.get_size()), "portrait body render loads at native 72px for g%d" % p_grade)
+		await _shot("portrait_g%d" % p_grade)
+	t.body_id = previous_body
+	t.body_grade = previous_grade
+	hud.card_ui.refresh(t)
 	await _shot("tower_card_world")
 	await _click(Vector2(_w(g.cam.unproject_position(t.global_position + Vector3(6, 0, 6)))))
 	await _wait(0.1)
@@ -504,6 +630,13 @@ func _inspector_checks(g, vp: Vector2) -> void:
 	check(ins.visible and is_same(ins.node, g.inventory[6]), "right-click opens the inspector on that rune")
 	check(not hud.tip.visible, "the tooltip is hidden while the inspector is open")
 	check(_inside(ins.panel.get_global_rect(), screen), "inspector panel on screen", str(ins.panel.get_global_rect()))
+	var inspector_rect: Rect2 = ins.panel.get_global_rect()
+	var craft_rect: Rect2 = hud.right_panel.get_global_rect()
+	var gap := craft_rect.position.x - inspector_rect.end.x
+	if gap < 11.5:
+		print("INSPECTOR_OVER_CRAFT gap=", gap, " intersection=", inspector_rect.intersection(craft_rect), " inspector=", inspector_rect, " craft=", craft_rect, " viewport=", vp)
+	check(gap >= 11.5, "inspector fits beside the Craft panel with a 12px gap", str(gap))
+	check(hud.right_panel.visible, "Craft panel stays visible while the inspector is open")
 	check(ins.tree.overlaps() == 0, "inspector tree: no overlapping nodes", str(ins.tree.overlaps()))
 	check(ins.tree.out_of_bounds() == 0, "inspector tree: nodes inside its area", str(ins.tree.out_of_bounds()))
 	var deep_count := 0
@@ -796,8 +929,13 @@ func _merchant_checks(g, vp: Vector2) -> void:
 		if i + 1 < int(counts.kept):
 			check(stage.visible and not g.merchants.pending.is_empty(), "pack stays open until every kept option is chosen")
 	await _wait(0.15)
-	check(not stage.visible and g.merchants.pending.is_empty(), "last card click resolves the paid pack immediately")
-	check(g.armory.count(null) == free_before - int(counts.kept), "chosen options reach armory without a confirm click")
+	# user 9 Dec 2026: a click only chooses (or un-chooses); the gold Keep button takes the picks.
+	check(stage.visible and not g.merchants.pending.is_empty() and stage.selected.size() == int(counts.kept) and g.armory.count(null) == free_before, "last card pick does not resolve by itself")
+	check(stage.keep_button.visible and not stage.keep_button.disabled, "Keep button is live once every kept pick is chosen")
+	await _click(_c(stage.keep_button))
+	await _wait(0.15)
+	check(not stage.visible and g.merchants.pending.is_empty(), "Keep click resolves the paid pack")
+	check(g.armory.count(null) == free_before - int(counts.kept), "chosen options reach armory on Keep")
 	await _key(KEY_ESCAPE)
 	await _wait(0.35)
 	check(not panel.is_open, "Esc closes merchant after pack")
@@ -810,8 +948,21 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	g.changed.emit()
 	await _wait(0.1)
 	await _key(KEY_ESCAPE)
-	check(stage.visible and stage.discard_question.visible and not g.merchants.pending.is_empty(), "Esc asks before keeping nothing from paid pack")
-	stage._discard()
+	# user 10 Dec 2026 (center-screen exclusivity): Esc cannot close an open paid pack from outside;
+	# the panel's own close flow asks before anything is kept/dropped.
+	check(stage.visible and not stage.discard_question.visible and not g.merchants.pending.is_empty(), "Esc leaves an unresolved paid pack untouched")
+	await _click(_c(stage._frame.get_meta("v3_close_btn")))
+	check(stage.visible and stage.discard_question.visible and not g.merchants.pending.is_empty(), "pack close asks before keeping nothing from paid pack")
+	var discard_btn: Button = null
+	for b in stage.discard_question.find_children("*", "Button", true, false):
+		if (b as Button).text == preload("res://ui/i18n.gd").t("pack_discard"):
+			discard_btn = b
+			break
+	check(discard_btn != null, "discard question offers a real discard button")
+	if discard_btn != null:
+		await _click(_c(discard_btn))
+		await _wait(0.35)
+	check(not stage.visible and g.merchants.pending.is_empty(), "discard through real input resolves the paid pack keeping nothing")
 	hud.close_merchant()
 	await _wait(0.35)
 
@@ -934,6 +1085,38 @@ func _craft_qol_checks(g) -> void:
 	await _wait(0.15)
 
 
+func _tempo_rail_checks(g) -> void:
+	var hud = g.hud
+	# Tempo rail (four stops + gem): stops never overlap, the knob rides the active stop, all inside the wave band.
+	var features: Dictionary = g.unlocks.features.duplicate()
+	var previous_speed: float = g.speed
+	g.unlocks.features["speed5"] = true
+	g.set_speed(5.0)
+	hud.status.update_speed()
+	await process_frame
+	var rail: Control = hud.status.speed_track
+	check(rail != null and rail.is_visible_in_tree(), "tempo rail is laid out on the wave band")
+	if rail != null:
+		var stops: Array = rail.get_children().filter(func(n): return n is Button and n.is_visible_in_tree())
+		var stops_clear := true
+		for i in stops.size():
+			for j in range(i + 1, stops.size()):
+				stops_clear = stops_clear and not (stops[i] as Control).get_global_rect().intersects((stops[j] as Control).get_global_rect())
+		check(stops_clear and stops.size() == 4, "all four tempo rail stops are visible and do not overlap")
+		var knob: Control = rail.get_node_or_null("Knob")
+		var active_stop: Control = null
+		for s in stops:
+			if bool((s as Control).get_meta("hudv3_active", false)):
+				active_stop = s
+		check(knob != null and active_stop == hud.ctrl_btns[3] and knob.get_global_rect().get_center().distance_to(active_stop.get_global_rect().get_center()) <= 2.0, "tempo gem sits on the active 5x stop", str(knob.get_global_rect() if knob != null else Rect2()))
+		var rail_rect := rail.get_global_rect()
+		check(hud.status.wave_plaque.get_global_rect().encloses(rail_rect) and not rail_rect.intersects(hud.status.wave_medal_ref.get_global_rect()), "tempo rail stays inside the wave band and clear of the medallion", str(rail_rect))
+	await _shot("tempo_rail")
+	g.unlocks.features = features
+	g.set_speed(previous_speed)
+	hud.status.update_speed()
+
+
 # Run by the existing five-viewport GPU matrix. Real pointer + RichTextLabel metadata hit testing.
 func _tips_v2_checks(g, vp: Vector2) -> void:
 	var hud = g.hud
@@ -950,6 +1133,7 @@ func _tips_v2_checks(g, vp: Vector2) -> void:
 		check(hud.next_mix.visible and hud.next_mix.get_child_count() in [1, 2, 3] and screen.encloses(mix)
 			and not mix.intersects(hud.right_panel.get_global_rect()) and not mix.intersects(button_rect)
 			and not mix.intersects(hud.start_btn.get_global_rect()), "next wave preview under the start button", str([hud.next_mix.get_child_count(), mix]))
+	await _tempo_rail_checks(g)
 	g.paused = false
 	await _click(_c(hud.menu_button))
 	await _wait(0.1)
@@ -1013,6 +1197,8 @@ func _hover_keyword(label: RichTextLabel, expected: int, keyword: String) -> voi
 	var r := label.get_global_rect()
 	for y in range(4, mini(160, int(r.size.y)), 4):
 		for x in range(4, mini(240, int(r.size.x)), 5):
-			await _move(r.position + Vector2(x, y))
+			_push_motion(r.position + Vector2(x, y))
 			if game.hud.tips.nested.size() >= expected and game.hud.tips.nested[expected - 1].get_meta("keyword") == keyword:
+				await process_frame
 				return
+		await process_frame

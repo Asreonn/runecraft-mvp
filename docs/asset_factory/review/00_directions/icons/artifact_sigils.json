@@ -1,0 +1,113 @@
+{
+ "C01": {
+  "name": "Journey Pouch",
+  "path": "M-6 -4 H6 L8 6 Q0 10 -8 6 Z M-4 -4 L-2 -8 H2 L4 -4 M-3 -6 H3"
+ },
+ "C02": {
+  "name": "Trader's Seal",
+  "path": "M0 -8 L3 -6 L7 -6 L6 -2 L8 1 L5 4 L5 8 L1 7 L-2 9 L-4 6 L-8 5 L-6 1 L-8 -3 L-4 -5 Z M-2 -1 H2 M0 -3 V2"
+ },
+ "C03": {
+  "name": "Aftershock Hammer",
+  "path": "M-7 -8 H4 V-2 H-7 Z M-2 -2 V9 M6 -6 L9 -7 M6 -3 L9 -2"
+ },
+ "C04": {
+  "name": "Cracked Chalice",
+  "path": "M-6 -8 H6 Q6 -1 0 1 Q-6 -1 -6 -8 Z M0 1 V7 M-4 8 H4 M1 -8 L-1 -5 L1 -3"
+ },
+ "R01": {
+  "name": "Rune Balance",
+  "path": "M0 -8 V8 M-8 -4 H8 M-8 -4 L-10 2 H-6 Z M8 -4 L6 2 H10 Z M-4 8 H4"
+ },
+ "R02": {
+  "name": "Long Breath",
+  "path": "M-6 -8 H6 L0 0 L6 8 H-6 L0 0 Z"
+ },
+ "R03": {
+  "name": "Path Carver",
+  "path": "M-9 7 L-3 3 L3 5 L9 1 M2 -9 L6 -5 L-1 2 L-3 0 Z"
+ },
+ "R04": {
+  "name": "Lasting Trace",
+  "path": "M-8 6 L-5 3 M-2 2 L1 -1 M4 -2 L7 -5 M-9 9 H9"
+ },
+ "R05": {
+  "name": "Wandering Caster",
+  "path": "M-6 9 L2 -3 M2 -5 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M6 -9 V-7 M8 -8 H6"
+ },
+ "R06": {
+  "name": "Second Breath",
+  "path": "M0 8 L-7 1 C-10 -3 -6 -8 -2 -6 L0 -4 L2 -6 C6 -8 10 -3 7 1 Z M0 -2 V4 M-3 1 H3"
+ },
+ "R07": {
+  "name": "Shared Target",
+  "path": "M-7 0 A7 7 0 1 0 7 0 A7 7 0 1 0 -7 0 M0 -3 V3 M-3 0 H3 M-9 -9 L-5 -5 M9 -9 L5 -5"
+ },
+ "R08": {
+  "name": "Sacred Bargain",
+  "path": "M-9 -4 L-4 -7 L0 4 L-5 7 Z M-1 -8 H5 V7 H-1 Z M6 -6 L9 -4 L7 7"
+ },
+ "E01": {
+  "name": "Legacy of Death",
+  "path": "M-7 -1 C-7 -8 7 -8 7 -1 V4 H3 V8 H-3 V4 H-7 Z M-3 -1 H-2 M2 -1 H3"
+ },
+ "E02": {
+  "name": "Echo Seed",
+  "path": "M0 -6 C4 -2 4 4 0 7 C-4 4 -4 -2 0 -6 Z M-8 -4 Q-10 1 -7 6 M8 -4 Q10 1 7 6"
+ },
+ "E03": {
+  "name": "Memory of the Path",
+  "path": "M-9 3 L-3 -1 L3 1 L9 -3 M-9 9 L-3 5 L3 7 L9 3"
+ },
+ "E04": {
+  "name": "Scales of Reward",
+  "path": "M-9 6 V-5 L-4 0 L0 -7 L4 0 L9 -5 V6 Z"
+ },
+ "E05": {
+  "name": "Last Spark",
+  "path": "M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2 Z"
+ },
+ "L01": {
+  "name": "Venomous Winter",
+  "path": "M-3 -9 L1 -3 C1 0 -1 2 -3 2 C-5 2 -7 0 -7 -3 Z M5 1 V9 M1 3 L9 7 M9 3 L1 7"
+ },
+ "L02": {
+  "name": "Absolute Winter",
+  "path": "M0 -9 V9 M-8 -4.5 L8 4.5 M8 -4.5 L-8 4.5 M-2 -7 L0 -5 L2 -7 M-2 7 L0 5 L2 7"
+ },
+ "L03": {
+  "name": "Broken Legion",
+  "path": "M-1 -9 L-7 -5 V2 C-7 6 -4 8 -1 9 Z M2 -9 L8 -5 V2 C8 6 5 8 2 9 L4 2 L1 -2 Z"
+ },
+ "L04": {
+  "name": "Shared Fate",
+  "path": "M-8 -2 A4 4 0 1 0 0 -2 A4 4 0 1 0 -8 -2 M0 2 A4 4 0 1 0 8 2 A4 4 0 1 0 0 2"
+ },
+ "L05": {
+  "name": "Garden of Death",
+  "path": "M0 9 V1 M0 1 C-6 1 -6 -7 0 -7 C6 -7 6 1 0 1 Z M-6 6 Q-3 3 0 5 M-2 -3 H-1 M1 -3 H2"
+ },
+ "S01": {
+  "name": "Spacious Satchel",
+  "path": "M-7 -3 H7 V8 H-7 Z M-4 -3 V-6 H4 V-3 M0 0 V5 M-2.5 2.5 H2.5"
+ },
+ "S02": {
+  "name": "Charm Bag",
+  "path": "M-7 -3 H7 L6 8 H-6 Z M-3 -3 L0 -8 L3 -3 M0 0 L2.5 2.5 L0 5 L-2.5 2.5 Z"
+ },
+ "S03": {
+  "name": "Seal Breaker",
+  "path": "M-6 -1 H6 V8 H-6 Z M-4 -1 V-5 L-2 -8 H2 L4 -5 M5 -7 L8 -9"
+ },
+ "S04": {
+  "name": "Sturdy Wall",
+  "path": "M-9 -6 H9 V8 H-9 Z M-9 -1 H9 M-9 4 H9 M-3 -6 V-1 M4 -6 V-1 M0 -1 V4 M-5 4 V8 M5 4 V8"
+ },
+ "S05": {
+  "name": "Mana Spring",
+  "path": "M0 -9 L3 -4 C3 -2 2 -1 0 -1 C-2 -1 -3 -2 -3 -4 Z M-8 8 Q-6 1 0 2 Q6 1 8 8 M-9 8 H9"
+ },
+ "_tower": {
+  "path": "M-5 9 V-3 H-7 V-8 H-4 V-6 H-1 V-8 H1 V-6 H4 V-8 H7 V-3 H5 V9 Z"
+ }
+}

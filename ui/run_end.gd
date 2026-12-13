@@ -11,6 +11,7 @@ const S := preload("res://ui/style.gd")
 const V8 := preload("res://ui/style_v8.gd")
 const UISkin := preload("res://ui/skin.gd")
 const RU := preload("res://ui/rune_ui.gd")
+const Parts := preload("res://ui/hudv3_parts.gd")
 const HW := preload("res://ui/hud_widgets.gd")
 const T := preload("res://ui/i18n.gd")
 const RaritySlot := preload("res://ui/rarity_slot.gd")
@@ -39,7 +40,7 @@ func setup(g) -> void:
 
 	panel = PanelContainer.new()
 	panel.name = "RunEndPanel"
-	panel.add_theme_stylebox_override("panel", preload("res://ui/hudv3_parts.gd").body_like(UISkin.box("hud8_meta_panel", Vector4(30, 30, 30, 38), Vector4(24, 40, 24, 36))))
+	panel.add_theme_stylebox_override("panel", Parts.body_like(UISkin.box("hud8_meta_panel", Vector4(30, 30, 30, 38), Vector4(24, Parts.TITLE_CONTENT_TOP, 24, 36))))
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(panel)
 	preload("res://ui/hudv3_parts.gd").dress(panel)   # HUD v3 modal: rune channel, corner keystones, side pips
@@ -334,7 +335,7 @@ func _layout() -> void:
 		var b: Control = _banner_holder.get_child(0)
 		var bw := minf(b.custom_minimum_size.x, w - 40.0)   # the title hugs its text, inside the top channel's gap
 		b.size = Vector2(bw, RU.BANNER_H)
-		_banner_holder.position = Vector2(floorf(panel.position.x + (w - bw) * 0.5), floorf(panel.position.y - 4.0))
+		_banner_holder.position = Vector2(floorf(panel.position.x + (w - bw) * 0.5), panel.position.y + Parts.TITLE_INSET)
 		preload("res://ui/hudv3_parts.gd").set_title_gap(panel, bw + 16.0)
 
 

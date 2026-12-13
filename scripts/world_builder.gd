@@ -362,7 +362,7 @@ static func _biome_id(m: Dictionary) -> String:
 
 
 static func _tile_rel(biome_id: String, tile_id: String) -> String:
-	var base := tile_id.trim_suffix("_b")
+	var base := tile_id if tile_id == "grass_b" else tile_id.trim_suffix("_b")
 	if biome_id == "meadow":
 		return "tiles/%s.glb" % base
 	var prefix := str(RunV3.biome_def(biome_id).get("tiles_prefix", "tiles/"))
@@ -377,7 +377,7 @@ static func _prop_rel(biome_id: String, prop_id: String) -> String:
 		return str(_prop_rel_cache[key])
 	var prefix := str(RunV3.biome_def(biome_id).get("props_prefix", "props/"))
 	var cand := "%s%s.glb" % [prefix, prop_id]
-	var out := cand if FileAccess.file_exists("res://assets/" + cand) else ("props/%s.glb" % prop_id)
+	var out := cand if not GLB.Duet.binding(cand).is_empty() or FileAccess.file_exists("res://assets/" + cand) else ("props/%s.glb" % prop_id)
 	_prop_rel_cache[key] = out
 	return out
 

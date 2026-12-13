@@ -113,6 +113,7 @@ static func _step_summon(game, source, dt: float) -> void:
 		source.v3_state["summon_cast_until"] = now + float(cfg.get("pause", 1.0))
 		source.v3_state["summon_next_at"] = now + every
 		var fx = _fx(game)
+		if source.has_method("play_clip"): source.play_clip(&"cast")
 		if fx != null: fx.cast_pose(source, float(cfg.get("pause", 1.0)))
 
 
@@ -129,6 +130,7 @@ static func _step_tower_pulse(game, source) -> void:
 			var fx = _fx(game)
 			if fx != null: fx.tower_stop(tower, float(cfg.get("duration", 1.2)))
 	source.v3_state["tower_pulse_next_at"] = game.now + float(cfg.get("every", 7.0))
+	if source.has_method("play_clip"): source.play_clip(&"cast")
 	game.combat.count("enemy.tower_stop")
 
 
