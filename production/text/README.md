@@ -13,6 +13,7 @@ Rules for the editor:
 - Turkish is the primary language; English says the same thing. Use the game's terms (Yanma, Soğuk, İletkenlik,
   Kanama, Zehir, Islaklık, Kamaşma, Aşındırma…) the same way everywhere.
 - `categories` lists what each group is and where it shows.
+- Term decisions (which word for which game concept) are in `GLOSSARY.md`; follow them everywhere.
 
 Tools (Claude runs them; the editor only edits the file):
 
