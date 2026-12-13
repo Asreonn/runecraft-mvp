@@ -3949,8 +3949,8 @@
   {
    "id": "templates.incompatible",
    "cat": "mechanics",
-   "tr": "{family}, '{carrier}' tetiğiyle uyumsuz",
-   "en": "{family} is incompatible with the '{carrier}' trigger",
+   "tr": "{family}, '{carrier}' taşıyıcısıyla uyumsuz",
+   "en": "{family} is incompatible with the '{carrier}' carrier",
    "keep": [
     "{carrier}",
     "{family}"
@@ -17140,7 +17140,7 @@
    "id": "ui.structure_empty",
    "cat": "structures",
    "tr": "Neyden yapıldığını görmek için bir rün seç — masadaki ana rün, çıktı ya da envanterdeki bir rün.",
-   "en": "Select a rune — the table's base, the output or one in the inventory — to see what it is made of.",
+   "en": "Select a rune (the host rune on the table, the output or one in the inventory) to see what it is made of.",
    "max": 153
   },
   {

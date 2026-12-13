@@ -241,10 +241,11 @@
         ]
       },
       "tr": {
-        "name": "Körlük",
-        "definition": "Körlük, süresi boyunca kontrol direncini düşürür ve düşmanı yavaşlatır.",
+        "name": "Kamaşma",
+        "definition": "Kamaşma, süresi boyunca kontrol direncini düşürür ve düşmanı yavaşlatır.",
         "aliases": [
-          "Körlük",
+          "Kamaşma",
+          "kamaşmış",
           "blinds",
           "dazzle",
           "kamaştırır"

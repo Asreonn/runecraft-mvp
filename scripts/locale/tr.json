@@ -776,7 +776,7 @@
     "unknown_ability": "{rune} rününde {ability} yeteneği yok",
     "locked_receiver": "{rune} G{grade}: '{ability}' {unlock} açılır",
     "compile_locked": "✗ {rune} G{grade}: '{ability}' henüz kapalı; {rune} rününde {unlock} açılır",
-    "incompatible": "{family}, '{carrier}' tetiğiyle uyumsuz",
+    "incompatible": "{family}, '{carrier}' taşıyıcısıyla uyumsuz",
     "rune_grade": "{rune} G{grade}",
     "graft_unknown": "bilinmeyen yetenek: {ability}",
     "graft_locked": "'{ability}' yeteneği {rune} rününde {unlock} açılır",

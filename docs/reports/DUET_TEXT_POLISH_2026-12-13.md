@@ -43,7 +43,11 @@ Craft açıklaması `scripts/rune_describe.gd` ile şablonlardan kurulur; kod de
 2. Golden'ı Godot ile doğrula: `godot --headless --path . --script res://tools/craft_golden_dump.gd -- --out tests/artifacts/golden-new.json` ve `tests/fixtures/craft_explain/golden.json` ile karşılaştır.
 3. Panelde uzunluk: `text_book.py check` 16 uzama uyarısı verdi (ör. `ui.ft_stat_field_radius`, `ui.ev3_curse_bloody_road_effect`); ekranda taşma var mı bak.
 
-## Açık sorular
-- `data/keywords_v1.json` (kitabın dışında): kör etme anahtar kelimesi "Körlük" / takma ad "kamaştırır"; kitap durumu "Kamaşma" diyor. Hangisi kalsın?
-- Anahtar kelime "Taşıyıcı" ile metinlerdeki "ana rün" aynı kavram mı, ayrı mı? Tek ada indirmek iyi olur.
+## asrin'in kararları uygulandı (1f671445, GLOSSARY.md)
+- Kör etme = **Kamaşma** (EN Blind): `ui.support_status_blind` zaten "Kamaşma"; `data/keywords_v1.json` TR anahtar kelimesi "Körlük" → "Kamaşma" (takma ad "kamaşmış" eklendi).
+- **Taşıyıcı ≠ ana rün**: `templates.incompatible` yine "'{carrier}' taşıyıcısıyla uyumsuz" / "incompatible with the '{carrier}' carrier" (önceki cilada "tetik" yapmıştım, geri aldım). "ana rün / host rune" geçen 17 şablonun hepsi rünün kendisini anlatıyor, taşıyıcı yerine kullanılmıyor. `ui.structure_empty` EN "the table's base" → "the host rune on the table".
+- `GLOSSARY.md`: asrin'in karar bölümü başta, metin cilası sözlüğü altında; terim tablosuna "taşıyıcı / carrier" satırı eklendi.
+- `ui.st3_SZE1` "Yük Taşıyıcı", `ui.st3_SE5` "Efsane Taşıyıcısı" (eski Uzmanlık ağacı, v3'te görünmüyor) olduğu gibi bırakıldı.
+
+## Not
 - `tools/vnext/locale_vnext.py --check` bu değişiklikten önce de "differs" diyordu; dokunulmadı.
