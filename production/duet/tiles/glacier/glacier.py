@@ -8,7 +8,11 @@ import decolib as D
 
 TG.add_palette({
     "gl_snow": ("EEF4FA", 0), "gl_snow_2": ("E2EBF5", 0), "gl_snow_3": ("F6F9FC", 0),
-    "gl_soil": ("A9B8C8", 0), "gl_soil_2": ("98A8BA", 0), "gl_rock": ("6E7884", 0),
+    "gl_soil": ("B9D3E6", 0), "gl_soil_2": ("ADC9DE", 0), "gl_rock": ("9EC4DC", 0),
+    # side of a raised tile: hanging snow, packed snow and ice darkening downwards, warm stones (14 Dec)
+    "gl_fringe": ("E2EBF5", 0), "gl_earth": ("DCE8F2", 0), "gl_earth_2": ("C9DCEA", 0),
+    "gl_earth_3": ("B7CDE0", 0), "gl_foot": ("9EC4DC", 0),
+    "gl_stone": ("9A8F86", 0), "gl_stone_2": ("857A72", 0),
     "gl_slush": ("C6D3E0", 0), "gl_slush_2": ("B8C7D6", 0), "gl_slush_3": ("D2DDE8", 0),
     "gl_trod": ("D4DEE8", 0), "gl_trod_2": ("C8D4E0", 0), "gl_trod_3": ("DEE6EE", 0),
     "gl_trod_4": ("A8B8C8", 0),
@@ -27,14 +31,18 @@ TG.add_palette({
 })
 
 S = {
-    "top": ["gl_snow", "gl_snow_2", "gl_snow_3"],
+    "top": ["gl_snow"],
+    "cozy": {"tone2": "gl_snow_3", "tone3": "gl_snow_2"},
     "soil": ["gl_soil", "gl_soil_2"], "bottom": "gl_rock",
     "path": ["gl_slush", "gl_slush_2", "gl_slush_3"],
     "pave": ["gl_trod", "gl_trod_2", "gl_trod_3", "gl_trod_4"],
     "water": ["gl_water", "gl_water_2"], "foam": "gl_foam",
     "bank": ["gl_bank", "gl_bank_2"],
-    "cliff": ["gl_cliff", "gl_cliff_2", "gl_cliff_3"], "cliff_style": "blocks",
-    "drip": "gl_snow_2", "stair": ["gl_slab"],
+    "cliff": ["gl_earth"], "cliff_style": "earth",
+    "earth": {"fringe": ["gl_fringe", "gl_snow"], "fringe_p": 0.85,
+              "bands": [(0.34, "gl_earth"), (0.7, "gl_earth_2"), (1.0, "gl_earth_3")],
+              "foot": "gl_foot", "stone": ["gl_stone", "gl_stone_2"], "stone_p": 0.04},
+    "drip": None, "stair": ["gl_slab"],
 }
 BRIDGE = {"slab": ["gl_slab", "gl_slab_2", "gl_slab_3"]}
 ICE = ["gl_ice", "gl_ice_2", "gl_ice_3"]
@@ -42,12 +50,11 @@ FROCK = ["gl_frock", "gl_frock_2", "gl_frock_3"]
 
 
 def extras(t):
-    """Flat tiles: blue snow shadows painted in, ice chunks painted on the water."""
+    """Calm snow: one main tone, soft patches from the tile itself, one small spot of light blue
+    frost on grass_b; ice chunks painted on the water."""
     k = t.kind
-    if k in ("grass", "grass_b", "plateau", "plateau_high"):
-        t.patches("gl_shadow", 3 if k != "grass_b" else 6, wmin=2, wmax=4)
     if k == "grass_b":
-        t.patches("gl_frost", 4, wmin=1, wmax=2)
+        t.accents(["gl_frost", "gl_frost_2", "gl_frost"])
     if k.startswith("river") or k in ("pond", "bridge"):
         t.patches("gl_floe", 4, kind="water", wmin=2, wmax=3, margin=2)
     if k == "bridge":

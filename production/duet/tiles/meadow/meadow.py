@@ -17,12 +17,16 @@ TG.add_palette({
     "md_pebble": ("A69C8E", 0), "md_cobble": ("CDBFA6", 0), "md_cobble_2": ("C2B49B", 0), "md_cobble_3": ("D6CAB3", 0),
     "md_cobble_4": ("A89880", 0),
     "md_water": ("3DB2EA", 0), "md_water_2": ("48BEF0", 0), "md_foam": ("C4F0FF", 0),
+    # side of a raised tile: hanging grass, earth bands darkening downwards, roots, warm stones (14 Dec)
+    "md_fringe": ("6FB247", 0), "md_earth": ("9A6B45", 0), "md_earth_2": ("875C3B", 0),
+    "md_earth_3": ("6F4B31", 0), "md_foot": ("5E4029", 0), "md_root": ("B08A5E", 0),
+    "md_stone": ("A89478", 0), "md_stone_2": ("8E7B62", 0),
     "md_sand": ("E8D49C", 0), "md_sand_2": ("DCC68C", 0),
     "md_cliff": ("8E8F96", 0), "md_cliff_2": ("7F8089", 0), "md_cliff_3": ("9B9DA4", 0),
     "md_stair": ("B4AEA4", 0), "md_stair_2": ("A39D94", 0),
     "md_plank": ("B57D4A", 0), "md_plank_2": ("A06C3E", 0), "md_beam": ("7A5230", 0),
     "md_tuft": ("98D466", 0), "md_clover": ("5EA640", 0),
-    "md_fl_white": ("F4F1E6", 0), "md_fl_pink": ("F28AB0", 0), "md_fl_red": ("E0524F", 0),
+    "md_fl_white": ("F4F1E6", 0), "md_fl_cream": ("F6E7BE", 0), "md_fl_red": ("E0524F", 0),
     "md_fl_blue": ("6C8CF0", 0), "md_fl_yellow": ("F7D550", 0),
     "md_lily": ("4E9C3C", 0), "md_reed": ("6FA845", 0), "md_cattail": ("7A5230", 0),
     "md_leaf": ("6CBB52", 0), "md_leaf_2": ("62AF4A", 0), "md_leaf_lt": ("8ACF62", 0),
@@ -41,14 +45,18 @@ TG.add_palette({
 })
 
 S = {
-    "top": ["md_grass", "md_grass_2", "md_grass_3"],
-    "soil": ["md_soil", "md_soil_2"], "bottom": "md_rock",
+    "top": ["md_grass"],
+    "cozy": {"tone2": "md_grass_3", "tone3": "md_grass_2"},
+    "soil": ["md_soil", "md_soil_2"], "bottom": "md_soil_2",
     "path": ["md_dirt", "md_dirt_2", "md_dirt_3"],
     "pave": ["md_cobble", "md_cobble_2", "md_cobble_3", "md_cobble_4"],
     "water": ["md_water", "md_water_2"], "foam": "md_foam",
     "bank": ["md_sand", "md_sand_2"],
-    "cliff": ["md_cliff", "md_cliff_2", "md_cliff_3"], "cliff_style": "blocks",
-    "drip": "md_grass_2", "peak": ["md_cliff", "md_cliff_2", "md_cliff_3"],
+    "cliff": ["md_earth"], "cliff_style": "earth",
+    "earth": {"fringe": ["md_fringe", "md_grass_2"],
+              "bands": [(0.34, "md_earth"), (0.7, "md_earth_2"), (1.0, "md_earth_3")],
+              "foot": "md_foot", "root": "md_root", "stone": ["md_stone", "md_stone_2"]},
+    "drip": None, "peak": ["md_cliff", "md_cliff_2", "md_cliff_3"],
     "stair": ["md_stair", "md_stair_2"],
 }
 BRIDGE = {"plank": ["md_plank", "md_plank_2"], "beam": "md_beam"}
@@ -56,14 +64,12 @@ ROCKS = ["md_boulder", "md_boulder_2", "md_boulder_3"]
 
 
 def extras(t):
-    """Ground tiles stay one flat surface: only colour is painted in.
-    Grass tufts, rocks and plants are separate decoration pieces."""
+    """Ground tiles stay one flat surface: only colour is painted in (calm: one main tone, soft
+    patches from the tile itself, one small flower spot on grass_b). Grass tufts, rocks and plants
+    are separate decoration pieces."""
     k = t.kind
     if k == "grass_b":
-        t.patches("md_clover", 5, wmin=2, wmax=3)
-        t.patches("md_fl_white", 5, wmin=1, wmax=1)
-        t.patches("md_fl_pink", 2, wmin=1, wmax=1)
-        t.patches("md_fl_yellow", 2, wmin=1, wmax=1)
+        t.accents(["md_fl_yellow", "md_fl_white", "md_fl_white"])
     if k == "pond":
         t.patches("md_lily", 3, kind="water", wmin=2, wmax=2, margin=2)
     if k == "bridge":
@@ -74,7 +80,6 @@ GREEN = {"base": "md_leaf", "alt": "md_leaf_2", "light": "md_leaf_lt", "dark": "
 AUT = {"base": "md_aut", "alt": "md_aut_2", "light": "md_aut_lt", "dark": "md_aut_dk"}
 COOL = {"base": "md_cool", "alt": "md_cool_2", "light": "md_cool_lt", "dark": "md_cool_dk"}
 BARK = {"base": "md_bark", "alt": "md_bark_2", "dark": "md_bark_dk"}
-FL = ["md_fl_red", "md_fl_yellow", "md_fl_pink"]
 
 DECOS = []
 for var, L, sd in (("", GREEN, 10), ("_autumn", AUT, 20), ("_cool", COOL, 30)):
@@ -98,7 +103,7 @@ DECOS += [
     ("grass_tuft", lambda: D.tufts(["md_tuft", "md_grass", "md_grass_3"], 7, 2, 3, 11)),
     ("reeds", lambda: D.reeds("md_reed", "md_cattail", 7, 2, 4, 8, 12)),
     ("flower", lambda: D.flowers(["md_fl_red"], "md_fl_yellow", "md_leaf_dk", [(0, 0, 4)])),
-    ("flower_pair", lambda: D.flowers(["md_fl_pink", "md_fl_blue"], "md_fl_yellow", "md_leaf_dk",
+    ("flower_pair", lambda: D.flowers(["md_fl_cream", "md_fl_white"], "md_fl_yellow", "md_leaf_dk",
                                       [(-2, 0, 4), (2, 1, 3)])),
     ("clover_red", lambda: D.patch("md_clover", ["md_fl_red"], seed=13)),
     ("clover_blue", lambda: D.patch("md_clover", ["md_fl_blue"], seed=14)),

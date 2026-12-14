@@ -7,7 +7,11 @@ import tilegen as TG
 import decolib as D
 
 TG.add_palette({
-    "vc_ash": ("5E5A5A", 0), "vc_ash_2": ("545050", 0), "vc_ash_3": ("686464", 0),
+    "vc_ash": ("625852", 0), "vc_ash_2": ("5A524C", 0), "vc_ash_3": ("69605A", 0),
+    # side of a raised tile: hanging ash, warm basalt darkening downwards, cinder stones (14 Dec)
+    "vc_fringe": ("564E48", 0), "vc_earth": ("4A403A", 0), "vc_earth_2": ("3F3631", 0),
+    "vc_earth_3": ("342C28", 0), "vc_foot": ("2C2522", 0),
+    "vc_stone": ("7A4A36", 0), "vc_stone_2": ("6A4030", 0),
     "vc_basalt": ("2E2C30", 0), "vc_soil": ("4A3C38", 0), "vc_soil_2": ("40342F", 0),
     "vc_rock": ("2A2626", 0),
     "vc_cinder": ("8E4A3A", 0), "vc_cinder_2": ("7E4032", 0), "vc_cinder_3": ("9C5442", 0),
@@ -26,14 +30,18 @@ TG.add_palette({
 })
 
 S = {
-    "top": ["vc_ash", "vc_ash_2", "vc_ash_3"],
+    "top": ["vc_ash"],
+    "cozy": {"tone2": "vc_ash_3", "tone3": "vc_ash_2"},
     "soil": ["vc_soil", "vc_soil_2"], "bottom": "vc_rock",
     "path": ["vc_cinder", "vc_cinder_2", "vc_cinder_3"],
     "pave": ["vc_cin", "vc_cin_2", "vc_cin_3", "vc_cin_4"],
     "water": ["vc_lava", "vc_lava_2"], "foam": "vc_crust",
     "bank": ["vc_bank", "vc_bank_2"],
-    "cliff": ["vc_col", "vc_col_2", "vc_col_3"], "cliff_style": "columns",
-    "drip": "vc_ash_2", "stair": ["vc_slab"],
+    "cliff": ["vc_earth"], "cliff_style": "earth",
+    "earth": {"fringe": ["vc_fringe", "vc_ash_2"],
+              "bands": [(0.34, "vc_earth"), (0.7, "vc_earth_2"), (1.0, "vc_earth_3")],
+              "foot": "vc_foot", "stone": ["vc_stone", "vc_stone_2"]},
+    "drip": None, "stair": ["vc_slab"],
 }
 BRIDGE = {"slab": ["vc_slab", "vc_slab_2", "vc_slab_3"]}
 COL = ["vc_col", "vc_col_2", "vc_col_3", "vc_basalt"]
@@ -41,12 +49,11 @@ CIND = ["vc_cinder", "vc_cinder_2", "vc_basalt"]
 
 
 def extras(t):
-    """Flat tiles: basalt patches and a few glowing cracks painted in."""
+    """Calm ash: one main tone, soft patches from the tile itself, one small ember vent on
+    grass_b (the biome's warm accent)."""
     k = t.kind
-    if k in ("grass", "grass_b", "plateau", "plateau_high"):
-        t.patches("vc_basalt", 3 if k != "grass_b" else 5, wmin=2, wmax=4)
-    if k in ("grass_b", "plateau"):
-        t.cracks("vc_crack", 2 if k == "grass_b" else 1)
+    if k == "grass_b":
+        t.accents(["vc_ember", "vc_crack", "vc_cinder"], n=(4, 5), r=1.6)
     if k == "bridge":
         TG.bridge_deck(t, "slab", BRIDGE)
 

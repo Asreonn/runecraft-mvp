@@ -8,14 +8,18 @@ import decolib as D
 
 TG.add_palette({
     "mt_grass": ("84AD62", 0), "mt_grass_2": ("7AA35A", 0), "mt_grass_3": ("8FB86C", 0),
-    "mt_soil": ("8A6A4C", 0), "mt_soil_2": ("7A5D42", 0), "mt_rock": ("5E5C58", 0),
+    "mt_soil": ("8A6A4C", 0), "mt_soil_2": ("7A5D42", 0),
+    # side of a raised tile: hanging grass, earth bands darkening downwards, roots, warm stones (14 Dec)
+    "mt_fringe": ("76A055", 0), "mt_earth": ("8E6E50", 0), "mt_earth_2": ("7C5F44", 0),
+    "mt_earth_3": ("664D37", 0), "mt_foot": ("574130", 0), "mt_root": ("B49470", 0),
+    "mt_stone": ("A8987F", 0), "mt_stone_2": ("8F8069", 0),
     "mt_gravel": ("A9A6A0", 0), "mt_gravel_2": ("9C9993", 0), "mt_gravel_3": ("B4B1AB", 0),
     "mt_flag": ("B9B7B2", 0), "mt_flag_2": ("ADABA6", 0), "mt_flag_3": ("C5C3BE", 0),
     "mt_flag_4": ("8F8D88", 0),
     "mt_water": ("4CA9D8", 0), "mt_water_2": ("58B6E2", 0), "mt_foam": ("E6F6FF", 0),
-    "mt_bank": ("8E8C88", 0), "mt_bank_2": ("807E7A", 0),
+    "mt_bank": ("B5A68C", 0), "mt_bank_2": ("A8987E", 0),
     "mt_cliff": ("85868C", 0), "mt_cliff_2": ("76777E", 0), "mt_cliff_3": ("929399", 0),
-    "mt_patch": ("9A9B9F", 0), "mt_moss": ("6E9E50", 0),
+    "mt_moss": ("6E9E50", 0),
     "mt_plank": ("A87648", 0), "mt_plank_2": ("94663C", 0), "mt_beam": ("6E4A2C", 0),
     "mt_rope": ("D8C79A", 0),
     "mt_pine": ("3F7A4E", 0), "mt_pine_2": ("386E46", 0), "mt_pine_lt": ("4F8C5C", 0),
@@ -24,32 +28,34 @@ TG.add_palette({
     "mt_jun_dk": ("3E6E4E", 0),
     "mt_bark": ("6A4A32", 0), "mt_bark_2": ("5C3F2A", 0), "mt_bark_dk": ("4A3222", 0),
     "mt_boulder": ("8E8F96", 0), "mt_boulder_2": ("7E7F87", 0), "mt_boulder_3": ("9C9DA4", 0),
-    "mt_heather": ("A36CC8", 0), "mt_heather_2": ("8C58B4", 0), "mt_tuft": ("A2C878", 0),
-    "mt_fl_white": ("F2F0EA", 0),
+    "mt_alpine": ("F2EDD8", 0), "mt_alpine_2": ("EEDD94", 0), "mt_tuft": ("A2C878", 0),
+    "mt_fl_white": ("F2F0EA", 0), "mt_fl_yel": ("F0E3A0", 0),
 })
 
 S = {
-    "top": ["mt_grass", "mt_grass_2", "mt_grass_3"],
-    "soil": ["mt_soil", "mt_soil_2"], "bottom": "mt_rock",
+    "top": ["mt_grass"],
+    "cozy": {"tone2": "mt_grass_3", "tone3": "mt_grass_2"},
+    "soil": ["mt_soil", "mt_soil_2"], "bottom": "mt_soil_2",
     "path": ["mt_gravel", "mt_gravel_2", "mt_gravel_3"],
     "pave": ["mt_flag", "mt_flag_2", "mt_flag_3", "mt_flag_4"],
     "water": ["mt_water", "mt_water_2"], "foam": "mt_foam",
     "bank": ["mt_bank", "mt_bank_2"],
-    "cliff": ["mt_cliff", "mt_cliff_2", "mt_cliff_3"], "cliff_style": "blocks",
-    "drip": "mt_grass_2", "stair": ["mt_flag"],
+    "cliff": ["mt_earth"], "cliff_style": "earth",
+    "earth": {"fringe": ["mt_fringe", "mt_grass_2"],
+              "bands": [(0.34, "mt_earth"), (0.7, "mt_earth_2"), (1.0, "mt_earth_3")],
+              "foot": "mt_foot", "root": "mt_root", "stone": ["mt_stone", "mt_stone_2"]},
+    "drip": None, "stair": ["mt_flag"],
 }
 BRIDGE = {"plank": ["mt_plank", "mt_plank_2"], "beam": "mt_beam", "rope": "mt_rope"}
 ROCKS = ["mt_boulder", "mt_boulder_2", "mt_boulder_3"]
 
 
 def extras(t):
-    """Flat tiles: grey stone patches and moss painted into the grass."""
+    """Calm ground: one main tone, soft patches from the tile itself, one small spot of white and
+    pale yellow alpine flowers on grass_b. Stones are separate decoration pieces."""
     k = t.kind
-    if k in ("grass", "grass_b", "plateau", "plateau_high"):
-        t.patches("mt_patch", 3 if k != "grass_b" else 6, wmin=2, wmax=4)
     if k == "grass_b":
-        t.patches("mt_heather", 4, wmin=1, wmax=2)
-        t.patches("mt_fl_white", 3, wmin=1, wmax=1)
+        t.accents(["mt_fl_white", "mt_fl_yel", "mt_fl_white"])
     if k == "pond":
         t.patches("mt_foam", 2, kind="water", wmin=1, wmax=2, margin=2)
     if k == "bridge":
@@ -91,7 +97,7 @@ DECOS = [
     ("stone_pair", lambda: D.stones(ROCKS, [(-2, 0, 3, 3, 3), (2, 1, 3, 2, 2)], 14)),
     ("bank_stones", lambda: D.stones(ROCKS, [(-3, 0, 4, 3, 2), (1, 1, 3, 3, 2), (4, -1, 3, 2, 1)], 15,
                                      cap="mt_moss")),
-    ("heather", lambda: D.patch("mt_jun_dk", ["mt_heather", "mt_heather_2"], 6, 5, 16, 9)),
+    ("heather", lambda: D.patch("mt_jun_dk", ["mt_alpine", "mt_alpine_2"], 6, 5, 16, 9)),
     ("grass_tuft", lambda: D.tufts(["mt_tuft", "mt_grass", "mt_grass_3"], 7, 2, 3, 17)),
     ("fallen_log", lambda: D.log(["mt_bark", "mt_bark_2"], ["mt_plank", "mt_plank_2"], "mt_moss")),
 ]

@@ -126,6 +126,17 @@ def interior(margin=MARGIN):
     return m
 
 
+def h01(*a):
+    """Deterministic hash of integers -> [0, 1). Same inputs, same value, on every run."""
+    h = 2166136261
+    for v in a:
+        h = ((h ^ (int(v) & 0xFFFFFFFF)) * 16777619) & 0xFFFFFFFF
+    h ^= h >> 13
+    h = (h * 0x5BD1E995) & 0xFFFFFFFF
+    h ^= h >> 15
+    return h / 4294967296.0
+
+
 # ------------------------------------------------------------- tiles -------
 class Tile:
     """Heightmap tile: H[x,y] = number of solid voxels in the column,
@@ -212,7 +223,8 @@ class Tile:
                         m = S["cliff"][0]
                     g.v[x, y, z] = g.mid(m)
         sd = self.seed
-        g.vary(S["top"][0], S["top"][1:], cell=(3, 3, 1), seed=sd, prob=0.45, brick=False)
+        if len(S["top"]) > 1:
+            g.vary(S["top"][0], S["top"][1:], cell=(3, 3, 1), seed=sd, prob=0.45, brick=False)
         g.vary(S["soil"][0], S["soil"][1:], cell=(3, 3, 1), seed=sd + 1, prob=0.35)
         g.vary(S["path"][0], S["path"][1:], cell=(2, 2, 1), seed=sd + 2, prob=0.45, brick=False)
         g.vary(S["water"][0], S["water"][1:], cell=(3, 3, 1), seed=sd + 3, prob=0.35, brick=False)
@@ -224,6 +236,8 @@ class Tile:
                 if (y // 5 + x // 4) % 2:
                     g.v[x, y, z] = g.mid(S["stair"][1])
         self._cliff_shade()
+        if S.get("cozy"):
+            self._cozy_top()
         # channel walls next to water read as sandy / rocky banks
         if getattr(self, "walls", None) is not None:
             bid = g.mid(S["bank"][0])
@@ -244,6 +258,63 @@ class Tile:
         if S.get("pave"):
             self._pave()
         return self
+
+    def blob(self, mat, rmin, rmax, kind="top", margin=4, avoid=None, tries=40):
+        """Paint one soft, irregular patch (two overlapping discs, at least ~5 voxels across)
+        into the surface row of `kind` cells, away from the border. Returns its mask or None."""
+        H, T = self.H, self.T
+        ok = (T == kind) & interior(margin) & ~dilate(T != kind, 1)
+        if avoid is not None:
+            ok &= ~dilate(avoid, 2)
+        cells = list(zip(*np.nonzero(ok)))
+        if not cells:
+            return None
+        for _ in range(tries):
+            cx, cy = self.rnd.choice(cells)
+            r = self.rnd.uniform(rmin, rmax)
+            a = self.rnd.uniform(0, 2 * math.pi)
+            m = disc_mask(cx + 0.5, cy + 0.5, r) | disc_mask(cx + 0.5 + math.cos(a) * r * 0.7,
+                                                            cy + 0.5 + math.sin(a) * r * 0.7, r * 0.75)
+            m &= (T == kind) & (H == H[cx, cy]) & interior(margin - 1)
+            if avoid is not None:
+                m &= ~dilate(avoid, 1)
+            if m.sum() >= 16:
+                mid = self.g.mid(mat)
+                for x, y in zip(*np.nonzero(m)):
+                    self.g.v[x, y, H[x, y] - 1] = mid
+                return m
+        return None
+
+    def _cozy_top(self):
+        """Calm ground: the top is one main tone; 1-2 soft patches of a close second tone and
+        at most one small patch of a third (rules: production/duet/TODO_DUET.md, 14 Dec)."""
+        C = self.S["cozy"]
+        used = np.zeros((N, N), bool)
+        n2 = self.rnd.randint(*C.get("n2", (1, 2)))
+        for _ in range(n2):
+            m = self.blob(C["tone2"], *C.get("r2", (2.6, 3.6)), avoid=used)
+            if m is not None:
+                used |= m
+        if C.get("tone3") and self.rnd.random() < C.get("p3", 0.6):
+            m = self.blob(C["tone3"], *C.get("r3", (2.2, 2.8)), avoid=used)
+            if m is not None:
+                used |= m
+        self.cozy_used = used
+
+    def accents(self, mats, n=(5, 7), r=2.0, kind="top", margin=5):
+        """One small clump of single-voxel accents (flowers, frost, embers) in one spot."""
+        T = self.T
+        ok = (T == kind) & interior(margin) & ~dilate(T != kind, 2)
+        used = getattr(self, "cozy_used", None)
+        cells = list(zip(*np.nonzero(ok & ~used))) if used is not None else list(zip(*np.nonzero(ok)))
+        if not cells:
+            return
+        cx, cy = self.rnd.choice(cells)
+        spots = [(x, y) for x in range(N) for y in range(N)
+                 if (x - cx) ** 2 + (y - cy) ** 2 <= r * r and ok[x, y]]
+        self.rnd.shuffle(spots)
+        for i, (x, y) in enumerate(spots[:self.rnd.randint(*n)]):
+            self.g.v[x, y, self.H[x, y] - 1] = self.g.mid(mats[i % len(mats)])
 
     def _pave(self):
         """Flat flagstones painted into the top voxel of path cells: irregular
@@ -292,6 +363,9 @@ class Tile:
             bh = S.get("band_h", 1)
             for (x, y, z) in zip(*np.nonzero(g.v == cid)):
                 g.v[x, y, z] = g.mid(bands[(z // bh) % len(bands)])
+        elif style == "earth":
+            self._earth_side(cid)
+            return
         elif style == "columns":
             rnd = random.Random(self.seed + 6)
             pick = {}
@@ -314,6 +388,42 @@ class Tile:
                         if exposed and rnd.random() < 0.4:
                             g.v[x, y, h - 2] = g.mid(S["drip"])
                             break
+
+    def _earth_side(self, cid):
+        """Plateau sides that read as a hill: a hanging fringe of the top colour (1-2 voxels, in
+        runs), earth bands that darken downwards with wavy borders, a few roots near the top,
+        a few 2x2 warm stones lower down, and a darker foot."""
+        E, g, H = self.S["earth"], self.g, self.H
+        sd = self.seed
+        bands = E["bands"]                       # [(fraction from the top, material), ...]
+        fringe = E["fringe"]
+        for (x, y, z) in zip(*np.nonzero(g.v == cid)):
+            h = H[x, y]
+            d = h - 1 - z                        # 1 = just under the top voxel
+            span = max(1, h - 1 - SLAB)          # visible side height (voxels above the ground top)
+            if d == 1 and h01(x // 2, y // 2, sd, 1) < E.get("fringe_p", 0.8):
+                g.v[x, y, z] = g.mid(fringe[int(h01(x // 2, y // 2, sd, 9) * len(fringe))])
+                continue
+            if d == 2 and h01(x // 2 + 5, y // 2 + 3, sd, 2) < E.get("fringe2_p", 0.3):
+                g.v[x, y, z] = g.mid(fringe[-1])
+                continue
+            if z <= SLAB:
+                g.v[x, y, z] = g.mid(E["foot"])
+                continue
+            wave = int(h01(x // 3, y // 3, sd, 3) * 3) - 1
+            t = (d - 1 + wave) / span
+            bi = len(bands) - 1
+            for i, (frac, _m) in enumerate(bands):
+                if t < frac:
+                    bi = i
+                    break
+            mat = bands[bi][1]
+            if bi == 0 and 2 <= d <= 3 and E.get("root") and h01(x, y, sd, 4) < E.get("root_p", 0.07):
+                mat = E["root"]
+            elif bi >= 1 and E.get("stone") and h01(x // 2, y // 2, z // 2, sd, 5) < E.get("stone_p", 0.06):
+                st = E["stone"]
+                mat = st[int(h01(x // 2, y // 2, z // 2, sd, 6) * len(st))]
+            g.v[x, y, z] = g.mid(mat)
 
     # small extras on top of the built grid ------------------------------
     def free_cells(self, kind="top", margin=MARGIN, away=1):
@@ -884,14 +994,16 @@ def run_biome(biome, S, tile_extras, decos, map_decos, out_dir, width=2000, samp
             f"S={conns['S']} W={conns['W']}")
     fails = seam_check(tiles, log)
     fails += layout_check(TEST_MAP, tiles, log)
+    no_render = os.environ.get("DUET_NO_RENDER") == "1"
     # sheet A
     pos = sheet_layout([objs[k] for k in TILE_ORDER], 4, label_m=0.2, gap=0.25)
     labels = []
     for p, kind in zip(pos, TILE_ORDER):
         objs[kind].location = p
         labels.append((objs[kind], kind))
-    render_scene(os.path.join(out_dir, f"{biome}_A_sheet.png"), list(objs.values()),
-                 width=width, samples=samples, labels=labels)
+    if not no_render:
+        render_scene(os.path.join(out_dir, f"{biome}_A_sheet.png"), list(objs.values()),
+                     width=width, samples=samples, labels=labels)
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     if a_only:
@@ -911,8 +1023,9 @@ def run_biome(biome, S, tile_extras, decos, map_decos, out_dir, width=2000, samp
     for p, n in zip(pos, names):
         dobjs[n].location = p
         labels.append((dobjs[n], n))
-    render_scene(os.path.join(out_dir, f"{biome}_B_sheet.png"), list(dobjs.values()),
-                 width=width, samples=samples, labels=labels, label_font=18)
+    if not no_render:
+        render_scene(os.path.join(out_dir, f"{biome}_B_sheet.png"), list(dobjs.values()),
+                     width=width, samples=samples, labels=labels, label_font=18)
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     # ---- test map
@@ -941,8 +1054,9 @@ def run_biome(biome, S, tile_extras, decos, map_decos, out_dir, width=2000, samp
         mo.append(o)
     log(f"test map: {len(map_decos) - skipped} decorations placed, {skipped} spots "
         f"skipped (not fully on grass)")
-    render_scene(os.path.join(out_dir, f"{biome}_test_map.png"), mo, width=width,
-                 samples=samples)
+    if not no_render:
+        render_scene(os.path.join(out_dir, f"{biome}_test_map.png"), mo, width=width,
+                     samples=samples)
     with open(os.path.join(out_dir, f"{biome}_report.txt"), "w") as f:
         f.write("\n".join(lines) + "\n")
     return fails

@@ -1,19 +1,19 @@
-[canyon_grass] tris=232 connectors N=g E=g S=g W=g
-[canyon_grass_b] tris=216 connectors N=g E=g S=g W=g
-[canyon_path_straight] tris=428 connectors N=p E=g S=p W=g
-[canyon_path_corner] tris=456 connectors N=g E=p S=p W=g
-[canyon_path_t] tris=496 connectors N=g E=p S=p W=p
+[canyon_grass] tris=164 connectors N=g E=g S=g W=g
+[canyon_grass_b] tris=154 connectors N=g E=g S=g W=g
+[canyon_path_straight] tris=352 connectors N=p E=g S=p W=g
+[canyon_path_corner] tris=408 connectors N=g E=p S=p W=g
+[canyon_path_t] tris=446 connectors N=g E=p S=p W=p
 [canyon_path_cross] tris=520 connectors N=p E=p S=p W=p
-[canyon_path_end] tris=352 connectors N=g E=g S=p W=g
-[canyon_river_straight] tris=324 connectors N=r E=g S=r W=g
-[canyon_river_corner] tris=324 connectors N=g E=r S=r W=g
-[canyon_river_t] tris=300 connectors N=g E=r S=r W=r
+[canyon_path_end] tris=314 connectors N=g E=g S=p W=g
+[canyon_river_straight] tris=258 connectors N=r E=g S=r W=g
+[canyon_river_corner] tris=286 connectors N=g E=r S=r W=g
+[canyon_river_t] tris=276 connectors N=g E=r S=r W=r
 [canyon_river_cross] tris=302 connectors N=r E=r S=r W=r
-[canyon_river_end] tris=306 connectors N=g E=g S=r W=g
-[canyon_bridge] tris=334 connectors N=r E=p S=r W=p
-[canyon_pond] tris=542 connectors N=g E=g S=g W=g
-[canyon_plateau] tris=266 connectors N=P E=P S=P W=P
-[canyon_plateau_high] tris=292 connectors N=P2 E=P2 S=P2 W=P2
+[canyon_river_end] tris=258 connectors N=g E=g S=r W=g
+[canyon_bridge] tris=316 connectors N=r E=p S=r W=p
+[canyon_pond] tris=462 connectors N=g E=g S=g W=g
+[canyon_plateau] tris=406 connectors N=P E=P S=P W=P
+[canyon_plateau_high] tris=558 connectors N=P2 E=P2 S=P2 W=P2
 seam check: 16 tiles x 4 rotations, 2416 matching edge pairs compared, 0 mismatches
   connector 'P': 1 distinct border profile(s)
   connector 'P2': 1 distinct border profile(s)

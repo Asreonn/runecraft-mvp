@@ -133,6 +133,13 @@ karodaki üçgen payı (Claude ölçtü).
   yol ve nehir zeminden açıkça öne çıksın. Karşılaştırma için önce/sonra ekran görüntüsü gönder.
 - Değişmeyenler: 50×50 voksel/karo, 4 voksel zemin kalınlığı, dosya adları ve `data/duet_models.json` eşlemesi.
 
+### Durum (Duet 14 Ara, dal `duet-feedback-2026-12-14`)
+
+- [x] Dört hata ve genel kural: 5 biyomun zemin, yükselti, gölet, yol/nehir/köprü karoları yeniden üretildi; gri
+  yamalar ve pembe/mor kalktı, yükselti yanları saçaklı toprak. Kural denetimi 25/25, dikiş 0 hata. Önce/sonra:
+  `production/duet/feedback_2026-12-14/once_sonra/`. Ayrıntı ve uygulama: `docs/reports/DUET_HANDOFF_FEEDBACK_2026-12-14.md`.
+- [ ] PC: `bash tools/model_perf/run.sh` + Godot/GPU kabul testleri, oyun içinde 45° bakış.
+
 ### Not (Claude yaptı, senden iş gerekmiyor)
 
 Yol üstündeki düşman yolu okları (`world.path_arrow`) senin çizimin, ama onları pembe yapan kod tonlamasıydı

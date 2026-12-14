@@ -5,6 +5,9 @@ Voxel 0.125 m (8 per Godot grid cell of 1 m), same palette style as samples/v2.
 ## Ground tiles (A)
 - 3 x 3 m (24 x 24 voxels), pivot at the centre of the top surface (grass level = y 0).
 - Top is one flat plane. No 3D grass, flowers or rocks on tiles: patterns are painted colour only.
+- Calm ground (user 14 Dec 2026): one main tone (>= 60 %, now 84-97 %), 1-2 large soft patches of a close tone,
+  accents only on grass_b as one small clump. No cool grey, pink or purple on the ground.
+- Raised sides use the `earth` cliff style: hanging grass fringe, darkening earth bands, roots, warm stones.
 - Path and river band: 2 m wide (16 voxels), centred on each edge, 0.5 m ground on each side.
   Path is sunk 1 voxel and flat; its stone pattern is painted. River: bank 1 voxel down, water 2 voxels down.
 - Bridge: flat deck flush with the path, no rails.
@@ -24,4 +27,4 @@ meadow/, mountain/, glacier/, canyon/, volcanic/: <biome>_*.glb, <biome>.py, <bi
 <biome>_B_sheet.png, <biome>_test_map.png, <biome>_report.txt.
 features/: feat_*.glb, features.py, features_sheet.png, features_demo.png.
 Generators: tilegen.py (tiles, seam check, render), decolib.py (decoration builders), voxlib.py (copy).
-Run any generator with `python3 <file>.py` after `python3 -m pip install bpy`.
+Run any generator with `python3 <file>.py` after `python3 -m pip install bpy`; `DUET_NO_RENDER=1` skips the renders.
