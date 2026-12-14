@@ -90,22 +90,50 @@ kareleri çözerek yetişmesi yüklemeyi 5 → 16 sn yapıyordu) ve eski parçal
 - HUD rün çipi `chip_rune` (`ui/hud.gd`) ve HUD/cephe parıltıları `vfx_glow`, `vfx8_spark` (`ui/hud.gd`,
   `scripts/world/front_markers.gd`).
 
-## Yeni: oyun testi 14 Aralık (kullanıcı)
+## Yeni: oyun testi 14 Aralık (kullanıcı) — zemin karoları ve pembe
 
-Kullanıcı: "Duet tile'ları baştan tasarlasın, daha cozy dursunlar"; "bu pembelikler kötü duruyor".
+Kullanıcı: "Duet tile'ları baştan tasarlasın, daha cozy dursunlar"; "bu pembelikler kötü duruyor"; (yükselti için)
+"bu plaka ne?". Örnek görüntüler oyunun kendi ekranından, sarı kutular hatanın yeri:
+`production/duet/feedback_2026-12-14/01..04_*.png`. Renkler GLB malzemelerinden okundu (sRGB), yüzdeler o malzemenin
+karodaki üçgen payı (Claude ölçtü).
 
-- [ ] **Bütün zemin karoları baştan, daha sıcak ve "cozy".** Beş biyomun düz zemini, `_b` çeşidi ve yükselti
-  karoları (`tiles/duet/<biyom>/<biyom>_grass*.glb`, `<biyom>_plateau*.glb`; eşleme `data/duet_models.json`).
-  Şimdiki hâl soğuk ve gürültülü okunuyor. Hedef: yumuşak, birbirine yakın tonlar; seyrek ve büyük lekeler (her
-  karede onlarca küçük kare yerine). Oyun kamerasından (45°, yakınlaştırma 8 ve 24) bakıldığında sakin bir zemin
-  olsun, kuleler, düşmanlar ve yol öne çıksın. 4 voksellik zemin kalınlığı ve 50×50 voksel/karo kuralı aynı kalır.
-- [ ] **Çayır zeminindeki gri taş kareleri** (`meadow_grass`, `meadow_grass_b`): çimenin üstünde dağınık gri kareler
-  beton yaması gibi duruyor. Kaldır ya da çok seyrek, yumuşak, çimenle kaynaşan toprak/çakıl lekesine çevir.
-- [ ] **Yükselti bloğunun gri yan yüzleri** (`meadow_plateau`): çimenli yükselti, düz gri bir plaka gibi okunuyor
-  (kullanıcı "bu plaka ne" diye sordu). Yan yüzler toprak + kök + birkaç taş olsun, üst kenarda çimen saçağı; yerden
-  yükselen bir tepe olduğu anlaşılsın. Diğer biyomların yükseltileri de aynı mantıkla.
-- [ ] **Pembe / mor benekler:** çayır zeminindeki mor-pembe benekler ve çöldeki pembe kaktüs çiçekleri
-  (`canyon_cactus_*`) kötü duruyor. Çiçek gerekiyorsa biyomun kendi sıcak paletinden (sarı, beyaz, turuncu); pembe
-  ve mor yok. Kaynak zemin dokusunun içindeyse karoyla, süs modeliyse (`deco_flower_*`) modelle düzelt.
-- Not (Claude yaptı): yol üstündeki düşman yolu okları (`world.path_arrow`) senin çizimin, ama onları pembe yapan kod
-  tonlamasıydı (`#F06A5A`); koyu kırmızıya çevrildi, senden iş gerekmiyor.
+### Hata nerede (örnekler)
+
+1. **Gri kareler zemini kirletiyor** — `01_mountain_ground_grey_purple.png`.
+   `tiles/duet/mountain/mountain_grass.glb` ve `mountain_grass_b.glb`: `mt_patch #9A9B9F` (%3 / %7) + `mt_rock #5E5C58`
+   (%4). Oyunda ekranın ~%12'si gri; çimenin içinde soğuk, nötr gri kareler beton yaması gibi okunuyor. Aynı
+   desen çayırda da var: `meadow_grass*.glb` `md_rock #6F6A62` (%3–5).
+2. **Mor / pembe benekler** — `01_...png` ve `03_canyon_cactus_pink.png`.
+   `mountain_grass_b.glb` `mt_heather #A36CC8` (%4, her `_b` karesinde aynı yerlerde tekrar ediyor),
+   `mountain_heather.glb` `mt_heather/_2 #A36CC8 #8C58B4`; `meadow_grass_b.glb` + `meadow_flower_pair.glb`
+   `md_fl_pink #F28AB0`; `canyon_cactus_arms/cluster/single.glb` `cn_cact_fl #F26C9A`; `canyon_desert_flowers.glb`
+   `cn_fl_pink #F48AB4`. Doymuş pembe/mor, biyomun sıcak paletine ait olmadığı için "yanlış piksel" gibi duruyor.
+3. **Yükselti yan yüzü düz gri plaka** — `02_plateau_flat_grey_side.png`.
+   `meadow_plateau*.glb` / `mountain_plateau*.glb` yan yüz: `md_cliff #8E8F96`, `_2 #7F8089`, `_3 #9B9DA4`
+   (yüksek karoda %47'si gri). Mavimsi düz gri, düz bir kesit; üst kenarda çimen saçağı yok, keskin çizgi. Oyuncu
+   bunu yerden yükselen bir tepe değil, yere konmuş bir levha sanıyor.
+4. **Zemin gürültüsü** — `04_canyon_ground_noise.png`.
+   `canyon_grass.glb`: 7 malzeme, en büyüğü yalnız %26 (`cn_sand #E8A862`), geri kalanı %3–18 arası küçük kareler.
+   Karonun her yerinde 3–5 ton yan yana: uzaktan "pikselli halı", yakından gürültü. Diğer biyomlar aynı tarifle
+   yapılmış (`*_grass.glb` hep 7 malzeme, en büyüğü %26).
+
+### Genel kural (bütün karolar, beş biyom)
+
+- **Bir ana ton en az %60.** Karonun büyük kısmı tek, sıcak ana renk; ikinci ton ≤ %25, vurgu tonları toplam ≤ %10.
+  Şu an ana ton %26 — üç kat gürültülü.
+- **Lekeler seyrek ve büyük.** Leke = en az 4×4 voksel, karo başına 0–2 tane, karodan karoya farklı yerde (`_b` aynı
+  deseni tekrar etmesin). Tek voksellik dağınık kareler yok.
+- **Ton farkı küçük, sıcaklık aynı.** Ana tonla lekeler arasında parlaklık farkı ≤ %10; aynı sıcaklıkta (çimende
+  sarımsı yeşil–toprak; çölde kum–pas). Soğuk nötr gri (`#8x8x9x` aileleri) ve doymuş pembe/mor hiçbir zeminde yok.
+- **Çiçek ve vurgu biyomun paletinden:** çayır sarı/beyaz, dağ beyaz/soluk sarı, çöl turuncu/krem, buzul açık mavi,
+  volkan kor turuncu. Pembe, mor, magenta yok (kaktüs çiçeği dahil).
+- **Yükseltiler bir tepe gibi:** yan yüz toprak + kök + birkaç sıcak taş (biyomun toprağıyla aynı aile), üst kenarda
+  1–2 voksel sarkan çimen/kum saçağı, alta doğru hafif koyulaşma. Düz tek renk gri kesit yok.
+- **Ölçüt:** oyun kamerasından (45°, yakınlaştırma 8 ve 24) bakınca zemin sakin bir yüzey olsun; kuleler, düşmanlar,
+  yol ve nehir zeminden açıkça öne çıksın. Karşılaştırma için önce/sonra ekran görüntüsü gönder.
+- Değişmeyenler: 50×50 voksel/karo, 4 voksel zemin kalınlığı, dosya adları ve `data/duet_models.json` eşlemesi.
+
+### Not (Claude yaptı, senden iş gerekmiyor)
+
+Yol üstündeki düşman yolu okları (`world.path_arrow`) senin çizimin, ama onları pembe yapan kod tonlamasıydı
+(`scripts/world/front_markers.gd` `#F06A5A`); koyu kırmızıya (`#B8342A`) çevrildi.
