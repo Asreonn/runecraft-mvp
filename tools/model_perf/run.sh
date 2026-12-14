@@ -15,17 +15,17 @@ GPU=1
 OUT=tests/artifacts/model_perf
 mkdir -p "$OUT"
 export XDG_DATA_HOME="$PWD/tests/artifacts/xdg-data" XDG_CONFIG_HOME="$PWD/tests/artifacts/xdg-config" XDG_CACHE_HOME="$PWD/tests/artifacts/xdg-cache"
-LOCK=(flock work/locks/godot.lock timeout 3600 nice -n 10)
+LOCK=(flock work/locks/godot.lock timeout 1200 nice -n 10)
 step() { printf '\n=== %s  %s\n' "$(date +%T)" "$*"; }
 
 step "1/7 snapshot originals"
-python3 tools/model_perf/pipeline.py snapshot
+"${LOCK[@]}" python3 tools/model_perf/pipeline.py snapshot
 step "2/7 lossless face reduction"
-python3 tools/model_perf/pipeline.py reduce
+"${LOCK[@]}" python3 tools/model_perf/pipeline.py reduce
 step "3/7 dump runtime caster geometry"
 "${LOCK[@]}" godot --headless --path . --script res://tools/model_perf/dump_meshes.gd 2>&1 | grep -vE '^\s*$|^Godot Engine' | tail -n 5
 step "4/7 pre-render shadow footprints"
-python3 tools/model_perf/pipeline.py shadows
+"${LOCK[@]}" python3 tools/model_perf/pipeline.py shadows
 if [[ $GPU == 1 ]]; then
   step "5/7 pixel check (reduced vs original, game camera)"
   "${LOCK[@]}" gamescope --backend headless -w 1280 -h 720 -- godot --path . --audio-driver Dummy \
@@ -36,4 +36,4 @@ fi
 step "6/7 targeted Godot tests"
 "${LOCK[@]}" bash tests/run.sh -- --only model_perf,terrain_gpu,duet_rigs,v3_models,baked_shadow,planar 2>&1 | tail -n 3
 step "7/7 report"
-python3 tools/model_perf/pipeline.py report
+"${LOCK[@]}" python3 tools/model_perf/pipeline.py report

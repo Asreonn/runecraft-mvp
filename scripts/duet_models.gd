@@ -22,6 +22,8 @@ static func prepare(root: Node3D, spec: Dictionary) -> void:
 	var turn := Basis(Vector3.UP, float(spec.turn) * PI * 0.5)
 	var factor := float(spec.scale)
 	if spec.mode == "structure":
+		if str(spec.file).begins_with("props/duet/structures/camp_"):
+			_strip_pad(root, str(spec.file).get_file().get_basename())
 		# Preserve authored emissive surfaces. Put the correction below the root
 		# so that the existing placement code can still assign a world transform.
 		for child in root.get_children():
@@ -41,6 +43,40 @@ static func prepare(root: Node3D, spec: Dictionary) -> void:
 		if not baked.has(original):
 			baked[original] = _palette_mesh(original, spec.mode, turn, dimensions)
 		mi.mesh = baked[original]
+
+
+## Crop only the base layers of the 21 Duet camp prototypes, before scaling
+## and footprint baking. Source voxels here are 1/8 m (structures/voxlib.py).
+## Keep the authored materials and the nodes used by idle animations.
+static func _strip_pad(root: Node3D, part: String) -> void:
+	var layers := 1
+	if part.begins_with("camp_gate") or part.begins_with("camp_tower") or part == "camp_banner":
+		layers = 2
+	elif part == "camp_wall":
+		layers = 4
+	elif part == "camp_totem":
+		layers = 5
+	var cut := layers * 0.125
+	for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		var src := mi.mesh
+		var out := ArrayMesh.new()
+		for surface in src.get_surface_count():
+			var a := src.surface_get_arrays(surface)
+			var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(v.size()))
+			var kept := PackedInt32Array()
+			for i in range(0, idx.size(), 3):
+				if maxf(v[idx[i]].y, maxf(v[idx[i + 1]].y, v[idx[i + 2]].y)) > cut + 0.001:
+					kept.append(idx[i])
+					kept.append(idx[i + 1])
+					kept.append(idx[i + 2])
+			if kept.is_empty(): continue
+			for i in v.size(): v[i].y = maxf(v[i].y - cut, 0.0)
+			a[Mesh.ARRAY_VERTEX] = v
+			a[Mesh.ARRAY_INDEX] = kept
+			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+			out.surface_set_material(out.get_surface_count() - 1, src.surface_get_material(surface))
+		if out.get_surface_count() > 0: mi.mesh = out
 
 
 ## The terrain and tower shaders expect one indexed surface with sRGB vertex

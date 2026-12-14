@@ -7,7 +7,7 @@ Stages (python3 tools/model_perf/pipeline.py STAGE …):
             production/model_perf/originals/<rel> (sha256 manifest). The pipeline always reads from there, so a run
             never compounds and a new Duet delivery is picked up automatically.
   reduce    Lossless face reduction (tools/model_perf/faces.py): internal faces between touching voxels, downward faces
-            of static parts, greedy merge of equal faces, unused attributes (UV, second colour, tangents) dropped.
+            of static parts, greedy merge of equal faces. River and bridge UVs carry flow and survive reduction.
             Writes assets/<rel>. Files the reader does not support, or that would not shrink, keep the original.
   shadows   Pre-rendered sun shadow footprints (tools/model_perf/shadows.py) -> assets/shadows/footprints.png + .json.
   report    Triangle census before/after -> docs/reports/model_perf/MODEL_PERF.md + tests/artifacts/model_perf/*.json.
@@ -40,7 +40,7 @@ ART = os.path.join(ROOT, "tests", "artifacts", "model_perf")
 REPORT_DIR = os.path.join(ROOT, "docs", "reports", "model_perf")
 
 # Runtime model folders. Everything the game draws as a voxel GLB.
-SCOPE = ["units/bodies_duet", "units/enemies", "props/duet", "props/chests", "tiles/duet", "tiles", "props", "units",
+SCOPE = ["units/bodies_duet", "units/enemies", "props/duet", "props/chests", "tiles/duet", "tiles/biomes", "tiles", "props", "units",
          "summons", "runes"]
 # Parts that tilt or flip at runtime, so their downward faces can be seen: animated enemy rigs (death tips them over),
 # chest lids, and the swinging bell / idle ring of tower bodies (scripts/body_view.gd `swing`).
@@ -86,6 +86,8 @@ def scope_files() -> list[str]:
             for f in sorted(files):
                 if f.endswith(".glb"):
                     rel = os.path.relpath(os.path.join(dirpath, f), ASSETS)
+                    if d == "tiles/biomes" and not f.startswith(("path_", "river_", "bridge_", "camp_ground_")):
+                        continue
                     if rel not in seen:
                         seen.add(rel)
                         out.append(rel)
@@ -187,6 +189,10 @@ def reduce_file(src: str, dst: str, rel: str) -> dict:
     for mi, mesh in enumerate(doc.json.get("meshes", [])):
         mi_in = faces.MeshInput()
         tangent_maps = []
+        # Flow is authored per voxel. Include UV in the merge key so adjacent
+        # quads of the same colour but different flow phases stay distinct.
+        flow = rel.startswith("tiles/") and os.path.basename(rel).startswith(("river_", "bridge_"))
+        flow_prims = set()
         for prim in mesh["primitives"]:
             a = prim["attributes"]
             P = doc.accessor(a["POSITION"])
@@ -196,6 +202,9 @@ def reduce_file(src: str, dst: str, rel: str) -> dict:
             C = doc.accessor(a["COLOR_0"]).astype(np.float64) if "COLOR_0" in a else None
             T = doc.accessor(prim["indices"]).reshape(-1, 3) if "indices" in prim else np.arange(len(P)).reshape(-1, 3)
             before += len(T)
+            if flow and "TEXCOORD_0" in a and C is not None:
+                flow_prims.add(len(mi_in.prims))
+                C = np.column_stack((C, doc.accessor(a["TEXCOORD_0"])))
             mi_in.add(P, N, C, T)
             tangent_maps.append(_tangent_map(doc.accessor(a["TANGENT"]), N) if "TANGENT" in a else None)
         res = faces.reduce_mesh(mi_in, mi in static, stats)
@@ -210,7 +219,11 @@ def reduce_file(src: str, dst: str, rel: str) -> dict:
             entry = {"POSITION": np.array(r["P"], np.float32), "NORMAL": np.array(r["N"], np.float32),
                      "indices": np.array(r["T"], np.int64).ravel()}
             if r["C"] is not None:
-                entry["COLOR_0"] = np.array(r["C"], np.float32)
+                colors = np.array(r["C"], np.float32)
+                if pi in flow_prims:
+                    entry["TEXCOORD_0"] = colors[:, -2:]
+                    colors = colors[:, :-2]
+                entry["COLOR_0"] = colors
             if tangent_maps[pi] is not None:
                 entry["TANGENT"] = _tangents_for(tangent_maps[pi], entry["NORMAL"])
             new_prims[(mi, pi)] = entry

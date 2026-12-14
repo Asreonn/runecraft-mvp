@@ -12,7 +12,6 @@ const MapGen := preload("res://scripts/map_gen.gd")
 const RunV3 := preload("res://scripts/run_v3.gd")
 const CHUNK := 16
 const DrawCache := preload("res://scripts/world/terrain_draw_cache.gd")
-const RoundTiles := preload("res://scripts/world/round_tiles.gd")
 var _draw_cache := DrawCache.new()
 ## Diagnostics only: the original rebuild remains available to the equality test/probe.
 static var test_legacy_rebuild := false
@@ -69,6 +68,7 @@ static var _warmed_biomes: Dictionary = {}
 var biome_id: String = "meadow"
 var _biome_def: Dictionary = {}
 var _biome_tree_ids: Dictionary = {}
+var _camp_tiles := {}
 
 
 static func _tile_y(t: Dictionary) -> float:
@@ -99,6 +99,95 @@ static func _canonical_prop(rel: String) -> Array:
 	return [rel, 0.0]
 
 
+## Signed UV rate per river cell, in cycles/metre. Endpoints of each
+## straight or quarter-circle are one cycle apart, including reversed bends.
+## Keep this separate from the save and the packed terrain instance buffers.
+static func _flow_image(m: Dictionary) -> Image:
+	var size: Vector2i = m.get("size", Vector2i.ONE)
+	var img := Image.create(size.x, size.y, false, Image.FORMAT_RF)
+	var route: Array = m.get("river", [])
+	var next := {}
+	for i in route.size():
+		var c: Vector2i = route[i]
+		var d: Vector2i = route[i + 1] - c if i + 1 < route.size() else MapGen.DIRECTIONS[2]
+		# Two rivers are concatenated in large worlds. Each runs north to south.
+		next[c] = d if d.length_squared() == 1 else MapGen.DIRECTIONS[2]
+	for tile: Dictionary in m.tiles:
+		var c: Vector2i = tile.cell
+		if not next.has(c): continue
+		var id := str(tile.id).trim_suffix("_b")
+		# roadgen.shape uses (pi/2 - atan2(N-y, N-x)) on the elbow:
+		# measured U grows from the east edge towards north. A bridge uses E-W.
+		var north := id in ["river_corner", "river_cross"]
+		var forward: Vector2i = MapGen.DIRECTIONS[posmod((0 if north else 1) - int(tile.rot), 4)]
+		var rate := 2.0 / PI if id == "river_corner" else 0.5
+		img.set_pixelv(c, Color(rate if next[c] == forward else -rate, 0, 0))
+	return img
+
+
+## Join both wings through their courtyard. Each occupied row fills
+## towards the gate axis, leaving the outer silhouette of the blueprint.
+## S on the GLB is -cell.y. A positive quarter turn maps S to E and W to S.
+static func camp_tiles(gate: Vector2i, pieces: Array) -> Dictionary:
+	var area := {gate: true}
+	for cell: Vector2i in pieces:
+		var delta := cell - gate
+		for dx in range(0, absi(delta.x) + 1):
+			for dy in range(0, absi(delta.y) + 1):
+				area[gate + Vector2i(dx * signi(delta.x), dy * signi(delta.y))] = true
+	var result := {}
+	for c: Vector2i in area:
+		var tile := ["camp_ground_inner", 0]
+		for k in 4:
+			var south: Vector2i = MapGen.DIRECTIONS[posmod(2 - k, 4)]
+			var west: Vector2i = MapGen.DIRECTIONS[posmod(3 - k, 4)]
+			if not area.has(c + south):
+				tile = ["camp_ground_edge", k]
+				if not area.has(c + west):
+					tile = ["camp_ground_corner", k]
+					break
+			elif tile[0] == "camp_ground_inner" and area.has(c + west) and not area.has(c + south + west):
+				tile = ["camp_ground_inner_corner", k]
+		result[c] = tile
+	return result
+
+
+## Old single-route maps decide dressing after terrain setup. Replace the
+## ground entry in the same chunk instead of stacking coplanar slabs.
+func dress_legacy_camp(gate: Vector2i, pieces: Array) -> void:
+	var patch := camp_tiles(gate, pieces)
+	# Every view of this world shares the same visibility object. Keep
+	# late placements there for staged rebuilds, outside the map and saves.
+	var dressing: Dictionary = _vis.get_meta("legacy_camp_ground", {})
+	for c: Vector2i in patch:
+		for row: Array in _cells.get(c, []):
+			if str(row[0]).get_file() not in ["grass.glb", "grass_b.glb"]: continue
+			dressing[c] = patch[c]
+			row[0] = _tile_rel(patch[c][0])
+			row[1] = Transform3D(Basis(Vector3.UP, patch[c][1] * PI * 0.5), WB.cell_to_world(c))
+			_geometry_dirty = true
+			_queue_rebuild(c)
+			for d in MapGen.DIRECTIONS: _queue_rebuild(c + d)
+	_vis.set_meta("legacy_camp_ground", dressing)
+
+
+## View-only. Never consume the map RNG or rotate directional road/stair tiles.
+func _add_tile(t: Dictionary, salt: int) -> void:
+	var id := str(t.id)
+	var turn := int(t.rot)
+	if id in ["grass", "grass_b"] or id.begins_with("plateau_grass"):
+		var h := hash([salt, t.cell, 731])
+		turn = h & 3
+		if id in ["grass", "grass_b", "plateau_grass_l1", "plateau_grass_l1_b"]:
+			id = id.trim_suffix("_b") + ("_b" if h & 4 else "")
+	if _camp_tiles.has(t.cell) and (id in ["grass", "grass_b"] or id.trim_suffix("_b") == "path_end"):
+		var tile: Array = _camp_tiles[t.cell]
+		id = tile[0]
+		turn = tile[1]
+	var pos := WB.cell_to_world(t.cell) + Vector3.UP * _tile_y(t)
+	_add(t.cell, _tile_rel(id, int(t.get("level", 0))), Transform3D(Basis(Vector3.UP, turn * PI * 0.5), pos), false)
+
+
 func setup(m: Dictionary, vis: RefCounted) -> void:
 	_vis = vis
 	var v3: Variant = m.get("v3")
@@ -113,6 +202,7 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 		GROUND_MAT = ShaderMaterial.new()
 		GROUND_MAT.shader = load("res://shaders/ground_tiles.gdshader")
 	_apply_biome_shader(GROUND_MAT, _biome_def)
+	GROUND_MAT.set_shader_parameter("flow_map", ImageTexture.create_from_image(_flow_image(m)))
 	var piers := PackedVector4Array()
 	for b in m.get("bridges", [m.get("bridge")]):
 		if b is Vector2i and piers.size() < 8: piers.append(Vector4(b.x * 2.0, -b.y * 2.0, 0.0, 0.0))
@@ -122,6 +212,11 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 	GROUND_MAT.set_shader_parameter("bridge_count", 0 if wm == 2 else mini(8, m.get("bridges", [m.get("bridge")]).filter(func(b): return b is Vector2i).size()))
 	_gate_rows.clear()
 	_gate_roads = m.get("road_net", {}).get("masks", {})
+	_camp_tiles.clear()
+	if not m.has("road_net"):
+		_camp_tiles.merge(_vis.get_meta("legacy_camp_ground", {}))
+	for camp: Dictionary in m.get("road_net", {}).get("camps", []):
+		_camp_tiles.merge(camp_tiles(camp.cell, camp.cells))
 	_cells.clear()
 	_draw_cache.clear()
 	_test_uploads.clear()
@@ -160,7 +255,7 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 	var salt := hash(castle) if castle is Vector2i else 0
 	_castle_cell = castle
 	for t in m.tiles + m.get("apron_tiles", []):
-		_add(t.cell, _tile_rel(str(t.id), int(t.get("level", 0))), Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell) + Vector3(0.0, _tile_y(t), 0.0)), false)
+		_add_tile(t, salt)
 	for p in m.props + m.get("apron_props", []):
 		_add_prop(p, tree_cells, path_cells, salt)
 	_detail(m, tree_cells)
@@ -183,7 +278,7 @@ func _populate_staged(m: Dictionary) -> void:
 	var salt := hash(castle) if castle is Vector2i else 0
 	_castle_cell = castle
 	for t in m.tiles + m.get("apron_tiles", []):
-		_add(t.cell, _tile_rel(str(t.id), int(t.get("level", 0))), Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell) + Vector3(0.0, _tile_y(t), 0.0)), false)
+		_add_tile(t, salt)
 		count += 1
 		if count % 8 == 0 and Time.get_ticks_usec() - started >= SETUP_BUDGET_US:
 			_record_setup_slice(started, "tiles")
@@ -667,20 +762,11 @@ func _meshes(rel: String) -> Array:
 	if _mesh_cache.has(rel):
 		return _mesh_cache[rel]
 	var out := []
-	# The "_b" tiles only exist to make the checker; the map keeps their ids, the picture uses the base tile.
+	# Only legacy unbound "_b" aliases share their base mesh. Keep the authored Duet variants.
 	var src := rel
 	if rel.begins_with("tiles/") and rel.ends_with("_b.glb") and GLB.Duet.binding(rel).is_empty():
 		src = rel.trim_suffix("_b.glb") + ".glb"
-	# Rounded road corners (user, 10 Dec 2026): elbow / T / cross tiles are rebuilt at voxel level from their own
-	# GLB (scripts/world/round_tiles.gd); same local frame, so placement and rotation stay the source tile's.
-	if not rel.begins_with("raw:") and (src.ends_with("/path_corner.glb") or src.ends_with("/path_t.glb") or src.ends_with("/path_cross.glb")):
-		var rounded := RoundTiles.build(_meshes("raw:" + src))
-		if rounded != null:
-			var rkey := "%d|1|" % rounded.get_instance_id()
-			var out_round: Array = [[rounded, Transform3D.IDENTITY, rkey + "0", rkey + "1"]]
-			_mesh_cache[rel] = out_round
-			return out_round
-	src = src.trim_prefix("raw:")
+	# The authored 50-voxel elbows already include the fillet and verge.
 	var proto := GLB.instance(src)
 	for mi in proto.find_children("*", "MeshInstance3D", true, false):
 		var xf := Transform3D.IDENTITY
@@ -852,7 +938,11 @@ static func _prop_material(rel: String, tint_sign := 0) -> ShaderMaterial:
 			m.set_shader_parameter("all_faces", true)
 			m.set_shader_parameter("saturation", 0.95)
 			m.set_shader_parameter("value", 0.98)
-			m.set_shader_parameter("sway", {"static": 0.0, "tree": 0.022, "plant": 0.09}[k])
+			var sway: float = {"static": 0.0, "tree": 0.022, "plant": 0.09}[k]
+			m.set_shader_parameter("sway", sway)
+			if sway > 0.0:
+				m.next_pass = preload("res://scripts/planar_shadow_node.gd").wind_material(sway)
+				m.set_meta("wind_shadow", true)
 			match k:
 				"static": PROP_MAT = m
 				"tree": TREE_MAT = m

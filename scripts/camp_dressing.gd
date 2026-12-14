@@ -527,6 +527,11 @@ static func build(game, n: Node3D, s: float, cell: Vector2i, planning_index := -
 		taken.append(c)
 		game.wb.take_cell(c)
 		game.wb.buildable_all.erase(c)
+	if n != null and not road_layout:
+		# Standalone layout boards reserve the same cells without a terrain renderer.
+		var terrain = game.wb.get("terrain")
+		if terrain != null:
+			terrain.dress_legacy_camp(at, taken)
 	return taken
 
 

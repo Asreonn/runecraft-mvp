@@ -119,13 +119,14 @@ func _information(game, t) -> void:
 	game.set_menu_pause(false)
 	game.hud._update_live(0.0)
 	var fronts: Array = game.camps.front_roads(1)
-	# User 3 Dec: no gate chips in the top bar; the next wave's road is marked in the 3D world instead
-	t.check(not game.hud.next_mix.visible and fronts.size() == 1,
-		"prep shows no gate chip in the top bar")
+	# User 3 Dec: no gate chips in the top bar (the road is marked in the 3D world); user 13 Dec: the top bar shows the
+	# next wave's enemy kinds with their counts — cells with a count badge, no road / gate information
+	var cells: Array = game.hud.next_mix.get_children()
+	t.check(game.hud.next_mix.visible and not cells.is_empty() and cells.all(func(c): return c.get_node_or_null("CountBadge") != null)
+		and fronts.size() == 1, "prep shows the next wave's kinds with counts, no gate chip")
 	var markers: Node = game.get_node_or_null("FrontMarkers")
 	t.check(markers != null and markers._marks.size() == fronts.size(), "the scheduled road gets one in-world front marker")
 	var road: int = fronts[0]
-	var gate: Vector2i = game.map.road_net.roads[road].gate
 	var line: Array = game.map.road_net.roads[road].principal
 	var last := -1
 	for i in line.size():
@@ -141,13 +142,16 @@ func _information(game, t) -> void:
 		"one billboard rank badge from the 2D Factory, never depth-hidden")
 	t.check(not mark.is_empty() and int(mark.rank) == markers.rank_for(road, 1) and markers.rank_for(road, 1) <= 1,
 		"the opening wave reads as a raid / warband rank (one camp, no champion)")
-	t.check(markers.find_children("*", "Sprite3D", true, false).all(func(sp): return (sp as Sprite3D).axis != Vector3.AXIS_Y),
-		"nothing is painted on the road (no ground chevrons)")
+	t.check(not markers._arrows.is_empty() and markers._arrows.keys().all(func(c):
+		return game.cell_visible(c) and game.cell_visible(c + markers._arrows[c])),
+		"next-wave arrows join only explored cells")
 	game.hud._update_live(0.0)
 	t.check(markers != null and markers._marks.size() == fronts.size(), "refreshing the HUD keeps the same markers")
-	t.check(game.world_rt.shown_fronts == fronts and game.world_rt.front_glow.visible
-		and game.world_rt.front_paths.all(func(path): return path[0] == gate and path.all(game.world_rt.cell_visible)),
-		"only the explored road contiguous with the scheduled gate glows in prep")
+	var active_route: Array = game.map.road_net.routes[game.camps.camps[game.camps.plan(1)[0]].route]
+	t.check(game.world_rt.shown_fronts == fronts and markers._arrows.keys().all(func(c):
+		var i := active_route.find(c)
+		return i >= 0 and i + 1 < active_route.size() and active_route[i + 1] == c + markers._arrows[c]),
+		"arrows follow the scheduled camp branch toward the castle")
 	var opening: Array = game.wave_plan(1) + game.wave_plan(2)
 	t.check(not opening.is_empty() and opening.all(func(kind): return kind in ["normal", "fast", "brute"]),
 		"the first two armies have no mage, heavy specials or champion")
@@ -172,7 +176,7 @@ func _information(game, t) -> void:
 	game.start_wave()
 	game._waves(0.05)
 	game.hud._update_live(0.0)
-	t.check(game.world_rt.shown_fronts.is_empty() and not game.world_rt.front_glow.visible and game.hud.next_mix.visible
+	t.check(game.world_rt.shown_fronts.is_empty() and markers._arrows.is_empty() and markers._pins.is_empty() and game.hud.next_mix.visible
 		and game.hud.next_mix.get_child_count() > 0, "world indicators sink and combat shows spawned enemy kinds")
 	_clear_streams(game)
 	game._waves(0.0)

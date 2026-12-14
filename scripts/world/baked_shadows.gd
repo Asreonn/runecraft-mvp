@@ -142,6 +142,9 @@ func _casters() -> Array:
 		var g := gi as GeometryInstance3D
 		if g.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or not g.is_visible_in_tree():
 			continue
+		# Wind casters already project the bent mesh in their material's next pass.
+		if g.material_override != null and g.material_override.has_meta("wind_shadow"):
+			continue
 		if g is MultiMeshInstance3D:
 			var mm: MultiMesh = (g as MultiMeshInstance3D).multimesh
 			if mm == null or mm.mesh == null or mm.instance_count == 0:

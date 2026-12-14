@@ -101,6 +101,7 @@ static func _planar_shadows(root: Node, rel: String) -> void:
 		var sh: Node3D = preload("res://scripts/planar_shadow_node.gd").new()
 		sh.name = "PlanarShadow"
 		sh.mesh = mi.mesh
+		sh.road_actor = rel.begins_with("units/enem")
 		mi.add_child(sh)
 		sh.owner = root
 

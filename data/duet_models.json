@@ -1356,12 +1356,6 @@
     "scale_y": 0.64,
     "turn": 0
   },
-  "tiles/biomes/canyon/bridge_crossing.glb": {
-    "file": "tiles/duet/canyon/canyon_bridge.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
   "tiles/biomes/canyon/grass.glb": {
     "file": "tiles/duet/canyon/canyon_grass.glb",
     "mode": "tile",
@@ -1373,42 +1367,6 @@
     "mode": "tile",
     "scale": 1.0,
     "turn": 0
-  },
-  "tiles/biomes/canyon/path_corner.glb": {
-    "file": "tiles/duet/canyon/canyon_path_corner.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/biomes/canyon/path_cross.glb": {
-    "file": "tiles/duet/canyon/canyon_path_cross.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/canyon/path_end.glb": {
-    "file": "tiles/duet/canyon/canyon_path_end.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/canyon/path_straight.glb": {
-    "file": "tiles/duet/canyon/canyon_path_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/canyon/path_straight_specks.glb": {
-    "file": "tiles/duet/canyon/canyon_path_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/canyon/path_t.glb": {
-    "file": "tiles/duet/canyon/canyon_path_t.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
   },
   "tiles/biomes/canyon/plateau_grass_l1.glb": {
     "file": "tiles/duet/canyon/canyon_plateau.glb",
@@ -1434,42 +1392,6 @@
     "scale": 1.0,
     "turn": 0
   },
-  "tiles/biomes/canyon/river_corner.glb": {
-    "file": "tiles/duet/canyon/canyon_river_corner.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/biomes/canyon/river_cross.glb": {
-    "file": "tiles/duet/canyon/canyon_river_cross.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/canyon/river_end.glb": {
-    "file": "tiles/duet/canyon/canyon_river_end.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/canyon/river_straight.glb": {
-    "file": "tiles/duet/canyon/canyon_river_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/biomes/canyon/river_t.glb": {
-    "file": "tiles/duet/canyon/canyon_river_t.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 2
-  },
-  "tiles/biomes/glacier/bridge_crossing.glb": {
-    "file": "tiles/duet/glacier/glacier_bridge.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
   "tiles/biomes/glacier/grass.glb": {
     "file": "tiles/duet/glacier/glacier_grass.glb",
     "mode": "tile",
@@ -1481,42 +1403,6 @@
     "mode": "tile",
     "scale": 1.0,
     "turn": 0
-  },
-  "tiles/biomes/glacier/path_corner.glb": {
-    "file": "tiles/duet/glacier/glacier_path_corner.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/biomes/glacier/path_cross.glb": {
-    "file": "tiles/duet/glacier/glacier_path_cross.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/glacier/path_end.glb": {
-    "file": "tiles/duet/glacier/glacier_path_end.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/glacier/path_straight.glb": {
-    "file": "tiles/duet/glacier/glacier_path_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/glacier/path_straight_specks.glb": {
-    "file": "tiles/duet/glacier/glacier_path_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/glacier/path_t.glb": {
-    "file": "tiles/duet/glacier/glacier_path_t.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
   },
   "tiles/biomes/glacier/plateau_grass_l1.glb": {
     "file": "tiles/duet/glacier/glacier_plateau.glb",
@@ -1542,42 +1428,6 @@
     "scale": 1.0,
     "turn": 0
   },
-  "tiles/biomes/glacier/river_corner.glb": {
-    "file": "tiles/duet/glacier/glacier_river_corner.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/biomes/glacier/river_cross.glb": {
-    "file": "tiles/duet/glacier/glacier_river_cross.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/glacier/river_end.glb": {
-    "file": "tiles/duet/glacier/glacier_river_end.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/glacier/river_straight.glb": {
-    "file": "tiles/duet/glacier/glacier_river_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/biomes/glacier/river_t.glb": {
-    "file": "tiles/duet/glacier/glacier_river_t.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 2
-  },
-  "tiles/biomes/mountain/bridge_crossing.glb": {
-    "file": "tiles/duet/mountain/mountain_bridge.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
   "tiles/biomes/mountain/grass.glb": {
     "file": "tiles/duet/mountain/mountain_grass.glb",
     "mode": "tile",
@@ -1589,42 +1439,6 @@
     "mode": "tile",
     "scale": 1.0,
     "turn": 0
-  },
-  "tiles/biomes/mountain/path_corner.glb": {
-    "file": "tiles/duet/mountain/mountain_path_corner.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/biomes/mountain/path_cross.glb": {
-    "file": "tiles/duet/mountain/mountain_path_cross.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/mountain/path_end.glb": {
-    "file": "tiles/duet/mountain/mountain_path_end.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/mountain/path_straight.glb": {
-    "file": "tiles/duet/mountain/mountain_path_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/mountain/path_straight_specks.glb": {
-    "file": "tiles/duet/mountain/mountain_path_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/mountain/path_t.glb": {
-    "file": "tiles/duet/mountain/mountain_path_t.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
   },
   "tiles/biomes/mountain/plateau_grass_l1.glb": {
     "file": "tiles/duet/mountain/mountain_plateau.glb",
@@ -1650,42 +1464,6 @@
     "scale": 1.0,
     "turn": 0
   },
-  "tiles/biomes/mountain/river_corner.glb": {
-    "file": "tiles/duet/mountain/mountain_river_corner.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/biomes/mountain/river_cross.glb": {
-    "file": "tiles/duet/mountain/mountain_river_cross.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/mountain/river_end.glb": {
-    "file": "tiles/duet/mountain/mountain_river_end.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/mountain/river_straight.glb": {
-    "file": "tiles/duet/mountain/mountain_river_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/biomes/mountain/river_t.glb": {
-    "file": "tiles/duet/mountain/mountain_river_t.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 2
-  },
-  "tiles/biomes/volcanic/bridge_crossing.glb": {
-    "file": "tiles/duet/volcanic/volcanic_bridge.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
   "tiles/biomes/volcanic/grass.glb": {
     "file": "tiles/duet/volcanic/volcanic_grass.glb",
     "mode": "tile",
@@ -1697,42 +1475,6 @@
     "mode": "tile",
     "scale": 1.0,
     "turn": 0
-  },
-  "tiles/biomes/volcanic/path_corner.glb": {
-    "file": "tiles/duet/volcanic/volcanic_path_corner.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/biomes/volcanic/path_cross.glb": {
-    "file": "tiles/duet/volcanic/volcanic_path_cross.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/volcanic/path_end.glb": {
-    "file": "tiles/duet/volcanic/volcanic_path_end.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/volcanic/path_straight.glb": {
-    "file": "tiles/duet/volcanic/volcanic_path_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/volcanic/path_straight_specks.glb": {
-    "file": "tiles/duet/volcanic/volcanic_path_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/volcanic/path_t.glb": {
-    "file": "tiles/duet/volcanic/volcanic_path_t.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
   },
   "tiles/biomes/volcanic/plateau_grass_l1.glb": {
     "file": "tiles/duet/volcanic/volcanic_plateau.glb",
@@ -1758,42 +1500,6 @@
     "scale": 1.0,
     "turn": 0
   },
-  "tiles/biomes/volcanic/river_corner.glb": {
-    "file": "tiles/duet/volcanic/volcanic_river_corner.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/biomes/volcanic/river_cross.glb": {
-    "file": "tiles/duet/volcanic/volcanic_river_cross.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/volcanic/river_end.glb": {
-    "file": "tiles/duet/volcanic/volcanic_river_end.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/biomes/volcanic/river_straight.glb": {
-    "file": "tiles/duet/volcanic/volcanic_river_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/biomes/volcanic/river_t.glb": {
-    "file": "tiles/duet/volcanic/volcanic_river_t.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 2
-  },
-  "tiles/bridge_crossing.glb": {
-    "file": "tiles/duet/meadow/meadow_bridge.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
   "tiles/grass.glb": {
     "file": "tiles/duet/meadow/meadow_grass.glb",
     "mode": "tile",
@@ -1805,42 +1511,6 @@
     "mode": "tile",
     "scale": 1.0,
     "turn": 0
-  },
-  "tiles/path_corner.glb": {
-    "file": "tiles/duet/meadow/meadow_path_corner.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/path_cross.glb": {
-    "file": "tiles/duet/meadow/meadow_path_cross.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/path_end.glb": {
-    "file": "tiles/duet/meadow/meadow_path_end.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/path_straight.glb": {
-    "file": "tiles/duet/meadow/meadow_path_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/path_straight_specks.glb": {
-    "file": "tiles/duet/meadow/meadow_path_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/path_t.glb": {
-    "file": "tiles/duet/meadow/meadow_path_t.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
   },
   "tiles/plateau_grass_l1.glb": {
     "file": "tiles/duet/meadow/meadow_plateau.glb",
@@ -1865,36 +1535,6 @@
     "mode": "tile",
     "scale": 1.0,
     "turn": 0
-  },
-  "tiles/river_corner.glb": {
-    "file": "tiles/duet/meadow/meadow_river_corner.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/river_cross.glb": {
-    "file": "tiles/duet/meadow/meadow_river_cross.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/river_end.glb": {
-    "file": "tiles/duet/meadow/meadow_river_end.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 0
-  },
-  "tiles/river_straight.glb": {
-    "file": "tiles/duet/meadow/meadow_river_straight.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 1
-  },
-  "tiles/river_t.glb": {
-    "file": "tiles/duet/meadow/meadow_river_t.glb",
-    "mode": "tile",
-    "scale": 1.0,
-    "turn": 2
   },
   "units/bodies/bell_g1.glb": {
     "file": "units/bodies_duet/bell_g1.glb",

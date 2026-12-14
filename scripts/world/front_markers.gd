@@ -1,8 +1,6 @@
 extends Node3D
-## Front markers (user 2026-12-03: "where the enemies come from must not show in the top bar; put a mark on the road in
-## the 3D world with a UI element"; then: "no marker painted on the road — one polished, quality UI element; its look
-## follows the size of the wave coming from there: simple ones less menacing, evolving like military ranks — one camp,
-## two camps at once, a boss, two bosses at once…").
+## Threat ranks (3 Dec) stay above their fronts. During preparation,
+## Duet pins identify revealed exits and ground arrows trace the next wave.
 ## For every road the director sends the next wave on, ONE billboard rank badge (2D Factory `hudv3.threat`, states
 ## default/r1–r4) floats over the road where it leaves the explored area (the fog edge, or the road's far end):
 ##   R0 raid (one camp, an early attack)        bright red shield, one gold chevron
@@ -27,6 +25,9 @@ const RANK_GLOW := [Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color("#E04040"), Colo
 var game
 var _marks: Array = []            # {road, rank, root, badge, halo, skulls}
 var _sig := ""
+var _route_view: Node3D
+var _pins: Array[Sprite3D] = []
+var _arrows := {}  # cell -> outgoing step, shared stretches drawn once
 
 
 func setup(g) -> void:
@@ -43,6 +44,8 @@ func show_roads(roads: Array, wave := -1) -> void:
 		cells[road] = ats
 		for at in ats:
 			parts.append("%d:%s:%d" % [road, str(at.get("cell", "-")), rank_for(road, wave)])
+	if game != null and game.camps != null and not roads.is_empty():
+		parts.append("%d:%d:%d:%s" % [game.camps.get_instance_id(), wave, game.world_rt.vis.revision, game.wave_state])
 	var sig := ",".join(parts)
 	if sig == _sig:
 		return
@@ -50,6 +53,12 @@ func show_roads(roads: Array, wave := -1) -> void:
 	for m in _marks:
 		(m.root as Node3D).queue_free()
 	_marks.clear()
+	_pins.clear()
+	_arrows.clear()
+	if _route_view != null:
+		_route_view.hide()
+		_route_view.queue_free()
+		_route_view = null
 	if game == null or not game.map.has("road_net"):
 		return
 	for road: int in roads:
@@ -57,7 +66,73 @@ func show_roads(roads: Array, wave := -1) -> void:
 			if at.is_empty():
 				continue
 			_marks.append(_build(road, at.cell, rank_for(road, wave), bool(at.get("camp", false))))
-	set_process(not _marks.is_empty())
+	if not roads.is_empty() and wave > 0 and game.wave_state == "build":
+		_show_routes(roads, wave)
+	set_process(not _marks.is_empty() or not _pins.is_empty())
+
+
+func _show_routes(roads: Array, wave: int) -> void:
+	_route_view = Node3D.new()
+	_route_view.name = "NextRoutes"
+	add_child(_route_view)
+	var planned: Array = game.camps.plan(wave)
+	var batches := {}
+	for camp: Dictionary in game.camps.camps:
+		if camp.status in ["destroyed", "routed"] or int(camp.attacks_left) <= 0: continue
+		var route: Array = game.map.road_net.routes[camp.route]
+		if route.size() < 2: continue
+		var active: bool = camp.id in planned and camp.road in roads
+		if game.cell_visible(route[0]) and game.cell_visible(route[1]):
+			var waves: Array = game.camps.camp_waves[camp.id]
+			var boss: bool = active and not waves.is_empty() and waves[-1] == wave
+			var state := ("boss" if boss else "next") if active else "later"
+			# Factory camp_exit_badge already embeds icon.ui.camp_exit at 24 px.
+			var pin := _sprite(Kit.tex("hudv3.camp_exit_badge", state), BADGE_PX, 13)
+			pin.offset.y = 22.0  # 40x48, tip at (20,46)
+			pin.name = "Exit%d" % int(camp.id)
+			pin.set_meta("state", state)
+			_route_view.add_child(pin)
+			pin.global_position = game.cell_world(route[1]) + Vector3.UP * 0.06
+			_pins.append(pin)
+		if not active: continue
+		# Start at the castle and stop at the first unknown cell. No
+		# isolated segment beyond fog may disclose the attacking branch.
+		for i in range(route.size() - 2, 0, -1):
+			var c: Vector2i = route[i]
+			if not game.cell_visible(c) or not game.cell_visible(route[i + 1]): break
+			if _arrows.has(c) or (i == 1 and game.cell_visible(route[0])): continue
+			var step: Vector2i = route[i + 1] - c
+			var bend: bool = game.cell_visible(route[i - 1]) and c - route[i - 1] != step
+			var kind := "dot" if bend else ("chevron_double" if i == 2 else "chevron")
+			if not bend and i % 2 != 0: continue
+			_arrows[c] = step
+			var at: Vector3 = game.cell_world(c) + Vector3.UP * 0.055
+			if not batches.has(kind): batches[kind] = []
+			batches[kind].append(Transform3D(Basis(Vector3.UP, atan2(float(step.y), float(step.x))), at))
+	for kind: String in batches:
+		_draw_arrows(kind, batches[kind])
+
+
+## One depth-tested ground draw per factory state. Nothing through enemies.
+func _draw_arrows(kind: String, poses: Array) -> void:
+	var plane := PlaneMesh.new()
+	plane.size = Vector2.ONE * 1.28
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_texture = Kit.tex("world.path_arrow", kind)
+	mat.albedo_color = Color("#F06A5A")
+	plane.material = mat
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = plane
+	mm.instance_count = poses.size()
+	for i in poses.size(): mm.set_instance_transform(i, poses[i])
+	var draw := MultiMeshInstance3D.new()
+	draw.name = kind
+	draw.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	draw.multimesh = mm
+	_route_view.add_child(draw)
 
 
 ## Threat rank of `road` in wave `wave` from the director's public schedule.
@@ -178,9 +253,10 @@ func _build(road: int, cell: Vector2i, rank: int, over_camp := false) -> Diction
 	var skulls: Array = []
 	var n := 2 if rank == 4 else (1 if rank == 3 else 0)
 	if n > 0:
-		# 4 Dec (user: "the middle icon has a scale problem"): the skull is drawn large in the factory
-		# (`icon.ui.skull_badge`, native pixels) and shown 1:1 — never a stretched small glyph (UI_RULES 1:1)
-		var skull_tex: Texture2D = Kit.icon_tight("ui", "skull_badge" if n == 1 else "skull", Color("#FFE9A8"))
+		# 4 Dec (user: "the middle icon has a scale problem"): shown 1:1, never a stretched glyph (UI_RULES 1:1).
+		# 13 Dec (user: "the old and new icon clash"): Duet's `icon.ui.skull_badge` carries its own white shield plate,
+		# which sat on top of the threat shield; the plain skull glyph goes on the badge face instead.
+		var skull_tex: Texture2D = Kit.icon_tight("ui", "skull", Color("#FFE9A8"))
 		for k in n:
 			var sk := _sprite(skull_tex, px, 12)
 			# the shield face centre sits 2 badge px above the texture centre (68×90 badge); two skulls side by side
@@ -191,17 +267,32 @@ func _build(road: int, cell: Vector2i, rank: int, over_camp := false) -> Diction
 
 
 func _process(_dt: float) -> void:
-	if _marks.is_empty() or game == null:
+	if (_marks.is_empty() and _pins.is_empty()) or game == null:
 		set_process(false)
 		return
 	var t := Time.get_ticks_msec() * 0.001
 	var zoom: float = game.cam.size if game.cam != null else REF_ZOOM
 	var s := clampf(zoom / REF_ZOOM, 0.85, 2.2)          # a UI element: about the same size on screen at every zoom
+	var px: float = zoom / maxf(1.0, get_viewport().get_visible_rect().size.y)
+	for pin in _pins:
+		pin.pixel_size = px
+		if pin.get_meta("state") == "next": pin.modulate.a = 0.92 + 0.08 * sin(t * 2.0)
 	for m in _marks:
 		var badge: Sprite3D = m.badge
 		var rank: int = m.rank
 		badge.position.y = HOVER * s + 0.06 * sin(t * (2.0 + 0.4 * rank))
 		badge.scale = Vector3.ONE * s
+		# Q/E can project the exit just behind its gate. Keep the rank
+		# above the native-size pin while leaving the tip on the exit.
+		if not _pins.is_empty() and game.cam != null:
+			var center: Vector2 = game.cam.unproject_position(badge.global_position)
+			var half := Vector2(badge.texture.get_size()) * (badge.pixel_size * s * 0.5 / px)
+			var shift := 0.0
+			for pin in _pins:
+				var tip: Vector2 = game.cam.unproject_position(pin.global_position)
+				if absf(tip.x - center.x) < half.x + 22.0 and tip.y >= center.y - half.y:
+					shift = maxf(shift, center.y + half.y + 50.0 - tip.y)
+			badge.position.y += shift * px * sqrt(2.0)
 		var halo: Sprite3D = m.halo
 		if halo != null:
 			halo.modulate.a = 0.28 + 0.18 * sin(t * (2.2 + 1.2 * float(rank - 2)))

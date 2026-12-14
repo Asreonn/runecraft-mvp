@@ -1,6 +1,6 @@
 shader_type spatial;
-// Ground tiles. The grid stays in the logic, not in the picture (no checker: terrain_view draws every *_b tile with
-// its base mesh). User 2026-11-08: "zemin shader blur oluyor, su shader oyun stiline uygun değil, daha canlı" →
+// Ground tiles. TerrainView hashes local grass variants and rotations to avoid a checkerboard.
+// User 2026-11-08: "zemin shader blur oluyor, su shader oyun stiline uygun değil, daha canlı" →
 // top faces get CRISP voxel-scale texture (2-voxel cells: brightness jitter, sparse light blades / dark grains) over a
 // very gentle world-space tone, instead of the soft fbm blotches that read as blur. Water is cartoon water: two flat
 // azure that deepens toward mid-channel (from the river model's own colour bands), slow crossing swells and a
@@ -32,6 +32,8 @@ uniform vec3 water_light = vec3(0.24, 0.56, 0.66);
 uniform vec3 water_glint = vec3(0.82, 0.94, 0.97);
 // Run v3 biome overrides (defaults preserve the exact meadow look for legacy & meadow maps)
 uniform int water_mode = 0;                          // 0 = meadow blue, 1 = high-chroma blue water, 2 = molten lava
+uniform sampler2D flow_map : filter_nearest, repeat_disable;
+varying float flow_rate;
 uniform float water_roughness = 0.32;
 uniform float water_emissive = 0.0;                  // >0 for subtle molten lava self-glow
 uniform vec3 side_tint = vec3(1.04, 1.01, 0.96);     // cliff / bank side lift tint
@@ -67,14 +69,17 @@ float fbm2(vec2 p) { return noise(p) * 0.65 + noise(p * 2.03 + 7.1) * 0.35; }
 
 vec3 to_linear(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
 
+#include "res://shaders/decor_wind.gdshaderinc"
+
 void vertex() {
-	if (sway > 0.0) {
-		// gentle wind: the bend grows with height above the prop's base, each instance on its own phase
-		vec2 at = MODEL_MATRIX[3].xz;
-		float h = max(VERTEX.y, 0.0);
-		float t = TIME * 1.3 + at.x * 0.37 + at.y * 0.23;
-		VERTEX.x += (sin(t) * 0.7 + sin(t * 2.3 + 1.7) * 0.3) * sway * h;
-		VERTEX.z += sin(t * 0.8 + 0.9) * 0.4 * sway * h;
+	if (sway > 0.0) VERTEX = wind_vertex(VERTEX, MODEL_MATRIX[3].xz, TIME, sway);
+	flow_rate = 0.0;
+	// Only the submerged channel top (-3 voxels) carries flow. Pale rock,
+	// snow and warm road pixels must never enter the water palette.
+	if (!all_faces && VERTEX.y < -0.10 && NORMAL.y > 0.5) {
+		ivec2 cell = ivec2(round(MODEL_MATRIX[3].xz * vec2(0.5, -0.5)));
+		ivec2 extent = textureSize(flow_map, 0);
+		flow_rate = texelFetch(flow_map, clamp(cell, ivec2(0), extent - 1), 0).r;
 	}
 	v_tint = tint;
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -85,9 +90,6 @@ void fragment() {
 	vec3 base = COLOR.rgb;
 	vec3 emission = vec3(0.0);
 	float roughness = roughness_value;
-	bool is_water = (water_mode == 0) ? (base.b > base.r && base.b > base.g)
-		: (water_mode == 1 ? (base.b > base.r + 0.22 && base.b >= base.g - 0.02)
-		: (base.r > 0.72 && base.r - base.b > 0.45));
 	if (all_faces) {
 		// Consolidated tree foliage variants (-1 = cool emerald, +1 = warm sunlit; bark untouched).
 		if (abs(v_tint) > 0.5 && base.g > base.r && base.g > base.b) {
@@ -95,18 +97,19 @@ void fragment() {
 		}
 		float luma = dot(base, vec3(0.299, 0.587, 0.114));
 		base = mix(vec3(luma), base, saturation) * value;
-	} else if (up > 0.5 && is_water) {
-		// simple moving water with depth (user 2026-11-09: "ortaya gittikçe derinleşiyor gibi, modelde vardı"):
-		// the river voxels already step from a light bank band (luma ~0.70) through a mid band (~0.52) to a dark
-		// centre (~0.43); that luma becomes depth, shallow turquoise at the banks to deep blue mid-channel. Two slow
-		// crossing swells lighten it softly, a faint crest rides on top; no glints, no pixel noise.
+	} else if (up > 0.5 && abs(flow_rate) > 0.01) {
+		// UV is constant per voxel. A symmetric cross-channel wave meets
+		// either handedness of a bend without flipping its highlights.
 		vec2 p = world_pos.xz;
 		float luma = dot(base, vec3(0.299, 0.587, 0.114));
 		float depth = 1.0 - smoothstep(0.45, 0.68, luma);
 		vec3 water = mix(water_light, water_deep, depth);
-		float swell = (sin(p.x * 1.1 + p.y * 0.7 + TIME * 1.1) + sin(-p.x * 0.6 + p.y * 1.3 + TIME * 0.8)) * 0.25 + 0.5;
-		water = mix(water, water_light, smoothstep(0.48, 0.94, swell) * mix(0.26, 0.14, depth));
-		water = mix(water, water_glint, smoothstep(0.92, 0.99, swell) * 0.15);
+		float across = abs(UV.y - 0.5);
+		float phase = UV.x * flow_rate - TIME * (water_mode == 2 ? 0.19 : 0.38);
+		float swell = sin(6.283185 * (phase + 0.38 * across));
+		float crest = smoothstep(0.84, 0.995, swell) * (0.55 + 0.45 * cos(21.0 * across));
+		water = mix(water, water_light, 0.12 * (1.0 + swell));
+		water = mix(water, water_glint, crest * 0.30);
 		// crisp voxel-stepped shore-foam shimmer along the shallow bank rim (disabled on volcanic lava: water_mode == 2)
 		if (water_mode != 2 && depth < 0.22) {
 			vec2 qbank = floor(p / CELL) * CELL;

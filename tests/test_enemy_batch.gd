@@ -27,7 +27,7 @@ func _remove(g, e) -> void:
 
 func run(g, t) -> void:
 	t.context = "enemy_batch"
-	# The planar per-limb path first (models without a pre-rendered footprint); the footprint path is proven below.
+	# The planar per-limb path first (models without a pre-rendered footprint); the atlas-enabled path is proven below.
 	Fp.disabled = true
 	for kind: String in Enemy.DEFAULT_TYPES:
 		var e = _spawn(g, kind)
@@ -87,7 +87,7 @@ func run(g, t) -> void:
 		"leaving and reentering the scene tree releases and restores slots")
 
 	var hit = actors[0]
-	var lane_path = hit.path   # kept: the footprint section below runs after every actor is freed
+	var lane_path = hit.path   # kept: the atlas section below runs after every actor is freed
 	hit.flash = 0.12
 	hit.refresh_visual(g.now, 0.02)
 	var flash_model: Node3D = hit.model
@@ -123,7 +123,8 @@ func run(g, t) -> void:
 		return n is MultiMeshInstance3D and n.multimesh == tint_group.body.instances)[0] as MultiMeshInstance3D
 	var tint := tint_draw.multimesh.mesh.surface_get_material(0) as BaseMaterial3D
 	var original := group.body.instances.mesh.surface_get_material(0) as BaseMaterial3D
-	t.check(tint_group != group and tint_group.body.shadows.mesh == group.body.shadows.mesh
+	t.check(tint_group != group and tint_group.body.shadows == tint_group.body.instances
+		and tint_group.body.shadows.mesh.get_faces() == group.body.shadows.mesh.get_faces()
 		and tint.albedo_color.is_equal_approx(original.albedo_color * Color("#804020")), "elemental tint splits the batch by material")
 	t.check(g.vfx._enemy_batch.get_children().any(func(n):
 		return n is MultiMeshInstance3D and n.multimesh == tint_group.body.shadows and n.material_override == PlanarShadow.material()), "planar pass uses the live shared shadow material")
@@ -140,7 +141,7 @@ func run(g, t) -> void:
 	t.check(group.body.instances.visible_instance_count == 0 and group.body.shadows.visible_instance_count == 0
 		and group.contact.instances.visible_instance_count == 0, "freeing actors releases every slot")
 
-	# Pre-rendered footprints (tools/model_perf, scripts/world/footprints.gd): one quad per enemy, no limb shadows.
+	# Enabling the static atlas must never freeze a moving rig.
 	Fp.disabled = false
 	var fb := Batch.new()
 	g.add_child(fb)
@@ -150,19 +151,19 @@ func run(g, t) -> void:
 	fe.visible = true
 	fe.refresh_visual(g.now, 0.0)
 	var fg: Batch.Group = fe._batch_group
-	if t.check(Fp.has(fe._asset) and fg != null and fg.fp_key == fe._asset and fg.footprint != null, "enemy model has a pre-rendered footprint group", fe._asset):
-		t.check(fg.limbs.all(func(l): return l.shadows == null), "footprint replaces every limb planar shadow")
-		t.check(fg.footprint.instances.visible_instance_count == 1 and fg.footprint.instances.use_custom_data
-			and fe._fp_slot.custom.b > 0.0 and fe._fp_slot.custom.a > 0.0, "one footprint quad per enemy carries its atlas rectangle")
-		t.check(absf(fe._fp_slot.pose.origin.y - fe.global_position.y) < 0.05 and absf(fe._fp_slot.pose.basis.y.length()) > 0.0,
-			"footprint lies on the enemy's own ground plane")
+	if t.check(Fp.has(fe._asset) and fg != null, "atlas contains this model", fe._asset):
+		t.check(fg.limbs.all(func(l): return l.shadows == l.instances and l.shadows.visible_instance_count == 1),
+			"every limb projects the exact live pose buffer even with an atlas entry")
+		var passes := fb.get_children().filter(func(n): return n is MultiMeshInstance3D and n.material_override == PlanarShadow.material())
+		t.check(passes.size() == fg.limbs.size() and passes.all(func(n): return n.get_instance_shader_parameter("ground_y") == 0.0),
+			"one projection per limb uses the same road plane")
 		fe.flash = 0.12
 		fe.refresh_visual(g.now, 0.02)
-		t.check(fe.model != null and fe.model.find_children("PlanarShadow", "", true, false).is_empty() and fe._fp_slot.index >= 0,
-			"node takeover keeps the footprint quad and adds no planar copies")
+		t.check(fe.model != null and fe.model.find_children("PlanarShadow", "", true, false).size() == fg.limbs.size()
+			and fg.limbs.all(func(l): return l.shadows.visible_instance_count == 0), "node takeover projects only the live node pose")
 		fe.play_death()
-		t.check(fe._fp_slot.index < 0 and fe._fp_node != null and fg.footprint.instances.visible_instance_count == 0,
-			"death moves the footprint from the batch to a node")
+		t.check(fe.model != null and not fe.model.find_children("PlanarShadow", "", true, false).is_empty()
+			and fe.get_node_or_null("FootprintShadow") == null, "death keeps the animated shadow without a second footprint")
 	fe.free()
 	fb.free()
 	t.finish()

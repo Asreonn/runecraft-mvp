@@ -10,9 +10,13 @@ uniform float strength = 0.5;
 uniform float lift = 0.0;                        // actors stand on the ground surface at their origin
 instance uniform float ground_y = -1000.0;       // explicit ground plane (towers on plateaus); default: actor origin
 
+#include "res://shaders/decor_wind.gdshaderinc"
+uniform float sway = 0.0;
+
 void vertex() {
+	if (sway > 0.0) VERTEX = wind_vertex(VERTEX, MODEL_MATRIX[3].xz, TIME, sway);
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	float plane = ground_y > -999.0 ? ground_y : NODE_POSITION_WORLD.y + lift;
+	float plane = ground_y > -999.0 ? ground_y : MODEL_MATRIX[3].y + lift;
 	float h = max(w.y - plane, 0.0);
 	w += sun_dir * (h / max(-sun_dir.y, 0.05));
 	w.y = plane + 0.004;

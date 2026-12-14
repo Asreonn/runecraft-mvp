@@ -539,7 +539,7 @@
         ],
         "trees_medium": [
           "cyn_cactus_arms",
-          "deco_tree_palm_med"
+          "cyn_cactus_cluster"
         ],
         "trees_big": [
           "cyn_hoodoo_big",
@@ -609,10 +609,6 @@
           "cyn_cactus_arms": [
             24,
             12
-          ],
-          "deco_tree_palm_med": [
-            28,
-            28
           ],
           "cyn_hoodoo_big": [
             32,

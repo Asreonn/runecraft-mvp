@@ -74,6 +74,7 @@ static func apply(name, env: Environment, sun: DirectionalLight3D, viewport: Vie
 		sun.shadow_enabled = not baked
 		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if p.shadow_splits == 4 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		sun.shadow_blur = p.shadow_blur
+	preload("res://scripts/planar_shadow_node.gd").sync_wind()
 
 
 ## Upscaling (user 3 Dec: "add FSR — 2K 120 FPS average is my target"). The 3D scene renders at `scale` of the window and

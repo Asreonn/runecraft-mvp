@@ -9,7 +9,6 @@ const GLB := preload("res://scripts/glb.gd")
 const Art := preload("res://scripts/enemy_art.gd")
 const Rig := preload("res://scripts/vfx/enemy_rig.gd")
 const EnemyBatch := preload("res://scripts/vfx/enemy_batch.gd")
-const Fp := preload("res://scripts/world/footprints.gd")
 
 ## View-only enemy size (user 2026-11-07: enemies read too small next to towers/runes). Scales the model and its
 ## HP/shield bars together; simulation, lanes, collision, range and targeting never read it.
@@ -225,8 +224,6 @@ var _batch: EnemyBatch
 var _batch_group: EnemyBatch.Group
 var _body_slot: EnemyBatch.Slot
 var _contact_slot: EnemyBatch.Slot
-var _fp_slot := EnemyBatch.Slot.new()      # pre-rendered sun shadow quad in the batch (scripts/world/footprints.gd)
-var _fp_node: Node3D                       # the same quad as a node, for unbatched or dying enemies
 var _skin_visual := false
 var _last_hp_w := -1.0
 var _last_sh_w := -1.0
@@ -451,7 +448,7 @@ func _load_visual(batch: EnemyBatch) -> void:
 	if batch != null:
 		_init_contact_shadow()
 		_batch_group = batch.group_for("%s|%s|%s" % [kind, _asset, _tint_str],
-			_new_model, _shadow_mesh, _shadow_mat, _asset if Fp.has(_asset) else "")
+			_new_model, _shadow_mesh, _shadow_mat)
 	if _batch_group != null:
 		_batch = batch
 		_rig = _batch_group.rig
@@ -463,7 +460,6 @@ func _load_visual(batch: EnemyBatch) -> void:
 	else:
 		_take_node_model()
 		_rig = _node_rig
-		_add_fp_node()
 	var metrics := _model_metrics(_asset, _model_base_scale, null if _rig.player != null else model)
 	if not metrics.is_empty():
 		model_bounds = metrics.bounds
@@ -575,11 +571,6 @@ static func prime_model(node: Node) -> void:
 
 func _new_model() -> Node3D:
 	var node := GLB.instance(_asset)
-	if Fp.has(_asset):
-		# The pre-rendered footprint (batch slot or _fp_node) is this model's sun shadow; no per-limb planar copies.
-		for planar in node.find_children("PlanarShadow", "", true, false):
-			planar.get_parent().remove_child(planar)
-			planar.free()
 	prime_model(node)
 	if _tint_str != "":
 		var tint_col := Color(_tint_str)
@@ -665,38 +656,12 @@ func _sync_batch() -> void:
 	if _contact_slot.index < 0 or _batched_root_pose != root_pose:
 		_batch_group.contact.write(_contact_slot, root_pose * _contact_pose)
 		_batched_root_pose = root_pose
-		if _batch_group.footprint != null:
-			var model_xf := root_pose * _model_pose
-			var b := Fp.yaw_bucket(model_xf.basis, Fp.yaws(_batch_group.fp_key))
-			if b < 0:
-				_batch_group.footprint.remove(_fp_slot)
-			else:
-				var lift := 0.004 / maxf(model_xf.basis.y.length(), 0.0001)
-				_batch_group.footprint.write(_fp_slot, model_xf * Fp.quad_local(_batch_group.fp_key, b, lift),
-					Fp.uv_rect(_batch_group.fp_key, b))
 
 
 func _remove_batch_slots() -> void:
 	if _batch_group != null:
 		_remove_body()
 		_batch_group.contact.remove(_contact_slot)
-		if _batch_group.footprint != null:
-			_batch_group.footprint.remove(_fp_slot)
-
-
-## Footprint shadow as a node (unbatched enemies, and the death animation after the batch slots are gone).
-func _add_fp_node() -> void:
-	if _fp_node != null:
-		_fp_node.free()
-		_fp_node = null
-	if not Fp.has(_asset):
-		return
-	var sh := Fp.Shadow.new()
-	sh.name = "FootprintShadow"
-	sh.key = _asset
-	sh.transform = _model_pose
-	add_child(sh)
-	_fp_node = sh
 
 
 func _notification(what: int) -> void:
@@ -1174,8 +1139,6 @@ func play_death() -> void:
 	_take_node_model()
 	if contact_shadow == null:
 		_add_contact_shadow()
-	if _fp_node == null:
-		_add_fp_node()
 	_ensure_unique_mats()
 	if _node_rig.duration(&"death") > 0.0:
 		for m in _mats:

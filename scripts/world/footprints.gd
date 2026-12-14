@@ -4,7 +4,7 @@ extends RefCounted
 ## the masks into assets/shadows/footprints.png + .json. At runtime a shadow is ONE textured quad instead of the whole
 ## mesh drawn again:
 ##   * baked ground mask (scripts/world/baked_shadows.gd): static casters stamp their footprint quad;
-##   * moving things in baked mode: tower bodies and enemies draw their footprint quad (shaders/footprint_shadow.gdshader)
+##   * moving things in baked mode: tower bodies draw their footprint quad (shaders/footprint_shadow.gdshader)
 ##     instead of a flattened copy of every part (scripts/planar_shadow_node.gd).
 ## Anything without a footprint (or a turned / skewed instance) keeps the old mesh path. If the game's sun ever changes,
 ## the atlas no longer matches and the whole feature switches itself off until the pipeline runs again.
@@ -153,7 +153,7 @@ static func set_strength(v: float) -> void:
 		_shadow_mat.set_shader_parameter("strength", v)
 
 
-## One footprint quad following a node (a tower body, a dying enemy): a RenderingServer instance like
+## One footprint quad following a node (a tower body): a RenderingServer instance like
 ## scripts/planar_shadow_node.gd, so model walkers (hit flashes, tints) never see it.
 class Shadow extends Node3D:
 	var key := ""

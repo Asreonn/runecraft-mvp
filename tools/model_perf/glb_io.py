@@ -77,8 +77,9 @@ class Glb:
 
     def write(self, path: str, new_primitives: dict) -> None:
         """new_primitives: {(mesh_index, prim_index): {"POSITION": (n,3) f32, "NORMAL": (n,3) f32,
-        optional "COLOR_0": (n,3|4) f32, "indices": (m,) int}}. Primitives not listed keep their attributes.
-        Attributes the pipeline drops (TEXCOORD_n, COLOR_1+) are removed from replaced primitives only."""
+        optional "COLOR_0": (n,3|4) f32, optional "TEXCOORD_0": (n,2) f32,
+        "indices": (m,) int}}. Primitives not listed keep their attributes.
+        Replaced primitives keep only the attributes supplied by the reducer."""
         j = json.loads(json.dumps(self.json))
         replaced_accessors = set()
         for (mi, pi) in new_primitives:
@@ -136,6 +137,8 @@ class Glb:
                     if "COLOR_0" in p:
                         c = p["COLOR_0"].astype(np.float32)
                         attrs["COLOR_0"] = add_accessor(c, "VEC4" if c.shape[1] == 4 else "VEC3", 34962)
+                    if "TEXCOORD_0" in p:
+                        attrs["TEXCOORD_0"] = add_accessor(p["TEXCOORD_0"].astype(np.float32), "VEC2", 34962)
                     if "TANGENT" in p:
                         attrs["TANGENT"] = add_accessor(p["TANGENT"].astype(np.float32), "VEC4", 34962)
                     prim["attributes"] = attrs

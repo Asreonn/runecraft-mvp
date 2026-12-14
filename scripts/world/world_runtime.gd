@@ -16,7 +16,6 @@ const Rules := preload("res://scripts/world/world_rules.gd")
 const WorldGen := preload("res://scripts/world/world_gen.gd")
 const KIND := "large"
 const GLB := preload("res://scripts/glb.gd")
-const PathHighlight := preload("res://scripts/world/path_highlight.gd")
 const BANNER_TRAVEL := 3.04
 const BANNER_SECONDS := 0.35
 const VOXEL := 0.04
@@ -34,9 +33,6 @@ var _rift_index := -1
 var revealed_total := 0
 var gate_banners: Array[Node3D] = []
 var gate_tweens: Array = []
-var front_glow: MeshInstance3D
-var front_material: StandardMaterial3D
-var front_paths: Array = []
 var shown_fronts: Array = []
 var content: Dictionary = {}          # content-point id -> state (reserved for merchants / chests / events)
 
@@ -174,13 +170,6 @@ func update_rift() -> void:
 
 
 func _attach_fronts() -> void:
-	front_glow = MeshInstance3D.new()
-	front_glow.mesh = ImmediateMesh.new()
-	front_material = PathHighlight.material()
-	front_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	front_glow.hide()
-	front_glow.name = "NextFrontRoads"
-	game.add_child(front_glow)
 	if game.map.road_net.get("strip_v3", false):
 		return
 	for road: Dictionary in game.map.road_net.roads:
@@ -205,23 +194,6 @@ func _update_fronts() -> void:
 		if (road in fronts) != (road in shown_fronts):
 			_animate_banner(road, road in fronts)
 	shown_fronts = fronts
-	var paths := []
-	for road: int in fronts:
-		var cells := []
-		for cell: Vector2i in game.map.road_net.roads[road].principal:
-			if not vis.is_explored(cell): break
-			cells.append(cell)
-		if cells.size() >= 2: paths.append(cells)
-	if paths == front_paths: return
-	front_paths = paths
-	var mesh := front_glow.mesh as ImmediateMesh
-	mesh.clear_surfaces()
-	for cells: Array in paths:
-		mesh.surface_begin(Mesh.PRIMITIVE_LINE_STRIP, front_material)
-		for cell: Vector2i in cells:
-			mesh.surface_add_vertex(game.cell_world(cell) + Vector3.UP * 0.15)
-		mesh.surface_end()
-	front_glow.visible = not paths.is_empty()
 
 
 func _animate_banner(road: int, raised: bool) -> void:
