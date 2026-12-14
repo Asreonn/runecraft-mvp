@@ -18,7 +18,7 @@ derece şeritleri, yapı render'ları, ikonlar…) ayrıca açık: [`DUET_REQUES
   riskli mi sıradan mı olduğunu göstersin. Liste satırı boyutunda (HUD sol üst, `Kale mektubu` satırı).
 - [x] **Üst bar: sonraki dalga düşmanları.** Her düşman türü için küçük ikon (mevcut 164 portreden küçültülmüş
   olabilir) ve sağ alt köşede sayı rozeti ("5" gibi) için rozet plakası.
-- [ ] **37 yeni rün eseri ikonu** (`artifact.<id küçük harf>`, mevcut eser ikonlarıyla aynı boyut ve dil). Şimdilik aynı rünün
+- [x] **37 yeni rün eseri ikonu** (Duet 14 Ara: `icon.artifact.v3_<id>`, veride `f2d:artifact.v3_<id>`) (`artifact.<id küçük harf>`, mevcut eser ikonlarıyla aynı boyut ve dil). Şimdilik aynı rünün
   mevcut ikonunu kullanıyorlar (`data/artifacts_v3.json` `new`): `V3_GLACIER_EDGE`, `V3_TIDE_CALLER`, `V3_DEEP_CURRENT`, `V3_SPRING_RAIN`, `V3_GRANITE_FIST`, `V3_QUARRY`, `V3_SLINGSTONE`, `V3_SHATTERED_ARMOR`, `V3_SUNSTONE`, `V3_LONG_RAY`, `V3_GLARE`, `V3_DAWN_PRAYER`, `V3_OPEN_VEIN`, `V3_BLOOD_PACT`, `V3_HEAVY_STAR`, `V3_CRATER`, `V3_FAR_SKY`, `V3_EMBER_FALL`, `V3_MAGMA_HEART`, `V3_WIDE_CALDERA`, `V3_RESTLESS_PEAK`, `V3_SCORCH`, `V3_BEDROCK`, `V3_QUAKE_LINE`, `V3_TIRELESS`, `V3_STINGER`, `V3_SWARM_SKY`, `V3_BUSY_HIVE`, `V3_CRYSTAL_LENS`, `V3_DEEP_MARK`, `V3_LONG_HARVEST`, `V3_MANA_SPRING`, `V3_WIDE_SIGHT`, `V3_GALE`, `V3_HIGH_WIND`, `V3_EYE_OF_STORM`, `V3_TAILWIND`.
 - [x] **İnanç ağacı baştan çizilecek.** Projede Duet'in yeni ağaç tasarımı bulunmuyor (oyunda eski
   `ui/faith_tree_view.gd` görünümü); düğümler, kenarlar, rütbe işaretleri ve arka plan yeniden tasarlanacak.
@@ -58,15 +58,18 @@ derece şeritleri, yapı render'ları, ikonlar…) ayrıca açık: [`DUET_REQUES
 Teslim edilip oyuna bağlananlar [x]. Kullanıcı 14 Aralık: "Duet'e verilecek, cilalanmamış bir şey kaldı mı?"
 
 **Açık kalan Duet işleri:**
-- [ ] **Zanaat masası runik diski** (istek 24): gerçek çizim boyutunda (yarıçap ≈128 px) fabrika parçası. Şimdi eski 600 px
+- [x] **Zanaat masası runik diski** (istek 24, Duet 14 Ara: `hudv3.runic_disc` 256/250/220 ve beyaz `glyphs` ışık katmanı): gerçek çizim boyutunda (yarıçap ≈128 px) fabrika parçası. Şimdi eski 600 px
   `craft_circle` küçültülerek çiziliyor (1:1 kuralına aykırı): `ui/craft_table.gd`, `ui/graft_ring.gd`, `ui/rune_inspector_graph.gd`.
-- [ ] **37 yeni rün eseri ikonu** (yukarıdaki liste; hâlâ aynı rünün eski ikonunu kullanıyorlar).
-- [ ] **Yükleme ekranı videosu:** `production/duet/loading/loading_diorama.blend` var; 1920×1080 döngü (6–8 sn, kesintisiz
+- [x] **37 yeni rün eseri ikonu** (yukarıdaki liste; hâlâ aynı rünün eski ikonunu kullanıyorlar). Duet 14 Ara: `icon.artifact.v3_<id>`; bu 37 kimlik `data/artifacts_v3.json`'da yok, yalnız yerelleştirme metinlerinde var.
+- [x] **Yükleme ekranı videosu** (Duet 14 Ara: `assets/ui/loading/loading_loop.ogv`, 7 sn, 30 fps, kesintisiz; betik `production/duet/loading/loop_render.py`): `production/duet/loading/loading_diorama.blend` var; 1920×1080 döngü (6–8 sn, kesintisiz
   dönüş) render ayarları ve kamera hareketi Duet'ten, Claude `.ogv`'ye çevirip bağlar.
-- [ ] **Sonraki dalga sayı rozeti:** yerli plaka 22×16; 11 px rakam plakaya sıkı oturuyor. Rakam için 1–2 px daha yüksek
+- [x] **Sonraki dalga sayı rozeti** (Duet 14 Ara: `hudv3.count_badge` `default_tall`/`elite_tall`/`boss_tall`, 22×18): yerli plaka 22×16; 11 px rakam plakaya sıkı oturuyor. Rakam için 1–2 px daha yüksek
   bir plaka (22×18) daha rahat okunur.
 
 **Hâlâ eski (Penpot dönemi) görsel kullanan yerler** — `ui/skin.gd` `UISkin.*` çağrıları; her biri fabrika parçasıyla değişmeli:
+- [x] Duet 14 Ara: karşılığı olmayanlar çizildi (`hudv3.tree_ring`, `hudv3.groove`, `hudv3.tree_node`, `hudv3.value_badge`,
+  `hudv3.fx_glow`, `hudv3.fx_spark`, `hudv3.die`). Her eski anahtarın hangi fabrika parçasıyla değişeceği `docs/reports/DUET_HANDOFF_TODO_2026-12-14.md`
+  5. bölümde (yuvalar, çipler, boncuklar, yapı ve düşman resimleri için parça zaten vardı). Bağlama Claude'da.
 - Meta menü ve koşu sonu panelleri: `hud8_meta_panel`, `hud8_resources`, `badge8` (`ui/meta_menu.gd`, `ui/run_end.gd`).
 - Rün ağacı (koşu içi yükseltme ağacı): `node_*`, `tree_ring`, `groove_lit`, `badge_dark`, `vfx_spark`, `rune/slot__inventory__empty`
   (`ui/rune_tree.gd`).

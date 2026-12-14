@@ -8,7 +8,7 @@ from ..core.cache import digest
 from ..core.errors import atomic_write, canonical, write_json
 from ..postprocess import rune_icons
 from ..renderer.svg import SVG, pixel_size
-from . import duet_parts, duet_sizes, godot_tokens, nine_slice
+from . import duet_parts, duet_sizes, duet_todo, godot_tokens, nine_slice
 
 
 @dataclass(frozen=True)
@@ -350,6 +350,8 @@ def publish(service, *, output=None):
         duet_sizes.publish_vector(service, svg, runner, output, entries, _write_entry)
         duet_sizes.publish_raster(service.root, output, entries, _write_entry)
         duet_parts.publish(runner, output, entries, _write_entry)
+        # Duet 14 Dec: open items of production/duet/TODO_DUET.md (runic disc, tall count plate, legacy replacements)
+        duet_todo.publish(runner, output, entries, _write_entry)
         manifest = output / "manifest.json"
         write_json(manifest, {"version": 1, "entries": entries})
     return {"out": [str(manifest)], "published": sum(len(scales) for states in entries.values() for scales in states.values())}
