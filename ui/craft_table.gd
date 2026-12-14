@@ -199,7 +199,9 @@ func rebuild() -> void:
 			var s = Slot.new(game, "graft_add", int(br.index), Vector2(s_sz, s_sz))
 			s.arena_kind = "ability"
 			var ab_glyph: Texture2D = V8.tex("icon_ab_" + str(a.id))
-			s.glyph = null  # Only grafted mechanics get a seat on the parent ring.
+			# User 13 Dec 2026 ("the mechanic icons don't show"): every ability socket shows its mechanic's glyph again,
+			# open or locked (Duet round 17 had kept only grafted mechanics).
+			s.glyph = ab_glyph
 			s.glyph_tint = _rune_col(b)
 			var existing: Array = b.grafts.get(a.id, [])
 			var pend: Array = game.craft.pending.get(a.id, [])
@@ -780,7 +782,15 @@ func _pip_lock_rect(r: Rect2, sz: float) -> Rect2:
 func _draw() -> void:
 	if picker != null and picker.visible:
 		return
-	# Compact Craft omits the altar bitmap and veil (Claude decision 36).
+	# User 13 Dec 2026 ("the runic frame doesn't show"): the engraved rune circle is back under the wheel (it was dropped
+	# with Claude decision 36); it turns slowly and dims while the table is empty. Duet request 24 asks for its native
+	# factory size; until then the legacy 600 px disc is drawn at the wheel's radius.
+	var empty: bool = game.craft.base == null
+	var aspect := float(graph_layout.get("x_aspect", 1.0))
+	draw_set_transform_matrix(Transform2D(spin * 0.12, Vector2.ZERO).scaled(Vector2(aspect, 1.0)).translated(CIRCLE_C))
+	var circle_half := Vector2.ONE * (slot_r + 10.0)
+	draw_texture_rect(UISkin.tex("craft_circle"), Rect2(-circle_half, circle_half * 2.0), false, Color(1.0, 1.0, 1.0, 0.58 if empty else 0.86))
+	draw_set_transform_matrix(Transform2D.IDENTITY)
 	var graft := GraftView.build(self)
 	GraftView.draw_under(self, graft)
 	var pulse := 0.75 + 0.25 * sin(spin * 9.0)

@@ -257,7 +257,9 @@ static func colour(quality: String) -> Color:
 
 func _add_grade_beads(grade: int, y_pos: float) -> void:
 	var g := clampi(grade, 1, 5)
-	_picture("rune/card__grade-beads__g%d" % g, Vector2(base_size.x * 0.5 - 22, y_pos), Vector2(44, 21), "GradeBeads")
+	# Duet request 5 (13 Dec): the native 44×21 `hudv3.grade_strip` replaces the resampled 176×84 Penpot bead plate
+	var strip := _picture("", Vector2(base_size.x * 0.5 - 22, y_pos), Vector2(44, 21), "GradeBeads")
+	strip.texture = Kit.tex("hudv3.grade_strip", "g%d" % g)
 
 
 func _tower(quality: String) -> void:
@@ -342,6 +344,8 @@ func _rune() -> void:
 	var well := _picture("", CENTER - Vector2(32, 38), Vector2(64, 64), "RuneSlot")
 	well.texture = Kit.tex("hudv3.rune_slot", "default_64")
 	var rpic := _picture("rune_%s_g%d" % [item.rune, g], CENTER - Vector2(24, 30), Vector2(48, 48), "RuneIcon")
+	var native: Texture2D = Kit.tex("render.rune48", "%s_g%d" % [item.rune, g])   # Duet request 4: native 48 px render
+	if native != null: rpic.texture = native
 	rpic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_add_grade_beads(g, 60.0)
 	var rname := T.rune_name(str(item.rune))   # cached with the locale (was a JSON parse per card)

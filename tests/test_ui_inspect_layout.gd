@@ -86,18 +86,18 @@ func run(g, t) -> void:
 				var screen: Rect2 = g.hud.ui_rect()
 				var panel: Rect2 = modal.panel.get_global_rect()
 				t.check(screen.encloses(panel) and panel.size.y <= screen.size.y - 48.0, "bounded panel inside logical viewport", str(panel))
-				# Decision 21: with Craft open the panel centres in the free area left of it (24 px
-				# clearance) and never intersects it, at every size/locale; y stays below the top HUD.
+				# User 13 Dec 2026: the panel sits in the exact screen centre even with Craft open; it narrows
+				# symmetrically so it still never intersects Craft (24 px clearance); y stays below the top HUD.
 				var craft_rect: Rect2 = g.hud.right_panel.get_global_rect()
 				var craft_visible: bool = g.hud.right_panel.is_visible_in_tree() and not g.hud.panel_collapsed
 				var expected_cx: float = screen.get_center().x
-				if craft_visible:
+				if craft_visible and (craft_rect.position.x - 24.0 - screen.get_center().x) * 2.0 < modal.CENTRED_MIN_W:
 					expected_cx = screen.position.x + 20.0 + (craft_rect.position.x - 24.0 - screen.position.x - 20.0) * 0.5
 				t.check(absf(panel.get_center().x - expected_cx) <= 2.5
 					and (absf(panel.get_center().y - screen.get_center().y) <= 1.5 or panel.position.y <= 116.5),
-					"centered in the Craft-free area after container layout (below the HUD)", str(panel))
+					"centred on the screen (or beside Craft on narrow screens) after container layout", str(panel))
 				t.check(craft_visible and panel.position.x >= screen.position.x + 19.0 and craft_rect.position.x - panel.end.x >= 23.0,
-					"decision panel preserves its side margins beside Craft (decision 21)", str([panel, craft_rect]))
+					"decision panel keeps clear of Craft while centred", str([panel, craft_rect]))
 				t.check(panel.encloses(modal.confirm_button.get_global_rect()) and (not modal.cancel_button.visible or panel.encloses(modal.cancel_button.get_global_rect())), "actions remain visible")
 				if mode == "cave":
 					t.check(modal._cave_leave_btn.visible and panel.encloses(modal._cave_leave_btn.get_global_rect())

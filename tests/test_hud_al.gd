@@ -76,7 +76,7 @@ func run(g, t) -> void:
 	var rune_card = hud.shop_slots.values()[0]
 	# Rün Dili kiti (Argon, 20 Kas)
 	var beads: TextureRect = rune_card.visual.find_child("GradeBeads", true, false)
-	t.check(beads != null and beads.texture == preload("res://ui/style_v8.gd").tex("rune/card__grade-beads__g1"), "shop rune shows its Rün Dili grade beads")
+	t.check(beads != null and beads.texture == preload("res://ui/f2d.gd").tex("hudv3.grade_strip", "g1"), "shop rune shows the native grade strip (Duet request 5)")
 	t.check(beads != null and beads.size.aspect() == beads.texture.get_size().aspect(), "shop grade strip preserves the published aspect")
 	# Duet rounds 13–14: 92 px slot frame and Roman numeral tab around the 72 px body.
 	var kit := preload("res://ui/f2d.gd")

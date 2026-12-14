@@ -29,7 +29,8 @@ func run(game, t) -> void:
 	t.check(FT.rank(acc, "FIRE_K1") == 1, "click buys a rank", str(FT.rank(acc, "FIRE_K1")))
 	v._show_tip("FIRE_K1", sp)
 	var tip: String = v._tip.get_parsed_text()
-	t.check(tip.contains("%") and tip.contains("1/5"), "v3 tooltip: full sentence, rank and now/next values", tip)
+	# user 14 Dec: no "Grade 1/5 · now · next" line; the description says what each grade adds
+	t.check(tip.contains("%") and not tip.contains("1/5"), "v3 tooltip: full sentence with the per-grade value, no rank line", tip)
 	t.check(not tip.contains("{") and not tip.contains("ft_"), "v3 tooltip has no raw data or keys", tip)
 	v._show_tip("ROOT", v._to_screen(Vector2.ZERO))
 	t.check(not v._tip.get_parsed_text().contains("max_rune_grade"), "unlock text is a sentence, not JSON", v._tip.get_parsed_text())

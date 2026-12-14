@@ -168,11 +168,10 @@ func run(g, t) -> void:
 	t.check(opened.is_empty() and g.merchants.pending.is_empty(), "TE-05/ND-5: empty eligible pool does not create paid escrow")
 	g.artifacts._ids = owned
 	g.unlocks = original_unlocks
-	# Bazaar seals close existing merchants too, without consuming currency.
+	# Seals v2 (13 Dec 2026): no seal closes the bazaar; the old "Closed Bazaar" save reads as "Expensive Bazaar".
 	g.campaign.run.v3["seal_mods"] = ["bazaar_closed"]
-	stones = int(g.stones)
-	t.check(not g.merchants.active("castle") and bz.visiting_merchants().is_empty(), "ND-2/TF-02: closed bazaar hides castle and visitor entry points")
-	t.check(not bool(bz.buy_showcase(0).get("ok", false)) and not bz.buy_once(str(visitor.id), product_id) and int(g.stones) == stones, "ND-2: closed bazaar rejects existing offers without charging")
+	t.check(g.merchants.active("castle") and not bz.visiting_merchants().is_empty() and is_equal_approx(bz._shop_price_mult(), 1.6),
+		"seals v2: an old closed-bazaar seal keeps castle and visitors open at ×1.6 prices")
 	g.campaign.run.v3.erase("seal_mods")
 	g.campaign.run.modifiers.erase("run_v3")
 	t.finish()

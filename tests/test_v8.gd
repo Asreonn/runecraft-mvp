@@ -228,7 +228,8 @@ func _arena(g, t) -> void:
 		var slot: Control = ability.slot
 		var p: Vector2 = slot.position + slot.size * 0.5 - centre
 		t.check(absf(p.length() - table.slot_r) <= 1.5 and absf(wrapf(p.angle() - deg_to_rad(angles[i]), -PI, PI)) < 0.03, "ability socket matches Rune Language ring radius and angle: %d" % i)
-		t.check(ability.glyph != null and slot.glyph == null and not ability.label.visible, "mechanic glyph available for %s" % ability.ability.id)
+		# user 13 Dec ("the mechanic icons don't show"): every socket shows its mechanic glyph again
+		t.check(ability.glyph != null and slot.glyph == ability.glyph and not ability.label.visible, "mechanic glyph shown on the socket for %s" % ability.ability.id)
 	var open: Dictionary = table.GraftView.build(table)
 	t.check(open.rings.is_empty() and open.spokes.size() == table.ab_slots.size(), "empty sockets draw spokes without graft badges")
 	g.craft.base = g.rl.parse("ice5{freeze:[fire3:fire_trail{fire_trail:[ice2:chill{chill:[water1:water_hit{water_hit:[poison2:toxic_stack]}]}]}]}")
@@ -253,8 +254,8 @@ func _arena(g, t) -> void:
 	t.check(table.expand_btn != null and table.expand_btn.visible
 		and Rect2(Vector2.ZERO, table.size).encloses(expand_rect),
 		"Expand key is visible inside the Craft panel on the deep widened layout", str(expand_rect))
-	t.check(not FileAccess.get_file_as_string("res://ui/craft_table.gd").contains("craft_circle"),
-		"compact Craft draws no bitmap arena backing (decision 36)")
+	t.check(FileAccess.get_file_as_string("res://ui/craft_table.gd").contains("craft_circle"),
+		"Craft draws the runic disc under the wheel again (user 13 Dec: \"the runic frame doesn't show\"; supersedes decision 36)")
 	g.craft.base = t.node("fire", 3, {"fire_hit": [t.node("electric", 3, {"chain": [t.node("ice", 2), t.node("poison", 1, {"poison_tick": [t.node("blood")]})]}),
 		t.node("water", 3, {"push": [t.node("blood")]}), t.node("stone", 2)],
 		"burn": [t.node("mana", 3), t.node("stone", 2, {"armor_shred": [t.node("light")]}), t.node("light", 2), t.node("ice", 1)],
@@ -324,7 +325,7 @@ func _cards(g, t) -> void:
 	die.free()
 	var rune := Card.new()
 	rune.setup({"rune": "fire", "grade": 1}, 13, "mana")
-	t.check(rune.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile") and rune.get_node("Layers/GradeBeads").texture == V8.tex("rune/card__grade-beads__g1"), "rune card keeps the factory frame and grade beads")
+	t.check(rune.frame.texture == preload("res://ui/f2d.gd").tex("hudv3.tile") and rune.get_node("Layers/GradeBeads").texture == preload("res://ui/f2d.gd").tex("hudv3.grade_strip", "g1"), "rune card keeps the factory frame and the native grade strip")
 	var well: TextureRect = rune.get_node("Layers/RuneSlot")
 	var well_tex := preload("res://ui/f2d.gd").tex("hudv3.rune_slot", "default_64")
 	t.check(well_tex != null and well.texture == well_tex

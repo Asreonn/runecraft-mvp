@@ -171,6 +171,33 @@ func view(event_id: String) -> Dictionary:
 	}
 
 
+## A letter is risky when any answer gambles, curses or costs castle health, or when leaving it unanswered hurts
+## (user 13 Dec 2026: letters show by colour whether they are risky or ordinary).
+func risky(event_id: String) -> bool:
+	var ev: Dictionary = data().get("events", {}).get(event_id, {})
+	for card: Dictionary in ev.get("cards", []):
+		if not (card.get("gamble", []) as Array).is_empty():
+			return true
+		for f: Dictionary in card.get("effects", []):
+			if _hurts(f): return true
+	for f: Dictionary in ev.get("silence", []):
+		if _hurts(f): return true
+	return false
+
+
+static func _hurts(f: Dictionary) -> bool:
+	var kind := str(f.get("type", ""))
+	if kind == "curse": return true
+	if kind == "castle_hp":
+		return float(f.get("amount", 0.0)) < 0.0
+	if kind == "castle_max_hp_run":
+		return float(f.get("delta", 0.0)) < 0.0
+	if kind == "next_map_mult":                       # a price going up or a gain going down
+		var m := float(f.get("mult", 1.0))
+		return m > 1.0 if "price" in str(f.get("axis", "")) else m < 1.0
+	return false
+
+
 ## Pays the card's cost, applies its effects (or rolls its gamble), and records the resolution.
 func choose(event_id: String, card: int, extra: Dictionary = {}) -> bool:
 	return _apply_card(event_id, card, extra, false)

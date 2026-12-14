@@ -7,6 +7,7 @@ var cfg: Dictionary
 var run: Dictionary = {"seed": 0, "map_index": 1, "modifiers": {}, "carry": {"mana": 0.0, "stones": 0, "artifacts": []}}
 var rebuild_ms: float = 0.0
 var generation_ms: float = 0.0
+var build_ms: float = 0.0          # first load: world_builder.build (game._build_world)
 var terrain_ms: float = 0.0
 var max_terrain_slice_ms: float = 0.0
 

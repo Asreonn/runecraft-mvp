@@ -29,11 +29,11 @@ LABEL_H = 18.0
 LABEL_GAP = 4.0
 EPS = 1e-9
 
-SMALL_RANK_COSTS = [25, 35, 45, 55, 65]
+SMALL_RANK_COSTS = [30, 45, 60, 80, 100]   # user 14 Dec: keystones far dearer
 KIND_COSTS = {
     "root": 0,
-    "notable": 150,
-    "keystone": 250,
+    "notable": 400,
+    "keystone": 1200,
     "mechanic": 300,
 }
 

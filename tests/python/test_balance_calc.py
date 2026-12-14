@@ -47,10 +47,12 @@ class EnemyAndWave(unittest.TestCase):
                     for key in ("hp", "armor", "shield", "control_resist"):
                         self.assertEqual(current[key], expect[key])
                     self.assertAlmostEqual(current["speed"], expect["speed"] * M.REF["wave"]["speed_tiles_s"])
-        hp = M.wave_hp_base(6, 6)
-        current = M.enemy_stats("brute", hp, 6, 6)["hp"]
-        old = M.enemy_stats("brute", hp, 6, 6, "pre-fix")["hp"]
-        self.assertAlmostEqual(old / current, M.SPEC["enemies"]["brute"]["scaling"]["hp"]["map"] ** 5)
+        # map 5 (the pre-fix formula stays under the enemy HP cap there with the 13 Dec balance numbers)
+        hp = M.wave_hp_base(5, 5)
+        current = M.enemy_stats("brute", hp, 5, 5)["hp"]
+        old = M.enemy_stats("brute", hp, 5, 5, "pre-fix")["hp"]
+        self.assertLess(old, M.SPEC["enemies"]["brute"]["scaling"]["hp"]["cap"])
+        self.assertAlmostEqual(old / current, M.SPEC["enemies"]["brute"]["scaling"]["hp"]["map"] ** 4)
 
     def test_pre_fix_is_historical_and_does_not_change_roster(self):
         self.assertEqual(M.wave_demand(1, 1)["ehp"], M.wave_demand(1, 1, "pre-fix")["ehp"])

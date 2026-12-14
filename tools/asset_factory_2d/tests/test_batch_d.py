@@ -109,14 +109,19 @@ class BatchDTests(unittest.TestCase):
             st_bleed st_blind st_burn st_charge st_cold st_lit st_mana_mark st_poison st_shred st_slow st_stun st_wet
             tw_bell tw_current tw_disruptor tw_executioner tw_harvest tw_hunter tw_marker tw_piercer tw_prism
             tw_resonance tw_rhythm tw_ricochet tw_sentinel tw_trapper
-        """.split())
+            end_run camp_exit path_marker
+            letter_blood letter_city letter_merchants letter_military letter_mine letter_rune letter_temple letter_trade
+            tw_support_accumulator tw_support_annulus tw_support_constellation tw_support_core tw_support_crossing
+            tw_support_director tw_support_horizon tw_support_pulse tw_support_resonator tw_support_sacrifice
+            tw_support_threshold tw_support_tracker tw_support_twins tw_support_weaver
+        """.split())   # Duet 13 Dec (duet-requests-2026-12-13): letters, end run, camp exit, path marker, 14 supporter glyphs
         sets = {
             "icon.sigil.ability.": {id for source in ability_paths.values() for id in source},
             "icon.sigil.artifact.": {id.lower() for id in artifact_paths}
                 | {p.stem for p in (ROOT / "tools/asset_factory_2d/icons/sigil/artifact").glob("v3*.json")},
             "icon.ui.": set(ui_paths) | extra_ui,
         }
-        self.assertEqual([len(ids) for ids in sets.values()], [70, 71, 105])
+        self.assertEqual([len(ids) for ids in sets.values()], [70, 71, 130])
         for prefix, names in sets.items():
             self.assertEqual({id.removeprefix(prefix) for id in self.service.registry.sources if id.startswith(prefix)}, names)
         self.assertEqual({a["id"] for rune in abilities.values() for a in rune["abilities"]}, sets["icon.sigil.ability."])

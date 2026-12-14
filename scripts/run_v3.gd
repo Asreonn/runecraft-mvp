@@ -352,35 +352,36 @@ static func mechanic_rights(account) -> int:
 
 # ------------------------------------------------------------------ seals (K2, master plan §10)
 
-## Two seals for the next map: the first never has modifiers or a tier step; the second draws a tier step and 0-3
-## modifiers. Seeded per run and map. A seal = {"tier_add", "mods": [ids], "reward": total reward multiplier - 1}.
+## Seals v2 (docs/design/run_v3/SEALS_V2.md, user 13 Dec 2026: "more risk, more reward"): one seal per path in
+## `seals.paths` — calm (no step), trial (+1 tier, one light / medium modifier, +50 %), doom (+2 tiers, two modifiers
+## with one heavy, +120 %, one more card on every champion relic pick of that map). Seeded per run and map; a modifier
+## never repeats inside one seal. A seal = {"path", "tier_add", "mods": [ids], "reward": multiplier - 1, "relic_choices"}.
 static func roll_seals(seed: int, next_index: int) -> Array:
 	var s: Dictionary = cfg().seals
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([seed, next_index, "seals"])
-	var out: Array = [{"tier_add": 0, "mods": [], "reward": 0.0}]
-	var weights: Dictionary = s.tier_add_weights
-	var total := 0.0
-	for k in weights: total += float(weights[k])
-	var x := rng.randf() * total
-	var add := 0
-	for k in weights:
-		x -= float(weights[k])
-		if x <= 0.0:
-			add = int(k)
-			break
-	var pool: Array = []
-	for id: String in s.modifiers:
-		var m: Dictionary = s.modifiers[id]
-		if str(m.get("status", "")) == "pending": continue
-		if bool(m.get("boss_only", false)) and not is_boss_map(next_index): continue
-		pool.append(id)
-	pool.sort()
-	var n := rng.randi_range(1 if add == 0 else 0, mini(int(s.max_mods), pool.size()))
-	var mods: Array = []
-	for i in n:
-		mods.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
-	out.append({"tier_add": add, "mods": mods, "reward": seal_reward(add, mods)})
+	var out: Array = []
+	for path: Dictionary in s.get("paths", []):
+		var groups: Array = path.get("groups", [])
+		var want := int(path.get("mods", 0))
+		var heavy := int(path.get("heavy", 0))
+		var mods: Array = []
+		for pass_heavy in [true, false]:
+			var pool: Array = []
+			for id: String in s.modifiers:
+				var m: Dictionary = s.modifiers[id]
+				if str(m.get("status", "")) == "pending" or id in mods: continue
+				if bool(m.get("boss_only", false)) and not is_boss_map(next_index): continue
+				var g := str(m.get("group", "medium"))
+				if pass_heavy and g != "heavy": continue
+				if not pass_heavy and not groups.has(g): continue
+				pool.append(id)
+			pool.sort()
+			var take := mini(heavy, pool.size()) if pass_heavy else mini(want - mods.size(), pool.size())
+			for i in take:
+				mods.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
+		out.append({"path": str(path.get("id", "")), "tier_add": int(path.get("tier_add", 0)), "mods": mods,
+			"reward": float(path.get("reward", 0.0)), "relic_choices": int(path.get("relic_choices", 0))})
 	return out
 
 
@@ -392,7 +393,7 @@ static func seal_reward(tier_add: int, mods: Array) -> float:
 
 
 static func seal_value(mods: Array, key: String, fallback: float) -> float:
-	for id in mods:
+	for id in mods:                                 # "bazaar_closed" (old saves) carries bazaar_expensive's numbers
 		var m: Dictionary = cfg().seals.modifiers.get(str(id), {})
 		if m.has(key): return float(m[key])
 	return fallback

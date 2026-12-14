@@ -33,7 +33,7 @@ func _draw() -> void:
 		if node != null and node.has("rune"):
 			Icon.draw_rune_socket(self, rect, node, dim, hover_t, Icon.HOST_ICON_RATIO, true, visual_lift, func() -> void: _draw_state_rim(rect))
 		else:
-			draw_texture_rect(UISkin.tex("rune/slot__armory__empty"), tex_r, false)
+			GraphDraw.socket_frame(self, tex_r, "host")
 			var rim_r := well.grow(-2.0)
 			var rim_col := Color("#F06A5A", 0.92) if invalid > 0.05 else (Color("#7FE3F0", 1.0) if drop_t > 0.05 or hover_t > 0.2 else Color("#7FE3F0", 0.78))
 			RU.draw_oct_poly(self, rim_r, rim_r.size.x * Icon.WELL_CHAMFER, Color(0, 0, 0, 0), rim_col, 2.0)
@@ -60,7 +60,7 @@ func _draw() -> void:
 	elif node != null and node.has("rune"):
 		Icon.draw_rune_socket(self, rect, node, dim, hover_t, Icon.RUNE_ICON_RATIO, true, visual_lift, func() -> void: _draw_state_rim(rect))   # I–V tab here too (asrin 12 Dec)
 	elif glyph != null:
-		draw_texture_rect(UISkin.tex("rune/slot__armory__empty"), tex_r, false)
+		GraphDraw.socket_frame(self, tex_r, "locked" if locked else "open")
 		var gs := well.size.x * (0.50 if locked else 0.62)
 		var gr := Rect2(center - Vector2(gs, gs) * 0.5, Vector2(gs, gs))
 		draw_texture_rect(glyph, gr, false, Color(S.TEXT_MUTED, 0.45) if locked else glyph_tint.lerp(Color.WHITE, 0.15 * hover_t))

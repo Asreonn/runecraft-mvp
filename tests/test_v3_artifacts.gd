@@ -7,7 +7,7 @@ const Artifacts = preload("res://scripts/artifacts.gd")
 
 func run(game, t) -> void:
 	var cat: Dictionary = Artifacts.data().artifacts
-	t.check(V3A.pool().size() == 45, "45 run artifacts in the v3 pool", str(V3A.pool().size()))
+	t.check(V3A.pool().size() == 82, "82 run artifacts in the v3 pool (45 + 37 rune artifacts, user 13 Dec 2026)", str(V3A.pool().size()))
 	t.check(V3A.start_pool().size() == 16, "16 start artifacts", str(V3A.start_pool().size()))
 	t.check(cat.has("V3_FAST_TICK") and bool(cat.V3_FAST_TICK.get("v3_only", false)), "v3 ids merged into the catalogue as v3-only", "")
 	var bad := V3A.pool().filter(func(id): return not cat.has(id))

@@ -49,7 +49,7 @@
   "seals": {
    "tr": "Mühürler (zorluk)",
    "where": "next-map seal choice",
-   "count": 30
+   "count": 33
   },
   "intro": {
    "tr": "Tanıtımlar ve öğretici",
@@ -59,7 +59,7 @@
   "ui": {
    "tr": "Arayüz",
    "where": "menus, HUD, settings, notices",
-   "count": 1175
+   "count": 1179
   }
  },
  "entries": [
@@ -109,7 +109,7 @@
     "{dur}",
     "{per_tile}"
    ],
-   "max": 176
+   "max": 207
   },
   {
    "id": "runes.blood.abilities.bleed.effect",
@@ -222,7 +222,7 @@
    "keep": [
     "{rupture}"
    ],
-   "max": 186
+   "max": 180
   },
   {
    "id": "runes.blood.abilities.rupture.effect",
@@ -284,7 +284,7 @@
    "keep": [
     "{el}"
    ],
-   "max": 27
+   "max": 26
   },
   {
    "id": "runes.electric.abilities.chain.name",
@@ -302,7 +302,7 @@
     "{chain_power}",
     "{chain}"
    ],
-   "max": 92
+   "max": 95
   },
   {
    "id": "runes.electric.abilities.conductive.desc",
@@ -319,7 +319,7 @@
    "cat": "runes",
    "tr": "İletken İz",
    "en": "Conductive Trace",
-   "max": 30
+   "max": 32
   },
   {
    "id": "runes.electric.abilities.conductive.name",
@@ -451,14 +451,14 @@
     "{discharge}",
     "{shock}"
    ],
-   "max": 129
+   "max": 108
   },
   {
    "id": "runes.electric.identity",
    "cat": "runes",
    "tr": "İsabetleri grup içinde zincirleyip Yük biriktirir. Ana zincirin dışındaki düşmanlara da ulaşır.",
    "en": "Chains hits through a group to build Charge. It also reaches enemies outside the main chain.",
-   "max": 158
+   "max": 150
   },
   {
    "id": "runes.electric.name",
@@ -543,7 +543,7 @@
     "{ember_dmg}",
     "{ember_every}"
    ],
-   "max": 107
+   "max": 122
   },
   {
    "id": "runes.fire.abilities.fire_hit.desc",
@@ -553,7 +553,7 @@
    "keep": [
     "{hit}"
    ],
-   "max": 77
+   "max": 81
   },
   {
    "id": "runes.fire.abilities.fire_hit.effect",
@@ -631,7 +631,7 @@
     "{heat_r}",
     "{heat_ticks}"
    ],
-   "max": 231
+   "max": 252
   },
   {
    "id": "runes.fire.abilities.heat_wave.effect",
@@ -641,7 +641,7 @@
    "keep": [
     "{el}"
    ],
-   "max": 38
+   "max": 32
   },
   {
    "id": "runes.fire.abilities.heat_wave.name",
@@ -660,14 +660,14 @@
     "{heat_r}",
     "{heat_ticks}"
    ],
-   "max": 105
+   "max": 113
   },
   {
    "id": "runes.fire.identity",
    "cat": "runes",
    "tr": "Düşmanları yakar. Yanan düşmanın hareketi ve Yanma tikleri, çevresindeki düşmanlara saldırıya dönüşür.",
    "en": "Burns enemies. A burning enemy’s movement and Burn ticks become attacks on the enemies around it.",
-   "max": 156
+   "max": 161
   },
   {
    "id": "runes.fire.name",
@@ -687,7 +687,7 @@
     "{op_summon_attack_s}",
     "{punch}"
    ],
-   "max": 348
+   "max": 359
   },
   {
    "id": "runes.golem.abilities.golem_punch.effect",
@@ -716,7 +716,7 @@
     "{hp}",
     "{punch}"
    ],
-   "max": 122
+   "max": 119
   },
   {
    "id": "runes.golem.abilities.ground_slam.desc",
@@ -727,7 +727,7 @@
     "{slam_every}",
     "{slam_r}"
    ],
-   "max": 221
+   "max": 212
   },
   {
    "id": "runes.golem.abilities.ground_slam.effect",
@@ -765,7 +765,7 @@
    "keep": [
     "{intercept}"
    ],
-   "max": 125
+   "max": 129
   },
   {
    "id": "runes.golem.abilities.intercept.effect",
@@ -799,7 +799,7 @@
    "keep": [
     "{quake}"
    ],
-   "max": 198
+   "max": 200
   },
   {
    "id": "runes.golem.abilities.quake_step.effect",
@@ -889,7 +889,7 @@
     "{op_summon_bite_s}",
     "{op_summon_spawn_s}"
    ],
-   "max": 363
+   "max": 404
   },
   {
    "id": "runes.hive.abilities.beetle_bite.effect",
@@ -918,7 +918,7 @@
     "{bite}",
     "{decay_s}"
    ],
-   "max": 125
+   "max": 122
   },
   {
    "id": "runes.hive.abilities.brood.desc",
@@ -1015,7 +1015,7 @@
    "cat": "runes",
    "tr": "Bir böcek ilk kez ısırdığında, o an başka bir düşmana saldırmayan bir böcek aynı hedefi hemen ısırır.",
    "en": "When a beetle bites for the first time, a beetle that is not attacking another enemy bites the same target at once.",
-   "max": 204
+   "max": 180
   },
   {
    "id": "runes.hive.abilities.swarm_relay.effect",
@@ -1036,14 +1036,14 @@
    "cat": "runes",
    "tr": "İlk ısırık, boştaki bir böceği aynı hedefe çağırır",
    "en": "A beetle’s first bite calls an idle beetle to the same target",
-   "max": 75
+   "max": 99
   },
   {
    "id": "runes.hive.identity",
    "cat": "runes",
    "tr": "Böcekler birlikte tek bir hedefe saldırır; öldürdükleri düşmanlardan yeni böcekler çıkar.",
    "en": "Beetles pick one target together, and their kills hatch more beetles.",
-   "max": 146
+   "max": 141
   },
   {
    "id": "runes.hive.name",
@@ -1136,14 +1136,14 @@
    "keep": [
     "{nova_r}"
    ],
-   "max": 195
+   "max": 183
   },
   {
    "id": "runes.ice.abilities.frost_nova.effect",
    "cat": "runes",
    "tr": "Ayaz Halkası",
    "en": "Frost Ring",
-   "max": 29
+   "max": 26
   },
   {
    "id": "runes.ice.abilities.frost_nova.name",
@@ -1170,7 +1170,7 @@
    "keep": [
     "{hit}"
    ],
-   "max": 78
+   "max": 83
   },
   {
    "id": "runes.ice.abilities.ice_hit.effect",
@@ -1236,7 +1236,7 @@
     "{shard_dmg}",
     "{shards}"
    ],
-   "max": 92
+   "max": 102
   },
   {
    "id": "runes.ice.identity",
@@ -1285,7 +1285,7 @@
    "keep": [
     "{blind_dur}"
    ],
-   "max": 89
+   "max": 102
   },
   {
    "id": "runes.light.abilities.illuminate.desc",
@@ -1357,7 +1357,7 @@
    "keep": [
     "{hit}"
    ],
-   "max": 51
+   "max": 47
   },
   {
    "id": "runes.light.abilities.pierce.desc",
@@ -1368,7 +1368,7 @@
     "{op_pierce_power_pct}",
     "{pierce}"
    ],
-   "max": 216
+   "max": 230
   },
   {
    "id": "runes.light.abilities.pierce.effect",
@@ -1495,7 +1495,7 @@
     "{harvest}",
     "{op_harvest_dur}"
    ],
-   "max": 237
+   "max": 231
   },
   {
    "id": "runes.mana.abilities.harvest.effect",
@@ -1519,7 +1519,7 @@
    "keep": [
     "{harvest}"
    ],
-   "max": 86
+   "max": 80
   },
   {
    "id": "runes.mana.abilities.mana_echo.desc",
@@ -1568,7 +1568,7 @@
     "{mark_dur}",
     "{mark_pct_pct}"
    ],
-   "max": 227
+   "max": 234
   },
   {
    "id": "runes.mana.abilities.mana_mark.effect",
@@ -1604,7 +1604,7 @@
     "{hit}",
     "{siphon_pct}"
    ],
-   "max": 191
+   "max": 185
   },
   {
    "id": "runes.mana.abilities.mana_siphon.effect",
@@ -1629,7 +1629,7 @@
     "{hit}",
     "{siphon_pct}"
    ],
-   "max": 107
+   "max": 111
   },
   {
    "id": "runes.mana.identity",
@@ -1721,7 +1721,7 @@
     "{area_frac_pct}",
     "{area_r}"
    ],
-   "max": 86
+   "max": 99
   },
   {
    "id": "runes.meteor.abilities.meteor_fragments.desc",
@@ -1770,7 +1770,7 @@
     "{minis}",
     "{op_shower_frac_pct}"
    ],
-   "max": 180
+   "max": 195
   },
   {
    "id": "runes.meteor.abilities.meteor_shower.effect",
@@ -1809,7 +1809,7 @@
     "{hit}",
     "{period}"
    ],
-   "max": 144
+   "max": 143
   },
   {
    "id": "runes.meteor.abilities.meteor_strike.effect",
@@ -1837,14 +1837,14 @@
     "{hit}",
     "{period}"
    ],
-   "max": 111
+   "max": 93
   },
   {
    "id": "runes.meteor.identity",
    "cat": "runes",
    "tr": "Meteorlar gecikmeyle düşer ve düşman gruplarına çarpar. Kraterler, parçalar ve artçı halkalar daha fazla düşmana ulaşır.",
    "en": "Meteors fall after a delay and hit groups of enemies. Craters, fragments and aftershock rings reach more of them.",
-   "max": 197
+   "max": 188
   },
   {
    "id": "runes.meteor.name",
@@ -1889,7 +1889,7 @@
    "keep": [
     "{contagion}"
    ],
-   "max": 117
+   "max": 131
   },
   {
    "id": "runes.poison.abilities.corrosion.desc",
@@ -1926,7 +1926,7 @@
    "keep": [
     "{acid_shred_pct}"
    ],
-   "max": 95
+   "max": 110
   },
   {
    "id": "runes.poison.abilities.poison_tick.desc",
@@ -1940,7 +1940,7 @@
     "{max_stacks}",
     "{op_poison_armor_bypass_pct}"
    ],
-   "max": 392
+   "max": 386
   },
   {
    "id": "runes.poison.abilities.poison_tick.effect",
@@ -2098,21 +2098,21 @@
    "keep": [
     "{stagger}"
    ],
-   "max": 158
+   "max": 159
   },
   {
    "id": "runes.stone.abilities.concussion.effect",
    "cat": "runes",
    "tr": "Sarsıntı",
    "en": "Concussion",
-   "max": 20
+   "max": 23
   },
   {
    "id": "runes.stone.abilities.concussion.name",
    "cat": "runes",
    "tr": "Sarsıcı Vuruş",
    "en": "Concussive Blow",
-   "max": 23
+   "max": 30
   },
   {
    "id": "runes.stone.abilities.concussion.short",
@@ -2133,7 +2133,7 @@
     "{fracture_pct}",
     "{op_line_length}"
    ],
-   "max": 210
+   "max": 200
   },
   {
    "id": "runes.stone.abilities.fracture_line.effect",
@@ -2171,7 +2171,7 @@
     "{frags}",
     "{op_frags_frac_pct}"
    ],
-   "max": 188
+   "max": 191
   },
   {
    "id": "runes.stone.abilities.fragments.effect",
@@ -2208,7 +2208,7 @@
    "keep": [
     "{hit}"
    ],
-   "max": 81
+   "max": 87
   },
   {
    "id": "runes.stone.abilities.stone_hit.effect",
@@ -2235,7 +2235,7 @@
    "keep": [
     "{hit}"
    ],
-   "max": 54
+   "max": 51
   },
   {
    "id": "runes.stone.identity",
@@ -2260,7 +2260,7 @@
     "{op_summon_ramp_every}",
     "{ramp_pct}"
    ],
-   "max": 164
+   "max": 158
   },
   {
    "id": "runes.volcano.abilities.heating_crater.effect",
@@ -2299,7 +2299,7 @@
     "{life}",
     "{period}"
    ],
-   "max": 207
+   "max": 197
   },
   {
    "id": "runes.volcano.abilities.lava_blob.effect",
@@ -2378,7 +2378,7 @@
     "{splash_frac_pct}",
     "{splash_r}"
    ],
-   "max": 218
+   "max": 212
   },
   {
    "id": "runes.volcano.abilities.splash.effect",
@@ -2406,7 +2406,7 @@
     "{splash_frac_pct}",
     "{splash_r}"
    ],
-   "max": 81
+   "max": 105
   },
   {
    "id": "runes.volcano.abilities.wide_eruption.desc",
@@ -2426,7 +2426,7 @@
    "keep": [
     "{el}"
    ],
-   "max": 38
+   "max": 39
   },
   {
    "id": "runes.volcano.abilities.wide_eruption.name",
@@ -2620,7 +2620,7 @@
    "keep": [
     "{wet_dur}"
    ],
-   "max": 318
+   "max": 314
   },
   {
    "id": "runes.water.abilities.wet.effect",
@@ -2644,7 +2644,7 @@
    "keep": [
     "{wet_dur}"
    ],
-   "max": 53
+   "max": 60
   },
   {
    "id": "runes.water.identity",
@@ -2696,7 +2696,7 @@
    "keep": [
     "{gather_dist}"
    ],
-   "max": 98
+   "max": 96
   },
   {
    "id": "runes.wind.abilities.countercurrent.desc",
@@ -2749,7 +2749,7 @@
     "{vortex_frac_pct}",
     "{vortex_tick_s}"
    ],
-   "max": 305
+   "max": 306
   },
   {
    "id": "runes.wind.abilities.vortex.effect",
@@ -2776,7 +2776,7 @@
    "keep": [
     "{vortex_frac_pct}"
    ],
-   "max": 125
+   "max": 128
   },
   {
    "id": "runes.wind.abilities.wind_hit.desc",
@@ -2852,7 +2852,7 @@
     "{stream_frac_pct}",
     "{stream_length}"
    ],
-   "max": 134
+   "max": 141
   },
   {
    "id": "runes.wind.identity",
@@ -2929,7 +2929,7 @@
    "cat": "mechanics",
    "tr": "itilince ya da çekilince",
    "en": "when pushed or pulled",
-   "max": 24
+   "max": 44
   },
   {
    "id": "carriers.heal",
@@ -3118,7 +3118,7 @@
    "cat": "mechanics",
    "tr": "Zincir Sekmesi",
    "en": "Chain Jump",
-   "max": 17
+   "max": 29
   },
   {
    "id": "families.CreateGroundField",
@@ -3146,7 +3146,7 @@
    "cat": "mechanics",
    "tr": "Her N. Tetik",
    "en": "Every Nth Trigger",
-   "max": 29
+   "max": 33
   },
   {
    "id": "families.ExpandingRing",
@@ -3363,7 +3363,7 @@
    "cat": "mechanics",
    "tr": "Çoklu Atış",
    "en": "Volley",
-   "max": 21
+   "max": 23
   },
   {
    "id": "families.Wave",
@@ -3503,7 +3503,7 @@
    "cat": "mechanics",
    "tr": "Yük",
    "en": "Charge",
-   "max": 27
+   "max": 17
   },
   {
    "id": "statuses.cold",
@@ -3524,7 +3524,7 @@
    "cat": "mechanics",
    "tr": "Ölüm Gözetimi",
    "en": "Death Watch",
-   "max": 24
+   "max": 27
   },
   {
    "id": "statuses.focus",
@@ -3573,7 +3573,7 @@
    "cat": "mechanics",
    "tr": "Aydınlatma",
    "en": "Illumination",
-   "max": 27
+   "max": 26
   },
   {
    "id": "statuses.mana_mark",
@@ -3629,7 +3629,7 @@
    "cat": "mechanics",
    "tr": "Sersemletme",
    "en": "Stun",
-   "max": 23
+   "max": 24
   },
   {
    "id": "statuses.wet",
@@ -3681,7 +3681,7 @@
     "{rune}",
     "{unlock}"
    ],
-   "max": 114
+   "max": 120
   },
   {
    "id": "templates.cost_note",
@@ -3786,7 +3786,7 @@
    "keep": [
     "{element}"
    ],
-   "max": 59
+   "max": 74
   },
   {
    "id": "templates.graft_income_pressure",
@@ -3831,7 +3831,7 @@
     "{rune}",
     "{unlock}"
    ],
-   "max": 86
+   "max": 84
   },
   {
    "id": "templates.graft_native_element",
@@ -3841,7 +3841,7 @@
    "keep": [
     "{element}"
    ],
-   "max": 60
+   "max": 78
   },
   {
    "id": "templates.graft_pick_grade",
@@ -3879,7 +3879,7 @@
    "keep": [
     "{status}"
    ],
-   "max": 63
+   "max": 60
   },
   {
    "id": "templates.graft_stronger",
@@ -3896,7 +3896,7 @@
    "cat": "mechanics",
    "tr": "Mini çağrı, tetiklendiği yerde çıkar.",
    "en": "The mini summon appears where it triggers.",
-   "max": 60
+   "max": 71
   },
   {
    "id": "templates.graft_transform_status",
@@ -3906,7 +3906,7 @@
    "keep": [
     "{status}"
    ],
-   "max": 63
+   "max": 66
   },
   {
    "id": "templates.graft_trigger_detail",
@@ -3955,7 +3955,7 @@
     "{carrier}",
     "{family}"
    ],
-   "max": 72
+   "max": 87
   },
   {
    "id": "templates.incompatible_prefix",
@@ -4030,7 +4030,7 @@
    "cat": "mechanics",
    "tr": ". G1 aşısı olarak aşı rününün tam saldırısını çalıştırır ve eksilttiği canı manaya çevirir.",
    "en": ". As a G1 graft, it runs the grafted rune’s full attack and turns the HP it removes into mana.",
-   "max": 143
+   "max": 149
   },
   {
    "id": "templates.nested_heading",
@@ -4059,7 +4059,7 @@
    "keep": [
     "{pct}"
    ],
-   "max": 84
+   "max": 86
   },
   {
    "id": "templates.op_ally_only",
@@ -4077,7 +4077,7 @@
     "{pct}",
     "{radius}"
    ],
-   "max": 123
+   "max": 137
   },
   {
    "id": "templates.op_area_payload",
@@ -4121,7 +4121,7 @@
     "{pct}",
     "{radius}"
    ],
-   "max": 168
+   "max": 203
   },
   {
    "id": "templates.op_bleed",
@@ -4201,7 +4201,7 @@
     "{hops}",
     "{status}"
    ],
-   "max": 119
+   "max": 122
   },
   {
    "id": "templates.op_chain_status",
@@ -4212,7 +4212,7 @@
     "{hops}",
     "{status}"
    ],
-   "max": 174
+   "max": 182
   },
   {
    "id": "templates.op_charge",
@@ -4237,7 +4237,7 @@
     "{immunity}",
     "{threshold}"
    ],
-   "max": 173
+   "max": 218
   },
   {
    "id": "templates.op_conductive",
@@ -4267,7 +4267,7 @@
    "keep": [
     "{pct}"
    ],
-   "max": 98
+   "max": 108
   },
   {
    "id": "templates.op_damage",
@@ -4290,7 +4290,7 @@
     "{radius}",
     "{share}"
    ],
-   "max": 174
+   "max": 180
   },
   {
    "id": "templates.op_dedupe_by_uid",
@@ -4455,7 +4455,7 @@
     "{count}",
     "{pct}"
    ],
-   "max": 152
+   "max": 167
   },
   {
    "id": "templates.op_golem_slam",
@@ -4466,7 +4466,7 @@
     "{n}",
     "{r}"
    ],
-   "max": 110
+   "max": 120
   },
   {
    "id": "templates.op_guard",
@@ -4488,7 +4488,7 @@
     "{dur}",
     "{mana}"
    ],
-   "max": 120
+   "max": 134
   },
   {
    "id": "templates.op_head_reader",
@@ -4498,7 +4498,7 @@
    "keep": [
     "{pct}"
    ],
-   "max": 90
+   "max": 99
   },
   {
    "id": "templates.op_heal_supp",
@@ -4534,7 +4534,7 @@
     "{dur}",
     "{element}"
    ],
-   "max": 168
+   "max": 176
   },
   {
    "id": "templates.op_increased_tick_rate",
@@ -4551,7 +4551,7 @@
    "keep": [
     "{max}"
    ],
-   "max": 66
+   "max": 53
   },
   {
    "id": "templates.op_intercept",
@@ -4595,7 +4595,7 @@
     "{length}",
     "{pct}"
    ],
-   "max": 161
+   "max": 197
   },
   {
    "id": "templates.op_line_spread",
@@ -4606,7 +4606,7 @@
     "{length}",
     "{status}"
    ],
-   "max": 90
+   "max": 98
   },
   {
    "id": "templates.op_link",
@@ -4693,7 +4693,7 @@
     "{count}",
     "{pct}"
    ],
-   "max": 129
+   "max": 144
   },
   {
    "id": "templates.op_mini",
@@ -4705,7 +4705,7 @@
     "{kind}",
     "{life}"
    ],
-   "max": 245
+   "max": 242
   },
   {
    "id": "templates.op_mini_life",
@@ -4794,7 +4794,7 @@
    "keep": [
     "{pct}"
    ],
-   "max": 99
+   "max": 84
   },
   {
    "id": "templates.op_path_gather",
@@ -4827,7 +4827,7 @@
     "{count}",
     "{power}"
    ],
-   "max": 83
+   "max": 89
   },
   {
    "id": "templates.op_poison",
@@ -4871,7 +4871,7 @@
     "{n}",
     "{total}"
    ],
-   "max": 101
+   "max": 111
   },
   {
    "id": "templates.op_pressure_total",
@@ -4891,7 +4891,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 74
+   "max": 78
   },
   {
    "id": "templates.op_prime",
@@ -4902,7 +4902,7 @@
     "{dur}",
     "{pct}"
    ],
-   "max": 111
+   "max": 120
   },
   {
    "id": "templates.op_push",
@@ -4933,7 +4933,7 @@
     "{every}",
     "{pct}"
    ],
-   "max": 93
+   "max": 102
   },
   {
    "id": "templates.op_relay",
@@ -4973,7 +4973,7 @@
     "{pct}",
     "{radius}"
    ],
-   "max": 158
+   "max": 183
   },
   {
    "id": "templates.op_ring_spread",
@@ -4984,7 +4984,7 @@
     "{radius}",
     "{status}"
    ],
-   "max": 126
+   "max": 134
   },
   {
    "id": "templates.op_root_replacement",
@@ -5107,7 +5107,7 @@
    "keep": [
     "{status}"
    ],
-   "max": 98
+   "max": 110
   },
   {
    "id": "templates.op_spread_status_dot",
@@ -5117,7 +5117,7 @@
    "keep": [
     "{status}"
    ],
-   "max": 140
+   "max": 147
   },
   {
    "id": "templates.op_stacks",
@@ -5137,7 +5137,7 @@
    "keep": [
     "{dur}"
    ],
-   "max": 98
+   "max": 113
   },
   {
    "id": "templates.op_summon_golem",
@@ -5149,7 +5149,7 @@
     "{hp}",
     "{period}"
    ],
-   "max": 309
+   "max": 329
   },
   {
    "id": "templates.op_summon_health",
@@ -5159,7 +5159,7 @@
    "keep": [
     "{hp}"
    ],
-   "max": 165
+   "max": 168
   },
   {
    "id": "templates.op_summon_hive",
@@ -5173,7 +5173,7 @@
     "{initial}",
     "{period}"
    ],
-   "max": 284
+   "max": 297
   },
   {
    "id": "templates.op_summon_volcano",
@@ -5215,7 +5215,7 @@
    "keep": [
     "{pct}"
    ],
-   "max": 92
+   "max": 93
   },
   {
    "id": "templates.op_tf_cadence",
@@ -5227,7 +5227,7 @@
     "{pct}",
     "{step}"
    ],
-   "max": 101
+   "max": 99
   },
   {
    "id": "templates.op_tf_contagion",
@@ -5249,7 +5249,7 @@
    "keep": [
     "{pct}"
    ],
-   "max": 80
+   "max": 86
   },
   {
    "id": "templates.op_tf_echo",
@@ -5260,7 +5260,7 @@
     "{n}",
     "{range}"
    ],
-   "max": 120
+   "max": 119
   },
   {
    "id": "templates.op_tf_heal",
@@ -5281,7 +5281,7 @@
     "{max}",
     "{step}"
    ],
-   "max": 98
+   "max": 111
   },
   {
    "id": "templates.op_tf_persist",
@@ -5291,7 +5291,7 @@
    "keep": [
     "{pct}"
    ],
-   "max": 93
+   "max": 102
   },
   {
    "id": "templates.op_tf_rupture",
@@ -5323,7 +5323,7 @@
    "keep": [
     "{kind}"
    ],
-   "max": 60
+   "max": 63
   },
   {
    "id": "templates.op_tf_wound",
@@ -5333,7 +5333,7 @@
    "keep": [
     "{ext}"
    ],
-   "max": 69
+   "max": 66
   },
   {
    "id": "templates.op_threshold_counter",
@@ -5379,7 +5379,7 @@
     "{changes}",
     "{status}"
    ],
-   "max": 65
+   "max": 75
   },
   {
    "id": "templates.op_traveling_wave",
@@ -5413,7 +5413,7 @@
     "{pct}",
     "{stun}"
    ],
-   "max": 161
+   "max": 195
   },
   {
    "id": "templates.op_wet",
@@ -5538,7 +5538,7 @@
    "cat": "mechanics",
    "tr": "Basınç sıçramasının vurduğu her düşmanda",
    "en": "Each enemy hit by the pressure splash",
-   "max": 95
+   "max": 68
   },
   {
    "id": "templates.slot_trigger_defense",
@@ -5995,7 +5995,7 @@
    "keep": [
     "{ability}"
    ],
-   "max": 95
+   "max": 104
   },
   {
    "id": "templates.v4_fallback_ally",
@@ -6009,21 +6009,21 @@
    "cat": "mechanics",
    "tr": "Ana rünün saldırı hızını kademeli artırır.",
    "en": "Gradually raises the host rune’s attack speed.",
-   "max": 68
+   "max": 77
   },
   {
    "id": "templates.v4_fallback_counter",
    "cat": "mechanics",
    "tr": "Ana rünün geçerli olaylarını sayar.",
    "en": "Counts the host rune’s valid events.",
-   "max": 54
+   "max": 62
   },
   {
    "id": "templates.v4_fallback_status",
    "cat": "mechanics",
    "tr": "Etki için ana rüne ait bir durum oluşturur.",
    "en": "Creates a status owned by the host rune for the effect.",
-   "max": 69
+   "max": 90
   },
   {
    "id": "templates.v4_fusion_summary",
@@ -6033,7 +6033,7 @@
    "keep": [
     "{ability}"
    ],
-   "max": 77
+   "max": 80
   },
   {
    "id": "templates.v4_mode_mechanic",
@@ -6140,7 +6140,7 @@
     "{dst}",
     "{src}"
    ],
-   "max": 102
+   "max": 110
   },
   {
    "id": "templates.v4_root_transfer_opt",
@@ -6210,7 +6210,7 @@
    "cat": "mechanics",
    "tr": "vuruş sekerek",
    "en": "attack jumps",
-   "max": 29
+   "max": 27
   },
   {
    "id": "verbs.carrier.field",
@@ -6266,7 +6266,7 @@
    "cat": "mechanics",
    "tr": "mermi sekerek",
    "en": "projectile jumps",
-   "max": 35
+   "max": 32
   },
   {
    "id": "verbs.carrier.retarget",
@@ -6301,7 +6301,7 @@
    "cat": "mechanics",
    "tr": "seker",
    "en": "jumps",
-   "max": 18
+   "max": 15
   },
   {
    "id": "ui.ft_AXIS_AREA_E1",
@@ -6319,7 +6319,7 @@
     "{e0_pct}",
     "{e1_pct}"
    ],
-   "max": 149
+   "max": 161
   },
   {
    "id": "ui.ft_AXIS_AREA_E2",
@@ -6336,14 +6336,14 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 80
+   "max": 89
   },
   {
    "id": "ui.ft_AXIS_CHAIN_E1",
    "cat": "faith",
    "tr": "Sekme ve Delme Gücü",
    "en": "Jump & Pierce Power",
-   "max": 38
+   "max": 36
   },
   {
    "id": "ui.ft_AXIS_CHAIN_E1_desc",
@@ -6370,7 +6370,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 119
+   "max": 122
   },
   {
    "id": "ui.ft_AXIS_CONDUCT_E1",
@@ -6387,14 +6387,14 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 111
+   "max": 113
   },
   {
    "id": "ui.ft_AXIS_CONDUCT_E2",
    "cat": "faith",
    "tr": "İletken Süresi",
    "en": "Conductive Duration",
-   "max": 47
+   "max": 36
   },
   {
    "id": "ui.ft_AXIS_CONDUCT_E2_desc",
@@ -6404,7 +6404,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 69
+   "max": 80
   },
   {
    "id": "ui.ft_AXIS_CONTROL_E1",
@@ -6421,7 +6421,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 90
+   "max": 89
   },
   {
    "id": "ui.ft_AXIS_CONTROL_E2",
@@ -6455,7 +6455,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 110
+   "max": 102
   },
   {
    "id": "ui.ft_AXIS_TICK_E2",
@@ -6489,7 +6489,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 75
+   "max": 69
   },
   {
    "id": "ui.ft_BLOOD_K2",
@@ -6537,7 +6537,7 @@
    "cat": "faith",
    "tr": "Kan rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Blood rune: it joins the stall and merchant pools.",
-   "max": 90
+   "max": 101
   },
   {
    "id": "ui.ft_BLOOD_N1",
@@ -6630,7 +6630,7 @@
    "cat": "faith",
    "tr": "Aşı derinliği 2 kata çıkar.",
    "en": "Graft depth rises to 2.",
-   "max": 38
+   "max": 48
   },
   {
    "id": "ui.ft_CRAFT_R2",
@@ -6675,7 +6675,7 @@
    "cat": "faith",
    "tr": "Aşı derinliği 3 kata çıkar.",
    "en": "Graft depth rises to 3.",
-   "max": 38
+   "max": 48
   },
   {
    "id": "ui.ft_ELECTRIC_K1",
@@ -6692,14 +6692,14 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 86
+   "max": 87
   },
   {
    "id": "ui.ft_ELECTRIC_K2",
    "cat": "faith",
    "tr": "Elektrik Sekme Gücü",
    "en": "Electric Jump Power",
-   "max": 39
+   "max": 36
   },
   {
    "id": "ui.ft_ELECTRIC_K2_desc",
@@ -6709,14 +6709,14 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 92
+   "max": 93
   },
   {
    "id": "ui.ft_ELECTRIC_K3",
    "cat": "faith",
    "tr": "Sekme Sayısı",
    "en": "Jumps",
-   "max": 18
+   "max": 26
   },
   {
    "id": "ui.ft_ELECTRIC_K3_desc",
@@ -6726,7 +6726,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 72
+   "max": 90
   },
   {
    "id": "ui.ft_ELECTRIC_KEY",
@@ -6775,7 +6775,7 @@
    "cat": "faith",
    "tr": "Elektrik rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Electric rune: it joins the stall and merchant pools.",
-   "max": 96
+   "max": 105
   },
   {
    "id": "ui.ft_EVENT_ROOT",
@@ -6823,7 +6823,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 96
+   "max": 72
   },
   {
    "id": "ui.ft_EV_K3",
@@ -6857,7 +6857,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 96
+   "max": 101
   },
   {
    "id": "ui.ft_EV_K5",
@@ -6891,7 +6891,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 96
+   "max": 72
   },
   {
    "id": "ui.ft_EV_K7",
@@ -6908,7 +6908,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 78
+   "max": 83
   },
   {
    "id": "ui.ft_EV_M1",
@@ -6998,7 +6998,7 @@
    "keep": [
     "{e0_value}"
    ],
-   "max": 89
+   "max": 84
   },
   {
    "id": "ui.ft_EV_N2",
@@ -7032,14 +7032,14 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 74
+   "max": 68
   },
   {
    "id": "ui.ft_FIRE_K2",
    "cat": "faith",
    "tr": "Yanma Süresi",
    "en": "Burn Duration",
-   "max": 35
+   "max": 27
   },
   {
    "id": "ui.ft_FIRE_K2_desc",
@@ -7084,7 +7084,7 @@
     "{e0_max_stacks}",
     "{e1_factor}"
    ],
-   "max": 111
+   "max": 114
   },
   {
    "id": "ui.ft_FIRE_N1",
@@ -7102,7 +7102,7 @@
     "{e0_radius_tiles}",
     "{e0_stacks}"
    ],
-   "max": 168
+   "max": 171
   },
   {
    "id": "ui.ft_FIRE_ROOT",
@@ -7116,7 +7116,7 @@
    "cat": "faith",
    "tr": "Ateş rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Fire rune: it joins the stall and merchant pools.",
-   "max": 90
+   "max": 99
   },
   {
    "id": "ui.ft_GOLEM_K1",
@@ -7133,7 +7133,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 84
+   "max": 66
   },
   {
    "id": "ui.ft_GOLEM_K2",
@@ -7182,7 +7182,7 @@
    "cat": "faith",
    "tr": "Golem rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Golem rune: it joins the stall and merchant pools.",
-   "max": 92
+   "max": 101
   },
   {
    "id": "ui.ft_GOLEM_N1",
@@ -7200,7 +7200,7 @@
     "{e0_every_steps}",
     "{e0_radius_tiles}"
    ],
-   "max": 146
+   "max": 153
   },
   {
    "id": "ui.ft_HIVE_K1",
@@ -7224,7 +7224,7 @@
    "cat": "faith",
    "tr": "Kovan Böcekleri",
    "en": "Hive Beetles",
-   "max": 26
+   "max": 30
   },
   {
    "id": "ui.ft_HIVE_K2_desc",
@@ -7234,7 +7234,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 81
+   "max": 86
   },
   {
    "id": "ui.ft_HIVE_KEY",
@@ -7267,7 +7267,7 @@
    "cat": "faith",
    "tr": "Kovan rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Hive rune: it joins the stall and merchant pools.",
-   "max": 92
+   "max": 99
   },
   {
    "id": "ui.ft_HIVE_N1",
@@ -7318,7 +7318,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 87
+   "max": 89
   },
   {
    "id": "ui.ft_ICE_K3",
@@ -7353,7 +7353,7 @@
     "{e0_value}",
     "{e1_factor}"
    ],
-   "max": 125
+   "max": 137
   },
   {
    "id": "ui.ft_ICE_N1",
@@ -7385,7 +7385,7 @@
    "cat": "faith",
    "tr": "Buz rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Ice rune: it joins the stall and merchant pools.",
-   "max": 89
+   "max": 98
   },
   {
    "id": "ui.ft_LIGHT_K1",
@@ -7409,7 +7409,7 @@
    "cat": "faith",
    "tr": "Kamaşma Süresi",
    "en": "Blind Duration",
-   "max": 39
+   "max": 29
   },
   {
    "id": "ui.ft_LIGHT_K2_desc",
@@ -7433,7 +7433,7 @@
    "cat": "faith",
    "tr": "Işık, delme menzilindeki bütün hedefleri deler. Artık Kamaşma uygulamaz.",
    "en": "Light pierces every target within its pierce range. It no longer applies Blind.",
-   "max": 120
+   "max": 126
   },
   {
    "id": "ui.ft_LIGHT_M",
@@ -7447,7 +7447,7 @@
    "cat": "faith",
    "tr": "Işık rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Light rune: it joins the stall and merchant pools.",
-   "max": 90
+   "max": 101
   },
   {
    "id": "ui.ft_LIGHT_N1",
@@ -7465,7 +7465,7 @@
     "{e0_beams}",
     "{e0_every}"
    ],
-   "max": 90
+   "max": 108
   },
   {
    "id": "ui.ft_MANA_K1",
@@ -7482,7 +7482,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 77
+   "max": 87
   },
   {
    "id": "ui.ft_MANA_K2",
@@ -7531,7 +7531,7 @@
    "cat": "faith",
    "tr": "Mana rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Mana rune: it joins the stall and merchant pools.",
-   "max": 90
+   "max": 99
   },
   {
    "id": "ui.ft_MANA_N1",
@@ -7562,7 +7562,7 @@
    "cat": "faith",
    "tr": "Gezgin Kule Tüccarı haritalarda çıkabilir.",
    "en": "The traveling Tower Merchant can appear on maps.",
-   "max": 86
+   "max": 80
   },
   {
    "id": "ui.ft_MERCH_K1",
@@ -7579,7 +7579,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 71
+   "max": 80
   },
   {
    "id": "ui.ft_MERCH_K2",
@@ -7596,7 +7596,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 111
+   "max": 123
   },
   {
    "id": "ui.ft_MERCH_K3",
@@ -7613,7 +7613,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 72
+   "max": 110
   },
   {
    "id": "ui.ft_MERCH_K4",
@@ -7630,7 +7630,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 71
+   "max": 80
   },
   {
    "id": "ui.ft_MERCH_K5",
@@ -7664,7 +7664,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 71
+   "max": 80
   },
   {
    "id": "ui.ft_MERCH_M1",
@@ -7678,21 +7678,21 @@
    "cat": "faith",
    "tr": "Gezgin Rün Tüccarı haritalarda çıkabilir.",
    "en": "The traveling Rune Merchant can appear on maps.",
-   "max": 84
+   "max": 78
   },
   {
    "id": "ui.ft_MERCH_M2",
    "cat": "faith",
    "tr": "Paket Tüccarı",
    "en": "Pack Merchant",
-   "max": 18
+   "max": 27
   },
   {
    "id": "ui.ft_MERCH_M2_desc",
    "cat": "faith",
    "tr": "Gezgin Paket Tüccarı haritalarda çıkabilir.",
    "en": "The traveling Pack Merchant can appear on maps.",
-   "max": 75
+   "max": 78
   },
   {
    "id": "ui.ft_MERCH_M3",
@@ -7706,7 +7706,7 @@
    "cat": "faith",
    "tr": "Gezgin Dövizci haritalarda çıkabilir.",
    "en": "The traveling Money Changer can appear on maps.",
-   "max": 84
+   "max": 78
   },
   {
    "id": "ui.ft_MERCH_M4",
@@ -7720,7 +7720,7 @@
    "cat": "faith",
    "tr": "Gezgin Kumarbaz haritalarda çıkabilir.",
    "en": "The traveling Gambler can appear on maps.",
-   "max": 75
+   "max": 69
   },
   {
    "id": "ui.ft_MERCH_M5",
@@ -7734,7 +7734,7 @@
    "cat": "faith",
    "tr": "Gezgin Rahip haritalarda çıkabilir.",
    "en": "The traveling Priest can appear on maps.",
-   "max": 74
+   "max": 68
   },
   {
    "id": "ui.ft_MERCH_M6",
@@ -7748,7 +7748,7 @@
    "cat": "faith",
    "tr": "Gezgin Demirci haritalarda çıkabilir.",
    "en": "The traveling Blacksmith can appear on maps.",
-   "max": 80
+   "max": 74
   },
   {
    "id": "ui.ft_MERCH_N1",
@@ -7765,7 +7765,7 @@
    "keep": [
     "{e0_value}"
    ],
-   "max": 86
+   "max": 84
   },
   {
    "id": "ui.ft_METEOR_K1",
@@ -7830,7 +7830,7 @@
    "cat": "faith",
    "tr": "Meteor rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Meteor rune: it joins the stall and merchant pools.",
-   "max": 93
+   "max": 102
   },
   {
    "id": "ui.ft_METEOR_N1",
@@ -7848,7 +7848,7 @@
     "{e0_delay_s}",
     "{e0_dmg_mult}"
    ],
-   "max": 126
+   "max": 132
   },
   {
    "id": "ui.ft_POISON_K1",
@@ -7865,7 +7865,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 74
+   "max": 68
   },
   {
    "id": "ui.ft_POISON_K2",
@@ -7900,7 +7900,7 @@
     "{e0_pp}",
     "{e1_factor}"
    ],
-   "max": 125
+   "max": 126
   },
   {
    "id": "ui.ft_POISON_M",
@@ -7914,7 +7914,7 @@
    "cat": "faith",
    "tr": "Zehir rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Poison rune: it joins the stall and merchant pools.",
-   "max": 92
+   "max": 102
   },
   {
    "id": "ui.ft_POISON_N1",
@@ -7980,7 +7980,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 90
+   "max": 102
   },
   {
    "id": "ui.ft_STONE_KEY",
@@ -8012,7 +8012,7 @@
    "cat": "faith",
    "tr": "Taş rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Stone rune: it joins the stall and merchant pools.",
-   "max": 90
+   "max": 101
   },
   {
    "id": "ui.ft_STONE_N1",
@@ -8060,7 +8060,7 @@
    "keep": [
     "{e0_pp}"
    ],
-   "max": 122
+   "max": 126
   },
   {
    "id": "ui.ft_TW_MARK_K2",
@@ -8077,7 +8077,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 125
+   "max": 129
   },
   {
    "id": "ui.ft_TW_MARK_M1",
@@ -8140,7 +8140,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 128
+   "max": 132
   },
   {
    "id": "ui.ft_TW_MULTI_K2",
@@ -8157,7 +8157,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 128
+   "max": 132
   },
   {
    "id": "ui.ft_TW_MULTI_M1",
@@ -8217,7 +8217,7 @@
     "{e0_max_stacks}",
     "{e0_per_stack_pct}"
    ],
-   "max": 153
+   "max": 165
   },
   {
    "id": "ui.ft_TW_SIEGE_K1",
@@ -8234,7 +8234,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 132
+   "max": 137
   },
   {
    "id": "ui.ft_TW_SIEGE_K2",
@@ -8251,7 +8251,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 132
+   "max": 137
   },
   {
    "id": "ui.ft_TW_SIEGE_M1",
@@ -8327,7 +8327,7 @@
    "keep": [
     "{e0_flat}"
    ],
-   "max": 110
+   "max": 114
   },
   {
    "id": "ui.ft_TW_SPEC_K2",
@@ -8344,7 +8344,7 @@
    "keep": [
     "{e0_pct}"
    ],
-   "max": 129
+   "max": 134
   },
   {
    "id": "ui.ft_TW_SPEC_M1",
@@ -8497,7 +8497,7 @@
    "cat": "faith",
    "tr": "İleri Destekler",
    "en": "Advanced Supports",
-   "max": 36
+   "max": 33
   },
   {
    "id": "ui.ft_TW_SUP_M5_desc",
@@ -8521,7 +8521,7 @@
    "keep": [
     "{e0_dmg_mult}"
    ],
-   "max": 110
+   "max": 117
   },
   {
    "id": "ui.ft_VOLCANO_K1",
@@ -8586,7 +8586,7 @@
    "cat": "faith",
    "tr": "Volkan rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Volcano rune: it joins the stall and merchant pools.",
-   "max": 93
+   "max": 104
   },
   {
    "id": "ui.ft_VOLCANO_N1",
@@ -8610,7 +8610,7 @@
    "cat": "faith",
    "tr": "Islaklık Süresi",
    "en": "Wet Duration",
-   "max": 39
+   "max": 30
   },
   {
    "id": "ui.ft_WATER_K1_desc",
@@ -8688,7 +8688,7 @@
    "keep": [
     "{e0_factor}"
    ],
-   "max": 68
+   "max": 71
   },
   {
    "id": "ui.ft_WATER_ROOT",
@@ -8702,7 +8702,7 @@
    "cat": "faith",
    "tr": "Su rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Water rune: it joins the stall and merchant pools.",
-   "max": 90
+   "max": 101
   },
   {
    "id": "ui.ft_WIND_K1",
@@ -8754,7 +8754,7 @@
     "{e0_factor}",
     "{e1_factor}"
    ],
-   "max": 90
+   "max": 102
   },
   {
    "id": "ui.ft_WIND_M",
@@ -8768,7 +8768,7 @@
    "cat": "faith",
    "tr": "Rüzgâr rünü açılır: tezgâh ve tüccar havuzlarına katılır.",
    "en": "Unlocks the Wind rune: it joins the stall and merchant pools.",
-   "max": 93
+   "max": 99
   },
   {
    "id": "ui.ft_WIND_N1",
@@ -8809,7 +8809,7 @@
    "cat": "faith",
    "tr": "Emin misin?",
    "en": "Are you sure?",
-   "max": 24
+   "max": 27
   },
   {
    "id": "ui.ft_faith",
@@ -8902,7 +8902,7 @@
    "cat": "faith",
    "tr": "Mekanik hakkın yok (İnanç seviyeni yükselt)",
    "en": "No mechanic rights left (raise your Faith level)",
-   "max": 66
+   "max": 80
   },
   {
    "id": "ui.ft_no_node",
@@ -8927,14 +8927,14 @@
    "cat": "faith",
    "tr": "Bu kolda zaten bir anahtar taş var",
    "en": "This arm already has a keystone",
-   "max": 54
+   "max": 59
   },
   {
    "id": "ui.ft_one_per_run",
    "cat": "faith",
-   "tr": "Koşular arasında bir mekanik açabilirsin",
-   "en": "Unlock one new mechanic between runs",
-   "max": 68
+   "tr": "Bu arada bir mekanik açtın; sıradaki, bir koşu bitince açılır",
+   "en": "You unlocked a mechanic since your last run; the next opens after a run",
+   "max": 114
   },
   {
    "id": "ui.ft_per_rank",
@@ -8979,7 +8979,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 33
+   "max": 36
   },
   {
    "id": "ui.ft_run_active",
@@ -9021,7 +9021,7 @@
    "cat": "faith",
    "tr": "Sekme Sayısı",
    "en": "Jumps",
-   "max": 18
+   "max": 26
   },
   {
    "id": "ui.ft_stat_crit_chance",
@@ -9070,14 +9070,14 @@
    "cat": "faith",
    "tr": "Zemin Alanı Süresi",
    "en": "Ground Field Duration",
-   "max": 29
+   "max": 39
   },
   {
    "id": "ui.ft_stat_field_radius",
    "cat": "faith",
    "tr": "Zemin Alanı Yarıçapı",
    "en": "Ground Field Radius",
-   "max": 26
+   "max": 38
   },
   {
    "id": "ui.ft_stat_mana_income",
@@ -9175,7 +9175,7 @@
    "cat": "faith",
    "tr": "Sekme Gücü",
    "en": "Jump Power",
-   "max": 26
+   "max": 23
   },
   {
    "id": "ui.ft_stat_v3_chain_pierce_power",
@@ -9196,7 +9196,7 @@
    "cat": "faith",
    "tr": "Rün Birleştirme Ücreti",
    "en": "Rune Combine Fee",
-   "max": 35
+   "max": 41
   },
   {
    "id": "ui.ft_stat_v3_electric_vs_wet_damage",
@@ -9308,7 +9308,7 @@
    "cat": "faith",
    "tr": "Meteor Aralığı",
    "en": "Meteor Interval",
-   "max": 29
+   "max": 30
   },
   {
    "id": "ui.ft_stat_v3_wind_gather_radius",
@@ -9322,14 +9322,14 @@
    "cat": "faith",
    "tr": "Açar",
    "en": "Unlocks",
-   "max": 15
+   "max": 18
   },
   {
    "id": "ui.ft_unreachable",
    "cat": "faith",
    "tr": "Önce bağlı bir taşı al",
    "en": "Take a connected stone first",
-   "max": 48
+   "max": 50
   },
   {
    "id": "ui.artifact_C01_desc",
@@ -9378,7 +9378,7 @@
     "{traveling_discount_pct}",
     "{traveling_waves_add}"
    ],
-   "max": 297
+   "max": 302
   },
   {
    "id": "ui.artifact_C02_name",
@@ -9406,7 +9406,7 @@
     "{traveling_discount_pct}",
     "{traveling_waves_add}"
    ],
-   "max": 146
+   "max": 147
   },
   {
    "id": "ui.artifact_C03_desc",
@@ -9416,7 +9416,7 @@
    "keep": [
     "{attack_speed_mult}"
    ],
-   "max": 308
+   "max": 327
   },
   {
    "id": "ui.artifact_C03_desc_roads",
@@ -9426,7 +9426,7 @@
    "keep": [
     "{roads_attack_speed_mult}"
    ],
-   "max": 234
+   "max": 177
   },
   {
    "id": "ui.artifact_C03_name",
@@ -9463,7 +9463,7 @@
    "keep": [
     "{boss_stones}"
    ],
-   "max": 144
+   "max": 150
   },
   {
    "id": "ui.artifact_C04_desc_roads",
@@ -9500,7 +9500,7 @@
    "keep": [
     "{stones_per_attack}"
    ],
-   "max": 117
+   "max": 126
   },
   {
    "id": "ui.artifact_E01_desc",
@@ -9511,7 +9511,7 @@
     "{mirage_frac_pct}",
     "{mirage_radius}"
    ],
-   "max": 459
+   "max": 444
   },
   {
    "id": "ui.artifact_E01_name",
@@ -9535,7 +9535,7 @@
    "keep": [
     "{echo_every}"
    ],
-   "max": 155
+   "max": 156
   },
   {
    "id": "ui.artifact_E02_name",
@@ -9588,14 +9588,14 @@
     "{bosses_per_reward}",
     "{offer_count}"
    ],
-   "max": 212
+   "max": 204
   },
   {
    "id": "ui.artifact_E04_name",
    "cat": "artifacts",
    "tr": "Şampiyon Ödülü",
    "en": "Champion's Bounty",
-   "max": 29
+   "max": 33
   },
   {
    "id": "ui.artifact_E04_short",
@@ -9605,7 +9605,7 @@
    "keep": [
     "{bosses_per_reward}"
    ],
-   "max": 92
+   "max": 96
   },
   {
    "id": "ui.artifact_E05_desc",
@@ -9629,7 +9629,7 @@
    "cat": "artifacts",
    "tr": "Durumun son yığını bitince kule hemen saldırabilir",
    "en": "A status’s last stack ending lets a tower attack at once",
-   "max": 83
+   "max": 92
   },
   {
    "id": "ui.artifact_L01_desc",
@@ -9684,7 +9684,7 @@
    "keep": [
     "{chill_cold_mult}"
    ],
-   "max": 87
+   "max": 81
   },
   {
    "id": "ui.artifact_L03_desc",
@@ -9746,7 +9746,7 @@
     "{garden_dur}",
     "{garden_radius}"
    ],
-   "max": 306
+   "max": 342
   },
   {
    "id": "ui.artifact_L05_name",
@@ -9799,7 +9799,7 @@
     "{max_per_wave}",
     "{step_mana}"
    ],
-   "max": 276
+   "max": 314
   },
   {
    "id": "ui.artifact_N10_name",
@@ -9817,7 +9817,7 @@
     "{base_mana}",
     "{max_per_wave}"
    ],
-   "max": 108
+   "max": 110
   },
   {
    "id": "ui.artifact_N15_desc",
@@ -9855,7 +9855,7 @@
     "{discount_pct}",
     "{max_favours}"
    ],
-   "max": 449
+   "max": 450
   },
   {
    "id": "ui.artifact_N18_desc_roads",
@@ -9866,7 +9866,7 @@
     "{discount_pct}",
     "{max_favours}"
    ],
-   "max": 449
+   "max": 450
   },
   {
    "id": "ui.artifact_N18_name",
@@ -9884,7 +9884,7 @@
     "{discount_pct}",
     "{max_favours}"
    ],
-   "max": 135
+   "max": 140
   },
   {
    "id": "ui.artifact_N18_short_roads",
@@ -9906,7 +9906,7 @@
     "{dmg_per_extra_family_pct}",
     "{max_bonus_pct}"
    ],
-   "max": 375
+   "max": 372
   },
   {
    "id": "ui.artifact_N25_name",
@@ -9924,7 +9924,7 @@
     "{dmg_per_extra_family_pct}",
     "{max_bonus_pct}"
    ],
-   "max": 150
+   "max": 146
   },
   {
    "id": "ui.artifact_R01_desc",
@@ -9936,7 +9936,7 @@
     "{max_discount_pct}",
     "{min_fee}"
    ],
-   "max": 350
+   "max": 359
   },
   {
    "id": "ui.artifact_R01_name",
@@ -9960,7 +9960,7 @@
    "keep": [
     "{status_duration_mult}"
    ],
-   "max": 159
+   "max": 137
   },
   {
    "id": "ui.artifact_R02_name",
@@ -9977,7 +9977,7 @@
    "keep": [
     "{status_duration_mult}"
    ],
-   "max": 98
+   "max": 105
   },
   {
    "id": "ui.artifact_R03_desc",
@@ -10004,7 +10004,7 @@
    "keep": [
     "{field_cells_add}"
    ],
-   "max": 87
+   "max": 101
   },
   {
    "id": "ui.artifact_R04_desc",
@@ -10014,7 +10014,7 @@
    "keep": [
     "{field_duration_mult}"
    ],
-   "max": 101
+   "max": 92
   },
   {
    "id": "ui.artifact_R04_name",
@@ -10031,7 +10031,7 @@
    "keep": [
     "{field_duration_mult}"
    ],
-   "max": 72
+   "max": 81
   },
   {
    "id": "ui.artifact_R05_desc",
@@ -10041,7 +10041,7 @@
    "keep": [
     "{tower_sell_refund_pct}"
    ],
-   "max": 251
+   "max": 249
   },
   {
    "id": "ui.artifact_R05_name",
@@ -10097,7 +10097,7 @@
     "{shared_target_icd_s}",
     "{shared_target_window_s}"
    ],
-   "max": 416
+   "max": 398
   },
   {
    "id": "ui.artifact_R07_name",
@@ -10151,7 +10151,7 @@
    "keep": [
     "{unlock_slots}"
    ],
-   "max": 141
+   "max": 135
   },
   {
    "id": "ui.artifact_S01_name",
@@ -10179,7 +10179,7 @@
     "{boss_rune_grade}",
     "{full_bag_mana}"
    ],
-   "max": 318
+   "max": 327
   },
   {
    "id": "ui.artifact_S02_name",
@@ -10193,7 +10193,7 @@
    "cat": "artifacts",
    "tr": "Kamp şampiyonları rün, envanter doluysa mana verir",
    "en": "Camp champions drop a rune, or mana if your inventory is full",
-   "max": 84
+   "max": 99
   },
   {
    "id": "ui.artifact_S03_desc",
@@ -10204,7 +10204,7 @@
     "{boss_stones_unlocked}",
     "{inventory_unlock}"
    ],
-   "max": 255
+   "max": 252
   },
   {
    "id": "ui.artifact_S03_name",
@@ -10221,7 +10221,7 @@
    "keep": [
     "{inventory_unlock}"
    ],
-   "max": 93
+   "max": 96
   },
   {
    "id": "ui.artifact_S04_desc",
@@ -10231,7 +10231,7 @@
    "keep": [
     "{castle_hp_add}"
    ],
-   "max": 173
+   "max": 192
   },
   {
    "id": "ui.artifact_S04_name",
@@ -10248,7 +10248,7 @@
    "keep": [
     "{castle_hp_add}"
    ],
-   "max": 59
+   "max": 56
   },
   {
    "id": "ui.artifact_S05_desc",
@@ -10333,7 +10333,7 @@
     "{castle_hp}",
     "{damage_mult}"
    ],
-   "max": 96
+   "max": 104
   },
   {
    "id": "ui.artifact_V3S_BLOOD_OATH_name",
@@ -10351,7 +10351,7 @@
     "{castle_hp}",
     "{damage_mult}"
    ],
-   "max": 95
+   "max": 102
   },
   {
    "id": "ui.artifact_V3S_CROWD_desc",
@@ -10362,7 +10362,7 @@
     "{damage_mult}",
     "{growth}"
    ],
-   "max": 122
+   "max": 129
   },
   {
    "id": "ui.artifact_V3S_CROWD_name",
@@ -10380,7 +10380,7 @@
     "{damage_mult}",
     "{growth}"
    ],
-   "max": 120
+   "max": 128
   },
   {
    "id": "ui.artifact_V3S_CRYSTAL_HEART_desc",
@@ -10390,7 +10390,7 @@
    "keep": [
     "{extra_crystals}"
    ],
-   "max": 80
+   "max": 87
   },
   {
    "id": "ui.artifact_V3S_CRYSTAL_HEART_name",
@@ -10407,7 +10407,7 @@
    "keep": [
     "{extra_crystals}"
    ],
-   "max": 78
+   "max": 83
   },
   {
    "id": "ui.artifact_V3S_DEEP_ROOT_desc",
@@ -10444,7 +10444,7 @@
    "keep": [
     "{grade}"
    ],
-   "max": 129
+   "max": 141
   },
   {
    "id": "ui.artifact_V3S_EARLY_MASTER_name",
@@ -10461,7 +10461,7 @@
    "keep": [
     "{grade}"
    ],
-   "max": 83
+   "max": 90
   },
   {
    "id": "ui.artifact_V3S_FLAME_CHAIN_desc",
@@ -10471,7 +10471,7 @@
    "keep": [
     "{burn_stacks}"
    ],
-   "max": 83
+   "max": 96
   },
   {
    "id": "ui.artifact_V3S_FLAME_CHAIN_name",
@@ -10488,7 +10488,7 @@
    "keep": [
     "{burn_stacks}"
    ],
-   "max": 81
+   "max": 95
   },
   {
    "id": "ui.artifact_V3S_HEIGHTS_desc",
@@ -10499,7 +10499,7 @@
     "{high_cells}",
     "{range_add}"
    ],
-   "max": 129
+   "max": 134
   },
   {
    "id": "ui.artifact_V3S_HEIGHTS_name",
@@ -10517,7 +10517,7 @@
     "{high_cells}",
     "{range_add}"
    ],
-   "max": 128
+   "max": 132
   },
   {
    "id": "ui.artifact_V3S_ICE_HEART_desc",
@@ -10546,7 +10546,7 @@
     "{cold_duration_mult}",
     "{threshold_reduction}"
    ],
-   "max": 120
+   "max": 141
   },
   {
    "id": "ui.artifact_V3S_METEOR_CALLER_desc",
@@ -10557,7 +10557,7 @@
     "{attack_speed_mult}",
     "{grade}"
    ],
-   "max": 149
+   "max": 161
   },
   {
    "id": "ui.artifact_V3S_METEOR_CALLER_name",
@@ -10643,7 +10643,7 @@
    "keep": [
     "{support_limit}"
    ],
-   "max": 125
+   "max": 140
   },
   {
    "id": "ui.artifact_V3S_SUPPORT_RING_name",
@@ -10656,11 +10656,11 @@
    "id": "ui.artifact_V3S_SUPPORT_RING_short",
    "cat": "artifacts",
    "tr": "Destek gövdeleri taş istemez. En çok {support_limit} destek kulesi kurabilirsin",
-   "en": "Supporter bodies cost no stones. You can place at most {support_limit} supporter towers",
+   "en": "Supporters cost no stones; at most {support_limit} supporter towers",
    "keep": [
     "{support_limit}"
    ],
-   "max": 123
+   "max": 126
   },
   {
    "id": "ui.artifact_V3S_THREE_OATH_desc",
@@ -10944,7 +10944,7 @@
    "keep": [
     "{mult}"
    ],
-   "max": 117
+   "max": 128
   },
   {
    "id": "ui.artifact_V3_BRITTLE_ICE_name",
@@ -10957,11 +10957,11 @@
    "id": "ui.artifact_V3_BRITTLE_ICE_short",
    "cat": "artifacts",
    "tr": "Donmuş düşmana ilk doğrudan isabet ×{mult} hasar verir ve Donmayı bitirir",
-   "en": "The first direct hit on a Frozen enemy deals ×{mult} damage and ends its Freeze",
+   "en": "First direct hit on a Frozen enemy: ×{mult} damage, ends Freeze",
    "keep": [
     "{mult}"
    ],
-   "max": 116
+   "max": 117
   },
   {
    "id": "ui.artifact_V3_BUSY_HIVE_desc",
@@ -11291,7 +11291,7 @@
    "keep": [
     "{tick_rate_mult}"
    ],
-   "max": 83
+   "max": 93
   },
   {
    "id": "ui.artifact_V3_FAST_TICK_name",
@@ -11308,7 +11308,7 @@
    "keep": [
     "{tick_rate_mult}"
    ],
-   "max": 81
+   "max": 92
   },
   {
    "id": "ui.artifact_V3_FLOOD_BED_desc",
@@ -11511,7 +11511,7 @@
     "{radius}",
     "{stun_s}"
    ],
-   "max": 141
+   "max": 158
   },
   {
    "id": "ui.artifact_V3_HEAVY_HAMMER_name",
@@ -11810,7 +11810,7 @@
    "keep": [
     "{extra_targets}"
    ],
-   "max": 114
+   "max": 117
   },
   {
    "id": "ui.artifact_V3_PIERCING_LIGHT_name",
@@ -11827,7 +11827,7 @@
    "keep": [
     "{extra_targets}"
    ],
-   "max": 113
+   "max": 116
   },
   {
    "id": "ui.artifact_V3_POISON_TRAIL_desc",
@@ -11972,7 +11972,7 @@
    "keep": [
     "{potency_mult}"
    ],
-   "max": 53
+   "max": 62
   },
   {
    "id": "ui.artifact_V3_ROCK_BREAKER_name",
@@ -11989,7 +11989,7 @@
    "keep": [
     "{potency_mult}"
    ],
-   "max": 51
+   "max": 60
   },
   {
    "id": "ui.artifact_V3_SCORCH_desc",
@@ -12080,7 +12080,7 @@
    "keep": [
     "{mult}"
    ],
-   "max": 68
+   "max": 81
   },
   {
    "id": "ui.artifact_V3_SPOILS_name",
@@ -12097,7 +12097,7 @@
    "keep": [
     "{mult}"
    ],
-   "max": 66
+   "max": 80
   },
   {
    "id": "ui.artifact_V3_SPRING_RAIN_desc",
@@ -12787,7 +12787,7 @@
     "{decay_after_2_pct}",
     "{hops_add}"
    ],
-   "max": 243
+   "max": 236
   },
   {
    "id": "ui.artifact_XUE10_name",
@@ -12813,7 +12813,7 @@
     "{mark_s}",
     "{per_target_cd_s}"
    ],
-   "max": 276
+   "max": 278
   },
   {
    "id": "ui.artifact_XUF01_name",
@@ -12928,7 +12928,7 @@
    "keep": [
     "{dur}"
    ],
-   "max": 60
+   "max": 72
   },
   {
    "id": "ui.artifact_XUF07_desc",
@@ -13018,7 +13018,7 @@
    "keep": [
     "{before}"
    ],
-   "max": 146
+   "max": 156
   },
   {
    "id": "ui.artifact_XUP05_name",
@@ -13192,7 +13192,7 @@
     "{hit}",
     "{window_s}"
    ],
-   "max": 227
+   "max": 237
   },
   {
    "id": "ui.artifact_XUT08_name",
@@ -13407,7 +13407,7 @@
     "{g}",
     "{rune}"
    ],
-   "max": 75
+   "max": 74
   },
   {
    "id": "ui.artifact_decline",
@@ -13438,14 +13438,14 @@
    "cat": "artifacts",
    "tr": "Bir eser seç ya da Bırak’a basıp geç.",
    "en": "Choose a relic, or press Leave to pass.",
-   "max": 80
+   "max": 66
   },
   {
    "id": "ui.artifact_offer_title",
    "cat": "artifacts",
    "tr": "Kutsal Eser Seç",
    "en": "Choose a Sacred Relic",
-   "max": 44
+   "max": 39
   },
   {
    "id": "ui.artifact_replace_confirm",
@@ -13469,14 +13469,14 @@
    "cat": "artifacts",
    "tr": "Eser Değiştir",
    "en": "Replace a Relic",
-   "max": 36
+   "max": 30
   },
   {
    "id": "ui.artifact_single_offer",
    "cat": "artifacts",
    "tr": "Tek teklif: al ya da bırak.",
    "en": "One offer: take it or leave it.",
-   "max": 50
+   "max": 54
   },
   {
    "id": "ui.artifact_skip",
@@ -13490,7 +13490,7 @@
    "cat": "artifacts",
    "tr": "Tüm eser yuvaları dolu. Bir eser seç, sonra değiştirilecek yuvayı işaretle.",
    "en": "All relic slots are full. Choose a relic, then pick a slot to replace.",
-   "max": 123
+   "max": 120
   },
   {
    "id": "ui.artifact_state_discount",
@@ -13500,7 +13500,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 53
+   "max": 48
   },
   {
    "id": "ui.artifact_state_favours",
@@ -13518,7 +13518,7 @@
    "cat": "artifacts",
    "tr": "Bu harita: ilk kule hakkı kullanıldı; etkin bonus yok.",
    "en": "This map: first-tower bonus used; no active bonus.",
-   "max": 96
+   "max": 89
   },
   {
    "id": "ui.artifact_state_first_tower",
@@ -13545,7 +13545,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 72
+   "max": 77
   },
   {
    "id": "ui.artifact_state_reward",
@@ -13557,21 +13557,21 @@
     "{pending}",
     "{total}"
    ],
-   "max": 92
+   "max": 98
   },
   {
    "id": "ui.artifact_state_supply_ready",
    "cat": "artifacts",
    "tr": "Bu harita: ikmal hazır; seçmek için tıkla.",
    "en": "This map: supply ready; click to choose.",
-   "max": 77
+   "max": 71
   },
   {
    "id": "ui.artifact_state_supply_used",
    "cat": "artifacts",
    "tr": "Bu harita: ikmal kullanıldı.",
    "en": "This map: supply already used.",
-   "max": 56
+   "max": 53
   },
   {
    "id": "ui.artifact_take",
@@ -13834,7 +13834,7 @@
     "{armor}",
     "{control}"
    ],
-   "max": 228
+   "max": 224
   },
   {
    "id": "ui.enemy_boss_name",
@@ -13855,7 +13855,7 @@
    "cat": "enemies",
    "tr": "Kontrol direnci Yavaşlatmayı ve itmeyi zayıflatır, Donma ve Sersemletmeyi kısaltır.",
    "en": "Control resistance weakens Slow and push, and shortens Freeze and Stun.",
-   "max": 128
+   "max": 132
   },
   {
    "id": "ui.enemy_boss_weak",
@@ -13872,7 +13872,7 @@
    "keep": [
     "{armor}"
    ],
-   "max": 113
+   "max": 107
   },
   {
    "id": "ui.enemy_brute_name",
@@ -13886,7 +13886,7 @@
    "cat": "enemies",
    "tr": "Yavaş · Zırhlı",
    "en": "Slow · Armored",
-   "max": 30
+   "max": 29
   },
   {
    "id": "ui.enemy_brute_strong",
@@ -13933,7 +13933,7 @@
    "cat": "enemies",
    "tr": "Darbe sırasında yakındaki kuleler saldıramaz ve dolum yapamaz.",
    "en": "Nearby towers cannot attack or charge during the pulse.",
-   "max": 90
+   "max": 101
   },
   {
    "id": "ui.enemy_clockwright_weak",
@@ -13947,7 +13947,7 @@
    "cat": "enemies",
    "tr": "Hızlı koşar ama canı azdır.",
    "en": "Runs fast but has low HP.",
-   "max": 56
+   "max": 48
   },
   {
    "id": "ui.enemy_fast_name",
@@ -13968,14 +13968,14 @@
    "cat": "enemies",
    "tr": "Hızlı olduğu için kısa menzilli saldırıların ve alanların içinde az kalır.",
    "en": "Its speed cuts its time in short-range attacks and fields.",
-   "max": 128
+   "max": 119
   },
   {
    "id": "ui.enemy_fast_weak",
    "cat": "enemies",
    "tr": "Yavaşlatma ve itme, kulelere onu vurmak için daha çok zaman kazandırır.",
    "en": "Slow and push give towers more time to hit it.",
-   "max": 110
+   "max": 114
   },
   {
    "id": "ui.enemy_mage_desc",
@@ -14008,14 +14008,14 @@
    "cat": "enemies",
    "tr": "Davul etkileri üst üste binmez; yalnız en güçlü bonus geçerlidir.",
    "en": "Drum auras do not stack; only the strongest bonus applies.",
-   "max": 111
+   "max": 105
   },
   {
    "id": "ui.enemy_mage_weak",
    "cat": "enemies",
    "tr": "Yandaşlar menzilden çıkınca davul etkisi kısa sürede biter.",
    "en": "The drum effect fades soon after allies leave its range.",
-   "max": 108
+   "max": 96
   },
   {
    "id": "ui.enemy_mudlet_desc",
@@ -14050,7 +14050,7 @@
    "cat": "enemies",
    "tr": "Çok az canı vardır ve taş vermez.",
    "en": "It has very little HP and gives no stones.",
-   "max": 77
+   "max": 71
   },
   {
    "id": "ui.enemy_mudling_desc",
@@ -14088,7 +14088,7 @@
    "cat": "enemies",
    "tr": "Canı azdır ve taş vermez.",
    "en": "It has little HP and gives no stones.",
-   "max": 69
+   "max": 63
   },
   {
    "id": "ui.enemy_necromancer_desc",
@@ -14122,7 +14122,7 @@
    "cat": "enemies",
    "tr": "Hızlı iskeletler çağırır.",
    "en": "It keeps summoning fast skeletons.",
-   "max": 50
+   "max": 59
   },
   {
    "id": "ui.enemy_necromancer_weak",
@@ -14164,7 +14164,7 @@
    "cat": "enemies",
    "tr": "Yavaşlatılınca kule menzilinde daha uzun kalır.",
    "en": "Slow keeps it in tower range longer.",
-   "max": 89
+   "max": 78
   },
   {
    "id": "ui.enemy_oiler_desc",
@@ -14215,7 +14215,7 @@
     "{radius}",
     "{slow}"
    ],
-   "max": 116
+   "max": 102
   },
   {
    "id": "ui.enemy_piper_name",
@@ -14275,7 +14275,7 @@
    "cat": "enemies",
    "tr": "Arkasındaki grup yolun bir bölümünü atlar.",
    "en": "It lets its group skip a stretch of road.",
-   "max": 74
+   "max": 71
   },
   {
    "id": "ui.enemy_portal_weak",
@@ -14285,7 +14285,7 @@
    "keep": [
     "{duration}"
    ],
-   "max": 65
+   "max": 63
   },
   {
    "id": "ui.enemy_rattle_desc",
@@ -14320,7 +14320,7 @@
    "cat": "enemies",
    "tr": "Canı azdır.",
    "en": "It has little HP.",
-   "max": 39
+   "max": 33
   },
   {
    "id": "ui.enemy_shield_broken",
@@ -14334,7 +14334,7 @@
    "cat": "enemies",
    "tr": "Kalkan taşır; kalkan düşmanın kademesiyle güçlenir. Kalkan dururken canı azalmaz ve olumsuz durumlar tutmaz.",
    "en": "Carries a shield that grows with the enemy's tier. While the shield holds, its HP does not drop and harmful statuses do not stick.",
-   "max": 197
+   "max": 203
   },
   {
    "id": "ui.enemy_shielded_name",
@@ -14355,14 +14355,14 @@
    "cat": "enemies",
    "tr": "Kalkan, onu kıran saldırınınki dahil olumsuz durumları ve itmeyi engeller.",
    "en": "The shield blocks harmful statuses and push, even from the hit that breaks it.",
-   "max": 140
+   "max": 125
   },
   {
    "id": "ui.enemy_shielded_weak",
    "cat": "enemies",
    "tr": "Doğrudan hasar kalkanı kırar; sonraki saldırılar artık durum ve itme uygulayabilir.",
    "en": "Direct damage breaks the shield, so later attacks can apply statuses and push.",
-   "max": 138
+   "max": 132
   },
   {
    "id": "ui.enemy_splitter_desc",
@@ -14394,14 +14394,14 @@
    "cat": "enemies",
    "tr": "Ailesi temizlenmezse çok sayıda düşman bırakır.",
    "en": "It leaves many enemies behind unless the whole family is cleared.",
-   "max": 98
+   "max": 105
   },
   {
    "id": "ui.enemy_splitter_weak",
    "cat": "enemies",
    "tr": "Yavruların canı azdır.",
    "en": "Its offspring have little HP.",
-   "max": 45
+   "max": 51
   },
   {
    "id": "ui.enemy_support_desc",
@@ -14423,7 +14423,7 @@
    "keep": [
     "{hp}"
    ],
-   "max": 33
+   "max": 29
   },
   {
    "id": "ui.enemy_support_name",
@@ -14461,7 +14461,7 @@
    "cat": "enemies",
    "tr": "Etkisi yalnız yakındaki yandaşlara ulaşır; Zehir iyileşmeyi bastırabilir.",
    "en": "Its aura only reaches nearby allies, and Poison can suppress its healing.",
-   "max": 120
+   "max": 117
   },
   {
    "id": "ui.enemy_tip_strong",
@@ -14495,7 +14495,7 @@
    "cat": "enemies",
    "tr": "Saldırı kulesi",
    "en": "Attacker",
-   "max": 21
+   "max": 29
   },
   {
    "id": "ui.intro_role_boss",
@@ -14509,7 +14509,7 @@
    "cat": "enemies",
    "tr": "Yavaş · Zırhlı",
    "en": "Slow · Armored",
-   "max": 30
+   "max": 29
   },
   {
    "id": "ui.intro_role_clockwright",
@@ -14530,7 +14530,7 @@
    "cat": "enemies",
    "tr": "Davulcu · Yandaşları hızlandırır",
    "en": "Drummer · Hastens allies",
-   "max": 53
+   "max": 56
   },
   {
    "id": "ui.intro_role_merchant",
@@ -14628,7 +14628,7 @@
    "cat": "enemies",
    "tr": "Destek kulesi",
    "en": "Supporter",
-   "max": 21
+   "max": 27
   },
   {
    "id": "tower_names.0",
@@ -15068,7 +15068,7 @@
    "cat": "towers",
    "tr": "Rün isabetleri aşı dallarını da taşır; sınıf gücü bu isabetleri de ölçekler.",
    "en": "Rune hits also carry their graft branches; class power scales those hits too.",
-   "max": 141
+   "max": 123
   },
   {
    "id": "ui.body_mechanic_aura",
@@ -15102,7 +15102,7 @@
     "{pct}",
     "{r}"
    ],
-   "max": 146
+   "max": 177
   },
   {
    "id": "ui.body_mechanic_disrupt",
@@ -15138,7 +15138,7 @@
     "{pct}",
     "{thr}"
    ],
-   "max": 132
+   "max": 125
   },
   {
    "id": "ui.body_mechanic_focus",
@@ -15171,7 +15171,7 @@
     "{drop}",
     "{n}"
    ],
-   "max": 123
+   "max": 125
   },
   {
    "id": "ui.body_mechanic_proximity",
@@ -15360,7 +15360,7 @@
    "cat": "towers",
    "tr": "Seç, sonra keşfedilmiş boş bir yapı hücresine tıklayıp ücretsiz yerleştir. Eşit ya da daha düşük nadirlikteki bir kuleye bırakırsan gövdesi değişir; rünler ve ilerleme korunur.",
    "en": "Select it, then click an explored free build cell to place it for free. Drop it onto a tower of equal or lower rarity to replace its body; runes and progress stay.",
-   "max": 243
+   "max": 272
   },
   {
    "id": "ui.support_clock_dwell",
@@ -15393,7 +15393,7 @@
    "keep": [
     "{pct}"
    ],
-   "max": 78
+   "max": 77
   },
   {
    "id": "ui.support_coverage_annulus",
@@ -15414,7 +15414,7 @@
    "keep": [
     "{r}"
    ],
-   "max": 123
+   "max": 125
   },
   {
    "id": "ui.support_coverage_circle",
@@ -15444,7 +15444,7 @@
    "keep": [
     "{r}"
    ],
-   "max": 107
+   "max": 114
   },
   {
    "id": "ui.support_coverage_overlap",
@@ -15455,7 +15455,7 @@
     "{n}",
     "{r}"
    ],
-   "max": 117
+   "max": 125
   },
   {
    "id": "ui.support_coverage_triangle",
@@ -15465,7 +15465,7 @@
    "keep": [
     "{r}"
    ],
-   "max": 108
+   "max": 111
   },
   {
    "id": "ui.support_missing_link",
@@ -15503,7 +15503,7 @@
    "cat": "towers",
    "tr": "Zırh Aşınması",
    "en": "Armor Shred",
-   "max": 32
+   "max": 27
   },
   {
    "id": "ui.support_stat_contagion_n",
@@ -15692,7 +15692,7 @@
    "cat": "towers",
    "tr": "Kamaşma",
    "en": "Blind",
-   "max": 17
+   "max": 18
   },
   {
    "id": "ui.support_status_burn",
@@ -15720,7 +15720,7 @@
    "cat": "towers",
    "tr": "Aydınlatma",
    "en": "Illuminated",
-   "max": 23
+   "max": 24
   },
   {
    "id": "ui.support_status_mana_mark",
@@ -15751,7 +15751,7 @@
    "keep": [
     "{p}"
    ],
-   "max": 72
+   "max": 86
   },
   {
    "id": "ui.support_tip_armor_down",
@@ -15839,7 +15839,7 @@
    "keep": [
     "{p}"
    ],
-   "max": 68
+   "max": 78
   },
   {
    "id": "ui.support_tip_vuln",
@@ -15920,7 +15920,7 @@
    "cat": "merchants",
    "tr": "Yalnız bir kez alınır.",
    "en": "Can be bought only once.",
-   "max": 41
+   "max": 44
   },
   {
    "id": "ui.bz3_castle_full",
@@ -15941,7 +15941,7 @@
    "cat": "merchants",
    "tr": "Eser Sandığı",
    "en": "Relic Chest",
-   "max": 29
+   "max": 26
   },
   {
    "id": "ui.bz3_chest_curse",
@@ -16084,7 +16084,7 @@
    "cat": "merchants",
    "tr": "Demirci",
    "en": "Blacksmith",
-   "max": 18
+   "max": 23
   },
   {
    "id": "ui.bz3_open_trade",
@@ -16209,7 +16209,7 @@
    "cat": "merchants",
    "tr": "Kuleyi sök, gövdesini ve rününü geri al",
    "en": "Dismantle a tower and recover its body and rune",
-   "max": 69
+   "max": 78
   },
   {
    "id": "ui.bz4_exchange_name",
@@ -16236,7 +16236,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 39
+   "max": 42
   },
   {
    "id": "ui.bz4_merchant_blacksmith",
@@ -16302,7 +16302,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 50
+   "max": 51
   },
   {
    "id": "ui.bz4_replace_pick",
@@ -16326,14 +16326,14 @@
    "cat": "merchants",
    "tr": "Eser Bekçisi",
    "en": "Relic Keeper",
-   "max": 30
+   "max": 26
   },
   {
    "id": "ui.merchant_artifacts",
    "cat": "merchants",
    "tr": "Kutsal Eserler",
    "en": "Sacred Relics",
-   "max": 32
+   "max": 29
   },
   {
    "id": "ui.merchant_castle",
@@ -16413,14 +16413,14 @@
    "cat": "merchants",
    "tr": "Tüccar ağırlamak için Lütuf düğümü gerekir: Kale Konukluğu",
    "en": "Hosting merchants needs the Grace node Castle Hosting",
-   "max": 87
+   "max": 95
   },
   {
    "id": "ui.merchant_join_same_type",
    "cat": "merchants",
    "tr": "Bu türden bir tüccar zaten kalede",
    "en": "A merchant of this kind is already in the castle",
-   "max": 84
+   "max": 80
   },
   {
    "id": "ui.merchant_joined",
@@ -16444,14 +16444,14 @@
    "keep": [
     "{n}"
    ],
-   "max": 137
+   "max": 132
   },
   {
    "id": "ui.merchant_keeper_no_join",
    "cat": "merchants",
    "tr": "Eser Bekçisi kaleye katılmaz.",
    "en": "The Relic Keeper cannot join the castle.",
-   "max": 72
+   "max": 68
   },
   {
    "id": "ui.merchant_keeper_short",
@@ -16506,7 +16506,7 @@
    "cat": "merchants",
    "tr": "Darphane İmtiyazı: +1 Mana Taşı",
    "en": "Mint License: +1 Mana Stone",
-   "max": 48
+   "max": 54
   },
   {
    "id": "ui.merchant_mint_title",
@@ -16694,7 +16694,7 @@
    "cat": "merchants",
    "tr": "Eser Tüccarı",
    "en": "Relic Dealer",
-   "max": 30
+   "max": 26
   },
   {
    "id": "ui.merchant_v2_rune_trader",
@@ -16722,7 +16722,7 @@
    "cat": "merchants",
    "tr": "Eserlerin",
    "en": "Your relics",
-   "max": 29
+   "max": 24
   },
   {
    "id": "ui.merchant_your_runes",
@@ -17063,7 +17063,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 47
+   "max": 33
   },
   {
    "id": "ui.structure_curse_short_fuse_name",
@@ -17080,7 +17080,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 60
+   "max": 59
   },
   {
    "id": "ui.structure_curse_thin_stock_name",
@@ -17141,7 +17141,7 @@
    "cat": "structures",
    "tr": "Neyden yapıldığını görmek için bir rün seç — masadaki ana rün, çıktı ya da envanterdeki bir rün.",
    "en": "Select a rune (the host rune on the table, the output or one in the inventory) to see what it is made of.",
-   "max": 153
+   "max": 165
   },
   {
    "id": "ui.structure_forge",
@@ -17223,7 +17223,7 @@
    "cat": "structures",
    "tr": "Ganimet ara; tuzak mana kaybettirebilir.",
    "en": "Search for loot; a trap may cost mana.",
-   "max": 71
+   "max": 68
   },
   {
    "id": "ui.structure_line_cave",
@@ -17237,14 +17237,14 @@
    "cat": "structures",
    "tr": "Demirhaneyi bir kez kullan: yerleştirilmiş bir kuleyi söküp gövdesini sağlam geri al ya da cephanelikte kullanılmayan bir gövdeyi indirimsiz taş değerinin %50'si karşılığında erit.",
    "en": "Use the forge once: dismantle a placed tower to recover its body intact, or melt an unused armory body for 50% of its undiscounted stone value.",
-   "max": 255
+   "max": 278
   },
   {
    "id": "ui.structure_line_forge_melt",
    "cat": "structures",
    "tr": "Cephanelikte kullanılmayan bir gövde seç; indirimsiz güncel Mana Taşı fiyatının %50'si karşılığında eritilir.",
    "en": "Pick one unused armory body to melt for 50% of its current undiscounted Mana Stone price.",
-   "max": 173
+   "max": 171
   },
   {
    "id": "ui.structure_line_runestone",
@@ -17535,7 +17535,7 @@
    "cat": "structures",
    "tr": "Yol Kılavuzu (Gizli Tüccar / Yapı Aç)",
    "en": "Road Guide (Reveal Hidden Merchant / Structure)",
-   "max": 69
+   "max": 78
   },
   {
    "id": "ui.structure_tribe_v2_guide_done",
@@ -17624,7 +17624,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 48
+   "max": 56
   },
   {
    "id": "ui.ev3_axis_burn_damage",
@@ -17654,7 +17654,7 @@
    "keep": [
     "{p}"
    ],
-   "max": 35
+   "max": 42
   },
   {
    "id": "ui.ev3_axis_mana_gain",
@@ -17694,7 +17694,7 @@
    "keep": [
     "{p}"
    ],
-   "max": 30
+   "max": 39
   },
   {
    "id": "ui.ev3_axis_tower_price_growth",
@@ -17714,7 +17714,7 @@
    "keep": [
     "{p}"
    ],
-   "max": 53
+   "max": 51
   },
   {
    "id": "ui.ev3_axis_upgraded_rune_tower_speed",
@@ -17741,7 +17741,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 41
+   "max": 36
   },
   {
    "id": "ui.ev3_cost_line_castle_hp",
@@ -17771,14 +17771,14 @@
    "keep": [
     "{n}"
    ],
-   "max": 24
+   "max": 32
   },
   {
    "id": "ui.ev3_curse_bloody_road_effect",
    "cat": "events",
    "tr": "Şampiyonların taban kale hasarı +1",
    "en": "Base castle damage from champions +1",
-   "max": 44
+   "max": 62
   },
   {
    "id": "ui.ev3_curse_bloody_road_name",
@@ -17876,7 +17876,7 @@
    "cat": "events",
    "tr": "Çarşı satırları −2",
    "en": "Bazaar lines −2",
-   "max": 30
+   "max": 35
   },
   {
    "id": "ui.ev3_curse_thin_stock_name",
@@ -17922,7 +17922,7 @@
    "cat": "events",
    "tr": "Dumanlar içindeki bir simyacı, manayı taşa, taşı manaya çevirebildiğini söylüyor.",
    "en": "An alchemist wrapped in smoke claims to turn mana into stone and stone into mana.",
-   "max": 135
+   "max": 129
   },
   {
    "id": "ui.ev3_ev_alchemist_title",
@@ -17957,21 +17957,21 @@
    "cat": "events",
    "tr": "Eski bir cephanelik bulundu.",
    "en": "An old armory was found.",
-   "max": 53
+   "max": 50
   },
   {
    "id": "ui.ev3_ev_armory_cache_story",
    "cat": "events",
    "tr": "Kazı yapan işçiler sur altında unutulmuş bir cephanelik buldu. Raflarda tozlu kule parçaları duruyor.",
    "en": "Workers digging under the wall found a forgotten armory. Dusty tower parts line its shelves.",
-   "max": 150
+   "max": 159
   },
   {
    "id": "ui.ev3_ev_armory_cache_title",
    "cat": "events",
    "tr": "Eski Cephanelik",
    "en": "Old Armory",
-   "max": 26
+   "max": 30
   },
   {
    "id": "ui.ev3_ev_blood_price_c0",
@@ -17999,7 +17999,7 @@
    "cat": "events",
    "tr": "Kukuletalı bir büyücü güç karşılığında kan istiyor. Kalenin taşları sanki her sözünü emiyor.",
    "en": "A hooded mage offers power in exchange for blood. The castle stones seem to drink in every word.",
-   "max": 146
+   "max": 152
   },
   {
    "id": "ui.ev3_ev_blood_price_title",
@@ -18034,7 +18034,7 @@
    "cat": "events",
    "tr": "Avlunun ortasında eski bir kurban taşı belirdi. Ayin kalenin canından bir parça ister.",
    "en": "An old sacrificial stone has surfaced in the middle of the yard. The rite asks for a share of the castle's HP.",
-   "max": 176
+   "max": 173
   },
   {
    "id": "ui.ev3_ev_blood_rite_title",
@@ -18076,7 +18076,7 @@
    "cat": "events",
    "tr": "Kuleyi söksün",
    "en": "Have a tower dismantled",
-   "max": 33
+   "max": 42
   },
   {
    "id": "ui.ev3_ev_bs_spare_parts_c1",
@@ -18258,7 +18258,7 @@
    "cat": "events",
    "tr": "Bir mana kristali damarı çıktı.",
    "en": "A mana crystal vein surfaced.",
-   "max": 51
+   "max": 54
   },
   {
    "id": "ui.ev3_ev_crystal_vein_story",
@@ -18363,14 +18363,14 @@
    "cat": "events",
    "tr": "Bilgiyi satın al",
    "en": "Buy the intel",
-   "max": 33
+   "max": 32
   },
   {
    "id": "ui.ev3_ev_deserter_c1",
    "cat": "events",
    "tr": "Saflarına al",
    "en": "Take the soldier in",
-   "max": 26
+   "max": 36
   },
   {
    "id": "ui.ev3_ev_deserter_line",
@@ -18412,7 +18412,7 @@
    "cat": "events",
    "tr": "Düşman safından kaçan bir asker kapıya sığındı. Şampiyonun zaafını bildiğini söylüyor.",
    "en": "A soldier who fled the enemy ranks seeks shelter at the gate, claiming to know the champion's weakness.",
-   "max": 149
+   "max": 162
   },
   {
    "id": "ui.ev3_ev_deserter_title",
@@ -18433,7 +18433,7 @@
    "cat": "events",
    "tr": "Sade bir ziyafet ver",
    "en": "Serve a modest supper",
-   "max": 38
+   "max": 39
   },
   {
    "id": "ui.ev3_ev_festival_line",
@@ -18615,7 +18615,7 @@
    "cat": "events",
    "tr": "Kuzeyli bir banker kesesini masaya koydu. Faizi yüksek ama mana hemen elinde.",
    "en": "A northern banker sets a purse on the table. The interest is steep, but the mana is yours today.",
-   "max": 155
+   "max": 152
   },
   {
    "id": "ui.ev3_ev_loan_title",
@@ -18678,7 +18678,7 @@
    "cat": "events",
    "tr": "Kur yükselsin, Mana Taşı al",
    "en": "Raise the rate, take Mana Stones",
-   "max": 48
+   "max": 56
   },
   {
    "id": "ui.ev3_ev_mc_debt_story",
@@ -18727,7 +18727,7 @@
    "cat": "events",
    "tr": "Bir eser feda et",
    "en": "Sacrifice a relic",
-   "max": 39
+   "max": 33
   },
   {
    "id": "ui.ev3_ev_offering_c1",
@@ -18755,7 +18755,7 @@
    "cat": "events",
    "tr": "Rahipler sunağa bir adak istiyor. Karşılığında tanrıların lütfunu vaat ediyorlar.",
    "en": "The priests ask for an offering at the altar, promising the favor of the gods in return.",
-   "max": 141
+   "max": 140
   },
   {
    "id": "ui.ev3_ev_offering_title",
@@ -18783,7 +18783,7 @@
    "cat": "events",
    "tr": "Paket Tüccarı yeni bir yük bekliyor.",
    "en": "The Pack Merchant is waiting for a new load.",
-   "max": 63
+   "max": 74
   },
   {
    "id": "ui.ev3_ev_pk_bulk_title",
@@ -18811,7 +18811,7 @@
    "cat": "events",
    "tr": "Paket Tüccarının arabasından iki sandık düştü; biri mühürlü.",
    "en": "Two chests fell off the Pack Merchant's cart; one is sealed.",
-   "max": 89
+   "max": 98
   },
   {
    "id": "ui.ev3_ev_pk_lost_cargo_title",
@@ -18944,7 +18944,7 @@
    "cat": "events",
    "tr": "Kör kâhin, yarının yollarını duman içinde görüyor. Bir avuç mana karşılığı konuşacak.",
    "en": "The blind seer sees tomorrow's roads in the smoke. For a handful of mana, the seer will speak.",
-   "max": 140
+   "max": 149
   },
   {
    "id": "ui.ev3_ev_prophecy_title",
@@ -19077,7 +19077,7 @@
    "cat": "events",
    "tr": "Rün Tüccarının çırağı ilk işini satmak istiyor.",
    "en": "The Rune Merchant's apprentice wants to sell their first rune.",
-   "max": 96
+   "max": 101
   },
   {
    "id": "ui.ev3_ev_rm_apprentice_title",
@@ -19091,7 +19091,7 @@
    "cat": "events",
    "tr": "Bir sandık rün kazısın",
    "en": "Have a chest of runes carved",
-   "max": 41
+   "max": 50
   },
   {
    "id": "ui.ev3_ev_rm_rare_ink_c1",
@@ -19105,7 +19105,7 @@
    "cat": "events",
    "tr": "Rün Tüccarı nadir bir mürekkep buldu; yeni rünler kazıyabilir.",
    "en": "The Rune Merchant found a rare ink; new runes could be carved with it.",
-   "max": 101
+   "max": 113
   },
   {
    "id": "ui.ev3_ev_rm_rare_ink_title",
@@ -19147,7 +19147,7 @@
    "cat": "events",
    "tr": "Yaşlı bir rün ustası iki taslak çiziyor. \"Birini seç,\" diyor, \"öbürünü yakacağım.\"",
    "en": "An old rune master sketches two designs. \"Choose one,\" says the master, \"and I burn the other.\"",
-   "max": 138
+   "max": 150
   },
   {
    "id": "ui.ev3_ev_rune_master_title",
@@ -19280,7 +19280,7 @@
    "cat": "events",
    "tr": "İhbar ettiğin kaçakçının adamları gece çarşıyı bastı. Tezgâhlar devrilmiş, tüccarlar senden çare bekliyor.",
    "en": "The smuggler you reported sent men to raid the bazaar last night. Stalls lie overturned; the merchants look to you.",
-   "max": 182
+   "max": 180
   },
   {
    "id": "ui.ev3_ev_smuggler_raid_title",
@@ -19350,7 +19350,7 @@
    "cat": "events",
    "tr": "Affet",
    "en": "Pardon the youth",
-   "max": 23
+   "max": 32
   },
   {
    "id": "ui.ev3_ev_thief_c2",
@@ -19378,7 +19378,7 @@
    "cat": "events",
    "tr": "Affettiğin genç geri döndü. Sırtında bir çuval, dilinde bir teşekkür var.",
    "en": "The youth you pardoned has returned with a sack on the back and a word of thanks.",
-   "max": 126
+   "max": 129
   },
   {
    "id": "ui.ev3_ev_thief_debt_title",
@@ -19448,7 +19448,7 @@
    "cat": "events",
    "tr": "Fazlayı Mana Taşına çevir",
    "en": "Turn the surplus into Mana Stones",
-   "max": 50
+   "max": 57
   },
   {
    "id": "ui.ev3_ev_tm_surplus_story",
@@ -19511,7 +19511,7 @@
    "cat": "events",
    "tr": "Ganimetten pay al",
    "en": "Take a share of the spoils",
-   "max": 41
+   "max": 47
   },
   {
    "id": "ui.ev3_ev_tribe_warband_story",
@@ -19651,7 +19651,7 @@
    "cat": "events",
    "tr": "gezgin tüccar",
    "en": "traveling merchant",
-   "max": 36
+   "max": 35
   },
   {
    "id": "ui.ev3_fx_artifact",
@@ -19661,7 +19661,7 @@
    "keep": [
     "{rarity}"
    ],
-   "max": 36
+   "max": 32
   },
   {
    "id": "ui.ev3_fx_artifact_choice",
@@ -19672,14 +19672,14 @@
     "{n}",
     "{rarity}"
    ],
-   "max": 59
+   "max": 54
   },
   {
    "id": "ui.ev3_fx_artifact_swap",
    "cat": "events",
    "tr": "Eserlerinden biri başka bir eserle değişir",
    "en": "One of your relics is swapped for another",
-   "max": 60
+   "max": 71
   },
   {
    "id": "ui.ev3_fx_body",
@@ -19732,7 +19732,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 53
+   "max": 56
   },
   {
    "id": "ui.ev3_fx_castle_temp_next",
@@ -19742,7 +19742,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 62
+   "max": 63
   },
   {
    "id": "ui.ev3_fx_catalogue_capacity",
@@ -19808,7 +19808,7 @@
    "cat": "events",
    "tr": "lanetli bir kart",
    "en": "a cursed card",
-   "max": 38
+   "max": 32
   },
   {
    "id": "ui.ev3_fx_double_bonus",
@@ -19828,7 +19828,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 59
+   "max": 48
   },
   {
    "id": "ui.ev3_fx_free_dismantle",
@@ -19885,7 +19885,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 62
+   "max": 72
   },
   {
    "id": "ui.ev3_fx_resident_capacity",
@@ -19912,7 +19912,7 @@
    "keep": [
     "{what}"
    ],
-   "max": 66
+   "max": 65
   },
   {
    "id": "ui.ev3_fx_rune_open",
@@ -19922,7 +19922,7 @@
    "keep": [
     "{g}"
    ],
-   "max": 48
+   "max": 54
   },
   {
    "id": "ui.ev3_fx_rune_pick",
@@ -19932,14 +19932,14 @@
    "keep": [
     "{g}"
    ],
-   "max": 54
+   "max": 53
   },
   {
    "id": "ui.ev3_fx_rune_recipe",
    "cat": "events",
    "tr": "Hazır aşılı rün",
    "en": "Pre-grafted rune",
-   "max": 35
+   "max": 32
   },
   {
    "id": "ui.ev3_fx_rune_upgrade",
@@ -19949,7 +19949,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 39
+   "max": 41
   },
   {
    "id": "ui.ev3_fx_seal_preview",
@@ -20060,14 +20060,14 @@
    "keep": [
     "{what}"
    ],
-   "max": 41
+   "max": 27
   },
   {
    "id": "ui.ev3_out_alchemist_1_0",
    "cat": "events",
    "tr": "+8 Mana Taşı",
    "en": "+8 Mana Stones",
-   "max": 21
+   "max": 29
   },
   {
    "id": "ui.ev3_out_alchemist_1_1",
@@ -20088,14 +20088,14 @@
    "cat": "events",
    "tr": "Nadir eser",
    "en": "Rare relic",
-   "max": 27
+   "max": 23
   },
   {
    "id": "ui.ev3_out_caravan_0_2",
    "cat": "events",
    "tr": "+15 Mana Taşı",
    "en": "+15 Mana Stones",
-   "max": 23
+   "max": 30
   },
   {
    "id": "ui.ev3_out_caravan_0_3",
@@ -20109,7 +20109,7 @@
    "cat": "events",
    "tr": "Nadir eser, lanetsiz",
    "en": "Rare relic, no curse",
-   "max": 42
+   "max": 38
   },
   {
    "id": "ui.ev3_out_cursed_treasure_1_1",
@@ -20123,14 +20123,14 @@
    "cat": "events",
    "tr": "+10 Mana Taşı",
    "en": "+10 Mana Stones",
-   "max": 23
+   "max": 30
   },
   {
    "id": "ui.ev3_out_deep_rift_0_1",
    "cat": "events",
    "tr": "+10 Mana Taşı · kale −2 can",
    "en": "+10 Mana Stones · castle −2 HP",
-   "max": 45
+   "max": 53
   },
   {
    "id": "ui.ev3_out_deep_rift_1_0",
@@ -20158,7 +20158,7 @@
    "cat": "events",
    "tr": "3 Nadir eserden birini seç · kale −4 can",
    "en": "Pick 1 of 3 Rare relics · castle −4 HP",
-   "max": 69
+   "max": 68
   },
   {
    "id": "ui.ev3_out_deserter_secret_0_0",
@@ -20193,21 +20193,21 @@
    "cat": "events",
    "tr": "Nadir eser",
    "en": "Rare relic",
-   "max": 27
+   "max": 23
   },
   {
    "id": "ui.ev3_out_rift_1_hurt",
    "cat": "events",
    "tr": "+10 Mana Taşı · kale −2 can",
    "en": "+10 Mana Stones · castle −2 HP",
-   "max": 45
+   "max": 53
   },
   {
    "id": "ui.ev3_out_rift_1_safe",
    "cat": "events",
    "tr": "+10 Mana Taşı",
    "en": "+10 Mana Stones",
-   "max": 23
+   "max": 30
   },
   {
    "id": "ui.ev3_out_rift_2_hurt",
@@ -20228,28 +20228,28 @@
    "cat": "events",
    "tr": "Nadir eser teklifi · kale −4 can",
    "en": "Rare relic offer · castle −4 HP",
-   "max": 59
+   "max": 56
   },
   {
    "id": "ui.ev3_out_rift_3_safe",
    "cat": "events",
    "tr": "Nadir eser teklifi",
    "en": "Rare relic offer",
-   "max": 36
+   "max": 35
   },
   {
    "id": "ui.ev3_out_stones_15",
    "cat": "events",
    "tr": "+15 Mana Taşı",
    "en": "+15 Mana Stones",
-   "max": 23
+   "max": 30
   },
   {
    "id": "ui.ev3_pick_sacrifice",
    "cat": "events",
    "tr": "Kurban edilecek eseri seç",
    "en": "Choose a relic to sacrifice",
-   "max": 54
+   "max": 48
   },
   {
    "id": "ui.ev3_reason_armory_full",
@@ -20311,7 +20311,7 @@
    "cat": "events",
    "tr": "Feda edilecek eser yok",
    "en": "No relic to sacrifice",
-   "max": 44
+   "max": 41
   },
   {
    "id": "ui.ev3_reason_no_curse",
@@ -20342,7 +20342,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 32
+   "max": 39
   },
   {
    "id": "ui.ev3_scope_next_map",
@@ -20407,14 +20407,14 @@
    "cat": "events",
    "tr": "destek",
    "en": "supporter",
-   "max": 18
+   "max": 21
   },
   {
    "id": "ui.ev3_word_stones",
    "cat": "events",
    "tr": "Mana Taşı",
    "en": "Mana Stones",
-   "max": 17
+   "max": 24
   },
   {
    "id": "ui.story_altar_before_0",
@@ -20449,7 +20449,7 @@
    "cat": "events",
    "tr": "Bu eserlere eski bir ant yapışmış. Yaklaştığında aşınmış izleri parlıyor.",
    "en": "An old oath clings to these relics. Their worn marks brighten as you draw near.",
-   "max": 125
+   "max": 126
   },
   {
    "id": "ui.story_relic_before_1",
@@ -20613,9 +20613,16 @@
   {
    "id": "ui.v3_seal_bazaar_closed",
    "cat": "seals",
-   "tr": "Kapalı Çarşı",
-   "en": "Closed Bazaar",
-   "max": 27
+   "tr": "Pahalı Çarşı",
+   "en": "Expensive Bazaar",
+   "max": 32
+  },
+  {
+   "id": "ui.v3_seal_bazaar_expensive",
+   "cat": "seals",
+   "tr": "Pahalı Çarşı",
+   "en": "Expensive Bazaar",
+   "max": 32
   },
   {
    "id": "ui.v3_seal_castle15",
@@ -20627,16 +20634,23 @@
   {
    "id": "ui.v3_seal_desc_bazaar_closed",
    "cat": "seals",
-   "tr": "Kapalı Çarşı: kale tezgâhı ve gezgin tüccarlar kapalı.",
-   "en": "Closed Bazaar: the castle stall and traveling merchants are closed.",
-   "max": 104
+   "tr": "Pahalı Çarşı: kale tezgâhı ve gezgin tüccar ×1,6 fiyatla açık.",
+   "en": "Expensive Bazaar: the castle stall and travelling merchants sell at ×1.6 prices.",
+   "max": 128
+  },
+  {
+   "id": "ui.v3_seal_desc_bazaar_expensive",
+   "cat": "seals",
+   "tr": "Pahalı Çarşı: kale tezgâhı ve gezgin tüccar ×1,6 fiyatla açık.",
+   "en": "Expensive Bazaar: the castle stall and travelling merchants sell at ×1.6 prices.",
+   "max": 128
   },
   {
    "id": "ui.v3_seal_desc_castle15",
    "cat": "seals",
    "tr": "Bu haritada kalenin taban azami canı 15 olur.",
    "en": "Castle base max HP is 15 on this map.",
-   "max": 80
+   "max": 75
   },
   {
    "id": "ui.v3_seal_desc_double_champion",
@@ -20650,7 +20664,7 @@
    "cat": "seals",
    "tr": "Hızlı Sürü: dalgalarda koşucu ağırlığı iki katına çıkar.",
    "en": "Fast Swarm: runner weight in waves is doubled.",
-   "max": 71
+   "max": 92
   },
   {
    "id": "ui.v3_seal_desc_hp30",
@@ -20758,9 +20772,9 @@
   {
    "id": "ui.v3_seal_name_t1",
    "cat": "seals",
-   "tr": "Zorlu Mühür",
-   "en": "Hardened Seal",
-   "max": 27
+   "tr": "Sınama Mührü",
+   "en": "Trial Seal",
+   "max": 26
   },
   {
    "id": "ui.v3_seal_name_t2",
@@ -20786,9 +20800,9 @@
   {
    "id": "ui.v3_seal_plain",
    "cat": "seals",
-   "tr": "Sade Mühür",
-   "en": "Plain Seal",
-   "max": 23
+   "tr": "Sakin Mühür",
+   "en": "Calm Seal",
+   "max": 24
   },
   {
    "id": "ui.v3_seal_reward",
@@ -20808,7 +20822,17 @@
    "keep": [
     "{n}"
    ],
-   "max": 62
+   "max": 69
+  },
+  {
+   "id": "ui.v3_seal_reward_relic",
+   "cat": "seals",
+   "tr": "Şampiyon eser seçimlerinde +{n} kart",
+   "en": "+{n} card on every champion relic pick",
+   "keep": [
+    "{n}"
+   ],
+   "max": 65
   },
   {
    "id": "ui.v3_seal_shield_escort",
@@ -20937,14 +20961,14 @@
    "cat": "intro",
    "tr": "Aynı hedefe vurdukça güçlenir. Dayanıklı düşmanlara karşı kullan.",
    "en": "It grows stronger as it keeps hitting one target. Use it against tough enemies.",
-   "max": 105
+   "max": 126
   },
   {
    "id": "ui.intro_mage_line",
    "cat": "intro",
    "tr": "Yakındaki düşmanları hızlandırır. Önce onu indir.",
    "en": "It speeds up nearby enemies. Take it out first.",
-   "max": 113
+   "max": 81
   },
   {
    "id": "ui.intro_marker_line",
@@ -21021,7 +21045,7 @@
    "cat": "intro",
    "tr": "Eser Bekçisi",
    "en": "Relic Keeper",
-   "max": 30
+   "max": 26
   },
   {
    "id": "ui.intro_name_charm_seller",
@@ -21175,7 +21199,7 @@
    "cat": "intro",
    "tr": "İki destek kulesinin de kapsadığı saldırı kulelerini destekler. Destek kulelerini alanları tek yerde kesişecek gibi kur.",
    "en": "It supports attackers covered by two other supporters. Cluster supporters so their areas overlap on one stretch.",
-   "max": 176
+   "max": 188
   },
   {
    "id": "ui.intro_support_director_line",
@@ -21210,21 +21234,21 @@
    "cat": "intro",
    "tr": "Yakındaki saldırı kulelerinin açtığı alanlarla çalışır. Alanı yola uzanan saldırı kulelerinin yanına kur.",
    "en": "It works through fields made by nearby attackers. Place it near attackers whose fields reach the road.",
-   "max": 162
+   "max": 165
   },
   {
    "id": "ui.intro_support_sacrifice_line",
    "cat": "intro",
    "tr": "Yakındaki tek bir saldırı kulesini güçlü destekler. En güvendiğin saldırı kulesinin yanına kur.",
    "en": "It strongly supports one nearby attacker. Place it beside the attacker you rely on most.",
-   "max": 141
+   "max": 150
   },
   {
    "id": "ui.intro_support_threshold_line",
    "cat": "intro",
    "tr": "Düşük canda destek verir. Bitirici kulelerle kullan.",
    "en": "It helps at low HP. Pair it with towers that finish weak targets.",
-   "max": 111
+   "max": 105
   },
   {
    "id": "ui.intro_support_tracker_line",
@@ -21336,7 +21360,7 @@
    "cat": "intro",
    "tr": "Kalenin canı",
    "en": "Castle HP",
-   "max": 27
+   "max": 26
   },
   {
    "id": "ui.tut_champion_body",
@@ -21574,7 +21598,7 @@
    "cat": "intro",
    "tr": "Düşmanları kalenden uzak tut. Kalenin canı sıfıra inerse koşun biter.",
    "en": "Keep enemies away from your castle. If its HP reaches zero, your run ends.",
-   "max": 125
+   "max": 119
   },
   {
    "id": "ui.tut_welcome_title",
@@ -21598,7 +21622,7 @@
    "cat": "ui",
    "tr": "Henüz aşı rünü yok — bu yeteneğin yuvasına bir rün bırak.",
    "en": "No grafted runes yet — drop a rune on this ability's socket.",
-   "max": 90
+   "max": 98
   },
   {
    "id": "ui.acc_balance",
@@ -22013,7 +22037,7 @@
    "cat": "ui",
    "tr": "Işın · 3 sn'de güç 0.4→1.4, saldırı hızı ×2.5",
    "en": "Beam · power 0.4→1.4 over 3 s, attack speed ×2.5",
-   "max": 69
+   "max": 80
   },
   {
    "id": "ui.class_desc_nova",
@@ -22027,21 +22051,21 @@
    "cat": "ui",
    "tr": "Tek hedef · saldırı hızı ×1.25, menzil +1.5",
    "en": "Single target · attack speed ×1.25, range +1.5",
-   "max": 68
+   "max": 77
   },
   {
    "id": "ui.class_desc_siege",
    "cat": "ui",
    "tr": "Alan r0.6, ×0.4 · saldırı hızı ×0.55, güç ×1.8",
    "en": "Splash r0.6, ×0.4 · attack speed ×0.55, power ×1.8",
-   "max": 74
+   "max": 83
   },
   {
    "id": "ui.class_desc_trapper",
    "cat": "ui",
    "tr": "Yol tuzakları · en fazla 3, ömür 10 sn, saldırı hızı ×0.7",
    "en": "Path traps · max 3, lasting 10 s, attack speed ×0.7",
-   "max": 77
+   "max": 93
   },
   {
    "id": "ui.class_desc_volley",
@@ -22548,7 +22572,7 @@
    "cat": "ui",
    "tr": "Yeteneğe göre hasar",
    "en": "Damage by ability",
-   "max": 33
+   "max": 36
   },
   {
    "id": "ui.details_by_branch",
@@ -22667,7 +22691,7 @@
    "cat": "ui",
    "tr": "Ek Ayrıntılar",
    "en": "Extra Details",
-   "max": 30
+   "max": 27
   },
   {
    "id": "ui.details_overkill",
@@ -22723,7 +22747,7 @@
    "cat": "ui",
    "tr": "Ayrıntılar",
    "en": "Details",
-   "max": 20
+   "max": 23
   },
   {
    "id": "ui.details_sources",
@@ -22946,14 +22970,14 @@
    "keep": [
     "{name}"
    ],
-   "max": 33
+   "max": 29
   },
   {
    "id": "ui.dmg_artifact_generic",
    "cat": "ui",
    "tr": "Eser Etkisi",
    "en": "Relic Effect",
-   "max": 30
+   "max": 26
   },
   {
    "id": "ui.dmg_none",
@@ -23137,7 +23161,7 @@
    "cat": "ui",
    "tr": "Ana rün yap",
    "en": "Set as host rune",
-   "max": 24
+   "max": 32
   },
   {
    "id": "ui.drop_socket",
@@ -23183,7 +23207,7 @@
    "cat": "ui",
    "tr": "Kuleden çıkar",
    "en": "Remove from tower",
-   "max": 35
+   "max": 33
   },
   {
    "id": "ui.empty_tower",
@@ -23249,7 +23273,7 @@
    "keep": [
     "{r}"
    ],
-   "max": 27
+   "max": 24
   },
   {
    "id": "ui.grace_eff_artifact_slots",
@@ -23259,14 +23283,14 @@
    "keep": [
     "{n}"
    ],
-   "max": 35
+   "max": 30
   },
   {
    "id": "ui.grace_eff_artifacts",
    "cat": "ui",
    "tr": "Kutsal Eserler",
    "en": "Sacred Relics",
-   "max": 32
+   "max": 29
   },
   {
    "id": "ui.grace_eff_body",
@@ -23410,7 +23434,7 @@
    "cat": "ui",
    "tr": "Eserler",
    "en": "Relics",
-   "max": 21
+   "max": 18
   },
   {
    "id": "ui.grace_sec_3_8",
@@ -23459,7 +23483,7 @@
    "cat": "ui",
    "tr": "Alındı",
    "en": "Owned",
-   "max": 15
+   "max": 17
   },
   {
    "id": "ui.grace_state_planned",
@@ -23671,7 +23695,7 @@
     "{hp}",
     "{max}"
    ],
-   "max": 38
+   "max": 33
   },
   {
    "id": "ui.inspect_l_armor",
@@ -23685,13 +23709,13 @@
    "cat": "ui",
    "tr": "Can",
    "en": "HP",
-   "max": 17
+   "max": 12
   },
   {
    "id": "ui.inspect_l_resist",
    "cat": "ui",
    "tr": "Kontrol direnci",
-   "en": "Control resistance",
+   "en": "Control resist",
    "max": 30
   },
   {
@@ -23798,7 +23822,7 @@
    "cat": "ui",
    "tr": "Yük",
    "en": "Charge",
-   "max": 27
+   "max": 17
   },
   {
    "id": "ui.inspect_status_cold",
@@ -23957,7 +23981,7 @@
    "cat": "ui",
    "tr": "Sersemletme",
    "en": "Stun",
-   "max": 23
+   "max": 24
   },
   {
    "id": "ui.inspect_status_support_buff",
@@ -24221,7 +24245,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 86
+   "max": 92
   },
   {
    "id": "ui.load_game",
@@ -24440,7 +24464,7 @@
    "cat": "ui",
    "tr": "Buraya inşa edemezsin.",
    "en": "You can't build here.",
-   "max": 39
+   "max": 41
   },
   {
    "id": "ui.msg_castle_fell",
@@ -24457,7 +24481,7 @@
    "cat": "ui",
    "tr": "Dalga sürerken bunu yapamazsın.",
    "en": "You can't do that during a wave.",
-   "max": 66
+   "max": 56
   },
   {
    "id": "ui.msg_combine_cost",
@@ -24591,7 +24615,7 @@
    "cat": "ui",
    "tr": "Oyun duraklatılmışken bunu yapamazsın.",
    "en": "Can't do that while paused.",
-   "max": 56
+   "max": 65
   },
   {
    "id": "ui.msg_save_failed",
@@ -24749,14 +24773,14 @@
    "cat": "ui",
    "tr": "Bu paketten hiçbir şey tutmayacak mısın?",
    "en": "Keep nothing from this pack?",
-   "max": 51
+   "max": 68
   },
   {
    "id": "ui.pack_kind_artifact_any",
    "cat": "ui",
    "tr": "Eser",
    "en": "Relic",
-   "max": 20
+   "max": 15
   },
   {
    "id": "ui.pack_kind_gamble_any",
@@ -24777,7 +24801,7 @@
    "cat": "ui",
    "tr": "Herhangi bir kule",
    "en": "Any tower",
-   "max": 27
+   "max": 33
   },
   {
    "id": "ui.pack_kind_tower_focus",
@@ -25081,6 +25105,13 @@
    "max": 21
   },
   {
+   "id": "ui.relic_belt",
+   "cat": "ui",
+   "tr": "Eserlerin",
+   "en": "Your relics",
+   "max": 24
+  },
+  {
    "id": "ui.relic_discard",
    "cat": "ui",
    "tr": "Eseri at",
@@ -25105,6 +25136,27 @@
    "max": 32
   },
   {
+   "id": "ui.relic_keys_hint",
+   "cat": "ui",
+   "tr": "1 · 2 · 3 seç   ·   Enter al   ·   Esc ayrıl",
+   "en": "1 · 2 · 3 pick   ·   Enter take   ·   Esc leave",
+   "max": 78
+  },
+  {
+   "id": "ui.relic_leave",
+   "cat": "ui",
+   "tr": "Ayrıl",
+   "en": "Leave",
+   "max": 15
+  },
+  {
+   "id": "ui.relic_reward_line",
+   "cat": "ui",
+   "tr": "Kamp yenildi · bir eser seç ya da ayrıl",
+   "en": "Camp defeated · pick a relic or leave",
+   "max": 66
+  },
+  {
    "id": "ui.remaining",
    "cat": "ui",
    "tr": "Kalan  {s} sn",
@@ -25112,7 +25164,7 @@
    "keep": [
     "{s}"
    ],
-   "max": 30
+   "max": 32
   },
   {
    "id": "ui.remove",
@@ -25461,7 +25513,7 @@
    "cat": "ui",
    "tr": "Pencere odağı kaybolunca sesi kapat",
    "en": "Mute when the window loses focus",
-   "max": 56
+   "max": 60
   },
   {
    "id": "ui.set_numbers",
@@ -25653,7 +25705,7 @@
    "cat": "ui",
    "tr": "Yalnız biri",
    "en": "Exclusive",
-   "max": 21
+   "max": 24
   },
   {
    "id": "ui.spec_legend_keystone",
@@ -25748,7 +25800,7 @@
    "keep": [
     "{n}"
    ],
-   "max": 20
+   "max": 21
   },
   {
    "id": "ui.spec_search_placeholder",
@@ -25769,7 +25821,7 @@
    "cat": "ui",
    "tr": "Eserler",
    "en": "Relics",
-   "max": 21
+   "max": 18
   },
   {
    "id": "ui.spec_sec_4_2",
@@ -25846,7 +25898,7 @@
    "cat": "ui",
    "tr": "Eser Ustası",
    "en": "Relic Master",
-   "max": 30
+   "max": 26
   },
   {
    "id": "ui.spec_sec_b4",
@@ -26009,7 +26061,7 @@
    "cat": "ui",
    "tr": "İlk Kutsal Eser",
    "en": "First Sacred Relic",
-   "max": 32
+   "max": 35
   },
   {
    "id": "ui.st3_GA_graft",
@@ -27101,7 +27153,7 @@
    "cat": "ui",
    "tr": "Destek Kuleleri",
    "en": "Supporters",
-   "max": 24
+   "max": 30
   },
   {
    "id": "ui.st3_buy",
@@ -27190,7 +27242,7 @@
    "cat": "ui",
    "tr": "Seçili bir komşu düğüm gerekli",
    "en": "Needs an active neighboring node",
-   "max": 57
+   "max": 56
   },
   {
    "id": "ui.st3_err_exclusive",
@@ -27234,7 +27286,7 @@
    "keep": [
     "{nodes}"
    ],
-   "max": 66
+   "max": 71
   },
   {
    "id": "ui.st3_err_points",
@@ -27282,14 +27334,14 @@
    "cat": "ui",
    "tr": "Merkez taş her zaman seçili",
    "en": "The center stone is always allocated",
-   "max": 48
+   "max": 62
   },
   {
    "id": "ui.st3_err_run_active",
    "cat": "ui",
    "tr": "Koşu sürüyor, yapı kilitli. Koşunun bitmesini bekle ya da Koşuyu bitir.",
    "en": "A run is in progress, so the build is locked. Wait for the run to end or use End run.",
-   "max": 132
+   "max": 135
   },
   {
    "id": "ui.st3_err_rune",
@@ -27320,21 +27372,21 @@
    "cat": "ui",
    "tr": "Odak eserin etkisi ×1,2; diğerleri ×0,95",
    "en": "Focus relic effect ×1.2; the others ×0.95",
-   "max": 68
+   "max": 69
   },
   {
    "id": "ui.st3_flag_merchant_narrow_specialty",
    "cat": "ui",
    "tr": "En çok sahip olduğun iki rün ailesi öne çıkar",
    "en": "Your two most-owned rune families are favored",
-   "max": 77
+   "max": 75
   },
   {
    "id": "ui.st3_flag_merchant_offer_tag",
    "cat": "ui",
    "tr": "Yenilerken iki rün ailesinden birini seçebilirsin",
    "en": "When rerolling, you can pick one of two rune families",
-   "max": 84
+   "max": 87
   },
   {
    "id": "ui.st3_flag_merchant_see_missing",
@@ -27376,7 +27428,7 @@
    "cat": "ui",
    "tr": "İlk elit çıkınca bir kule ona kilitlenir",
    "en": "When the first elite appears, one tower locks onto it",
-   "max": 81
+   "max": 87
   },
   {
    "id": "ui.st3_flag_tower_long_aim",
@@ -27390,7 +27442,7 @@
    "cat": "ui",
    "tr": "Mermi varmadan menzilden çıkacak hedefe değil, menzilde kalacak birine atar",
    "en": "Shoots a target that will stay in range, not one that will have left it",
-   "max": 104
+   "max": 120
   },
   {
    "id": "ui.st3_fx_area_radius",
@@ -27597,7 +27649,7 @@
    "cat": "ui",
    "tr": "Aşı (ikincil) hasarı da saldırının kritiğini paylaşır",
    "en": "Graft (secondary) damage also shares the attack's crit",
-   "max": 110
+   "max": 89
   },
   {
    "id": "ui.st3_fx_kill_mana",
@@ -27667,7 +27719,7 @@
    "keep": [
     "{v}"
    ],
-   "max": 75
+   "max": 92
   },
   {
    "id": "ui.st3_fx_shop_offer_lock",
@@ -28503,7 +28555,7 @@
    "keep": [
     "{v}"
    ],
-   "max": 74
+   "max": 80
   },
   {
    "id": "ui.st3_w_artifact_group_basic",
@@ -28524,7 +28576,7 @@
    "cat": "ui",
    "tr": "savaş",
    "en": "combat",
-   "max": 15
+   "max": 17
   },
   {
    "id": "ui.st3_w_artifact_group_fire",
@@ -28825,7 +28877,7 @@
    "cat": "ui",
    "tr": "Eser Sahafı haritada çıkabilir",
    "en": "The Relic Dealer can appear on maps",
-   "max": 53
+   "max": 60
   },
   {
    "id": "ui.st3_w_flag_targeting_policies",
@@ -29217,7 +29269,7 @@
    "cat": "ui",
    "tr": "Sıradan eserler bosslardan ve yapılardan düşmeye başlar; taşıdığın sürece her biri pasif bonus verir. Basit ekonomi eserleri eklenir.",
    "en": "Common relics start dropping from bosses and structures, and each gives a passive bonus while you hold it. Adds simple economy relics.",
-   "max": 219
+   "max": 209
   },
   {
    "id": "ui.st3_x_GA_graft",
@@ -29287,7 +29339,7 @@
    "cat": "ui",
    "tr": "Her kulenin hangi düşmanı hedefleyeceğini seçersin (ilk, en güçlü, en yakın...), koşu için varsayılan belirler ve birçok kuleyi birden değiştirirsin.",
    "en": "You pick which enemy each tower aims at (first, strongest, closest...), set a default for the run and change many towers at once.",
-   "max": 234
+   "max": 231
   },
   {
    "id": "ui.st3_x_GM_gambler",
@@ -29315,7 +29367,7 @@
    "cat": "ui",
    "tr": "Haritalarda yeni bir gezgin tüccar çıkar: Eser Sahafı. Eser satar; her ziyarette bir tane alabilirsin.",
    "en": "The Relic Dealer, a new traveling merchant on maps, sells relics; you can buy one per visit.",
-   "max": 164
+   "max": 161
   },
   {
    "id": "ui.st3_x_GM_rune_trader",
@@ -29343,7 +29395,7 @@
    "cat": "ui",
    "tr": "Aşılar 3 kat derine iner: bir aşı rününün aşısı da aşı taşıyabilir; kombolar daha da uzar.",
    "en": "Grafts go three levels deep: a grafted rune's graft can carry a graft too, so combos chain even further.",
-   "max": 177
+   "max": 164
   },
   {
    "id": "ui.st3_x_GR_G4",
@@ -29378,7 +29430,7 @@
    "cat": "ui",
    "tr": "Düşmanlara Yanma uygular; Yanma, yanan düşmanların hareketi ve tikleriyle çevreye sıçrar.",
    "en": "Applies Burn to enemies; Burn spreads to nearby enemies as burning targets move and tick.",
-   "max": 144
+   "max": 141
   },
   {
    "id": "ui.st3_x_GR_golem",
@@ -29462,14 +29514,14 @@
    "cat": "ui",
    "tr": "Kule gövdeleri artık 4. dereceye kadar yükseltilebilir: aynı gövdeden ikisini birleştir.",
    "en": "Tower bodies can now be upgraded up to grade 4 by combining two of the same body.",
-   "max": 153
+   "max": 140
   },
   {
    "id": "ui.st3_x_GT_B5",
    "cat": "ui",
    "tr": "Kule gövdeleri artık 5. dereceye kadar yükseltilebilir: aynı gövdeden ikisini birleştir.",
    "en": "Tower bodies can now be upgraded up to grade 5 by combining two of the same body.",
-   "max": 153
+   "max": 140
   },
   {
    "id": "ui.st3_x_GT_LEG",
@@ -29574,84 +29626,84 @@
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Desteği zamanla artar. Kulelerini menzilinde tut.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Its support grows over time. Keep your towers in its range.",
-   "max": 182
+   "max": 185
   },
   {
    "id": "ui.st3_x_GT_support_annulus",
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Halkanın içinde destek verir. Saldırı kulelerini halkanın içine kur.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Supports inside a ring. Build attackers inside the ring.",
-   "max": 201
+   "max": 213
   },
   {
    "id": "ui.st3_x_GT_support_constellation",
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Üçgen içinde destek verir. Bağlı kuleleri yolun çevresine kur.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Supports inside a triangle. Build the linked towers around the road.",
-   "max": 197
+   "max": 204
   },
   {
    "id": "ui.st3_x_GT_support_core",
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Küçük bir kule grubunu destekler. Saldırı kulelerine yakın kur.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Supports a tight cluster of towers. Build it close to attackers.",
-   "max": 198
+   "max": 206
   },
   {
    "id": "ui.st3_x_GT_support_crossing",
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Menzillerin kesiştiği yerde destek verir. Ortak bir yol kesimine kur.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Supports where ranges overlap. Build it at a shared stretch of road.",
-   "max": 207
+   "max": 215
   },
   {
    "id": "ui.st3_x_GT_support_director",
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Koni içinde destek verir. Saldırı kulelerini koninin içinde tut.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Supports inside a cone. Keep attackers inside the cone.",
-   "max": 200
+   "max": 207
   },
   {
    "id": "ui.st3_x_GT_support_horizon",
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Geniş bir alandaki kuleleri destekler. Birkaç saldırı kulesini alanına al.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Supports towers across a wide area. Cover several attackers with it.",
-   "max": 207
+   "max": 222
   },
   {
    "id": "ui.st3_x_GT_support_pulse",
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Aralıklarla destek verir. Saldırı kulelerini etki alanına kur.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Supports in bursts. Build attackers inside its area.",
-   "max": 206
+   "max": 204
   },
   {
    "id": "ui.st3_x_GT_support_resonator",
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Saldırı kulelerine bağlanır. Menzili yola ulaşan kulelerin yanına kur.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Links to attackers. Build it next to towers whose range reaches the road.",
-   "max": 209
+   "max": 216
   },
   {
    "id": "ui.st3_x_GT_support_sacrifice",
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Yakın kuleleri destekler. Saldırı kulelerinin yanına kur.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Supports nearby towers. Build it next to attackers.",
-   "max": 189
+   "max": 197
   },
   {
    "id": "ui.st3_x_GT_support_threshold",
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Canı düşük hedeflere karşı destek verir. Bitirici kulelerle kullan.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Helps against low-HP targets. Pair it with finishing towers.",
-   "max": 182
+   "max": 212
   },
   {
    "id": "ui.st3_x_GT_support_tracker",
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Tek bir hedefi izler. Saldırı kulelerini kapsama alanında tut.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Follows a single target. Keep attackers within its coverage.",
-   "max": 197
+   "max": 204
   },
   {
    "id": "ui.st3_x_GT_support_twins",
@@ -29665,7 +29717,7 @@
    "cat": "ui",
    "tr": "Destek kuleleri saldırmaz, yakındaki saldırı kulelerini güçlendirir. Kuleleri birbirine bağlar. Zinciri uzatmak için aralarını yakın tut.",
    "en": "Supporters don't attack; they strengthen nearby attackers. Links towers together. Keep the gaps small to extend the chain.",
-   "max": 206
+   "max": 213
   },
   {
    "id": "ui.st3_x_GT_trapper",
@@ -29730,7 +29782,7 @@
    "cat": "ui",
    "tr": "Aileler arası birleştirme",
    "en": "Cross-family crafts",
-   "max": 38
+   "max": 45
   },
   {
    "id": "ui.stat_families_used_in_combat",
@@ -29862,7 +29914,7 @@
    "cat": "ui",
    "tr": "Eşiğe yakın",
    "en": "Near threshold",
-   "max": 24
+   "max": 29
   },
   {
    "id": "ui.target_policy_strongest",
@@ -29982,7 +30034,7 @@
    "cat": "ui",
    "tr": "Fiyat her alımda artar, her dalgadan sonra düşer.\nTık: satın al",
    "en": "Price rises with each purchase and drops after every wave.\nClick: buy",
-   "max": 119
+   "max": 111
   },
   {
    "id": "ui.towers",
@@ -30206,7 +30258,7 @@
    "cat": "ui",
    "tr": "Eserler",
    "en": "Relics",
-   "max": 21
+   "max": 18
   },
   {
    "id": "ui.v8_bag_full",
@@ -30485,7 +30537,7 @@
    "cat": "ui",
    "tr": "Gösterilen son dalgadan sonra ayrılır.",
    "en": "Leaves after the last wave shown.",
-   "max": 69
+   "max": 65
   },
   {
    "id": "ui.v8_wave",

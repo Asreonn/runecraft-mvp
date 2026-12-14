@@ -227,9 +227,11 @@ func _artifact_pool(rarity: String) -> Array:
 	var owned: Array = game.artifacts.ids() if (game != null and game.get("artifacts") != null) else []
 	var cat: Dictionary = Artifacts.data().get("artifacts", {})
 	var out: Array = []
+	var have := V3Artifacts.runes_in_play(game)
 	for aid in V3Artifacts.pool():
 		var s := str(aid)
-		if not (s in owned) and cat.has(s) and (game.get("artifacts") == null or game.artifacts.legendary_room(s)) and V3Artifacts.rarity(s, str(cat[s].get("rarity", "common"))) == rarity:
+		if not (s in owned) and cat.has(s) and (game.get("artifacts") == null or game.artifacts.legendary_room(s)) and V3Artifacts.rarity(s, str(cat[s].get("rarity", "common"))) == rarity \
+				and V3Artifacts.fits(game, s, have):
 			out.append(s)
 	out.sort()
 	return out
@@ -484,6 +486,8 @@ func _artifact_pack_price(pdef: Dictionary, shown: int) -> float:
 
 func _shop_price_mult() -> float:
 	var m := _ledger_mult("shop_price")
+	if game != null and RunV3.active(game):           # "Expensive Bazaar" seal (old saves: "bazaar_closed")
+		m *= RunV3.seal_value(game.v3_state().get("seal_mods", []), "price_mult", 1.0)
 	if game != null and game.get("mods") != null and game.mods.any("shop_price"):
 		m *= float(game.mods.value("shop_price", 1.0))
 	return maxf(0.1, m)
@@ -1023,8 +1027,10 @@ func _open_types() -> Array:
 		# Faith-tree run (game.gd writes the tree's merchant list at run start): only those visit, plus the tower
 		# merchant (MERCHANT_ROOT). The snapshot's merchant_open() is true for every type in v3 runs, so it must not
 		# widen this list (effect audit 11 Dec 2026: MERCH_M1..M6 had no effect). Runs without the list keep the old path.
+		# User 13 Dec 2026: a merchant the tree has not opened never visits, the tower merchant included (it is
+		# MERCHANT_ROOT's unlock, no longer a free default).
 		for type in types:
-			if type == "tower_merchant" or type in declared or (legacy.has(type) and str(legacy[type]) in declared):
+			if type in declared or (legacy.has(type) and str(legacy[type]) in declared):
 				out.append(type)
 		return out
 	for type in types:
@@ -1032,6 +1038,15 @@ func _open_types() -> Array:
 				or (legacy.has(type) and game.unlocks.merchant_open(str(legacy[type]))):
 			out.append(type)
 	return out
+
+
+## False when a profession would arrive with nothing to sell (user 13 Dec 2026: a rune merchant came with an empty
+## stall because every unlocked rune was already a castle rune).
+func _has_stock(type: String) -> bool:
+	var spec: Dictionary = config().professions.get(type, {})
+	if not spec.has("pool"):
+		return true
+	return not _instance_pool(str(spec.product), "stock_check", 1).is_empty()
 
 
 func _instance_pool(product: String, id: String, count: int) -> Array:
@@ -1132,13 +1147,14 @@ func on_map_start(map_index: int) -> void:
 	var active := _active_residents()
 	for m: Dictionary in active:
 		_restock(m)
-	var open := _open_types().filter(func(type): return not _residents.any(func(m): return m.type == type))
+	var open := _open_types().filter(func(type): return not _residents.any(func(m): return m.type == type) and _has_stock(type))
 	_shuffle(open, _rng(["visitors", _map_index]))
 	var queued := _arrivals.duplicate()
 	_arrivals.clear()
 	for requested in queued:
 		var type := str(open.front()) if str(requested).is_empty() and not open.is_empty() else str(requested)
-		if type.is_empty() or _residents.any(func(m): return m.type == type) or _visitors.any(func(m): return m.type == type):
+		if type.is_empty() or _residents.any(func(m): return m.type == type) or _visitors.any(func(m): return m.type == type) \
+				or not _has_stock(type):
 			continue
 		_admit_visitor(type, active.size())
 		open.erase(type)

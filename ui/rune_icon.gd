@@ -280,6 +280,16 @@ static func draw_rune_socket(
 
 ## Draws an occupied Inventory or Tower-Card slot (both Rune and Tower items).
 ## `well` is kept for API compatibility; full slot geometry is derived cleanly from `light` (or `well`).
+## The factory tower slot octagon (`hudv3.tower_slot` <state>) at the native size closest to `width` (48 / 64 / 92).
+static func tower_slot_tex(state: String, width: float) -> Texture2D:
+	var best := 48
+	for w in [64, 92]:
+		if absf(float(w) - width) < absf(float(best) - width): best = w
+	var F := preload("res://ui/f2d.gd")
+	var t: Texture2D = F.tex("hudv3.tower_slot", state if best == 48 else "%s_%d" % [state, best])
+	return t if t != null else F.tex("hudv3.tower_slot", state)
+
+
 static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 0.0, frame := Callable(), light := Rect2()) -> void:
 	if node == null:
 		return
@@ -304,7 +314,14 @@ static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 
 		var plate_mod := Color(0.55, 0.55, 0.6) if dim else Color.WHITE.lerp(Color(1.12, 1.12, 1.12), clampf(lift, 0.0, 1.0))
 		# the rare+ plates bake glow rays into the ring; the user rejected them (9 Dec 2026): neutral plate + a plain
 		# rarity ring at the same place (R1 of tools/rarity_grade_alts.gd) until the chosen rarity mark is in the factory
-		ci.draw_texture_rect(UISkin.tex("rune/slot__tower__plate__r-common"), tex_r, false, plate_mod)
+		# Duet (rounds 3 / 13, user 13 Dec 2026 "tower places octagonal"): the factory tower slot octagon with its grade
+		# baked in (`hudv3.tower_slot` g1-g5, 48 / 64 / 92 px), drawn 1:1 centred on the plate.
+		var duet_slot := tower_slot_tex("g%d" % grade, full.size.x)
+		if duet_slot != null:
+			var ds := duet_slot.get_size()
+			ci.draw_texture_rect(duet_slot, Rect2((tex_r.position + Vector2(62.0, 62.0) * k - ds * 0.5).round(), ds), false, plate_mod)
+		else:
+			ci.draw_texture_rect(UISkin.tex("rune/slot__tower__plate__r-common"), tex_r, false, plate_mod)
 		if rarity != "common":
 			var rc := tex_r.position + Vector2(62.0, 62.0) * k
 			var rr := Rect2(rc - Vector2.ONE * full.size.x * 0.28, Vector2.ONE * full.size.x * 0.56)
@@ -314,7 +331,7 @@ static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 
 				Vector2(rr.position.x + chm, rr.end.y), Vector2(rr.position.x, rr.end.y - chm), Vector2(rr.position.x, rr.position.y + chm)])
 			ring.append(ring[0])
 			ci.draw_polyline(ring, rcol.darkened(0.45) if dim else rcol, maxf(2.0, full.size.x * 0.07), true)
-		if has_grade:
+		if has_grade and duet_slot == null:
 			draw_grade_trim(ci, full, grade, dim, false)
 
 		# Layer 2: the tower's own rune glyph carved into the plate (dark cut shadow + cream stroke, as in the Penpot

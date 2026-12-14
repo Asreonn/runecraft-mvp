@@ -66,12 +66,12 @@
     "armor_add": 0.02,
     "armor_cap": 0.5,
     "count_growth": 1.1,
-    "money_growth": 0.15,
+    "money_growth": 0.18,
     "faith_growth": 0.25
   },
   "wave": {
-    "hp_growth_in_map": 1.14,
-    "enemy_hp_scale": 0.8,
+    "hp_growth_in_map": 1.16,
+    "enemy_hp_scale": 2.4,
     "schedule": {
       "normal": [
         [
@@ -115,19 +115,19 @@
     },
     "budgets": {
       "normal": [
-        14,
+        13,
         16,
-        26,
-        20,
-        24
+        28,
+        23,
+        27
       ],
       "boss": [
-        18,
-        22,
-        30,
+        17,
         24,
-        28,
-        26
+        32,
+        27,
+        31,
+        29
       ]
     },
     "intro_budget_keep": 0.7,
@@ -284,7 +284,7 @@
     "stones_per_kill_scale": 0.5,
     "wave_clear": {
       "base": 45,
-      "per_wave": 10
+      "per_wave": 14
     },
     "salvage": 0.6,
     "sell_refund": 0.6,
@@ -306,14 +306,14 @@
     "record_bonus": 0.2,
     "node_cost": {
       "small_ranks": [
-        25,
-        35,
+        30,
         45,
-        55,
-        65
+        60,
+        80,
+        100
       ],
-      "notable": 150,
-      "keystone": 250,
+      "notable": 400,
+      "keystone": 1200,
       "mechanic": 300
     },
     "max_new_mechanics_between_runs": 1
@@ -334,41 +334,88 @@
     "modifiers": {
       "hp30": {
         "reward": 0.25,
-        "hp_mult": 1.3
+        "hp_mult": 1.3,
+        "group": "medium"
       },
       "fast_swarm": {
         "reward": 0.15,
         "opening": "fast",
-        "fast_weight_mult": 2.0
+        "fast_weight_mult": 2.0,
+        "group": "light"
       },
       "shield_escort": {
         "reward": 0.2,
         "escort_kind": "shielded",
-        "escort_count": 2
+        "escort_count": 2,
+        "group": "medium"
       },
       "double_champion": {
         "reward": 0.4,
-        "champion_count": 2
+        "champion_count": 2,
+        "group": "heavy"
       },
       "two_entries": {
         "reward": 0.3,
-        "boss_only": true
+        "boss_only": true,
+        "group": "heavy"
       },
       "castle15": {
         "reward": 0.2,
-        "castle_hp": 15
-      },
-      "bazaar_closed": {
-        "reward": 0.2,
-        "flag": "bazaar_closed"
+        "castle_hp": 15,
+        "group": "medium"
       },
       "night": {
         "reward": 0.2,
-        "range_add": -0.5
+        "range_add": -0.5,
+        "group": "light"
       },
       "no_terrain": {
-        "reward": 0.15
+        "reward": 0.15,
+        "group": "light"
+      },
+      "bazaar_expensive": {
+        "reward": 0.2,
+        "price_mult": 1.6,
+        "group": "medium"
+      },
+      "bazaar_closed": {
+        "reward": 0.2,
+        "price_mult": 1.6,
+        "status": "pending",
+        "doc": "legacy save alias of bazaar_expensive"
       }
-    }
+    },
+    "doc": "Seals v2 (docs/design/run_v3/SEALS_V2.md, user 13 Dec 2026: more risk, more reward). Three paths every map end: calm (no step, nothing), trial (+1 tier, 1 light/medium modifier, +50 %), doom (+2 tiers, 2 modifiers one of them heavy, +120 %, one more card on every champion relic pick of that map). The path's reward replaces the modifiers' own reward numbers. 'bazaar_closed' left the pool (it blocked every purchase); old saves read it as 'bazaar_expensive'.",
+    "paths": [
+      {
+        "id": "calm",
+        "tier_add": 0,
+        "mods": 0,
+        "reward": 0.0
+      },
+      {
+        "id": "trial",
+        "tier_add": 1,
+        "mods": 1,
+        "groups": [
+          "light",
+          "medium"
+        ],
+        "reward": 0.5
+      },
+      {
+        "id": "doom",
+        "tier_add": 2,
+        "mods": 2,
+        "groups": [
+          "light",
+          "medium",
+          "heavy"
+        ],
+        "heavy": 1,
+        "reward": 1.2,
+        "relic_choices": 1
+      }
+    ]
   }
 }

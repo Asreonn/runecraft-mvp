@@ -289,9 +289,14 @@ func _rune_node(n: Dictionary) -> void:
 		rim_col = Color("#7FE3F0", 0.7)
 	if rim_col.a > 0.01:
 		RU.draw_oct_poly(self, r.grow(-1.5), r.size.x * 0.24, Color(0, 0, 0, 0), rim_col, 2.0)
-	var bw := r.size.x * 0.82
-	var bh := bw * (42.0 / 88.0)
-	draw_texture_rect(UISkin.tex("rune/card__grade-beads__g%d" % g), Rect2(r.position.x + (r.size.x - bw) * 0.5, r.end.y - bh * 0.66, bw, bh), false)
+	# Duet request 5 (13 Dec): the native `hudv3.grade_strip` size closest to the slot (44 / 57 / 72 / 79 / 89 px), 1:1
+	var want := r.size.x * 0.82
+	var best := 44
+	for w in [57, 72, 79, 89]:
+		if absf(float(w) - want) < absf(float(best) - want): best = w
+	var strip: Texture2D = preload("res://ui/f2d.gd").tex("hudv3.grade_strip", "g%d" % g if best == 44 else "g%d_%d" % [g, best])
+	var ss := strip.get_size() if strip != null else Vector2(best, best * 0.48)
+	draw_texture_rect(strip, Rect2(Vector2(roundf(r.position.x + (r.size.x - ss.x) * 0.5), roundf(r.end.y - ss.y * 0.66)), ss), false)
 	if compact and it.depth >= 1:
 		var nested := RV.count_runes(it)
 		if nested > 0:

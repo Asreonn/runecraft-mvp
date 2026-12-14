@@ -1403,6 +1403,12 @@ func _v4_merchant_head(g, m: Dictionary) -> Control:
 	if bool(m.get("resident", false)):
 		row.add_child(S.label(T.t("bz4_resident"), 13, Tokens.color("color.bone.50"), "bold"))
 		return row
+	# User 13 Dec 2026: no "add to castle" before the faith tree opens a castle place, and no add (no replace
+	# prompt either) while every place is taken.
+	var cap := int(g.merchants.v3_capacity())
+	if cap <= 0:
+		return row
+	var residents: int = g.merchants.v3_merchants().filter(func(r): return bool(r.get("resident", false))).size()
 	var price := int(m.get("open_price", 0))
 	var btn := V3.button("%s · %s" % [T.t("bz4_add_castle"), T.t("bz3_free") if price <= 0 else RU.fmt_int(price)], "secondary", Vector2(0, 30))
 	btn.name = "V4AddCastle"
@@ -1410,11 +1416,9 @@ func _v4_merchant_head(g, m: Dictionary) -> Control:
 	btn.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	btn.expand_icon = true
 	btn.add_theme_constant_override("icon_max_width", 14)
-	btn.disabled = int(g.stones) < price
+	btn.disabled = int(g.stones) < price or residents >= cap
 	btn.pressed.connect(func():
-		var res: Dictionary = g.merchants.v3_add_to_castle(mid)
-		if bool(res.get("need_replace", false)):
-			v3_enter_replace(mid, "", T.t(str(m.get("name_key", ""))))
+		g.merchants.v3_add_to_castle(mid)
 		_v3_sig = ""
 		refresh())
 	row.add_child(btn)

@@ -35,7 +35,7 @@
   },
   "merchant": {
     "base_count": 1,
-    "resident_capacity": 1,
+    "resident_capacity": 0,
     "buy_once_mult": 1.25
   },
   "professions": {

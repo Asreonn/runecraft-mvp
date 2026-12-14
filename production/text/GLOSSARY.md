@@ -99,3 +99,7 @@ Lav/Lava · Zehir/Poison · Mana/Mana · Rüzgâr/Wind. "12 Ateş hasarı" / "12
 11. Oyun mantığını değiştirme: sayıların anlamını, koşulları, kimin etkilendiğini aynen koru. Emin olmadığın bir
     anlamı "düzeltme"; anlam belirsizse olduğu gibi bırak.
 12. Düzgün olan metne dokunma. Her değişiklik bir şeyi iyileştirmeli (açıklık, tutarlılık, doğal dil, TR/EN eşliği).
+
+## Yer sınırı notları (Claude, 14 Aralık 2026)
+
+- `inspect_l_resist` EN **"Control resist"** kalır: düşman inceleme kartının 4 sütunlu istatistik ızgarası "Control resistance" ile 20 px taşıyor (test `visual_coverage` enemy inspector). TR "Kontrol direnci" sığıyor.

@@ -22,6 +22,9 @@ var portrait_frame: TextureRect
 var role: Label
 var chip: Panel
 var description: Label
+var granite: Panel
+var cont: Label
+var size_now := DIMENSIONS             # grows with a long description (_fit_body)
 var top: TextureRect
 var bottom: TextureRect
 var screen_subject := Vector2.ZERO
@@ -43,7 +46,7 @@ func setup(h) -> void:
 	panel.size = DIMENSIONS
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(panel)
-	var granite := Panel.new()
+	granite = Panel.new()
 	granite.position = Vector2(0, 52)
 	granite.size = Vector2(360, 120)
 	granite.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -73,7 +76,7 @@ func setup(h) -> void:
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(description)
 	# 4 Dec: the card waits for the player — a quiet continue key on the lintel's right
-	var cont := S.label(T.t("intro_continue"), 12, Tokens.color("color.bone.50"), "bold")
+	cont = S.label(T.t("intro_continue"), 12, Tokens.color("color.bone.50"), "bold")
 	cont.name = "Continue"
 	cont.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	cont.position = Vector2(200, 64)
@@ -129,12 +132,27 @@ func begin(row: Dictionary) -> void:
 	description.text = preload("res://scripts/enemy_info.gd").info(id, hud.game).desc if enemy else T.t("intro_" + id + "_line")
 	chip.size = Vector2(role.get_minimum_size().x + 20, 32)
 	role.size = Vector2(chip.size.x - 20, 32)
+	_fit_body()
 	panel.modulate.a = 0.0
 	bar_progress = 0.0
 	side = 0.0
 	leader = false
 	show()
 	update_intro(0.0)
+
+## User 13 Dec 2026: long descriptions (champions) ran out of the card. The body grows with the text; the continue key
+## moves under the text when the role chip would reach it.
+func _fit_body() -> void:
+	description.size = Vector2(252, 0)
+	var text_h := description.get_combined_minimum_size().y
+	var cont_below := chip.position.x + chip.size.x + 8.0 > cont.position.x + cont.size.x - cont.get_minimum_size().x
+	var h := maxf(DIMENSIONS.y, description.position.y + text_h + (36.0 if cont_below else 0.0) + 12.0)
+	description.size = Vector2(252, text_h)
+	cont.position = Vector2(200, h - 12.0 - 32.0) if cont_below else Vector2(200, 64)
+	size_now = Vector2(DIMENSIONS.x, h)
+	panel.size = size_now
+	granite.size = Vector2(DIMENSIONS.x, h - 52.0)
+
 
 func update_intro(elapsed: float) -> void:
 	bar_progress = _progress(elapsed, BAR_IN)
@@ -145,9 +163,9 @@ func update_intro(elapsed: float) -> void:
 	var vp: Vector2 = hud.ui_rect().size
 	if side == 0.0 and elapsed >= BAR_IN:
 		side = 1.0 if screen_subject.x < vp.x * 0.5 else -1.0
-	var x := screen_subject.x + 40.0 if side > 0.0 else screen_subject.x - 40.0 - DIMENSIONS.x
+	var x := screen_subject.x + 40.0 if side > 0.0 else screen_subject.x - 40.0 - size_now.x
 	var bounds := Vector2(24, BAR_H + 12)
-	var rest := Vector2(x, screen_subject.y - DIMENSIONS.y * 0.5).clamp(bounds, vp - DIMENSIONS - bounds)
+	var rest := Vector2(x, screen_subject.y - size_now.y * 0.5).clamp(bounds, vp - size_now - bounds)
 	var reveal := _progress(maxf(0.0, elapsed - BAR_IN), CARD_IN) if elapsed >= BAR_IN else 0.0
 	panel.position = rest - Vector2(side * 32.0 * (1.0 - reveal), 0.0)
 	panel.modulate.a = reveal
@@ -180,7 +198,7 @@ func finish() -> void:
 func _draw() -> void:
 	if not leader:
 		return
-	var from := panel.position + Vector2(0.0 if side > 0.0 else DIMENSIONS.x, DIMENSIONS.y * 0.5)
+	var from := panel.position + Vector2(0.0 if side > 0.0 else size_now.x, size_now.y * 0.5)
 	var offset := screen_subject - from
 	draw_set_transform(from, offset.angle())
 	var tint := Color(1, 1, 1, panel.modulate.a)

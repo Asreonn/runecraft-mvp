@@ -548,7 +548,7 @@ func _check_text(game, t) -> void:
 		t.check(game.rl.describe(c).contains("⇐") and game.rl.rune_summary(c).contains("⇐"),
 			lang + " describes the effective root in full and compact text")
 		var status: String = game.rl.status_name("prime")
-		t.check(status == ("hazırlık" if lang == "tr" else "primed"), lang + " localizes prime")
+		t.check(status == ("Hazırlık" if lang == "tr" else "Prime"), lang + " localizes prime", status)   # Duet 13 Dec: statuses capitalised
 		var receiver: Dictionary = game.rl.parse("fire1")
 		var fusion := Describe.craft_mode_summary(game.rl, receiver, "fire_hit", game.rl.parse("blood4"), "rupture")
 		t.check(fusion.ok and str(fusion.summary).contains(game.rl._t("v4_fallback_counter")), lang + " explains counter fallback")

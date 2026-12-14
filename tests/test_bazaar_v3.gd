@@ -231,7 +231,11 @@ func _test_v4_residents(g, t) -> void:
 	g.stones = 500
 	var a := _first_visitor(bz, "packer")
 	var b := _first_visitor(bz, "priest")
-	t.check(bz.capacity() == 1, "one resident place at base", str(bz.capacity()))
+	# User 13 Dec 2026: no castle place before the faith tree (or a letter / artifact) opens one
+	t.check(bz.capacity() == 0, "no resident place at base", str(bz.capacity()))
+	t.check(not bool(g.merchants.v3_add_to_castle(str(a.id)).get("ok", false)) and not bz.has_resident("packer"), "without a place nobody moves in")
+	bz._ledger().append({"type": "resident_capacity", "params": {"delta": 1}})
+	t.check(bz.capacity() == 1, "an opened place holds one resident", str(bz.capacity()))
 	t.check(bool(g.merchants.v3_add_to_castle(str(a.id)).get("ok", false)) and bz.has_resident("packer"), "a visitor moves into the castle")
 	var full: Dictionary = g.merchants.v3_add_to_castle(str(b.id))
 	t.check(bool(full.get("need_replace", false)) and not bz.has_resident("priest"), "a full castle asks which resident leaves")
@@ -340,6 +344,7 @@ func _test_v4_saves(g, t) -> void:
 	bz.on_map_start(2)
 	g.stones = 500
 	var v := _first_visitor(bz, "rune_merchant")
+	bz._ledger().append({"type": "resident_capacity", "params": {"delta": 1}})
 	g.merchants.v3_add_to_castle(str(v.id))
 	var blob: Dictionary = JSON.parse_string(JSON.stringify(g.merchants.v3_to_blob()))
 	_enable_v3(g, 4409)

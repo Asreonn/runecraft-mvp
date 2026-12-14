@@ -300,6 +300,8 @@ func _seal_view() -> Dictionary:
 		var reward_pct := roundi(float(seal.get("reward", 0.0)) * 100.0)
 		if not is_plain and reward_pct > 0:
 			lines.append({"text": T.t("v3_seal_reward_full", {"n": reward_pct}), "tone": "gain"})
+		if int(seal.get("relic_choices", 0)) > 0:
+			lines.append({"text": T.t("v3_seal_reward_relic", {"n": int(seal.relic_choices)}), "tone": "gain"})
 		var icon_id := "plain" if is_plain else (str(mods_raw[0]) if not mods_raw.is_empty() else ("tier2" if t_add >= 2 else "tier1"))
 		var desc_parts: Array[String] = [map_line]
 		for ln in lines:

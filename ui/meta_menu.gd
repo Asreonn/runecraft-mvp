@@ -203,6 +203,8 @@ func _ready() -> void:
 	_spec_view.setup(account)
 	_spec_view.back_requested.connect(func(): _show("home"))
 	_spec_view.changed.connect(_sync_top_plaque)
+	if _spec_view.has_signal("end_run_requested"):
+		_spec_view.end_run_requested.connect(_end_saved_run)
 	account_panel.add_child(_spec_view)
 	_grace_view = _spec_view
 
@@ -577,6 +579,25 @@ func _start(resume: bool) -> void:
 			preload("res://scripts/meta/progression.gd").settle_saved_blob(account, old, "replaced")
 		game_script.menu_new_run = true
 	_enter_game(GAME_SCENE)
+
+
+## "End run" in the faith tree screen (data/meta/progression_v1.json settlement: "abandoned", final): the saved run
+## is settled once, the run lock lifts and Continue disappears.
+func _end_saved_run() -> void:
+	if account == null:
+		return
+	var Prog := preload("res://scripts/meta/progression.gd")
+	var old = _saved_run()
+	if old != null:
+		Prog.settle_saved_blob(account, old, "abandoned")
+	var rid := Prog.active_run(account)
+	if rid != "":                                       # a lock without a readable save still ends here
+		Prog.settle(account, rid, 0, "abandoned")
+		account.data.active_run = {}
+		account.save()
+	# the home page's run card and Continue key are built once: reopen the menu on this screen
+	reopen_page = page
+	get_tree().reload_current_scene()
 
 
 func _sync_top_plaque() -> void:

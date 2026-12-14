@@ -244,7 +244,8 @@ func _test_live_run(g, t) -> void:
 	g.combat.deal(nearby[0], 1e7, "fire", g.combat.ctx_new(-102))
 	t.check(nearby[1].has("poison") and nearby[2].has("poison"), "F01: a v3 plague spreads to two live targets without a legacy build")
 	g.v3_state()["seal_mods"] = ["bazaar_closed"]
-	t.check(not g.guide_gate("shop", {}, false) and not g.gate("merchant"), "L-14: Closed Bazaar blocks merchant entrance and transactions")
+	t.check(not g.bazaar_closed() and is_equal_approx(g.merchants._bazaar_v3()._shop_price_mult(), 1.6),
+		"seals v2: an old 'Closed Bazaar' save keeps the bazaar open at ×1.6 prices")
 	g.v3_state()["seal_mods"] = []
 	var seal_count: int = g.v3_seal_offers().size()
 	g.events.apply_effect({"type": "seal_preview", "extra_choices": 1}, "test")

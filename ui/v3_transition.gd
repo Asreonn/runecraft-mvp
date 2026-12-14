@@ -8,6 +8,9 @@ extends Control
 const T := preload("res://ui/i18n.gd")
 const RunV3 := preload("res://scripts/run_v3.gd")
 const Tokens := preload("res://ui/tokens.gd")
+const Kit := preload("res://ui/f2d.gd")
+const Assets := preload("res://scripts/runtime_assets.gd")
+const LOADING_BG := "res://assets/ui/loading/loading_bg_1920x1080.png"
 const LAYER_NAME := "V3TransitionLayer"
 
 const BG := Color("#0f1115")
@@ -28,6 +31,7 @@ var _reveal := 0.0
 var _pulse_t := 0.0
 var _closing := false
 var _steps_seen: Array[float] = []
+var _bg: Texture2D                    # Duet loading v2 (13 Dec): diorama in the game camera
 
 
 static func current_root(tree: SceneTree):
@@ -170,28 +174,41 @@ func _draw() -> void:
 	if sz.x <= 1.0 or sz.y <= 1.0:
 		sz = get_viewport_rect().size
 	draw_rect(Rect2(Vector2.ZERO, sz), BG)
-	var head_font: Font = Tokens.font("panel_title")
+	# Duet loading screen v2 (13 Dec, docs/reports/duet_requests_2026-12-13/previews/mock_loading.png): the diorama still
+	# (game assets in the game camera) covers the screen; the stone plate holds the wordmark, the gold bar and the stage.
+	if _bg == null and Assets.exists(LOADING_BG):
+		var img: Image = Assets.png(LOADING_BG)
+		if img != null: _bg = ImageTexture.create_from_image(img)
+	if _bg != null:
+		var k := maxf(sz.x / _bg.get_width(), sz.y / _bg.get_height())
+		var bs := _bg.get_size() * k
+		draw_texture_rect(_bg, Rect2((sz - bs) * 0.5, bs), false)
 	var body_font: Font = Tokens.font("body_strong")
-	var tw := head_font.get_string_size(_title, HORIZONTAL_ALIGNMENT_CENTER, -1, 36).x
-	draw_string(head_font, Vector2((sz.x - tw) * 0.5, sz.y * 0.15), _title, HORIZONTAL_ALIGNMENT_CENTER, -1, 36, TEXT)
-	if _seal != "":
-		var sw := body_font.get_string_size(_seal, HORIZONTAL_ALIGNMENT_CENTER, -1, 18).x
-		draw_string(body_font, Vector2((sz.x - sw) * 0.5, sz.y * 0.15 + 36.0), _seal, HORIZONTAL_ALIGNMENT_CENTER, -1, 18, DIM)
-	var sil_rect := Rect2(sz.x * 0.2, sz.y * 0.25, sz.x * 0.6, sz.y * 0.48)
-	if not _map.is_empty():
-		_draw_silhouette(sil_rect)
-	else:
-		_draw_waiting_crest(sil_rect.get_center())
-	# Stone groove progress bar
-	var bar := Rect2(sz.x * 0.28, sz.y * 0.81, sz.x * 0.44, 14.0)
-	draw_rect(bar, Color("#242228"))
-	var fill_w := (bar.size.x - 4.0) * clampf(_shown, 0.0, 1.0)
-	if fill_w > 0.5:
-		draw_rect(Rect2(bar.position + Vector2(2, 2), Vector2(fill_w, bar.size.y - 4.0)), CASTLE)
-	draw_rect(bar, Color("#5a5245"), false, 2.0)
+	var plate := Rect2(Vector2(roundf((sz.x - 760.0) * 0.5), roundf(sz.y - 200.0 - sz.y * 0.075)), Vector2(760, 200))
+	draw_style_box(Kit.box("hudv3.load_plate"), plate)
+	var title_tex := Kit.tex("hudv3.load_title")
+	if title_tex != null:
+		draw_texture(title_tex, Vector2(roundf(plate.position.x + (plate.size.x - title_tex.get_width()) * 0.5), plate.position.y + 8.0))
+	var bar := Rect2(plate.position + Vector2(60.0, 120.0), Vector2(plate.size.x - 120.0, 22.0))
+	draw_style_box(Kit.box("hudv3.load_bar", "track"), bar)
+	var fill_w := roundf(bar.size.x * clampf(_shown, 0.0, 1.0))
+	if fill_w >= 24.0:
+		draw_style_box(Kit.box("hudv3.load_bar", "fill"), Rect2(bar.position, Vector2(fill_w, bar.size.y)))
+		var glint := Kit.tex("hudv3.load_bar", "glint")
+		if glint != null:                              # the glint slides along the filled part, never past it
+			var gx := bar.position.x + fmod(_pulse_t * 160.0, maxf(1.0, fill_w)) - glint.get_width() * 0.5
+			gx = clampf(gx, bar.position.x, bar.position.x + fill_w - glint.get_width())
+			draw_texture(glint, Vector2(roundf(gx), bar.position.y))
 	if _stage != "":
-		var stw := body_font.get_string_size(_stage, HORIZONTAL_ALIGNMENT_CENTER, -1, 15).x
-		draw_string(body_font, Vector2((sz.x - stw) * 0.5, bar.end.y + 28.0), _stage, HORIZONTAL_ALIGNMENT_CENTER, -1, 15, DIM)
+		var stw := body_font.get_string_size(_stage, HORIZONTAL_ALIGNMENT_CENTER, -1, 16).x
+		draw_string(body_font, Vector2(roundf((sz.x - stw) * 0.5), bar.end.y + 26.0), _stage, HORIZONTAL_ALIGNMENT_CENTER, -1, 16, TEXT)
+	# the map and its seal stay readable above the plate (no extra art: the diorama already shows a map)
+	var head := _title + ("  ·  " + _seal if _seal != "" else "")
+	if head != "":
+		var hw := body_font.get_string_size(head, HORIZONTAL_ALIGNMENT_CENTER, -1, 18).x
+		var hp := Vector2(roundf((sz.x - hw) * 0.5), plate.position.y - 16.0)
+		draw_string_outline(body_font, hp, head, HORIZONTAL_ALIGNMENT_CENTER, -1, 18, 6, Color("#100f14"))
+		draw_string(body_font, hp, head, HORIZONTAL_ALIGNMENT_CENTER, -1, 18, TEXT)
 
 
 func _draw_waiting_crest(center: Vector2) -> void:

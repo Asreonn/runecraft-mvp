@@ -117,6 +117,12 @@ static func settle(account, run_id: String, kills: int, reason: String) -> Dicti
 	p.total_kills = int(p.total_kills) + delta * int(rules().level.xp_per_kill)
 	if account.data.get("active_run", {}).get("run_id", "") == run_id and bool(rec.final):
 		account.data.active_run = {}
+	if bool(rec.final):
+		# user 14 Dec: "I ended the run, yet it still says one mechanic between runs" — a settled run (won, lost or
+		# abandoned) opens the next one-mechanic window (faith tree K4).
+		var tree = load("res://scripts/meta/faith_tree.gd")
+		if account.data.get("v3") is Dictionary and account.data.v3.get("tree") is Dictionary:
+			tree.state(account).new_mechanics = 0
 	account.save()
 	out.credited = delta
 	out.level = level(account)

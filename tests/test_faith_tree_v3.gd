@@ -12,10 +12,10 @@ func run(game, t) -> void:
 	var acc = Account.memory()
 	t.check(FT.owned(acc, "FIRE_ROOT") and FT.owned(acc, "TOWER_ROOT"), "start roots are owned", "")
 	t.check(FT.can_buy(acc, "FIRE_K1") == "ft_need_faith", "no faith, no rank", FT.can_buy(acc, "FIRE_K1"))
-	RunV3.earn_faith(acc, 60.0)
+	RunV3.earn_faith(acc, 75.0)                  # ranks 30 + 45 (user 14 Dec: dearer tree)
 	t.check(FT.buy(acc, "FIRE_K1") and FT.rank(acc, "FIRE_K1") == 1, "rank 1 bought", "")
-	t.check(is_equal_approx(float(RunV3.faith_store(acc).faith), 35.0), "25 faith spent", str(RunV3.faith_store(acc).faith))
-	t.check(FT.buy(acc, "FIRE_K1") and FT.rank(acc, "FIRE_K1") == 2, "rank 2 (35)", "")
+	t.check(is_equal_approx(float(RunV3.faith_store(acc).faith), 45.0), "30 faith spent", str(RunV3.faith_store(acc).faith))
+	t.check(FT.buy(acc, "FIRE_K1") and FT.rank(acc, "FIRE_K1") == 2, "rank 2 (45)", "")
 	t.check(FT.can_buy(acc, "FIRE_KEY") == "ft_unreachable", "keystone needs its path", FT.can_buy(acc, "FIRE_KEY"))
 	# mod entries scale with the rank
 	var es := FT.mod_entries(acc)

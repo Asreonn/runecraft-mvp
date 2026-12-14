@@ -1,22 +1,39 @@
 {
   "version": 1,
-  "doc": "Run v3 artifact catalogue (Claude, 2026-12-07; docs/design/run_v3/ARTIFACTS.md). Only runs with the run_v3 modifier draw from 'pool' / 'start_pool'. 'keep' entries reuse an artifacts_v1 id (its effect code) with v3 numbers in 'params'; 'new' entries are merged into the catalogue as v3-only ids. 'mods' are build_mods entries {stat, kind, value, filter}; 'hook' names a combat/economy hook in scripts/v3_artifacts.gd. 'impl': 'pending' = data in place, behaviour still to be coded (listed in work/run_v3/PROGRESS.md).",
+  "doc": "Run v3 artifact catalogue (Claude, 2026-12-07; docs/design/run_v3/ARTIFACTS.md). Only runs with the run_v3 modifier draw from 'pool' / 'start_pool'. 'keep' entries reuse an artifacts_v1 id (its effect code) with v3 numbers in 'params'; 'new' entries are merged into the catalogue as v3-only ids. 'mods' are build_mods entries {stat, kind, value, filter}; 'hook' names a combat/economy hook in scripts/v3_artifacts.gd. 'impl': 'pending' = data in place, behaviour still to be coded (listed in work/run_v3/PROGRESS.md). 'runes' (user 13 Dec 2026): the rune families an artifact helps, a list of alternatives (a family id, or a list needing all of them); offers only show artifacts that fit a rune the run can field (scripts/v3_artifacts.gd fits). No 'runes' = general.",
   "keep": {
     "L01": {
       "axis": "control",
-      "params": {}
+      "params": {},
+      "runes": [
+        "poison"
+      ]
     },
     "L02": {
       "axis": "control",
-      "params": {}
+      "params": {},
+      "runes": [
+        "ice"
+      ]
     },
     "L03": {
       "axis": "summon",
-      "params": {}
+      "params": {},
+      "runes": [
+        "golem",
+        "hive"
+      ]
     },
     "L04": {
       "axis": "tick",
-      "params": {}
+      "params": {},
+      "runes": [
+        "fire",
+        "poison",
+        "ice",
+        "electric",
+        "blood"
+      ]
     },
     "L05": {
       "axis": "area",
@@ -56,15 +73,24 @@
     },
     "XUE10": {
       "axis": "chain",
-      "params": {}
+      "params": {},
+      "runes": [
+        "electric"
+      ]
     },
     "XUF10": {
       "axis": "area",
-      "params": {}
+      "params": {},
+      "runes": [
+        "fire"
+      ]
     },
     "XUP10": {
       "axis": "tick",
-      "params": {}
+      "params": {},
+      "runes": [
+        "poison"
+      ]
     },
     "XUT04": {
       "axis": "position",
@@ -106,7 +132,12 @@
       "icon": "f2d:artifact.v3_fast_tick",
       "params": {
         "tick_rate_mult": 1.5
-      }
+      },
+      "runes": [
+        "fire",
+        "poison",
+        "blood"
+      ]
     },
     "V3_DEEP_WOUND": {
       "rarity": "common",
@@ -129,7 +160,12 @@
       "icon": "f2d:artifact.v3_deep_wound",
       "params": {
         "extra_stacks": 2
-      }
+      },
+      "runes": [
+        "fire",
+        "poison",
+        "blood"
+      ]
     },
     "V3_POISON_TRAIL": {
       "rarity": "rare",
@@ -147,7 +183,10 @@
         "Poison Trail",
         "Poisoned enemies leave a {trail_s} s trail that reapplies their Poison."
       ],
-      "icon": "f2d:artifact.v3_poison_trail"
+      "icon": "f2d:artifact.v3_poison_trail",
+      "runes": [
+        "poison"
+      ]
     },
     "V3_BLOOD_MOON": {
       "rarity": "common",
@@ -175,7 +214,10 @@
       "icon": "f2d:artifact.v3_blood_moon",
       "params": {
         "damage_mult": 1.25
-      }
+      },
+      "runes": [
+        "blood"
+      ]
     },
     "V3_WIDE_RINGS": {
       "rarity": "rare",
@@ -257,7 +299,10 @@
         "Brittle Ice",
         "The first direct hit on a Frozen enemy deals ×{mult} damage and ends its Freeze."
       ],
-      "icon": "f2d:artifact.v3_brittle_ice"
+      "icon": "f2d:artifact.v3_brittle_ice",
+      "runes": [
+        "ice"
+      ]
     },
     "V3_BLIND_AIM": {
       "rarity": "common",
@@ -274,7 +319,10 @@
         "Blind Aim",
         "Direct hits deal ×{mult} damage to Blinded enemies."
       ],
-      "icon": "f2d:artifact.v3_blind_aim"
+      "icon": "f2d:artifact.v3_blind_aim",
+      "runes": [
+        "light"
+      ]
     },
     "V3_GROUNDING": {
       "rarity": "rare",
@@ -291,7 +339,13 @@
         "Grounding",
         "Direct Electric hits deal ×{mult} damage to Wet enemies."
       ],
-      "icon": "f2d:artifact.v3_grounding"
+      "icon": "f2d:artifact.v3_grounding",
+      "runes": [
+        [
+          "electric",
+          "water"
+        ]
+      ]
     },
     "V3_FLOOD_BED": {
       "rarity": "common",
@@ -318,7 +372,10 @@
       "icon": "f2d:artifact.v3_flood_bed",
       "params": {
         "duration_mult": 2.0
-      }
+      },
+      "runes": [
+        "water"
+      ]
     },
     "V3_STEAM": {
       "rarity": "epic",
@@ -336,7 +393,13 @@
         "Steam",
         "Fire hits consume Wet, repeat their damage within {radius} tile(s), and apply {burn_stacks} Burn stack(s)."
       ],
-      "icon": "f2d:artifact.v3_steam"
+      "icon": "f2d:artifact.v3_steam",
+      "runes": [
+        [
+          "fire",
+          "water"
+        ]
+      ]
     },
     "V3_STORM_CLOUD": {
       "rarity": "rare",
@@ -353,7 +416,10 @@
         "Storm Cloud",
         "Enemies pulled by Wind become Wet and Conductive for {s} s."
       ],
-      "icon": "f2d:artifact.v3_storm_cloud"
+      "icon": "f2d:artifact.v3_storm_cloud",
+      "runes": [
+        "wind"
+      ]
     },
     "V3_BOUNCE_MASTER": {
       "rarity": "rare",
@@ -419,7 +485,10 @@
         "Echo Arc",
         "The last jump also hits the first target at the next jump’s power."
       ],
-      "icon": "f2d:artifact.v3_echo_arc"
+      "icon": "f2d:artifact.v3_echo_arc",
+      "runes": [
+        "electric"
+      ]
     },
     "V3_STAR_RAIN": {
       "rarity": "rare",
@@ -446,7 +515,10 @@
       "icon": "f2d:artifact.v3_star_rain",
       "params": {
         "attack_speed_mult": 1.33
-      }
+      },
+      "runes": [
+        "meteor"
+      ]
     },
     "V3_BOILING_LAVA": {
       "rarity": "rare",
@@ -473,7 +545,10 @@
       "icon": "f2d:artifact.v3_boiling_lava",
       "params": {
         "duration_mult": 1.5
-      }
+      },
+      "runes": [
+        "volcano"
+      ]
     },
     "V3_STONE_GIANT": {
       "rarity": "common",
@@ -502,7 +577,10 @@
         "Stone Giant",
         "Golem HP ×{hp_mult}, punch damage ×{damage_mult}."
       ],
-      "icon": "f2d:artifact.v3_stone_giant"
+      "icon": "f2d:artifact.v3_stone_giant",
+      "runes": [
+        "golem"
+      ]
     },
     "V3_QUEEN_BEE": {
       "rarity": "rare",
@@ -519,7 +597,10 @@
         "Queen Bee",
         "Hives hold up to {add} more beetles."
       ],
-      "icon": "f2d:artifact.v3_queen_bee"
+      "icon": "f2d:artifact.v3_queen_bee",
+      "runes": [
+        "hive"
+      ]
     },
     "V3_ROCK_BREAKER": {
       "rarity": "common",
@@ -546,7 +627,10 @@
       "icon": "f2d:artifact.v3_rock_breaker",
       "params": {
         "potency_mult": 1.5
-      }
+      },
+      "runes": [
+        "stone"
+      ]
     },
     "V3_BARE_TARGET": {
       "rarity": "rare",
@@ -652,6 +736,1116 @@
         "Champion mana and Mana Stone rewards ×{mult}."
       ],
       "icon": "f2d:artifact.v3_spoils"
+    },
+    "V3_GLACIER_EDGE": {
+      "rarity": "rare",
+      "axis": "control",
+      "mods": [
+        {
+          "stat": "rune_power",
+          "kind": "more",
+          "filter": {
+            "rune": "ice"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Buzul Kenarı",
+        "Buz kuleleri ×{mult} güçle vurur."
+      ],
+      "en": [
+        "Glacier Edge",
+        "Ice towers hit with ×{mult} power."
+      ],
+      "icon": "f2d:artifact.v3_brittle_ice",
+      "params": {
+        "mult": 1.25
+      },
+      "runes": [
+        "ice"
+      ]
+    },
+    "V3_TIDE_CALLER": {
+      "rarity": "common",
+      "axis": "area",
+      "mods": [
+        {
+          "stat": "area_radius",
+          "kind": "more",
+          "filter": {
+            "rune": "water"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Gelgit Çağıran",
+        "Su alanları ×{mult} geniş."
+      ],
+      "en": [
+        "Tide Caller",
+        "Water areas are ×{mult} wider."
+      ],
+      "icon": "f2d:artifact.v3_flood_bed",
+      "params": {
+        "mult": 1.3
+      },
+      "runes": [
+        "water"
+      ]
+    },
+    "V3_DEEP_CURRENT": {
+      "rarity": "rare",
+      "axis": "conduct",
+      "mods": [
+        {
+          "stat": "rune_power",
+          "kind": "more",
+          "filter": {
+            "rune": "water"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Derin Akıntı",
+        "Su kuleleri ×{mult} güçle vurur."
+      ],
+      "en": [
+        "Deep Current",
+        "Water towers hit with ×{mult} power."
+      ],
+      "icon": "f2d:artifact.v3_flood_bed",
+      "params": {
+        "mult": 1.25
+      },
+      "runes": [
+        "water"
+      ]
+    },
+    "V3_SPRING_RAIN": {
+      "rarity": "common",
+      "axis": "conduct",
+      "mods": [
+        {
+          "stat": "attack_speed",
+          "kind": "more",
+          "filter": {
+            "rune": "water"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Bahar Yağmuru",
+        "Su kuleleri ×{mult} hızla saldırır."
+      ],
+      "en": [
+        "Spring Rain",
+        "Water towers attack ×{mult} as fast."
+      ],
+      "icon": "f2d:artifact.v3_flood_bed",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "water"
+      ]
+    },
+    "V3_GRANITE_FIST": {
+      "rarity": "common",
+      "axis": "armor",
+      "mods": [
+        {
+          "stat": "rune_power",
+          "kind": "more",
+          "filter": {
+            "rune": "stone"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Granit Yumruk",
+        "Taş kuleleri ×{mult} güçle vurur."
+      ],
+      "en": [
+        "Granite Fist",
+        "Stone towers hit with ×{mult} power."
+      ],
+      "icon": "f2d:artifact.v3_rock_breaker",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "stone"
+      ]
+    },
+    "V3_QUARRY": {
+      "rarity": "rare",
+      "axis": "area",
+      "mods": [
+        {
+          "stat": "area_radius",
+          "kind": "more",
+          "filter": {
+            "rune": "stone"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Taş Ocağı",
+        "Taş parçalanma ve çatlak alanları ×{mult} geniş."
+      ],
+      "en": [
+        "Quarry",
+        "Stone fragment and fracture areas are ×{mult} wider."
+      ],
+      "icon": "f2d:artifact.v3_rock_breaker",
+      "params": {
+        "mult": 1.35
+      },
+      "runes": [
+        "stone"
+      ]
+    },
+    "V3_SLINGSTONE": {
+      "rarity": "common",
+      "axis": "position",
+      "mods": [
+        {
+          "stat": "range",
+          "kind": "more",
+          "filter": {
+            "rune": "stone"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Sapan Taşı",
+        "Taş kulelerinin menzili ×{mult}."
+      ],
+      "en": [
+        "Slingstone",
+        "Stone towers have ×{mult} range."
+      ],
+      "icon": "f2d:artifact.v3_rock_breaker",
+      "params": {
+        "mult": 1.15
+      },
+      "runes": [
+        "stone"
+      ]
+    },
+    "V3_SHATTERED_ARMOR": {
+      "rarity": "rare",
+      "axis": "armor",
+      "mods": [
+        {
+          "stat": "status_duration",
+          "kind": "more",
+          "filter": {
+            "status": "shred"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Parçalanmış Zırh",
+        "Zırh Aşınması ×{mult} uzun sürer."
+      ],
+      "en": [
+        "Shattered Armor",
+        "Armor Shred lasts ×{mult} as long."
+      ],
+      "icon": "f2d:artifact.v3_rock_breaker",
+      "params": {
+        "mult": 1.6
+      },
+      "runes": [
+        "stone"
+      ]
+    },
+    "V3_SUNSTONE": {
+      "rarity": "common",
+      "axis": "chain",
+      "mods": [
+        {
+          "stat": "rune_power",
+          "kind": "more",
+          "filter": {
+            "rune": "light"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Güneş Taşı",
+        "Işık kuleleri ×{mult} güçle vurur."
+      ],
+      "en": [
+        "Sunstone",
+        "Light towers hit with ×{mult} power."
+      ],
+      "icon": "f2d:artifact.v3_blind_aim",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "light"
+      ]
+    },
+    "V3_LONG_RAY": {
+      "rarity": "rare",
+      "axis": "position",
+      "mods": [
+        {
+          "stat": "range",
+          "kind": "more",
+          "filter": {
+            "rune": "light"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Uzun Işın",
+        "Işık kulelerinin menzili ×{mult}."
+      ],
+      "en": [
+        "Long Ray",
+        "Light towers have ×{mult} range."
+      ],
+      "icon": "f2d:artifact.v3_blind_aim",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "light"
+      ]
+    },
+    "V3_GLARE": {
+      "rarity": "common",
+      "axis": "control",
+      "mods": [
+        {
+          "stat": "status_duration",
+          "kind": "more",
+          "filter": {
+            "status": "blind"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Parıltı",
+        "Kamaşma ×{mult} uzun sürer."
+      ],
+      "en": [
+        "Glare",
+        "Blind lasts ×{mult} as long."
+      ],
+      "icon": "f2d:artifact.v3_blind_aim",
+      "params": {
+        "mult": 1.5
+      },
+      "runes": [
+        "light"
+      ]
+    },
+    "V3_DAWN_PRAYER": {
+      "rarity": "rare",
+      "axis": "chain",
+      "mods": [
+        {
+          "stat": "attack_speed",
+          "kind": "more",
+          "filter": {
+            "rune": "light"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Şafak Duası",
+        "Işık kuleleri ×{mult} hızla saldırır."
+      ],
+      "en": [
+        "Dawn Prayer",
+        "Light towers attack ×{mult} as fast."
+      ],
+      "icon": "f2d:artifact.v3_blind_aim",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "light"
+      ]
+    },
+    "V3_OPEN_VEIN": {
+      "rarity": "rare",
+      "axis": "tick",
+      "mods": [
+        {
+          "stat": "status_duration",
+          "kind": "more",
+          "filter": {
+            "status": "bleed"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Açık Damar",
+        "Kanama ×{mult} uzun sürer."
+      ],
+      "en": [
+        "Open Vein",
+        "Bleed lasts ×{mult} as long."
+      ],
+      "icon": "f2d:artifact.v3_blood_moon",
+      "params": {
+        "mult": 1.5
+      },
+      "runes": [
+        "blood"
+      ]
+    },
+    "V3_BLOOD_PACT": {
+      "rarity": "common",
+      "axis": "tick",
+      "mods": [
+        {
+          "stat": "attack_speed",
+          "kind": "more",
+          "filter": {
+            "rune": "blood"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Kan Antlaşması",
+        "Kan kuleleri ×{mult} hızla saldırır."
+      ],
+      "en": [
+        "Blood Pact",
+        "Blood towers attack ×{mult} as fast."
+      ],
+      "icon": "f2d:artifact.v3_blood_moon",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "blood"
+      ]
+    },
+    "V3_HEAVY_STAR": {
+      "rarity": "rare",
+      "axis": "summon",
+      "mods": [
+        {
+          "stat": "rune_power",
+          "kind": "more",
+          "filter": {
+            "rune": "meteor"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Ağır Yıldız",
+        "Meteor kuleleri ×{mult} güçle vurur."
+      ],
+      "en": [
+        "Heavy Star",
+        "Meteor towers hit with ×{mult} power."
+      ],
+      "icon": "f2d:artifact.v3_star_rain",
+      "params": {
+        "mult": 1.25
+      },
+      "runes": [
+        "meteor"
+      ]
+    },
+    "V3_CRATER": {
+      "rarity": "common",
+      "axis": "area",
+      "mods": [
+        {
+          "stat": "area_radius",
+          "kind": "more",
+          "filter": {
+            "rune": "meteor"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Krater",
+        "Meteor çarpma alanları ×{mult} geniş."
+      ],
+      "en": [
+        "Crater",
+        "Meteor impact areas are ×{mult} wider."
+      ],
+      "icon": "f2d:artifact.v3_star_rain",
+      "params": {
+        "mult": 1.3
+      },
+      "runes": [
+        "meteor"
+      ]
+    },
+    "V3_FAR_SKY": {
+      "rarity": "common",
+      "axis": "position",
+      "mods": [
+        {
+          "stat": "range",
+          "kind": "more",
+          "filter": {
+            "rune": "meteor"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Uzak Gök",
+        "Meteor kulelerinin menzili ×{mult}."
+      ],
+      "en": [
+        "Far Sky",
+        "Meteor towers have ×{mult} range."
+      ],
+      "icon": "f2d:artifact.v3_star_rain",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "meteor"
+      ]
+    },
+    "V3_EMBER_FALL": {
+      "rarity": "rare",
+      "axis": "area",
+      "mods": [
+        {
+          "stat": "field_duration",
+          "kind": "more",
+          "filter": {
+            "rune": "meteor"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Köz Yağmuru",
+        "Meteor zemin alanları ×{mult} uzun sürer."
+      ],
+      "en": [
+        "Ember Fall",
+        "Meteor ground fields last ×{mult} as long."
+      ],
+      "icon": "f2d:artifact.v3_star_rain",
+      "params": {
+        "mult": 1.5
+      },
+      "runes": [
+        "meteor"
+      ]
+    },
+    "V3_MAGMA_HEART": {
+      "rarity": "rare",
+      "axis": "summon",
+      "mods": [
+        {
+          "stat": "rune_power",
+          "kind": "more",
+          "filter": {
+            "rune": "volcano"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Magma Yüreği",
+        "Volkan kuleleri ×{mult} güçle vurur."
+      ],
+      "en": [
+        "Magma Heart",
+        "Volcano towers hit with ×{mult} power."
+      ],
+      "icon": "f2d:artifact.v3_boiling_lava",
+      "params": {
+        "mult": 1.25
+      },
+      "runes": [
+        "volcano"
+      ]
+    },
+    "V3_WIDE_CALDERA": {
+      "rarity": "common",
+      "axis": "area",
+      "mods": [
+        {
+          "stat": "field_radius",
+          "kind": "more",
+          "filter": {
+            "rune": "volcano"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Geniş Kaldera",
+        "Lav havuzları ×{mult} geniş."
+      ],
+      "en": [
+        "Wide Caldera",
+        "Lava pools are ×{mult} wider."
+      ],
+      "icon": "f2d:artifact.v3_boiling_lava",
+      "params": {
+        "mult": 1.3
+      },
+      "runes": [
+        "volcano"
+      ]
+    },
+    "V3_RESTLESS_PEAK": {
+      "rarity": "common",
+      "axis": "summon",
+      "mods": [
+        {
+          "stat": "attack_speed",
+          "kind": "more",
+          "filter": {
+            "rune": "volcano"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Huzursuz Zirve",
+        "Volkan kuleleri ×{mult} hızla saldırır."
+      ],
+      "en": [
+        "Restless Peak",
+        "Volcano towers attack ×{mult} as fast."
+      ],
+      "icon": "f2d:artifact.v3_boiling_lava",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "volcano"
+      ]
+    },
+    "V3_SCORCH": {
+      "rarity": "rare",
+      "axis": "area",
+      "mods": [
+        {
+          "stat": "area_radius",
+          "kind": "more",
+          "filter": {
+            "rune": "volcano"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Kavurma",
+        "Püskürme ve sıçrama alanları ×{mult} geniş."
+      ],
+      "en": [
+        "Scorch",
+        "Eruption and splash areas are ×{mult} wider."
+      ],
+      "icon": "f2d:artifact.v3_boiling_lava",
+      "params": {
+        "mult": 1.3
+      },
+      "runes": [
+        "volcano"
+      ]
+    },
+    "V3_BEDROCK": {
+      "rarity": "common",
+      "axis": "summon",
+      "mods": [
+        {
+          "stat": "rune_power",
+          "kind": "more",
+          "filter": {
+            "rune": "golem"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Ana Kaya",
+        "Golem kuleleri ×{mult} güçle vurur."
+      ],
+      "en": [
+        "Bedrock",
+        "Golem towers hit with ×{mult} power."
+      ],
+      "icon": "f2d:artifact.v3_stone_giant",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "golem"
+      ]
+    },
+    "V3_QUAKE_LINE": {
+      "rarity": "rare",
+      "axis": "area",
+      "mods": [
+        {
+          "stat": "area_radius",
+          "kind": "more",
+          "filter": {
+            "rune": "golem"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Fay Hattı",
+        "Golem yere vuruş ve deprem alanları ×{mult} geniş."
+      ],
+      "en": [
+        "Quake Line",
+        "Golem slam and quake areas are ×{mult} wider."
+      ],
+      "icon": "f2d:artifact.v3_stone_giant",
+      "params": {
+        "mult": 1.3
+      },
+      "runes": [
+        "golem"
+      ]
+    },
+    "V3_TIRELESS": {
+      "rarity": "common",
+      "axis": "summon",
+      "mods": [
+        {
+          "stat": "attack_speed",
+          "kind": "more",
+          "filter": {
+            "rune": "golem"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Yorulmaz",
+        "Golem kuleleri ×{mult} hızla saldırır."
+      ],
+      "en": [
+        "Tireless",
+        "Golem towers attack ×{mult} as fast."
+      ],
+      "icon": "f2d:artifact.v3_stone_giant",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "golem"
+      ]
+    },
+    "V3_STINGER": {
+      "rarity": "common",
+      "axis": "summon",
+      "mods": [
+        {
+          "stat": "rune_power",
+          "kind": "more",
+          "filter": {
+            "rune": "hive"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "İğne",
+        "Kovan kuleleri ×{mult} güçle vurur."
+      ],
+      "en": [
+        "Stinger",
+        "Hive towers hit with ×{mult} power."
+      ],
+      "icon": "f2d:artifact.v3_queen_bee",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "hive"
+      ]
+    },
+    "V3_SWARM_SKY": {
+      "rarity": "rare",
+      "axis": "position",
+      "mods": [
+        {
+          "stat": "range",
+          "kind": "more",
+          "filter": {
+            "rune": "hive"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Sürü Göğü",
+        "Kovan kulelerinin menzili ×{mult}."
+      ],
+      "en": [
+        "Swarm Sky",
+        "Hive towers have ×{mult} range."
+      ],
+      "icon": "f2d:artifact.v3_queen_bee",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "hive"
+      ]
+    },
+    "V3_BUSY_HIVE": {
+      "rarity": "common",
+      "axis": "summon",
+      "mods": [
+        {
+          "stat": "attack_speed",
+          "kind": "more",
+          "filter": {
+            "rune": "hive"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Çalışkan Kovan",
+        "Kovan kuleleri ×{mult} hızla saldırır."
+      ],
+      "en": [
+        "Busy Hive",
+        "Hive towers attack ×{mult} as fast."
+      ],
+      "icon": "f2d:artifact.v3_queen_bee",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "hive"
+      ]
+    },
+    "V3_CRYSTAL_LENS": {
+      "rarity": "common",
+      "axis": "general",
+      "mods": [
+        {
+          "stat": "rune_power",
+          "kind": "more",
+          "filter": {
+            "rune": "mana"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Kristal Mercek",
+        "Mana kuleleri ×{mult} güçle vurur."
+      ],
+      "en": [
+        "Crystal Lens",
+        "Mana towers hit with ×{mult} power."
+      ],
+      "icon": "f2d:artifact.v3s_crystal_heart",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "mana"
+      ]
+    },
+    "V3_DEEP_MARK": {
+      "rarity": "rare",
+      "axis": "control",
+      "mods": [
+        {
+          "stat": "status_duration",
+          "kind": "more",
+          "filter": {
+            "status": "mana_mark"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Derin İşaret",
+        "Mana İşareti ×{mult} uzun sürer."
+      ],
+      "en": [
+        "Deep Mark",
+        "Mana Mark lasts ×{mult} as long."
+      ],
+      "icon": "f2d:artifact.v3s_crystal_heart",
+      "params": {
+        "mult": 1.6
+      },
+      "runes": [
+        "mana"
+      ]
+    },
+    "V3_LONG_HARVEST": {
+      "rarity": "rare",
+      "axis": "economy",
+      "mods": [
+        {
+          "stat": "status_duration",
+          "kind": "more",
+          "filter": {
+            "status": "harvest"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Uzun Hasat",
+        "Hasat ×{mult} uzun sürer."
+      ],
+      "en": [
+        "Long Harvest",
+        "Harvest lasts ×{mult} as long."
+      ],
+      "icon": "f2d:artifact.v3s_crystal_heart",
+      "params": {
+        "mult": 1.5
+      },
+      "runes": [
+        "mana"
+      ]
+    },
+    "V3_MANA_SPRING": {
+      "rarity": "common",
+      "axis": "general",
+      "mods": [
+        {
+          "stat": "attack_speed",
+          "kind": "more",
+          "filter": {
+            "rune": "mana"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Mana Pınarı",
+        "Mana kuleleri ×{mult} hızla saldırır."
+      ],
+      "en": [
+        "Mana Spring",
+        "Mana towers attack ×{mult} as fast."
+      ],
+      "icon": "f2d:artifact.v3s_crystal_heart",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "mana"
+      ]
+    },
+    "V3_WIDE_SIGHT": {
+      "rarity": "common",
+      "axis": "position",
+      "mods": [
+        {
+          "stat": "range",
+          "kind": "more",
+          "filter": {
+            "rune": "mana"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Geniş Görüş",
+        "Mana kulelerinin menzili ×{mult}."
+      ],
+      "en": [
+        "Wide Sight",
+        "Mana towers have ×{mult} range."
+      ],
+      "icon": "f2d:artifact.v3s_crystal_heart",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "mana"
+      ]
+    },
+    "V3_GALE": {
+      "rarity": "common",
+      "axis": "control",
+      "mods": [
+        {
+          "stat": "rune_power",
+          "kind": "more",
+          "filter": {
+            "rune": "wind"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Bora",
+        "Rüzgâr kuleleri ×{mult} güçle vurur."
+      ],
+      "en": [
+        "Gale",
+        "Wind towers hit with ×{mult} power."
+      ],
+      "icon": "f2d:artifact.v3_storm_cloud",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "wind"
+      ]
+    },
+    "V3_HIGH_WIND": {
+      "rarity": "rare",
+      "axis": "position",
+      "mods": [
+        {
+          "stat": "range",
+          "kind": "more",
+          "filter": {
+            "rune": "wind"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Yüksek Rüzgâr",
+        "Rüzgâr kulelerinin menzili ×{mult}."
+      ],
+      "en": [
+        "High Wind",
+        "Wind towers have ×{mult} range."
+      ],
+      "icon": "f2d:artifact.v3_storm_cloud",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "wind"
+      ]
+    },
+    "V3_EYE_OF_STORM": {
+      "rarity": "rare",
+      "axis": "area",
+      "mods": [
+        {
+          "stat": "field_radius",
+          "kind": "more",
+          "filter": {
+            "rune": "wind"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Fırtınanın Gözü",
+        "Rüzgâr alanları ×{mult} geniş."
+      ],
+      "en": [
+        "Eye of the Storm",
+        "Wind fields are ×{mult} wider."
+      ],
+      "icon": "f2d:artifact.v3_storm_cloud",
+      "params": {
+        "mult": 1.3
+      },
+      "runes": [
+        "wind"
+      ]
+    },
+    "V3_TAILWIND": {
+      "rarity": "common",
+      "axis": "control",
+      "mods": [
+        {
+          "stat": "attack_speed",
+          "kind": "more",
+          "filter": {
+            "rune": "wind"
+          },
+          "value_param": "mult",
+          "value_base": 1
+        }
+      ],
+      "tr": [
+        "Arka Rüzgâr",
+        "Rüzgâr kuleleri ×{mult} hızla saldırır."
+      ],
+      "en": [
+        "Tailwind",
+        "Wind towers attack ×{mult} as fast."
+      ],
+      "icon": "f2d:artifact.v3_storm_cloud",
+      "params": {
+        "mult": 1.2
+      },
+      "runes": [
+        "wind"
+      ]
     }
   },
   "start": {
@@ -669,7 +1863,10 @@
       "icon": "f2d:artifact.v3s_flame_chain",
       "params": {
         "burn_stacks": 1
-      }
+      },
+      "runes": [
+        "electric"
+      ]
     },
     "V3S_WET_GROUND": {
       "axis": "conduct",
@@ -787,7 +1984,11 @@
       "params": {
         "threshold_reduction": 2,
         "cold_duration_mult": 2.0
-      }
+      },
+      "runes": [
+        "ice",
+        "electric"
+      ]
     },
     "V3S_POISON_MASTER": {
       "axis": "tick",
@@ -823,7 +2024,10 @@
       "params": {
         "extra_stacks": 4,
         "damage_mult": 0.8
-      }
+      },
+      "runes": [
+        "poison"
+      ]
     },
     "V3S_STORM_SEED": {
       "axis": "chain",
@@ -847,7 +2051,10 @@
       "params": {
         "loss_mult": 1.2,
         "extra_bounces": 3
-      }
+      },
+      "runes": [
+        "electric"
+      ]
     },
     "V3S_METEOR_CALLER": {
       "axis": "summon",
@@ -982,7 +2189,10 @@
         "Ash Rite",
         "Burn kills give +{mana} mana."
       ],
-      "icon": "f2d:artifact.v3s_ash_rite"
+      "icon": "f2d:artifact.v3s_ash_rite",
+      "runes": [
+        "fire"
+      ]
     },
     "V3S_DEEP_ROOT": {
       "axis": "graft",

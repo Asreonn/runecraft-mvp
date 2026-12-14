@@ -220,6 +220,13 @@ func _draw() -> void:
 	elif kind == "artifact":
 		# relic belt: empty / locked sockets keep the relic hexagon (final polish 2026-11-27)
 		RelicSocket.draw_empty(self, r, locked, hover_t, UISkin.tex("icon_lock") if locked else null)
+	elif kind == "armory":                             # tower places are the factory octagon (user 13 Dec 2026)
+		var oct := Icon.tower_slot_tex("locked" if locked else "default", tex_r.size.x * 0.8)
+		var os := oct.get_size() if oct != null else Vector2.ZERO
+		if oct != null:
+			draw_texture_rect(oct, Rect2((r.get_center() - os * 0.5).round(), os), false)
+		if not locked:
+			_overlay_state(st, r)
 	elif locked:
 		draw_texture_rect(UISkin.tex("rune/slot__locked"), tex_r, false, Color("#9C9EA8"))
 	else:

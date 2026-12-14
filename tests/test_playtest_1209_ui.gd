@@ -134,7 +134,7 @@ static func _test_v3_hud_and_panels(g, t) -> void:
 	g.structures.open_seal()
 	var sview: Dictionary = g.structures.decision_view()
 	t.check(bool(sview.get("is_seal", false)) and not bool(sview.get("cancel", true)), "D8 seal panel is non-closable (no X)")
-	t.check((sview.get("options", []) as Array).size() == 2, "D8 seal panel has 2 cards")
+	t.check((sview.get("options", []) as Array).size() == 3, "D8 seal panel has 3 cards (Seals v2: calm / trial / doom)")
 	for opt: Dictionary in sview.get("options", []):
 		t.check(not str(opt.get("label", "")).contains("+0"), "D8 no 'Kademe +0' label")
 		t.check(not str(opt.get("desc", "")).contains("+%0"), "D8 no 'Ödül +%0' line")

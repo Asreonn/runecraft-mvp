@@ -1100,6 +1100,8 @@ func _build_menu() -> void:
 	menu_layer.add_child(menu_modal)
 	var V3 := preload("res://ui/hudv3_parts.gd")
 	V3.dress(menu_modal)   # HUD v3 modal: rune channel, corner keystones, side pips
+	var menu_title: Control = V3.place_title(menu_modal, T.t("paused_title"))   # user 13 Dec 2026: the same centred title as Settings
+	if menu_title != null: menu_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	V3.place_close(menu_modal, close_menu, T.t("close"))
 	menu_modal.visible = false
 	_build_settings_modal()

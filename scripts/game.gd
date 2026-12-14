@@ -495,8 +495,12 @@ func _setup_v3_events() -> void:
 ## and the first shot of an ability stalled a frame — GLB parse, material / pipeline compile). Under the cover every enemy model is shown once in front of the camera and every ability plays its VFX once, then the
 ## cover fades. The game is not paused (paused VFX would freeze and play after the cover); the run starts in its build
 ## phase, so nothing happens meanwhile. Script runs (tests, tools) skip it.
+func _loading_cover_wanted() -> bool:
+	return not (("--script" in OS.get_cmdline_args() and OS.get_environment("RC_FORCE_LOADING") != "1") or DisplayServer.get_name() == "headless")
+
+
 func _loading_warmup() -> void:
-	if ("--script" in OS.get_cmdline_args() and OS.get_environment("RC_FORCE_LOADING") != "1") or DisplayServer.get_name() == "headless":
+	if not _loading_cover_wanted():
 		return
 	var is_v3 := RunV3.active(self)
 	var ls
@@ -523,6 +527,13 @@ func _loading_warmup() -> void:
 	if ls == null:
 		return
 	await get_tree().process_frame
+	if wb != null and wb.terrain != null:             # the staged first-load terrain (see _build_world)
+		var slice_i := 0
+		while not wb.terrain.ready_for_play:
+			await get_tree().process_frame
+			slice_i += 1
+			if is_v3 and is_instance_valid(ls):
+				ls.set_progress(minf(0.5, 0.30 + float(slice_i) * 0.01))
 	var focus: Vector3 = cam_rig._target if cam_rig != null and cam_rig.get("_target") != null else wb.castle_pos
 	var shown: Array = []
 	var seen := {}
@@ -600,6 +611,11 @@ func _loading_warmup() -> void:
 	for n in shown:
 		n.queue_free()
 	await get_tree().create_timer(0.6 if is_v3 else 1.0, true, false, true).timeout     # let the warm-up effects run out under the cover
+	# user 14 Dec: "some effects play at the start point when the game begins" — the longer warm-up effects (trails,
+	# collapses, lingering rings) outlived the cover. Nothing real is on screen yet: clear every display pool.
+	if vfx != null and vfx.has_method("clear_display"):
+		vfx.clear_display()
+		vfx.drop_movers()
 	AudioServer.set_bus_mute(0, was_muted)
 	if is_instance_valid(ls):
 		if is_v3:
@@ -641,11 +657,20 @@ func _build_world(prepared: Dictionary = {}) -> void:
 	if world_kind == "large":
 		world_rt = WorldRuntime.new(self, world_size)
 		world_size = world_rt.size
+		var t_gen := Time.get_ticks_usec()
 		map = prepared if not prepared.is_empty() else world_rt.generate(seed_value)
 		world_rt.size = int(map.size.x)
 		world_size = world_rt.size
 		world_rt.make_visibility(map)
+		var t_build := Time.get_ticks_usec()
+		# User 13 Dec ("the loading screen must not freeze"): under the player's loading cover the first load stages
+		# the terrain over frames like a map transition does (5.8 s of one frame before); tests stay synchronous.
+		if prepared.is_empty() and _loading_cover_wanted():
+			map["_staged_terrain"] = true
 		wb.build(map, self, world_rt.vis)
+		if prepared.is_empty() and campaign != null:      # first load (tools/load_freeze_probe.gd reads these)
+			campaign.generation_ms = (t_build - t_gen) / 1000.0
+			campaign.build_ms = (Time.get_ticks_usec() - t_build) / 1000.0
 	else:
 		map = prepared if not prepared.is_empty() else MapGen.generate(seed_value, 22, 14)
 		wb.build(map, self)
@@ -1627,6 +1652,7 @@ func v3_apply_seal(seal: Dictionary) -> void:
 	v["seal_add"] = int(seal.get("tier_add", 0))
 	v["seal_mods"] = (seal.get("mods", []) as Array).duplicate()
 	v["seal_mult"] = 1.0 + float(seal.get("reward", 0.0))
+	v["seal_relic_choices"] = int(seal.get("relic_choices", 0))   # Seals v2: doom = one more card per champion relic pick
 	castle_max = preload("res://scripts/v3_artifacts.gd").castle_max_hp(self)
 
 
@@ -3586,8 +3612,10 @@ func _setup_court(animate: bool) -> void:
 	court.arrive(animate)
 
 
+## Seals v2 (13 Dec 2026): no seal closes the bazaar any more ("Closed Bazaar" left every purchase blocked); its
+## place is "Expensive Bazaar", a price multiplier (bazaar_v3 _shop_price_mult). Kept for callers and old saves.
 func bazaar_closed() -> bool:
-	return RunV3.active(self) and "bazaar_closed" in v3_state().get("seal_mods", [])
+	return false
 
 
 func open_merchant(id := "castle") -> void:

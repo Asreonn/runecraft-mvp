@@ -64,10 +64,12 @@ func run(g, t) -> void:
 	t.check(rr.cards.size() == 3 and rr.phase == "pick", "three relic cards")
 	var card = rr.cards[0]
 	t.check(card.custom_minimum_size == rr.CARD and card.back.visible != card.front.visible, "big card with a face-down back and a front")
-	t.check(card.front.find_children("RarityKeystone", "", true, false).size() == 1 and card.back.find_children("RarityKeystone", "", true, false).size() == 1,
-		"rarity keystone on both faces")
-	t.check(not g.hud.panel_collapsed and g.hud.current_tab == "craft", "the Craft panel (relic belt) opens beside the reward")
-	t.check(card.front.find_children("GradeBeads", "", true, false).size() == 1, "grade beads sit on the socket like other cards")
+	t.check(card.front.find_children("RelicCrest", "", true, false).size() == 1 and card.front.find_children("RelicHalo", "", true, false).size() == 1
+		and card.front.find_children("CardFrame", "", true, false).size() == 1,
+		"Duet relic screen v2: rarity card, crest on the rim and the halo behind the socket")
+	t.check(g.hud.panel_collapsed and rr.get_node("RelicPanel").find_child("RelicBelt", true, false) != null,
+		"Duet v2: the side panel closes; the relic belt row sits on the screen")
+	t.check(card.front.find_children("GradeBeads", "", true, false).is_empty(), "no bead row under the artifact (user 13 Dec 2026; Duet v2 shows rank by the crest)")
 	t.check(card.front.find_children("RelicSocket", "", true, false).size() == 1, "relic sits in the hexagonal relic socket")
 	t.check(card.find_children("*Rays*", "", true, false).is_empty() and card.find_children("RarityAura", "", true, false).size() == 1, "soft aura, no rays")
 	var rt: RichTextLabel = card.front.find_child("RelicText", true, false)

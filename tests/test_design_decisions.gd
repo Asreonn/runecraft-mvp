@@ -253,8 +253,11 @@ func _shield(g, t) -> void:
 		click.pressed = false
 		t.root.push_input(click, true)
 	right.gui_input.disconnect(receive_craft)
-	t.check(received == [Vector2(24, 24)] and craft_received == [Vector2(6, 6)] and structure.is_open(),
-		"T05: the reward shield consumes the off-panel click and Craft receives its own click",
+	# Duet relic screen v2: the Craft panel closes, so the shield takes both clicks; with Craft open it keeps its own
+	var shield_ok: bool = (g.hud.panel_collapsed and received.size() == 2 and received[0] == Vector2(24, 24) and craft_received.is_empty()) \
+		or (received == [Vector2(24, 24)] and craft_received == [Vector2(6, 6)])
+	t.check(shield_ok and structure.is_open(),
+		"T05: the reward shield consumes the off-panel click (Duet relic screen v2 closes the Craft panel)",
 		str([points, received, craft_received]))
 	structure._close()
 

@@ -38,6 +38,49 @@ static func start_pool() -> Array:
 	return ids
 
 
+## Rune families this run can field: the castle runes (plus any a resident rune merchant added) and every rune held in
+## the inventory or socketed in a tower, grafts included.
+static func runes_in_play(game) -> Array:
+	var out: Array = []
+	if game == null:
+		return out
+	if game.get("merchants") != null and game.merchants.has_method("v3_castle_runes"):
+		for r in game.merchants.v3_castle_runes():
+			if str(r) not in out: out.append(str(r))
+	var nodes: Array = []
+	for n in game.get("inventory") if game.get("inventory") is Array else []:
+		if n is Dictionary: nodes.append(n)
+	for t in game.get("towers") if game.get("towers") is Array else []:
+		if is_instance_valid(t) and t.get("rune") is Dictionary: nodes.append(t.rune)
+	while not nodes.is_empty():
+		var n: Dictionary = nodes.pop_back()
+		var fam := str(n.get("rune", ""))
+		if fam != "" and fam not in out: out.append(fam)
+		var grafts = n.get("grafts", {})                # {slot: node | [nodes]}
+		for g in (grafts.values() if grafts is Dictionary else grafts if grafts is Array else []):
+			for c in (g if g is Array else [g]):
+				if c is Dictionary: nodes.append(c)
+	return out
+
+
+## True when the artifact helps a rune this run can field (user 13 Dec 2026: "I have no poison or summon rune but
+## their artifacts come"). `runes` in data: a list of alternatives, each a family id or a list that needs every family
+## in it; no `runes` = a general artifact that always fits.
+static func fits(game, id: String, in_play = null) -> bool:
+	var need = entry(id).get("runes", null)
+	if not need is Array or (need as Array).is_empty():
+		return true
+	var have: Array = in_play if in_play is Array else runes_in_play(game)
+	if have.is_empty():
+		return true                                   # nothing known yet (tests, empty runs): do not starve the pool
+	for alt in need:
+		if alt is Array:
+			if (alt as Array).all(func(f): return str(f) in have): return true
+		elif str(alt) in have:
+			return true
+	return false
+
+
 static func entry(id: String) -> Dictionary:
 	for group in ["keep", "new", "start"]:
 		if cfg().get(group, {}).has(id): return cfg()[group][id]
@@ -170,7 +213,8 @@ static func spoils_mult(game) -> float:
 ## Champion artifact offer count (base 3 + v3_champion_artifact_choices).
 static func champion_offer_count(game) -> int:
 	var bm = game.get("mods") if game != null else null
-	return 3 + (int(bm.flat("v3_champion_artifact_choices")) if bm != null and bm.any("v3_champion_artifact_choices") else 0)
+	var seal := int(game.v3_state().get("seal_relic_choices", 0)) if game != null and game.has_method("v3_state") else 0   # doom seal
+	return 3 + seal + (int(bm.flat("v3_champion_artifact_choices")) if bm != null and bm.any("v3_champion_artifact_choices") else 0)
 
 
 ## Run v3 castle max HP: Blood Oath (12) or seal override or run_v3 base (20) + v3_castle_max_hp.
@@ -808,7 +852,8 @@ static func build_axis(account) -> String:
 
 ## Three start artifacts (K5): one fits the build axis when there is one, seeded per run and reroll.
 static func start_offers(game, reroll: int = 0) -> Array:
-	var pool := start_pool()
+	var have := runes_in_play(game)
+	var pool := start_pool().filter(func(id): return fits(game, str(id), have))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([int(game.campaign.run.seed), "start_relic", reroll])
 	var out: Array = []
@@ -828,8 +873,9 @@ static func roll(game, archetype: String, count: int = 3) -> Array:
 	var owned := _owned(game)
 	var cat: Dictionary = preload("res://scripts/artifacts.gd").data().artifacts
 	var by_rarity := {}
+	var have := runes_in_play(game)
 	for id: String in pool():
-		if id in owned or not cat.has(id) or not game.artifacts.legendary_room(id): continue
+		if id in owned or not cat.has(id) or not game.artifacts.legendary_room(id) or not fits(game, id, have): continue
 		var r := rarity(id, str(cat[id].rarity))
 		if not by_rarity.has(r): by_rarity[r] = []
 		by_rarity[r].append(id)

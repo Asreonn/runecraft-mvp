@@ -19,6 +19,7 @@ extends Control
 
 signal back_requested
 signal changed
+signal end_run_requested              # user 13 Dec 2026: "End run" beside the run lock (meta menu settles the run)
 
 const FT := preload("res://scripts/meta/faith_tree.gd")
 const RunV3 := preload("res://scripts/run_v3.gd")
@@ -30,10 +31,13 @@ const RU := preload("res://ui/rune_ui.gd")
 const UISkin := preload("res://ui/skin.gd")
 const Parts := preload("res://ui/hudv3_parts.gd")
 const Keywords := preload("res://ui/keyword_text.gd")
+const Tokens := preload("res://ui/tokens.gd")
 const STONE := Color("#2a2e38")
 const STONE_LIT := Color("#3a3428")
 const RIM := Color("#5b6170")
 const GEM := Color("#7fe3f0")
+## the view's stone shapes -> Duet `hudv3.faith_node` shape names (rune knots keep the game's rune socket)
+const DUET_NODE := {"small": "small", "notable": "notable", "mechanic": "mechanic", "keystone": "keystone", "trunk": "trunk"}
 
 const BG := Color("#0f1116")
 const SOIL := Color("#15110d")
@@ -72,6 +76,10 @@ var _tip_box: PanelContainer
 var _tip: RichTextLabel
 var _lock: Label
 var _reset: Button
+
+
+var _end_run: Button
+var _end_armed_at := -100000
 
 
 func setup(acc) -> void:
@@ -121,6 +129,35 @@ func setup(acc) -> void:
 	_lock.name = "RunLock"
 	_lock.text = T.t("ft_run_active")
 	row.add_child(_lock)
+	# User 13 Dec 2026: the tree stays locked while a run lasts, and a strong run never ended, so the moment to spend
+	# faith never came. "End run" closes the saved run (asks once: a second press within 3 s confirms).
+	# Duet 13 Dec: `hudv3.button_end_run` (200×48 nine-slice, content 46,6,16,8) with `icon.ui.end_run` in its notch
+	_end_run = Button.new()
+	_end_run.text = T.t("ft_end_run")
+	_end_run.custom_minimum_size = Vector2(200, 48)
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var bx: StyleBox = Kit.box("hudv3.button_end_run", {"normal": "default", "focus": "default"}.get(st, st)).duplicate()
+		bx.content_margin_left = 46; bx.content_margin_top = 6; bx.content_margin_right = 16; bx.content_margin_bottom = 8
+		_end_run.add_theme_stylebox_override(st, bx)
+	_end_run.icon = Kit.tex("icon.ui.end_run", "default_22")
+	_end_run.add_theme_constant_override("h_separation", 12)
+	_end_run.add_theme_font_override("font", Tokens.font("button"))
+	_end_run.add_theme_font_size_override("font_size", Tokens.font_size("button"))
+	_end_run.add_theme_color_override("font_color", Tokens.color("color.bone.50"))
+	_end_run.focus_mode = Control.FOCUS_NONE
+	_end_run.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_end_run.name = "FaithEndRun"
+	_end_run.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_end_run.pressed.connect(func():
+		if Time.get_ticks_msec() - _end_armed_at <= 3000:
+			_end_armed_at = -100000
+			end_run_requested.emit()
+			return
+		_end_armed_at = Time.get_ticks_msec()
+		_end_run.text = T.t("ft_end_run_sure")
+		get_tree().create_timer(3.0).timeout.connect(func():
+			if is_instance_valid(_end_run): _end_run.text = T.t("ft_end_run")))
+	row.add_child(_end_run)
 	var close := Parts.close_button(func(): back_requested.emit(), T.t("close") if T.has("close") else "")
 	close.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	close.position = Vector2(-24 - close.size.x, 20)
@@ -165,6 +202,7 @@ func refresh() -> void:
 	_lock.get_parent().get_node("RunLockIcon").visible = locked
 	_reset.visible = not locked
 	_reset.disabled = locked
+	if _end_run != null: _end_run.visible = locked and end_run_requested.get_connections().size() > 0
 	_top.reset_size()
 	if not _user_moved: fit_view()
 	queue_redraw()
@@ -270,6 +308,11 @@ func _icon_tex(spec: String, col: Color) -> Texture2D:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), BG)
+	var bg := Kit.tex("hudv3.faith_bg")
+	if bg != null:                                    # Duet 13 Dec: `hudv3.faith_bg` (1280×720) behind the tree
+		var kb := maxf(size.x / bg.get_width(), size.y / bg.get_height())
+		var bs := bg.get_size() * kb
+		draw_texture_rect(bg, Rect2((size - bs) * 0.5, bs), false)
 	if account == null: return
 	_draw_ground()
 	var nodes: Array = FT.nodes()
@@ -321,6 +364,18 @@ func _draw_branch(parent: Dictionary, child: Dictionary) -> void:
 	var pts := _bezier(a, b)
 	var p_own := FT.owned(account, pid)
 	var c_own := FT.owned(account, cid)
+	var edge_state := "owned" if p_own and c_own else ("available" if (p_own and FT.can_buy(account, cid) == "") or (c_own and FT.can_buy(account, pid) == "") else "locked")
+	var edge := Kit.tex("hudv3.faith_edge", edge_state)
+	if edge != null:                                  # Duet 13 Dec: `hudv3.faith_edge` (32×12) tiled along the branch
+		var kk := maxf(0.5, w / 12.0)
+		for i in range(1, pts.size()):
+			var seg: Vector2 = pts[i] - pts[i - 1]
+			var ln := seg.length()
+			if ln < 0.5: continue
+			draw_set_transform(pts[i - 1], seg.angle(), Vector2(kk, kk))
+			draw_texture_rect(edge, Rect2(0.0, -6.0, ln / kk + 1.0, 12.0), true)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	draw_polyline(pts, BARK_EDGE, w + 4.0 * _k(), true)
 	draw_polyline(pts, BARK_LIT if p_own or c_own else BARK, w, true)
 	if p_own and c_own:
@@ -342,6 +397,19 @@ func _draw_node(n: Dictionary, font: Font) -> void:
 	var col := _color(n)
 	var hov := 1.0 if id == _hover else 0.0
 	var shape := _shape(n)
+	var ranks_n := int(n.get("ranks", 1))
+	if DUET_NODE.has(shape):
+		# Duet 13 Dec (docs/reports/duet_requests_2026-12-13/faith_tree): the carved stone with its own glow,
+		# `hudv3.faith_node` <shape>_<locked|available|owned|maxed>; the icon stays on top
+		var state := "maxed" if owned and FT.rank(account, id) >= ranks_n else ("owned" if owned else ("available" if buyable or reach else "locked"))
+		var part := Kit.tex("hudv3.faith_node", "%s_%s" % [DUET_NODE[shape], state])
+		if part != null:
+			var cs := part.get_size() * _k()
+			draw_texture_rect(part, Rect2(p - cs * 0.5, cs), false, Color(1, 1, 1, 1) if hov < 0.5 else Color(1.12, 1.12, 1.12))
+			_draw_node_icon(n, p, s, shape, owned, reach, col)
+			if ranks_n > 1:
+				_draw_rank_beads(p, s, FT.rank(account, id), ranks_n, reach)
+			return
 	_draw_backplate(n, p, s, shape, owned, reach, col)
 	if owned:
 		RU.draw_soft_glow(self, p, Vector2.ONE * s * 1.25, GOLD, 0.22)
@@ -398,6 +466,15 @@ func _draw_rank_beads(p: Vector2, s: float, got: int, ranks: int, reach: bool) -
 	var bs := maxf(3.6, 6.2 * _k())
 	var rad := s * 0.5 + bs * 1.9
 	var step := deg_to_rad(clampf(150.0 / float(ranks), 22.0, 32.0))
+	var pip_empty := Kit.tex("hudv3.faith_rank", "empty")
+	if pip_empty != null:                             # Duet 13 Dec: `hudv3.faith_rank` empty / filled / max (10×10)
+		var ps := Vector2(10, 10) * maxf(0.8, _k() * 1.2)
+		for i in ranks:
+			var ang := PI * 0.5 + (float(ranks - 1) * 0.5 - float(i)) * step
+			var q := p + Vector2.from_angle(ang) * rad
+			var st := "max" if got >= ranks else ("filled" if i < got else "empty")
+			draw_texture_rect(Kit.tex("hudv3.faith_rank", st), Rect2(q - ps * 0.5, ps), false, Color.WHITE if reach or i < got else Color(1, 1, 1, 0.6))
+		return
 	for i in ranks:
 		var ang := PI * 0.5 + (float(ranks - 1) * 0.5 - float(i)) * step
 		var q := p + Vector2.from_angle(ang) * rad
@@ -412,6 +489,27 @@ func _draw_rank_beads(p: Vector2, s: float, got: int, ranks: int, reach: bool) -
 		else:
 			draw_colored_polygon(dia, Color("#1d2029"))
 			draw_polyline(dia + PackedVector2Array([dia[0]]), Color(RIM, 0.95) if reach else Color(RIM, 0.5), maxf(1.0, 1.4 * _k()), true)
+
+
+func _draw_node_icon(n: Dictionary, p: Vector2, s: float, shape: String, owned: bool, reach: bool, col: Color) -> void:
+	if shape == "trunk":                              # the centre's eight-ray gold star on the Duet trunk stone
+		var rays := PackedVector2Array()
+		for k in 16:
+			var rad := s * (0.30 if k % 2 == 0 else 0.11)
+			rays.append(p + Vector2.from_angle(-PI * 0.5 + k * PI / 8.0) * rad)
+		draw_colored_polygon(rays, GOLD)
+		draw_polyline(rays + PackedVector2Array([rays[0]]), BARK_EDGE, maxf(1.0, 1.5 * _k()), true)
+		return
+	var icol := col if owned else (col.lerp(NEUTRAL, 0.45) if reach else NEUTRAL.darkened(0.45))
+	var tex := _icon_tex(str(n.get("icon", "ui:gear")), icol)
+	if tex == null:
+		return
+	var ir := s * (0.84 if str(n.get("icon", "")).begins_with("body:") else 0.5)
+	var mod := Color.WHITE
+	if str(n.get("icon", "")).begins_with("body:") and not owned: mod = Color(0.55, 0.55, 0.6, 0.9 if reach else 0.6)
+	var tsz := tex.get_size()
+	var fit := Vector2(ir, ir) if tsz.x <= 0.0 else (Vector2(ir, ir * tsz.y / tsz.x) if tsz.x >= tsz.y else Vector2(ir * tsz.x / tsz.y, ir))
+	draw_texture_rect(tex, Rect2(p - fit * 0.5, fit), false, mod)
 
 
 ## J6 (user 9 Dec: "important nodes should look cooler — maybe a glow behind"): keystones sit on a radiant eight-point
@@ -457,28 +555,6 @@ func _name(n: Dictionary) -> String:
 	var key := str(n.get("name_key", ""))
 	if key != "" and T.has(key): return T.t(key)
 	return str(n.id).replace("_", " ").capitalize()
-
-
-## Now / next values of a ranked node's first numeric effect ("+%12 · next +%18").
-func _value_line(n: Dictionary, r: int) -> String:
-	var ranks := int(n.get("ranks", 1))
-	if ranks <= 1: return ""
-	for e: Dictionary in n.get("effects", []):
-		var k := str(e.get("kind", "inc"))
-		if k not in ["inc", "more", "flat"]: continue
-		var v := float(e.get("per_rank", 0.0))
-		var as_pct := k != "flat"
-		var as_points := str(e.stat) == "crit_chance"
-		var fmt := func(x: float) -> String:
-			if as_pct or as_points:
-				var q := String.num(absf(snappedf(x * 100.0, 0.1)), 1).trim_suffix(".0").replace(".", "," if T.lang == "tr" else ".")
-				if as_points: return T.t("ft_percentage_points", {"n": ("+" if x >= 0.0 else "−") + q})
-				return ("+" if x >= 0.0 else "−") + (("\u2060%\u2060" + q) if T.lang == "tr" else (q + "\u2060%"))
-			return ("+" if x >= 0.0 else "−") + String.num(absf(x), 2).trim_suffix(".0").replace(".", "," if T.lang == "tr" else ".")
-		var now: String = fmt.call(v * r)
-		var nxt: String = fmt.call(v * mini(r + 1, ranks))
-		return T.t("ft_now_next", {"now": now, "next": nxt}) if r < ranks else T.t("ft_now_next", {"now": now, "next": "—"})
-	return ""
 
 
 func _hit(sp: Vector2) -> String:
@@ -528,15 +604,13 @@ func _show_tip(id: String, at: Vector2) -> void:
 		return
 	var n := FT.node(id)
 	var r := FT.rank(account, id)
-	var ranks := int(n.get("ranks", 1))
 	var col := _color(n)
 	var out := "[b][color=#%s]%s[/color][/b]" % [col.lightened(0.2).to_html(false), _name(n)]
 	var kind_key := "ft_kind_" + str(n.kind)
 	if T.has(kind_key): out += "  [color=#%s]%s[/color]" % [INK_DIM.to_html(false), T.t(kind_key)]
 	var desc_key := "ft_%s_desc" % id
 	if T.has(desc_key): out += "\n" + T.t(desc_key, FT.description_values(n))
-	if ranks > 1:
-		out += "\n[color=#%s]%s · %s[/color]" % [GOLD.to_html(false), T.t("ft_rank", {"a": r, "b": ranks}), _value_line(n, r)]
+	# user 14 Dec: no "Grade 0/5 · now · next" line — the dots show the grade, the description says what each adds.
 	var cost := FT.next_cost(id, r)
 	if cost > 0:
 		out += "\n" + T.t("ft_cost", {"n": cost}) + (("  " + T.t("ft_mechanic_cost")) if str(n.kind) == "mechanic" else "")

@@ -339,15 +339,26 @@ func _card_dims(count: int, max_width: float) -> Dictionary:
 	return {"size": Vector2(180, 214), "cols": clampi(count, 1, 3), "width": 500.0, "hsep": 14, "vsep": 12}
 
 
-## Decision 21: the modal lives in the free area beside an open Craft panel (24 px clearance to it),
-## centred in that area; with Craft closed it centres on the full logical width as before.
+## Every modal (decisions, castle letters, camp relics) is centred on the screen. User 13 Dec 2026: "not in the exact
+## centre, slightly left — fix it at the root": the old rule (design decision 21) centred it in the space left of an
+## open Craft / merchant panel. That panel stays clickable during a structure pick (StructureBlocker), so the modal must
+## not cover it either: the area stays centred on the screen and only narrows symmetrically to keep 24 px clear of it.
+const CENTRED_MIN_W := 700.0
+
+
 func _free_area() -> Rect2:
 	var sz: Vector2 = game.hud.ui_rect().size
 	var avail := Rect2(20.0, HUD_TOP, maxf(64.0, sz.x - 40.0), maxf(64.0, sz.y - HUD_TOP - 8.0))
 	var hud = game.hud
 	if hud != null and is_instance_valid(hud.right_panel) and hud.right_panel.is_visible_in_tree() and not hud.panel_collapsed:
 		var craft: Rect2 = get_global_transform().affine_inverse() * hud.right_panel.get_global_rect()
-		avail.size.x = minf(avail.size.x, maxf(0.0, craft.position.x - 24.0 - avail.position.x))
+		var mid := sz.x * 0.5
+		var half := minf(avail.size.x * 0.5, craft.position.x - 24.0 - mid)
+		if half * 2.0 >= CENTRED_MIN_W:
+			avail.position.x = mid - half
+			avail.size.x = half * 2.0
+		else:                                          # narrow screens: no centred room beside Craft, use the free side
+			avail.size.x = minf(avail.size.x, maxf(0.0, craft.position.x - 24.0 - avail.position.x))
 	return avail
 
 
@@ -1467,11 +1478,7 @@ func _relic_card(row: Dictionary, index: int) -> Button:
 		rs.setup(rarity, UISkin.tex(_icon_key(str(row.get("icon", "")))))
 		face.add_child(rs)
 
-	var bw := sock * 0.86
-	var bh := bw * (42.0 / 88.0)
-	if not row.has("item"):
-		var beads := _pic(face, "rune/card__grade-beads__g%d" % tier, Vector2(sock_at.x + (sock - bw) * 0.5, sock_at.y + sock - bh * 0.64), Vector2(bw, bh))
-		beads.name = "GradeBeads"
+	# User 13 Dec 2026: no bead row under artifacts until Duet redraws the artifact choice (production/duet/TODO_DUET.md).
 
 	var title_col := RU.INK if rarity == "common" else col.lerp(RU.INK, 0.45)
 	var y := sock_at.y + sock + 10.0
@@ -1519,9 +1526,6 @@ func _relic_replace_card(row: Dictionary, index: int) -> Button:
 	if not cursed: rs.setup(rarity, UISkin.tex(_icon_key(str(row.get("icon", "")))))
 	face.add_child(rs)
 
-	var bw := sock * 0.86
-	var bh := bw * (42.0 / 88.0)
-	if not cursed: _pic(face, "rune/card__grade-beads__g%d" % tier, Vector2(sock_at.x + (sock - bw) * 0.5, sock_at.y + sock - bh * 0.64), Vector2(bw, bh))
 
 	var title_col := RU.BAD if cursed else (RU.INK if rarity == "common" else col.lerp(RU.INK, 0.45))
 	var nm := _label(face, (str(row.get("label", ""))), 12, title_col, Rect2(8, 80, sz.x - 16.0, 34), "head")

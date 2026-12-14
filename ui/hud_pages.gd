@@ -94,7 +94,10 @@ func _menu_page(content: Rect2) -> Control:
 	# ("Sure?" for 3 s); the control list moved to Settings › Controls; Settings opens the shared tabbed view.
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
-	v.add_child(RU.section_head(T.t("paused"), "", "prism", 20))
+	var title_room := Control.new()                  # the panel's centred title sits here (ui/hud.gd place_title)
+	title_room.custom_minimum_size = Vector2(0, 30)
+	title_room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(title_room)
 	var b_res := _key(T.t("resume"), "primary", 50, func(): hud.close_menu())
 	b_res.name = "MenuResume"
 	v.add_child(b_res)

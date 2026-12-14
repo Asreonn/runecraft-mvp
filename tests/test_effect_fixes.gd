@@ -47,7 +47,7 @@ func _merchant_gates(g, t) -> void:
 	g.unlocks.all_open = false                       # test games open everything; a real faith run does not
 	st["open_merchants"] = []
 	var closed: Array = bz._open_types()
-	t.check(closed == ["tower_merchant"], "MERCH: with no merchant node only the tower merchant visits", str(closed))
+	t.check(closed.is_empty(), "MERCH: with no merchant node no merchant visits (user 13 Dec 2026: the tower merchant needs MERCHANT_ROOT)", str(closed))
 	st["open_merchants"] = ["rune_merchant", "keeper"]
 	var some: Array = bz._open_types()
 	t.check("rune_merchant" in some and "packer" in some and "gambler" not in some,

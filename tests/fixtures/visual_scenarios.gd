@@ -153,14 +153,18 @@ static func boss_reward(g, t, offers: Array, phase: String, shot: Callable = Cal
 	var craft: Rect2 = g.hud.right_panel.get_global_rect()
 	var view: Rect2 = reward.card_scroll.get_global_rect()
 	var expected_size: Vector2 = reward.CARD if phase == "pick" else reward.MINI
-	t.check(reward.visible and g.hud.right_panel.is_visible_in_tree() and not g.hud.panel_collapsed
-		and panel.end.x <= craft.position.x - 23.0 and g.hud.ui_rect().encloses(panel),
-		mode + " reward panel fits beside open Craft", str([panel, craft]))
+	t.check(reward.visible and g.hud.panel_collapsed and g.hud.ui_rect().encloses(panel),
+		mode + " reward fits the screen with the side panel closed (Duet relic screen v2)", str([panel, craft]))
 	var cards_fit: bool = reward.cards.size() == (offers.size() if phase == "pick" else g.artifacts.ids().size())
 	for card: Control in reward.cards:
 		var card_rect := card.get_global_rect()
 		cards_fit = cards_fit and card.size == expected_size and card_rect.position.x >= view.position.x and card_rect.end.x <= view.end.x
 	t.check(cards_fit, mode + " cards keep their authored sizes and fit the wrapped grid")
+	if phase == "pick":                               # show the faces (Duet relic screen v2), first card picked
+		for card in reward.cards:
+			card.reveal_now()
+		reward._select(0)
+		await settle(t)
 	if shot.is_valid():
 		await shot.call("decision_" + mode)
 	if not reward.cards.is_empty():

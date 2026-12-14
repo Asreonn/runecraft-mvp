@@ -42,11 +42,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "ROOT"
@@ -100,11 +100,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "CRAFT_L2"
@@ -184,11 +184,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "CRAFT_R1"
@@ -291,11 +291,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "FIRE_ROOT"
@@ -327,11 +327,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "FIRE_ROOT"
@@ -362,8 +362,8 @@
    "kind": "small",
    "ranks": 2,
    "cost": [
-    25,
-    35
+    30,
+    45
    ],
    "edges": [
     "FIRE_K2"
@@ -393,7 +393,7 @@
    "id": "FIRE_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "FIRE_K1"
    ],
@@ -426,7 +426,7 @@
    "id": "FIRE_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "FIRE_K3"
    ],
@@ -491,11 +491,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "ICE_ROOT"
@@ -526,11 +526,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "ICE_ROOT"
@@ -561,7 +561,7 @@
    "kind": "small",
    "ranks": 1,
    "cost": [
-    25
+    30
    ],
    "edges": [
     "ICE_K2"
@@ -591,7 +591,7 @@
    "id": "ICE_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "ICE_K1"
    ],
@@ -624,7 +624,7 @@
    "id": "ICE_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "ICE_K3"
    ],
@@ -685,11 +685,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "WATER_ROOT"
@@ -720,11 +720,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "WATER_ROOT"
@@ -756,8 +756,8 @@
    "kind": "small",
    "ranks": 2,
    "cost": [
-    25,
-    35
+    30,
+    45
    ],
    "edges": [
     "WATER_K1"
@@ -787,7 +787,7 @@
    "id": "WATER_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "WATER_K2"
    ],
@@ -816,7 +816,7 @@
    "id": "WATER_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "WATER_K3"
    ],
@@ -877,11 +877,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "ELECTRIC_ROOT"
@@ -913,11 +913,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "ELECTRIC_ROOT"
@@ -948,8 +948,8 @@
    "kind": "small",
    "ranks": 2,
    "cost": [
-    25,
-    35
+    30,
+    45
    ],
    "edges": [
     "ELECTRIC_K2"
@@ -976,7 +976,7 @@
    "id": "ELECTRIC_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "ELECTRIC_K1"
    ],
@@ -1008,7 +1008,7 @@
    "id": "ELECTRIC_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "ELECTRIC_K3"
    ],
@@ -1040,11 +1040,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "FIRE_K2"
@@ -1075,11 +1075,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "AXIS_TICK_E1"
@@ -1107,11 +1107,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "FIRE_K1",
@@ -1145,11 +1145,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "AXIS_AREA_E1"
@@ -1177,11 +1177,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "ICE_K2",
@@ -1210,11 +1210,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "AXIS_CONTROL_E1"
@@ -1245,11 +1245,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "WATER_K2",
@@ -1281,11 +1281,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "AXIS_CONDUCT_E1"
@@ -1316,11 +1316,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "ELECTRIC_K2"
@@ -1348,8 +1348,8 @@
    "kind": "small",
    "ranks": 2,
    "cost": [
-    25,
-    35
+    30,
+    45
    ],
    "edges": [
     "AXIS_CHAIN_E1"
@@ -1406,11 +1406,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "BLOOD_M"
@@ -1442,8 +1442,8 @@
    "kind": "small",
    "ranks": 2,
    "cost": [
-    25,
-    35
+    30,
+    45
    ],
    "edges": [
     "BLOOD_M"
@@ -1473,7 +1473,7 @@
    "id": "BLOOD_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "BLOOD_K1"
    ],
@@ -1502,7 +1502,7 @@
    "id": "BLOOD_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "BLOOD_K2"
    ],
@@ -1565,11 +1565,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "POISON_M"
@@ -1601,8 +1601,8 @@
    "kind": "small",
    "ranks": 2,
    "cost": [
-    25,
-    35
+    30,
+    45
    ],
    "edges": [
     "POISON_M"
@@ -1632,7 +1632,7 @@
    "id": "POISON_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "POISON_K1"
    ],
@@ -1662,7 +1662,7 @@
    "id": "POISON_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "POISON_K2"
    ],
@@ -1725,11 +1725,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "VOLCANO_M"
@@ -1760,11 +1760,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "VOLCANO_M"
@@ -1794,7 +1794,7 @@
    "id": "VOLCANO_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "VOLCANO_K1"
    ],
@@ -1823,7 +1823,7 @@
    "id": "VOLCANO_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "VOLCANO_K2"
    ],
@@ -1880,11 +1880,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "METEOR_M"
@@ -1915,11 +1915,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "METEOR_M"
@@ -1949,7 +1949,7 @@
    "id": "METEOR_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "METEOR_K1"
    ],
@@ -1982,7 +1982,7 @@
    "id": "METEOR_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "METEOR_K2"
    ],
@@ -2044,11 +2044,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "GOLEM_M"
@@ -2079,11 +2079,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "GOLEM_M"
@@ -2113,7 +2113,7 @@
    "id": "GOLEM_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "GOLEM_K1"
    ],
@@ -2146,7 +2146,7 @@
    "id": "GOLEM_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "GOLEM_K2"
    ],
@@ -2216,11 +2216,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "STONE_M"
@@ -2251,8 +2251,8 @@
    "kind": "small",
    "ranks": 2,
    "cost": [
-    25,
-    35
+    30,
+    45
    ],
    "edges": [
     "STONE_M"
@@ -2282,7 +2282,7 @@
    "id": "STONE_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "STONE_K1"
    ],
@@ -2314,7 +2314,7 @@
    "id": "STONE_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "STONE_K2"
    ],
@@ -2379,11 +2379,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "HIVE_M"
@@ -2414,8 +2414,8 @@
    "kind": "small",
    "ranks": 2,
    "cost": [
-    25,
-    35
+    30,
+    45
    ],
    "edges": [
     "HIVE_M"
@@ -2445,7 +2445,7 @@
    "id": "HIVE_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "HIVE_K1"
    ],
@@ -2477,7 +2477,7 @@
    "id": "HIVE_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "HIVE_K2"
    ],
@@ -2537,11 +2537,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "WIND_M"
@@ -2572,11 +2572,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "WIND_M"
@@ -2606,7 +2606,7 @@
    "id": "WIND_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "WIND_K1"
    ],
@@ -2638,7 +2638,7 @@
    "id": "WIND_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "WIND_K2"
    ],
@@ -2700,11 +2700,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "MANA_M"
@@ -2732,11 +2732,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "MANA_M"
@@ -2766,7 +2766,7 @@
    "id": "MANA_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "MANA_K1"
    ],
@@ -2795,7 +2795,7 @@
    "id": "MANA_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "MANA_K2"
    ],
@@ -2860,11 +2860,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "LIGHT_M"
@@ -2895,11 +2895,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "LIGHT_M"
@@ -2929,7 +2929,7 @@
    "id": "LIGHT_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "LIGHT_K1"
    ],
@@ -2962,7 +2962,7 @@
    "id": "LIGHT_KEY",
    "kind": "keystone",
    "ranks": 1,
-   "cost": 250,
+   "cost": 1200,
    "edges": [
     "LIGHT_K2"
    ],
@@ -3018,7 +3018,7 @@
    "kind": "small",
    "ranks": 1,
    "cost": [
-    25
+    30
    ],
    "edges": [
     "MERCHANT_ROOT"
@@ -3070,11 +3070,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "MERCHANT_ROOT"
@@ -3126,7 +3126,7 @@
    "kind": "small",
    "ranks": 1,
    "cost": [
-    25
+    30
    ],
    "edges": [
     "MERCH_M2"
@@ -3154,7 +3154,7 @@
    "kind": "small",
    "ranks": 1,
    "cost": [
-    25
+    30
    ],
    "edges": [
     "MERCH_K1"
@@ -3205,7 +3205,7 @@
    "id": "MERCH_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "MERCH_M3"
    ],
@@ -3232,11 +3232,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "MERCH_K2"
@@ -3264,7 +3264,7 @@
    "kind": "small",
    "ranks": 1,
    "cost": [
-    25
+    30
    ],
    "edges": [
     "MERCH_K4"
@@ -3318,11 +3318,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "TOWER_ROOT"
@@ -3381,11 +3381,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "TW_MARK_M1"
@@ -3419,7 +3419,7 @@
    "id": "TW_MARK_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "TW_MARK_K2"
    ],
@@ -3481,11 +3481,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "TOWER_ROOT"
@@ -3568,11 +3568,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "TW_MULTI_M2"
@@ -3630,7 +3630,7 @@
    "id": "TW_MULTI_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "TW_MULTI_M3"
    ],
@@ -3668,11 +3668,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "TOWER_ROOT"
@@ -3756,11 +3756,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "TW_SIEGE_M2"
@@ -3819,7 +3819,7 @@
    "id": "TW_SIEGE_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "TW_SIEGE_M3"
    ],
@@ -3857,7 +3857,7 @@
    "kind": "small",
    "ranks": 1,
    "cost": [
-    25
+    30
    ],
    "edges": [
     "TOWER_ROOT"
@@ -3941,11 +3941,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "TW_SPEC_M2"
@@ -4056,11 +4056,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "TW_SUP_M1"
@@ -4116,11 +4116,11 @@
    "kind": "small",
    "ranks": 5,
    "cost": [
-    25,
-    35,
+    30,
     45,
-    55,
-    65
+    60,
+    80,
+    100
    ],
    "edges": [
     "TW_SUP_M2"
@@ -4175,7 +4175,7 @@
    "id": "TW_SUP_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "TW_SUP_M3"
    ],
@@ -4287,7 +4287,7 @@
    "kind": "small",
    "ranks": 1,
    "cost": [
-    25
+    30
    ],
    "edges": [
     "EVENT_ROOT"
@@ -4315,8 +4315,8 @@
    "kind": "small",
    "ranks": 2,
    "cost": [
-    25,
-    35
+    30,
+    45
    ],
    "edges": [
     "EVENT_ROOT"
@@ -4371,8 +4371,8 @@
    "kind": "small",
    "ranks": 2,
    "cost": [
-    25,
-    35
+    30,
+    45
    ],
    "edges": [
     "EV_K1"
@@ -4424,7 +4424,7 @@
    "kind": "small",
    "ranks": 1,
    "cost": [
-    25
+    30
    ],
    "edges": [
     "EV_M2"
@@ -4479,7 +4479,7 @@
    "kind": "small",
    "ranks": 1,
    "cost": [
-    25
+    30
    ],
    "edges": [
     "EV_K3"
@@ -4533,7 +4533,7 @@
    "id": "EV_N1",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "EV_M4"
    ],
@@ -4586,8 +4586,8 @@
    "kind": "small",
    "ranks": 2,
    "cost": [
-    25,
-    35
+    30,
+    45
    ],
    "edges": [
     "EV_K2"
@@ -4615,7 +4615,7 @@
    "kind": "small",
    "ranks": 1,
    "cost": [
-    25
+    30
    ],
    "edges": [
     "EV_K5"
@@ -4642,7 +4642,7 @@
    "id": "EV_N2",
    "kind": "notable",
    "ranks": 1,
-   "cost": 150,
+   "cost": 400,
    "edges": [
     "EV_M5"
    ],

@@ -26,11 +26,11 @@ var boss_pip: Control
 var boss_skull: TextureRect
 var boss_lbl: Label
 var wave_medal: Control
-var event_letter: Button            # run v3 castle letter (K19): visible while an event waits, opens its panel
+var letter_box: VBoxContainer       # run v3 castle letters (K19): one row per waiting letter, each opens its panel
+var _letters := {}                  # event id -> its row
 const LETTER_X := 24.0
 const LETTER_Y := 116.0
 const LETTER_W := 330.0
-var _letter_id := ""
 var gate_btn: Button                # run v3 gate element: close it for the next wave
 var double_btn: Button              # run v3 double wave: next two waves together, +25 % rewards
 const DOUBLE_SIDE := 44.0
@@ -205,31 +205,15 @@ func _top_center() -> void:
 	hud.root.add_child(wave_medal)
 	wave_medal_ref = wave_medal
 	wave_medal.add_child(V3.medallion("medallion_wave", Vector2(side, side) * 0.5))
-	# castle letter (user 8 Dec): a notice that slides in under the top-left resource plaque, in the toast's own look
-	# (hudv3.toast box, castle glyph), clickable; hidden while no letter waits
-	event_letter = Button.new()
-	event_letter.name = "EventLetter"
-	event_letter.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	event_letter.icon = Kit.icon_tight("ui", "castle", Tokens.color("color.gold.300"))
-	event_letter.expand_icon = false
-	event_letter.add_theme_constant_override("h_separation", 10)
-	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
-		event_letter.add_theme_stylebox_override(st, Kit.box("hudv3.toast", "warning" if st == "hover" else "info"))
-	event_letter.add_theme_font_override("font", Tokens.font("batch_c.type.message"))
-	event_letter.add_theme_font_size_override("font_size", Tokens.font_size("batch_c.type.message"))
-	event_letter.add_theme_color_override("font_color", Tokens.color("color.text.primary"))
-	event_letter.add_theme_color_override("font_hover_color", Tokens.color("color.text.number"))
-	event_letter.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	event_letter.position = Vector2(LETTER_X, LETTER_Y)
-	event_letter.size = Vector2(LETTER_W, Kit.size("toast").y)
-	event_letter.clip_text = true
-	event_letter.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	event_letter.visible = false
-	event_letter.focus_mode = Control.FOCUS_NONE
-	event_letter.pressed.connect(func():
-		var g = hud.game
-		if g.get("events") != null and not g.events.pending().is_empty(): g.structures.open_event(str(g.events.pending()[0])))
-	hud.root.add_child(event_letter)
+	# castle letters (user 8 Dec; list since 13 Dec): one notice per waiting letter, stacked downward under the top-left
+	# resource plaque in the toast's own look (hudv3.toast box, castle glyph); risky letters (a gamble, a curse, a castle
+	# health cost) use the warning box and a red glyph. Each opens its own letter.
+	letter_box = VBoxContainer.new()
+	letter_box.name = "EventLetters"
+	letter_box.add_theme_constant_override("separation", 6)
+	letter_box.position = Vector2(LETTER_X, LETTER_Y)
+	letter_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.root.add_child(letter_box)
 	gate_btn = HW.btn(T.t("v3_gate_close", {"n": 6}), "btn", Vector2(150, 34))
 	gate_btn.name = "GateClose"
 	gate_btn.position = Vector2(960 + side * 0.5 + 140, V3.CY - 17)
@@ -409,6 +393,61 @@ func update_boss(dt: float) -> void:
 		boss_gems[k].texture = Kit.tex("hudv3.gem", "lit" if lit else "default")
 
 
+func _letter_row(g, eid: String) -> Button:
+	var risky: bool = g.events.has_method("risky") and g.events.risky(eid)
+	var v: Dictionary = g.events.view(eid)
+	var group := str(v.get("group", ""))
+	var b := Button.new()
+	b.name = "EventLetter_" + eid
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	# Duet 13 Dec (previews/mock_hud.png): the row badge is the letter's group seal, parchment when ordinary, red wax
+	# when risky (`hudv3.letter_badge` <group>_<ordinary|risky>, 30×30); the row reads the letter's own title.
+	var seal := "%s_%s" % [group, "risky" if risky else "ordinary"]
+	b.icon = Kit.tex("hudv3.letter_badge", seal) if Kit.size("hudv3.letter_badge", seal) != Vector2.ZERO \
+		else Kit.icon_tight("ui", "castle", Tokens.color("color.red.300" if risky else "color.gold.300"))
+	b.expand_icon = false
+	b.add_theme_constant_override("h_separation", 10)
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(st, Kit.box("hudv3.toast", "warning" if st == "hover" else "info"))
+	b.add_theme_font_override("font", Tokens.font("batch_c.type.message"))
+	b.add_theme_font_size_override("font_size", Tokens.font_size("batch_c.type.message"))
+	b.add_theme_color_override("font_color", Tokens.color("color.red.300" if risky else "color.text.primary"))
+	b.add_theme_color_override("font_hover_color", Tokens.color("color.text.number"))
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.custom_minimum_size = Vector2(LETTER_W, Kit.size("toast").y)
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	b.focus_mode = Control.FOCUS_NONE
+	var title := str(v.get("title", ""))
+	b.text = title if title != "" else T.t("ev3_letter")
+	b.tooltip_text = title
+	b.set_meta("risky", risky)
+	b.pressed.connect(func(): hud.game.structures.open_event(eid))
+	return b
+
+
+## One row per waiting letter, oldest on top; new letters fade in.
+func _sync_letters(g) -> void:
+	var pending: Array = g.events.pending() if g.get("events") != null else []
+	for eid in _letters.keys():
+		if eid not in pending:
+			(_letters[eid] as Button).queue_free()
+			_letters.erase(eid)
+	for i in pending.size():
+		var eid := str(pending[i])
+		if not _letters.has(eid):
+			var row := _letter_row(g, eid)
+			letter_box.add_child(row)
+			_letters[eid] = row
+			row.modulate.a = 0.0                      # the box lays rows out, so a new row fades in instead of sliding
+			row.create_tween().tween_property(row, "modulate:a", 1.0, 0.28)
+		letter_box.move_child(_letters[eid], i)
+		var row_b: Button = _letters[eid]
+		row_b.disabled = g.wave_state != "build"
+		row_b.self_modulate.a = 1.0 if g.wave_state == "build" else 0.6
+	letter_box.visible = not pending.is_empty()
+
+
 ## Wave text for the medallion: the number, "/ last wave of this map", boss-wave tint, waves-to-boss in the pip.
 func update_wave(shown_wave: int, lost: bool) -> void:
 	var g = hud.game
@@ -419,19 +458,8 @@ func update_wave(shown_wave: int, lost: bool) -> void:
 	if double_btn != null:
 		double_btn.visible = g.has_method("can_double_wave") and g.can_double_wave()
 	_layout_wave_buttons()
-	if event_letter != null:
-		var waiting: bool = g.get("events") != null and not g.events.pending().is_empty()
-		var first := str(g.events.pending()[0]) if waiting else ""
-		if waiting and first != _letter_id:          # a new letter: title + slide in from the left edge
-			var v: Dictionary = g.events.view(first)
-			event_letter.text = T.t("ev3_letter")
-			event_letter.tooltip_text = str(v.get("title", ""))
-			event_letter.position.x = -LETTER_W
-			event_letter.create_tween().tween_property(event_letter, "position:x", LETTER_X, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		_letter_id = first
-		event_letter.visible = waiting
-		event_letter.disabled = g.wave_state != "build"
-		event_letter.modulate.a = 1.0 if g.wave_state == "build" else 0.6
+	if letter_box != null:
+		_sync_letters(g)
 	var txt := "—" if lost else str(shown_wave)
 	if hud.wave_lbl.text != txt:
 		hud.wave_lbl.text = txt
@@ -496,11 +524,35 @@ func update_director_fronts(building: bool) -> void:
 	var roads: Array = game.camps.front_roads(game.wave + int(building)) if building or combat else []
 	markers.show_roads(roads, game.wave + int(building))
 	hud.next_mix.position.x = 414.0
+	if building:
+		# User 13 Dec 2026: the top bar shows the next wave's enemy kinds with their counts (icon, count at its lower
+		# right). Where they come from stays on the 3D road markers (user 3 Dec).
+		var next := next_wave_troops(game, game.wave + 1)
+		hud.next_mix.visible = not next.is_empty()
+		if ["build"] + next != _kinds_shown:
+			_kinds_shown = ["build"] + next
+			fill_next_mix(next, true)
+		return
 	var seen: Array = game.camps.wave_seen if combat else []
 	hud.next_mix.visible = combat and not seen.is_empty()
 	if seen != _kinds_shown:
 		_kinds_shown = seen.duplicate()
 		fill_next_mix(seen.slice(maxi(0, seen.size() - 3)), false)
+
+
+## Every troop of wave `n` (directed roads): regular kinds as they are, a camp's champion as `boss_<champion>` so it
+## shows its own portrait.
+static func next_wave_troops(game, n: int) -> Array:
+	var out: Array = []
+	var armies: Dictionary = game.camps.armies(n)
+	for id in armies:
+		var champ := ""
+		var c: Dictionary = game.camps.camps[int(id)]
+		var arch: Dictionary = game.camps.data.get("archetypes", {}).get(str(c.get("archetype", "")), {})
+		if arch.has("champion"): champ = "boss_" + str(arch.champion)
+		for k in armies[id].get("troops", []):
+			out.append(champ if str(k) == "boss" and champ != "" else str(k))
+	return out
 
 
 func fill_next_mix(kinds: Array, show_counts := true) -> void:
@@ -512,11 +564,11 @@ func fill_next_mix(kinds: Array, show_counts := true) -> void:
 		counts[str(k)] = int(counts.get(str(k), 0)) + 1
 	var order: Array = counts.keys()
 	order.sort_custom(func(a, b):
-		var ra: int = NEXT_MIX_FIRST.find(a) if a in NEXT_MIX_FIRST else 99
-		var rb: int = NEXT_MIX_FIRST.find(b) if b in NEXT_MIX_FIRST else 99
+		var ra: int = 0 if str(a).begins_with("boss") else (NEXT_MIX_FIRST.find(a) if a in NEXT_MIX_FIRST else 99)
+		var rb: int = 0 if str(b).begins_with("boss") else (NEXT_MIX_FIRST.find(b) if b in NEXT_MIX_FIRST else 99)
 		return ra < rb if ra != rb else (counts[a] > counts[b] if counts[a] != counts[b] else a < b))
 	for k in order.slice(0, 3):
-		var cell := Parts.picture(Kit.tex("hudv3.cell", "boss" if k == "boss" else "default"), Vector2(52, 52))
+		var cell := Parts.picture(Kit.tex("hudv3.cell", "boss" if str(k).begins_with("boss") else "default"), Vector2(52, 52))
 		var portrait_id := str(k)
 		if k == "boss":
 			for actor in hud.game.enemies:
@@ -529,14 +581,26 @@ func fill_next_mix(kinds: Array, show_counts := true) -> void:
 		enemy.position = Vector2(4, 1)
 		cell.add_child(enemy)
 		if show_counts:
+			# Duet 13 Dec (previews/mock_hud.png): the count sits in `hudv3.count_badge` (22×16 nine-slice) at the cell's
+			# lower right; boss gold, elite (shielded / mage / support) red, others dark.
+			var tier := "boss" if str(k).begins_with("boss") else ("elite" if k in NEXT_MIX_FIRST else "default")
+			var badge := Panel.new()
+			badge.name = "CountBadge"
+			badge.add_theme_stylebox_override("panel", Kit.box("hudv3.count_badge", tier))
+			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			var amount := Parts.label(str(int(counts[k])), "batch_d.type.number", "color.text.primary")
-			amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			amount.position = Vector2(4, 30)
-			amount.size = Vector2(42, 20)
-			amount.add_theme_font_size_override("font_size", 16)
-			amount.add_theme_color_override("font_outline_color", Tokens.color("color.ink.900"))
-			amount.add_theme_constant_override("outline_size", 4)
-			cell.add_child(amount)
+			amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			amount.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			amount.add_theme_font_size_override("font_size", 11)
+			amount.set_meta("audit_allow_tight", true)        # a digit on the native 16 px count plate (user 14 Dec: badges too big)
+			amount.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var bw := maxf(22.0, amount.get_minimum_size().x + 14.0)   # native 22×16 plate; its 7 px sides + air
+			var bh := 16.0
+			badge.size = Vector2(bw, bh)
+			badge.position = Vector2(52.0 - bw - 1.0, 52.0 - bh - 1.0)
+			amount.size = badge.size
+			badge.add_child(amount)
+			cell.add_child(badge)
 		# 30 Nov (user: "enemy types, what the support does, weaknesses — each with its own small panel"): the cell
 		# opens the HUD's rich tip with the type's card. Children stay mouse-transparent; the cell takes the hover.
 		cell.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -575,13 +639,13 @@ func _toast() -> void:
 	hud.toast = RichTextLabel.new()
 	hud.toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.toast.scroll_active = false
-	hud.toast.add_theme_stylebox_override("normal", Kit.box("hudv3.toast", "info"))   # HUD v3: kind accent, tiled 1:1
+	hud.toast.add_theme_stylebox_override("normal", _toast_box("info"))   # HUD v3: kind accent, tiled 1:1
 	var notice_icon := TextureRect.new()
 	notice_icon.name = "NoticeIcon"
 	notice_icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED      # the glyph at its own pixels
 	notice_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	notice_icon.anchor_top = 0.5; notice_icon.anchor_bottom = 0.5
-	notice_icon.offset_left = 14.0; notice_icon.offset_right = 40.0
+	notice_icon.offset_left = 20.0; notice_icon.offset_right = 50.0   # clear of the kind accent bar (user 13 Dec 2026)
 	notice_icon.offset_top = -13.0; notice_icon.offset_bottom = 13.0
 	hud.toast.add_child(notice_icon)
 	hud.toast.add_theme_font_override("normal_font", Tokens.font("batch_c.type.message"))
@@ -609,10 +673,18 @@ func update_toast(message: String) -> void:
 	var kind: String = str(hud.game.get("message_kind")) if hud.game != null and hud.game.get("message_kind") != null else "info"
 	if not NOTICE_ICON.has(kind):
 		kind = "info"
-	hud.toast.add_theme_stylebox_override("normal", Kit.box("hudv3.toast", kind))
+	hud.toast.add_theme_stylebox_override("normal", _toast_box(kind))
 	var icon: TextureRect = hud.toast.get_node_or_null("NoticeIcon")
 	if icon != null:
 		icon.texture = Kit.icon_tight("ui", NOTICE_ICON[kind][0], Tokens.color(NOTICE_ICON[kind][1]))
+		# centred on the first text line, not on the box: the rich label draws its text from the content top, so a box
+		# taller than the text left the glyph low (user 13 Dec 2026: "slightly low")
+		var bx: StyleBox = hud.toast.get_theme_stylebox("normal")
+		var line_h := Tokens.font("batch_c.type.message").get_height(Tokens.font_size("batch_c.type.message"))
+		var mid := (bx.content_margin_top if bx != null else 10.0) + line_h * 0.5
+		icon.anchor_top = 0.0; icon.anchor_bottom = 0.0
+		icon.offset_top = roundf(mid - 13.0)
+		icon.offset_bottom = icon.offset_top + 26.0
 	hud.toast.set_meta("notice_kind", kind)
 	hud.toast.clear()
 	var offset := 0
@@ -627,6 +699,15 @@ func update_toast(message: String) -> void:
 	hud.toast.add_text(message.substr(offset))
 	_fit_toast_width()
 	hud.toast.offset_top = hud.toast.offset_bottom - maxf(Kit.size("toast").y, hud.toast.get_content_height() + 20)
+
+
+## User 13 Dec 2026 ("the notices at the bottom look squeezed"): the glyph sat on the accent bar and the text touched
+## it. The text starts after the glyph with room on both sides.
+func _toast_box(kind: String) -> StyleBox:
+	var bx: StyleBox = Kit.box("hudv3.toast", kind).duplicate()
+	bx.content_margin_left = 66.0
+	bx.content_margin_right = maxf(bx.content_margin_right, 18.0)
+	return bx
 
 
 ## AU6: the toast sits in the free gap between the bottom-left card and the right panel; when the native width

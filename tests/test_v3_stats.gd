@@ -905,7 +905,7 @@ func run(g, t) -> void:
 	# V3S_TRADER
 	g.artifacts.add("V3S_TRADER")
 	var bz := BazaarV3.new(g, g.merchants)
-	t.check(bz.capacity() >= 2 and bz._trader_free_open_available(),
+	t.check(bz.capacity() >= 1 and bz._trader_free_open_available(),   # base 0 since 13 Dec 2026, +1 from the artifact
 		"V3S_TRADER grants a castle merchant place and 3 free invites", "cap=%d free=%s" % [bz.capacity(), str(bz._trader_free_open_available())])
 	_clear_arts(g, ["V3S_TRADER"])
 

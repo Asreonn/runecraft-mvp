@@ -37,16 +37,27 @@ func _test_seal_data_and_rolling(t) -> void:
 	var seen_normal := {}
 	var seen_boss := {}
 	for s in range(1, 250):
-		for id in RunV3.roll_seals(s, 1)[1].mods:
+		for id in (RunV3.roll_seals(s, 1)[1].mods + RunV3.roll_seals(s, 1)[2].mods):   # trial + doom (seals v2)
 			seen_normal[str(id)] = true
-		for id in RunV3.roll_seals(s, 3)[1].mods:
+		for id in (RunV3.roll_seals(s, 3)[1].mods + RunV3.roll_seals(s, 3)[2].mods):   # trial + doom (seals v2)
 			seen_normal[str(id)] = true
-		for id in RunV3.roll_seals(s, 2)[1].mods:
+		for id in (RunV3.roll_seals(s, 2)[1].mods + RunV3.roll_seals(s, 2)[2].mods):   # trial + doom (seals v2)
 			seen_boss[str(id)] = true
-		for id in RunV3.roll_seals(s, 4)[1].mods:
+		for id in (RunV3.roll_seals(s, 4)[1].mods + RunV3.roll_seals(s, 4)[2].mods):   # trial + doom (seals v2)
 			seen_boss[str(id)] = true
 
 	t.check(not seen_normal.has("two_entries"), "two_entries never rolls on normal maps", str(seen_normal.keys()))
+	# Seals v2 (13 Dec 2026): calm / trial / doom; trial never draws a heavy modifier, doom always draws one
+	var heavy_ok := true
+	var doom_heavy := true
+	for s2 in range(1, 120):
+		var seals := RunV3.roll_seals(s2, 2)
+		heavy_ok = heavy_ok and seals.size() == 3 and (seals[0].mods as Array).is_empty() and int(seals[0].tier_add) == 0
+		for id in seals[1].mods: heavy_ok = heavy_ok and str(mods[str(id)].get("group", "")) != "heavy"
+		doom_heavy = doom_heavy and int(seals[2].tier_add) == 2 and (seals[2].mods as Array).any(func(i): return str(mods[str(i)].get("group", "")) == "heavy")
+	t.check(heavy_ok, "seals v2: calm is plain, trial draws only light / medium modifiers")
+	t.check(doom_heavy, "seals v2: doom is +2 tiers with a heavy modifier")
+	t.check(not seen_normal.has("bazaar_closed") and not seen_boss.has("bazaar_closed"), "Closed Bazaar never rolls (it blocked every purchase)")
 	t.check(seen_boss.has("two_entries"), "two_entries rolls on boss maps", str(seen_boss.keys()))
 	for id: String in ["fast_swarm", "shield_escort", "double_champion", "no_terrain"]:
 		t.check(seen_normal.has(id) and seen_boss.has(id),
