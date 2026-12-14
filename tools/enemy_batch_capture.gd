@@ -61,7 +61,8 @@ func _stage() -> void:
 	_vfx.kit = Vfx.Kit.new()
 	_vfx.add_child(_vfx.kit)
 	_vfx.kit.cosmetics = false
-	_vfx.kit.noise = _vfx.kit._load_texture("res://assets/vfx/vfx_noise.png")
+	_vfx.kit.setup(_vfx, null)
+	_vfx.kit.cosmetics = true
 
 
 func _spawn_wave(batched: bool) -> void:

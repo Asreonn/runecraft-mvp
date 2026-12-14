@@ -838,7 +838,7 @@ func _meteor(t) -> void:
 	var ctx := root_ctx()
 	var ops := hit_ops
 	var radius: float = SummonRuntime.METEOR_VICTIM_RADIUS * game.combat.area_radius_factor("meteor", "MeteorFall")
-	game.vfx.meteor(lead, float(P.delay), Callable(), "impact", radius)      # L4: view only; the impact is scheduled below
+	game.vfx.meteor(lead, float(P.delay), Callable(), "impact", radius, tid)      # L4: view only; the impact is scheduled below
 	game.combat.schedule(float(P.delay), func():
 		if not is_instance_valid(self) or g != rune_gen:
 			return
@@ -907,7 +907,7 @@ func _volcano(dt: float, attack_dt: float = -1.0) -> void:
 			var tgt = near[i % near.size()]
 			var ops: Array = hit_ops + (extra if i > 0 else [])
 			var tid: int = tgt.get_instance_id()
-			game.vfx.lava_blob(entity.pos + Vector3(0, 1.0, 0), tgt, float(P.flight), Callable())   # L4: view only
+			game.vfx.lava_blob(entity.pos + Vector3(0, 1.0, 0), tgt, float(P.flight), Callable(), "lava", self.tid)   # L4: view only
 			game.combat.schedule(float(P.flight), func():
 				var tt = instance_from_id(tid)
 				if g == rune_gen and tt != null and tt.alive and not tt.leaked:

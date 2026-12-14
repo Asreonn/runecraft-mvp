@@ -144,12 +144,16 @@ static func _rel(n: Node3D, root: Node3D) -> Transform3D:
 
 ## Start (or restart on a replaced model) the build of `model` under `holder` (the tower). Returns the cube node.
 ## `rune_col` paints the GLOW cells.
-static func start(holder: Node3D, model: Node3D, rune_col: Color) -> MultiMeshInstance3D:
+static func prepare() -> void:
 	if _cube == null:
 		_cube = BoxMesh.new()
 		_cube.size = Vector3.ONE * VOXEL           # one voxel; each block scales it to its cropped extents
 		_mat = ShaderMaterial.new()
 		_mat.shader = SHADER
+
+
+static func start(holder: Node3D, model: Node3D, rune_col: Color) -> MultiMeshInstance3D:
+	prepare()
 	var xfs: Array[Transform3D] = []
 	var cus := PackedColorArray()
 	var cols := PackedColorArray()

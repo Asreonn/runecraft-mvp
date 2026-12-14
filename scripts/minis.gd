@@ -133,7 +133,7 @@ func _spawn_one(o: Dictionary, target, pos: Vector2, ctx: Dictionary, index: int
 		var call := {"element": element, "tower": tower, "power": source_power, "lineage": lineage,
 			"non_decompressive": ctx.get("non_decompressive", false)}
 		var radius: float = SummonRuntime.METEOR_VICTIM_RADIUS * combat.area_radius_factor("meteor", "MeteorFall")
-		game.vfx.meteor(lead, float(P.get("delay", 0.8)), Callable(), element, radius)   # L4: view only
+		game.vfx.meteor(lead, float(P.get("delay", 0.8)), Callable(), element, radius, tower)   # L4: view only
 		combat.schedule(float(P.get("delay", 0.8)), func():
 			if int(owner_epochs.get(tower, 0)) != epoch: return
 			pending_meteors[tower] = maxi(0, int(pending_meteors.get(tower, 0)) - 1)
@@ -268,7 +268,7 @@ func step(dt: float) -> void:
 							var epoch := int(m.epoch)
 							var tw := int(m.tower)
 							if visible_summon:
-								game.vfx.lava_blob(m.pos + Vector3(0, 0.6, 0), target, float(P.flight), Callable(), str(m.get("element", "lava")))
+								game.vfx.lava_blob(m.pos + Vector3(0, 0.6, 0), target, float(P.flight), Callable(), str(m.get("element", "lava")), tw)
 							combat.schedule(float(P.flight), func():
 								if int(owner_epochs.get(tw, 0)) != epoch: return
 								var tt = instance_from_id(tid)

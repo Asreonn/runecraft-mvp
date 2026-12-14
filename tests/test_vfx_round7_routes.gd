@@ -32,7 +32,7 @@ func _start(g, e, direction: float, distance: float, seed_eid := -1) -> Dictiona
 
 
 func _flows(kit: Kit) -> Array:
-	return kit.anims.filter(func(row): return row.kind == "flow")
+	return kit.flows
 
 
 func _tangent(e) -> Vector3:
@@ -41,16 +41,16 @@ func _tangent(e) -> Vector3:
 
 func _check_direction(g, t, e, direction: float, label: String) -> void:
 	var flows: Array = _flows(g.vfx.kit)
-	t.check(not flows.is_empty(), label + " emits route pack cards")
+	t.check(not flows.is_empty(), label + " emits route solid trails")
 	for row in flows:
 		var points: Array = row.points
 		t.check((points.back() - points[0]).dot(_tangent(e)) * direction > 0.0,
 			label + " follows the contacted stream's tangent")
 	if not flows.is_empty():
 		var row: Dictionary = flows[0]
-		var before: Vector3 = row.node.position
+		var before: Vector3 = row.position
 		g.vfx.kit.step(0.08)
-		t.check((row.node.position - before).dot(_tangent(e)) * direction > 0.0,
+		t.check((row.position - before).dot(_tangent(e)) * direction > 0.0,
 			label + " moves along that tangent on the cosmetic clock")
 
 
@@ -104,13 +104,13 @@ func run(g, t) -> void:
 			if dot < 0.0: negative.append(row)
 		t.check(not positive.is_empty() and not negative.is_empty(), "same-step callbacks retain both opposite tangents")
 		t.check(positive.size() == negative.size(), "each opposite contact gets its own complete card set")
-		var positive_start: Vector3 = positive[0].node.position if not positive.is_empty() else Vector3.ZERO
-		var negative_start: Vector3 = negative[0].node.position if not negative.is_empty() else Vector3.ZERO
+		var positive_start: Vector3 = positive[0].position if not positive.is_empty() else Vector3.ZERO
+		var negative_start: Vector3 = negative[0].position if not negative.is_empty() else Vector3.ZERO
 		kit.step(0.08)
 		if not positive.is_empty():
-			t.check((positive[0].node.position - positive_start).dot(_tangent(e)) > 0.0, "forward cards travel forward")
+			t.check((positive[0].position - positive_start).dot(_tangent(e)) > 0.0, "forward cards travel forward")
 		if not negative.is_empty():
-			t.check((negative[0].node.position - negative_start).dot(_tangent(e)) < 0.0, "reverse cards travel backward")
+			t.check((negative[0].position - negative_start).dot(_tangent(e)) < 0.0, "reverse cards travel backward")
 		_duplicate(g, t, e)
 
 	t.context = "vfx_r7/routes/skipped_and_seed_visits"

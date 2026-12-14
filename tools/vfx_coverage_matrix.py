@@ -52,7 +52,7 @@ def main():
     w("Performans: `tools/vfx_bench.gd` (sahne başına GPU ms), sonuçlar `docs/VFX_PERFORMANCE.md`.")
     w("")
     w("Sütunlar: kaynak = mekaniğin tetiklendiği kod; tetik = taşıyıcı (carrier); mevcut görsel = 268e5c2 öncesi;")
-    w("bileşenler = `data/vfx_styles_v1.json` katmanları; entegrasyon = `scripts/vfx.gd` giriş noktası / `vfx_monitor` gözlemi;")
+    w("görsel bileşenler sütunu arşivdir, VFX 4 için [tasarıma](design/vfx/VFX_V4.md) bakın. Entegrasyon = `scripts/vfx.gd` giriş noktası / `vfx_monitor` gözlemi;")
     w("aşı ilişkisi = crafting v3 kompozisyon kuralı. Test: S = `test_vfx_sizes`, Y = `test_vfx_system`, G = GPU vitrin karesi (`tests/artifacts/vfx_showcase`).")
     w("")
     n = 0

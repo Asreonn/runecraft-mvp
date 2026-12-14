@@ -122,6 +122,7 @@ static func scattered_impacts(cb, p: Dictionary, P: Dictionary, carry: Array, ta
 	var epoch: int = cb._epoch(tw)
 	var base: Vector2 = target.tile_pos() if _is_alive(target) else pos
 	var scat_carry := carry.duplicate()
+	var seam: Color = cb.game.vfx.carrier_hue(el)
 	var combat_ref: WeakRef = weakref(cb)
 	for i in n:
 		var ang := TAU * float(i) / float(n) + float(tw % 7) * 0.37
@@ -135,7 +136,7 @@ static func scattered_impacts(cb, p: Dictionary, P: Dictionary, carry: Array, ta
 			var combat = combat_ref.get_ref()
 			if combat == null or combat._epoch(tw) != epoch:
 				return
-			combat.game.vfx.area(_world_pos(at, 0.05), r, el, int(p.get("grade", 1)))
+			combat.game.vfx.area(_world_pos(at, 0.05), r, el, int(p.get("grade", 1)), "", seam)
 			combat.count("prop.ScatteredImpacts.impact")
 			var candidates: Array = combat.alive().filter(func(e): return (e.tile_pos() - at).length() <= r)
 			var deferred: Array = []

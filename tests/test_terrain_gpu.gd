@@ -280,8 +280,6 @@ func run(g, t) -> void:
 	for rec in g.vfx.movers:
 		if rec.has("shadow") and rec.shadow.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: bad_vfx += 1
 	t.check(bad_vfx == 0, "transparent VFX including meteor contact disc do not cast")
-	# Solid meteor is intentionally retained: its airborne shadow is visible, needs GPU A/B.
-	var meteor: Node = g.vfx.movers.back().node
-	for mi in meteor.find_children("*", "MeshInstance3D", true, false):
-		t.check(mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "solid meteor visible shadow retained")
+	for shape in g.vfx.kit.streams:
+		t.check(g.vfx.kit.get_node(shape).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, shape+" mesh stream casts no shadow")
 	t.finish()

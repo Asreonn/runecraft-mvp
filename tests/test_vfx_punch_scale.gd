@@ -33,12 +33,8 @@ func run(g, t) -> void:
 	t.check(not is_instance_valid(n), "unsummon node freed after shrink")
 	# 3) Meteor kaya + gölge diski aynı oranda büyüdü.
 	v.meteor(Vector3.ZERO, 5.0, Callable())
-	var rock: Node3D = v.movers.back().node
-	var expected_rock := 0.8 * VFX.CONTACT_SCALE * 0.5 * VFX.SUMMON_VIEW_SCALE * VFX.METEOR_VIEW_SCALE
-	t.check(is_equal_approx(rock.scale.x, expected_rock), "meteor rock scale includes SUMMON_VIEW_SCALE", "scale=%.5f expected=%.5f" % [rock.scale.x, expected_rock])
-	var shadow: Node3D = v.movers.back().shadow
-	var cm: CylinderMesh = shadow.mesh
-	t.check(is_equal_approx(cm.top_radius, 0.3 * VFX.CONTACT_SCALE * VFX.SUMMON_VIEW_SCALE * VFX.METEOR_VIEW_SCALE), "meteor shadow disc includes SUMMON_VIEW_SCALE", str(cm.top_radius))
+	var rec: Dictionary = v.movers.back()
+	t.check(rec.shape=="meteor" and is_equal_approx(rec.radius,0.9),"meteor carries a solid and the exact target footprint")
 	# 4) Mini çağrı da aynı oranda: summon(sc) tabanı sc ile orantılı (minis SCALE korunur).
 	var mini: Node3D = v.summon("summons/golem.glb", Vector3.ZERO, 0.55, 7)
 	var mini_base: Vector3 = mini.get_meta("base_scale")

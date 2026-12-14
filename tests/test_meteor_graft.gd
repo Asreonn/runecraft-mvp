@@ -118,9 +118,9 @@ func run(game, t) -> void:
 	t.check(mover.trail_style == "fire" and mover.style == "impact", "independent fire trail and impact styles")
 	# Source/export geometry is checked independently by tools/meteor_rock_v2.py verify.
 	t.check(FileAccess.file_exists("res://assets/summons/meteor_rock_v2.glb"), "versioned rock-only GLB exists")
-	var motes: int = vf.kit.add.emitted
+	var motes: int = vf.kit.total_emits()
 	vf._update_movers(0.4)
-	t.check(vf.kit.add.emitted > motes, "meteor embers use the shared particle batch")
+	t.check(vf.kit.total_emits() > motes, "meteor embers use the shared particle batch")
 	t.check(calls[0] == 0 and is_equal_approx(float(mover.dur), 0.8), "trail never changes callback timing")
 	vf._update_movers(0.4)
 	vf._update_movers(0.4)

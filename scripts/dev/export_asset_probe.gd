@@ -58,14 +58,12 @@ func _run() -> void:
 	for kind: String in ["head", "body", "story", "bold", "medium"]:
 		_check(Style.font(kind).get_string_size("RuneCraft", HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x > 0.0, "font " + kind)
 	_check(Body.has_model("hunter") and Body.idle_y("hunter", 1) > 0.0, "tower model and raw metadata")
-	for rel: String in ["units/bodies/hunter_g1.glb", "units/bodies/hunter_g1_idle.glb", "tiles/grass.glb", "vfx/meshes/impact.glb"]:
+	for rel: String in ["units/bodies/hunter_g1.glb", "units/bodies/hunter_g1_idle.glb", "tiles/grass.glb"]:
 		var model: Node3D = GLB.instance(rel)
 		_check(not model.find_children("*", "MeshInstance3D", true, false).is_empty(), "GLB geometry " + rel)
 		model.free()
-	var kit: VFX = VFX.new()
-	var noise: Texture2D = kit._load_texture("res://assets/vfx/vfx_noise.png")
-	_check(noise.get_width() > 4 and kit.missing.is_empty(), "VFX texture does not use missing fallback")
-	kit.free()
+	var facet: Mesh = VFX.Facets.new().make("swirl")
+	_check(facet.get_surface_count() == 1 and VFX.SHADER != null, "VFX mesh and shader available")
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var out: int = args.find("--out")
 	var file: FileAccess = null

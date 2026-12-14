@@ -17,7 +17,6 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[3]
 INVENTORY = json.loads((PROJECT / 'tests/visual/vfx_inventory.json').read_text())
 REQUIRED_EVENTS = INVENTORY['required_events']
-STYLES = json.loads((PROJECT / 'data/vfx_styles_v1.json').read_text())
 MECHANICS = json.loads((PROJECT / 'data/rune_mechanics_v1.json').read_text())
 SCALE = json.loads((PROJECT / 'production/specs/voxel_scale.json').read_text())
 BODIES_META = json.loads((PROJECT / 'assets/units/bodies/bodies_meta.json').read_text())['models']
@@ -108,10 +107,13 @@ def validate_camera_turn(base, turned, context):
 
 
 def validate_capture(root, groups):
-    assert set(STYLES['statuses']) <= set(INVENTORY['groups']['status']), 'inventory omits an authored status'
-    bursts = {el for el, family in STYLES['families']['element_flip'].items() if family.get('burst')}
+    # Fixtures exercise visible states. Internal markers use the host state.
+    states = set(MECHANICS['statuses']) - {'static', 'ramp', 'conductive', 'focus', 'harvest', 'guard', 'held', 'death_watch'}
+    states.update(['haste', 'support_buff', 'trailing', 'blessed', 'marching'])
+    assert states <= set(INVENTORY['groups']['status']), 'inventory omits an authored status'
+    bursts = {rune['element'] for rune in MECHANICS['runes'].values()} | {'shield'}
     assert bursts <= set(INVENTORY['groups']['burst']), 'inventory omits an authored element burst'
-    contacts = {'contact ' + el for el, element in STYLES['elements'].items() if element.get('impact')}
+    contacts = {'contact ' + el for el in bursts}
     assert contacts <= set(INVENTORY['groups']['burst']), 'inventory omits an authored element contact'
     root = Path(root)
     total = 0

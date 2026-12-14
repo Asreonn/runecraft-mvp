@@ -8,14 +8,8 @@ const Support := preload("res://scripts/enemy_support.gd")
 const Lab := preload("res://tests/visual/vfx_showcase.gd")
 const Validation := preload("res://scripts/dev/vnext_validation.gd")
 
-class RecordingBatch extends "res://scripts/vfx/vfx_batch.gd":
-	var calls: Array = []
-	func decal(t0: float, pos: Vector3, yaw: float, diameter: float, life: float, shape: int, seed: float, c: Color, param := 0.0) -> void:
-		calls.append({"diameter": diameter, "pos": pos, "shape": shape})
-		super.decal(t0, pos, yaw, diameter, life, shape, seed, c, param)
-
 func _flow(kit: Kit) -> Array:
-	return kit.anims.filter(func(row): return row.kind == "flow")
+	return kit.flows
 
 func _camera_corner(g, corner: int) -> void:
 	g.cam_rig.rotate_step(posmod(corner - g.cam_rig.yaw_index + 2, 4) - 2)
@@ -113,33 +107,22 @@ func run(g, t) -> void:
 	# 4 Dec (ENEMIES_V3 §3): live supports are area auras (enemy_fx); these checks cover the legacy pulse visuals
 	source.support = {"period": 4.0, "radius": 2.5, "heal_fraction": 0.025, "heal_flat": 0.0, "status_shorten": 0.2, "buff_duration": 2.5, "armor_up": 0.1, "control_resist_up": 0.12}
 	source.support_next_at = -1.0
-	# Dummy MultiMesh reads return identity; capture the real batch submission
-	# without treating dummy renderer readback as evidence of GPU geometry.
-	var original_batch = kit.ground_soft
-	var submissions: RecordingBatch = RecordingBatch.new()
-	submissions.setup(original_batch.mat.shader, original_batch.capacity, true, kit.noise)
-	kit.add_child(submissions)
-	kit.ground_soft = submissions
 	for radius in [1.0, 3.0]:
 		_reset(g, lab)
 		source.support = {"period": 4.0, "radius": 2.5, "heal_fraction": 0.025, "heal_flat": 0.0, "status_shorten": 0.2, "buff_duration": 2.5, "armor_up": 0.1, "control_resist_up": 0.12}
 		source.support.radius = radius
-		submissions.calls.clear()
 		source.support_next_at = g.now + 0.1
 		mon._support_cast(source, g.now)
 		g.now += 0.1
 		Support.step(source, g.enemies, g.now)
 		mon._support_cast(source, g.now)
-		t.check(submissions.calls.size() == 1 and is_equal_approx(float(submissions.calls[0].diameter), radius * 4.0), "support footprint submission diameter tracks actual R=" + str(radius * 2.0), str(submissions.calls))
-		var surfaces: Array = kit.anims.filter(func(a): return a.kind == "area_surface")
-		t.check(surfaces.size() == 1 and is_equal_approx(surfaces[0].node.scale.x, radius * 4.0), "support interior uses the same real disk")
+		var surfaces: Array = kit.anims.filter(func(a): return a.shape=="rim" and is_equal_approx(a.size,radius*2.0))
+		t.check(surfaces.size()==2,"support footprint and pulse track actual support radius")
 		t.check(not mon.support_contacts.is_empty(), "support actually contacts allies")
 		for contact in mon.support_contacts:
 			t.check(float(contact.distance) <= float(contact.radius), "ally contact inside mechanical support radius")
 		kit.step(1.0)
 		t.check(kit.anims.is_empty(), "support pulse returns to pool after expiry")
-	kit.ground_soft = original_batch
-	submissions.free()
 	_reset(g, lab)
 	source.support = {"period": 4.0, "radius": 2.5, "heal_fraction": 0.025, "heal_flat": 0.0, "status_shorten": 0.2, "buff_duration": 2.5, "armor_up": 0.1, "control_resist_up": 0.12}
 	source.support_next_at = -1.0
@@ -164,14 +147,14 @@ func run(g, t) -> void:
 				lab._stage_control(kind, direction)
 				if kind == "stream": _tick(g, lab, 0.14)
 				var flows: Array = _flow(kit)
-				t.check(not flows.is_empty(), "%s %s corner %s produces travelling pack cards" % [kind, direction, corner])
+				t.check(not flows.is_empty(), "%s %s corner %s produces travelling solid trails" % [kind, direction, corner])
 				if flows.is_empty(): continue
 				var record: Dictionary = flows[0]
 				var points: Array = record.points
-				var start: Vector3 = record.node.position
+				var start: Vector3 = record.position
 				var age: float = float(record.age)
 				kit.step(0.08)
-				var travel: Vector3 = record.node.position - start
+				var travel: Vector3 = record.position - start
 				var tangent: Vector3 = points.back() - points[0]
 				t.check(travel.dot(tangent) > 0.0, "pack moves toward the observed destination through camera turn")
 				t.check(float(record.age) > age, "direction card progresses on kit clock")
@@ -204,9 +187,9 @@ func run(g, t) -> void:
 			for e in actors: mon._statuses(e, g.now, 0.2)
 			t.check(mon.status_last.values().any(func(kinds): return "imprint" in kinds), "imprint observed as a live status")
 			_tick(g, lab, 1.4)
-			t.check(not mon._loops.keys().any(func(key): return str(key).ends_with("|imprint")), "imprint loop releases on real status expiry")
+			t.check(not mon.status_last.values().any(func(kinds): return "imprint" in kinds), "imprint loop releases on real status expiry")
 		if name == "crystal":
-			t.check(kit.anims.any(func(a): return a.kind == "action_stone"), "crystal death actually emits crystallized shards")
+			t.check(kit.anims.any(func(a): return a.shape=="gem"), "crystal death actually emits crystallized shards")
 	_reset(g, lab)
 	_camera_corner(g, 0)
 	lab.free()

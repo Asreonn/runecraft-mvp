@@ -438,9 +438,9 @@ func _build_catalog() -> void:
 			# the game removes a dead enemy; hide the body for the capture so the death resolves as it does in play
 			e.visible = false
 			if shots == "": _later(0.5, func(): if is_instance_valid(e): e.visible = true))
-	_add("enemy", "spawn puff", func(i): v.kit.play(Styles.event("spawn"), _target(i).global_position + Vector3(0, 0.1, 0), "arcane", {"mode": "target", "b": Kit.body("normal"), "limit": Kit.limit("normal")}))
-	_add("enemy", "champion arrival", func(i): v.kit.play(Styles.event("boss_spawn"), _target(i).global_position, "arcane", {"mode": "target", "b": Kit.body("boss"), "limit": 99.0}))
-	_add("enemy", "champion death", func(i): v.kit.play(Styles.death("boss"), v.hit_point(_target(i)), "physical", {"mode": "world"}))
+	_add("enemy", "spawn puff", func(i): v.kit.play("spawn", _target(i).global_position + Vector3(0, 0.1, 0), "arcane", {"mode": "target", "b": Kit.body("normal"), "limit": Kit.limit("normal")}))
+	_add("enemy", "champion arrival", func(i): v.kit.play("boss_spawn", _target(i).global_position, "arcane", {"mode": "target", "b": Kit.body("boss"), "limit": 99.0}))
+	_add("enemy", "champion death", func(i): v.kit.play("death_boss", v.hit_point(_target(i)), "physical", {"mode": "world"}))
 	_add("enemy", "shield hit / break", func(_i): _stage_shield())
 	catalog.back()["ages"] = [0.02, 0.08, 0.24, 0.5, 0.9]
 	_add("enemy", "support pulse", func(_i): _stage_support())
@@ -545,7 +545,7 @@ func _build_catalog() -> void:
 func catalog_errors() -> Array:
 	var inventory: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/visual/vfx_inventory.json"))
 	var errors: Array = []
-	for status in Styles.status_kinds():
+	for status in Styles.ORDER.filter(func(s): return s not in ["static","ramp","conductive","focus","harvest","guard","held","death_watch","heal_suppression"]):
 		if status not in inventory.groups.status: errors.append("missing authored status: " + status)
 	for group in inventory.groups:
 		var actual: Array = catalog.filter(func(row): return row.group == group).map(func(row): return row.name)
@@ -631,7 +631,7 @@ func _process(dt: float) -> void:
 			_play((current + 1) % catalog.size())
 	eps_t += dt
 	if eps_t >= 0.5:
-		var total: int = game.vfx.kit.add.emitted + game.vfx.kit.soft.emitted + game.vfx.kit.ground.emitted + game.vfx.kit.ground_soft.emitted
+		var total: int = game.vfx.kit.total_emits()
 		eps = float(total - emitted_last) / eps_t
 		emitted_last = total
 		eps_t = 0.0
@@ -869,8 +869,7 @@ func _reset_capture() -> void:
 		if is_instance_valid(actor): game.vfx.monitor._seen_ids[actor.eid] = true
 	game.vfx.kit.clear_all()
 	game.vfx.links.clear()
-	game.vfx.link_mesh.clear_surfaces()
-	game.vfx.ribbon_mesh.clear_surfaces()
+	game.vfx._placement_kit.clear_all()
 	game.vfx.numbers.clear()
 	for record in game.vfx.fx + game.vfx.floaters:
 		if is_instance_valid(record.node): record.node.queue_free()
@@ -995,7 +994,7 @@ func _capture_all() -> bool:
 					"fixture_events": fixture_events.duplicate(true),
 					"support_contacts": game.vfx.monitor.support_contacts.duplicate(true),
 					"support_radius": float(_enemy("support").support.get("radius", 0.0)) * 2.0,
-					"flow_paths": game.vfx.kit.anims.filter(func(row): return row.kind == "flow").map(func(row):
+					"flow_paths": game.vfx.kit.flows.map(func(row):
 						var a: Vector3 = row.points[0]
 						var b: Vector3 = row.points.back()
 						return {"from": [a.x, a.y, a.z], "to": [b.x, b.y, b.z]}),

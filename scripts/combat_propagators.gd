@@ -62,6 +62,11 @@ static func propagate(cb, p: Dictionary, carry: Array, target, pos: Vector2, ctx
 		subs = with_support(cb, p, subs, ctx, target)
 	var deferred: Array = []
 	var el := carry_element(carry, natives, ctx)
+	# Only the renderer retains this read-only palette. Child dispatches
+	# nest, and the simulation and fixture implementations need no state.
+	var view = cb.game.get("vfx")
+	var show: bool = view != null and view.has_method("enter_carrier")
+	var outer: int = view.enter_carrier(p,carry,subs) if show else 0
 	match p.family:
 		"PathGather":
 			CombatRoutes.gather(cb, p, target, pos, ctx, scale)
@@ -118,6 +123,7 @@ static func propagate(cb, p: Dictionary, carry: Array, target, pos: Vector2, ctx
 			var custom: Callable = custom_handlers.get(p.family, Callable())
 			if custom.is_valid():
 				custom.call(cb, p, carry, target, pos, ctx, deferred, visited, natives, subs, el, scale)
+	if show: view.leave_carrier(outer)
 	if not reaction.is_empty(): reaction.busy = false
 	run_deferred(cb, deferred)
 
@@ -484,6 +490,7 @@ static func _meteor_fall(cb, p: Dictionary, P: Dictionary, target, pos: Vector2,
 	var epoch: int = cb._epoch(tw)
 	var mc: Dictionary = cb.child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.get("frac", 1.0)))
 	mc["element"] = cb.visual_element(p, ctx, "impact")
+	var seam: Color = cb.game.vfx.carrier_hue(str(mc.element))
 	var fall_delay: float = float(P.delay) + SpecCombat.late_graft(cb, p, mc)
 	var aim_target = V3Artifacts.meteor_target(cb, target, pos)
 	var base: Vector2 = SummonRuntime.meteor_lead_tile(cb.game, aim_target, pos, fall_delay)
@@ -505,7 +512,7 @@ static func _meteor_fall(cb, p: Dictionary, P: Dictionary, target, pos: Vector2,
 			if cb._epoch(tw) != epoch:
 				cb.count("meteor.graft.cancelled")
 				return
-			cb.game.vfx.mini_meteor(w, str(mc.element), radius)
+			cb.game.vfx.mini_meteor(w, str(mc.element), radius, seam)
 			var victim = cb.nearest(at, {}, radius)
 			cb.count("meteor.graft.impact" if victim != null else "meteor.graft.miss")
 			var lc := mc.duplicate(false)

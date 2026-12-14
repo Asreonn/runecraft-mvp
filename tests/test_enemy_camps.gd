@@ -35,10 +35,11 @@ func run(g, t) -> void:
 	# Real destruction tween, not only the next-wave reconstruction.
 	camps.prepare(5, g.wave_plan(5), true)
 	g.world_rt.vis.explore(camps.camps[0].cell); camps.update_visibility()
-	var effects: int = g.vfx.fx.size()
+	g.vfx.set_cosmetics(true)
+	var effects: int = g.vfx.kit.total_emits()
 	for i in g.wave_plan_count(5): camps.sent()
 	camps.champion_killed(); camps.finish_wave()
-	t.check(g.vfx.fx.size() == effects + 1 and camps.nodes[0].has_meta("collapse"), "explored camp emits dust and starts collapse")
+	t.check(g.vfx.kit.total_emits() > effects and camps.nodes[0].has_meta("collapse"), "explored camp emits dust and starts collapse")
 	await t.wait_until(func(): return not camps.nodes[0].get_child(0).visible, 2000)
 	t.check(is_equal_approx(camps.nodes[0].scale.y, 0.03) and not camps.nodes[0].get_child(0).visible and camps.at_cell(camps.camps[0].cell) == 0, "real collapse removes props; destroyed inspector stays selectable")
 	# Inspector status, reserve, next camp and kind counts in both languages.

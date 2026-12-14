@@ -17,13 +17,15 @@ func run(_g, t) -> void:
 	for i in 100:
 		v._process(0.1)
 	t.check(v.rng.state == rng_state, "empty VFX preserves RNG state")
-	v.link_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	v.link_mesh.surface_add_vertex(Vector3.ZERO)
-	v.link_mesh.surface_add_vertex(Vector3.RIGHT)
-	v.link_mesh.surface_add_vertex(Vector3.UP)
-	v.link_mesh.surface_end()
-	v._process(0.1)
-	t.check(v.link_mesh.get_surface_count() == 0, "last ribbon clears even without live records")
+	var renderer = _g.vfx
+	renderer.set_cosmetics(true)
+	renderer.beam(Vector3.ZERO,Vector3.RIGHT,"light")
+	renderer._draw_links(0.01)
+	renderer.kit.flush()
+	t.check(renderer.kit.streams.ray.shown==1,"beam submits one solid")
+	renderer._draw_links(1.0)
+	renderer.kit.flush()
+	t.check(renderer.kit.streams.ray.shown==0,"last beam clears without live records")
 	v.numbers[1] = {"t": 0.0, "amount": 0.0, "e": null}
 	clock.speed = 0.0
 	v._process(0.1)

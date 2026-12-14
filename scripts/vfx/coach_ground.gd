@@ -3,7 +3,6 @@ extends Node3D
 const F := preload("res://ui/f2d.gd")
 const Grid := preload("res://scripts/world/grid_coords.gd")
 const Motion := preload("res://ui/ui_motion.gd")
-const Sculpt := preload("res://scripts/vfx/vfx_sculpt.gd")
 const PILLAR_HEIGHT := 2.5 * Grid.TILE
 
 var outer: MeshInstance3D
@@ -24,7 +23,7 @@ func _ready() -> void:
 	core = _mesh(plane, "coach.ground_core", true)
 	core.position.y = 0.01
 	core_light = core.material_override
-	pillar = _mesh(Sculpt.pillar_mesh(), "coach.pillar", true)
+	pillar = _mesh(pillar_mesh(), "coach.pillar", true)
 	hide()
 
 func _mesh(shape: Mesh, texture: String, additive := false) -> MeshInstance3D:
@@ -66,3 +65,18 @@ func _process(dt: float) -> void:
 	outer.rotate_y(TAU / 8.0 * dt)
 	elapsed = fposmod(elapsed + dt, 1.4)
 	core_light.albedo_color.a = 0.72 - 0.28 * cos(elapsed * TAU / 1.4)
+
+
+static func pillar_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for plane in 2:
+		for uv in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]:
+			var x: float = (uv.x - 0.5) * 0.32
+			st.set_uv(Vector2(uv.x, 1.0 - uv.y))
+			st.set_uv2(Vector2.ZERO)
+			st.set_normal(Vector3.UP)
+			st.add_vertex(Vector3(x if plane == 0 else 0.0, uv.y, x if plane == 1 else 0.0))
+	return st.commit()
+
+

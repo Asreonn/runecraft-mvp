@@ -575,6 +575,7 @@ func _loading_warmup() -> void:
 	shown.append(cs)
 	var k := 0
 	if vfx != null and vfx.has_method("ability_fx"):
+		vfx.prewarm(focus,shown)
 		for rid in spec.get("runes", {}):
 			var r: Dictionary = spec.runes[rid]
 			var el := str(r.get("element", "arcane"))
@@ -586,8 +587,7 @@ func _loading_warmup() -> void:
 			vfx.hit(focus, el, false)
 	if is_v3 and is_instance_valid(ls):
 		ls.set_progress(0.84, T.t("v3_loading_stage_ready"))
-	# world events load their packs on first use (rendered probe 4 Dec: the first castle leak cost 136 ms) — play each
-	# once too, silently (the master bus is muted for the warm-up and restored after)
+	# Exercise the world and placement clocks under the loading cover.
 	var was_muted := AudioServer.is_bus_mute(0)
 	AudioServer.set_bus_mute(0, true)
 	if vfx != null:
@@ -1131,11 +1131,12 @@ func _leak(e) -> void:
 	cam_rig.impact(0.85 if e.kind == "boss" else 0.35)
 	hurt_flash = minf(1.0, hurt_flash + (0.9 if e.kind == "boss" else 0.55))     # red screen edge (post shader `hurt`)
 	var impact: Vector3 = e.path.get_point_position(e.path.point_count - 1) if RoadRoute.is_network(e.path) else wb.castle_pos
-	if not vfx.event("castle_leak", impact + Vector3(0, 0.6, 0), "blood"):      # the castle takes the hit (packs)
+	if not vfx.event("castle_leak", impact + Vector3(0, 0.6, 0), "blood"):      # the castle takes the hit
 		vfx.particles(impact + Vector3(0, 1.2, 0), Color(1, 0.6, 0.5), Color(0.8, 0.2, 0.2), 20, 3.0, 0.1, 0.6)
 	if castle_hp <= 0:
 		castle_hp = 0
 		wave_state = "lost"
+		vfx.event("defeat", wb.castle_pos, "blood")
 		notify_key("msg_castle_fell", T.t("msg_castle_fell", {"n": wave}))
 		saves.write_run_record()        # user 2026-11-19: a lost run stays inspectable (user://runecraft_last_run.json)
 		runlog.wave_end("lost")
@@ -1341,6 +1342,7 @@ func complete_map() -> void:
 		changed.emit()
 		return
 	if RunV3.active(self) and int(campaign.run.map_index) >= RunV3.map_count():
+		vfx.event("victory", wb.castle_pos, "light")
 		wave_state = "run_won"                         # run v3: the sixth map ends the run (K24)
 		runlog.add("run_end", {"result": "won", "map": int(campaign.run.map_index)})
 		if meta != null: meta.on_map_completed()
@@ -1779,6 +1781,10 @@ func start_wave() -> void:
 	spawn_clock = 0.0
 	audio.play("wave.start")
 	wave_state = "spawning"
+	if vfx != null:
+		var entry := path_point(camps.spawn_s())
+		if cell_visible(WorldBuilder.world_to_cell(entry)):
+			vfx.event("wave_start", entry, "arcane")
 	spawn_timer = 0.0
 	if bonus > 0.0:
 		mana += bonus
@@ -2243,7 +2249,7 @@ func on_enemy_killed(e) -> void:
 		reward_mult = structures.modifier("boss_reward")
 		# Loot feel v1: the boss drops its loot in the world (display only, docs/design/LOOT_FEEL_V1.md §5)
 		if not sandbox:
-			preload("res://scripts/vfx/loot_burst.gd").play(self, e.global_position, preload("res://ui/ui_motion.gd").reduced_motion)
+			vfx.event("loot", e.global_position, "light", {"reduced":preload("res://ui/ui_motion.gd").reduced_motion})
 	if not e.aura.is_empty():
 		preload("res://scripts/enemy_auras.gd").on_mage_death(e, enemies)
 	reward_mult *= v3_double_mult()
@@ -2264,6 +2270,7 @@ func add_mana(x: float, at: Vector3, why := "") -> void:
 	if x > 0.0 and events != null: x *= events.ledger_mult("mana_gain")
 	mana += x
 	if telemetry != null: telemetry.income("mana", why, x)
+	if why == "wave_clear" and vfx != null: vfx.event("wave_clear", at, "light")
 	if why == "wave_clear" and x > 0.0:
 		audio.play("eco.mana_gain")
 	if why != "kill" and x >= 1.0:
@@ -3173,6 +3180,7 @@ func leave_to_menu() -> void:
 
 ## Remove everything a run owns (towers, summons, enemies, fields, items, prices) — the map stays.
 func _clear_run() -> void:
+	if vfx != null and vfx.has_method("clear_display"): vfx.clear_display()
 	selected_enemy = null
 	merchants.pending = {}
 	selected_body = -1

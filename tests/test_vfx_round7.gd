@@ -40,25 +40,22 @@ func run(g, t) -> void:
 		var unique: Dictionary = {}
 		for frame in frames: unique[frame] = true
 		t.check(frames.size() == 6 and unique.size() == 6, "six distinct ages: " + row.group + "/" + row.name, str(frames))
-	# Exercise the shipped public facade for every contact/release, and count real
-	# native scene spawns rather than the interpreter's requested layer count.
 	for row in lab.catalog:
 		if row.group != "burst" or row.name == "steam extinguish": continue
 		g.vfx.kit.clear_all()
 		g.vfx._accents.clear()
-		var spawned: int = g.vfx.kit.packfx.spawned
+		var spawned: int = g.vfx.kit.total_emits()
 		row.fn.call(0)
-		t.check(g.vfx.kit.packfx.spawned > spawned, "native Binbun scene actually starts for " + row.name)
-	for element in Styles.data().families.element_flip:
+		t.check(g.vfx.kit.total_emits() > spawned, "geometry actually submitted for " + row.name)
+	for element in Styles.HUES:
 		if element == "*": continue
 		t.check(lab.catalog.any(func(row): return row.group == "burst" and row.name == element), "every shipped element burst has a fixture: " + element)
 	for kind in ["route_current", "route_vortex"]:
 		lab._stage_route_field(kind)
 		var fields: Array = g.vfx.field_nodes.values()
 		var field: Dictionary = fields.back()
-		var expected: int = 3 if kind == "route_vortex" else 2
-		t.check(int(field.mat.get_shader_parameter("field_mode")) == expected, "persistent " + kind + " has a distinct shader composition")
-		t.check(float(field.mat.get_shader_parameter("flow_anchor")) >= 0.0 and float(field.mat.get_shader_parameter("flow_anchor")) <= 1.0, "convergence anchor is inside route UV")
+		t.check((field.f.route_flow.mode=="converge") == (kind=="route_vortex"),"route uses its real convergence mode")
+		t.check(field.node.position.distance_to(g.path_point(field.f.anchor_s,field.f.get("route_curve")))<0.2,"field sits on route anchor")
 		g.combat.reset()
 	for e in actors: e.queue_free()
 	lab.free()

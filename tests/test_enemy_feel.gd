@@ -95,14 +95,14 @@ func run(g, t) -> void:
 		e.frozen_until = g.now + 2.0
 		v.freeze(e, 2.0)
 		var shell_rec = e.get_meta("ice_shell")
-		var bm := (shell_rec.node as MeshInstance3D).mesh as BoxMesh
+		var bm: AABB = shell_rec.node.transform * shell_rec.node.mesh.get_aabb()
 		t.check(bm.size.y >= h * 0.75, "%s: freeze shell covers model height (shell_y=%.3f vs H=%.3f)" % [kind, bm.size.y, h])
 		# Mark & Focus sit above head (even on boss scale 1.15)
 		v.mark(e, 1.0, 1.0, "arcane")
 		v.focus(e)
 		var found_focus := false
 		for ch in e.get_children():
-			if ch is MeshInstance3D and ch.mesh is BoxMesh and ch != shell_rec.node:
+			if ch is MeshInstance3D and ch.mesh == v.kit.meshes.gem and ch != shell_rec.node:
 				if ch.position.y > e.model_bounds.y + 0.05:
 					found_focus = true
 		t.check(found_focus, "%s: mark/focus overhead cues sit above model head" % kind)
@@ -111,7 +111,7 @@ func run(g, t) -> void:
 			e.shield = maxf(e.shield, 10.0)
 			v.monitor._shield(e)
 			var sh_rec = v.monitor._shields.get(e.eid)
-			t.check(sh_rec != null and sh_rec.node.scale.x >= e.model_radius * 1.95, "shielded: shield bubble wraps real body radius")
+			t.check(sh_rec != null and sh_rec.node.scale.x >= e.model_radius * 0.975, "shielded: shield bubble wraps real body radius")
 		e.st.clear()
 		e.frozen_until = -1.0
 		v.monitor._statuses(e, g.now, 0.12)

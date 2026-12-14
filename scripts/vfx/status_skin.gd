@@ -89,7 +89,7 @@ func _meshes(e) -> Array:
 
 ## Apply (or clear) the skin + badges for this enemy's current statuses. `el_of` maps a status to its live element.
 ## `now` is the game clock (status durations for the badge rings); `time` must hold the kit clock.
-func apply(e, kinds: Array, el_of: Callable, bounds: Vector2, now: float = NAN) -> void:
+func apply(e, kinds: Array, el_of: Callable, bounds: Vector2, now: float = NAN, seam := Color.TRANSPARENT) -> void:
 	var s := top_status(kinds)
 	var mode: int = int(MODE.get(s, 0))
 	if mode != 0 and e.has_method("set_skin_visual"):
@@ -98,7 +98,7 @@ func apply(e, kinds: Array, el_of: Callable, bounds: Vector2, now: float = NAN) 
 	var el: String = str(el_of.call(s)) if s != "" else ""
 	var ab: Array = colors(s, el)
 	var a: Color = ab[0]
-	var b: Color = ab[1]
+	var b: Color = seam if seam.a>0 else ab[1]
 	var height: float = maxf(bounds.y - bounds.x, 0.1)
 	for m in meshes:
 		if not is_instance_valid(m):
@@ -351,22 +351,29 @@ func pulse(e, now: float, el: String = "") -> void:
 		seen[s][3] = now
 
 
+var _expired: Array = []
+
+
+func _prune(table: Dictionary) -> void:
+	for id in table:
+		if not is_instance_valid(table[id]): _expired.append(id)
+	for id in _expired: table.erase(id)
+	_expired.clear()
+
+
 func step(now: float) -> void:
-	# R12 (REVIEW_11-5): every pattern runs on the kit's simulation clock, never the engine
-	# clock — a paused enemy's flames/veins/arcs freeze with the front, and 3x speed keeps
-	# the skin in phase with the pack and badge clocks.
+	# Body and badge animation both follow the simulation clock.
+	time = now
+	if _icon_carriers.is_empty() and _carriers.is_empty() and _pulse.is_empty(): return
 	mat.set_shader_parameter("st_time", now)
 	icon_mat.set_shader_parameter("ic_time", now)
-	time = now
-	for id in _icon_carriers.keys():
-		if not is_instance_valid(_icon_carriers[id]): _icon_carriers.erase(id)
-	for id in _carriers.keys():
-		if not is_instance_valid(_carriers[id]): _carriers.erase(id)
-	for id in _pulse.keys():
+	_prune(_icon_carriers)
+	_prune(_carriers)
+	for id in _pulse:
 		var rec: Array = _pulse[id]
 		var e = rec[0]
 		if not is_instance_valid(e):
-			_pulse.erase(id)
+			_expired.append(id)
 			continue
 		var k: float = clampf(1.0 - (now - float(rec[1])) / PULSE_LIFE, 0.0, 1.0)
 		var tick: Color = Styles.color(str(rec[2]), "hot") if Styles.has_element(str(rec[2])) else Color(1.0, 0.85, 0.35)
@@ -376,7 +383,10 @@ func step(now: float) -> void:
 				(m as MeshInstance3D).set_instance_shader_parameter("st_tick", tick)
 				(m as MeshInstance3D).set_instance_shader_parameter("st_tick_mode", float(MODE.get(TICK_STATUS.get(str(rec[2]), ""), 0)))
 		if k <= 0.0:
-			_pulse.erase(id)
+			_expired.append(id)
+
+	for id in _expired: _pulse.erase(id)
+	_expired.clear()
 
 
 ## R12 (REVIEW_11-6): cosmetics off strips EVERY current carrier at once — overlay off the

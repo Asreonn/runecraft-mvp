@@ -15,18 +15,13 @@ const RECIPES := ["fire5{fire_hit:[electric3, ice3], burn:[poison3]}", "electric
 func run(g, t) -> void:
 	t.context = "vfx_system/assets"
 	var v: VFX = g.vfx
-	t.check(v.kit != null and v.kit.missing.is_empty(), "noise texture and every Blender VFX mesh load", str(v.kit.missing if v.kit != null else "no kit"))
-	for m in Kit.MESH_FILES:
-		var mesh: Mesh = v.kit.meshes.get(m)
-		t.check(mesh != null and not (mesh is BoxMesh) and mesh.get_surface_count() == 1, "mesh %s is the generated GLB" % m)
-	for sh in [Kit.P_ADD, Kit.P_SOFT, Kit.G_ADD, Kit.G_SOFT, Kit.ENERGY, Kit.RIBBON, Kit.GLOW, Kit.AURA]:
-		t.check(sh is Shader and sh.code.length() > 100, "shader loads: " + str(sh.resource_path))
-	var data: Dictionary = Styles.data()
-	t.check(data.get("schema") == "runecraft.vfx_styles" and data.elements.size() >= 12, "style table parses")
-	# Every shape / layer / mesh name used by any recipe is known to the kit (no silent fallbacks).
-	var bad: Array = []
-	_scan_layers(data, bad)
-	t.check(bad.is_empty(), "every recipe layer uses a known layer type, shape and mesh", str(bad))
+	for name in Kit.SHAPES:
+		var mesh: Mesh = v.kit.meshes[name]
+		t.check(mesh.get_surface_count()==1 and mesh.get_aabb().size.min_axis_index()>=0 and mesh.get_aabb().has_volume(), name+" has solid geometry")
+		t.check(v.kit.streams[name].mm.mesh==mesh,name+" uses a shared mesh")
+	t.check(Kit.SHADER.code.length()>100,"facet shader loads")
+	for ab in Styles.data().abilities:
+		t.check(Styles.has_ability(ab),"registered "+ab)
 
 	t.context = "vfx_system/coverage"
 	var cov: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/vfx_coverage_v1.json"))
@@ -60,21 +55,19 @@ func run(g, t) -> void:
 	var before: int = x.kit.total_emits()
 	var calls := [0]
 	x.projectile(e.global_position + Vector3(4, 1.5, 0), e, "fire", "fire", func(): calls[0] += 1)
-	var head: Node3D = x.movers[0].node
-	t.check(head.has_meta("kit_pool") and head.get_child_count() >= 2, "projectile head is a pooled element head (core + halo)")
+	var head: Mesh = x.kit.meshes[x.movers[0].shape]
+	t.check(head==x.kit.meshes.flame,"projectile uses the shared fire head")
 	t.check(x.kit.total_emits() > before, "muzzle flash emits at launch")
 	var dur: float = x.movers[0].dur
-	var mid_emitted: int = x.kit.add.emitted
+	var mid_emitted: int = x.kit.total_emits()
 	x._update_movers(dur * 0.5)
-	t.check(calls[0] == 0 and x.kit.add.emitted > mid_emitted, "wake particles follow the flight before the hit")
-	var at_hit: int = x.kit.add.emitted
+	t.check(calls[0] == 0 and x.kit.total_emits() > mid_emitted, "wake particles follow the flight before the hit")
+	var at_hit: int = x.kit.total_emits()
 	x._update_movers(dur * 0.5 + 0.001)
 	t.check(calls[0] == 1 and x.movers.is_empty(), "gameplay callback exactly once at the authored time")
-	t.check(x.kit.add.emitted > at_hit, "impact layers play on arrival")
-	t.check(not head.visible and head.get_parent() == x.kit, "head returned to the pool after arrival")
-	var p0: int = int(x.kit.counts.get("pooled_take", 0))
+	t.check(x.kit.total_emits() > at_hit, "impact layers play on arrival")
 	x.projectile(e.global_position + Vector3(4, 1.5, 0), e, "fire", "fire", Callable())
-	t.check(x.movers[0].node == head, "next projectile reuses the pooled head", str(int(x.kit.counts.get("pooled_take", 0)) - p0))
+	t.check(x.kit.meshes[x.movers[0].shape]==head,"next projectile reuses the shared head")
 	x._update_movers(10.0)
 	# area: true radius, pooled mesh anims return to the pool
 	x.area(e.global_position, 1.0, "ice")
@@ -151,7 +144,7 @@ func run(g, t) -> void:
 	t.check(nodes1 - nodes0 <= 260, "400 attacks leave a bounded node pool (no unbounded growth)", "%d -> %d" % [nodes0, nodes1])
 	for name in ["low", "medium", "high", "ultra"]:
 		x.set_quality(name)
-		t.check(x.kit.quality == name and x.kit.add.capacity == int(Styles.quality(name).capacity), "quality %s sets its batch capacity" % name)
+		t.check(x.kit.quality == name and x.kit.q.capacity == int(Styles.quality(name).capacity), "quality %s sets its batch capacity" % name)
 	g.remove_child(x); x.free()
 
 	t.context = "vfx_system/mechanics"
@@ -173,67 +166,6 @@ func run(g, t) -> void:
 	g.vfx.monitor.step(0.01)
 	t.check(g.vfx.monitor._shields.is_empty() and g.enemies.is_empty(), "no stale enemy visuals survive a load", "shields=%d enemies=%d" % [g.vfx.monitor._shields.size(), g.enemies.size()])
 	t.finish()
-
-
-static func _scan_layers(node, bad: Array) -> void:
-	if node is Dictionary:
-		if node.has("layer"):
-			var L: Dictionary = node
-			match str(L.layer):
-				"flash", "burst":
-					if not Kit.ADD_SHAPES.has(str(L.get("shape", "glow"))): bad.append("add shape " + str(L.get("shape")))
-				"soft":
-					if not Kit.SOFT_SHAPES.has(str(L.get("shape", "smoke"))): bad.append("soft shape " + str(L.get("shape")))
-				"decal":
-					if not Kit.GROUND_ADD.has(str(L.get("shape", "shock"))): bad.append("ground shape " + str(L.get("shape")))
-				"soft_decal":
-					if not Kit.GROUND_SOFT.has(str(L.get("shape", "scorch"))): bad.append("soft ground shape " + str(L.get("shape")))
-				"mesh":
-					if not str(L.get("mesh", "")) in ["dome", "band", "swirl", "spikes", "rocks", "slash", "impact", "crown", "funnel", "stones"]: bad.append("mesh " + str(L.get("mesh")))
-				"arcs":
-					pass
-				"pack":
-					# the user's BinbunVFX scenes (PackFX registry + scene file)
-					var fx := str(L.get("fx", ""))
-					var preg = JSON.parse_string(FileAccess.get_file_as_string("res://data/vfx_packfx_v1.json"))
-					if not (preg is Dictionary and preg.get("fx", {}).has(fx) and ResourceLoader.exists(str(preg.fx[fx].scene))):
-						bad.append("packfx " + fx)
-				"flip", "area_surface", "flow":
-					# toon flipbook cards: the book must exist in the registry and its sheet on disk
-					var book := str(L.get("tex", ""))
-					if preload("res://scripts/vfx/vfx_styles.gd").flipbook(book).is_empty() or not FileAccess.file_exists("res://assets/vfx/flipbooks/%s.png" % book):
-						bad.append("flipbook " + book)
-				"uber_mesh":
-					var mk := str(L.get("mesh", "shock_ring_band"))
-					var gk_ok := mk.begins_with("gk:") and mk.trim_prefix("gk:") in Kit.GATEKEEPER_MESHES
-					if not (mk in Kit.MESH_KIT_FILES or mk in Kit.MESH_FILES or mk in ["quad", "plane", "sphere"] or gk_ok):
-						bad.append("uber_mesh " + mk)
-					var msk := str(L.get("mask", "mask_ring_soft"))
-					var ns := str(L.get("noise", "noise_cellular"))
-					if not ((msk in Kit.UBER_TEXTURES or msk.begins_with("gk:")) and FileAccess.file_exists(Styles.texture_path(msk))):
-						bad.append("uber_mask " + msk)
-					if not ((ns in Kit.UBER_TEXTURES or ns.begins_with("gk:")) and FileAccess.file_exists(Styles.texture_path(ns))):
-						bad.append("uber_noise " + ns)
-					for extra_tex in ["mv_vel", "secondary_mask", "offset_noise"]:
-						if L.has(extra_tex):
-							var et := str(L[extra_tex])
-							if not FileAccess.file_exists(Styles.texture_path(et)):
-								bad.append("uber_" + extra_tex + " " + et)
-					if L.has("ramp"):
-						var rname := str(L.ramp)
-						var rpath := Styles.ramp_path(rname) if rname.begins_with("gk:") else ("res://assets/vfx/textures/ramps/ramp_%s.png" % rname)
-						if not FileAccess.file_exists(rpath):
-							bad.append("uber_ramp " + rname)
-				"uber_embers", "distort_ring":
-					pass
-				_:
-					bad.append("layer " + str(L.layer))
-		for k in node:
-			_scan_layers(node[k], bad)
-	elif node is Array:
-		for x in node:
-			_scan_layers(x, bad)
-
 
 ## A deterministic 5 s sandbox fight (W25 army, twelve recipe towers) with fixed steps; returns its trace hash.
 static func _fight(t, mode: String) -> String:

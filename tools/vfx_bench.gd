@@ -167,6 +167,7 @@ func _measure(scenario: String, preset: String, requested_size: float) -> Dictio
 	World.freeze_tree(g)
 	g.paused = false
 	var gpu := []
+	var draws := []
 	var cpu := []
 	var wall := []
 	var sec_samples: Dictionary = {}
@@ -232,6 +233,7 @@ func _measure(scenario: String, preset: String, requested_size: float) -> Dictio
 			if g.vfx.kit != null:
 				anims_peak = maxi(anims_peak, g.vfx.kit.anims.size())
 			if not cpu_only:
+				draws.append(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 				gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
 				wall.append((now_us - last) / 1000.0)
 			peak_nodes = maxi(peak_nodes, g.vfx.get_child_count())
@@ -249,7 +251,7 @@ func _measure(scenario: String, preset: String, requested_size: float) -> Dictio
 	var on_screen := 0
 	for e in g.enemies:
 		if e.visible and root.get_visible_rect().has_point(g.cam.unproject_position(e.global_position)): on_screen += 1
-	var row := {"on_screen_enemies": on_screen, "scenario": scenario, "preset": preset, "gpu_ms": _stats(gpu), "sim_vfx_cpu_ms": _stats(cpu), "cpu_sections_ms": sec_summary, "anims_peak": anims_peak, "frame_ms": _stats(wall),
+	var row := {"draw_calls": _stats(draws), "on_screen_enemies": on_screen, "scenario": scenario, "preset": preset, "gpu_ms": _stats(gpu), "sim_vfx_cpu_ms": _stats(cpu), "cpu_sections_ms": sec_summary, "anims_peak": anims_peak, "frame_ms": _stats(wall),
 		"camera_max_size": g.cam_rig.max_size, "camera_size": g.cam.size, "vfx_lod": g.vfx.kit.lod,
 		"samples": cpu.size(), "warmup_frames": warm, "cosmetics": g.vfx.kit.cosmetics,
 		"enemies": g.enemies.size(), "towers": g.towers.size(), "vfx_nodes_peak": peak_nodes, "vfx_has_kit": g.vfx.has_method("set_quality"),

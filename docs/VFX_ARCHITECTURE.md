@@ -1,3 +1,5 @@
+> VFX 4 ile görsel uygulama değişti. Oyun sözleşmesi geçerlidir. Güncel geometri, malzeme ve olay akışı için [VFX 4 tasarımına](design/vfx/VFX_V4.md) bakın. Aşağıdaki önceki görsel bileşen açıklamaları arşivdir.
+
 # VFX mimarisi (VFX overhaul, 2026-11-08)
 > **SUPERSEDED head:** Dated 8 Nov work-copy status below. Current VFX rebuilt 22 Nov–3 Dec (user-pack rebuild + Gatekeeper v3; DECISIONS). This file is the layer record; do not implement from its status line.
 

@@ -22,12 +22,12 @@ func run(g, t) -> void:
 	t.check(t.require_api(v, ["enemy_aura", "enemy_aura_stop", "aura_mark", "zone", "portal_pair",
 		"portal_jump", "tower_stop", "tower_slow", "cast_pose", "raise",
 		"split_burst", "first_hit_curl"], "enemy VFX facade"), "all Enemy V3 facade methods exist")
-	t.check(Styles.data().get("enemy_fx", {}).size() >= 14, "enemy effects have a dedicated data style block")
+	t.check(v.enemy_fx != null, "enemy effects have a dedicated handler")
 	t.check(v.enemy_aura(enemy, "blessed", 2.0), "blessed aura starts")
 	t.check(int(v.enemy_fx.stats().auras) == 1 and enemy.get_child_count() >= 2, "blessed aura uses attached pooled visuals")
-	var blessed_motes_before: int = v.kit.add.emitted
+	var blessed_motes_before: int = v.kit.total_emits()
 	_advance(v, 2.4)
-	t.check(v.kit.add.emitted >= blessed_motes_before + 3, "blessed breath sends up three shared-batch gold motes")
+	t.check(v.kit.total_emits() >= blessed_motes_before + 3, "blessed breath sends up three shared-batch gold motes")
 	t.check(v.aura_mark(enemy, "blessed", true), "blessed ally cue turns on")
 	t.check(int(v.enemy_fx.stats().marks) == 1, "blessed cue is tracked without an effect node")
 	t.check(v.aura_mark(enemy, "blessed", false), "blessed ally cue turns off")

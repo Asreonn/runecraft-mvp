@@ -1,6 +1,6 @@
 extends SceneTree
 ## GPU captures of the in-world front markers (scripts/world/front_markers.gd) and the boss loot burst
-## (scripts/vfx/loot_burst.gd), 3 Dec 2026. Starts a normal new game (road map), stays in prep, frames the next wave's
+## (scripts/vfx.gd), 3 Dec 2026. Starts a normal new game (road map), stays in prep, frames the next wave's
 ## marker at zoom 24 and 14, then plays a loot burst on the road and captures it at 0.15 / 0.45 / 0.9 s.
 ##   gamescope --backend headless -w 1920 -h 1080 -- godot --path . --resolution 1920x1080 \
 ##     --script res://tools/front_marker_shot.gd -- --out DIR
@@ -52,7 +52,7 @@ func _run() -> void:
 	game.cam_rig.focus(at, 14.0)
 	game.cam_rig.snap_now()
 	await _frames(10)
-	preload("res://scripts/vfx/loot_burst.gd").play(game, at + Vector3(1.0, 0, 1.0))
+	game.vfx.event("loot", at + Vector3(1.0, 0, 1.0), "light")
 	var t0 := Time.get_ticks_msec()
 	for when in [150, 450, 900]:
 		while Time.get_ticks_msec() - t0 < when:
