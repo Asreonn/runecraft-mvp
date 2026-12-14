@@ -54,14 +54,23 @@ then `tools/bg.sh wait NAME MAX` (never poll with `pgrep -f`).
   opt-in flags (e.g. `layout_v2`, set for new runs in `game.gd`); flagless saves and frozen fixtures keep v1.
   The Godot test runner (`tests/run_all.gd fresh_game`) starts games on v1 for that reason; v2 has its own tests.
 - **Structures / artifacts.** `scripts/structures.gd` owns POI decisions (runestone, altar, cave, caravan, tribe,
-  artifact offers) and exposes `decision_view()`; `ui/structure_decision.gd` only renders it. Artifact numbers
-  live in `data/artifacts_v1.json`, descriptions in `scripts/locale/{en,tr}.json` with `{param}` placeholders.
+  artifact offers) and exposes `decision_view()`; `ui/structure_decision.gd` only renders it. Run v3 artifacts live in
+  `data/artifacts_v3.json` (`scripts/v3_artifacts.gd`: offers only fit the runes in play, `fits`/`runes_in_play`);
+  classic runs keep `data/artifacts_v1.json`. Descriptions in `scripts/locale/{en,tr}.json` with `{param}` placeholders.
+- **Run v3** (the default mode): every number in `data/run_v3.json` (`scripts/run_v3.gd`): tiers, waves, economy, seals
+  (`docs/design/run_v3/SEALS_V2.md`), faith (tree `data/meta/faith_tree_v1.json`, `scripts/meta/faith_tree.gd`).
+  Merchants: `scripts/bazaar_v3.gd` + `data/merchants_v4.json` (`docs/design/MERCHANTS_V4.md`).
 - **Tower roles.** Every body is `attacker` or `supporter` (`scripts/bodies.gd` role registry; supporters from
   `data/supporter_bodies_v1.json`). Supporters never attack: `scripts/support/` compiles their rune into a damage-free
   SupportProgram (operator table `data/support_projections_v1.json`) and `combat.support` feeds amp / extensions /
   grants / vulnerability / Jolt into the attacker's own events. See `docs/design/supporter/SUPPORTER_V1.md`.
-- **VFX** is display only: `scripts/vfx.gd` facade over `scripts/vfx/` pooled batches, styles in
-  `data/vfx_styles_v1.json`; gameplay callbacks never depend on it.
+- **VFX** is display only: `scripts/vfx.gd` facade over `scripts/vfx/` (VFX V4: solid 3D facets, `scripts/vfx/facets.gd`,
+  graft colours `scripts/vfx/graft_palette.gd`; design `docs/design/vfx/VFX_V4.md`); gameplay callbacks never depend on it.
+  The old sprite/flipbook pipeline (`vfx_styles_v1`, packfx, uber particles) is gone.
 - **UI** art comes only from the 2D Factory (`tools/asset_factory_2d/`, JSON specs; Penpot retired 2026-11-29, legacy
-  exports in `assets/ui/` via `ui/skin.gd` until replaced); text through `ui/i18n.gd` with EN/TR
-  parity.
+  exports in `assets/ui/` via `ui/skin.gd` until replaced; what is left is listed in `production/duet/TODO_DUET.md`);
+  text through `ui/i18n.gd` with EN/TR parity. **Every player-facing text** is edited through the text book
+  `production/text/RUNECRAFT_TEXTS.json` (`python3 tools/text_book.py export|check|import`; glossary
+  `production/text/GLOSSARY.md`); edited keys are locked against the text generators (`book_lock.json`).
+- **Audio:** SFX V2 is being rebuilt from scratch (`docs/design/audio/SFX_V2.md`, Neon task `work/audio_neon/`); the
+  old candidate sounds are rejected.

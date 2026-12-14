@@ -1,4 +1,6 @@
 # VFX v3 — real 3D effects built the Gatekeeper way (Claude design, 2026-12-03)
+> **SUPERSEDED — 13 Aralık 2026: VFX V4** (`docs/design/vfx/VFX_V4.md`, Astra). Bu belgedeki sprite/flipbook, paket (Binbun, Vefects, Gatekeeper), `vfx_styles_v1`, packfx ve uber parçacık hattı oyundan kaldırıldı; yalnız tarih için duruyor.
+
 
 User (3 Dec, after C2's per-ability pass): "the VFX became crap; you made 2D VFX in a 3D world, there is no shader work,
 the previous ones were much better, nothing to do with the assets I gave you; I want 3D VFX; the ones in

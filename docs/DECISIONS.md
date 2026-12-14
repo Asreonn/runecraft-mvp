@@ -1,6 +1,6 @@
 # RuneCraft — current decisions (authoritative)
 
-Last update: 2026-12-11 (append-only dated sections below through 11 Dec; earlier playtest QoL and Mechanics v3).
+Last update: 2026-12-14 (append-only dated sections below through 14 Dec; newest: "Oyun testi sonrası kararlar (13–14 Aralık 2026)" at the end).
 
 **Precedence.** This file wins over every other document: `RUNE_MECHANICS.md`, the reports, the GDD and briefs in
 `source_package/`, and older TODO wording. Older documents are kept for history. Where they disagree, the
@@ -1260,6 +1260,7 @@ Gerçek sandbox smoke ve layout geçti. GPU/rendered yapılmadı; import yalnız
 editör TCP soketi nedeniyle rc=1: görevde tanımlanan açık host kapılarıdır.
 
 ### VFX overhaul — görsel sistem ve boyut kuralı (08 Kasım, görev kopyası `work/vfx_overhaul`)
+> **SUPERSEDED — 13 Aralık 2026:** VFX V4 (`docs/design/vfx/VFX_V4.md`) bu bölümün sprite/flipbook/paket/`vfx_styles_v1` hattını kaldırdı; yalnız tarih.
 
 **Uygulama adayı; GPU görsel onayı kullanıcıda.** Bütün savaş VFX'i veri odaklı bir kite taşındı
 (`docs/VFX_ARCHITECTURE.md`): `scripts/vfx.gd` aynı API'yi korur; mover'lar ve oyun geri çağrıları aynı zamanda bir
@@ -1639,6 +1640,7 @@ ayrı host kapılarıdır; AF12'nin başsız işçi kabulü bunları geçmiş sa
 - **Kayıt ve parite sözleşmesi:** Canlı kayıt sürümü halihazırda `v12` olduğundan V4 şeması **Save `v13`** olarak tasarlanır (v12 ve önceki kayıtlar kırılmadan göç eder); rün çifti `if/else` yasağı sürer; Godot (`scripts/`) ve Python (`rules/python/`) derleyici/simülasyon paritesi birlikte korunur.
 
 ### Uyarlanabilir VFX aileleri + anime "impact" kartları (22 Kasım, Claude — orkestrasyon C9)
+> **SUPERSEDED — 13 Aralık 2026:** VFX V4 (`docs/design/vfx/VFX_V4.md`) bu bölümün sprite/flipbook/paket/`vfx_styles_v1` hattını kaldırdı; yalnız tarih.
 
 **Uygulandı; kullanıcı görsel onayı bekliyor.** VFX şekli olay ailesinden (hit / area / burst, `data/vfx_styles_v1.json`
 `families`), rengi taşınan elementin paletinden gelir; aşı/mod bir mekaniğin şeklini ya da elementini değiştirince efekt
@@ -1649,6 +1651,7 @@ mod 8/9) eklendi. Boyut kuralı: tek atış **hit** kartı çizili gövde sını
 "aktör" kapsamında sayılır (≤ 1,0 dünya birimi, `tools/vfx_size_probe.gd` `ACTOR`). Blender MCP bağlanamadı → CLI.
 
 ## VFX from the user's packs (2026-11-22)
+> **SUPERSEDED — 13 Aralık 2026:** VFX V4 (`docs/design/vfx/VFX_V4.md`) bu bölümün sprite/flipbook/paket/`vfx_styles_v1` hattını kaldırdı; yalnız tarih.
 User: "build the VFX from scratch directly with the assets I gave you". Every in-game VFX recipe in
 `data/vfx_styles_v1.json` is authored by `tools/vfx_packs/author_from_packs.py` from the user's packs only:
 BinbunVFX scenes (`vfx_packs/`, played by `scripts/vfx/vfx_packfx.gd` as pooled, element-coloured instances;
@@ -1793,6 +1796,7 @@ ortak basınç katsayılarının ve başlangıç kilitlerinin sayıları değiş
   düğümdür. Zorunlu model yükleme hataları hata olarak kalır; başka rünün sanatı ödünç alınmaz.
 
 ### VFX element bağlamı — uygulandı; başsız kabul doğrulandı (22 Kasım 2026, vfx_element_flow Tur 2)
+> **SUPERSEDED — 13 Aralık 2026:** VFX V4 (`docs/design/vfx/VFX_V4.md`) bu bölümün sprite/flipbook/paket/`vfx_styles_v1` hattını kaldırdı; yalnız tarih.
 
 **Kapsam kararı değişmez:** `ctx.element` yalnız sunumdur; hasar elementi, direnç,
 durum kuralları, denge sayıları ve derleyici op şeması değişmez. Mode A konağı,
@@ -2097,6 +2101,7 @@ doğrulayıcısı kamp bitiş kurallarını da sınıyor). Ayrıntılar ROUND_9.
    bağımsız verilir.
 
 ## VFX Tur 11 — RADİKAL YÖN kararları (23 Kasım 2026; TASK 17:00/17:10, REVIEW_10/GLM-10)
+> **SUPERSEDED — 13 Aralık 2026:** VFX V4 (`docs/design/vfx/VFX_V4.md`) bu bölümün sprite/flipbook/paket/`vfx_styles_v1` hattını kaldırdı; yalnız tarih.
 
 Öncelik dört grupta: ALAN + DURUM + KALICI ZEMİN + TICK. Diğer gruplar bunlar ≥8 görsel
 puanı almadan sıraya girmez.
@@ -2132,6 +2137,7 @@ puanı almadan sıraya girmez.
    dışında sıradadır.
 
 ## VFX Tur 12 — REVIEW_11 düzeltme adayı (23 Kasım 2026)
+> **SUPERSEDED — 13 Aralık 2026:** VFX V4 (`docs/design/vfx/VFX_V4.md`) bu bölümün sprite/flipbook/paket/`vfx_styles_v1` hattını kaldırdı; yalnız tarih.
 
 Bu bölüm uygulanan tasarımı kaydeder; GPU ölçümü ve sanat kabulü değildir. Öncelik dört
 grupta kalır; diğer sekiz grubun açıkları bunlar ≥8 olmadan ertelenir.
@@ -3237,3 +3243,48 @@ zor dalganın talep/savunma oranı ≤ 0,75, 6. haritanın son dalgası 2,35; es
 
 Daha önce kararlaştırılıp sıraya alınanlar (Duet): boss aşamaları (%66 / %33), dalga ortası kale mektubu sözleşmesi,
 rün/kule kodeksi + ilk açılışta duraklatmayan kısa açıklama; element zeminleri ve günlük tohum sonra.
+
+## Oyun testi sonrası kararlar (13–14 Aralık 2026, kullanıcı oyun testleri; Claude tasarımı)
+
+Bu bölüm aşağıdaki eski kayıtların yerine geçer: Kapalı Çarşı mührü, mühür ödül sayıları, İnanç ağacı bedelleri,
+kale tüccarı kapasitesi, ilk girişte eşzamanlı dünya kurulumu, VFX paket/sprite hattı, eski ses adayları.
+
+**Mühürler v2 ve denge (uygulandı; sayılar provisional).** `docs/design/run_v3/SEALS_V2.md`. Her harita sonunda üç yol:
+Sakin (+0), Sınama (+1 kademe, 1 hafif/orta zorluk, +%50 mana/taş/İnanç), Kıyamet (+2 kademe, 2 zorluk biri ağır,
++%120 ve o haritada her şampiyon eser seçiminde +1 kart). "Kapalı Çarşı" kalktı (oynanış çıkmazıydı); yerine "Pahalı
+Çarşı" (fiyat ×1,6); eski kayıtlarda `bazaar_closed` = `bazaar_expensive`. Denge (kullanıcı: "oyun çok kolay"; ölçüm:
+düşmanlar yolun %6–25'inde ölüyordu, hedef %45–65): `wave.enemy_hp_scale` 0,8→2,4, `hp_growth_in_map` 1,16, bütçeler,
+`money_growth` 0,18, dalga ödülü 45 + 14 × dalga. Kademe büyümesi aynı. Doğrulama: oyun testi / profil botu.
+
+**Tüccarlar (uygulandı).** Her tüccar her haritada stok yeniler; İnanç ağacında açılmamış tüccar türü hiç gelmez (kule
+tüccarı da `MERCHANT_ROOT` ister); satacak şeyi olmayan tüccar gösterilmez; kale kapasitesi tabanı 0 (`resident_capacity`,
+ağaç açar). "Kaleye al" yer yoksa gizli, doluysa pasif; değiştirme sorusu yok. MERCHANTS_V4 başındaki not.
+
+**Eser havuzu (uygulandı).** Run v3 eserleri yalnız oyundaki rünlere uyarsa gelir (`V3Artifacts.fits`, `runes_in_play`:
+kale rünleri + çanta + kulelerdeki rünler, aşılar dahil). Havuz daralmasın diye her rün için 5 uyumlu eser: 37 yeni rün
+eseri (`data/artifacts_v3.json`; ikonları Duet'te, şimdilik aynı rünün ikonu).
+
+**İnanç ağacı (uygulandı, 14 Ara).** Bedeller: küçük derece 30/45/60/80/100, önemli 400, anahtar 1200 (kullanıcı:
+"anahtar çok daha pahalı olmalı"), mekanik 300 + 1 hak. Koşu sürerken ağacın tamamı kilitli; koşular arasında bir yeni
+mekanik ve bu pencere bir koşu **bittiğinde** açılır (hata düzeltmesi: yalnız yeni koşu başında açılıyordu,
+`progression.settle`). İpucunda "Derece n/5 · şu an · sonraki" satırı yok: noktalar dereceyi, açıklama derece başı artışı
+söyler. Ağaca "Koşuyu bitir" düğmesi (iki basış).
+
+**Metinler (uygulandı).** Oyuncunun gördüğü her metin tek dosyada: `production/text/RUNECRAFT_TEXTS.json`
+(`tools/text_book.py`; sözlük `GLOSSARY.md`: Kamaşma, taşıyıcı ≠ ana rün). Duet 837 metni elden geçirdi. Zanaat
+açıklama örnekleri (`tests/fixtures/craft_explain/golden.json`) yalnız Godot çıktısından üretilir
+(`tools/craft_golden_dump.gd`).
+
+**Arayüz (uygulandı).** Duet'in eser ekranı v2 (çerçevesiz, yan panel kapanır, kuşak dar ekranda satır kırar), yükleme
+ekranı v2, sekizgen kule yuvaları, kale mektupları risk renkli liste, üst barda sonraki dalganın düşman türleri ve
+sayıları (yerli 22×16 sayı plakası), ortalama "hafif sol" hatası (ekran ortası, Craft'a 24 px pay), duraklatma başlığı
+Ayarlar gibi, FPS alt ortada. Rün çarkının runik diski ve mekanik ikonları geri geldi (yerli boyutlu disk Duet'te).
+
+**Yükleme (uygulandı).** İlk giriş dünyayı harita geçişi gibi karelere böler (`map["_staged_terrain"]`, yalnız oyuncu
+yükleme ekranı altında; testler eşzamanlı): yükleme 12,7→5,3 sn, en uzun donma 10,3→1,5 sn
+(`tools/load_freeze_probe.gd`). Isınma efektleri perde kalkmadan temizlenir (başlangıç noktasında görünüyordu).
+
+**Görsel ve ses.** VFX V4 (Astra, `docs/design/vfx/VFX_V4.md`) eski sprite/flipbook/paket hattının yerini aldı. Dünya
+(Astra): Duet yolları ve nehirleri (ışık çizgisi yok), nehir/lav/buz akışı, çöl doku çeşitlemesi, çölde palmiye yok,
+kamp zemini, sallanan dekor gölgeleri, gerçek zamanlı düşman gölgeleri (kalabalıkta GPU 1,0→2,2 ms, 60 fps). Sesler:
+eski adayların hepsi reddedildi; SFX V2 sıfırdan, doğal/akustik, VFX ile eşli (`docs/design/audio/SFX_V2.md`, Neon).

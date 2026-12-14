@@ -1,4 +1,6 @@
 # VFX kapsam matrisi
+> **SUPERSEDED — 13 Aralık 2026: VFX V4** (`docs/design/vfx/VFX_V4.md`, Astra). Bu belgedeki sprite/flipbook, paket (Binbun, Vefects, Gatekeeper), `vfx_styles_v1`, packfx ve uber parçacık hattı oyundan kaldırıldı; yalnız tarih için duruyor.
+
 > **Stale snapshot:** Generated before the 22 Nov–3 Dec rebuilds (totals and crafting-v3 composition rule below lag). Regenerate with `python3 tools/vfx_coverage_matrix.py` instead of hand-editing; until then treat `data/vfx_coverage_v1.json` as the source of truth.
 
 Kaynak: `data/vfx_coverage_v1.json` (tek doğruluk kaynağı) — bu dosya `python3 tools/vfx_coverage_matrix.py` ile üretilir.

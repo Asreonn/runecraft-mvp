@@ -1,4 +1,6 @@
 # VFX görsel rehberi
+> **SUPERSEDED — 13 Aralık 2026: VFX V4** (`docs/design/vfx/VFX_V4.md`, Astra). Bu belgedeki sprite/flipbook, paket (Binbun, Vefects, Gatekeeper), `vfx_styles_v1`, packfx ve uber parçacık hattı oyundan kaldırıldı; yalnız tarih için duruyor.
+
 > Heads-up (2026-12-11): element table gained the Wind row from `data/vfx_styles_v1.json`; the depth ×0,72 fading note in §Kompozisyon is superseded by RuneKit pressure scaling (DECISIONS) — read intensities from the data file, not the old coefficients.
 
 Hedef: aydınlık, sıcak, stilize düşük poligon dünyada okunur, kısa ve tatmin edici büyü efektleri

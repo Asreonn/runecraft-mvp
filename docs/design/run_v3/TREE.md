@@ -16,15 +16,17 @@ Kullanıcının tarifi (K3), özetle:
 
 | Kısaltma | Tür | Bedel |
 |---|---|---|
-| **k** | Küçük güç düğümü, **dereceli** (K43): yüzde düğümleri 5 derece, tamsayı düğümleri (+ 1 yığın, + 1 sekme…) 1–2 derece | Derece başına 25 / 35 / 45 / 55 / 65 |
-| **Ö** | Önemli | 150 |
-| **A** | Anahtar, build tanımlayan takas | 250 |
+| **k** | Küçük güç düğümü, **dereceli** (K43): yüzde düğümleri 5 derece, tamsayı düğümleri (+ 1 yığın, + 1 sekme…) 1–2 derece | Derece başına 30 / 45 / 60 / 80 / 100 |
+| **Ö** | Önemli | 400 |
+| **A** | Anahtar, build tanımlayan takas | 1200 (kullanıcı 14 Aralık: "çok daha pahalı olmalı"; eski 250) |
 | **M** | Mekanik | 300 + 1 mekanik hakkı |
 
 Kurallar:
 - Başta açık: Merkez, Ateş, Buz, Su, Elektrik kökleri, Nöbetçi, Avcı, rün G3 tavanı, aşı derinliği 1.
 - Bütün yuvalar baştan açık; yuva düğümü yoktur (K37).
 - Güç düğümleri koşular arasında ücretsiz ve tam iadeyle sıfırlanır; M düğümleri kalıcı.
+- Koşu sürerken ağacın tamamı kilitli. Koşular arasında en çok **bir** yeni mekanik: pencere bir koşu bittiğinde
+  (kazanma, kayıp, bırakma) açılır (14 Ara düzeltmesi; önce yalnız yeni koşu başında açılıyordu).
 - Bir anahtar düğümü aldıktan sonra aynı koldaki ikinci anahtar kapanır (aile başına bir anahtar).
 
 ## Yerleşim
@@ -54,7 +56,7 @@ Düzlemsellik:
 
 Her kol: kök (açık) → k1 (5 derece) → k2 (5 derece) → k3 (1–2 derece) → Ö → A. Tablodaki değer **derece başınadır**.
 
-| Kol | k1 (× 5) | k2 (× 5) | k3 | Ö (150) | A (250) |
+| Kol | k1 (× 5) | k2 (× 5) | k3 | Ö (400) | A (1200) |
 |---|---|---|---|---|---|
 | **Ateş** | Yanma (tik) hasarı + % 6 | Yanma süresi + % 6 | En çok yanma yığını + 1 (× 2) | **Köz Sıçraması:** yanan düşman ölünce 1 karo içine 2 yığın yanma | **Cehennem:** yanma yığılmaz, tek yığın × 2,5 hasar |
 | **Buz** | Yavaşlatma + % 3 | Donma süresi + % 8 | Soğuk yığını + 1 / isabet (× 1) | **Buz Kırığı:** donmuş düşman ölünce 3 parça (her biri × 0,5 isabet) | **Mutlak Sıfır:** donma eşiği − 3, donma süresi × 0,5 |
@@ -149,7 +151,8 @@ etkilediği stat anahtarı veride doğrulanır.
 ## Sayım ve hız
 
 - **Düğüm sayısı ≈ 131:** k ≈ 66 (çoğu 5 dereceli), Ö 20, A 14, M 31.
-- **Toplam bedel ≈ 26.000 İnanç.** Dereceler ucuz başlar; ilk dereceler her koşuda alınır.
+- **Toplam bedel ≈ 54.000 İnanç** (14 Ara bedelleri, `data/meta/faith_tree_v1.json`: 47 beş dereceli k × 315, Ö 21 × 400,
+  A 14 × 1200, M 43 × 300; önce ≈ 31.000). Dereceler ucuz başlar; anahtar taşlar birkaç koşuluk hedeftir.
 
 Örnek yol: yanma build'i.
 

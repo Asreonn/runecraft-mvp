@@ -1,5 +1,5 @@
 # Koşu v3 — denge ve sayılar (Claude, 7 Aralık 2026)
-> **SUPERSEDED IN PART — 9–10 Ara.** Kademe/dalga/ekonomi sayıları: oyun testi kararı + 10 Ara düzeltmesi (`DECISIONS.md`, koşu v3 denge bölümleri). Güncel değerler `data/run_v3.json` içindedir (tier.hp_growth 1.35, tier.count_growth 1.1, wave.hp_growth_in_map 1.14, economy.kill_mana 5, wave_clear 45 + 10 × dalga); bu dosyadaki tablolar güncellendi ama gelecekte elle kopyalanmayıp JSON'a işaret edilir. Boss haritası 2 kamplıdır (ön kamp + kale; `data/run_v3.json` run.maps[].camps).
+> **SUPERSEDED IN PART — 9–14 Ara.** 13 Ara denge düzeltmesi (taban can ×3, bütçeler, dalga ödülü 14) `SEALS_V2.md` §2; 14 Ara İnanç ağacı bedelleri (TREE.md). **9–10 Ara:** Kademe/dalga/ekonomi sayıları: oyun testi kararı + 10 Ara düzeltmesi (`DECISIONS.md`, koşu v3 denge bölümleri). Güncel değerler `data/run_v3.json` içindedir (tier.hp_growth 1.35, tier.count_growth 1.1, wave.hp_growth_in_map 1.14, economy.kill_mana 5, wave_clear 45 + 10 × dalga); bu dosyadaki tablolar güncellendi ama gelecekte elle kopyalanmayıp JSON'a işaret edilir. Boss haritası 2 kamplıdır (ön kamp + kale; `data/run_v3.json` run.maps[].camps).
 > Current rule: numbers live in `data/run_v3.json`. This file is kept as history; do not implement from superseded tables.
 
 Ana plan: `docs/design/RUN_V3_MASTER_PLAN.md`.
@@ -93,7 +93,7 @@ Kademe = biyom tabanı (B1: 1, B2: 3, B3: 5) + harita içi (+0 normal, +1 boss) 
 | Hız | Değişmez | Okunurluk: hızlı tür hep aynı hızda görünür |
 | Düşman sayısı | `data/run_v3.json` tier.count_growth = 1.1 | Kalabalık yavaş artar; zorluğu daha çok can taşır (eski ×1,06 değiştirildi) |
 
-Harita içi can büyümesi dalga başına: `data/run_v3.json` wave.hp_growth_in_map = 1.14 (eski ×1,10 değiştirildi).
+Harita içi can büyümesi dalga başına: `data/run_v3.json` wave.hp_growth_in_map = 1.16 (13 Ara, SEALS_V2 §2; önce 1,14, ilk taslak ×1,10).
 
 ---
 
@@ -229,9 +229,9 @@ Her seviye 1 mekanik hakkı verir. İki koşu arasında en çok 1 yeni mekanik a
 
 | Düğüm | Bedel |
 |---|---|
-| Küçük, dereceli (K43) | Derece başına 25 / 35 / 45 / 55 / 65 (5 derece = 225) |
-| Önemli | 150 |
-| Anahtar | 250 |
+| Küçük, dereceli (K43) | Derece başına 30 / 45 / 60 / 80 / 100 (5 derece = 315; 14 Ara, önce 25…65) |
+| Önemli | 400 (14 Ara, önce 150) |
+| Anahtar | 1200 (14 Ara, kullanıcı: "çok daha pahalı olmalı"; önce 250) |
 | Mekanik | 300 + 1 hak |
 
 Ağacın tamamı ≈ 26.000 İnanç, ≈ 40–50 koşu. Bir build'in ana kolu ≈ 1700 İnanç, ≈ 4–6 koşu. İlk dereceler
@@ -255,10 +255,10 @@ Kullanıcı test ederken yalnız bu anahtarlar değişir. Hepsi `data/run_v3.jso
 | `tier.hp_growth` (1,40) | Kademe başına düşman canı |
 | `tier.armor_add` (0,02) | Kademe başına zırh |
 | `tier.count_growth` (1,06) | Kademe başına düşman sayısı |
-| `tier.money_growth` (0,15) | Kademe başına mana ölçeği |
-| `wave.hp_growth_in_map` (1,10) | Harita içinde dalga başına can |
+| `tier.money_growth` (0,18) | Kademe başına mana ölçeği |
+| `wave.hp_growth_in_map` (1,16) | Harita içinde dalga başına can |
 | `wave.budgets.normal` / `wave.budgets.boss` | Dalga bütçeleri |
-| `wave.enemy_hp_scale` (0,8) | Düşman başına can ölçeği |
+| `wave.enemy_hp_scale` (2,4; 13 Ara SEALS_V2 §2) | Düşman başına can ölçeği |
 | `economy.start` | Koşu başı mana ve taş |
 | `economy.kill_mana` | Öldürme manası |
 | `economy.wave_clear` | Dalga temizleme (taban, dalga başı) |

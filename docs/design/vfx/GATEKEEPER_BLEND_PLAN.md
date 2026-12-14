@@ -1,4 +1,6 @@
 # VFX blend with Gatekeeper assets (Claude plan, 2026-12-03)
+> **SUPERSEDED — 13 Aralık 2026: VFX V4** (`docs/design/vfx/VFX_V4.md`, Astra). Bu belgedeki sprite/flipbook, paket (Binbun, Vefects, Gatekeeper), `vfx_styles_v1`, packfx ve uber parçacık hattı oyundan kaldırıldı; yalnız tarih için duruyor.
+
 > **SUPERSEDED IN PART:** Executed via `VFX_V3_3D.md` (phases 1–3 below are the plan that was carried out; see the VFX phase reports). The C2 per-ability pass was rejected as 2D-in-3D; Fire was approved (DECISIONS, Gatekeeper rebuild section). Keep as the licence/asset-boundary record.
 
 User (2026-12-03): a friend allowed us to use the VFX of his game Gatekeeper (`~/Downloads/Gatekeeper.Oyunindir vip/

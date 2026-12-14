@@ -1,5 +1,9 @@
 # Merchants v4 — design (Claude, 9 Dec 2026)
 
+> **Updated 13 Dec 2026 (user playtest).** Every merchant restocks on each map; a merchant type the faith tree has not
+> opened never appears (the tower merchant too: it needs `MERCHANT_ROOT`); a merchant with nothing to sell is not shown;
+> base `resident_capacity` is 0 (§2). The "Closed Bazaar" seal is gone (SEALS_V2: "Expensive Bazaar", prices ×1.6).
+
 The user's request, 9 Dec 2026, summarised (their words are logged in TODO.md, P4 "merchant system v4"):
 - The castle merchant starts with 4 towers and 8 runes. Other merchants sell the other unlocked towers and runes.
 - A merchant you meet can be used for one-time buys, or added to the castle so it stays. The skill tree sets how many
@@ -59,8 +63,9 @@ This replaces `docs/design/RUN_V3_MASTER_PLAN.md` §6 where they disagree. Every
   - restocks at every map start;
   - sells at ×1.0;
   - activates its event pool (§3).
-  - The castle holds `resident_capacity` residents: 1 base plus the tree. At capacity, "add" asks which resident to
-    replace (the same replace flow as today's stall).
+  - The castle holds `resident_capacity` residents: **0 base** plus the tree (`MERCH_K1/K4/K6`). Changed 13 Dec 2026
+    (user playtest: "add to castle only after the skill tree opens a place, and only if there is room"): with no room
+    the "Add to castle" button is hidden, when full it is disabled; there is no replace prompt any more.
 
 | Profession (id) | Name TR / EN | Instance traits | What it sells (each map for a resident, once for a visitor) |
 |---|---|---|---|
