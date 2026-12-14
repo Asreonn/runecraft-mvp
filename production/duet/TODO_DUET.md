@@ -9,34 +9,39 @@ derece şeritleri, yapı render'ları, ikonlar…) ayrıca açık: [`DUET_REQUES
 
 ## Paneller
 
-- [ ] **"Bir kamp düştü" eser seçim paneli** baştan tasarlanacak. Kartların altındaki boncuk/nokta sırası (◆◆◆◆)
+- [x] **"Bir kamp düştü" eser seçim paneli** baştan tasarlanacak. Kartların altındaki boncuk/nokta sırası (◆◆◆◆)
   kötü duruyor; yerine yeni bir derece/nadirlik işareti ya da hiç işaret yok. Kaynak: `ui/relic_reward.gd`,
   `ui/structure_decision.gd` `_relic_card`.
-- [ ] **Yükleme ekranı** yeniden tasarlanacak (arka plan, başlık, ilerleme göstergesi). Ekran önceden render
+- [~] **Yükleme ekranı** yeniden tasarlanacak (arka plan, başlık, ilerleme göstergesi). Ekran önceden render
   edilmiş bir video döngüsü olarak oynatılacak; Duet sahneyi/görseli verir, Claude videoyu çekip donmayı çözer.
-- [ ] **Kale mektubu ikonları:** her mektup kaynağı için ayrı ikon (nereden geldiğine göre). Renk dili mektubun
+- [x] **Kale mektubu ikonları:** her mektup kaynağı için ayrı ikon (nereden geldiğine göre). Renk dili mektubun
   riskli mi sıradan mı olduğunu göstersin. Liste satırı boyutunda (HUD sol üst, `Kale mektubu` satırı).
-- [ ] **Üst bar: sonraki dalga düşmanları.** Her düşman türü için küçük ikon (mevcut 164 portreden küçültülmüş
+- [x] **Üst bar: sonraki dalga düşmanları.** Her düşman türü için küçük ikon (mevcut 164 portreden küçültülmüş
   olabilir) ve sağ alt köşede sayı rozeti ("5" gibi) için rozet plakası.
 - [ ] **37 yeni rün eseri ikonu** (`artifact.<id küçük harf>`, mevcut eser ikonlarıyla aynı boyut ve dil). Şimdilik aynı rünün
   mevcut ikonunu kullanıyorlar (`data/artifacts_v3.json` `new`): `V3_GLACIER_EDGE`, `V3_TIDE_CALLER`, `V3_DEEP_CURRENT`, `V3_SPRING_RAIN`, `V3_GRANITE_FIST`, `V3_QUARRY`, `V3_SLINGSTONE`, `V3_SHATTERED_ARMOR`, `V3_SUNSTONE`, `V3_LONG_RAY`, `V3_GLARE`, `V3_DAWN_PRAYER`, `V3_OPEN_VEIN`, `V3_BLOOD_PACT`, `V3_HEAVY_STAR`, `V3_CRATER`, `V3_FAR_SKY`, `V3_EMBER_FALL`, `V3_MAGMA_HEART`, `V3_WIDE_CALDERA`, `V3_RESTLESS_PEAK`, `V3_SCORCH`, `V3_BEDROCK`, `V3_QUAKE_LINE`, `V3_TIRELESS`, `V3_STINGER`, `V3_SWARM_SKY`, `V3_BUSY_HIVE`, `V3_CRYSTAL_LENS`, `V3_DEEP_MARK`, `V3_LONG_HARVEST`, `V3_MANA_SPRING`, `V3_WIDE_SIGHT`, `V3_GALE`, `V3_HIGH_WIND`, `V3_EYE_OF_STORM`, `V3_TAILWIND`.
-- [ ] **İnanç ağacı baştan çizilecek.** Projede Duet'in yeni ağaç tasarımı bulunmuyor (oyunda eski
+- [x] **İnanç ağacı baştan çizilecek.** Projede Duet'in yeni ağaç tasarımı bulunmuyor (oyunda eski
   `ui/faith_tree_view.gd` görünümü); düğümler, kenarlar, rütbe işaretleri ve arka plan yeniden tasarlanacak.
-- [ ] **İnanç ağacına "Koşuyu bitir" düğmesi** görseli.
+- [x] **İnanç ağacına "Koşuyu bitir" düğmesi** görseli.
+
+- [ ] **Zanaat masasının runik diski (istek 24'ün kendisi):** kullanıcı 13 Aralık: "runik çerçeve görünmüyor". Eski
+  `craft_circle.png` (600 px, kenarında rün harfleri, ortada altıgen yıldız) geri kondu ve çark yarıçapına küçültülüyor.
+  Aynı runik dili koruyan, çarkın gerçek çizim boyutunda (yarıçap ≈ 128 px) fabrika parçası gerekiyor; `hudv3.altar`
+  sade halka, rün harfi yok.
 
 ## Dünya
 
-- [ ] **Bütün yollar** yeniden tasarlanacak (yalnız karlı biyom değil; yol kenarlarında parlak sarı/mavi çizgiler
+- [x] **Bütün yollar** yeniden tasarlanacak (yalnız karlı biyom değil; yol kenarlarında parlak sarı/mavi çizgiler
   görünüyor, Claude ışık hatasını ayrıca inceliyor). Nehir, lav ve buz yolları akış efektine uygun olmalı (Claude
   gölgelendiriciyle akıtıyor).
-- [ ] **Düşman kampı zemini:** kamp yapılarının tek tek altlıkları kalkacak. Kampın tamamının altına, bütün kamp
+- [x] **Düşman kampı zemini:** kamp yapılarının tek tek altlıkları kalkacak. Kampın tamamının altına, bütün kamp
   bölgesini belli eden ayrı bir zemin karosu seti (kenar, köşe, iç).
-- [ ] **Düşman yolu göstergesi** ve **hangi kamptan çıkacağı ikonları** Duet tarafından henüz yeniden
+- [x] **Düşman yolu göstergesi** ve **hangi kamptan çıkacağı ikonları** Duet tarafından henüz yeniden
   tasarlanmadı: yol işaretleri ve kamp çıkış ikonları gösterge varlığı olarak teslim edilecek.
 
 ## Metinler (kullanıcı 13 Aralık: "oyundaki tüm açıklamalar Duet'in tek dosyada düzenleyebileceği şekilde elden geçsin")
 
-- [ ] **Metin kitabı:** `production/text/RUNECRAFT_TEXTS.json` — oyundaki 3.791 metnin hepsi tek dosyada (rünler ve yetenekler,
+- [x] **Metin kitabı:** `production/text/RUNECRAFT_TEXTS.json` — oyundaki 3.791 metnin hepsi tek dosyada (rünler ve yetenekler,
   mekanikler ve durumlar, inanç ağacı, eserler, düşmanlar, kuleler, tüccarlar, yapılar, kale mektupları, mühürler, tanıtımlar,
   arayüz). Kurallar `production/text/README.md`: yalnız `tr` / `en` değişir; `keep` listesindeki `{yer tutucu}` ve
   `[bbcode]` aynen kalır; `max` karakteri aşılmaz; kimlik eklenmez, silinmez. Amaç: anlaşılır, kısa, oyun terimleri her
@@ -47,3 +52,31 @@ derece şeritleri, yapı render'ları, ikonlar…) ayrıca açık: [`DUET_REQUES
 
 - Kaledeki kafatası ikonu ile eski ikon üst üste biniyor; Claude eski ikonu kaldırır, gerekirse tek yeni ikon
   istenir.
+
+## Durum ve kalanlar (Claude, 14 Aralık 2026)
+
+Teslim edilip oyuna bağlananlar [x]. Kullanıcı 14 Aralık: "Duet'e verilecek, cilalanmamış bir şey kaldı mı?"
+
+**Açık kalan Duet işleri:**
+- [ ] **Zanaat masası runik diski** (istek 24): gerçek çizim boyutunda (yarıçap ≈128 px) fabrika parçası. Şimdi eski 600 px
+  `craft_circle` küçültülerek çiziliyor (1:1 kuralına aykırı): `ui/craft_table.gd`, `ui/graft_ring.gd`, `ui/rune_inspector_graph.gd`.
+- [ ] **37 yeni rün eseri ikonu** (yukarıdaki liste; hâlâ aynı rünün eski ikonunu kullanıyorlar).
+- [ ] **Yükleme ekranı videosu:** `production/duet/loading/loading_diorama.blend` var; 1920×1080 döngü (6–8 sn, kesintisiz
+  dönüş) render ayarları ve kamera hareketi Duet'ten, Claude `.ogv`'ye çevirip bağlar.
+- [ ] **Sonraki dalga sayı rozeti:** yerli plaka 22×16; 11 px rakam plakaya sıkı oturuyor. Rakam için 1–2 px daha yüksek
+  bir plaka (22×18) daha rahat okunur.
+
+**Hâlâ eski (Penpot dönemi) görsel kullanan yerler** — `ui/skin.gd` `UISkin.*` çağrıları; her biri fabrika parçasıyla değişmeli:
+- Meta menü ve koşu sonu panelleri: `hud8_meta_panel`, `hud8_resources`, `badge8` (`ui/meta_menu.gd`, `ui/run_end.gd`).
+- Rün ağacı (koşu içi yükseltme ağacı): `node_*`, `tree_ring`, `groove_lit`, `badge_dark`, `vfx_spark`, `rune/slot__inventory__empty`
+  (`ui/rune_tree.gd`).
+- Boş/kilitli yuvalar: `rune/slot__armory__empty`, `rune/slot__locked`, `icon_lock` (`ui/slot.gd`, `ui/rune_icon.gd`,
+  `ui/craft_graph_draw.gd`) — kule yuvası artık sekizgen; cephanelik boş/kilitli hâli de aynı sekizgen dile gelmeli.
+- Yapı kararı ekranı: `structure_*` yapı resimleri, `rune/pack__die__idle` (zar), `rune/meta__emblem`,
+  `rune/resource__icon__relic` (`ui/structure_decision.gd`, `ui/meta_trees_view.gd`).
+- Kamp incelemesi: `enemy_*` portreleri ve `icon_enemy` (`ui/camp_inspector.gd`).
+- Aşı halkası yetenek ikonları `icon_ab_*` (`ui/graft_ring.gd`), kule kartı sınıf ikonları `icon_cl_*` (`ui/hud_tower_card.gd`),
+  kule detayı `icon_tower` (`ui/tower_details.gd`), HUD küçük ikonları `icon_*` (`ui/hud_widgets.gd`), tüccar mana ikonu
+  `rune/resource__icon__mana` (`ui/merchant_panel.gd`).
+- HUD rün çipi `chip_rune` (`ui/hud.gd`) ve HUD/cephe parıltıları `vfx_glow`, `vfx8_spark` (`ui/hud.gd`,
+  `scripts/world/front_markers.gd`).
