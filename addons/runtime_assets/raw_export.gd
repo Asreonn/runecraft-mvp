@@ -4,7 +4,7 @@ extends EditorExportPlugin
 ## preserving their res:// names; source assets and import metadata stay out.
 
 const ROOTS: Dictionary = {
-	"res://assets": ["png", "glb", "json"],
+	"res://assets": ["png", "glb", "json", "ogg", "ogv"],
 	"res://fonts": ["ttf", "otf", "txt"],
 }
 
