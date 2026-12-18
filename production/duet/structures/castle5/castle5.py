@@ -123,5 +123,41 @@ for i, h in enumerate([1, 2, 3, 4, 4, 4, 3, 3, 2, 2, 1]):
     z = 50 + i
     g.box(28 - h, 28 - h, z, 28 + h, 28 + h, z + 1, "crystal_cyan")
 
+# ---- low crenellated rim on the lower step (user 18 Dec: the base read as a bare sand slab) --------
+# 2 voxels of wall on the outer band, a merlon on every other pair; the front steps stay open.
+g.ring(0, 0, 2, 56, 56, 4, "cream_dark", t=1)
+for k in range(0, 56, 4):
+    for x0, y0 in ((k, 0), (k, 55), (0, k), (55, k)):
+        g.box(x0, y0, 4, x0 + (2 if y0 in (0, 55) else 1), y0 + (1 if y0 in (0, 55) else 2), 5, "cream_dark")
+g.box(22, 0, 2, 34, 1, 5, None)
+g.box(24, 0, 2, 32, 2, 3, "cream_c")
+g.box(24, 0, 0, 32, 1, 2, "cream_c")
+
+# ---- base stone per biome (user 18 Dec: the same sand base stood out on snow and ash) ----------------
+# castle5.glb keeps the meadow cream; castle5_<biome>.glb repaint only the base and rim (z < 5).
+BASE = {
+    "mountain": ("9A988F", "8C8A82", "B2B0A8"),
+    "glacier": ("A6B6C6", "98A8B9", "C0CDD9"),
+    "canyon": ("BE8C5E", "B07F53", "D4A479"),
+    "volcanic": ("56525B", "4B4850", "6E6A73"),
+}
+NO_RENDER = os.environ.get("DUET_NO_RENDER") == "1"
 body = V.grid_to_object(g, "castle5")
-V.finish("castle5", [body], HERE)
+V.finish("castle5", [body], HERE, render=not NO_RENDER)
+import numpy as np
+v0 = g.v.copy()
+src = {n: g.mid(n) for n in ("cream_dark", "cream_b", "cream_c")}
+for biome, (base, base_b, step) in BASE.items():
+    V.reset_scene()
+    names = {"cream_dark": f"plinth_{biome}", "cream_b": f"plinth_b_{biome}", "cream_c": f"plinth_step_{biome}"}
+    V.PALETTE[names["cream_dark"]] = (base, 0)
+    V.PALETTE[names["cream_b"]] = (base_b, 0)
+    V.PALETTE[names["cream_c"]] = (step, 0)
+    g.v = v0.copy()
+    low = np.zeros(g.v.shape, bool)
+    low[:, :, :5] = True
+    for old, new in names.items():
+        mask = (v0 == src[old]) & (low | (old == "cream_dark"))
+        g.v[mask] = g.mid(new)
+    body = V.grid_to_object(g, f"castle5_{biome}")
+    V.finish(f"castle5_{biome}", [body], HERE, render=not NO_RENDER)

@@ -11,6 +11,8 @@ import tilegen as TG
 import decolib as D
 
 TG.add_palette({
+    # ground patches only 30 % of the old tone step: no repeating blobs at map zoom (user 18 Dec)
+    "md_patch": ("7FC553", 0), "md_patch_2": ("7AC04F", 0),
     "md_grass": ("7CC351", 0), "md_grass_2": ("74BA4B", 0), "md_grass_3": ("86CB59", 0),
     "md_soil": ("9C6C42", 0), "md_soil_2": ("8A5D38", 0), "md_rock": ("6F6A62", 0),
     "md_dirt": ("D9B57E", 0), "md_dirt_2": ("CCA66E", 0), "md_dirt_3": ("E2C290", 0),
@@ -46,7 +48,7 @@ TG.add_palette({
 
 S = {
     "top": ["md_grass"],
-    "cozy": {"tone2": "md_grass_3", "tone3": "md_grass_2"},
+    "cozy": {"tone2": "md_patch", "tone3": "md_patch_2"},
     "soil": ["md_soil", "md_soil_2"], "bottom": "md_soil_2",
     "path": ["md_dirt", "md_dirt_2", "md_dirt_3"],
     "pave": ["md_cobble", "md_cobble_2", "md_cobble_3", "md_cobble_4"],

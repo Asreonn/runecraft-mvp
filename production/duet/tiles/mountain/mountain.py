@@ -7,11 +7,13 @@ import tilegen as TG
 import decolib as D
 
 TG.add_palette({
-    "mt_grass": ("84AD62", 0), "mt_grass_2": ("7AA35A", 0), "mt_grass_3": ("8FB86C", 0),
+    # ground patches only 30 % of the old tone step: no repeating blobs at map zoom (user 18 Dec)
+    "mt_patch": ("8E9688", 0), "mt_patch_2": ("8A9284", 0),
+    "mt_grass": ("8C9486", 0), "mt_grass_2": ("858D7F", 0), "mt_grass_3": ("939B8D", 0),
     "mt_soil": ("8A6A4C", 0), "mt_soil_2": ("7A5D42", 0),
     # side of a raised tile: hanging grass, earth bands darkening downwards, roots, warm stones (14 Dec)
-    "mt_fringe": ("76A055", 0), "mt_earth": ("8E6E50", 0), "mt_earth_2": ("7C5F44", 0),
-    "mt_earth_3": ("664D37", 0), "mt_foot": ("574130", 0), "mt_root": ("B49470", 0),
+    "mt_fringe": ("7F8A76", 0), "mt_earth": ("857F77", 0), "mt_earth_2": ("726D66", 0),
+    "mt_earth_3": ("605B56", 0), "mt_foot": ("4F4B47", 0), "mt_root": ("9A9080", 0),
     "mt_stone": ("A8987F", 0), "mt_stone_2": ("8F8069", 0),
     "mt_gravel": ("A9A6A0", 0), "mt_gravel_2": ("9C9993", 0), "mt_gravel_3": ("B4B1AB", 0),
     "mt_flag": ("B9B7B2", 0), "mt_flag_2": ("ADABA6", 0), "mt_flag_3": ("C5C3BE", 0),
@@ -34,7 +36,7 @@ TG.add_palette({
 
 S = {
     "top": ["mt_grass"],
-    "cozy": {"tone2": "mt_grass_3", "tone3": "mt_grass_2"},
+    "cozy": {"tone2": "mt_patch", "tone3": "mt_patch_2"},
     "soil": ["mt_soil", "mt_soil_2"], "bottom": "mt_soil_2",
     "path": ["mt_gravel", "mt_gravel_2", "mt_gravel_3"],
     "pave": ["mt_flag", "mt_flag_2", "mt_flag_3", "mt_flag_4"],
