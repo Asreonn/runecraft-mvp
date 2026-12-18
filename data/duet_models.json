@@ -966,13 +966,13 @@
     "turn": -1
   },
   "props/v2/castle5_canyon.glb": {
-    "file": "props/duet/structures/castle5.glb",
+    "file": "props/duet/structures/castle5_canyon.glb",
     "mode": "structure",
     "scale": 0.91429,
     "turn": -1
   },
   "props/v2/castle5_glacier.glb": {
-    "file": "props/duet/structures/castle5.glb",
+    "file": "props/duet/structures/castle5_glacier.glb",
     "mode": "structure",
     "scale": 0.91429,
     "turn": -1
@@ -1008,7 +1008,7 @@
     "turn": -1
   },
   "props/v2/castle5_mountain.glb": {
-    "file": "props/duet/structures/castle5.glb",
+    "file": "props/duet/structures/castle5_mountain.glb",
     "mode": "structure",
     "scale": 0.91429,
     "turn": -1
@@ -1026,7 +1026,7 @@
     "turn": -1
   },
   "props/v2/castle5_volcanic.glb": {
-    "file": "props/duet/structures/castle5.glb",
+    "file": "props/duet/structures/castle5_volcanic.glb",
     "mode": "structure",
     "scale": 0.91429,
     "turn": -1

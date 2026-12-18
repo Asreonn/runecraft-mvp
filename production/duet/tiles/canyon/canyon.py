@@ -7,6 +7,8 @@ import tilegen as TG
 import decolib as D
 
 TG.add_palette({
+    # ground patches only 30 % of the old tone step: no repeating blobs at map zoom (user 18 Dec)
+    "cn_patch": ("EAAC66", 0), "cn_patch_2": ("E5A45E", 0),
     "cn_sand": ("E8A862", 0), "cn_sand_2": ("DE9C56", 0), "cn_sand_3": ("F0B470", 0),
     # side of a raised tile: hanging sand, sandstone bands darkening downwards, pale stones (14 Dec)
     "cn_fringe": ("D8944E", 0), "cn_earth": ("E39A5E", 0), "cn_earth_2": ("D4834F", 0),
@@ -34,7 +36,7 @@ TG.add_palette({
 
 S = {
     "top": ["cn_sand"],
-    "cozy": {"tone2": "cn_sand_3", "tone3": "cn_sand_2"},
+    "cozy": {"tone2": "cn_patch", "tone3": "cn_patch_2"},
     "soil": ["cn_soil", "cn_soil_2"], "bottom": "cn_rock",
     "path": ["cn_pack", "cn_pack_2", "cn_pack_3"],
     "pave": ["cn_stone", "cn_stone_2", "cn_stone_3", "cn_stone_4"],

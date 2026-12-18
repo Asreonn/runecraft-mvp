@@ -7,10 +7,12 @@ import tilegen as TG
 import decolib as D
 
 TG.add_palette({
-    "vc_ash": ("625852", 0), "vc_ash_2": ("5A524C", 0), "vc_ash_3": ("69605A", 0),
+    # ground patches only 30 % of the old tone step: no repeating blobs at map zoom (user 18 Dec)
+    "vc_patch": ("4E4C52", 0), "vc_patch_2": ("4A484E", 0),
+    "vc_ash": ("4C4A50", 0), "vc_ash_2": ("46444A", 0), "vc_ash_3": ("525056", 0),
     # side of a raised tile: hanging ash, warm basalt darkening downwards, cinder stones (14 Dec)
-    "vc_fringe": ("564E48", 0), "vc_earth": ("4A403A", 0), "vc_earth_2": ("3F3631", 0),
-    "vc_earth_3": ("342C28", 0), "vc_foot": ("2C2522", 0),
+    "vc_fringe": ("434148", 0), "vc_earth": ("38343A", 0), "vc_earth_2": ("2E2B30", 0),
+    "vc_earth_3": ("262327", 0), "vc_foot": ("1E1B1F", 0),
     "vc_stone": ("7A4A36", 0), "vc_stone_2": ("6A4030", 0),
     "vc_basalt": ("2E2C30", 0), "vc_soil": ("4A3C38", 0), "vc_soil_2": ("40342F", 0),
     "vc_rock": ("2A2626", 0),
@@ -31,7 +33,7 @@ TG.add_palette({
 
 S = {
     "top": ["vc_ash"],
-    "cozy": {"tone2": "vc_ash_3", "tone3": "vc_ash_2"},
+    "cozy": {"tone2": "vc_patch", "tone3": "vc_patch_2"},
     "soil": ["vc_soil", "vc_soil_2"], "bottom": "vc_rock",
     "path": ["vc_cinder", "vc_cinder_2", "vc_cinder_3"],
     "pave": ["vc_cin", "vc_cin_2", "vc_cin_3", "vc_cin_4"],

@@ -7,11 +7,13 @@ import tilegen as TG
 import decolib as D
 
 TG.add_palette({
+    # ground patches only 30 % of the old tone step: no repeating blobs at map zoom (user 18 Dec)
+    "gl_patch": ("F0F6FB", 0), "gl_patch_2": ("EAF1F8", 0),
     "gl_snow": ("EEF4FA", 0), "gl_snow_2": ("E2EBF5", 0), "gl_snow_3": ("F6F9FC", 0),
     "gl_soil": ("B9D3E6", 0), "gl_soil_2": ("ADC9DE", 0), "gl_rock": ("9EC4DC", 0),
     # side of a raised tile: hanging snow, packed snow and ice darkening downwards, warm stones (14 Dec)
-    "gl_fringe": ("E2EBF5", 0), "gl_earth": ("DCE8F2", 0), "gl_earth_2": ("C9DCEA", 0),
-    "gl_earth_3": ("B7CDE0", 0), "gl_foot": ("9EC4DC", 0),
+    "gl_fringe": ("E2EBF5", 0), "gl_earth": ("9AB0C6", 0), "gl_earth_2": ("8299B3", 0),
+    "gl_earth_3": ("6E86A2", 0), "gl_foot": ("5B7390", 0),
     "gl_stone": ("9A8F86", 0), "gl_stone_2": ("857A72", 0),
     "gl_slush": ("C6D3E0", 0), "gl_slush_2": ("B8C7D6", 0), "gl_slush_3": ("D2DDE8", 0),
     "gl_trod": ("D4DEE8", 0), "gl_trod_2": ("C8D4E0", 0), "gl_trod_3": ("DEE6EE", 0),
@@ -32,7 +34,7 @@ TG.add_palette({
 
 S = {
     "top": ["gl_snow"],
-    "cozy": {"tone2": "gl_snow_3", "tone3": "gl_snow_2"},
+    "cozy": {"tone2": "gl_patch", "tone3": "gl_patch_2"},
     "soil": ["gl_soil", "gl_soil_2"], "bottom": "gl_rock",
     "path": ["gl_slush", "gl_slush_2", "gl_slush_3"],
     "pave": ["gl_trod", "gl_trod_2", "gl_trod_3", "gl_trod_4"],
