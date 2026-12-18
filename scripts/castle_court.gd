@@ -19,6 +19,8 @@ const WB := preload("res://scripts/world_builder.gd")
 const FT := preload("res://scripts/meta/faith_tree.gd")
 const T := preload("res://ui/i18n.gd")
 const RunV3 := preload("res://scripts/run_v3.gd")
+const SealLooks := preload("res://scripts/seal_looks.gd")
+const Duet := preload("res://scripts/duet_models.gd")
 
 ## Letter groups that build a castle wing (faith tree node -> castle5 model, model front = −X); index = flank (+s, −s).
 const ANNEXES := [
@@ -183,6 +185,11 @@ func arrive(animate: bool) -> void:
 		# counter (−X front) faces the road
 		var n := _piece("castle5_booth_%s" % str(BOOTH.get(str(m.get("type", "")), "smith")), cell, _wpos(a, b), _yaw_front(-_s * signi(b)))
 		n.name = "Booth_" + str(m.id)
+		var rich_rel := "props/v2/castle5_booth_rich_ov_%s.glb" % str(BOOTH.get(str(m.get("type", "")), "smith"))
+		if SealLooks.has(game, "bazaar_expensive") and not Duet.binding(rich_rel).is_empty():
+			var ov := GLB.instance(rich_rel)                # display only: coins, price board, guard
+			ov.name = "SealRich"
+			n.add_child(ov)
 		caravans[str(m.id)] = n
 		names.append(T.t(str(m.get("name_key", "merchant_traveling"))))
 		if animate:

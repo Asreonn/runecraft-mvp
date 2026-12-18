@@ -803,6 +803,12 @@
     "scale": 0.896,
     "turn": 1
   },
+  "props/v2/camp4_armor_rack.glb": {
+    "file": "props/duet/structures/camp_armor_rack.glb",
+    "mode": "structure",
+    "scale": 0.58667,
+    "turn": 1
+  },
   "props/v2/camp4_banner.glb": {
     "file": "props/duet/structures/camp_banner.glb",
     "mode": "structure",
@@ -821,14 +827,32 @@
     "scale": 0.36,
     "turn": 1
   },
+  "props/v2/camp4_barricade_broken.glb": {
+    "file": "props/duet/structures/camp_barricade_broken.glb",
+    "mode": "structure",
+    "scale": 0.36,
+    "turn": 0
+  },
   "props/v2/camp4_cage.glb": {
     "file": "props/duet/structures/camp_cage.glb",
     "mode": "structure",
     "scale": 0.32,
     "turn": 1
   },
+  "props/v2/camp4_champion_totem.glb": {
+    "file": "props/duet/structures/camp_champion_totem.glb",
+    "mode": "structure",
+    "scale": 0.416,
+    "turn": 1
+  },
   "props/v2/camp4_command_tent.glb": {
     "file": "props/duet/structures/camp_command_tent.glb",
+    "mode": "structure",
+    "scale": 0.29333,
+    "turn": 1
+  },
+  "props/v2/camp4_command_tent_grand.glb": {
+    "file": "props/duet/structures/camp_command_tent_grand.glb",
     "mode": "structure",
     "scale": 0.29333,
     "turn": 1
@@ -863,10 +887,94 @@
     "scale": 0.32,
     "turn": 1
   },
+  "props/v2/camp4_gate_ov_champion_a.glb": {
+    "file": "props/duet/structures/camp_gate_ov_champion_a.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_ov_champion_b.glb": {
+    "file": "props/duet/structures/camp_gate_ov_champion_b.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_ov_champion_c.glb": {
+    "file": "props/duet/structures/camp_gate_ov_champion_c.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_ov_hp30_a.glb": {
+    "file": "props/duet/structures/camp_gate_ov_hp30_a.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_ov_hp30_b.glb": {
+    "file": "props/duet/structures/camp_gate_ov_hp30_b.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_ov_hp30_c.glb": {
+    "file": "props/duet/structures/camp_gate_ov_hp30_c.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_ov_night_a.glb": {
+    "file": "props/duet/structures/camp_gate_ov_night_a.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_ov_night_b.glb": {
+    "file": "props/duet/structures/camp_gate_ov_night_b.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_ov_night_c.glb": {
+    "file": "props/duet/structures/camp_gate_ov_night_c.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_ov_shield_a.glb": {
+    "file": "props/duet/structures/camp_gate_ov_shield_a.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_ov_shield_b.glb": {
+    "file": "props/duet/structures/camp_gate_ov_shield_b.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_gate_ov_shield_c.glb": {
+    "file": "props/duet/structures/camp_gate_ov_shield_c.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 1
+  },
+  "props/v2/camp4_pavise_row.glb": {
+    "file": "props/duet/structures/camp_pavise_row.glb",
+    "mode": "structure",
+    "scale": 0.36,
+    "turn": 1
+  },
   "props/v2/camp4_rack.glb": {
     "file": "props/duet/structures/camp_rack.glb",
     "mode": "structure",
     "scale": 0.58667,
+    "turn": 1
+  },
+  "props/v2/camp4_shield_pile.glb": {
+    "file": "props/duet/structures/camp_shield_pile.glb",
+    "mode": "structure",
+    "scale": 0.48,
     "turn": 1
   },
   "props/v2/camp4_siege.glb": {
@@ -929,6 +1037,12 @@
     "scale": 0.48,
     "turn": 1
   },
+  "props/v2/camp4_war_banner.glb": {
+    "file": "props/duet/structures/camp_war_banner.glb",
+    "mode": "structure",
+    "scale": 0.28,
+    "turn": 1
+  },
   "props/v2/caravan3.glb": {
     "file": "props/duet/structures/caravan3.glb",
     "mode": "structure",
@@ -953,6 +1067,30 @@
     "scale": 0.64,
     "turn": -1
   },
+  "props/v2/castle5_booth_rich_ov_keeper.glb": {
+    "file": "props/duet/structures/castle5_booth_rich_ov_keeper.glb",
+    "mode": "structure",
+    "scale": 0.64,
+    "turn": -1
+  },
+  "props/v2/castle5_booth_rich_ov_packer.glb": {
+    "file": "props/duet/structures/castle5_booth_rich_ov_packer.glb",
+    "mode": "structure",
+    "scale": 0.64,
+    "turn": -1
+  },
+  "props/v2/castle5_booth_rich_ov_runesmith.glb": {
+    "file": "props/duet/structures/castle5_booth_rich_ov_runesmith.glb",
+    "mode": "structure",
+    "scale": 0.64,
+    "turn": -1
+  },
+  "props/v2/castle5_booth_rich_ov_smith.glb": {
+    "file": "props/duet/structures/castle5_booth_rich_ov_smith.glb",
+    "mode": "structure",
+    "scale": 0.64,
+    "turn": -1
+  },
   "props/v2/castle5_booth_runesmith.glb": {
     "file": "props/duet/structures/castle5_booth_runesmith.glb",
     "mode": "structure",
@@ -965,8 +1103,56 @@
     "scale": 0.64,
     "turn": -1
   },
+  "props/v2/castle5_breach_gate.glb": {
+    "file": "props/duet/structures/castle5_breach_gate.glb",
+    "mode": "structure",
+    "scale": 0.64,
+    "turn": 0
+  },
   "props/v2/castle5_canyon.glb": {
     "file": "props/duet/structures/castle5_canyon.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/castle5_damaged.glb": {
+    "file": "props/duet/structures/castle5_damaged.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/castle5_damaged_canyon.glb": {
+    "file": "props/duet/structures/castle5_damaged_canyon.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/castle5_damaged_glacier.glb": {
+    "file": "props/duet/structures/castle5_damaged_glacier.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/castle5_damaged_meadow.glb": {
+    "file": "props/duet/structures/castle5_damaged.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/castle5_damaged_mountain.glb": {
+    "file": "props/duet/structures/castle5_damaged_mountain.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/castle5_damaged_night_lights.glb": {
+    "file": "props/duet/structures/castle5_damaged_night_lights.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
+  "props/v2/castle5_damaged_volcanic.glb": {
+    "file": "props/duet/structures/castle5_damaged_volcanic.glb",
     "mode": "structure",
     "scale": 0.91429,
     "turn": -1
@@ -1013,6 +1199,12 @@
     "scale": 0.91429,
     "turn": -1
   },
+  "props/v2/castle5_night_lights.glb": {
+    "file": "props/duet/structures/castle5_night_lights.glb",
+    "mode": "structure",
+    "scale": 0.91429,
+    "turn": -1
+  },
   "props/v2/castle5_path.glb": {
     "file": "props/duet/structures/castle5_path.glb",
     "mode": "structure",
@@ -1043,6 +1235,66 @@
     "scale": 0.96,
     "turn": 1
   },
+  "props/v2/seal_stone_bazaar_expensive.glb": {
+    "file": "props/duet/structures/seal_stone_bazaar_expensive.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/v2/seal_stone_castle15.glb": {
+    "file": "props/duet/structures/seal_stone_castle15.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/v2/seal_stone_double_champion.glb": {
+    "file": "props/duet/structures/seal_stone_double_champion.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/v2/seal_stone_fast_swarm.glb": {
+    "file": "props/duet/structures/seal_stone_fast_swarm.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/v2/seal_stone_hp30.glb": {
+    "file": "props/duet/structures/seal_stone_hp30.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/v2/seal_stone_night.glb": {
+    "file": "props/duet/structures/seal_stone_night.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/v2/seal_stone_no_terrain.glb": {
+    "file": "props/duet/structures/seal_stone_no_terrain.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/v2/seal_stone_shield_escort.glb": {
+    "file": "props/duet/structures/seal_stone_shield_escort.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/v2/seal_stone_two_entries.glb": {
+    "file": "props/duet/structures/seal_stone_two_entries.glb",
+    "mode": "structure",
+    "scale": 0.32,
+    "turn": 0
+  },
+  "props/v2/seal_trampled_ring.glb": {
+    "file": "props/duet/structures/seal_trampled_ring.glb",
+    "mode": "structure",
+    "scale": 0.48,
+    "turn": 0
+  },
   "props/v2/seraph_standard.glb": {
     "file": "props/duet/structures/seraph_standard.glb",
     "mode": "structure",
@@ -1057,6 +1309,12 @@
   },
   "props/v2/stall_castle.glb": {
     "file": "props/duet/structures/stall_castle.glb",
+    "mode": "structure",
+    "scale": 0.8,
+    "turn": 1
+  },
+  "props/v2/stall_castle_rich.glb": {
+    "file": "props/duet/structures/stall_castle_rich.glb",
     "mode": "structure",
     "scale": 0.8,
     "turn": 1
@@ -1081,6 +1339,48 @@
   },
   "props/v2/stall_relic_dealer.glb": {
     "file": "props/duet/structures/stall_relic_dealer.glb",
+    "mode": "structure",
+    "scale": 0.84364,
+    "turn": 1
+  },
+  "props/v2/stall_rich_ov_blacksmith.glb": {
+    "file": "props/duet/structures/stall_rich_ov_blacksmith.glb",
+    "mode": "structure",
+    "scale": 0.8,
+    "turn": 1
+  },
+  "props/v2/stall_rich_ov_gambler.glb": {
+    "file": "props/duet/structures/stall_rich_ov_gambler.glb",
+    "mode": "structure",
+    "scale": 0.84364,
+    "turn": 1
+  },
+  "props/v2/stall_rich_ov_money_changer.glb": {
+    "file": "props/duet/structures/stall_rich_ov_money_changer.glb",
+    "mode": "structure",
+    "scale": 0.8,
+    "turn": 1
+  },
+  "props/v2/stall_rich_ov_priest.glb": {
+    "file": "props/duet/structures/stall_rich_ov_priest.glb",
+    "mode": "structure",
+    "scale": 0.8,
+    "turn": 1
+  },
+  "props/v2/stall_rich_ov_relic_dealer.glb": {
+    "file": "props/duet/structures/stall_rich_ov_relic_dealer.glb",
+    "mode": "structure",
+    "scale": 0.84364,
+    "turn": 1
+  },
+  "props/v2/stall_rich_ov_rune_trader.glb": {
+    "file": "props/duet/structures/stall_rich_ov_rune_trader.glb",
+    "mode": "structure",
+    "scale": 0.84364,
+    "turn": 1
+  },
+  "props/v2/stall_rich_ov_tower_architect.glb": {
+    "file": "props/duet/structures/stall_rich_ov_tower_architect.glb",
     "mode": "structure",
     "scale": 0.84364,
     "turn": 1

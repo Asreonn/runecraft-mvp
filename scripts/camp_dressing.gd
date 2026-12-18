@@ -8,6 +8,7 @@ extends RefCounted
 const Assets := preload("res://scripts/runtime_assets.gd")
 const GLB := preload("res://scripts/glb.gd")
 const VoxelSnap := preload("res://scripts/voxel_snap.gd")
+const SealLooks := preload("res://scripts/seal_looks.gd")
 const TILE := 2.0
 
 ## [cell offset (forward, side), prop, yaw: 0 = door faces the road, nudge along the road in tiles]
@@ -493,6 +494,8 @@ static func build(game, n: Node3D, s: float, cell: Vector2i, planning_index := -
 		_orient(gate, fwd, 0.0)
 		gate.position = game.cell_world(at) - n.position
 		VoxelSnap.node(gate)
+		SealLooks.dress_gate(game, gate, gate_rel)       # display only: the map's difficulty seals on the gate
+		SealLooks.dress_camp(game, n, gate.position)
 		for dy in range(-1, 2):                      # VN3: no decor canopy on or around the gate
 			for dx in range(-1, 2):
 				game.wb.clear_decor(at + Vector2i(dx, dy))
@@ -505,7 +508,7 @@ static func build(game, n: Node3D, s: float, cell: Vector2i, planning_index := -
 			continue
 		if n != null:
 			var rel := str(row[1])
-			var prop := GLB.instance(rel)
+			var prop := GLB.instance(SealLooks.camp_rel(game, rel))   # seal variant; meta keeps the base key (ruins)
 			prop.set_meta("rel", rel)
 			n.add_child(prop)
 			prop.set_meta("cell", c)            # hidden if an older save already has a tower here (enemy_camps._sync_props)

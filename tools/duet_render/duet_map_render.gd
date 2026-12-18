@@ -147,6 +147,8 @@ func _run() -> void:
 	if fc.x >= 0:
 		shots.append(["forest", g.cell_world(fc), 12.0])
 	var args := OS.get_cmdline_user_args()
+	if args.has("--seal-shots"):
+		shots = _seal_shots()
 	if args.has("--clip") or args.has("--clip-only"):
 		var at: Vector3 = g.cell_world(br) if br is Vector2i and br.x >= 0 else g.cell_world(route[route.size() / 3])
 		await _clip(at, 12.0)
@@ -167,6 +169,32 @@ func _run() -> void:
 		str(v3.get("biome", "legacy")), seed_value, int(g.seed_value), size, str(v3.get("kind", "legacy")),
 		str(v3.get("template", "")), str(not no_duet)])
 	quit(0)
+
+
+## Seal looks (scripts/seal_looks.gd, `--seals a,b --seal-shots`): castle court close and wide, every camp gate, the
+## merge cell of a two-entry boss map and the castle stall, all at the game camera.
+func _seal_shots() -> Array:
+	var out_shots := [
+		["seal_castle", g.cell_world(g.map.castle), 9.0],
+		["seal_court", g.cell_world(g.map.castle), 15.0],
+	]
+	var gates: Array = []
+	for n in root.find_children("*", "Node3D", true, false):
+		if n.has_meta("rel") and str(n.get_meta("rel")).begins_with("props/v2/camp4_gate"):
+			gates.append(n)
+	for i in gates.size():
+		out_shots.append(["seal_camp%d" % i, (gates[i] as Node3D).global_position, 8.0])
+		out_shots.append(["seal_campw%d" % i, (gates[i] as Node3D).global_position, 13.0])
+	var v3: Dictionary = g.map.get("v3", {})
+	var merge: Vector2i = v3.get("merge_cell", Vector2i(-1, -1))
+	if merge.x >= 0:
+		out_shots.append(["seal_merge", g.cell_world(merge), 8.0])
+	if g.merchants != null and g.merchants.get("stalls") is Dictionary:
+		for id in g.merchants.stalls:
+			var st = g.merchants.stalls[id]
+			if is_instance_valid(st):
+				out_shots.append(["seal_stall_" + str(id), (st as Node3D).global_position, 6.0])
+	return out_shots
 
 
 ## Three towers next to the road (different bodies), wave 1 runs with the 3D view off (fast on a software renderer)

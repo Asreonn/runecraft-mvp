@@ -351,7 +351,13 @@ func _ready() -> void:
 			v3_state()["biomes"] = [forced_biome, forced_biome, forced_biome]
 		else:
 			v3_state()["biomes"] = RunV3.pick_run_biomes(int(campaign.run.seed))
-		campaign.run.modifiers["v3_map"] = v3_map_modifier(1)
+		# dev/render only (tools/duet_render --seals): start with these seal modifiers, on this map's layout
+		var forced_seals := str(args.get("seals", "")).strip_edges()
+		if forced_seals != "":
+			v3_state()["seal_mods"] = Array(forced_seals.split(",", false))
+		if args.has("v3_map"):
+			campaign.run["map_index"] = clampi(int(args.get("v3_map", "1")), 1, RunV3.cfg().run.maps.size())
+		campaign.run.modifiers["v3_map"] = v3_map_modifier(int(campaign.run.map_index) if args.has("v3_map") else 1)
 	if (loaded == null and world_kind == "large" and not dev_map
 		and not campaign.run.modifiers.has("run_v3")
 		and str(args.get("roads", "1")) != "0"

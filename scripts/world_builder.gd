@@ -9,6 +9,7 @@ const GLB := preload("res://scripts/glb.gd")
 const VoxelSnap := preload("res://scripts/voxel_snap.gd")
 const GridCoords := preload("res://scripts/world/grid_coords.gd")
 const RunV3 := preload("res://scripts/run_v3.gd")
+const SealLooks := preload("res://scripts/seal_looks.gd")
 const MaterialKeep := preload("res://scripts/material_keep.gd")
 const TILE := GridCoords.TILE
 const VOX := GridCoords.VOX
@@ -280,6 +281,10 @@ func _build_castle5(m: Dictionary) -> void:
 		var b_rel := "props/v2/castle5_%s.glb" % bid
 		if FileAccess.file_exists("res://assets/" + b_rel):
 			rel = b_rel
+	var game = root.get_parent()
+	var seal_rel := SealLooks.castle_rel(game, bid)    # castle15 seal: the damaged keep (display only)
+	if seal_rel != "":
+		rel = seal_rel
 	castle_node = GLB.instance(rel)
 	castle_node.set_meta("model_rel", rel)
 	preload("res://scripts/structure_dressing.gd").attach_idle(castle_node, "v2/castle5")
@@ -289,10 +294,74 @@ func _build_castle5(m: Dictionary) -> void:
 	castle_node.position = castle_pos
 	root.add_child(castle_node)
 	VoxelSnap.node(castle_node)
+	SealLooks.dress_castle(game, castle_node, seal_rel != "")
 	_castle_piece("castle5_plaza", cell_to_world(castle5_market_cell(m)), 0.0)
+	_build_seal_court(m, game)
 	if terrain != null and terrain.has_method("clear_decor") and m.has("road_net"):
 		for cell in m.road_net.get("compound", []):
 			clear_decor(cell)
+
+
+## Seal looks in the castle court (scripts/seal_looks.gd, display only; castle frame a = toward the gate road,
+## b = across it). Free court cells only: castle_court.gd uses (0, ±3) wings, (1, ±3) lamps, (2, ±1..3) street,
+## (-2, ±3) houses and (3..4, ±1) booths, so the stones stand in a row on the flank away from the market plaza
+## ((1..0, ±2); the plaza side only if that flank is blocked) and the broken second gate
+## (two_entries) at the back (-2, 0). The broken barricade lies across the road where the two entry roads merge.
+func _build_seal_court(m: Dictionary, game) -> void:
+	var active := SealLooks.mods(game)
+	if active.is_empty():
+		return
+	var c: Vector2i = m.castle
+	var g := castle5_gate_dir(m)
+	var sa := Vector2i(-g.y, g.x)
+	var near := sa if castle5_market_cell(m) == c + (g + sa) * CASTLE5_MARKET_DIST else -sa
+	var far := -near
+	var gw := Vector3(float(g.x), 0.0, float(-g.y))
+	var at := func(a: float, b: float, side: Vector2i) -> Vector3:
+		var sw := Vector3(float(side.x), 0.0, float(-side.y))
+		return cell_to_world(c) + gw * (a * TILE) + sw * (b * TILE)
+	var free := func(cell: Vector2i) -> bool:
+		return not buildable_all.has(cell) and not path_set.has(cell) and int(levels.get(cell, 0)) == int(levels.get(c, 0))
+	var spots: Array = []
+	for slot in [[1.3, far], [0.55, far], [-0.2, far], [1.3, near], [0.55, near]]:   # a row on the far flank first
+		var cell: Vector2i = c + g * int(round(float(slot[0]))) + Vector2i(slot[1]) * 2
+		if free.call(cell):
+			var p: Vector3 = at.call(float(slot[0]), 2.3, Vector2i(slot[1]))
+			p.y = cell_to_world(cell).y
+			spots.append(p)
+			_seal_clear(cell)
+	for n in SealLooks.castle_stones(game, root, spots, atan2(gw.x, gw.z)):
+		VoxelSnap.node(n)
+	if "two_entries" in active:
+		var back := c - g * 2
+		if free.call(back):
+			var gate := GLB.instance("props/v2/castle5_breach_gate.glb")
+			gate.name = "SealBreachGate"
+			var p: Vector3 = at.call(-2.05, 0.0, sa)
+			p.y = cell_to_world(back).y
+			gate.position = p
+			gate.rotation.y = atan2(-gw.x, -gw.z)          # front (model +Z) faces away from the castle
+			root.add_child(gate)
+			VoxelSnap.node(gate)
+			_seal_clear(back)
+		var v3: Dictionary = m.get("v3", {})
+		var merge: Vector2i = v3.get("merge_cell", Vector2i(-1, -1))
+		var path: Array = m.get("path", [])
+		var i := path.find(merge)
+		if bool(v3.get("two_entries", false)) and merge.x >= 0 and i >= 0 and i + 1 < path.size():
+			var r: Vector2i = Vector2i(path[i + 1]) - merge
+			var bar := GLB.instance("props/v2/camp4_barricade_broken.glb")
+			bar.name = "SealMergeBarricade"
+			bar.position = cell_to_world(merge)
+			bar.rotation.y = atan2(-float(r.x), float(r.y))   # front faces the incoming roads, width across
+			root.add_child(bar)
+			VoxelSnap.node(bar)
+			_seal_clear(merge)
+
+
+func _seal_clear(cell: Vector2i) -> void:
+	if terrain != null and terrain.has_method("clear_decor"):
+		clear_decor(cell)
 
 
 ## Castle v4 (user 2026-12-03: "redo the castle for the 4 roads; place the castle merchant accordingly"): a 4-fold

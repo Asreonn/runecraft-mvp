@@ -6,6 +6,8 @@ const Packs := preload("res://scripts/packs.gd")
 const Towers := preload("res://scripts/towers.gd")
 const Bodies := preload("res://scripts/bodies.gd")
 const GLB := preload("res://scripts/glb.gd")
+const SealLooks := preload("res://scripts/seal_looks.gd")
+const Duet := preload("res://scripts/duet_models.gd")
 const S := preload("res://ui/skin.gd")
 const Offers := preload("res://scripts/merchant_offers.gd")
 const Q := preload("res://scripts/quality.gd")
@@ -1101,7 +1103,12 @@ func _stall_yaw(id: String, cell: Vector2i) -> float:
 
 func _stall(id: String, cell: Vector2i) -> void:
 	var kind: String = "castle" if id == "castle" else STALL_BY_ARCHETYPE.get(str(traveling.get(id, {}).get("archetype", "")), "rune_trader")
-	var n := GLB.instance("props/v2/stall_%s.glb" % kind)
+	var rich := SealLooks.has(game, "bazaar_expensive")     # display only: coins, price board, guard
+	var n := GLB.instance("props/v2/stall_castle_rich.glb" if rich and kind == "castle" and not Duet.binding("props/v2/stall_castle_rich.glb").is_empty() else "props/v2/stall_%s.glb" % kind)
+	if rich and kind != "castle" and not Duet.binding("props/v2/stall_rich_ov_%s.glb" % kind).is_empty():
+		var ov := GLB.instance("props/v2/stall_rich_ov_%s.glb" % kind)
+		ov.name = "SealRich"
+		n.add_child(ov)
 	for dy in range(-1, 2):                      # VN3: keep decor canopies off the stall
 		for dx in range(-1, 2):
 			game.wb.clear_decor(cell + Vector2i(dx, dy))
