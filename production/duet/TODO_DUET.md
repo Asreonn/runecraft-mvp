@@ -133,7 +133,45 @@ karodaki üçgen payı (Claude ölçtü).
   yol ve nehir zeminden açıkça öne çıksın. Karşılaştırma için önce/sonra ekran görüntüsü gönder.
 - Değişmeyenler: 50×50 voksel/karo, 4 voksel zemin kalınlığı, dosya adları ve `data/duet_models.json` eşlemesi.
 
+### Durum (Duet 14 Ara, dal `duet-feedback-2026-12-14`)
+
+- [x] Dört hata ve genel kural: 5 biyomun zemin, yükselti, gölet, yol/nehir/köprü karoları yeniden üretildi; gri
+  yamalar ve pembe/mor kalktı, yükselti yanları saçaklı toprak. Kural denetimi 25/25, dikiş 0 hata. Önce/sonra:
+  `production/duet/feedback_2026-12-14/once_sonra/`. Ayrıntı ve uygulama: `docs/reports/DUET_HANDOFF_FEEDBACK_2026-12-14.md`.
+- [ ] PC: `bash tools/model_perf/run.sh` + Godot/GPU kabul testleri, oyun içinde 45° bakış.
+
 ### Not (Claude yaptı, senden iş gerekmiyor)
 
 Yol üstündeki düşman yolu okları (`world.path_arrow`) senin çizimin, ama onları pembe yapan kod tonlamasıydı
 (`scripts/world/front_markers.gd` `#F06A5A`); koyu kırmızıya (`#B8342A`) çevrildi.
+
+## Yeni: mühür görünümleri (kullanıcı 18 Aralık 2026: "taş olma işi gibi başka görsel etkiler düşün, mühürlerle")
+
+Zorluk mührü seçilen harita, oyuncu ne seçtiğini bir bakışta görsün. Claude ilk ikisini geçici olarak bağladı
+(oyunda var); geri kalanı Duet'in model/karo işi. Hepsi görüntü yalnız, oynanışa dokunmaz. Bağlama: harita verisinde
+`v3.seal_mods` (strip_gen), dünya `scripts/world/terrain_view.gd` / `scripts/world/biome_atmos.gd`, kamp
+`scripts/camp_dressing.gd`. Biyom başına renk dili mevcut karo kurallarıyla aynı (pembe/gri yama yok).
+
+- [~] **Gece (`night`)** — oyunda: ay ışığı (aynı yön, soğuk, loş), koyu mavi ortam, soğuk ton. Duet: kamp ve kale
+  meşaleleri/fenerler (yanan alev ucu, ışık sızan pencereler — kale5 ve kamp parçalarının "gece" hâli ya da ayrı
+  emissive parçalar), nehirde ay yansıması için su karosu renk varyantı, çayırda ateşböceği partikül kartı (2–3 kare).
+- [~] **Hızlı Sürü (`fast_swarm`)** — oyunda: yollar volkan setinin gri taş karolarıyla (kenarı koyu, geçici). Duet:
+  her biyom için kendi **taş yol karo seti** (path_straight/corner/t/cross/end/specks): çayırda yosunlu arnavut kaldırımı,
+  dağda yassı kayrak, buzulda karı süpürülmüş taş, kanyonda kum taşı döşeme, volkanda bazalt; kenar geçişi biyom
+  zeminine yumuşak.
+- [ ] **Güçlü Ordu (`hp30`, düşman canı +%30)** — kamplarda zırh askısı, kalkan yığını ve kırmızı savaş sancakları
+  (kamp parçası varyantları), kamp zemininde ezilmiş/koyulaşmış toprak halkası.
+- [ ] **Kalkan Muhafızı (`shield_escort`)** — kamp kapısının iki yanında kalkan duvarı (paves) sırası; kapı kanadı
+  parçasının "kalkanlı" varyantı.
+- [ ] **İki Şampiyon (`double_champion`)** — kamp kapısında iki şampiyon totemi/kurukafa sancağı; komutan çadırının
+  büyük ve süslü varyantı.
+- [ ] **İki Giriş (`two_entries`, boss haritası)** — kalenin ikinci kapısı: kale avlusunda yıkılmış/açılmış ikinci
+  duvar kapısı parçası (castle5 kanat varyantı), iki yolun buluştuğu yerde kırık barikat.
+- [ ] **Hasarlı Kale (`castle15`, kale canı 15)** — kale5'in hasarlı hâli: çatlak duvar, iskele, eksik mazgal,
+  çatıdan ince duman (duman partikül kartı ayrı).
+- [ ] **Çıplak Arazi (`no_terrain`)** — tepe/orman yok haritası için kuru, otlanmış ova zemin karosu varyantı (daha
+  sarı-kahve ton, seyrek ot), birkaç tek başına kuru çalı/kütük dekoru.
+- [ ] **Pahalı Pazar (`bazaar_expensive`)** — tüccar tezgâhlarında altın sikke yığını, fiyat levhası ve tezgâh
+  muhafızı (tüccar tezgâhı varyantı); kale tüccarının rafında kilitli sandık.
+- [ ] **Genel:** harita açılışında mührün küçük bir dünya işareti — kale avlusunda mühür sembolü taşıyan dikili taş
+  (mühür başına simge, 2B fabrika ikonlarıyla aynı dil), seçilen mühür sayısı kadar.
