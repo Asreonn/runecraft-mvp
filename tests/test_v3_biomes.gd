@@ -125,8 +125,8 @@ func run(_g, t) -> void:
 		t.check(live.wb.castle_node != null and str(live.wb.castle_node.get_meta("model_rel", "")) == want_castle,
 			"biome %s loads %s" % [bid, want_castle],
 			"got=%s" % str(live.wb.castle_node.get_meta("model_rel", "") if live.wb.castle_node != null else "null"))
-		t.check(live.wb.castle_node != null and live.wb.castle_node.get_meta("duet_file", "") == "props/duet/structures/castle5.glb",
-			"biome %s uses the delivered castle5 model" % bid)
+		t.check(live.wb.castle_node != null and live.wb.castle_node.get_meta("duet_file", "") == ("props/duet/structures/castle5.glb" if bid == "meadow" else "props/duet/structures/castle5_%s.glb" % bid),
+			"biome %s uses the delivered castle5 model" % bid)          # per-biome plinth variants (user 18 Dec)
 		var bdef_check := RunV3.biome_def(bid)
 		t.check(bdef_check.has("water_base") and bdef_check.has("water_collar") and bdef_check.has("castle_moss"),
 			"biome %s defines water_base, water_collar, and castle_moss" % bid)
