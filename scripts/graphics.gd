@@ -15,11 +15,15 @@ const PRESETS := ["low", "medium", "high", "ultra"]
 const DEFAULT := "high"
 
 const TABLE := {
-	"low":    {"ssao": false, "ssao_half": true,  "ssil": false, "msaa": Viewport.MSAA_DISABLED, "shadow_splits": 2, "shadow_blur": 1.0, "shadow_q": 2, "shadow_atlas": 2048, "shadow": "baked"},
-	"medium": {"ssao": true,  "ssao_half": true,  "ssil": false, "msaa": Viewport.MSAA_2X,      "shadow_splits": 2, "shadow_blur": 1.5, "shadow_q": 3, "shadow_atlas": 2048, "shadow": "baked"},
-	"high":   {"ssao": true,  "ssao_half": true,  "ssil": false, "msaa": Viewport.MSAA_2X,      "shadow_splits": 2, "shadow_blur": 2.2, "shadow_q": 4, "shadow_atlas": 4096, "shadow": "baked"},
-	"ultra":  {"ssao": true,  "ssao_half": true,  "ssil": true,  "msaa": Viewport.MSAA_4X,      "shadow_splits": 4, "shadow_blur": 2.2, "shadow_q": 5, "shadow_atlas": 4096, "shadow": "realtime"},
+	"low":    {"ssao": false, "ssao_half": true,  "ssil": false, "msaa": Viewport.MSAA_DISABLED, "shadow_splits": 2, "shadow_blur": 1.0, "shadow_q": 2, "shadow_atlas": 2048, "shadow": "baked", "weather": 0.0, "fx": 0.0},
+	"medium": {"ssao": true,  "ssao_half": true,  "ssil": false, "msaa": Viewport.MSAA_2X,      "shadow_splits": 2, "shadow_blur": 1.5, "shadow_q": 3, "shadow_atlas": 2048, "shadow": "baked", "weather": 0.5, "fx": 1.0},
+	"high":   {"ssao": true,  "ssao_half": true,  "ssil": false, "msaa": Viewport.MSAA_2X,      "shadow_splits": 2, "shadow_blur": 2.2, "shadow_q": 4, "shadow_atlas": 4096, "shadow": "baked", "weather": 1.0, "fx": 1.0},
+	"ultra":  {"ssao": true,  "ssao_half": true,  "ssil": true,  "msaa": Viewport.MSAA_4X,      "shadow_splits": 4, "shadow_blur": 2.2, "shadow_q": 5, "shadow_atlas": 4096, "shadow": "realtime", "weather": 1.0, "fx": 1.0},
 }
+
+## Biome atmosphere (scripts/world/biome_atmos.gd, 2026-12-18): `weather` scales the particle layers (snow, dust,
+## embers…; 0 = none), `fx` = 0 turns off the ground shader's cloud shadows, water glints, lava crust and lava light.
+static var weather_amount := 1.0
 
 
 ## Baked shadow mode (user 2026-12-03: "the sun, light and objects are fixed — render the shadows once and play them
@@ -66,6 +70,8 @@ static func apply(name, env: Environment, sun: DirectionalLight3D, viewport: Vie
 	RenderingServer.directional_shadow_atlas_set_size(int(p.shadow_atlas), true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(p.shadow_q)
 	baked = str(p.get("shadow", "realtime")) == "baked"
+	weather_amount = float(p.get("weather", 1.0))
+	RenderingServer.global_shader_parameter_set("rc_fx_detail", float(p.get("fx", 1.0)))
 	var planar: ShaderMaterial = preload("res://scripts/planar_shadow_node.gd").material()
 	planar.set_shader_parameter("strength", 0.5 if baked else 0.0)
 	preload("res://scripts/world/footprints.gd").set_strength(0.5 if baked else 0.0)

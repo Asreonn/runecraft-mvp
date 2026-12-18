@@ -102,16 +102,20 @@ static func _canonical_prop(rel: String) -> Array:
 ## Signed UV rate per river cell, in cycles/metre. Endpoints of each
 ## straight or quarter-circle are one cycle apart, including reversed bends.
 ## Keep this separate from the save and the packed terrain instance buffers.
+## G holds the cell's index along the route, so the shader can tell river cells
+## apart (lava plates, ice floes) without breaking the flow phase at tile edges.
 static func _flow_image(m: Dictionary) -> Image:
 	var size: Vector2i = m.get("size", Vector2i.ONE)
-	var img := Image.create(size.x, size.y, false, Image.FORMAT_RF)
+	var img := Image.create(size.x, size.y, false, Image.FORMAT_RGF)
 	var route: Array = m.get("river", [])
 	var next := {}
+	var order := {}
 	for i in route.size():
 		var c: Vector2i = route[i]
 		var d: Vector2i = route[i + 1] - c if i + 1 < route.size() else MapGen.DIRECTIONS[2]
 		# Two rivers are concatenated in large worlds. Each runs north to south.
 		next[c] = d if d.length_squared() == 1 else MapGen.DIRECTIONS[2]
+		order[c] = i
 	for tile: Dictionary in m.tiles:
 		var c: Vector2i = tile.cell
 		if not next.has(c): continue
@@ -121,7 +125,7 @@ static func _flow_image(m: Dictionary) -> Image:
 		var north := id in ["river_corner", "river_cross"]
 		var forward: Vector2i = MapGen.DIRECTIONS[posmod((0 if north else 1) - int(tile.rot), 4)]
 		var rate := 2.0 / PI if id == "river_corner" else 0.5
-		img.set_pixelv(c, Color(rate if next[c] == forward else -rate, 0, 0))
+		img.set_pixelv(c, Color(rate if next[c] == forward else -rate, float(order[c]), 0))
 	return img
 
 
@@ -1115,6 +1119,12 @@ static func _apply_biome_shader(mat: ShaderMaterial, bdef: Dictionary) -> void:
 	mat.set_shader_parameter("highland_tint", _vec3(sh.get("highland_tint"), Vector3(1.07, 1.05, 0.94)))
 	mat.set_shader_parameter("saturation", float(sh.get("saturation", 0.92)))
 	mat.set_shader_parameter("value", float(sh.get("value", 0.98)))
+	# biome atmosphere (2026-12-18): lava crust / ice floes, lava light on nearby ground, cloud-shadow colour
+	mat.set_shader_parameter("crust_color", _vec3(sh.get("crust_color"), Vector3(0.20, 0.10, 0.09)))
+	mat.set_shader_parameter("crust_amount", float(sh.get("crust_amount", 0.0)))
+	mat.set_shader_parameter("lava_light", float(sh.get("lava_light", 0.0)))
+	mat.set_shader_parameter("lava_light_color", _vec3(sh.get("lava_light_color"), Vector3(1.0, 0.45, 0.12)))
+	mat.set_shader_parameter("cloud_tint", _vec3(sh.get("cloud_tint"), Vector3(0.80, 0.84, 0.95)))
 
 
 func _warm_catalog() -> void:

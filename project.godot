@@ -25,3 +25,18 @@ anti_aliasing/quality/msaa_3d=2
 lights_and_shadows/directional_shadow/size=4096
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
 environment/defaults/default_clear_color=Color(0.12, 0.16, 0.13, 1)
+
+[shader_globals]
+
+rc_wind={
+"type": "vec4",
+"value": Vector4(1, 0, 1, 0)
+}
+rc_cloud={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+rc_fx_detail={
+"type": "float",
+"value": 1.0
+}

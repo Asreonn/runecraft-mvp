@@ -14,7 +14,7 @@ instance uniform float ground_y = -1000.0;       // explicit ground plane (tower
 uniform float sway = 0.0;
 
 void vertex() {
-	if (sway > 0.0) VERTEX = wind_vertex(VERTEX, MODEL_MATRIX[3].xz, TIME, sway);
+	if (sway > 0.0) VERTEX = wind_vertex(VERTEX, MODEL_MATRIX[3].xz, TIME, sway, mat3(MODEL_MATRIX));
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float plane = ground_y > -999.0 ? ground_y : MODEL_MATRIX[3].y + lift;
 	float h = max(w.y - plane, 0.0);

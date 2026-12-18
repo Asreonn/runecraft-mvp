@@ -133,6 +133,51 @@
         ],
         "bank_stone": "deco_stone_cube",
         "footprints": {}
+      },
+      "atmos": {
+        "doc": "Meadow keeps its tuned light; adds drifting cloud shadows, a gusty breeze and a little floating pollen.",
+        "wind": {
+          "dir": [
+            1.0,
+            0.3
+          ],
+          "strength": 1.0,
+          "gust": 0.25
+        },
+        "clouds": {
+          "strength": 0.16,
+          "speed": 0.55,
+          "scale": 0.045
+        },
+        "weather": [
+          {
+            "id": "pollen",
+            "mesh": "square",
+            "amount": 140,
+            "lifetime": 9.0,
+            "size": [
+              0.045,
+              0.07
+            ],
+            "velocity": [
+              0.0,
+              0.05,
+              0.0
+            ],
+            "wind_speed": 0.45,
+            "sway": 0.35,
+            "sway_freq": 0.3,
+            "colors": [
+              "#FFF8DC",
+              "#F2EDB8"
+            ],
+            "alpha": 0.85,
+            "height": 3.5,
+            "floor": 0.1,
+            "fade": 0.2,
+            "zoom_size": 0.6
+          }
+        ]
       }
     },
     "mountain": {
@@ -309,6 +354,104 @@
             5
           ]
         }
+      },
+      "atmos": {
+        "doc": "Alpine pass: crisp cool light, clear air with a little mist up the screen, snow flurries on a stiff wind.",
+        "sun_color": [
+          1.0,
+          0.96,
+          0.9
+        ],
+        "sun_energy": 1.02,
+        "ambient_color": "#A9C6EE",
+        "ambient_energy": 1.04,
+        "post": {
+          "shadow_tone": [
+            0.94,
+            0.98,
+            1.07
+          ],
+          "highlight_tone": [
+            1.02,
+            1.01,
+            0.98
+          ],
+          "horizon_tint": [
+            0.88,
+            0.94,
+            1.0
+          ],
+          "horizon_mist": 0.07
+        },
+        "wind": {
+          "dir": [
+            1.0,
+            0.35
+          ],
+          "strength": 1.25,
+          "gust": 0.45
+        },
+        "clouds": {
+          "strength": 0.2,
+          "speed": 0.8,
+          "scale": 0.04
+        },
+        "weather": [
+          {
+            "id": "flurries",
+            "mesh": "cube",
+            "amount": 380,
+            "lifetime": 9.0,
+            "size": [
+              0.04,
+              0.07
+            ],
+            "velocity": [
+              0.0,
+              -0.7,
+              0.0
+            ],
+            "wind_speed": 0.9,
+            "jitter": 0.3,
+            "sway": 0.3,
+            "sway_freq": 0.35,
+            "spin": 1.6,
+            "colors": [
+              "#FFFFFF",
+              "#EAF1FA"
+            ],
+            "shade": 0.7,
+            "height": 9.0,
+            "floor": -0.3,
+            "fade": 0.1
+          },
+          {
+            "id": "wind_streaks",
+            "mesh": "streak",
+            "amount": 40,
+            "lifetime": 2.4,
+            "size": [
+              0.35,
+              0.7
+            ],
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wind_speed": 4.5,
+            "jitter": 0.25,
+            "sway": 0.05,
+            "gust": 0.6,
+            "colors": [
+              "#FFFFFF"
+            ],
+            "alpha": 0.35,
+            "height": 3.0,
+            "floor": 0.3,
+            "fade": 0.3
+          }
+        ]
       }
     },
     "glacier": {
@@ -321,7 +464,7 @@
       "water_collar": "v3_frost_collar",
       "castle_moss": "#DCEBF5",
       "shader": {
-        "water_mode": 1,
+        "water_mode": 3,
         "water_deep": [
           0.08,
           0.28,
@@ -351,6 +494,17 @@
           0.9,
           0.95,
           1.03
+        ],
+        "crust_amount": 0.33,
+        "crust_color": [
+          0.86,
+          0.94,
+          0.99
+        ],
+        "cloud_tint": [
+          0.78,
+          0.84,
+          0.98
         ]
       },
       "decor": {
@@ -484,6 +638,119 @@
             6
           ]
         }
+      },
+      "atmos": {
+        "doc": "Glacier: cold sky light with a soft blue fill, steady snowfall, spindrift along the ground, ice floes on the water.",
+        "sun_color": [
+          0.97,
+          0.98,
+          1.03
+        ],
+        "sun_energy": 0.96,
+        "ambient_color": "#B4D2F6",
+        "ambient_energy": 1.06,
+        "fill": {
+          "color": "#9EC4FF",
+          "energy": 0.12,
+          "rotation": [
+            -30.0,
+            150.0,
+            0.0
+          ]
+        },
+        "post": {
+          "shadow_tone": [
+            0.92,
+            0.97,
+            1.1
+          ],
+          "highlight_tone": [
+            1.0,
+            1.01,
+            1.03
+          ],
+          "horizon_tint": [
+            0.9,
+            0.95,
+            1.0
+          ],
+          "horizon_mist": 0.09,
+          "vignette_tint": [
+            0.2,
+            0.28,
+            0.45
+          ]
+        },
+        "wind": {
+          "dir": [
+            1.0,
+            0.55
+          ],
+          "strength": 1.1,
+          "gust": 0.3
+        },
+        "clouds": {
+          "strength": 0.14,
+          "speed": 0.5,
+          "scale": 0.045
+        },
+        "weather": [
+          {
+            "id": "snow",
+            "mesh": "cube",
+            "amount": 1500,
+            "lifetime": 8.0,
+            "size": [
+              0.06,
+              0.1
+            ],
+            "velocity": [
+              0.0,
+              -1.1,
+              0.0
+            ],
+            "wind_speed": 0.5,
+            "jitter": 0.3,
+            "sway": 0.22,
+            "sway_freq": 0.35,
+            "spin": 1.6,
+            "colors": [
+              "#FFFFFF",
+              "#E4EEFA"
+            ],
+            "shade": 0.6,
+            "height": 10.0,
+            "floor": -0.3,
+            "fade": 0.1
+          },
+          {
+            "id": "spindrift",
+            "mesh": "streak",
+            "amount": 60,
+            "lifetime": 2.0,
+            "size": [
+              0.25,
+              0.5
+            ],
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wind_speed": 3.0,
+            "jitter": 0.3,
+            "sway": 0.04,
+            "gust": 0.5,
+            "colors": [
+              "#FFFFFF",
+              "#EAF2FF"
+            ],
+            "alpha": 0.4,
+            "height": 1.2,
+            "floor": 0.05,
+            "fade": 0.3
+          }
+        ]
       }
     },
     "canyon": {
@@ -655,6 +922,109 @@
             5
           ]
         }
+      },
+      "atmos": {
+        "doc": "Desert canyon: warm golden sun and sandy haze, sand dust and wind streaks blown by strong gusts, no clouds.",
+        "sun_color": [
+          1.0,
+          0.9,
+          0.74
+        ],
+        "sun_energy": 1.04,
+        "ambient_color": "#C9C2D6",
+        "ambient_energy": 0.98,
+        "post": {
+          "shadow_tone": [
+            0.97,
+            0.96,
+            1.04
+          ],
+          "highlight_tone": [
+            1.05,
+            1.0,
+            0.92
+          ],
+          "horizon_tint": [
+            1.0,
+            0.88,
+            0.72
+          ],
+          "horizon_mist": 0.09,
+          "vignette_tint": [
+            0.38,
+            0.26,
+            0.2
+          ]
+        },
+        "wind": {
+          "dir": [
+            1.0,
+            0.2
+          ],
+          "strength": 1.6,
+          "gust": 0.8,
+          "doc": "dir is in screen terms of the opening view: [1, 0] blows to the right, [0, 1] towards the viewer"
+        },
+        "clouds": {
+          "strength": 0.0
+        },
+        "weather": [
+          {
+            "id": "dust",
+            "mesh": "square",
+            "amount": 420,
+            "lifetime": 5.0,
+            "size": [
+              0.035,
+              0.06
+            ],
+            "velocity": [
+              0.0,
+              0.03,
+              0.0
+            ],
+            "wind_speed": 2.6,
+            "jitter": 0.45,
+            "sway": 0.15,
+            "sway_freq": 0.8,
+            "gust": 0.8,
+            "colors": [
+              "#E8C79A",
+              "#D9A56E"
+            ],
+            "alpha": 0.75,
+            "height": 4.0,
+            "floor": 0.05,
+            "fade": 0.2
+          },
+          {
+            "id": "sand_streaks",
+            "mesh": "streak",
+            "amount": 140,
+            "lifetime": 1.8,
+            "size": [
+              0.4,
+              0.9
+            ],
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wind_speed": 6.0,
+            "jitter": 0.3,
+            "sway": 0.03,
+            "gust": 0.9,
+            "colors": [
+              "#E2B47C",
+              "#D49C5E"
+            ],
+            "alpha": 0.55,
+            "height": 2.5,
+            "floor": 0.08,
+            "fade": 0.35
+          }
+        ]
       }
     },
     "volcanic": {
@@ -684,7 +1054,7 @@
           0.36
         ],
         "water_roughness": 0.42,
-        "water_emissive": 0.34,
+        "water_emissive": 0.6,
         "side_tint": [
           0.98,
           0.99,
@@ -697,6 +1067,23 @@
           1.16,
           1.12,
           1.08
+        ],
+        "crust_amount": 0.42,
+        "crust_color": [
+          0.17,
+          0.09,
+          0.08
+        ],
+        "lava_light": 0.85,
+        "lava_light_color": [
+          1.0,
+          0.42,
+          0.12
+        ],
+        "cloud_tint": [
+          0.78,
+          0.72,
+          0.74
         ]
       },
       "decor": {
@@ -830,6 +1217,125 @@
             5
           ]
         }
+      },
+      "atmos": {
+        "doc": "Ash field: dim warm sun, red uplight from the lava, stronger glow, falling ash and embers rising off the lava.",
+        "sun_color": [
+          1.0,
+          0.93,
+          0.86
+        ],
+        "sun_energy": 0.95,
+        "ambient_color": "#948EAC",
+        "ambient_energy": 0.95,
+        "glow": 1.45,
+        "fill": {
+          "color": "#FF6A2A",
+          "energy": 0.1,
+          "rotation": [
+            -25.0,
+            -30.0,
+            0.0
+          ]
+        },
+        "post": {
+          "shadow_tone": [
+            0.98,
+            0.95,
+            1.02
+          ],
+          "highlight_tone": [
+            1.01,
+            1.0,
+            0.97
+          ],
+          "horizon_tint": [
+            1.0,
+            0.7,
+            0.52
+          ],
+          "horizon_mist": 0.06,
+          "vignette_tint": [
+            0.36,
+            0.14,
+            0.12
+          ],
+          "vignette_strength": 0.16
+        },
+        "wind": {
+          "dir": [
+            0.5,
+            0.5
+          ],
+          "strength": 0.8,
+          "gust": 0.2
+        },
+        "clouds": {
+          "strength": 0.18,
+          "speed": 0.35,
+          "scale": 0.05
+        },
+        "weather": [
+          {
+            "id": "ash",
+            "mesh": "square",
+            "amount": 550,
+            "lifetime": 9.0,
+            "size": [
+              0.05,
+              0.08
+            ],
+            "velocity": [
+              0.0,
+              -0.35,
+              0.0
+            ],
+            "wind_speed": 0.5,
+            "jitter": 0.3,
+            "sway": 0.3,
+            "sway_freq": 0.4,
+            "colors": [
+              "#B4ADA7",
+              "#8F8780"
+            ],
+            "alpha": 0.9,
+            "height": 8.0,
+            "floor": -0.2,
+            "fade": 0.15
+          },
+          {
+            "id": "embers",
+            "mode": "points",
+            "source": "lava",
+            "mesh": "cube",
+            "amount": 300,
+            "lifetime": 2.8,
+            "size": [
+              0.05,
+              0.08
+            ],
+            "velocity": [
+              0.0,
+              1.1,
+              0.0
+            ],
+            "wind_speed": 0.4,
+            "jitter": 0.5,
+            "sway": 0.18,
+            "sway_freq": 0.9,
+            "spin": 3.0,
+            "colors": [
+              "#FFE27A",
+              "#FFB43C"
+            ],
+            "color_end": "#C8361A",
+            "energy": 3.0,
+            "flicker": 0.35,
+            "spread": 0.45,
+            "rise_from": 0.2,
+            "fade": 0.2
+          }
+        ]
       }
     }
   }

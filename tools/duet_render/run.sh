@@ -5,6 +5,8 @@
 #
 #   bash tools/duet_render/run.sh [--out DIR] [--seeds "7 21"] [--biomes "meadow canyon"] [--compare] [--yaws] [--jobs 2]
 #
+# --clip also saves 48 animation frames per biome on the river (DIR/clip/), joined to DIR/clip/<biome>_<seed>.mp4 when
+# ffmpeg is installed.
 # --compare also renders every map with the old (pre-Duet) models (--no-duet) and makes side-by-side sheets.
 # On a PC with a display, set DUET_RENDER_XVFB=0 to use the real screen instead of Xvfb.
 # Output: DIR/<biome>_<seed>_<shot>.png (+ DIR/old/ with --compare), DIR/sheets/*.jpg, DIR/logs/*.log.
@@ -14,7 +16,7 @@ cd "$root"
 out="tests/artifacts/duet_render"
 seeds="7"
 biomes="meadow mountain glacier canyon volcanic"
-compare=0; yaws=""; jobs=2
+compare=0; yaws=""; jobs=2; clip=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --out) out="$2"; shift 2;;
@@ -22,6 +24,7 @@ while [ $# -gt 0 ]; do
     --biomes) biomes="$2"; shift 2;;
     --compare) compare=1; shift;;
     --yaws) yaws="--yaws"; shift;;
+    --clip) clip="--clip"; shift;;
     --jobs) jobs="$2"; shift 2;;
     *) echo "run.sh: unknown argument $1" >&2; exit 2;;
   esac
@@ -35,7 +38,7 @@ one() {   # biome seed dir extra...
   local b="$1" s="$2" d="$3"; shift 3
   local log="$out/logs/${b}_${s}$( [ "$d" = "$out" ] || echo _old ).log"
   local cmd=("$godot_bin" --audio-driver Dummy --fixed-fps 30 --path . --resolution 1920x1080
-    --script res://tools/duet_render/duet_map_render.gd -- --run_v3 --biome "$b" --seed "$s" --out "$d" $yaws "$@")
+    --script res://tools/duet_render/duet_map_render.gd -- --run_v3 --biome "$b" --seed "$s" --out "$d" $yaws $clip "$@")
   if [ "${DUET_RENDER_XVFB:-1}" = "1" ]; then
     timeout --kill-after=30 1500 xvfb-run -a -s "-screen 0 1920x1080x24" "${cmd[@]}" >"$log" 2>&1 || true
   else
@@ -55,3 +58,9 @@ for s in $seeds; do
 done
 wait
 python3 tools/duet_render/sheet.py "$out"
+if [ -n "$clip" ] && command -v ffmpeg >/dev/null; then
+  for s in $seeds; do for b in $biomes; do
+    [ -f "$out/clip/${b}_${s}_000.png" ] || continue
+    ffmpeg -loglevel error -y -framerate 15 -i "$out/clip/${b}_${s}_%03d.png" -vf "scale=1280:-2" -c:v libx264 -pix_fmt yuv420p "$out/clip/${b}_${s}.mp4"
+  done; done
+fi

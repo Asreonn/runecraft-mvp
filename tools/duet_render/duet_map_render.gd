@@ -8,6 +8,8 @@ extends SceneTree
 ## Game code is untouched; everything here only reads the game or calls its public functions.
 ##   xvfb-run -a -s "-screen 0 1920x1080x24" godot --audio-driver Dummy --path . --resolution 1920x1080 \
 ##     --script res://tools/duet_render/duet_map_render.gd -- --run_v3 --biome meadow --seed 7 --out DIR [--yaws] [--no-duet] [--no-battle]
+## `--clip` also saves 48 frames (every 2nd frame at --fixed-fps 30, so 3.2 s at 15 fps) on the river/bridge into
+## DIR/clip/<biome>_<seed>_NNN.png for the animated water/lava/weather effects; `--clip-only` skips everything else.
 ## `--run_v3 --biome B --seed N` are read by game.gd itself. Runner for all biomes: tools/duet_render/run.sh.
 
 var out := "tests/artifacts/duet_render"
@@ -49,6 +51,18 @@ func _shot(name: String, point: Vector3, size: float, settle := 20) -> void:
 	var path := "%s/%s_%d_%s.png" % [out, biome, seed_value, name]
 	root.get_texture().get_image().save_png(path)
 	print("DUET_RENDER shot ", path)
+
+
+func _clip(point: Vector3, size: float) -> void:
+	DirAccess.make_dir_recursive_absolute(out + "/clip")
+	g.cam_rig.focus(point, size)
+	g.cam_rig.snap_now()
+	await _frames(40)
+	for i in 48:
+		await _frames(2)
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("%s/clip/%s_%d_%03d.png" % [out, biome, seed_value, i])
+	print("DUET_RENDER clip ", out, "/clip")
 
 
 func _hide_hud() -> void:
@@ -132,7 +146,15 @@ func _run() -> void:
 	var fc := _forest_cell()
 	if fc.x >= 0:
 		shots.append(["forest", g.cell_world(fc), 12.0])
-	if not OS.get_cmdline_user_args().has("--battle-only"):
+	var args := OS.get_cmdline_user_args()
+	if args.has("--clip") or args.has("--clip-only"):
+		var at: Vector3 = g.cell_world(br) if br is Vector2i and br.x >= 0 else g.cell_world(route[route.size() / 3])
+		await _clip(at, 12.0)
+		if args.has("--clip-only"):
+			print("DUET_RENDER done biome=%s seed=%d clip" % [str(v3.get("biome", "legacy")), seed_value])
+			quit(0)
+			return
+	if not args.has("--battle-only"):
 		for s in shots:
 			await _shot(s[0], s[1], s[2])
 	if yaws:

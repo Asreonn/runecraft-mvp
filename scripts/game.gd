@@ -675,6 +675,7 @@ func _build_world(prepared: Dictionary = {}) -> void:
 		map = prepared if not prepared.is_empty() else MapGen.generate(seed_value, 22, 14)
 		wb.build(map, self)
 	_setup_env()
+	_setup_atmos()
 	vfx = VfxScript.new()
 	vfx.name = "Vfx"
 	add_child(vfx)
@@ -768,6 +769,17 @@ func _setup_env() -> void:
 	post_mat = sm
 	rect.material = sm
 	post.add_child(rect)
+
+
+var atmos: Node3D = null      # scripts/world/biome_atmos.gd: per-biome light, grade, wind, clouds, weather (display only)
+
+
+## Biome atmosphere for the current map (asrin 2026-12-18). Classic/legacy maps (no v3 biome) keep the plain look.
+func _setup_atmos() -> void:
+	atmos = preload("res://scripts/world/biome_atmos.gd").new()
+	add_child(atmos)
+	var v3: Variant = map.get("v3") if map is Dictionary else null
+	atmos.setup(self, str(v3.biome) if v3 is Dictionary and v3.has("biome") else "")
 
 
 ## Camera rig: fixed 45° pitch, diagonal view (never along a map axis), WASD/arrows arcade pan, wheel zoom at the
@@ -3104,6 +3116,8 @@ func _apply_settings() -> void:
 		Graphics.apply(args.get("gfx", settings.get("graphics", Graphics.DEFAULT)), world_env, sun, get_viewport())
 		Graphics.apply_upscale(settings.get("upscale", "off"), args.get("gfx", settings.get("graphics", Graphics.DEFAULT)), get_viewport())
 		sync_shadow_mode()
+		if is_instance_valid(atmos):
+			atmos.refresh_quality()
 	if cam_rig:
 		cam_rig.pan_speed = 1.15 * float(settings.get("cam_speed", 1.0))
 		cam_rig.edge_margin = 24.0 if settings.get("edge_pan", false) else 0.0

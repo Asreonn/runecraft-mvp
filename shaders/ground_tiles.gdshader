@@ -31,9 +31,10 @@ uniform vec3 water_deep = vec3(0.09, 0.34, 0.52);    // sRGB, converted once wit
 uniform vec3 water_light = vec3(0.24, 0.56, 0.66);
 uniform vec3 water_glint = vec3(0.82, 0.94, 0.97);
 // Run v3 biome overrides (defaults preserve the exact meadow look for legacy & meadow maps)
-uniform int water_mode = 0;                          // 0 = meadow blue, 1 = high-chroma blue water, 2 = molten lava
+uniform int water_mode = 0;                          // 0 = meadow blue, 1 = high-chroma blue water, 2 = molten lava, 3 = icy (drifting floes)
 uniform sampler2D flow_map : filter_nearest, repeat_disable;
 varying float flow_rate;
+varying float flow_index;                            // cell's index along the river route (flow_map G)
 uniform float water_roughness = 0.32;
 uniform float water_emissive = 0.0;                  // >0 for subtle molten lava self-glow
 uniform vec3 side_tint = vec3(1.04, 1.01, 0.96);     // cliff / bank side lift tint
@@ -45,6 +46,16 @@ uniform int bridge_count = 0;
 uniform float band_scale = 0.026;
 uniform float band_light = 0.06;         // sunlit warm-gold meadow band
 uniform float band_dark = 0.05;          // cool lush emerald meadow band
+// Biome atmosphere (scripts/world/biome_atmos.gd, asrin 2026-12-18: water/lava shaders, light, weather):
+// rc_cloud = (shadow strength, drift speed, cloud scale, unused); wind direction comes from rc_wind (decor_wind).
+// rc_fx_detail = 0 on the low preset: no cloud shadows, glints, lava crust detail or lava light.
+global uniform vec4 rc_cloud;
+global uniform float rc_fx_detail;
+uniform vec3 cloud_tint = vec3(0.80, 0.84, 0.95);   // what a cloud shadow leaves of the sunlit colour
+uniform vec3 crust_color = vec3(0.20, 0.10, 0.09);  // lava: cooled basalt plates; ice: floe colour (set per biome)
+uniform float crust_amount = 0.0;                   // 0 = no plates (water), ~0.45 lava, ~0.3 icy floes
+uniform float lava_light = 0.0;                     // >0: ground and banks next to lava glow warm (volcanic)
+uniform vec3 lava_light_color = vec3(1.0, 0.45, 0.12);
 
 const float CELL = 0.08;                 // two voxels (0.04 unit/voxel)
 
@@ -64,6 +75,16 @@ float noise(vec2 p) {
 	vec2 u = f * f * (3.0 - 2.0 * f);
 	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
 }
+// Noise that repeats every `per` units along x: river tiles span exactly one flow cycle each (terrain_view
+// _flow_image), so flow-space patterns built from it meet seamlessly at every tile border.
+float pnoise(vec2 p, float per) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	float x0 = mod(i.x, per);
+	float x1 = mod(i.x + 1.0, per);
+	return mix(mix(hash(vec2(x0, i.y)), hash(vec2(x1, i.y)), u.x), mix(hash(vec2(x0, i.y + 1.0)), hash(vec2(x1, i.y + 1.0)), u.x), u.y);
+}
 float fbm(vec2 p) { return noise(p) * 0.55 + noise(p * 2.03 + 7.1) * 0.3 + noise(p * 4.11 + 3.7) * 0.15; }
 float fbm2(vec2 p) { return noise(p) * 0.65 + noise(p * 2.03 + 7.1) * 0.35; }
 
@@ -71,15 +92,83 @@ vec3 to_linear(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4
 
 #include "res://shaders/decor_wind.gdshaderinc"
 
+// Drifting cloud shadow, read per 2-voxel cell so the edge stays a voxel step. 1 = sunlit, 0 = full shadow.
+float cloud_shade(vec2 p) {
+	if (rc_cloud.x <= 0.0 || rc_fx_detail < 0.5) return 1.0;
+	vec2 q = floor(p / CELL) * CELL;
+	vec2 drift = rc_wind.xy * TIME * rc_cloud.y;
+	float n = fbm2((q - drift) * rc_cloud.z) * 0.8 + noise((q - drift * 1.3) * rc_cloud.z * 2.7 + 11.0) * 0.2;
+	return 1.0 - smoothstep(0.52, 0.66, n) * rc_cloud.x;
+}
+
+// Warm light thrown by the lava channel onto nearby ground and banks (flow_map: one texel per 2-unit cell).
+float lava_glow(vec2 p) {
+	if (lava_light <= 0.0 || rc_fx_detail < 0.5) return 0.0;
+	vec2 q = floor(p / CELL) * CELL + CELL * 0.5;
+	ivec2 c0 = ivec2(round(q * vec2(0.5, -0.5)));
+	ivec2 extent = textureSize(flow_map, 0);
+	float riv[9];
+	for (int i = 0; i < 9; i++) {
+		ivec2 c = c0 + ivec2(i % 3 - 1, i / 3 - 1);
+		bool inside = c.x >= 0 && c.y >= 0 && c.x < extent.x && c.y < extent.y;
+		riv[i] = inside && abs(texelFetch(flow_map, clamp(c, ivec2(0), extent - 1), 0).r) > 0.01 ? 1.0 : 0.0;
+	}
+	// distance to the channel centre line: lava cell centres and the segments between neighbouring lava cells
+	float best = 9.0;
+	for (int i = 0; i < 9; i++) {
+		if (riv[i] < 0.5) continue;
+		ivec2 c = c0 + ivec2(i % 3 - 1, i / 3 - 1);
+		vec2 a = vec2(float(c.x) * 2.0, -float(c.y) * 2.0);
+		best = min(best, length(q - a));
+		if (i % 3 < 2 && riv[i + 1] > 0.5) {          // neighbour along +x cell (world +x)
+			best = min(best, length(q - vec2(clamp(q.x, a.x, a.x + 2.0), a.y)));
+		}
+		if (i / 3 < 2 && riv[i + 3] > 0.5) {          // neighbour along +y cell (world -z)
+			best = min(best, length(q - vec2(a.x, clamp(q.y, a.y - 2.0, a.y))));
+		}
+	}
+	best -= 0.55;    // channel half width
+	float flicker = 0.88 + 0.12 * sin(TIME * 2.1 + q.x * 1.7 + q.y * 1.3) * sin(TIME * 3.3 + q.y * 0.9);
+	return (1.0 - smoothstep(0.0, 1.25, best)) * flicker * lava_light;
+}
+
+// Drifting plates (lava crust, ice floes), 2026-12-18. `s` is the distance along the whole river in flow cycles
+// (one per tile, continuous across tile edges), `sv` the signed offset across the channel. Each slot of 1/3 cycle
+// may hold one ragged oval plate; slot properties hash on the slot index along the whole river, so no two tiles
+// repeat. Returns (inside plate, inside rim ring).
+vec2 drift_plates(float s, float sv, float speed, float density) {
+	float fs = s * 3.0 - TIME * speed;
+	float k = floor(fs);
+	float fx = fract(fs) - 0.5;
+	float edge = (hash(vec2(floor(fs * 7.0), floor(sv * 14.0)) + 0.37) - 0.5) * 0.28;   // voxel-ragged outline
+	float inside = 0.0;
+	float rim = 0.0;
+	for (int j = -1; j <= 1; j++) {
+		float kk = k + float(j);
+		if (hash(vec2(kk, 17.3)) > density) continue;
+		float h2 = hash(vec2(kk, 53.1));
+		float off = (hash(vec2(kk, 91.7)) - 0.5) * 0.18;
+		float hw = 0.13 + 0.10 * h2;
+		vec2 d = vec2((fx - float(j)) / (0.34 + 0.24 * h2), (sv - off) / hw);
+		float r = length(d) + edge;
+		inside = max(inside, 1.0 - step(1.0, r));
+		rim = max(rim, 1.0 - step(1.28, r));
+	}
+	return vec2(inside, max(rim - inside, 0.0));
+}
+
 void vertex() {
-	if (sway > 0.0) VERTEX = wind_vertex(VERTEX, MODEL_MATRIX[3].xz, TIME, sway);
+	if (sway > 0.0) VERTEX = wind_vertex(VERTEX, MODEL_MATRIX[3].xz, TIME, sway, mat3(MODEL_MATRIX));
 	flow_rate = 0.0;
+	flow_index = 0.0;
 	// Only the submerged channel top (-3 voxels) carries flow. Pale rock,
 	// snow and warm road pixels must never enter the water palette.
 	if (!all_faces && VERTEX.y < -0.10 && NORMAL.y > 0.5) {
 		ivec2 cell = ivec2(round(MODEL_MATRIX[3].xz * vec2(0.5, -0.5)));
 		ivec2 extent = textureSize(flow_map, 0);
-		flow_rate = texelFetch(flow_map, clamp(cell, ivec2(0), extent - 1), 0).r;
+		vec2 fl = texelFetch(flow_map, clamp(cell, ivec2(0), extent - 1), 0).rg;
+		flow_rate = fl.r;
+		flow_index = fl.g;
 	}
 	v_tint = tint;
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -105,33 +194,76 @@ void fragment() {
 		float depth = 1.0 - smoothstep(0.45, 0.68, luma);
 		vec3 water = mix(water_light, water_deep, depth);
 		float across = abs(UV.y - 0.5);
+		// distance along the whole river in flow cycles; increases downstream and is continuous over tile edges
+		float flow_s = flow_index + (flow_rate > 0.0 ? UV.x * flow_rate : 1.0 + UV.x * flow_rate);
 		float phase = UV.x * flow_rate - TIME * (water_mode == 2 ? 0.19 : 0.38);
 		float swell = sin(6.283185 * (phase + 0.38 * across));
 		float crest = smoothstep(0.84, 0.995, swell) * (0.55 + 0.45 * cos(21.0 * across));
 		water = mix(water, water_light, 0.12 * (1.0 + swell));
 		water = mix(water, water_glint, crest * 0.30);
-		// crisp voxel-stepped shore-foam shimmer along the shallow bank rim (disabled on volcanic lava: water_mode == 2)
-		if (water_mode != 2 && depth < 0.22) {
-			vec2 qbank = floor(p / CELL) * CELL;
-			float shore = noise(qbank * 2.1 + vec2(TIME * 0.45, -TIME * 0.35));
-			water = mix(water, water_glint, step(0.66, shore) * (1.0 - depth / 0.22) * 0.32);
-		}
-		if (water_mode != 2 && bridge_count > 0) {
-			float near = 0.0;
-			for (int i = 0; i < bridge_count; i++) {
-				near = max(near, 1.0 - smoothstep(1.0, 2.6, length(p - bridges[i].xy)));
+		float hot = 0.0;                      // lava: how much of this pixel is molten (emits), 0 on crust
+		if (water_mode == 2) {
+			// Lava (2026-12-18): cooled basalt plates ride the flow slowly; bright cracks between plates and a slow
+			// heat pulse travelling downstream. Plates live in flow space (phase along, `across`), one value per voxel.
+			hot = 1.0;
+			if (crust_amount > 0.0 && rc_fx_detail > 0.5) {
+				vec2 pr = drift_plates(flow_s, UV.y - 0.5, 0.21, crust_amount * 1.6);
+				water = mix(water, crust_color, pr.x * 0.94);
+				// a faint warm seam inside each plate, brighter cracks around it
+				water = mix(water, water_glint, pr.y * 0.85);
+				hot = 1.0 - pr.x * 0.88;
 			}
-			if (near > 0.0) {
-				// voxel-sized foam flecks drifting off the piers, densest right at the bridge
-				vec2 q = floor(p / CELL) * CELL;
-				float f = noise(q * 2.4 + vec2(TIME * 0.9, TIME * 0.55)) * 0.6 + noise(q * 5.1 - vec2(TIME * 0.7, 0.0)) * 0.4;
-				water = mix(water, water_glint, step(1.0 - near * 0.62, f) * 0.75);
+			float pulse = 0.5 + 0.5 * sin(6.283185 * (UV.x * flow_rate * 0.35 - TIME * 0.11));
+			water *= 1.0 + 0.10 * pulse * hot;
+			// rare bright bubbles that pop on the molten surface
+			if (rc_fx_detail > 0.5) {
+				vec2 bq = floor(p / (CELL * 1.5));
+				float slot = floor(TIME * 1.6 + hash(bq) * 7.0);
+				float b = hash(bq + slot * 1.37);
+				water = mix(water, water_glint, step(0.985, b) * hot * 0.9);
+			}
+		} else {
+			if (water_mode == 3 && crust_amount > 0.0) {
+				// icy water: pale floes drift with the current, a thin wet blue rim around each
+				vec2 pr = drift_plates(flow_s, UV.y - 0.5, 0.14, crust_amount * 1.6);
+				water = mix(water, crust_color, pr.x);
+				water = mix(water, mix(crust_color, water_deep, 0.55), pr.y * 0.6);
+			}
+			if (rc_fx_detail > 0.5) {
+				// sun glints: voxel-sized sparkles that wink on and off, downstream drift with the current
+				vec2 gq = floor(vec2((flow_s - TIME * 0.25) * 9.0, across * 7.0));
+				float slot = floor(TIME * 2.4 + hash(gq + 3.1) * 5.0);
+				float g = hash(gq + slot * 0.73);
+				float deep_part = smoothstep(0.08, 0.4, depth);
+				water = mix(water, vec3(1.0), step(0.972, g) * deep_part * 0.75);
+				// thin foam streaks carried by the current
+				float sp = (flow_s - TIME * 0.31) * 4.0;
+				float st = noise(vec2(sp, floor(across * 10.0) * 3.1 + 11.7));
+				water = mix(water, water_glint, step(0.86, st) * step(0.15, across) * 0.18);
+			}
+			// crisp voxel-stepped shore-foam shimmer along the shallow bank rim (disabled on volcanic lava: water_mode == 2)
+			if (water_mode != 2 && depth < 0.22) {
+				vec2 qbank = floor(p / CELL) * CELL;
+				float shore = noise(qbank * 2.1 + vec2(TIME * 0.45, -TIME * 0.35));
+				water = mix(water, water_glint, step(0.66, shore) * (1.0 - depth / 0.22) * 0.32);
+			}
+			if (water_mode != 2 && bridge_count > 0) {
+				float near = 0.0;
+				for (int i = 0; i < bridge_count; i++) {
+					near = max(near, 1.0 - smoothstep(1.0, 2.6, length(p - bridges[i].xy)));
+				}
+				if (near > 0.0) {
+					// voxel-sized foam flecks drifting off the piers, densest right at the bridge
+					vec2 q = floor(p / CELL) * CELL;
+					float f = noise(q * 2.4 + vec2(TIME * 0.9, TIME * 0.55)) * 0.6 + noise(q * 5.1 - vec2(TIME * 0.7, 0.0)) * 0.4;
+					water = mix(water, water_glint, step(1.0 - near * 0.62, f) * 0.75);
+				}
 			}
 		}
 		base = water;
 		roughness = water_roughness;
 		if (water_emissive > 0.0) {
-			emission = to_linear(clamp(water, 0.0, 1.0)) * water_emissive;
+			emission = to_linear(clamp(water, 0.0, 1.0)) * water_emissive * (water_mode == 2 ? hot : 1.0);
 		}
 	} else if (up > 0.5) {
 		vec2 p = world_pos.xz;
@@ -178,6 +310,14 @@ void fragment() {
 		base *= 1.0 + (hash(cell) - 0.5) * 2.0 * grain_strength * 0.65;
 		float h_lift = mix(0.98, 1.13, clamp((world_pos.y + 0.1) / 1.15, 0.0, 1.0));
 		base *= h_lift * side_tint;
+	}
+	// biome atmosphere: drifting cloud shadows on everything this shader draws; warm lava light on ground and banks
+	float cloud = cloud_shade(world_pos.xz);
+	base *= mix(cloud_tint, vec3(1.0), cloud);
+	if (!all_faces && lava_light > 0.0 && abs(flow_rate) <= 0.01) {
+		float lg = lava_glow(world_pos.xz);
+		base = mix(base, base * lava_light_color * 1.7, lg * 0.55);
+		emission += to_linear(lava_light_color) * lg * 0.22;
 	}
 	if (!all_faces && baked_strength > 0.0) {
 		vec2 uv = (world_pos.xz - baked_rect.xy) / baked_rect.zw;
